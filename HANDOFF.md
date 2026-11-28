@@ -332,3 +332,12 @@ User requested completing the Coach page material (including start workout) and 
 ### 2823 / 1.5.9 – telefon és Wear
 
 A felhasználó jóváhagyta a #450 merge-ét, valamint a belső és külső verzió emelését. A main merge `13dda452c2673e4f78b1e7bc5d8c71c73776e8d0` fájlfája megegyezik a CI #919-ben ellenőrzött PR-fej fájlfájával. A kiadási commit a telefonos `282300`, a Wear `282302` kódot és mindkét modulban az `1.5.9` nevet állítja be. A végleges kiadási commiton teljes main CI és a meglévő persistent signing kapu fut. A fizikai készülékes jóváhagyás külön állapot.
+
+## 2823 – Liquid optikai és mozgási készülékpróba
+- Ág `fix/liquid-2823-followup`, main-alap `f22c5e1f`, 1.5.9/282300. A #449 első indítási nyelv/téma választó már az alapban van.
+- A Fejlődés külső választója megtartott tracket kap; a felső két navigációs sor közös, root-koordinátás, négy rugós kijelölőt használ. A belső Statisztikák választója külön marad.
+- Fix fejléc/alcím: meglévő captured-content forrás, API33+ full-optics esetén 12→5 dp minimum blur és 72→56% coat; a meglévő kontrasztkorrekció és mérési/energiatakarékos fallback megmarad. A nagyobb kijelölő-lencse külön eszközmérésig nincs engedélyezve.
+- A #378 helyi domború lencséje opt-in (navigáció, külső Fejlődés választó, élő elsődleges gomb); egy window-owner, kizárólag lenyomás/elengedés idején. Normál és sűrű lista út vektoros, Wear változatlan.
+- Új regressziók: valódi kétirányú nav és Progress váltás, dome ownership/gates és chrome kontraszt. A forrásból nem következik fizikai optikai vagy teljesítmény-elfogadás.
+- Készülékpróba: a felhasználó külön debug APK-t kért. Az opt-in Gradle property csak debugon ad `com.TrainPilot.com.test` csomagnevet, TrainPilot Test címkét, külön deep linket és friss ephemeral debug signert. A meglévő CI összes teljes kapuja után, kizárólag ezen PR ágban készül `TrainPilot-Test-APK` artifact; metadata, signature és SHA256 mellékelve. Éles release/signer/verzió érintetlen. Nincs main merge, Play, Wear tesztcsomag.
+- Galaxy A57: első megnyitás/érintés, 0/50/100 clarity, gyors oda-vissza váltás, local/root scroll; A/B 282300 ellen 3 meleg ismétlés, p95/PSS/jank auditküszöb. Valódi Google/Wear/Health szinkront a külön debug csomagon ne tekintsünk elfogadottnak.
