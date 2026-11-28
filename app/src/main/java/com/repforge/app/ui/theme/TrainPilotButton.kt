@@ -133,7 +133,7 @@ fun TrainPilotGlassPrimaryButton(
     TrainPilotPressFeedback(paint, enabled, interactionSource) { feedbackColors, source ->
         val surface = modifier.liquidDropMaterial(palette, shape, GlassMaterialRole.Selection,
             accent = palette.primary, live = liveMaterial, allowMeasurement = true, pressSource = source)
-        Button(onClick, surface.glassTouchBubble(source, enabled, shape), enabled, shape,
+        Button(onClick, surface.glassTouchBubble(source, enabled, shape, domeLens = liveMaterial), enabled, shape,
             feedbackColors, null, border, contentPadding, source, content)
     }
 }
