@@ -57,6 +57,14 @@ internal fun liquidChromeTint(palette: TrainPilotPalette): Color {
 internal fun fixedGlassChromeMinimumBlurDp(clarity: Int): Float =
     26f - 4f * (clarity.coerceIn(0, 100) / 100f)
 
+/** Full API-33+ refraction exposes the captured detail through a thinner, still
+ * luminance-bounded coat. Padded routes and cheap chrome retain their old matt finish. */
+internal fun refractiveChromeShadeAlpha(clarity: Int): Float =
+    .72f - .16f * (clarity.coerceIn(0, 100) / 100f)
+
+internal fun refractiveChromeMinimumBlurDp(clarity: Int): Float =
+    12f - 7f * (clarity.coerceIn(0, 100) / 100f)
+
 @Composable
 internal fun Modifier.glassHeaderMaterial(palette: TrainPilotPalette, shape: Shape,
     role: GlassMaterialRole = GlassMaterialRole.Navigation,
@@ -65,16 +73,22 @@ internal fun Modifier.glassHeaderMaterial(palette: TrainPilotPalette, shape: Sha
     softenUnderlap: Boolean = false): Modifier {
     if (!palette.isLiquidGlass) return this
     val fullOptics = LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current
-    val fixedBlur = fixedGlassChromeMinimumBlurDp(palette.glassClarity) - if (fullOptics) 0f else 4f
+    val pinned = LocalPinnedGlassChrome.current.forThisWindow()
+    val chrome = LocalKyantHeader.current.forThisWindow()
+    val underlap = LocalGlassChromeUnderlap.current
+    val refractive = fullOptics && Build.VERSION.SDK_INT >= 33 &&
+        (pinned != null || (underlap && chrome?.samplesContent == true))
+    val fixedBlur = if (refractive) refractiveChromeMinimumBlurDp(palette.glassClarity)
+        else fixedGlassChromeMinimumBlurDp(palette.glassClarity) - if (fullOptics) 0f else 4f
     val minBlur = when {
-        preserveOriginalMaterial && !LocalGlassChromeUnderlap.current -> 0f
+        preserveOriginalMaterial && !underlap -> 0f
         softenUnderlap -> fixedBlur + 2f
         else -> fixedBlur
     }
-    val pinned = LocalPinnedGlassChrome.current.forThisWindow()
-    val chrome = LocalKyantHeader.current.forThisWindow()
     val backdrop = LocalGlassHeaderBackdrop.current
-    val coatAlpha = fixedGlassChromeShadeAlpha(palette.glassClarity) * if (softenUnderlap) .88f else 1f
+    val shade = if (refractive) refractiveChromeShadeAlpha(palette.glassClarity)
+        else fixedGlassChromeShadeAlpha(palette.glassClarity)
+    val coatAlpha = shade * if (softenUnderlap) .88f else 1f
     val coat = if (preserveOriginalMaterial) null else remember(palette, coatAlpha) {
         liquidChromeTint(palette).copy(alpha = coatAlpha)
     }
@@ -82,11 +96,12 @@ internal fun Modifier.glassHeaderMaterial(palette: TrainPilotPalette, shape: Sha
     // protective coat into its body fill and retain only the original Kyant rim.
     // Tile/Performance never acquire a live backdrop.
     val optical = if (KyantMaterialSpec.forRole(role, palette.glassClarity).usesBackdrop) when {
-        pinned != null -> kyantGlass(pinned, palette, shape, role, minimumBlurDp = minBlur, showRim = showRim, chromeCoat = coat, pinnedRefraction = fullOptics)
+        pinned != null -> kyantGlass(pinned, palette, shape, role, minimumBlurDp = minBlur, showRim = showRim, chromeCoat = coat, pinnedRefraction = refractive)
         LocalGlassOverlay.current -> null
         // Keep the existing chrome-only optics exception on scrolling measurement routes.
-        LocalGlassChromeUnderlap.current && chrome != null ->
-            kyantGlass(chrome, palette, shape, role, minimumBlurDp = minBlur, showRim = showRim, chromeCoat = coat)
+        underlap && chrome != null ->
+            kyantGlass(chrome, palette, shape, role, minimumBlurDp = minBlur, showRim = showRim, chromeCoat = coat,
+                pinnedRefraction = refractive)
         else -> kyantGlassOrNull(palette, shape, role, minimumBlurDp = minBlur, showRim = showRim, chromeCoat = coat)
     } else null
     if (optical != null) return optical
