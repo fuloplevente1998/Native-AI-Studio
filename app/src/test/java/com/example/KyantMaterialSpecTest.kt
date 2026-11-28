@@ -86,6 +86,28 @@ class KyantMaterialSpecTest {
         assertTrue(amber.red > amber.blue)
     }
 
+    @Test fun refractiveChromeRevealsMoreCapturedDetailWithoutLosingForegroundContrast() {
+        for (seed in LiquidGlassPalettes.all) for (step in 0..100) {
+            val p = seed.withGlassClarity(step)
+            val shade = com.example.ui.theme.refractiveChromeShadeAlpha(step)
+            val blur = com.example.ui.theme.refractiveChromeMinimumBlurDp(step)
+            assertTrue(shade in .559f.. .721f)
+            assertTrue(blur in 5f..12f)
+            assertTrue(shade < com.example.ui.theme.fixedGlassChromeShadeAlpha(step))
+            assertTrue(blur < com.example.ui.theme.fixedGlassChromeMinimumBlurDp(step))
+            for (soften in listOf(1f, .88f)) {
+                val coat = liquidChromeTint(p).copy(alpha = shade * soften)
+                // The input to the coat is already capped by the Kyant color transform and tint.
+                val bright = coat.compositeOver(GlassOptics.lensWorstCase)
+                assertTrue(bright.luminance() <= GlassOptics.SURFACE_LUMA_MAX + .001f)
+                assertTrue(NativeThemeTokens.contrast(p.textPrimary, bright) >= 4.5f)
+                assertTrue(NativeThemeTokens.contrast(p.textSecondary, bright) >= 4.5f)
+            }
+        }
+        assertTrue(com.example.ui.theme.refractiveChromeShadeAlpha(0) >
+            com.example.ui.theme.refractiveChromeShadeAlpha(100))
+    }
+
     @Test fun globalHeaderPaintDoesNotDependOnNavigationRoute() {
         // Device feedback: all nine navigation buttons previously triggered a full-header
         // 24% tint pulse. Keep the static feather and optical material, but never key its
