@@ -116,6 +116,48 @@ class LiquidGlassNav373Test {
         compose.onAllNodesWithTag("glass_selection_pill").assertCountEquals(0)
     }
 
+    @Test fun theSameDropTravelsBothWaysBetweenNavigationRows() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        Settings.Global.putFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        var tab by mutableStateOf(MainTab.HOME)
+        var screen by mutableStateOf(SubScreen.NONE)
+        compose.setContent { TrainPilotTheme(palette = TrainPilotPalettes.getById(35)) {
+            Box(Modifier.width(420.dp)) {
+                TrainPilotGlobalTopHeaderAndNav(tab, screen, AppLanguage.HU, 35,
+                    TrainPilotStrings.forLanguage(AppLanguage.HU),
+                    { tab = it; screen = SubScreen.NONE }, { _, _ -> }, {}, {},
+                    { screen = SubScreen.SETTINGS_MAIN })
+            }
+        } }
+        fun bounds(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true)
+            .fetchSemanticsNode().boundsInRoot
+        compose.waitForIdle()
+        val home = bounds("top_nav_home")
+        val settings = bounds("top_bar_settings_button")
+        assertTrue(settings.center.y < home.center.y)
+        fun travel(from: Float, to: Float, tag: String) {
+            compose.mainClock.autoAdvance = false
+            try {
+                compose.onNodeWithTag(tag).performClick()
+                var intermediate = false
+                repeat(24) {
+                    compose.mainClock.advanceTimeByFrame()
+                    compose.onAllNodesWithTag("glass_selection_pill", useUnmergedTree = true).assertCountEquals(1)
+                    val y = bounds("glass_selection_pill").center.y
+                    if (y > minOf(from, to) + 1f && y < maxOf(from, to) - 1f) intermediate = true
+                }
+                assertTrue("The drop must pass between the two rows", intermediate)
+            } finally { compose.mainClock.autoAdvance = true }
+            compose.waitForIdle()
+            assertEquals(to, bounds("glass_selection_pill").center.y, 2f)
+            compose.onNodeWithTag(tag).assertIsSelected()
+        }
+        travel(home.center.y, settings.center.y, "top_bar_settings_button")
+        compose.onNodeWithTag("top_nav_home").assertIsNotSelected()
+        travel(settings.center.y, home.center.y, "top_nav_home")
+        compose.onNodeWithTag("top_bar_settings_button").assertIsNotSelected()
+    }
+
     @Test fun allNineNavigationButtonsKeepSharedHeaderGeometryAndRouteActions() {
         var tab by mutableStateOf(MainTab.HOME)
         var screen by mutableStateOf(SubScreen.NONE)
