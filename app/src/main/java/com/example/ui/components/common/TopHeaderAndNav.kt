@@ -428,7 +428,7 @@ internal fun TopNavPillItem(
     val source = remember { MutableInteractionSource() }
     val ownGlass = !hosted && (selected || (compact && !sharedGlassRow))
     val observeDrag = if (hosted && selected && rememberGlassMotionEnabled()) pillTrack?.drag?.observe() ?: Modifier else Modifier
-    val selectedModifier = if (glass) observeDrag.trainPilotPressIndication(itemShape, source)
+    val selectedModifier = if (glass) observeDrag.trainPilotPressIndication(itemShape, source, domeLens = hosted)
         .selectable(selected, interactionSource = source,
             indication = null, role = Role.Tab, onClick = onClick)
         .then(if (ownGlass) Modifier.glassHeaderControl(palette, itemShape,
