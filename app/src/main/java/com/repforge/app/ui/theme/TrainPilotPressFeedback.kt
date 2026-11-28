@@ -139,11 +139,11 @@ private fun controlFeedbackAlpha(source: MutableInteractionSource, enabled: Bool
 @Composable
 internal fun Modifier.trainPilotPressIndication(
     shape: Shape, source: MutableInteractionSource, enabled: Boolean = true, stretchOnDrag: Boolean = false,
-    trackDrag: Boolean = false
+    trackDrag: Boolean = false, domeLens: Boolean = false
 ): Modifier {
     val alpha = controlFeedbackAlpha(source, enabled)
     val tint = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
-    val visual = if (trackDrag) glassTouchBubble(source, enabled, shape, trackDrag = true)
+    val visual = if (trackDrag || domeLens) glassTouchBubble(source, enabled, shape, trackDrag = trackDrag, domeLens = domeLens)
         else glassPressMotion(source, enabled, shape, stretchOnDrag)
     return visual.clip(shape).drawWithContent { drawContent(); if (alpha > 0f) drawRect(tint) }
 }
