@@ -126,6 +126,7 @@ fun ProgressTabScreen(
                 onSelect = { onSelectMainSection(sections[it].first) },
                 tag = "progress_section_track",
                 sharedTrack = sectionTrack,
+                domeLens = true,
                 itemTag = { "progress_section_tab_${sections[it].first}" },
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = com.example.ui.theme.MainTabContentGap, bottom = 2.dp)
             ) { index, label, selected ->
