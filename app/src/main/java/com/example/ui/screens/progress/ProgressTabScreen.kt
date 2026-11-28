@@ -18,6 +18,8 @@ import com.example.ui.components.rememberPageLayout
 import androidx.compose.runtime.key
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.example.ui.components.trainPilotChartSelection
+import com.example.ui.components.GlassPillTrack
+import com.example.ui.components.GlassPillTrackMotion
 
 import com.repforge.app.ui.theme.TrainPilotCardSpacing
 
@@ -104,6 +106,11 @@ fun ProgressTabScreen(
     val blockIds = remember(layoutBlocks) { layoutBlocks.map { it.id } }
     val layout = rememberPageLayout("progress", blockIds)
     val overviewListState = rememberLazyListState()
+    // Keep the outer selector's spring above the disposable page/header content.
+    val sectionTrack = if (palette.isLiquidGlass) remember { GlassPillTrack() } else null
+    if (sectionTrack != null && layout.draft == null) {
+        GlassPillTrackMotion(sectionTrack, sections.indexOfFirst { it.first == activeSection })
+    }
     PageLayoutFrame(layout, uiState.language, layoutBlocks, overviewListState, 3.dp) {
     GlassScrollChrome(
         modifier = Modifier.fillMaxSize().trainPilotPageBackdrop(palette).testTag("progress_tab_screen"),
@@ -118,6 +125,7 @@ fun ProgressTabScreen(
                 selectedIndex = sections.indexOfFirst { it.first == activeSection },
                 onSelect = { onSelectMainSection(sections[it].first) },
                 tag = "progress_section_track",
+                sharedTrack = sectionTrack,
                 itemTag = { "progress_section_tab_${sections[it].first}" },
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = com.example.ui.theme.MainTabContentGap, bottom = 2.dp)
             ) { index, label, selected ->
