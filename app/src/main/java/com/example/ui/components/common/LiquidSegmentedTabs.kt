@@ -38,6 +38,7 @@ internal fun LiquidSegmentedTabs(
     enabled: Boolean = true,
     // A shared track's host must call GlassPillTrackMotion above the disposable header.
     sharedTrack: GlassPillTrack? = null,
+    domeLens: Boolean = false,
     label: @Composable RowScope.(Int, String, Boolean) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -61,7 +62,7 @@ internal fun LiquidSegmentedTabs(
                 val itemWidth = if (scrollable) Modifier.widthIn(min = 76.dp) else Modifier.weight(weights[index])
                 Box(itemWidth.fillMaxHeight().heightIn(min = 48.dp)
                     .glassPillSlot(track, index).clip(shape).then(drag)
-                    .trainPilotPressIndication(shape, source)
+                    .trainPilotPressIndication(shape, source, enabled, domeLens = domeLens)
                     .selectable(selected, enabled = enabled, interactionSource = source, indication = null,
                         role = Role.Tab, onClick = { onSelect(index) }).testTag(itemTag(index)),
                     contentAlignment = Alignment.Center) {
