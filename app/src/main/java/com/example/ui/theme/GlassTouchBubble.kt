@@ -8,6 +8,10 @@ import androidx.compose.foundation.interaction.Interaction
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.platform.LocalView
+import android.os.Build
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,7 +76,8 @@ internal object GlassTouchBubble {
  * the accessible touch target are unchanged. Draw/layer-phase only while the finger moves.
  */
 @Composable
-internal fun Modifier.glassTouchBubble(source: MutableInteractionSource, enabled: Boolean, shape: Shape?, trackDrag: Boolean = false): Modifier {
+internal fun Modifier.glassTouchBubble(source: MutableInteractionSource, enabled: Boolean, shape: Shape?, trackDrag: Boolean = false,
+    domeLens: Boolean = false): Modifier {
     val palette = LocalTrainPilotPalette.current
     if (!GlassTouchBubble.enabled(palette.isLiquidGlass, enabled)) return this
     val motion = rememberGlassMotionEnabled() && !LocalGlassPowerSave.current
@@ -81,7 +86,18 @@ internal fun Modifier.glassTouchBubble(source: MutableInteractionSource, enabled
     val localPointer = remember(source) { mutableStateOf(Offset.Unspecified) }
     val held = remember(source) { mutableStateOf<Interaction?>(null) }
     val progress = remember(source) { Animatable(0f) }
-    LaunchedEffect(source, motion, trackDrag) {
+    val view = LocalView.current
+    val owner = if (glassDomeLensAllowed(domeLens, LocalGlassOpticsEnabled.current,
+            LocalGlassPowerSave.current, motion, LocalGlassOverlay.current,
+            Build.VERSION.SDK_INT >= 33, view.isHardwareAccelerated)) remember(view) { glassDomeOwner(view) } else null
+    val token = remember(source) { Any() }
+    DisposableEffect(owner, token) {
+        onDispose { owner?.release(token) }
+    }
+    val domeActive = remember(owner, token, progress) {
+        derivedStateOf { owner?.current === token && progress.value > .001f }
+    }
+    LaunchedEffect(source, motion, trackDrag, owner) {
         progress.snapTo(0f)
         held.value = null
         var animation: Job? = null
@@ -91,6 +107,7 @@ internal fun Modifier.glassTouchBubble(source: MutableInteractionSource, enabled
                     held.value = interaction
                     touch.value = GlassTouchBubble.pressPoint(interaction.pressPosition, localPointer.value)
                     animation?.cancel()
+                    owner?.claim(token)
                     animation = launch {
                         progress.snapTo(0f)
                         if (motion) progress.animateTo(1f, tween(75)) else progress.snapTo(1f)
@@ -111,6 +128,7 @@ internal fun Modifier.glassTouchBubble(source: MutableInteractionSource, enabled
                             delay(80L)
                             progress.snapTo(0f)
                         }
+                        owner?.release(token)
                     }
                 }
                 is PressInteraction.Cancel -> if (held.value == interaction.press) {
@@ -119,6 +137,7 @@ internal fun Modifier.glassTouchBubble(source: MutableInteractionSource, enabled
                     animation = launch {
                         if (motion) progress.animateTo(0f, spring(dampingRatio = GlassTouchBubble.DAMPING,
                             stiffness = GlassTouchBubble.STIFFNESS)) else progress.snapTo(0f)
+                        owner?.release(token)
                     }
                 }
                 // Only native adjustable controls opt in. A scroll drag that cancels a
@@ -183,5 +202,5 @@ internal fun Modifier.glassTouchBubble(source: MutableInteractionSource, enabled
             }
             if (path == null) bubble() else clipPath(path) { bubble() }
         }
-    }
+    }.then(if (domeActive.value) Modifier.glassPressedDome(view, shape, { touch.value }, { progress.value }) else Modifier)
 }
