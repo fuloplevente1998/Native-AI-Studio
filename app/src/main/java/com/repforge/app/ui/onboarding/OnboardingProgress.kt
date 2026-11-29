@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.model.AppLanguage
 import com.example.ui.components.TrainPilotFitText
 import com.example.ui.theme.*
@@ -44,7 +45,7 @@ internal fun OnboardingProgress(language: AppLanguage, stage: Int, profileSkippe
                         Text(if (complete) "✓" else if (skipped) "–" else "${index + 1}",
                             color = foreground, fontWeight = FontWeight.Bold)
                         TrainPilotFitText(label, style = MaterialTheme.typography.labelSmall,
-                            color = foreground, textAlign = TextAlign.Center)
+                            color = foreground, textAlign = TextAlign.Center, minSize = 9.sp)
                     }
                 }
             }
