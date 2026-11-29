@@ -24,6 +24,8 @@ import com.example.ui.screens.*
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.viewmodel.TrainPilotViewModel
 import com.example.ui.viewmodel.updatePrivacyChoice
+import com.example.ui.viewmodel.showBannerMessage
+import com.example.ui.viewmodel.refreshAfterCloudSync
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.repforge.app.HealthBackgroundJob
@@ -128,6 +130,9 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
                         Text(label("Utolsó lépés – válaszd ki, mit szeretnél használni.",
                             "Final step – choose what to use.", "Letzter Schritt – wähle, was du nutzen möchtest.",
                             "Ultimul pas – alege ce vrei să folosești."), color = palette.textSecondary)
+                        state.statusBannerMessage?.takeIf { it.isNotBlank() }?.let {
+                            Text(it, color = palette.textSecondary, modifier = Modifier.testTag("onboarding_permission_feedback"))
+                        }
                     }
                 },
                 onboardingExtras = {
