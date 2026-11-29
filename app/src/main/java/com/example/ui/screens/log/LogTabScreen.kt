@@ -26,6 +26,7 @@ import com.repforge.app.ui.theme.trainPilotBorder
 import com.repforge.app.ui.theme.trainPilotFrame
 
 import com.example.model.localWorkoutDate
+import com.example.model.localWorkoutDateTimeLabel
 
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -625,7 +626,7 @@ internal fun LogWorkoutCard(
                 verticalArrangement = Arrangement.spacedBy(1.dp)
             ) {
                 val lang = com.example.localization.LocalTrainPilotStrings.current.language
-                Text(entry.dateLabelHu,
+                Text(entry.localWorkoutDateTimeLabel(),
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)

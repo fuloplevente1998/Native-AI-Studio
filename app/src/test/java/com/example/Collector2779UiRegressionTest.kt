@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import com.example.model.AppLanguage
 import com.example.model.CalendarDayEvent
 import com.example.model.CalendarEventStatus
+import com.example.model.LoggedWorkoutEntry
 import com.example.model.ProgramDayModel
 import com.example.model.TrainingProgramModel
 import com.example.ui.screens.WorkoutTabScreen
@@ -23,6 +24,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.LocalDate
 import java.time.ZonedDateTime
+import java.util.TimeZone
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w393dp-h852dp-xxhdpi")
@@ -132,6 +134,26 @@ class Collector2779UiRegressionTest {
         compose.onNodeWithTag("log_card_now").assertExists()
         compose.onNodeWithTag("log_card_old").assertExists()
         compose.onNodeWithTag("log_calendar_sheet").assertDoesNotExist()
+    }
+
+    @Test fun journalRowsShowLocalStartTimeAcrossWinterSummerAndLegacy() {
+        val previousZone = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Budapest"))
+        try {
+            val rows = listOf(
+                LoggedWorkoutEntry("winter", "2026-11-29 19:40", "Téli edzés", savedStartIso = "2026-11-29T19:40:00Z"),
+                LoggedWorkoutEntry("summer", "2026-07-11 23:30", "Nyári edzés", savedStartIso = "2026-07-11T23:30:00Z"),
+                LoggedWorkoutEntry("legacy", "2026-01-12 08:15", "Korábbi edzés")
+            )
+            compose.setContent { TrainPilotTheme {
+                com.example.ui.screens.LogTabScreen(TrainPilotUiState(loggedWorkouts = rows),
+                    com.example.localization.TrainPilotStrings.forLanguage(AppLanguage.HU), {}, {}, {}, {}, {})
+            } }
+            compose.onNodeWithText("2026-11-29 20:40").assertExists()
+            compose.onNodeWithText("2026-07-12 01:30").assertExists()
+            compose.onNodeWithText("2026-01-12 08:15").assertExists()
+            compose.onNodeWithText("2026-11-29 19:40").assertDoesNotExist()
+        } finally { TimeZone.setDefault(previousZone) }
     }
 
     @Test fun journalSearchAndDateRemainFixedAndRowsOpenTheirOwnDetails() {
