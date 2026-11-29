@@ -75,6 +75,11 @@ class NativeFirstLaunchGateRegressionTest {
         awaitTag("profile_height_box")
         compose.onNodeWithTag("onboarding_edit_profile").assertDoesNotExist()
         compose.onNodeWithTag("onboarding_step_3_active").assertExists()
+        compose.waitUntil(30_000) {
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onAllNodes(hasTestTag("onboarding_skip") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag("onboarding_skip").assertIsDisplayed().performClick()
         awaitTag("first_run_permissions")
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
