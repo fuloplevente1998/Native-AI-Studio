@@ -1,4 +1,5 @@
 name: TrainPilot Native Android Regression Tests
+# PR 451: run the full main gate after the approved squash integration.
 
 on:
   # Main pushes run the full gate before an automatically signed release pair.
