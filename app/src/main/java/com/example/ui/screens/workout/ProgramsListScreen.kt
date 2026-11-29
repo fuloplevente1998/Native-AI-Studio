@@ -2,7 +2,7 @@ package com.example.ui.screens
 
 import com.example.ui.components.TrainPilotListDivider
 import com.example.ui.components.trainPilotListPanel
-import com.example.ui.theme.glassHeaderMaterial
+import com.example.ui.theme.referenceListChrome
 import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.glassStateTile
 import androidx.compose.foundation.background
@@ -596,11 +596,10 @@ fun ProgramsListScreen(
             modifier = Modifier.weight(1f).fillMaxWidth().clip(listTopShape),
             rootInset = 0.dp,
             localWindow = true,
-            enabled = false,
             panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp)) else Modifier.trainPilotListPanel(),
             top = {
                 Column(
-                    Modifier.fillMaxWidth().paletteGradientChrome(palette, listTopShape)
+                    Modifier.fillMaxWidth().referenceListChrome(palette, listTopShape)
                 ) {
                     Text(
                         text = if (state.programsTabCustomOnly) trW(state.language, "Saját készítésű és generált tervek", "Custom and generated plans", "Eigene und generierte Pläne", "Planuri proprii și generate") else strings.moreProgramsTitle,
@@ -619,7 +618,7 @@ fun ProgramsListScreen(
             },
             bottom = {
         Column(Modifier.fillMaxWidth().padding(top = if (palette.isLiquidGlass) 2.dp else 4.dp)
-            .paletteGradientChrome(palette, RoundedCornerShape(18.dp))
+            .referenceListChrome(palette, RoundedCornerShape(18.dp))
             .then(if (palette.isLiquidGlass) Modifier else Modifier
                 .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(18.dp))
                 .background(palette.surface, RoundedCornerShape(18.dp)))
