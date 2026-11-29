@@ -1,6 +1,6 @@
 package com.example.ui.components
 
-import com.example.ui.theme.glassHeaderMaterial
+import com.example.ui.theme.paletteGradientChrome
 
 import com.example.ui.theme.trainPilotGlassRim
 
@@ -149,11 +149,12 @@ internal fun StudioHealthMetricsBrowser(
         modifier = modifier.fillMaxWidth(),
         rootInset = 0.dp,
         localWindow = true,
+        enabled = false,
         top = {
             val shape = RoundedCornerShape(18.dp)
             Surface(shape = shape,
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surface,
-                modifier = Modifier.fillMaxWidth().glassHeaderMaterial(palette, shape)
+                modifier = Modifier.fillMaxWidth().paletteGradientChrome(palette, shape)
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)) {
                 Column(Modifier.fillMaxWidth().padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     pinnedHeader?.invoke()
@@ -192,11 +193,11 @@ internal fun StudioHealthMetricsBrowser(
     ) { scrollModifier, topInset, bottomInset ->
         LazyColumn(
             state = listState,
-            modifier = scrollModifier.trainPilotListPanel()
+            modifier = scrollModifier.then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp)) else Modifier.trainPilotListPanel())
                 .testTag("health_journal_sheet_scroll"),
             contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 2.dp + topInset, bottom = 2.dp + bottomInset)
         ) {
-            itemsIndexed(days, key = { _, (date, _) -> date.toString() }) { index, (date, snapshot) ->
+            itemsIndexed(days, key = { _, (date, _) -> date.toString() }, contentType = { _, _ -> "health_day" }) { index, (date, snapshot) ->
                 if (index > 0) {
                     TrainPilotListDivider()
                 }
@@ -230,7 +231,7 @@ internal fun StudioHealthMetricsBrowser(
                     val minutes = value.number.toInt()
                     if (minutes >= 60) "${minutes / 60} ${label("ó", "h", "Std.", "h")} ${minutes % 60} ${label("p", "m", "Min.", "m")}" else "$minutes min"
                 }
-                val available = metrics.filter { it.isAvailable }
+                val available = remember(metrics) { metrics.filter { it.isAvailable } }
                 Surface(color = Color.Transparent, modifier = Modifier.fillMaxWidth().trainPilotAnimatedExpansion()) {
                     Column {
                         val headerShape = RoundedCornerShape(12.dp)
