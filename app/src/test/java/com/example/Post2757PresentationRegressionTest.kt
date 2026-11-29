@@ -77,6 +77,7 @@ class Post2757PresentationRegressionTest {
         compose.onNodeWithText("Első gyakorlat").assertDoesNotExist()
         compose.onNodeWithText("Plank").assertExists()
         val last = moreTimed.last()
+        compose.onNodeWithTag("exercise_library_scroll").performScrollToKey(last.id)
         compose.onNodeWithTag("exercise_library_start_now_${last.id}")
             .performScrollTo().assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals(last, started) }

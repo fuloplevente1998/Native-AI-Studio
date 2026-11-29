@@ -1,6 +1,7 @@
 package com.example.ui.components
 
-import com.example.ui.theme.glassTintedTile
+import com.example.ui.theme.paletteGradientChrome
+import androidx.compose.ui.graphics.Color
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.GlassMaterialRole
@@ -77,10 +78,10 @@ internal fun StudioRestTimerDock(
         // COMPACT FLAT STICKY REST TIMER BAR
         Surface(
             shape = RoundedCornerShape(14.dp),
-            color = palette.glassTintedTile(palette.surfaceCard),
+            color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard,
             modifier = Modifier
                 .fillMaxWidth()
-                .trainPilotGlassRim(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Performance)
+                .paletteGradientChrome(palette, RoundedCornerShape(14.dp), inset = true)
                 .trainPilotBorder(
                     width = 1.dp,
                     color = if (uiState.restTimerRunning) palette.primary else palette.cardBorder,
@@ -101,10 +102,10 @@ internal fun StudioRestTimerDock(
         // LARGE EXPANDED STICKY REST TIMER CARD (shown when scrolled down or expanded)
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = palette.glassTintedTile(palette.surfaceCard),
+            color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard,
             modifier = Modifier
                 .fillMaxWidth()
-                .trainPilotGlassRim(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Performance)
+                .paletteGradientChrome(palette, RoundedCornerShape(16.dp), inset = true)
                 .trainPilotBorder(0.5.dp, palette.primary.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
                 .testTag("sticky_rest_timer_large")
         ) {

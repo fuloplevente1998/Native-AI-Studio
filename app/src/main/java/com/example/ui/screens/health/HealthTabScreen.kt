@@ -790,7 +790,8 @@ fun HealthTabScreen(
             routeKey = healthSectionSheet,
             onDismiss = closeSheet,
             testTag = "health_${healthSectionSheet}_sheet",
-            fillHeight = journal
+            fillHeight = journal,
+            cacheFrozenScene = journal
         ) {
             healthSectionState.SaveableStateProvider(healthSectionSheet) {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {

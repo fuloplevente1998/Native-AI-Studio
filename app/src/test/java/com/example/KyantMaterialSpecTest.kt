@@ -179,4 +179,21 @@ class KyantMaterialSpecTest {
             }
         }
     }
+
+    @Test fun pinnedChromeUsesMultiplePaletteTonesUnderContrastCeiling() {
+        for (seed in LiquidGlassPalettes.all) for (step in 0..100 step 10) {
+            val p = seed.withGlassClarity(step)
+            for (inset in listOf(false, true)) {
+                val stops = com.example.ui.theme.paletteChromeStops(p, inset)
+                assertEquals(3, stops.size)
+                assertTrue(stops.distinct().size > 1)
+                for (color in stops) {
+                    assertEquals(1f, color.alpha, .001f)
+                    assertTrue(color.luminance() <= GlassOptics.SURFACE_LUMA_MAX)
+                    assertTrue(NativeThemeTokens.contrast(p.textPrimary, color) >= 4.5f)
+                    assertTrue(NativeThemeTokens.contrast(p.textSecondary, color) >= 4.5f)
+                }
+            }
+        }
+    }
 }

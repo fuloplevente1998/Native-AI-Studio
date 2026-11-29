@@ -9,7 +9,7 @@ import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import com.example.ui.theme.trainPilotScreenBackdrop
 import com.example.ui.theme.GlassScrollChrome
 import com.example.ui.theme.LocalGlassChromeUnderlap
-import com.example.ui.theme.glassHeaderMaterial
+import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.glassTile
 
 import com.example.ui.theme.glassCardFill
@@ -277,8 +277,7 @@ fun ActiveBilateralWorkoutScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .activeWorkoutDockFrame(palette.background, palette.primary, 18.dp, glass = palette.isLiquidGlass)
-                .then(if (liveChrome) Modifier.glassHeaderMaterial(palette, RoundedCornerShape(18.dp))
-                    else Modifier.trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp)))
+                .paletteGradientChrome(palette, RoundedCornerShape(18.dp))
         ) {
             Column(
                 modifier = Modifier
