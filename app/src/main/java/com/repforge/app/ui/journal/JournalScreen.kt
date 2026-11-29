@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
@@ -119,7 +120,7 @@ private fun JournalSummaryCard(row: JournalWorkoutSummary, text: Resources, loca
     val colors = LocalTrainPilotColors.current
     TrainPilotSurfaceCard(Modifier.fillMaxWidth().testTag("journal_workout_${row.id}"), onClick = onOpen) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            TrainPilotIconBadge(Icons.Default.History)
+            TrainPilotIconBadge(if (row.originDevice == "external") Icons.Default.FileDownload else Icons.Default.History)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (row.originDevice == "external") Text(externalJournalTitle(locale.language), color = colors.text, style = MaterialTheme.typography.titleMedium)
                 else {

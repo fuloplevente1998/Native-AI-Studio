@@ -54,6 +54,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.PhotoLibrary
@@ -595,6 +596,9 @@ internal fun LogWorkoutCard(
 ) {
     val palette = LocalTrainPilotPalette.current
     val shape = RoundedCornerShape(16.dp)
+    val external = entry.originDevice == "external"
+    val iconTint = if (!external && entry.isOutdoorRun) palette.success else palette.primary
+    val lang = com.example.localization.LocalTrainPilotStrings.current.language
     Surface(
         shape = shape,
         color = Color.Transparent,
@@ -609,15 +613,17 @@ internal fun LogWorkoutCard(
         ) {
             Box(
                 modifier = Modifier.size(36.dp).clip(CircleShape)
-                    .background(if (entry.isOutdoorRun) palette.success.copy(alpha = 0.16f)
-                        else palette.primary.copy(alpha = 0.16f)),
+                    .background(iconTint.copy(alpha = 0.16f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = if (entry.isOutdoorRun) Icons.AutoMirrored.Filled.DirectionsRun
-                        else Icons.Default.FitnessCenter,
-                    contentDescription = null,
-                    tint = if (entry.isOutdoorRun) palette.success else palette.primary,
+                    imageVector = when {
+                        external -> Icons.Default.FileDownload
+                        entry.isOutdoorRun -> Icons.AutoMirrored.Filled.DirectionsRun
+                        else -> Icons.Default.FitnessCenter
+                    },
+                    contentDescription = if (external) trL(lang, "Importált edzés", "Imported workout", "Importiertes Training", "Antrenament importat") else null,
+                    tint = iconTint,
                     modifier = Modifier.size(18.dp)
                 )
             }

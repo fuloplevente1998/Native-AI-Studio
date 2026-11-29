@@ -1,3 +1,12 @@
+# Átadás — 2827 kontrasztos témák és importikon (#466/#467, 2026-11-29)
+
+- Gyűjtőág: `fix/2827-contrast-import-icon`; alap: `2d8d9153b424a4cdec0d8faccdb7b912df5cc886`, 1.5.10, 282700/282702. Utolsó stabil signed run 46308501548, 2. kísérlet 1417/0/0/0. A felhasználó általánosan elfogadta a korábbi Liquid, teljesítmény és aktív edzés javításokat; Matcher #452 merge nélkül lezárva, ág megőrizve. #468 Claude külön fejlesztés, nem része ennek a csomagnak.
+- #466: mind a nyolc 9–16 palettán közel fekete oldal, telítettebb világosabb kártya és elkülönülő sötétebb belső panel; olvasható palettakeret. #11/#14/#15 akcentus enyhén világosabb, a többi akcentus, nevek, ID-k, mentési kulcsok, közös kijelölés/állapotszín-logika és minden más paletta megmarad. Nincs új shader, glow, plusz keretvastagság, layout vagy Wear protokoll. A meglévő telefonos palettaátvitel és Wear forWatch() kontrasztőr változatlan. Az előző 3 pontos színfixture aktualizálva mind a 8 palettára, külön oldalkártya/belső kontraszt és keret/secondary ellenőrzéssel; meglévő teljes szöveg/állapotszín/selection tesztek megmaradnak.
+- #467: a mentett originDevice == external az elsődleges ikonfeltétel: FileDownload a Studio Napló kártyán és a natív JournalScreen listán; lokalizált általános import contentDescription a Studio kártyán. A tényleges belső súlyzó/futás/history ikon, méret, cím, forrásfül, adat, útvonal és műveletek változatlanok. A részletben nincs hibás súlyzó ikon. A forrás neve továbbra is csak a Forrás fülön.
+- A konkrét hex értékek és az általános importikon a jóváhagyott irány alapján választott javaslatok. Forrásszintű audit és számolt sRGB kontraszt; teljes CI és fizikai 8 paletta, Wear, normál/Liquid napló, minden képernyő vizuális ellenőrzése hátravan. Nem állítunk mért készülékes kontrasztot vagy teljesítményt. Nincs main merge, verzióemelés, aláírt build. 
+
+---
+
 # Átadás — 2826 készülékes javítások gyűjtő (2026-11-29)
 
 - Gyűjtőág: `fix/2826-feedback-collector`; alap: `05003b5812e47b27e11448ecf72b6b2e8a12a0cd` (telefon 282600, Wear 282602, 1.5.9).
