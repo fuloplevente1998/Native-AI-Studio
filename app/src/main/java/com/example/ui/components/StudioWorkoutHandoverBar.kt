@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import com.example.ui.theme.glassTintedTile
 import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.matcherCrystalRim
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.LocalGlassChromeUnderlap
 import com.example.ui.theme.glassHeaderMaterial
@@ -105,6 +106,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
         border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.stroke(0.75.dp, palette.cardBorder)),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
             .paletteGradientChrome(palette, RoundedCornerShape(14.dp))
+             .matcherCrystalRim(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Performance, explicitMeasurement = true)
             .testTag("workout_sticky_handover")) {
         Column(Modifier.padding(horizontal = 10.dp, vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (state.isWorkoutSessionActive) {
