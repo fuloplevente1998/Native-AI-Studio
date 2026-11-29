@@ -81,7 +81,6 @@ fun PermissionsScreen(
             else SubScreenTopBar(title = strings.permissionsTitle, onBack = onBack,
                 onOpenSettings = onOpenSettings)
         }
-        if (onboardingExtras != null) item(key = "onboarding-extras") { onboardingExtras() }
         item(key = "health-connect") {
             PermissionSettingsGroup("Health Connect") {
                 PermissionToggleRow(
@@ -187,6 +186,7 @@ fun PermissionsScreen(
                     else tr(uiState.language, "Kikapcsolva", "Off", "Aus", "Oprit")) { onManagePermission("central") }
             }
         }
+        if (onboardingExtras != null) item(key = "onboarding-extras") { onboardingExtras() }
         if (onboardingFooter != null) item(key = "onboarding-footer") { onboardingFooter() }
     }
 }
