@@ -90,10 +90,11 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).testTag("first_run_permissions")) {
             PermissionsScreen(
                 uiState = state.copy(language = language,
-                    permissionHealthConnectEnabled = choicesReady && state.permissionHealthConnectEnabled,
-                    permissionSamsungHealthEnabled = choicesReady && state.permissionSamsungHealthEnabled,
-                    permissionGpsEnabled = choicesReady && state.permissionGpsEnabled,
-                    permissionNotificationsEnabled = choicesReady && state.permissionNotificationsEnabled), strings = strings,
+                    permissionAccess = state.permissionAccess.copy(
+                        healthConnectEnabled = choicesReady && state.permissionHealthConnectEnabled,
+                        samsungHealthEnabled = choicesReady && state.permissionSamsungHealthEnabled,
+                        gpsEnabled = choicesReady && state.permissionGpsEnabled,
+                        notificationsEnabled = choicesReady && state.permissionNotificationsEnabled)), strings = strings,
                 onBack = {}, onOpenSettings = {},
                 onTogglePermission = { key, enabled -> if (choicesReady) requestPlatform("${key}_${if (enabled) "on" else "off"}") },
                 onManagePermission = { if (choicesReady) requestPlatform(it) },
