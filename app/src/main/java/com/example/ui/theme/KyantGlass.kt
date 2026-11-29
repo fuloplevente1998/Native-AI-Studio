@@ -113,36 +113,32 @@ internal fun Modifier.kyantGlass(
     val clarity = palette.glassClarity
     val scale = if (scene.samplesContent) spec.colorScale else spec.sceneScale
     val fullOptics = LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current
-    // Experimental optics: independently tuned curved glass within the existing Kyant pass.
-    // No new capture, blur pass, timer or layer; never strengthen measurement or overlay optics.
-    val crystal = glassCrystalProfile(role, clarity, fullOptics && palette.isLiquidGlass &&
-        !LocalGlassOverlay.current && LocalView.current.isHardwareAccelerated && Build.VERSION.SDK_INT >= 33)
-    val effects = remember(spec, density, shape, clarity, scale, minimumBlurDp, showRim, pinnedRefraction, fullOptics, crystal) {
+    val effects = remember(spec, density, shape, clarity, scale, minimumBlurDp, showRim, pinnedRefraction, fullOptics) {
         val filter = ColorMatrixColorFilter(ColorMatrix(glassVibrancyMatrix(spec.saturation, scale)))
         val blurPx = with(density) { maxOf(spec.blurDp, minimumBlurDp).dp.toPx() }
         val t = clarity.coerceIn(0, 100) / 100f
         val h = if (fullOptics) spec.lensHeightDp else spec.lensHeightDp * (6f + 18f * t) / (7f + 19f * t)
         val a = if (fullOptics) spec.lensAmountDp else spec.lensAmountDp * (10f + 38f * t) / (12f + 42f * t)
-        val height = with(density) { (if (pinnedRefraction) maxOf(14f, h * 1.25f) else h).times(crystal.heightScale).dp.toPx() }
-        val amount = with(density) { (if (pinnedRefraction) maxOf(22f, a * 1.45f) else a).times(crystal.amountScale).dp.toPx() }
+        val height = with(density) { (if (pinnedRefraction) maxOf(14f, h * 1.25f) else h).dp.toPx() }
+        val amount = with(density) { (if (pinnedRefraction) maxOf(22f, a * 1.45f) else a).dp.toPx() }
         val block: com.kyant.backdrop.BackdropEffectScope.() -> Unit = {
             colorFilter(filter)
             blur(blurPx)
             if ((showRim || pinnedRefraction) && Build.VERSION.SDK_INT >= 33 && spec.usesLens && this.shape is CornerBasedShape && size.minDimension > 1f) {
                 lens(height.coerceAtMost(size.minDimension / 2f), amount,
                     depthEffect = pinnedRefraction || role == GlassMaterialRole.Button || role == GlassMaterialRole.Selection || clarity > 50,
-                    chromaticAberration = clarity > 60 || crystal.dispersion)
+                    chromaticAberration = clarity > 60)
             }
         }
         block
     }
     val interactiveSurface = pressSource != null
     val prism = glassPrismaticRimRole(role) && LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current
-    val highlight = remember(spec, interactiveSurface, prism, showRim, crystal) {
+    val highlight = remember(spec, interactiveSurface, prism, showRim) {
         val value = Highlight(
-            width = (if (prism) (1.05f + 1.65f * spec.highlightAlpha) * crystal.rimScale else 0.5f + 0.8f * spec.highlightAlpha).dp,
-            alpha = if (prism) (spec.highlightAlpha * 1.20f * crystal.rimAlphaScale).coerceAtMost(1f) else spec.highlightAlpha,
-            style = if (interactiveSurface || prism) HighlightStyle.Default(angle = crystal.angle, falloff = crystal.falloff) else HighlightStyle.Default)
+            width = (if (prism) 1.05f + 1.65f * spec.highlightAlpha else 0.5f + 0.8f * spec.highlightAlpha).dp,
+            alpha = if (prism) (spec.highlightAlpha * 1.20f).coerceAtMost(1f) else spec.highlightAlpha,
+            style = if (interactiveSurface || prism) HighlightStyle.Default(angle = 34f, falloff = 1.15f) else HighlightStyle.Default)
         val provider: () -> Highlight? = { value.takeIf { showRim } }
         provider
     }
@@ -200,35 +196,4 @@ internal fun rememberKyantHeaderScene(scene: LayerBackdrop, content: LayerBackdr
 internal fun rememberKyantScene(backdrop: Backdrop, samplesContent: Boolean = false): KyantScene {
     val view = LocalView.current
     return remember(backdrop, view, samplesContent) { KyantScene(backdrop, view, samplesContent) }
-}
-
-/** Bounded, original tuning inspired by Matcher's meniscus / directional optical appearance.
- * Only the sparse live controls are eligible. At 0% clarity and every fallback the
- * established Kyant values are exactly preserved; palette luminance scaling is unchanged.
- */
-internal data class GlassCrystalProfile(
-    val heightScale: Float = 1f,
-    val amountScale: Float = 1f,
-    val rimScale: Float = 1f,
-    val rimAlphaScale: Float = 1f,
-    val dispersion: Boolean = false,
-    val angle: Float = 34f,
-    val falloff: Float = 1.15f,
-)
-
-internal fun glassCrystalProfile(role: GlassMaterialRole, clarity: Int, eligible: Boolean): GlassCrystalProfile {
-    if (!eligible || role !in setOf(GlassMaterialRole.Navigation, GlassMaterialRole.Selection,
-            GlassMaterialRole.Button)) return GlassCrystalProfile()
-    val t = clarity.coerceIn(0, 100) / 100f
-    // Smooth ramp, keeping the frosted endpoint and avoiding a thick white border.
-    val bend = t * t * (3f - 2f * t)
-    return GlassCrystalProfile(
-        heightScale = 1f + .12f * bend,
-        amountScale = 1f + .18f * bend,
-        rimScale = 1f + .14f * bend,
-        rimAlphaScale = 1f + .06f * bend,
-        dispersion = clarity >= 50,
-        angle = 34f - 6f * bend,
-        falloff = 1.15f + .20f * bend,
-    )
 }
