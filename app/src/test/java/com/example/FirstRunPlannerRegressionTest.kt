@@ -84,6 +84,8 @@ class FirstRunPlannerRegressionTest {
         compose.onNodeWithTag("first_run_permissions").assertDoesNotExist()
         compose.onNodeWithTag("onboarding_begin").performScrollTo().performClick()
         awaitTag("profile_height_box")
+        compose.onNodeWithTag("onboarding_stable_host").assertExists()
+        compose.onNodeWithTag("onboarding_inline_form").assertExists()
         compose.onNodeWithTag("onboarding_step_3_active").assertExists()
         compose.onNodeWithTag("onboarding_edit_profile").assertDoesNotExist()
         compose.onNodeWithTag("full_height_form_footer").assertIsDisplayed()
@@ -92,6 +94,8 @@ class FirstRunPlannerRegressionTest {
 
     private fun finishPermissions() {
         awaitTag("first_run_permissions")
+        compose.onNodeWithTag("onboarding_stable_host").assertExists()
+        compose.onNodeWithTag("onboarding_inline_form").assertDoesNotExist()
         assertTrue(runBlocking { store.current().onboardingPermissionsPending })
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
         compose.onNodeWithTag("onboarding_step_3_done").assertExists()
