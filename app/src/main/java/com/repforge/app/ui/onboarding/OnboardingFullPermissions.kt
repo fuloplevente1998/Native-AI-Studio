@@ -23,6 +23,9 @@ import com.example.ui.components.rememberStudioPermissionRequest
 import com.example.ui.screens.*
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.viewmodel.TrainPilotViewModel
+import com.example.ui.viewmodel.updatePrivacyChoice
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.repforge.app.HealthBackgroundJob
 import com.repforge.app.HealthConnectRepository
 import com.repforge.app.NativePrivacyControls
@@ -40,6 +43,18 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
     val palette = LocalTrainPilotPalette.current
     val strings = TrainPilotStrings.forLanguage(language)
     val state by model.uiState.collectAsStateWithLifecycle()
+    var choicesReady by remember { mutableStateOf(false) }
+    var choicesFailed by remember { mutableStateOf(false) }
+    var retryChoices by remember { mutableIntStateOf(0) }
+    LaunchedEffect(retryChoices) {
+        choicesFailed = false
+        try {
+            val choices = withContext(Dispatchers.IO) { NativePrivacyControls.initializeFirstRunChoices(context) }
+            choices.forEach { (key, enabled) -> model.updatePrivacyChoice(key, enabled) }
+            choicesReady = true
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { choicesFailed = true }
+    }
     val requestPlatform = rememberStudioPermissionRequest(context, model)
     val healthModel: HealthDashboardViewModel = viewModel()
     val settingsModel: SettingsViewModel = viewModel()
@@ -69,6 +84,16 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
     }
     // Back must not silently skip the permission step. All grants remain explicit.
     BackHandler { }
+    if (!choicesReady) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OnboardingProgress(language, stage = 4, profileSkipped = profileSkipped)
+            if (choicesFailed) TrainPilotButton(onClick = { retryChoices++ }) {
+                Text(label("Újrapróbálás", "Retry", "Erneut versuchen", "Reîncearcă"))
+            } else androidx.compose.material3.CircularProgressIndicator()
+        }
+        return
+    }
     CompositionLocalProvider(LocalTrainPilotStrings provides strings) {
         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).testTag("first_run_permissions")) {
             PermissionsScreen(
