@@ -45,7 +45,7 @@ internal fun Modifier.liquidDropMaterial(palette: TrainPilotPalette, shape: Shap
     val optical = liquidDropUsesLens(true, KyantGlass.supported, LocalGlassPowerSave.current,
         LocalGlassOverlay.current, fullOptics, LocalGlassChromeUnderlap.current,
         allowMeasurement, live, role)
-    val matcher = allowMeasurement || (live && role == GlassMaterialRole.Selection)
+    val matcher = live && (allowMeasurement || role == GlassMaterialRole.Selection)
     if (optical) {
         val scene = LocalKyantScene.current.forThisWindow()
         if (scene != null) return kyantGlass(scene, palette, shape, role, accent, pressSource)
