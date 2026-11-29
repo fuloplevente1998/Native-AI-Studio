@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.referenceListChrome
 
 import com.example.ui.theme.trainPilotGlassRim
 
@@ -149,12 +150,11 @@ internal fun StudioHealthMetricsBrowser(
         modifier = modifier.fillMaxWidth(),
         rootInset = 0.dp,
         localWindow = true,
-        enabled = false,
         top = {
             val shape = RoundedCornerShape(18.dp)
             Surface(shape = shape,
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surface,
-                modifier = Modifier.fillMaxWidth().paletteGradientChrome(palette, shape)
+                modifier = Modifier.fillMaxWidth().referenceListChrome(palette, shape)
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)) {
                 Column(Modifier.fillMaxWidth().padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     pinnedHeader?.invoke()
