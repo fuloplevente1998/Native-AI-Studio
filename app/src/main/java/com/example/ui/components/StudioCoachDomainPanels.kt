@@ -19,7 +19,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.example.ui.theme.GlassScrollChrome
-import com.example.ui.theme.glassHeaderMaterial
+import com.example.ui.theme.referenceListChrome
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.*
@@ -148,13 +150,14 @@ internal fun StudioCoachRecommendations(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
                         .testTag("studio_coach_fixed_advice_header"))
             }
-            val adviceRows: @Composable () -> Unit = {
+            val sharedReasonRow: @Composable () -> Unit = {
                     if (sharedReason != null) Surface(color = palette.glassStateTile(palette.warning, palette.warning.copy(alpha = 0.14f)), shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).testTag("studio_coach_shared_reason")) {
                         Text(sharedReason, color = palette.textPrimary, style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
                     }
-                    state.exercises.forEach { row ->
+            }
+            val adviceRow: @Composable (CoachExerciseAdvice) -> Unit = { row ->
                         val open = openRow == row.id
                         val chipColor = when (row.advice.action) {
                             "increase", "start", "reps" -> palette.success
@@ -215,7 +218,6 @@ internal fun StudioCoachRecommendations(
                                     style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                             }
                         }
-                    }
             }
             Surface(color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.glassTile(palette.surfaceCard), shape = listShape,
                 modifier = (if (pinnedList) Modifier.weight(1f) else Modifier)
@@ -227,7 +229,10 @@ internal fun StudioCoachRecommendations(
                 if (pinnedList) {
                     GlassScrollChrome(modifier = Modifier.fillMaxSize(), rootInset = 0.dp, localWindow = true,
                         top = {
-                            Column(Modifier.fillMaxWidth().glassHeaderMaterial(palette, listShape)
+                            val headerShape = if (palette.isLiquidGlass) RoundedCornerShape(50) else listShape
+                            Column(Modifier.fillMaxWidth()
+                                .then(if (palette.isLiquidGlass) Modifier.padding(horizontal = 4.dp, vertical = 2.dp) else Modifier)
+                                .referenceListChrome(palette, headerShape)
                                 .then(if (palette.isLiquidGlass) Modifier else Modifier.background(palette.surfaceCard, listShape))) {
                                 heading()
                                 HorizontalDivider(color = palette.coachAdviceDividerColor(),
@@ -235,17 +240,24 @@ internal fun StudioCoachRecommendations(
                             }
                         }
                     ) { scrollModifier, topInset, bottomInset ->
-                        Column(scrollModifier.verticalScroll(rememberScrollState())
-                            .testTag("studio_coach_advice_scroll")
-                            .padding(horizontal = 12.dp)) {
-                            Spacer(Modifier.height(topInset))
-                            adviceRows()
-                            Spacer(Modifier.height(bottomInset + 6.dp))
+                        LazyColumn(
+                            modifier = scrollModifier.testTag("studio_coach_advice_scroll"),
+                            contentPadding = PaddingValues(start = 12.dp, end = 12.dp,
+                                top = topInset, bottom = bottomInset + 6.dp)
+                        ) {
+                            if (sharedReason != null) item(key = "shared_reason", contentType = "reason") { sharedReasonRow() }
+                            itemsIndexed(state.exercises, key = { index, row -> "advice_${row.id}_$index" },
+                                contentType = { _, _ -> "advice" }) { _, row ->
+                                adviceRow(row)
+                            }
                         }
                     }
                 } else Column(Modifier.padding(vertical = 6.dp)) {
                     heading()
-                    Column(Modifier.padding(horizontal = 12.dp)) { adviceRows() }
+                    Column(Modifier.padding(horizontal = 12.dp)) {
+                        sharedReasonRow()
+                        state.exercises.forEach { adviceRow(it) }
+                    }
                 }
             }
         }
