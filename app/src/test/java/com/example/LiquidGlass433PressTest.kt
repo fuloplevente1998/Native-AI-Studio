@@ -156,7 +156,7 @@ class LiquidGlass433PressTest {
 
     @Test fun shortWideControlPressIsLocalEvenWithOpticsDisabled() {
         val source = MutableInteractionSource()
-        val p = LiquidGlassPalettes.all.first()
+        val p = LiquidGlassPalettes.all.first().withGlassClarity(65)
         val shape = RoundedCornerShape(12.dp)
         var host: View? = null
         var clicks = 0
@@ -203,6 +203,23 @@ class LiquidGlass433PressTest {
             compose.mainClock.advanceTimeBy(1500L)
             assertEquals(rest, points.map(::pixel))
         }
+        // V4: confirm a held press paints locally within two simulated 60 Hz
+        // frames, and release/cancel clear it without waiting for a spring.
+        val fastPress = PressInteraction.Press(Offset(140f, bounds.height / 2f))
+        compose.runOnIdle { assertTrue(source.tryEmit(fastPress)) }
+        compose.mainClock.advanceTimeBy(32L)
+        assertNotEquals("early local feedback", rest[1], pixel(140))
+        assertEquals(rest[0], pixel(25))
+        compose.runOnIdle { assertTrue(source.tryEmit(PressInteraction.Release(fastPress))) }
+        compose.mainClock.advanceTimeBy(192L)
+        assertEquals("release cleared", rest, points.map(::pixel))
+        val cancelled = PressInteraction.Press(Offset(255f, bounds.height / 2f))
+        compose.runOnIdle { assertTrue(source.tryEmit(cancelled)) }
+        compose.mainClock.advanceTimeBy(32L)
+        assertNotEquals("second press", rest[2], pixel(255))
+        compose.runOnIdle { assertTrue(source.tryEmit(PressInteraction.Cancel(cancelled))) }
+        compose.mainClock.advanceTimeBy(128L)
+        assertEquals("cancel cleared", rest, points.map(::pixel))
         compose.mainClock.autoAdvance = true
         node.performTouchInput { down(center); up() }
         assertEquals(1, clicks)
