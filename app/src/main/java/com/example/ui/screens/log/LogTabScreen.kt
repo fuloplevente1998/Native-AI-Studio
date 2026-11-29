@@ -11,7 +11,7 @@ import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.glassTile
 
-import com.example.ui.theme.glassHeaderMaterial
+import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.trainPilotScreenBackdrop
 import androidx.compose.runtime.key
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -313,13 +313,14 @@ fun LogTabScreen(
             .clipToBounds().testTag("log_fixed_chrome"),
         rootInset = 0.dp,
         localWindow = true,
+        enabled = false,
         top = {
             val shape = RoundedCornerShape(18.dp)
             Surface(
                 shape = shape,
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
                 modifier = Modifier.fillMaxWidth()
-                    .glassHeaderMaterial(palette, shape, softenUnderlap = true)
+                    .paletteGradientChrome(palette, shape)
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)
                     .testTag("log_fixed_header")
             ) {
@@ -483,7 +484,7 @@ fun LogTabScreen(
         ) {
             LazyColumn(
                 state = logListState,
-                modifier = Modifier.fillMaxSize().trainPilotListPanel().testTag("log_tab_screen"),
+                modifier = Modifier.fillMaxSize().then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp)) else Modifier.trainPilotListPanel()).testTag("log_tab_screen"),
                 contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter,
                     end = TrainPilotCardSpacing.ScreenGutter, top = 4.dp + topInset, bottom = 24.dp + bottomInset)
             ) {
