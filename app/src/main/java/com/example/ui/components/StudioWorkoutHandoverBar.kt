@@ -52,32 +52,44 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
         AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val frame by ActiveWorkoutStore.snapshotFlow.collectAsState()
+    val currentSnapshot = frame?.takeIf {
+        it.optBoolean("active") &&
+            (state.activeWorkoutId.isBlank() || it.optString("workoutId") == state.activeWorkoutId) &&
+            (state.activeWorkoutGeneration <= 0L || it.optLong("generation") == state.activeWorkoutGeneration)
+    }
     val liveHealth by com.repforge.app.WearLiveHealthStore.liveHealthFlow.collectAsState()
     val expectedNode by com.repforge.app.WearLiveHealthStore.expectedNode351.collectAsState()
     var measurementNow by remember(state.activeWorkoutId) { mutableStateOf(System.currentTimeMillis()) }
     LaunchedEffect(state.activeWorkoutId) {
         while(state.isWorkoutSessionActive) { measurementNow=System.currentTimeMillis();delay(1000) }
     }
-    val measurement = com.repforge.app.PhoneMeasurementReconnect351.freshReceipt(liveHealth,state.activeWorkoutId,
-        frame?.optLong("ownerEpoch193") ?: -1L,expectedNode,measurementNow)
+    val ownerEpoch = currentSnapshot?.optLong("ownerEpoch193") ?: -1L
+    val measurement = com.repforge.app.PhoneMeasurementReconnect351.freshReceipt(liveHealth, state.activeWorkoutId,
+        ownerEpoch, expectedNode, measurementNow)
+    val lastReport = com.repforge.app.PhoneMeasurementReconnect351.matchingReceipt(
+        liveHealth, state.activeWorkoutId, ownerEpoch, expectedNode)
     val measurementStatus = when {
         measurement != null && state.watchConnected -> when (measurement.optString("state")) {
             "active" -> word("Órás mérés aktív", "Watch recording active", "Uhrmessung aktiv", "Măsurare ceas activă")
             "paused" -> word("Órás mérés szünetel", "Watch recording paused", "Uhrmessung pausiert", "Măsurare ceas în pauză")
             "starting", "reconnecting", "ending" -> word("Órás mérés: folyamatban…", "Watch recording: pending…", "Uhrmessung: läuft an…", "Măsurare ceas: în curs…")
             "foregroundRequired" -> word("Nyisd meg a TrainPilotot az órán", "Open TrainPilot on the watch", "TrainPilot auf der Uhr öffnen", "Deschide TrainPilot pe ceas")
-            "disabled", "permissionRequired", "error", "ended" -> measurement.optString("message").ifBlank { word("Órás mérés nem aktív", "Watch recording inactive", "Uhrmessung inaktiv", "Măsurare ceas inactivă") }
+            "ended" -> word("Órás mérés befejezve", "Watch recording ended", "Uhrmessung beendet", "Măsurare ceas încheiată")
+            "disabled", "permissionRequired", "error" -> measurement.optString("message").ifBlank { word("Órás mérés nem aktív", "Watch recording inactive", "Uhrmessung inaktiv", "Măsurare ceas inactivă") }
             else -> null
         }
         measurement != null && !state.watchConnected -> word("Órás mérés: nincs élő kapcsolat", "Watch recording: disconnected", "Uhrmessung: keine Verbindung", "Măsurare ceas: deconectat")
-        liveHealth?.optString("workoutId")==state.activeWorkoutId && state.activeWorkoutId.isNotBlank() -> word("Órás mérés: nincs friss visszaigazolás", "Watch recording: no recent confirmation", "Uhrmessung: keine aktuelle Bestätigung", "Măsurare ceas: fără confirmare recentă")
         else -> null
     } ?: state.watchMeasurementStatus.takeIf { state.watchMeasurementStatusId == state.activeWorkoutId }
-    val currentSnapshot = frame?.takeIf {
-        it.optBoolean("active") &&
-            (state.activeWorkoutId.isBlank() || it.optString("workoutId") == state.activeWorkoutId) &&
-            (state.activeWorkoutGeneration <= 0L || it.optLong("generation") == state.activeWorkoutGeneration)
-    }
+        ?: when {
+            state.watchConnected && lastReport?.optString("state") == "ended" ->
+                word("Legutóbb: órás mérés befejezve", "Last status: watch recording ended",
+                    "Zuletzt: Uhrmessung beendet", "Ultima stare: măsurare încheiată")
+            liveHealth?.optString("workoutId") == state.activeWorkoutId && state.activeWorkoutId.isNotBlank() ->
+                word("Órás mérés: nincs friss visszaigazolás", "Watch recording: no recent confirmation",
+                    "Uhrmessung: keine aktuelle Bestätigung", "Măsurare ceas: fără confirmare recentă")
+            else -> null
+        }
     var now by remember(state.activeWorkoutId) { mutableStateOf(Instant.now()) }
     val paused = currentSnapshot?.optBoolean("workoutPaused") == true
     LaunchedEffect(state.activeWorkoutId, paused, state.isWorkoutSessionActive) {

@@ -1045,7 +1045,8 @@ object WearSyncRepository {
     /**
      * Opens the watch app remotely to start sensor measurement for the active phone workout.
      */
-    suspend fun startWatchMeasurementRemotely(activity: Activity, workoutId: String, requestOwnership: Boolean = false): Result<Boolean> =
+    suspend fun startWatchMeasurementRemotely(activity: Activity, workoutId: String, requestOwnership: Boolean = false,
+        expectedNode: String? = null, stillRequested: () -> Boolean = { true }): Result<Boolean> =
         withContext(Dispatchers.Main) {
             val requestedAt = SystemClock.elapsedRealtime()
             try {
@@ -1059,7 +1060,7 @@ object WearSyncRepository {
                 if (!activity.hasWindowFocus()) {
                     return@withContext Result.failure(IllegalStateException("The phone workout must be visible to open the watch."))
                 }
-                if (current == null || workoutId.isEmpty() || !current.optBoolean("active", false) ||
+                if (!stillRequested() || current == null || workoutId.isEmpty() || !current.optBoolean("active", false) ||
                     workoutId != current.optString("workoutId")
                 ) {
                     return@withContext Result.failure(IllegalStateException("The requested workout is no longer active."))
@@ -1073,6 +1074,9 @@ object WearSyncRepository {
                     return@withContext Result.failure(
                         IllegalStateException(if (nodes.isEmpty()) "No watch is connected." else "More than one watch is connected.")
                     )
+                }
+                if (expectedNode != null && nodes.single().id != expectedNode) {
+                    return@withContext Result.failure(IllegalStateException("The verified watch connection changed."))
                 }
                 val uri = Uri.Builder()
                     .scheme("trainpilot")

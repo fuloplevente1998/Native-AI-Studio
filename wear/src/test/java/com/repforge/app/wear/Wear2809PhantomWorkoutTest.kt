@@ -30,7 +30,7 @@ class Wear2809PhantomWorkoutTest {
 
     @Before fun clear() {
         for (prefs in listOf("trainpilot_wear_snapshot", "trainpilot_wear_outbox", "trainpilot_wear_closure",
-                "trainpilot_wear_health", "wear_daily_health_367"))
+                "trainpilot_wear_health", "trainpilot_wear_live_health", "wear_daily_health_367"))
             context.getSharedPreferences(prefs, Context.MODE_PRIVATE).edit().clear().commit()
         context.noBackupFilesDir.listFiles()?.filter { it.name.startsWith("ownership193") }?.forEach { it.delete() }
         shadowOf(context as Application).clearStartedServices()
@@ -84,6 +84,27 @@ class Wear2809PhantomWorkoutTest {
         WearBackgroundMeasurement.receive(context, "phone-node", WearMeasurementRequest351(current.workoutId, 12, 0, now))
         noServiceStarted()
         assertEquals("", WearHealthStore.active(context))
+    }
+
+    @Test fun continuedPhoneWorkoutGetsAStatusForAnEndedRecordingWithoutRestartingIt() {
+        val id = "ended-measurement-continues-on-phone"
+        WorkoutSnapshotStore.saveWorkout(context, workout(id, 12))
+        val summary = WearHealthStore.begin(context, id).put("state", "ended").put("stopRequested", true)
+        WearHealthStore.save(context, summary)
+        val saved = WearHealthStore.load(context, id)!!.toString()
+        val request = WearMeasurementRequest351(id, 12, 0, System.currentTimeMillis())
+        WearBackgroundMeasurement.receive(context, "phone-node", request)
+        assertNull(WearLiveHealth.current(context))
+        WearBackgroundMeasurement.snapshot(context, "other-node", active(id, 12))
+        assertNull(WearLiveHealth.current(context))
+        WearBackgroundMeasurement.snapshot(context, "phone-node", active(id, 12))
+
+        val receipt = requireNotNull(WearLiveHealth.current(context))
+        assertEquals("ended", receipt.getString("state"))
+        assertEquals(id, receipt.getString("workoutId"))
+        assertEquals(summary.getLong("updatedAt"), receipt.getJSONObject("summary").getLong("updatedAt"))
+        assertEquals(saved, WearHealthStore.load(context, id)!!.toString())
+        noServiceStarted()
     }
 
     // (b) a replayed finished/discarded workout stays closed.

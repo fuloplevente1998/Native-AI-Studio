@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Looper
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.example.ui.viewmodel.TrainPilotViewModel
+import com.example.ui.viewmodel.returnToActiveWorkout
 import com.repforge.app.*
 import com.repforge.app.PhoneMeasurementReconnect351.ReconnectPlan
 import com.repforge.app.data.db.TrainPilotDatabase
@@ -81,6 +83,33 @@ class WatchPhantomWorkout2809RegressionTest {
         assertTrue(ActiveWorkoutStore.current(context)!!.getBoolean("active"))
         assertEquals(ReconnectPlan.NONE, PhoneMeasurementReconnect351.reconnectPlan(ActiveWorkoutStore.current(context),
             null, System.currentTimeMillis()))
+    }
+
+    @Test fun explicitPhoneContinuationArmsTheRestoredWorkoutAndRejectsChangedGenerationAndData() {
+        val saved = start()
+        StudioWorkoutBridge.pause(context, true)
+        NativePrivacyControls.set(context, NativePrivacyControls.TRAINPILOT_WEAR, true)
+        val model = TrainPilotViewModel().apply {
+            nativeContext = context
+            _uiState.value = _uiState.value.copy(isWorkoutSessionActive = true,
+                activeWorkoutId = saved.getString("workoutId"), activeWorkoutGeneration = saved.getLong("generation"))
+        }
+        assertNull(model.pendingWatchMeasurementStart.value)
+        assertEquals(ReconnectPlan.NONE, PhoneMeasurementReconnect351.plan(context))
+
+        model.returnToActiveWorkout()
+        val admission = requireNotNull(model.pendingWatchMeasurementStart.value)
+        val resumed = requireNotNull(ActiveWorkoutStore.current(context))
+        assertFalse(resumed.getBoolean("workoutPaused"))
+        assertEquals(saved.getString("workoutId"), admission.workoutId)
+        assertEquals(ReconnectPlan.MEASUREMENT, PhoneMeasurementReconnect351.plan(context))
+        model.returnToActiveWorkout()
+        assertSame(admission, model.pendingWatchMeasurementStart.value)
+        assertNull(admission.frame(context, JSONObject(resumed.toString()).put("generation", resumed.getLong("generation") + 1)))
+        assertNull(admission.frame(context, JSONObject(resumed.toString()).put("ownerEpoch193", 1L)))
+        native { NativeDataReplacement.exclusively(context) {} }
+        assertNull(admission.frame(context, resumed))
+        assertEquals(ReconnectPlan.NONE, PhoneMeasurementReconnect351.plan(context))
     }
 
     private fun discardsWatchSide(mark: (JSONObject) -> JSONObject) {

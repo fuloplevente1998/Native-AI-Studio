@@ -80,6 +80,7 @@ fun TrainPilotViewModel.openLogWorkoutPhotos() {
 }
 
 fun TrainPilotViewModel.returnToActiveWorkout() {
+    val requested = _uiState.value
     if (!pauseActiveWorkout(false)) return
     _uiState.update { state ->
         val targetSub = state.activeWorkoutSubScreen
@@ -92,6 +93,11 @@ fun TrainPilotViewModel.returnToActiveWorkout() {
             backStack = updatedStack
         )
     }
+    val context = nativeContext ?: return
+    ActiveWorkoutStore.current(context)?.takeIf {
+        requested.isWorkoutSessionActive && it.optString("workoutId") == requested.activeWorkoutId &&
+            it.optLong("generation") == requested.activeWorkoutGeneration
+    }?.let { queueWatchMeasurementStart(it) }
 }
 
 fun TrainPilotViewModel.stopActiveWorkoutSession(expectedWorkoutId: String? = null, expectedGeneration: Long? = null) {
