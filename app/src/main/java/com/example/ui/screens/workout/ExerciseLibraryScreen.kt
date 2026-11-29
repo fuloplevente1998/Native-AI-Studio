@@ -41,6 +41,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.PaddingValues
 import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.referenceListChrome
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -155,13 +156,12 @@ fun ExerciseLibraryScreen(
             modifier = Modifier.weight(1f).fillMaxWidth(),
             rootInset = 0.dp,
             localWindow = true,
-            enabled = false, // Keep list text out of the header; no per-scroll capture.
             top = {
                 Surface(
                     shape = RoundedCornerShape(18.dp),
                     color = if (palette.isLiquidGlass) Color.Transparent else palette.surface,
                     modifier = Modifier.fillMaxWidth()
-                        .paletteGradientChrome(palette, RoundedCornerShape(18.dp))
+                        .referenceListChrome(palette, RoundedCornerShape(18.dp))
                         .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(18.dp))
                 ) {
                     Column(Modifier.padding(4.dp)) {
@@ -263,7 +263,7 @@ fun ExerciseLibraryScreen(
                 shape = RoundedCornerShape(14.dp),
                 color = if (palette.isLiquidGlass) Color.Transparent else palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.14f)),
                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
-                    .paletteGradientChrome(palette, RoundedCornerShape(14.dp))
+                    .referenceListChrome(palette, RoundedCornerShape(14.dp))
                     .testTag("exercise_library_fixed_queue")
                     .trainPilotBorder(1.5.dp, palette.primary, RoundedCornerShape(14.dp))
             ) {
