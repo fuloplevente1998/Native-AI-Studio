@@ -179,4 +179,28 @@ class KyantMaterialSpecTest {
             }
         }
     }
+
+    @Test fun crystalExperimentIsBoundedAndPreservesFallbacks() {
+        val baseline = com.example.ui.theme.GlassCrystalProfile()
+        val eligibleRoles = listOf(GlassMaterialRole.Navigation, GlassMaterialRole.Selection, GlassMaterialRole.Button)
+        for (role in GlassMaterialRole.entries) {
+            assertEquals(baseline, com.example.ui.theme.glassCrystalProfile(role, 0, true))
+            var previous = baseline
+            for (step in 0..100) {
+                val current = com.example.ui.theme.glassCrystalProfile(role, step, true)
+                assertEquals(baseline, com.example.ui.theme.glassCrystalProfile(role, step, false))
+                if (role !in eligibleRoles) assertEquals(baseline, current)
+                else {
+                    assertTrue(current.heightScale in 1f..1.121f)
+                    assertTrue(current.amountScale in 1f..1.181f)
+                    assertTrue(current.rimScale in 1f..1.141f)
+                    assertTrue(current.rimAlphaScale in 1f..1.061f)
+                    assertTrue(current.amountScale >= previous.amountScale)
+                    assertEquals(step >= 50, current.dispersion)
+                }
+                previous = current
+            }
+        }
+        assertTrue(com.example.ui.theme.glassCrystalProfile(GlassMaterialRole.Selection, 100, true).amountScale > 1f)
+    }
 }
