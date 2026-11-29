@@ -1,3 +1,13 @@
+# Átadás — Liquid ötfüles navigáció alsó fade (2026-11-29)
+
+- Ág: `fix/liquid-nav-bottom-fade`; alap: `c638de681971b6c06764f79c7e109d87d367f7ef` (282500/282502, 1.5.9).
+- 2825 készülékes visszajelzés: a görgetett „+ Új téma” szöveg átüt a navigáció alsó felében. A közös `TrainPilotGlobalTopHeaderAndNav` optikai háttérmaszkja eddig a teljes fejléc 65%-ánál kezdett halványulni.
+- A fade most az alsó 8 dp sávra szorul (4 dp alsó padding, kb. 4 dp a navigáció keretének alsó peremén); a gombok feliratai mögött a teljes korábbi optikai anyag megmarad. A felső optikai anyag, a gombok, navigációs geometria, paletta, nem-Liquid útvonal, #452 külön renderer változatlan. Nincs új layer.
+- Ellenőrzés: célzott diff, meglévő navigációs regressziók a PR CI-ben; fizikai vizuális ellenőrzés még szükséges. A választott 8 dp kezdeti finomhangolás, nem készüléken kalibrált érték. Verzióemelés, main-merge, új aláírt build nem része ennek a módosításnak.
+- Előző stabil main CI: [46274263446](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46274263446) (1407 teszt, 0 failure/error/skipped a CI XML összesítője szerint); [signed build](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46274700547) sikeres, 2825 APK/AAB pár átadva.
+
+---
+
 # Átadás — 2825 funkcionális javítások és alkalmazásszintű optimalizálás (2026-11-29)
 
 - Ág: `fix/2824-functional-performance-glass`; alap: `0c99529e63ea7bca0cd586c4d704de305e15f7ca` (282400/282402, 1.5.9).
