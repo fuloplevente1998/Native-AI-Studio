@@ -368,6 +368,7 @@ fun PersonalPlannerModalDialog(
         title = if (onOnboardingSkip != null) tr(lang, "Kezdőprofil beállítása", "Initial profile", "Startprofil einrichten", "Configurare profil inițial")
             else tr(lang, "Profil és új terv", "Profile and new plan", "Profil und neuer Plan", "Profil și plan nou"),
         headerExtra = onboardingHeader,
+        inline = onOnboardingSkip != null,
         footerExtra = if (onOnboardingSkip == null) null else {
             { com.repforge.app.ui.theme.TrainPilotTextButton(onClick = onOnboardingSkip, enabled = !saving,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("onboarding_skip")) {
