@@ -11,6 +11,11 @@ import kotlin.math.ceil
 internal object StudioRestTimer {
     fun visible(state: TrainPilotUiState): Boolean = state.restTimerRemainingSec > 0
 
+    /** A rest belongs to one session generation. Never inherit a previous session's paused time. */
+    internal fun forSession(state: TrainPilotUiState, workoutId: String, generation: Long): TrainPilotUiState =
+        if (state.activeWorkoutId == workoutId && state.activeWorkoutGeneration == generation) state
+        else skipped(state)
+
     fun allowed(state: TrainPilotUiState, frame: JSONObject?): Boolean =
         state.isWorkoutSessionActive && !state.isSavingWorkout && state.phoneControlsWorkout &&
             !state.watchControlPending && state.activeWorkoutId.isNotBlank() && frame != null &&
@@ -95,6 +100,10 @@ internal object StudioRestTimer {
             restTimerLastTickRealtimeMs = if (nowRealtimeMs > 0L) nowRealtimeMs else state.restTimerLastTickRealtimeMs
         )
     }
+
+    /** Display the authoritative paused duration without creating a deadline or changing ownership. */
+    internal fun fromRemotePausedRest(state: TrainPilotUiState, remainingMs: Long): TrainPilotUiState =
+        skipped(state).copy(restTimerRemainingSec = ceil(remainingMs.coerceAtLeast(0L) / 1000.0).toInt().coerceIn(0, 600))
 
     internal fun fromRemoteRestEndAt(
         state: TrainPilotUiState,

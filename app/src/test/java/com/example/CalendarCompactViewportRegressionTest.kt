@@ -145,6 +145,22 @@ class CalendarCompactViewportRegressionTest {
         assertEquals(0, activations)
     }
 
+    @Test fun todayReplannedWorkoutCanBeStartedByItsOwnEventId() {
+        val today = LocalDate.now()
+        state = state.copy(calendarYearMonth = YearMonth.from(today).toString(), calendarEvents = listOf(
+            CalendarDayEvent("today-replanned", today.dayOfMonth, "00:00", "Today", 2, 1, CalendarEventStatus.PLANNED,
+                dateIso = today.toString(), programId = "program", dayId = "day_b"),
+            CalendarDayEvent("today-completed", today.dayOfMonth, "00:00", "Done", 2, 1, CalendarEventStatus.COMPLETED,
+                dateIso = today.toString(), programId = "program", dayId = "day_a")
+        ))
+        render()
+        compose.onNodeWithTag("calendar_day_${today.dayOfMonth}").performClick()
+        compose.onNodeWithTag("calendar_start_planned_today-completed").assertDoesNotExist()
+        compose.onNodeWithTag("calendar_start_planned_today-replanned").performClick()
+        compose.onNodeWithTag("calendar_day_dialog").assertDoesNotExist()
+        assertEquals(listOf("today-replanned"), starts)
+    }
+
     @Test fun dateSheetStartsOnlyTheSelectedUpcomingPlan() {
         val next = LocalDate.now().plusDays(1)
         val month = YearMonth.from(next)

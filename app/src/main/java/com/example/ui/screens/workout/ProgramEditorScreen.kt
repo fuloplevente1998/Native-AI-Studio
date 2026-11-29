@@ -27,7 +27,8 @@ import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 import com.repforge.app.ui.theme.trainPilotBorder
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,7 +56,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -97,9 +97,9 @@ fun ProgramEditorScreen(
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
-    val program = state.programs.firstOrNull { it.id == state.editingProgramId }
+    val program = remember(state.programs, state.editingProgramId) { state.programs.firstOrNull { it.id == state.editingProgramId }
         ?: state.programs.firstOrNull()
-        ?: com.example.model.TrainingProgramModel(id = "custom_program", nameHu = "Egyéni program", nameEn = "Custom Program", subtitleHu = "Saját program", subtitleEn = "Custom Program", tagsHu = emptyList(), isCustom = true, isActive = false, days = emptyList())
+        ?: com.example.model.TrainingProgramModel(id = "custom_program", nameHu = "Egyéni program", nameEn = "Custom Program", subtitleHu = "Saját program", subtitleEn = "Custom Program", tagsHu = emptyList(), isCustom = true, isActive = false, days = emptyList()) }
     val pendingPrescriptions = remember(program.id) {
         mutableStateMapOf<Pair<String, String>, com.example.model.StudioProgramPrescriptionDraft>()
     }
@@ -196,17 +196,18 @@ internal fun ProgramEditorContent(
             Text(trW(state.language, "Programnév mentése", "Save program name", "Programmname speichern", "Salvează numele programului"))
         }
 
+        val dayLabels = remember(program.days, state.language) { program.days.map { it.localizedDayCode(state.language) } }
         // Segmented A nap | B nap selector (Mockup 4/4 #6)
         if (palette.isLiquidGlass && program.days.isNotEmpty()) {
-            com.example.ui.components.LiquidSegmentedTabs(program.days.map { it.localizedDayCode(state.language) },
+            com.example.ui.components.LiquidSegmentedTabs(dayLabels,
                 dayIndex, onSelectDayIndex, "program_day_track", scrollable = true) { _, label, _ ->
                 Text(label, style = MaterialTheme.typography.titleSmall, maxLines = 1)
             }
-        } else Row(
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        } else LazyRow(
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            program.days.forEachIndexed { idx, d ->
+            itemsIndexed(program.days, key = { _, day -> day.id }, contentType = { _, _ -> "program_day" }) { idx, d ->
                 val selected = idx == dayIndex
                 val shape = RoundedCornerShape(12.dp)
                 val role = programDayGlassRole(selected)
@@ -254,7 +255,7 @@ internal fun ProgramEditorContent(
 
         val totalExercisesInDay = currentDay?.exercises?.size ?: 0
         val exerciseReorder = com.example.ui.components.rememberTrainPilotReorderState()
-        currentDay?.exercises?.forEachIndexed { index, ex ->
+        currentDay?.exercises?.forEachIndexed { index, ex -> key(currentDay.id, ex.id) {
             val isExpanded = state.expandedEditorExerciseId == ex.id
             val draftKey = currentDay.id to ex.id
             val fields = pendingPrescriptions[draftKey] ?: com.example.model.StudioProgramPrescriptionDraft(
@@ -266,7 +267,6 @@ internal fun ProgramEditorContent(
             fun editPrescription(change: (com.example.model.StudioProgramPrescriptionDraft) -> com.example.model.StudioProgramPrescriptionDraft) {
                 pendingPrescriptions[draftKey] = change(pendingPrescriptions[draftKey] ?: fields)
             }
-            var dragAccumY by remember(ex.id, index) { mutableFloatStateOf(0f) }
 
             Surface(
                 shape = RoundedCornerShape(16.dp),
@@ -431,7 +431,7 @@ internal fun ProgramEditorContent(
                     }
                 }
             }
-        }
+        } }
 
         TrainPilotOutlinedButton(
             onClick = onOpenExerciseLibrary,

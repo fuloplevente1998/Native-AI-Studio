@@ -4,6 +4,7 @@ import com.example.ui.components.TrainPilotListDivider
 import com.example.ui.components.trainPilotListPanel
 import com.example.ui.theme.glassHeaderMaterial
 import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.pinnedListGlassMaterial
 import com.example.ui.theme.glassStateTile
 import androidx.compose.foundation.background
 import com.example.ui.theme.glassCardFill
@@ -109,6 +110,10 @@ fun ProgramsListScreen(
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
+    val programById = remember(state.programs) { state.programs.associateBy { it.id } }
+    val tabIndexById = remember(state.programs, state.programsTabCustomOnly) {
+        state.programs.filter { it.isCustom == state.programsTabCustomOnly }.mapIndexed { index, program -> program.id to index }.toMap()
+    }
     val activeProgram = remember(state.programs) { state.programs.firstOrNull { it.isActive } ?: state.programs.firstOrNull() }
     val filteredPrograms = remember(state.programs, state.programsTabCustomOnly, activeProgram?.id) {
         if (state.programsTabCustomOnly) {
@@ -137,13 +142,13 @@ fun ProgramsListScreen(
     // toggle = card tap; otherwise (menu "Edit") only opens the requested card.
     fun requestInlineEditor(programId: String, host: String, toggle: Boolean = true) {
         if (!toggle && isInlineOpen(programId, host)) return
-        val openProgram = state.programs.firstOrNull { it.id == state.inlineEditorProgramId }
+        val openProgram = programById[state.inlineEditorProgramId]
         if (openProgram != null && hasUnsavedPrescriptionDrafts(openProgram, inlinePending)) pendingInlineSwitch = programId to host
         else onToggleInlineEditor(programId, host)
     }
 
     pendingInlineSwitch?.let { (targetId, targetHost) ->
-        val openProgram = state.programs.firstOrNull { it.id == state.inlineEditorProgramId }
+        val openProgram = programById[state.inlineEditorProgramId]
         AlertDialog(
             onDismissRequest = { pendingInlineSwitch = null },
             containerColor = palette.surface,
@@ -220,7 +225,7 @@ fun ProgramsListScreen(
     }
 
     actionSheetProgramId?.let { targetId ->
-        val liveProgram = state.programs.firstOrNull { it.id == targetId }
+        val liveProgram = programById[targetId]
         val targetProgram = liveProgram ?: actionSheetSnapshot?.takeIf { it.id == targetId }
         val targetName = targetProgram?.localizedName(state.language) ?: targetId
         val sheetState = rememberModalBottomSheetState(
@@ -596,11 +601,10 @@ fun ProgramsListScreen(
             modifier = Modifier.weight(1f).fillMaxWidth().clip(listTopShape),
             rootInset = 0.dp,
             localWindow = true,
-            enabled = false,
             panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp)) else Modifier.trainPilotListPanel(),
             top = {
                 Column(
-                    Modifier.fillMaxWidth().paletteGradientChrome(palette, listTopShape)
+                    Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, listTopShape)
                 ) {
                     Text(
                         text = if (state.programsTabCustomOnly) trW(state.language, "Saját készítésű és generált tervek", "Custom and generated plans", "Eigene und generierte Pläne", "Planuri proprii și generate") else strings.moreProgramsTitle,
@@ -619,7 +623,7 @@ fun ProgramsListScreen(
             },
             bottom = {
         Column(Modifier.fillMaxWidth().padding(top = if (palette.isLiquidGlass) 2.dp else 4.dp)
-            .paletteGradientChrome(palette, RoundedCornerShape(18.dp))
+            .pinnedListGlassMaterial(palette, RoundedCornerShape(18.dp))
             .then(if (palette.isLiquidGlass) Modifier else Modifier
                 .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(18.dp))
                 .background(palette.surface, RoundedCornerShape(18.dp)))
@@ -787,10 +791,9 @@ fun ProgramsListScreen(
                                         onMove = { from, to ->
                                             val fromId = filteredPrograms.getOrNull(from)?.id
                                             val toId = filteredPrograms.getOrNull(to)?.id
-                                            val tabPrograms = state.programs.filter { it.isCustom == state.programsTabCustomOnly }
-                                            onMoveProgramOrder(
-                                                tabPrograms.indexOfFirst { it.id == fromId },
-                                                tabPrograms.indexOfFirst { it.id == toId }
+                                                                                        onMoveProgramOrder(
+                                                (tabIndexById[fromId] ?: -1),
+                                                (tabIndexById[toId] ?: -1)
                                             )
                                         },
                                         modifier = Modifier.padding(end = 2.dp)

@@ -548,18 +548,22 @@ fun ActiveOutdoorGpsScreen(
             mapContentPadding = mapPadding)
     }
     // 2778: rest is optional on continuous distance workouts: a "Pihenő" chip shows the shared rest dock.
-    var restShown by androidx.compose.runtime.saveable.rememberSaveable(uiState.activeWorkoutId) {
-        mutableStateOf(com.repforge.app.StudioRestTimer.visible(uiState) && uiState.restTimerRunning)
+    val restVisible = com.repforge.app.StudioRestTimer.visible(uiState)
+    var restHidden by androidx.compose.runtime.saveable.rememberSaveable(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) {
+        mutableStateOf(false)
     }
+    val restShown = restVisible && !restHidden
     var restLarge by remember { mutableStateOf(false) }
-    if (restShown) StudioRestCountdown(uiState, onAdjustRestTimer)
+    LaunchedEffect(restVisible) { if (!restVisible) { restHidden = false; restLarge = false } }
+    // Hiding the optional panel must not suspend the shared countdown.
+    StudioRestCountdown(uiState, onAdjustRestTimer)
     val restSlot: @Composable () -> Unit = {
         if (restShown) com.example.ui.components.StudioRestTimerDock(uiState, restLarge, onLarge = { restLarge = it },
             onAdjust = onAdjustRestTimer, onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction)
         com.repforge.app.ui.theme.TrainPilotOutlinedButton(onClick = {
                 // Showing loads the default rest (paused) so the dock has something to start.
-                if (!restShown && uiState.restTimerRemainingSec == 0) onAdjustRestTimer(uiState.defaultRestSec)
-                restShown = !restShown
+                if (!restVisible) onAdjustRestTimer(uiState.defaultRestSec)
+                restHidden = restShown
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("outdoor_rest_toggle"),
             shape = RoundedCornerShape(14.dp)) {
