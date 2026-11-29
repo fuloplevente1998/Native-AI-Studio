@@ -59,7 +59,7 @@ fun QuickWorkoutHubSheet(
     timedContent: @Composable () -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
-    TrainPilotScreenSheet(onDismiss = onDismiss, testTag = "quick_workout_sheet", fillHeight = true) {
+    TrainPilotScreenSheet(onDismiss = onDismiss, testTag = "quick_workout_sheet", fillHeight = true, cacheFrozenScene = true) {
         Column(Modifier.fillMaxSize()) {
             // Segmented tabs: Strength · Timed · Outdoor.
             val modes = listOf(QuickWorkoutMode.REPS, QuickWorkoutMode.TIMED, QuickWorkoutMode.OUTDOOR)
