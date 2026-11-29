@@ -29,6 +29,11 @@ import androidx.compose.ui.unit.dp
 import com.example.ui.theme.TrainPilotPalettes
 import com.example.ui.theme.TrainPilotTheme
 import com.repforge.app.ui.theme.TrainPilotButton
+import com.repforge.app.ui.theme.TrainPilotOutlinedButton
+import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.width
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -118,6 +123,48 @@ class ButtonGlowContourTest {
             }
         }
         assertEquals(6, closes)
+    }
+
+    @Test fun liquidButtonRimsStayInsidePaintedSurfaceAndKeepTouchSlot() {
+        var host: View? = null
+        var clicks = 0
+        val palette = TrainPilotPalettes.getById(33)
+        compose.setContent {
+            TrainPilotTheme(palette = palette) {
+                val view = LocalView.current
+                SideEffect { host = view }
+                Column(Modifier.background(Color.Black).padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    TrainPilotButton(onClick = { clicks++ }, modifier = Modifier.width(160.dp).testTag("filled_rim"),
+                        colors = ButtonDefaults.buttonColors(containerColor = palette.primary,
+                            contentColor = palette.onPrimary), elevation = null) { Text("Előnézet") }
+                    TrainPilotOutlinedButton(onClick = { clicks++ }, modifier = Modifier.width(160.dp).testTag("outlined_rim"),
+                        colors = ButtonDefaults.outlinedButtonColors(containerColor = palette.primary,
+                            contentColor = palette.onPrimary), elevation = null) { Text("OK") }
+                    TrainPilotGlassPrimaryButton(onClick = { clicks++ }, modifier = Modifier.width(160.dp).testTag("primary_rim"),
+                        liveMaterial = false, elevation = null) { Text("OK") }
+                }
+            }
+        }
+        for (tag in listOf("filled_rim", "outlined_rim", "primary_rim")) {
+            val node = compose.onNodeWithTag(tag)
+            node.assertTouchHeightIsEqualTo(48.dp)
+            val bounds = node.fetchSemanticsNode().touchBoundsInRoot
+            val pixels = compose.runOnIdle {
+                val view = requireNotNull(host)
+                Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).also {
+                    view.draw(Canvas(it))
+                }.asImageBitmap().toPixelMap()
+            }
+            val x = bounds.center.x.roundToInt()
+            val top = bounds.top.roundToInt()
+            val bottom = bounds.bottom.roundToInt()
+            assertEquals("$tag must not paint the top touch-only margin", Color.Black.toArgb(), pixels[x, top + 1].toArgb())
+            assertEquals("$tag must not paint the bottom touch-only margin", Color.Black.toArgb(), pixels[x, bottom - 2].toArgb())
+            assertNotEquals("$tag must retain a visible rim or material", Color.Black.toArgb(), pixels[x, top + 5].toArgb())
+            node.performTouchInput { click() }
+        }
+        assertEquals(3, clicks)
     }
 
     private fun brightness(color: Color): Float = color.luminance() * color.alpha
