@@ -12,6 +12,15 @@ import org.junit.Test
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class StudioRestTimerRegressionTest {
+    @Test fun remotePausedRestRemainsVisibleWithoutADeadline() {
+        val paused = StudioRestTimer.fromRemotePausedRest(TrainPilotUiState(), 89500L)
+        assertEquals(90, paused.restTimerRemainingSec)
+        assertFalse(paused.restTimerRunning)
+        assertEquals(0L, paused.restTimerEndEpochMs)
+        assertTrue(StudioRestTimer.visible(paused))
+        assertFalse(StudioRestTimer.visible(StudioRestTimer.fromRemotePausedRest(paused, 0L)))
+    }
+
     @Test fun freshSessionHasNoRestAndPausedFullDurationIsStillVisible() {
         val fresh = TrainPilotUiState(defaultRestSec = 60, activeWorkoutId = "first", activeWorkoutGeneration = 1)
         assertFalse(StudioRestTimer.visible(fresh))

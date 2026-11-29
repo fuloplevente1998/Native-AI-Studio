@@ -853,7 +853,7 @@ class TrainPilotViewModel : ViewModel() {
                                 state.currentSubScreen != SubScreen.ACTIVE_OUTDOOR_GPS) targetScreen else state.currentSubScreen,
                             activeSetsByExerciseId = (if (adopting) emptyMap() else state.activeSetsByExerciseId) + nativeSets,
                             activeSets = nativeSets[selected?.id] ?: state.activeSets)
-                        if (lastAppliedWorkoutId != incomingId) {
+                        if (lastAppliedWorkoutId != incomingId || state.activeWorkoutGeneration != frame.optLong("generation")) {
                             lastAppliedWorkoutId = incomingId
                             lastAppliedRemoteRestEndAt = 0L
                         }
@@ -870,7 +870,13 @@ class TrainPilotViewModel : ViewModel() {
                             }
                         } else 0L
                         val frameRestEndAt = if (frame.optBoolean("workoutPaused")) 0L else maxOf(frame.optLong("restEndAt", 0L), autoRestEndAt)
-                        if (frameRestEndAt > nowEpochMs) {
+                        val pausedRestMs = if (frame.optBoolean("workoutPaused"))
+                            maxOf(frame.optLong("pausedRestMillis"), autoObj?.takeIf { it.optString("phase") == "rest" }?.optLong("remainingMs") ?: 0L)
+                            else if (autoObj?.optString("phase") == "rest" && autoObj.optBoolean("paused")) autoObj.optLong("remainingMs") else 0L
+                        if (pausedRestMs > 0L) {
+                            lastAppliedRemoteRestEndAt = 0L
+                            nextState = com.repforge.app.StudioRestTimer.fromRemotePausedRest(nextState, pausedRestMs)
+                        } else if (frameRestEndAt > nowEpochMs) {
                             if (kotlin.math.abs(frameRestEndAt - lastAppliedRemoteRestEndAt) > 1000L || !nextState.restTimerRunning) {
                                 lastAppliedRemoteRestEndAt = frameRestEndAt
                                 if (!nextState.restTimerRunning || kotlin.math.abs(frameRestEndAt - nextState.restTimerEndEpochMs) > 1500L) {

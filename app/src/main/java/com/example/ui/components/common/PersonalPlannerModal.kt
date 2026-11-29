@@ -106,7 +106,7 @@ fun PersonalPlannerModalDialog(
     var selectedGoal by remember { mutableStateOf(initialGoalHu) }
     var selectedExperience by remember { mutableStateOf(initialExperienceHu) }
     var selectedLocation by remember { mutableStateOf(initialLocationHu) }
-    val equipmentCatalog = listOf(
+    val equipmentCatalog = remember { listOf(
         "Saját testsúly" to "Alap saját testsúlyos gyakorlatok (fekvőtámasz, plank, guggolás)",
         "Egykezes kézisúlyzó (1 db)" to "1 db kézisúlyzós gyakorlatok (pl. goblet guggolás, egykezes evezés)",
         "Kézisúlyzó pár (2 db)" to "Páros egykezes súlyzós gyakorlatok (nyomások, kitörések, kar)",
@@ -124,8 +124,8 @@ fun PersonalPlannerModalDialog(
         "Edzőtermi gépek / Csigás gépek" to "Lábtoló, hátlehúzó, csigás és vezetett gépek",
         "Alacsony, stabil rúd" to "Fordított evezéshez használható fix rúd",
         "Biztonságos szalagrögzítő" to "Stabil pont a gumiszalagos húzó és nyomó gyakorlatokhoz"
-    )
-    val equipments = equipmentCatalog.map { it.first }
+    ) }
+    val equipments = remember(equipmentCatalog) { equipmentCatalog.map { it.first }.toSet() }
 
     fun parseInitialEquipments(raw: String): Set<String> {
         val tokens = raw.split(',').map { it.trim() }.filter { it.isNotBlank() }

@@ -19,7 +19,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.example.ui.theme.GlassScrollChrome
-import com.example.ui.theme.glassHeaderMaterial
+import com.example.ui.theme.pinnedListGlassMaterial
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.ui.draw.clipToBounds
@@ -232,7 +232,7 @@ internal fun StudioCoachRecommendations(
                 if (pinnedList) {
                     GlassScrollChrome(modifier = Modifier.fillMaxSize().clipToBounds(), rootInset = 0.dp, localWindow = true,
                         top = {
-                            Column(Modifier.fillMaxWidth().glassHeaderMaterial(palette, listShape)
+                            Column(Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, listShape)
                                 .then(if (palette.isLiquidGlass) Modifier else Modifier.background(palette.surfaceCard, listShape))) {
                                 heading()
                                 HorizontalDivider(color = palette.coachAdviceDividerColor(),

@@ -56,7 +56,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -256,7 +255,7 @@ internal fun ProgramEditorContent(
 
         val totalExercisesInDay = currentDay?.exercises?.size ?: 0
         val exerciseReorder = com.example.ui.components.rememberTrainPilotReorderState()
-        currentDay?.exercises?.forEachIndexed { index, ex ->
+        currentDay?.exercises?.forEachIndexed { index, ex -> key(currentDay.id, ex.id) {
             val isExpanded = state.expandedEditorExerciseId == ex.id
             val draftKey = currentDay.id to ex.id
             val fields = pendingPrescriptions[draftKey] ?: com.example.model.StudioProgramPrescriptionDraft(
@@ -268,7 +267,6 @@ internal fun ProgramEditorContent(
             fun editPrescription(change: (com.example.model.StudioProgramPrescriptionDraft) -> com.example.model.StudioProgramPrescriptionDraft) {
                 pendingPrescriptions[draftKey] = change(pendingPrescriptions[draftKey] ?: fields)
             }
-            var dragAccumY by remember(ex.id, index) { mutableFloatStateOf(0f) }
 
             Surface(
                 shape = RoundedCornerShape(16.dp),
@@ -433,7 +431,7 @@ internal fun ProgramEditorContent(
                     }
                 }
             }
-        }
+        } }
 
         TrainPilotOutlinedButton(
             onClick = onOpenExerciseLibrary,

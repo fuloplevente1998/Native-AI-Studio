@@ -101,6 +101,10 @@ internal object StudioRestTimer {
         )
     }
 
+    /** Display the authoritative paused duration without creating a deadline or changing ownership. */
+    internal fun fromRemotePausedRest(state: TrainPilotUiState, remainingMs: Long): TrainPilotUiState =
+        skipped(state).copy(restTimerRemainingSec = ceil(remainingMs.coerceAtLeast(0L) / 1000.0).toInt().coerceIn(0, 600))
+
     internal fun fromRemoteRestEndAt(
         state: TrainPilotUiState,
         restEndAtEpochMs: Long,
