@@ -45,11 +45,14 @@ internal fun Modifier.liquidDropMaterial(palette: TrainPilotPalette, shape: Shap
     val optical = liquidDropUsesLens(true, KyantGlass.supported, LocalGlassPowerSave.current,
         LocalGlassOverlay.current, fullOptics, LocalGlassChromeUnderlap.current,
         allowMeasurement, live, role)
+    val matcher = allowMeasurement || (live && role == GlassMaterialRole.Selection)
     if (optical) {
         val scene = LocalKyantScene.current.forThisWindow()
         if (scene != null) return kyantGlass(scene, palette, shape, role, accent, pressSource)
+            .then(if (matcher) Modifier.matcherCrystalRim(palette, shape, role, explicitMeasurement = allowMeasurement) else Modifier)
     }
     // The control's shared indication owns touch feedback, not the material.
     val brush = remember(palette, role, accent) { Brush.verticalGradient(liquidDropPaints(palette, role, accent)) }
     return background(brush, shape).trainPilotGlassRim(palette, shape, role)
+        .then(if (matcher) Modifier.matcherCrystalRim(palette, shape, role, explicitMeasurement = allowMeasurement) else Modifier)
 }
