@@ -1,6 +1,12 @@
 package com.repforge.app.ui.onboarding
 
 import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.trainPilotPageBackdrop
 import androidx.compose.ui.platform.LocalContext
 import com.repforge.app.NativeDataReplacement
 import com.repforge.app.data.store.TrainPilotSettingsStore
@@ -39,6 +45,12 @@ internal fun NativeFirstLaunchGate(viewModel: com.example.ui.viewmodel.TrainPilo
     val destination = NativeOnboardingPolicy.destination(settings.onboarding128)
     val language = com.example.model.AppLanguage.entries.firstOrNull { it.code.equals(settings.language, true) }
         ?: com.example.model.AppLanguage.HU
+    if (destination == NativeOnboardingPolicy.Destination.HOME && !settings.onboardingPermissionsPending) {
+        content()
+        return
+    }
+    // One background and one activity window throughout all first-run steps.
+    Box(Modifier.fillMaxSize().trainPilotPageBackdrop(LocalTrainPilotPalette.current).testTag("onboarding_stable_host")) {
     when (destination) {
         NativeOnboardingPolicy.Destination.HOME -> {
             if (settings.onboardingPermissionsPending) {
@@ -46,7 +58,7 @@ internal fun NativeFirstLaunchGate(viewModel: com.example.ui.viewmodel.TrainPilo
                     profileSkipped = settings.onboarding128 == NativeOnboardingPolicy.SKIPPED,
                     saving = saving, failed = failed,
                     onFinished = { write { store.finishOnboardingPermissions(it) } })
-            } else content()
+            }
         }
         NativeOnboardingPolicy.Destination.WELCOME -> NativeOnboardingScreen(
             settings = settings, destination = destination, saving = saving, failed = failed,
@@ -66,4 +78,5 @@ internal fun NativeFirstLaunchGate(viewModel: com.example.ui.viewmodel.TrainPilo
             )
         }
     }
+}
 }
