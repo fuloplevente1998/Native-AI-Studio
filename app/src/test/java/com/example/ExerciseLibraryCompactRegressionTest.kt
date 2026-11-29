@@ -276,4 +276,23 @@ class ExerciseLibraryCompactRegressionTest {
             assertEquals("Queue controls must not open details or start a workout", 0, otherActions)
         }
     }
+
+    @Test fun longCatalogComposesViewportAndCanReachLastExercise() {
+        val catalog = (0 until 200).map { ExerciseItem(id = "cache_$it", nameHu = "Gyakorlat $it") }
+        var selected: String? = null
+        compose.setContent {
+            CompositionLocalProvider(LocalTrainPilotStrings provides TrainPilotStrings.forLanguage(AppLanguage.HU)) {
+                TrainPilotTheme {
+                    ExerciseLibraryScreen(TrainPilotUiState(exercises = catalog),
+                        onBack = {}, onOpenSettings = {}, onSearchQueryChange = {}, onSelectCategory = {},
+                        onSelectExercise = { selected = it })
+                }
+            }
+        }
+        compose.onNodeWithTag("exercise_library_row_cache_0").assertExists()
+        compose.onNodeWithTag("exercise_library_row_cache_199").assertDoesNotExist()
+        compose.onNodeWithTag("exercise_library_scroll").performScrollToKey("cache_199")
+        compose.onNodeWithTag("exercise_library_row_cache_199").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals("cache_199", selected) }
+    }
 }
