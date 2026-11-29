@@ -20,6 +20,15 @@ class WearMainNavigationTest {
         }
     }
 
+    @Test fun idlePageMotionIsDirectionalAndNeverRunsForBlockedOrUnchangedRoutes() {
+        assertEquals(1, wearPageTravel("home", "journal", true))
+        assertEquals(-1, wearPageTravel("calendar", "metrics", true))
+        assertEquals(0, wearPageTravel("home", "settings", true))
+        assertNull(wearPageTravel("home", "journal", false))
+        assertNull(wearPageTravel("home", "home", true))
+        assertNull(wearPageTravel(null, "home", true))
+    }
+
     @Test fun systemRimRemainsUnclaimed() {
         val back = WEAR_SWIPE_BACK_EDGE_DP
         val rim = WEAR_SWIPE_RIM_DP
