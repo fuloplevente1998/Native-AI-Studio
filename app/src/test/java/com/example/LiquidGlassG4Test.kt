@@ -17,8 +17,8 @@ class LiquidGlassG4Test {
             .substringBefore("@Composable")
         assertTrue(material.contains("LocalPinnedGlassChrome.current.forThisWindow()"))
         assertTrue(material.contains("LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current"))
-        assertTrue(material.contains("glassHeaderMaterial(palette, shape)"))
-        assertTrue(material.contains("else paletteGradientChrome(palette, shape)"))
+        assertTrue(material.contains("glassHeaderMaterial(palette, shape, showRim = showRim)"))
+        assertTrue(material.contains("else paletteGradientChrome(palette, shape, showRim = showRim)"))
         for (path in listOf("ui/screens/log/LogTabScreen.kt",
             "ui/components/StudioHealthMetricsBrowser.kt", "ui/screens/workout/ExerciseLibraryScreen.kt",
             "ui/screens/workout/ProgramsListScreen.kt", "ui/components/StudioCoachDomainPanels.kt")) {

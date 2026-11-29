@@ -67,11 +67,12 @@ internal fun refractiveChromeMinimumBlurDp(clarity: Int): Float =
 
 /** One lens over the local scrolling viewport; retain the cheap palette paint when no local capture is active. */
 @Composable
-internal fun Modifier.pinnedListGlassMaterial(palette: TrainPilotPalette, shape: Shape): Modifier =
+internal fun Modifier.pinnedListGlassMaterial(palette: TrainPilotPalette, shape: Shape,
+    showRim: Boolean = true): Modifier =
     if (LocalPinnedGlassChrome.current.forThisWindow() != null &&
         LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current)
-        glassHeaderMaterial(palette, shape)
-    else paletteGradientChrome(palette, shape)
+        glassHeaderMaterial(palette, shape, showRim = showRim)
+    else paletteGradientChrome(palette, shape, showRim = showRim)
 
 @Composable
 internal fun Modifier.glassHeaderMaterial(palette: TrainPilotPalette, shape: Shape,

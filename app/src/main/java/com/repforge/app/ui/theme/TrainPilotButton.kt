@@ -5,6 +5,7 @@ import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.TrainPilotPalette
 import com.example.ui.theme.liquidDropMaterial
+import com.example.ui.theme.pinnedListGlassMaterial
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.BorderStroke
 import com.example.ui.theme.trainPilotGlassRim
@@ -124,6 +125,7 @@ fun TrainPilotGlassPrimaryButton(
     interactionSource: MutableInteractionSource? = null,
     preserveSemanticPaint: Boolean = false,
     liveMaterial: Boolean = true,
+    pinnedChrome: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -136,9 +138,10 @@ fun TrainPilotGlassPrimaryButton(
     val paint = glassPrimaryActionColors(palette, enabled, colors, preserveSemanticPaint)
     TrainPilotPaintedButtonSurface(modifier, separateTouchSlot = true) { painted ->
         TrainPilotPressFeedback(paint, enabled, interactionSource) { feedbackColors, source ->
-            val surface = painted.liquidDropMaterial(palette, shape, GlassMaterialRole.Selection,
-                accent = palette.primary, live = liveMaterial, allowMeasurement = true, pressSource = source)
-            Button(onClick, surface.glassTouchBubble(source, enabled, shape, domeLens = liveMaterial), enabled, shape,
+            val surface = if (pinnedChrome) painted.pinnedListGlassMaterial(palette, shape)
+                else painted.liquidDropMaterial(palette, shape, GlassMaterialRole.Selection,
+                    accent = palette.primary, live = liveMaterial, allowMeasurement = true, pressSource = source)
+            Button(onClick, surface.glassTouchBubble(source, enabled, shape, domeLens = liveMaterial && !pinnedChrome), enabled, shape,
                 feedbackColors, null, border, contentPadding, source, content)
         }
     }

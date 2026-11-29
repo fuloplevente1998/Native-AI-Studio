@@ -622,12 +622,17 @@ fun ProgramsListScreen(
                 }
             },
             bottom = {
+        val singleGlassAction = palette.isLiquidGlass && !state.programsTabCustomOnly
+        val actionBarShape = RoundedCornerShape(18.dp)
         Column(Modifier.fillMaxWidth().padding(top = if (palette.isLiquidGlass) 2.dp else 4.dp)
-            .pinnedListGlassMaterial(palette, RoundedCornerShape(18.dp))
-            .then(if (palette.isLiquidGlass) Modifier else Modifier
-                .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(18.dp))
-                .background(palette.surface, RoundedCornerShape(18.dp)))
-            .padding(horizontal = 8.dp, vertical = if (palette.isLiquidGlass) 2.dp else 4.dp)
+            .then(when {
+                singleGlassAction -> Modifier
+                palette.isLiquidGlass -> Modifier.pinnedListGlassMaterial(palette, actionBarShape, showRim = false)
+                else -> Modifier.trainPilotBorder(1.dp, palette.cardBorder, actionBarShape)
+                    .background(palette.surface, actionBarShape)
+            })
+            .padding(horizontal = if (singleGlassAction) 0.dp else 8.dp,
+                vertical = if (singleGlassAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
             .testTag("programs_fixed_actions"),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
@@ -637,9 +642,10 @@ fun ProgramsListScreen(
             ) {
                 TrainPilotGlassPrimaryButton(
                     onClick = { showCreateCustomProgramDialog = true },
-                    // The pinned action bar already owns the live lens; no second lens behind this button.
+                    // A lone action owns the pinned material itself. A group uses one rimless backing.
                     liveMaterial = false,
-                    shape = RoundedCornerShape(14.dp),
+                    pinnedChrome = singleGlassAction,
+                    shape = if (singleGlassAction) actionBarShape else RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = palette.primary,
                         contentColor = palette.onPrimary
