@@ -38,8 +38,15 @@ class LiquidGlassG4Test {
         }
         for (file in listOf("StudioRestTimerDock.kt", "StudioWorkoutHandoverBar.kt")) {
             val text = source("ui/components/$file")
-            assertTrue(file, text.contains("GlassMaterialRole.Performance"))
-            assertTrue(file, text.contains("glassTile("))
+            assertTrue(file, text.contains(".paletteGradientChrome(palette,"))
+            assertFalse(file, text.contains("Modifier.glassHeaderMaterial(palette"))
+        }
+        val shared = source("ui/theme/GlassSurfaces.kt").substringAfter("internal fun Modifier.paletteGradientChrome(")
+        assertTrue(shared.contains("if (!palette.isLiquidGlass) return this"))
+        assertTrue(shared.contains("background(brush, shape).trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance)"))
+        assertFalse(shared.contains("kyantGlass("))
+        for (p in LiquidGlassPalettes.all) {
+            assertTrue(com.example.ui.theme.paletteChromeStops(p).distinct().size > 1)
         }
         assertTrue(glassOpticsEnabledFor(SubScreen.NONE))
     }

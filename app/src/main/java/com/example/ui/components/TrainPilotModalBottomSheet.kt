@@ -14,6 +14,10 @@ import com.example.ui.theme.sheetSceneLumaCap
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.draw.clip
 import com.example.ui.theme.LocalGlassOverlay
 import com.example.ui.theme.GlassMaterialRole
@@ -72,6 +76,7 @@ internal fun TrainPilotModalBottomSheet(
     },
     contentWindowInsets: @Composable () -> WindowInsets = { BottomSheetDefaults.windowInsets },
     @Suppress("UNUSED_PARAMETER") staticGlass: Boolean = false,
+    cacheFrozenScene: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = BottomSheetDefaults.ExpandedShape
@@ -104,7 +109,7 @@ internal fun TrainPilotModalBottomSheet(
         val frozen = if (glass) remember(parentScene) { freezeSheetScene(parentScene) } else null
         val cap = sheetSceneLumaCap(palette.glassClarity)
         // Static scene layer is reused by the one opt-in local scrolling capture, if present.
-        val layer = if (glass && KyantGlass.active(palette) && LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current)
+        val layer = if (glass && !cacheFrozenScene && KyantGlass.active(palette) && LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current)
             rememberKyantSceneBackdrop(palette, frozen, cap) else null
         val scene = if (layer != null) rememberKyantScene(layer) else null
         CompositionLocalProvider(
@@ -119,7 +124,30 @@ internal fun TrainPilotModalBottomSheet(
             if (glass) {
                 val background = Modifier.matchParentSize().clip(shape)
                     .graphicsLayer { alpha = sheetSceneOpacity(palette.glassClarity) }
-                if (layer != null) KyantSceneBackground(layer, background)
+                if (cacheFrozenScene) {
+                    // One display list, owned by this sheet. A size / palette / frozen source
+                    // change invalidates drawWithCache; scrolling children never rerecord it.
+                    val cachedLayer = rememberGraphicsLayer()
+                    Box(background.drawWithCache {
+                        var recorded = false
+                        onDrawBehind {
+                            var hardware = false
+                            drawIntoCanvas { hardware = it.nativeCanvas.isHardwareAccelerated }
+                            if (hardware) {
+                                if (!recorded) {
+                                    cachedLayer.record(this, layoutDirection, androidx.compose.ui.unit.IntSize(
+                                        size.width.toInt().coerceAtLeast(1), size.height.toInt().coerceAtLeast(1))) {
+                                        drawGlassSceneCompose(palette, frozen, Offset.Zero,
+                                            size.width.coerceAtLeast(1f), size.height.coerceAtLeast(1f), cap)
+                                    }
+                                    recorded = true
+                                }
+                                drawLayer(cachedLayer)
+                            } else drawGlassSceneCompose(palette, frozen, Offset.Zero,
+                                size.width.coerceAtLeast(1f), size.height.coerceAtLeast(1f), cap)
+                        }
+                    })
+                } else if (layer != null) KyantSceneBackground(layer, background)
                 else Box(background.drawWithCache {
                     onDrawBehind {
                         drawGlassSceneCompose(palette, frozen, Offset.Zero,

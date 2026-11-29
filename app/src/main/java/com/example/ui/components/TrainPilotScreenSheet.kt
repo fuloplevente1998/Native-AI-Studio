@@ -90,6 +90,7 @@ fun TrainPilotScreenSheet(
     fillHeight: Boolean = false,
     /** Compatibility flag: all glass sheets use the same bounded translucent background. */
     staticGlass: Boolean = false,
+    cacheFrozenScene: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -101,6 +102,7 @@ fun TrainPilotScreenSheet(
         containerColor = palette.background,
         contentColor = palette.textPrimary,
         staticGlass = staticGlass,
+        cacheFrozenScene = cacheFrozenScene,
         dragHandle = {
             androidx.compose.foundation.layout.Box(
                 Modifier
@@ -130,6 +132,7 @@ fun TrainPilotRouteSheet(
     onDismiss: () -> Unit,
     testTag: String,
     fillHeight: Boolean = false,
+    cacheFrozenScene: Boolean = false,
     content: @Composable () -> Unit
 ) {
     var generation by remember { mutableIntStateOf(0) }
@@ -141,6 +144,7 @@ fun TrainPilotRouteSheet(
             },
             testTag = testTag,
             fillHeight = fillHeight,
+            cacheFrozenScene = cacheFrozenScene,
             content = content
         )
     }
