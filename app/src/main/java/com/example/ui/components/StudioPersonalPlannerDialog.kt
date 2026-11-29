@@ -23,7 +23,8 @@ internal fun StudioPersonalPlannerDialog(
     completeOnboarding: Boolean = false,
     onOnboardingSkip: (() -> Unit)? = null,
     onboardingHeader: (@Composable () -> Unit)? = null,
-    onboardingBusy: Boolean = false
+    onboardingBusy: Boolean = false,
+    onboardingFailed: Boolean = false
 ) {
     val state by viewModel.uiState.collectAsState()
     val scope = rememberCoroutineScope()
@@ -32,7 +33,7 @@ internal fun StudioPersonalPlannerDialog(
     var trainingStyle by remember { mutableStateOf<String?>(null) }
     var progressionMode by remember { mutableStateOf<String?>(null) }
     fun save(recommended: Boolean): PersonalPlannerSave = { h, w, goal, exp, loc, eq, days, dur, muscles, exercises ->
-        if (!saving) {
+        if (!saving && !onboardingBusy) {
             saving = true
             failed = false
             viewModel.saveInitialProfileAndPlan(h, w, goal, exp, loc, eq, days, dur, muscles, exercises,
@@ -56,7 +57,7 @@ internal fun StudioPersonalPlannerDialog(
             saving = saving || onboardingBusy,
             onOnboardingSkip = onOnboardingSkip,
             onboardingHeader = onboardingHeader,
-            failed = failed,
+            failed = failed || onboardingFailed,
             gentlerStart = com.example.model.suggestGentlerStarterPlan(state.todayRecoveryReading),
             trainingStyle = trainingStyle,
             progressionMode = progressionMode,
