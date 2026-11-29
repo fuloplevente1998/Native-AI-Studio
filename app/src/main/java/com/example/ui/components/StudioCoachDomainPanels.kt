@@ -21,6 +21,8 @@ import androidx.compose.foundation.verticalScroll
 import com.example.ui.theme.GlassScrollChrome
 import com.example.ui.theme.glassHeaderMaterial
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
@@ -148,13 +150,16 @@ internal fun StudioCoachRecommendations(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
                         .testTag("studio_coach_fixed_advice_header"))
             }
-            val adviceRows: @Composable () -> Unit = {
+            val adviceReason: @Composable () -> Unit = {
                     if (sharedReason != null) Surface(color = palette.glassStateTile(palette.warning, palette.warning.copy(alpha = 0.14f)), shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).testTag("studio_coach_shared_reason")) {
                         Text(sharedReason, color = palette.textPrimary, style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
                     }
-                    state.exercises.forEach { row ->
+            }
+            val adviceRow: @Composable (Int) -> Unit = { index ->
+                val row = state.exercises[index]
+                Column {
                         val open = openRow == row.id
                         val chipColor = when (row.advice.action) {
                             "increase", "start", "reps" -> palette.success
@@ -225,7 +230,7 @@ internal fun StudioCoachRecommendations(
                     .fillMaxWidth().testTag("studio_coach_advice_list")
                     .trainPilotBorder(0.75.dp, palette.cardBorder, listShape)) {
                 if (pinnedList) {
-                    GlassScrollChrome(modifier = Modifier.fillMaxSize(), rootInset = 0.dp, localWindow = true,
+                    GlassScrollChrome(modifier = Modifier.fillMaxSize().clipToBounds(), rootInset = 0.dp, localWindow = true,
                         top = {
                             Column(Modifier.fillMaxWidth().glassHeaderMaterial(palette, listShape)
                                 .then(if (palette.isLiquidGlass) Modifier else Modifier.background(palette.surfaceCard, listShape))) {
@@ -235,17 +240,21 @@ internal fun StudioCoachRecommendations(
                             }
                         }
                     ) { scrollModifier, topInset, bottomInset ->
-                        Column(scrollModifier.verticalScroll(rememberScrollState())
-                            .testTag("studio_coach_advice_scroll")
-                            .padding(horizontal = 12.dp)) {
-                            Spacer(Modifier.height(topInset))
-                            adviceRows()
-                            Spacer(Modifier.height(bottomInset + 6.dp))
+                        LazyColumn(
+                            modifier = scrollModifier.testTag("studio_coach_advice_scroll"),
+                            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = topInset, bottom = bottomInset + 6.dp)
+                        ) {
+                            if (sharedReason != null) item(key = "shared_reason", contentType = "reason") { adviceReason() }
+                            items(state.exercises.size, key = { "exercise_${state.exercises[it].id}" },
+                                contentType = { "advice" }) { adviceRow(it) }
                         }
                     }
                 } else Column(Modifier.padding(vertical = 6.dp)) {
                     heading()
-                    Column(Modifier.padding(horizontal = 12.dp)) { adviceRows() }
+                    Column(Modifier.padding(horizontal = 12.dp)) {
+                        adviceReason()
+                        state.exercises.indices.forEach { index -> key(state.exercises[index].id) { adviceRow(index) } }
+                    }
                 }
             }
         }

@@ -27,7 +27,8 @@ import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 import com.repforge.app.ui.theme.trainPilotBorder
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -196,17 +197,18 @@ internal fun ProgramEditorContent(
             Text(trW(state.language, "Programnév mentése", "Save program name", "Programmname speichern", "Salvează numele programului"))
         }
 
+        val dayLabels = remember(program.days, state.language) { program.days.map { it.localizedDayCode(state.language) } }
         // Segmented A nap | B nap selector (Mockup 4/4 #6)
         if (palette.isLiquidGlass && program.days.isNotEmpty()) {
-            com.example.ui.components.LiquidSegmentedTabs(program.days.map { it.localizedDayCode(state.language) },
+            com.example.ui.components.LiquidSegmentedTabs(dayLabels,
                 dayIndex, onSelectDayIndex, "program_day_track", scrollable = true) { _, label, _ ->
                 Text(label, style = MaterialTheme.typography.titleSmall, maxLines = 1)
             }
-        } else Row(
-            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        } else LazyRow(
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            program.days.forEachIndexed { idx, d ->
+            itemsIndexed(program.days, key = { _, day -> day.id }, contentType = { _, _ -> "program_day" }) { idx, d ->
                 val selected = idx == dayIndex
                 val shape = RoundedCornerShape(12.dp)
                 val role = programDayGlassRole(selected)

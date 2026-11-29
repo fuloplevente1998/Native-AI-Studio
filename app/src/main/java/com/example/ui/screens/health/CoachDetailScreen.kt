@@ -165,8 +165,8 @@ internal fun CoachPageLayout(
                     end = TrainPilotCardSpacing.ScreenGutter, top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                item { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { upper() } }
-                item { recommendations(false, Modifier.fillMaxWidth()) }
+                item(key = "coach_upper", contentType = "summary") { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { upper() } }
+                item(key = "coach_advice", contentType = "advice") { recommendations(false, Modifier.fillMaxWidth()) }
             }
         } else {
             Column(Modifier.fillMaxSize().padding(horizontal = TrainPilotCardSpacing.ScreenGutter)

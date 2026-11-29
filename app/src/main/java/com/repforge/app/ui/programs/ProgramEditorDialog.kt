@@ -79,7 +79,8 @@ internal fun ProgramEditorDialog(
 ) {
     val context = LocalContext.current
     val resources = remember(context, language) { nativeResources(context, language) }
-    val labels = words(resources)
+    val labels = remember(resources) { words(resources) }
+    val exerciseById = remember(exercises) { exercises.associateBy { it.id } }
     var draft by remember(opened?.program?.id, language) {
         mutableStateOf(NativeProgramEditor.from(opened, language).let { initial ->
             if (initial.days.isEmpty()) NativeProgramEditor.addDay(initial, "1") else initial
@@ -99,8 +100,8 @@ internal fun ProgramEditorDialog(
     }
     val choices = remember(exercises, search, language) {
         val q = search.trim().lowercase(Locale.ROOT)
-        exercises.filter { q.isEmpty() || listOf(it.nameHu, it.nameEn, it.nameDe, it.nameRo)
-            .any { name -> name.lowercase(Locale.ROOT).contains(q) } }.take(80)
+        exercises.asSequence().filter { q.isEmpty() || listOf(it.nameHu, it.nameEn, it.nameDe, it.nameRo)
+            .any { name -> name.lowercase(Locale.ROOT).contains(q) } }.take(80).toList()
     }
     AlertDialog(
         onDismissRequest = { if (!saving) onCancel() },
@@ -153,10 +154,10 @@ internal fun ProgramEditorDialog(
                     }, enabled = !saving, modifier = Modifier.testTag("program_editor_remove_day")) { Text(labels.remove) }
                     active.entries.forEachIndexed { ix, entry ->
                         val id = runCatching { NativeProgramEditor.exerciseId(entry) }.getOrDefault("?")
-                        val name = exercises.firstOrNull { it.id == id }?.let { exerciseName(it, language) } ?: id
+                        val name = exerciseById[id]?.let { exerciseName(it, language) } ?: id
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                             TextButton(onClick = { prescriptionRequest = PrescriptionRequest(active.id, ix, id) },
-                                enabled = !saving && exercises.any { it.id == id },
+                                enabled = !saving && exerciseById.containsKey(id),
                                 modifier = Modifier.weight(1f).testTag("program_editor_rx_$ix")) {
                                 Column {
                                     Text("${ix + 1}. $name")
@@ -180,7 +181,7 @@ internal fun ProgramEditorDialog(
                         modifier = Modifier.fillMaxWidth().testTag("program_editor_search"),
                         label = { Text(labels.exerciseSearch) })
                     LazyColumn(Modifier.fillMaxWidth().heightIn(max = 148.dp).testTag("program_editor_choices")) {
-                        items(choices, key = { it.id }) { exercise ->
+                        items(choices, key = { it.id }, contentType = { "exercise" }) { exercise ->
                             TextButton(onClick = {
                                 editDay(NativeProgramEditor.addExercise(active, exercise.id))
                             }, enabled = active.entries.size < 60 && !saving,
@@ -216,7 +217,7 @@ internal fun ProgramEditorDialog(
     )
     prescriptionRequest?.let { request ->
         val entry = draft.days.firstOrNull { it.id == request.dayId }?.entries?.getOrNull(request.index)
-        val source = exercises.firstOrNull { it.id == request.exerciseId }
+        val source = exerciseById[request.exerciseId]
         if (entry != null && source != null && NativeProgramEditor.exerciseId(entry) == request.exerciseId) {
             val effective = NativeProgramPrescription.effective(opened?.program, entry, source,
                 draft.prescriptionEdits, defaultRestSeconds)
