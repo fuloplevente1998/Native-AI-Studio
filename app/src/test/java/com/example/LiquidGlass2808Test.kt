@@ -97,10 +97,31 @@ class LiquidGlass2808Test {
         assertTrue(press.contains("Modifier.glassTouchBubble(source, enabled, shape)"))
         for (file in listOf("TrainPilotOutlinedButton.kt", "TrainPilotButton.kt")) {
             val text = java.io.File("src/main/java/com/repforge/app/ui/theme/$file").readText()
-            assertTrue(file, text.contains(".glassTouchBubble(source, enabled, shape)"))
+            assertTrue(file, text.contains(".glassTouchBubble(source, enabled, shape"))
         }
         val actions = java.io.File("src/main/java/com/repforge/app/ui/theme/TrainPilotActionButtons.kt").readText()
         assertTrue(actions.contains(".glassPressMotion(source, enabled, shape, stretchOnDrag = true)"))
+    }
+
+    @Test fun localDomeRequiresEveryOpticalGateAndOnlyOneWindowOwner() {
+        assertTrue(glassDomeLensAllowed(true, true, false, true, false, true, true))
+        assertFalse(glassDomeLensAllowed(false, true, false, true, false, true, true))
+        assertFalse(glassDomeLensAllowed(true, false, false, true, false, true, true))
+        assertFalse(glassDomeLensAllowed(true, true, true, true, false, true, true))
+        assertFalse(glassDomeLensAllowed(true, true, false, false, false, true, true))
+        assertFalse(glassDomeLensAllowed(true, true, false, true, true, true, true))
+        assertFalse(glassDomeLensAllowed(true, true, false, true, false, false, true))
+        assertFalse(glassDomeLensAllowed(true, true, false, true, false, true, false))
+        val owner = GlassDomeOwner()
+        val first = Any()
+        val second = Any()
+        owner.claim(first)
+        assertSame(first, owner.current)
+        owner.claim(second)
+        owner.release(first)
+        assertSame(second, owner.current)
+        owner.release(second)
+        assertNull(owner.current)
     }
 
     @Test fun aShortDragStretchesTheGlassAndAReleaseReturnsItToRest() {

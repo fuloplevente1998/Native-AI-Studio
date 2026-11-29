@@ -129,8 +129,8 @@ fun TrainPilotGlobalTopHeaderAndNav(
     val palette = LocalTrainPilotPalette.current
     val selection = remember(palette) { palette.selectionColors() }
     var showLangMenu by remember { mutableStateOf(false) }
-    // A settings overlay takes precedence over its retained origin tab. The two
-    // tracks have independent row coordinates, but only the active row owns a drop.
+    // A settings overlay takes precedence over its retained origin tab. Both rows
+    // report to one header-coordinate track, with one active destination.
     val shortcutIndex = when {
         currentSubScreen == SubScreen.SETTINGS_MAIN -> 3
         currentTab == MainTab.COACH || currentSubScreen == SubScreen.COACH_DETAIL -> 0
@@ -139,7 +139,19 @@ fun TrainPilotGlobalTopHeaderAndNav(
         else -> -1
     }
 
-    Box(Modifier.fillMaxWidth()) {
+    val glassNav = palette.glassEffectsActive(LocalGlassOpticsEnabled.current)
+    val pillTrack = if (glassNav) remember { GlassPillTrack(commonCoordinates = true) } else null
+    val tabSelected = listOf(
+        currentTab == MainTab.HOME && currentSubScreen == SubScreen.NONE,
+        (currentTab == MainTab.PROGRAMS || currentSubScreen == SubScreen.PROGRAMS_LIST) && currentSubScreen != SubScreen.SETTINGS_MAIN,
+        isWorkoutTabSelected(currentTab, currentSubScreen),
+        currentTab == MainTab.PROGRESS && currentSubScreen == SubScreen.NONE,
+        currentTab == MainTab.HEALTH && currentSubScreen == SubScreen.NONE
+    ).map { it && (!palette.isLiquidGlass || shortcutIndex < 0) }
+    val trackShape = RoundedCornerShape(50)
+
+    val destination = if (shortcutIndex >= 0) 5 + shortcutIndex else tabSelected.indexOf(true)
+    Box(Modifier.fillMaxWidth().glassPillHost(pillTrack)) {
     if (palette.isLiquidGlass) {
         // Only the optical background is feathered. The foreground stays sharp and
         // interactive; the shared dark upper scene is visible at the lower edge.
@@ -153,6 +165,11 @@ fun TrainPilotGlobalTopHeaderAndNav(
             }
             .glassHeaderMaterial(palette, RoundedCornerShape(0.dp), preserveOriginalMaterial = true)
             .testTag("top_header_glass_background"))
+    }
+    if (pillTrack != null) {
+        GlassPillRowBackground(pillTrack, 0, trackShape, palette)
+        GlassPillRowBackground(pillTrack, 1, trackShape, palette)
+        GlassSelectionPill(pillTrack, destination, trackShape, palette, selection.border)
     }
     Surface(
         color = if (palette.isLiquidGlass) Color.Transparent else palette.customCardPaint ?: palette.background,
@@ -204,8 +221,7 @@ fun TrainPilotGlobalTopHeaderAndNav(
                 // Keep the brand outside the track and retain the original legacy controls verbatim.
                 if (palette.isLiquidGlass) {
                     val shape = RoundedCornerShape(50)
-                    val track = if (palette.glassEffectsActive(LocalGlassOpticsEnabled.current))
-                        remember { GlassPillTrack() } else null
+                    val track = pillTrack
                     val labels = listOf(strings.navCoach, strings.navLog, strings.navCalendar, strings.settingsTitle)
                     val icons = listOf(TrainPilotCoachIcon, Icons.Default.Description, Icons.Default.CalendarMonth, Icons.Default.Settings)
                     val tags = listOf("top_bar_coach_button", "top_bar_journal_button", "top_bar_calendar_button", "top_bar_settings_button")
@@ -213,15 +229,15 @@ fun TrainPilotGlobalTopHeaderAndNav(
                         { onSelectTab(MainTab.COACH) }, { onSelectTab(MainTab.LOG) },
                         { onSelectTab(MainTab.CALENDAR) }, onOpenSettings)
                     Box(Modifier.width(214.dp)
-                        .glassHeaderControl(palette, shape, GlassMaterialRole.Navigation)
+                        .then(if (track != null) Modifier.glassPillRow(track, 0)
+                            else Modifier.glassHeaderControl(palette, shape, GlassMaterialRole.Navigation))
                         .testTag("top_shortcut_track").padding(2.dp)) {
-                        if (track != null) GlassSelectionPill(track, shortcutIndex, shape, palette, selection.border)
                         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup(),
                             horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                             labels.forEachIndexed { index, label ->
                                 TopNavPillItem(label, icons[index], shortcutIndex == index, actions[index],
                                     modifier = Modifier.weight(1f).fillMaxHeight(),
-                                    testTag = tags[index], compact = true, pillTrack = track, pillIndex = index,
+                                    testTag = tags[index], compact = true, pillTrack = track, pillIndex = 5 + index,
                                     iconOnly = index >= 2, sharedGlassRow = true)
                             }
                         }
@@ -309,16 +325,6 @@ fun TrainPilotGlobalTopHeaderAndNav(
 
             // 2. Fő navigációs sor: Kezdőlap | Programok | Edzés | Fejlődés | Egészség (5 optimális fül)
             // Liquid Glass: one shared glass pill slides between the tabs (spring, liquid stretch).
-            val glassNav = palette.glassEffectsActive(LocalGlassOpticsEnabled.current)
-            val pillTrack = if (glassNav) remember { GlassPillTrack() } else null
-            val tabSelected = listOf(
-                currentTab == MainTab.HOME && currentSubScreen == SubScreen.NONE,
-                (currentTab == MainTab.PROGRAMS || currentSubScreen == SubScreen.PROGRAMS_LIST) && currentSubScreen != SubScreen.SETTINGS_MAIN,
-                isWorkoutTabSelected(currentTab, currentSubScreen),
-                currentTab == MainTab.PROGRESS && currentSubScreen == SubScreen.NONE,
-                currentTab == MainTab.HEALTH && currentSubScreen == SubScreen.NONE
-            ).map { it && (!palette.isLiquidGlass || shortcutIndex < 0) }
-            val trackShape = RoundedCornerShape(50)
             val navRow: @Composable () -> Unit = {
             Row(
                 modifier = Modifier
@@ -384,9 +390,7 @@ fun TrainPilotGlobalTopHeaderAndNav(
             }
             }
             if (pillTrack != null) {
-                Box(Modifier.fillMaxWidth().glassHeaderControl(palette, trackShape, GlassMaterialRole.Navigation)
-                    .padding(2.dp)) {
-                    GlassSelectionPill(pillTrack, tabSelected.indexOf(true), trackShape, palette, selection.border)
+                Box(Modifier.fillMaxWidth().glassPillRow(pillTrack, 1).padding(2.dp)) {
                     navRow()
                 }
             } else navRow()
@@ -424,7 +428,7 @@ internal fun TopNavPillItem(
     val source = remember { MutableInteractionSource() }
     val ownGlass = !hosted && (selected || (compact && !sharedGlassRow))
     val observeDrag = if (hosted && selected && rememberGlassMotionEnabled()) pillTrack?.drag?.observe() ?: Modifier else Modifier
-    val selectedModifier = if (glass) observeDrag.trainPilotPressIndication(itemShape, source)
+    val selectedModifier = if (glass) observeDrag.trainPilotPressIndication(itemShape, source, domeLens = hosted)
         .selectable(selected, interactionSource = source,
             indication = null, role = Role.Tab, onClick = onClick)
         .then(if (ownGlass) Modifier.glassHeaderControl(palette, itemShape,

@@ -27,7 +27,8 @@ internal fun advanceMainTabScrollEpochs(
 
 private fun NavRoute.contentKey(epochs: IntArray): String {
     val detail = when (subScreen) {
-        SubScreen.NONE -> if (tab == MainTab.LOG) "1" else if (tab == MainTab.PROGRESS) "${view?.progressMainSection ?: 0}" else ""
+        // Section is local to Progress: replacing this provider destroyed its animated selector.
+        SubScreen.NONE -> if (tab == MainTab.LOG) "1" else ""
         SubScreen.LOG_WORKOUT_DETAIL, SubScreen.LOG_ROUTE_MAP -> view?.selectedLogWorkoutId.orEmpty()
         SubScreen.EXERCISE_DETAIL -> view?.selectedExerciseId.orEmpty()
         SubScreen.PRIVATE_PHOTOS -> view?.privatePhotoWorkoutId.orEmpty()

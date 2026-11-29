@@ -1,6 +1,12 @@
 package com.repforge.app.ui.onboarding
 
 import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.trainPilotPageBackdrop
 import androidx.compose.ui.platform.LocalContext
 import com.repforge.app.NativeDataReplacement
 import com.repforge.app.data.store.TrainPilotSettingsStore
@@ -37,22 +43,40 @@ internal fun NativeFirstLaunchGate(viewModel: com.example.ui.viewmodel.TrainPilo
         }
     }
     val destination = NativeOnboardingPolicy.destination(settings.onboarding128)
-    var permissionsPending by remember(context) { mutableStateOf(firstRunPermissionsPending(context)) }
-    if (destination == NativeOnboardingPolicy.Destination.WELCOME && permissionsPending) {
-        NativeOnboardingPermissions(settings.language, viewModel) { permissionsPending = false }
+    val language = com.example.model.AppLanguage.entries.firstOrNull { it.code.equals(settings.language, true) }
+        ?: com.example.model.AppLanguage.HU
+    if (destination == NativeOnboardingPolicy.Destination.HOME && !settings.onboardingPermissionsPending) {
+        content()
         return
     }
-    if (destination == NativeOnboardingPolicy.Destination.HOME) content()
-    else NativeOnboardingScreen(settings = settings, destination = destination,
-        saving = saving, failed = failed,
-        onBegin = { write { store.transitionOnboarding(settings.onboarding128, NativeOnboardingPolicy.IN_PROGRESS, it) } },
-        onSkip = { write { store.transitionOnboarding(settings.onboarding128, NativeOnboardingPolicy.SKIPPED, it) } },
-        profileEditor = { dismiss ->
+    // One background and one activity window throughout all first-run steps.
+    Box(Modifier.fillMaxSize().trainPilotPageBackdrop(LocalTrainPilotPalette.current).testTag("onboarding_stable_host")) {
+    when (destination) {
+        NativeOnboardingPolicy.Destination.HOME -> {
+            if (settings.onboardingPermissionsPending) {
+                OnboardingFullPermissions(language, viewModel,
+                    profileSkipped = settings.onboarding128 == NativeOnboardingPolicy.SKIPPED,
+                    saving = saving, failed = failed,
+                    onFinished = { write { store.finishOnboardingPermissions(it) } })
+            }
+        }
+        NativeOnboardingPolicy.Destination.WELCOME -> NativeOnboardingScreen(
+            settings = settings, destination = destination, saving = saving, failed = failed,
+            onBegin = { write { store.transitionOnboarding(settings.onboarding128, NativeOnboardingPolicy.IN_PROGRESS, it) } },
+            onBack = {},
+            onSelectLanguage = { lang -> write { store.setOnboardingAppearance(it, language = lang.code.lowercase()) } },
+            onSelectPalette = { id -> write { store.setOnboardingAppearance(it, paletteId = id) } })
+        NativeOnboardingPolicy.Destination.PROFILE -> {
+            // The profile is the actual full-height editor, not another intermediary screen.
             com.example.ui.components.StudioPersonalPlannerDialog(
-                viewModel = viewModel, completeOnboarding = true, onDismiss = dismiss
+                viewModel = viewModel, completeOnboarding = true,
+                onboardingBusy = saving,
+                onboardingFailed = failed,
+                onOnboardingSkip = { write { store.transitionOnboarding(settings.onboarding128, NativeOnboardingPolicy.SKIPPED, it) } },
+                onboardingHeader = { OnboardingProgress(language, stage = 3) },
+                onDismiss = { write { store.transitionOnboarding(settings.onboarding128, NativeOnboardingPolicy.WELCOME, it) } }
             )
-        },
-        onBack = {},
-        onSelectLanguage = { lang -> write { store.setOnboardingAppearance(it, language = lang.code.lowercase()) } },
-        onSelectPalette = { id -> write { store.setOnboardingAppearance(it, paletteId = id) } })
+        }
+    }
+}
 }

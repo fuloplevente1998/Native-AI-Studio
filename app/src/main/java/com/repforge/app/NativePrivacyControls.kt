@@ -24,6 +24,14 @@ object NativePrivacyControls {
             .getBoolean(feature, feature !in setOf(SAMSUNG_HEALTH, TRAINPILOT_WEAR))
     }
 
+    /** First-run switches start unselected; never overwrite explicit earlier decisions. */
+    internal fun initializeFirstRunChoices(context: Context): Map<String, Boolean> {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val options = listOf(GPS, NOTIFICATIONS, HEALTH_CONNECT, SAMSUNG_HEALTH, TRAINPILOT_WEAR)
+        options.filterNot { prefs.contains(it) }.forEach { set(context, it, false) }
+        return options.associateWith { enabled(context, it) }
+    }
+
     /** Synchronous durable commit: workers recheck this flag before publishing any records. */
     @JvmStatic
     fun set(context: Context, feature: String, enabled: Boolean) {

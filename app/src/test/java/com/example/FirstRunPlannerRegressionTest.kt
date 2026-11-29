@@ -80,22 +80,29 @@ class FirstRunPlannerRegressionTest {
     }
 
     private fun beginAndEdit() {
-        awaitTag("first_run_permissions")
-        compose.onNodeWithTag("first_run_permissions_skip").performClick()
         awaitTag("onboarding_welcome")
-        compose.onNodeWithTag("onboarding_begin").performClick()
-        awaitTag("onboarding_profile")
-        // DataStore can publish PROFILE before the saving coroutine's finally
-        // re-enables its action. A disabled click is intentionally ignored.
-        await {
-            compose.onAllNodesWithTag("onboarding_edit_profile").fetchSemanticsNodes().singleOrNull()?.let {
-                !it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)
-            } == true
-        }
-        compose.onNodeWithTag("onboarding_edit_profile").assertIsEnabled().performClick()
+        compose.onNodeWithTag("first_run_permissions").assertDoesNotExist()
+        compose.onNodeWithTag("onboarding_begin").performScrollTo().performClick()
         awaitTag("profile_height_box")
+        compose.onNodeWithTag("onboarding_stable_host").assertExists()
+        compose.onNodeWithTag("onboarding_inline_form").assertExists()
+        compose.onNodeWithTag("onboarding_step_3_active").assertExists()
+        compose.onNodeWithTag("onboarding_edit_profile").assertDoesNotExist()
         compose.onNodeWithTag("full_height_form_footer").assertIsDisplayed()
         compose.onNodeWithTag("profile_field_height").assertDoesNotExist()
+    }
+
+    private fun finishPermissions() {
+        awaitTag("first_run_permissions")
+        compose.onNodeWithTag("onboarding_stable_host").assertExists()
+        compose.onNodeWithTag("onboarding_inline_form").assertDoesNotExist()
+        assertTrue(runBlocking { store.current().onboardingPermissionsPending })
+        compose.onNodeWithTag("gated_home").assertDoesNotExist()
+        compose.onNodeWithTag("onboarding_step_3_done").assertExists()
+        compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("first_run_permissions_skip"))
+        compose.onNodeWithTag("first_run_permissions_skip").performClick()
+        awaitTag("gated_home")
+        assertFalse(runBlocking { store.current().onboardingPermissionsPending })
     }
 
     @Test fun continueUsesApprovedPlannerAndCommitsProfileAndPlanBeforeHome() {
@@ -112,7 +119,7 @@ class FirstRunPlannerRegressionTest {
         compose.onNodeWithTag("profile_progression_mode_box").performScrollTo().performClick()
         compose.onNodeWithText("Lineáris").performClick()
         compose.onNodeWithTag("planner_save_button").assertIsDisplayed().performClick()
-        awaitTag("gated_home")
+        finishPermissions()
 
         val saved = runBlocking { store.current() }
         assertEquals("complete", saved.onboarding128)
@@ -145,7 +152,7 @@ class FirstRunPlannerRegressionTest {
         compose.onNodeWithTag("profile_progression_mode_box").performScrollTo().performClick()
         compose.onNodeWithText("RIR / Coach").performClick()
         compose.onNodeWithTag("planner_recommended_button").performClick()
-        awaitTag("gated_home")
+        finishPermissions()
         val saved = runBlocking { store.current() }
         assertEquals("complete", saved.onboarding128)
         assertEquals(quick.program.id, saved.activeProgramId)
@@ -166,11 +173,12 @@ class FirstRunPlannerRegressionTest {
         compose.onNodeWithText("HIT-inspirált").performClick()
         compose.onNodeWithTag("planner_skip_btn").performClick()
         await { compose.onAllNodesWithTag("profile_height_box").fetchSemanticsNodes().isEmpty() }
-        assertEquals("in_progress", runBlocking { store.current().onboarding128 })
+        awaitTag("onboarding_welcome")
+        assertEquals("welcome", runBlocking { store.current().onboarding128 })
         assertEquals("{}", runBlocking { store.current().profileJson })
         assertNull(runBlocking { store.current().trainingModes197Json })
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
-        compose.onNodeWithTag("onboarding_edit_profile").performClick()
+        compose.onNodeWithTag("onboarding_begin").performScrollTo().performClick()
         awaitTag("profile_height_box")
         compose.onNodeWithTag("profile_height_box").assertTextContains("179 cm")
     }
@@ -183,13 +191,12 @@ class FirstRunPlannerRegressionTest {
                 .put("daysPerWeek", 4).put("minutes", 75).put("lineage", "keep"))
         }
         show()
-        awaitTag("onboarding_profile")
-        compose.onNodeWithTag("onboarding_welcome").assertDoesNotExist()
-        compose.onNodeWithTag("onboarding_edit_profile").performClick()
         awaitTag("profile_height_box")
+        compose.onNodeWithTag("onboarding_welcome").assertDoesNotExist()
+        compose.onNodeWithTag("onboarding_edit_profile").assertDoesNotExist()
         compose.onNodeWithTag("profile_height_box").assertTextContains("185 cm")
         compose.onNodeWithTag("planner_save_button").performClick()
-        awaitTag("gated_home")
+        finishPermissions()
         assertEquals("keep", JSONObject(runBlocking { store.current().profileJson }).getString("lineage"))
     }
 

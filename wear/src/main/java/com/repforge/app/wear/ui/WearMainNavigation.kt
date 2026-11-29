@@ -1,6 +1,13 @@
 package com.repforge.app.wear
 
 import android.view.ViewConfiguration
+import android.os.PowerManager
+import android.provider.Settings
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,10 +43,20 @@ internal fun wearAdjacentMainRoute(route: String?, direction: Int): String? {
     return wearMainRoutes.getOrNull(index + direction)
 }
 
+/** The outgoing screen is never retained; live workout/lock and power-save paths snap. */
+internal fun wearPageTravel(previous: String?, next: String?, allowed: Boolean): Int? {
+    if (!allowed || previous == null || next == null || previous == next) return null
+    val from = wearMainRoutes.indexOf(previous)
+    val to = wearMainRoutes.indexOf(next)
+    return if (from >= 0 && to >= 0) if (to > from) 1 else -1 else 0
+}
+
 @Composable
 internal fun WearMainNavigation(
     route: String?,
     onPage: (String) -> Unit,
+    screenRoute: String? = route,
+    allowMotion: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val index = wearMainRoutes.indexOf(route)
@@ -47,6 +64,17 @@ internal fun WearMainNavigation(
     val theme = LocalWearHomeTheme.current
     val context = LocalContext.current
     val windowFocused = LocalWindowInfo.current.isWindowFocused
+    val previousScreen = remember { androidx.compose.runtime.mutableStateOf(screenRoute) }
+    val motionAllowed = allowMotion && windowFocused &&
+        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f &&
+        context.getSystemService(PowerManager::class.java)?.isPowerSaveMode != true
+    val direction = remember(screenRoute) { wearPageTravel(previousScreen.value, screenRoute, motionAllowed) }
+    val travel = remember(screenRoute) { Animatable(if (direction == null) 1f else 0f) }
+    SideEffect { previousScreen.value = screenRoute }
+    LaunchedEffect(travel, motionAllowed) {
+        if (!motionAllowed || direction == null) travel.snapTo(1f)
+        else travel.animateTo(1f, tween(durationMillis = 180, easing = FastOutSlowInEasing))
+    }
     val focus = remember { FocusRequester() }
     val rotary = remember(route) { WearRotaryEditor212() }
     val pixelsPerDetent = remember(context) { ViewConfiguration.get(context).scaledVerticalScrollFactor }
@@ -104,7 +132,13 @@ internal fun WearMainNavigation(
         }
     }
     Box(Modifier.fillMaxSize().background(theme.backgroundColor).then(rotaryModifier).then(gesture)) {
-        Box(Modifier.fillMaxSize().padding(bottom = if (index >= 0) 10.dp else 0.dp)) {
+        Box(Modifier.fillMaxSize().padding(bottom = if (index >= 0) 10.dp else 0.dp)
+            .then(if (motionAllowed && direction != null && travel.value < 1f)
+                Modifier.graphicsLayer {
+                    val progress = travel.value
+                    alpha = .86f + .14f * progress
+                    translationX = (direction ?: 0) * 12.dp.toPx() * (1f - progress)
+                } else Modifier)) {
             content()
         }
         if (index >= 0) {

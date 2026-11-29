@@ -59,8 +59,6 @@ internal fun NativeOnboardingScreen(
     saving: Boolean,
     failed: Boolean,
     onBegin: () -> Unit,
-    onSkip: () -> Unit,
-    profileEditor: @Composable (onDismiss: () -> Unit) -> Unit,
     onBack: () -> Unit,
     onSelectLanguage: (AppLanguage) -> Unit = {},
     onSelectPalette: (Int) -> Unit = {}
@@ -72,17 +70,10 @@ internal fun NativeOnboardingScreen(
     var expandedFamily by rememberSaveable { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val strings = remember(context, settings.language) { nativeResources(context, settings.language) }
-    var profileOpen by remember(destination) { mutableStateOf(false) }
+    BackHandler { if (!saving) onBack() }
 
-    BackHandler {
-        when {
-            profileOpen && !saving -> profileOpen = false
-            !saving -> onBack()
-        }
-    }
-
-    // Root-sized backdrop, not a gradient that stretches when a family expands.
-    Box(Modifier.fillMaxSize().trainPilotPageBackdrop(palette)) {
+    // The gate owns the single stable full-window backdrop.
+    Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
             .verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
@@ -94,6 +85,7 @@ internal fun NativeOnboardingScreen(
             TrainPilotMountainLogo(modifier = Modifier.size(58.dp))
             Text("TrainPilot", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = palette.primary)
         }
+        OnboardingProgress(language, stage = 1)
         Text(
             text = strings.getString(if (destination == NativeOnboardingPolicy.Destination.WELCOME)
                 R.string.native_onboarding_welcome else R.string.native_onboarding_profile),
@@ -141,10 +133,7 @@ internal fun NativeOnboardingScreen(
             modifier = Modifier.testTag("onboarding_error"), color = colors.dangerText)
         if (saving) CircularProgressIndicator(modifier = Modifier.testTag("onboarding_saving"))
         TrainPilotGlassPrimaryButton(
-            onClick = {
-                if (destination == NativeOnboardingPolicy.Destination.WELCOME) onBegin()
-                else profileOpen = true
-            },
+            onClick = onBegin,
             enabled = !saving,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag(
                 if (destination == NativeOnboardingPolicy.Destination.WELCOME)
@@ -154,18 +143,6 @@ internal fun NativeOnboardingScreen(
             Text(strings.getString(if (destination == NativeOnboardingPolicy.Destination.WELCOME)
                 R.string.native_onboarding_begin else R.string.native_onboarding_edit))
         }
-        TrainPilotOutlinedButton(
-            onClick = onSkip, enabled = !saving,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .testTag("onboarding_skip")
-        ) { Text(strings.getString(R.string.native_onboarding_skip), color = colors.text) }
-        if (destination == NativeOnboardingPolicy.Destination.PROFILE)
-            Text(strings.getString(R.string.native_onboarding_resume_info), color = colors.muted,
-                fontSize = 14.sp)
     }
-    }
-
-    if (profileOpen) {
-        profileEditor { if (!saving) profileOpen = false }
     }
 }

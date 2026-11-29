@@ -74,6 +74,7 @@ data class TrainPilotUserSettings(
     val healthBackupConsent: Boolean = false,
     val autoWriteWorkoutToHealthConnect: Boolean = false,
     val onboarding128: String = "complete",
+    val onboardingPermissionsPending: Boolean = false,
     val profileJson: String = "{}",
     val weightRange: String = "30",
     val cloudDeviceId: String = "",
@@ -147,6 +148,7 @@ class TrainPilotSettingsStore(private val context: Context,
         val KEY_HEALTH_BACKUP_CONSENT = booleanPreferencesKey("healthBackupConsent")
         val KEY_AUTO_WRITE_HC = booleanPreferencesKey("autoWriteWorkoutToHealthConnect")
         val KEY_ONBOARDING_128 = stringPreferencesKey("onboarding128")
+        val KEY_ONBOARDING_PERMISSIONS_PENDING = booleanPreferencesKey("onboardingPermissionsPendingLocal")
         val KEY_TRAINING_PROFILE = stringPreferencesKey("trainingProfile128")
         val KEY_WEIGHT_RANGE = stringPreferencesKey("weightRange")
         val KEY_CLOUD_DEVICE_ID = stringPreferencesKey("cloudDevice")
@@ -247,6 +249,7 @@ class TrainPilotSettingsStore(private val context: Context,
             healthBackupConsent = prefs[KEY_HEALTH_BACKUP_CONSENT] ?: false,
             autoWriteWorkoutToHealthConnect = prefs[KEY_AUTO_WRITE_HC] ?: false,
             onboarding128 = prefs[KEY_ONBOARDING_128] ?: "complete",
+            onboardingPermissionsPending = prefs[KEY_ONBOARDING_PERMISSIONS_PENDING] ?: false,
             profileJson = prefs[KEY_TRAINING_PROFILE] ?: "{}",
             weightRange = prefs[KEY_WEIGHT_RANGE] ?: "30",
             cloudDeviceId = prefs[KEY_CLOUD_DEVICE_ID] ?: "",
@@ -350,6 +353,7 @@ class TrainPilotSettingsStore(private val context: Context,
                         "First-run profile changed before completion"
                     }
                     prefs[KEY_ONBOARDING_128] = NativeOnboardingPolicy.COMPLETE
+                    prefs[KEY_ONBOARDING_PERMISSIONS_PENDING] = true
                 }
                 prefs[KEY_TRAINING_PROFILE] = checked
                 prefs[KEY_ACTIVE_PROGRAM_ID] = programId
@@ -632,12 +636,28 @@ class TrainPilotSettingsStore(private val context: Context,
             context.trainPilotDataStore.edit { prefs ->
                 if ((prefs[KEY_ONBOARDING_128] ?: "complete") == expected) {
                     prefs[KEY_ONBOARDING_128] = next
+                    prefs[KEY_ONBOARDING_PERMISSIONS_PENDING] = next != NativeOnboardingPolicy.WELCOME
                     changed = true
                 }
             }
             changed
         }
     }
+
+    /** Local final-step marker is committed with the profile/skip transition, never imported. */
+    internal suspend fun finishOnboardingPermissions(ticket: NativeDataReplacement.Continuation): Boolean =
+        NativeDataReplacement.mutate(context) {
+            ticket.requireCurrent(context)
+            var changed = false
+            context.trainPilotDataStore.edit { prefs ->
+                if (prefs[KEY_ONBOARDING_PERMISSIONS_PENDING] == true &&
+                    NativeOnboardingPolicy.destination(prefs[KEY_ONBOARDING_128] ?: "complete") == NativeOnboardingPolicy.Destination.HOME) {
+                    prefs.remove(KEY_ONBOARDING_PERMISSIONS_PENDING)
+                    changed = true
+                }
+            }
+            changed
+        }
 
     /** One atomic profile+completion write; never starts a program or touches a draft. */
     internal suspend fun completeOnboarding(expectedProfileJson: String, fields: Map<String, String>,
@@ -651,6 +671,7 @@ class TrainPilotSettingsStore(private val context: Context,
                     (prefs[KEY_TRAINING_PROFILE] ?: "{}") == expectedProfileJson) {
                     prefs[KEY_TRAINING_PROFILE] = checked.toString()
                     prefs[KEY_ONBOARDING_128] = NativeOnboardingPolicy.COMPLETE
+                    prefs[KEY_ONBOARDING_PERMISSIONS_PENDING] = true
                     changed = true
                 }
             }
@@ -841,6 +862,7 @@ class TrainPilotSettingsStore(private val context: Context,
                     source.optString("onboarding128", "complete"),
                     data.has("draft") && !data.isNull("draft"))
             else if (replaceTrainingModesOnMissing) prefs[KEY_ONBOARDING_128] = NativeOnboardingPolicy.COMPLETE
+            if (replaceTrainingModesOnMissing) prefs.remove(KEY_ONBOARDING_PERMISSIONS_PENDING)
             // Main #128 profile is a separate document under portable settings,
             // not Google account identity. An explicit empty object clears it.
             if (source.has("profile")) {

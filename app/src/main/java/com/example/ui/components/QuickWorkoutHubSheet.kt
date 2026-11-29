@@ -61,12 +61,6 @@ fun QuickWorkoutHubSheet(
     val palette = LocalTrainPilotPalette.current
     TrainPilotScreenSheet(onDismiss = onDismiss, testTag = "quick_workout_sheet", fillHeight = true) {
         Column(Modifier.fillMaxSize()) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(qw(language, "Gyors edzés", "Quick workout", "Schnelltraining", "Antrenament rapid"),
-                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
-                    color = palette.textPrimary, modifier = Modifier.weight(1f))
-                TrainPilotRedCloseButton(onClick = onDismiss, modifier = Modifier.testTag("quick_workout_close"))
-            }
             // Segmented tabs: Strength · Timed · Outdoor.
             val modes = listOf(QuickWorkoutMode.REPS, QuickWorkoutMode.TIMED, QuickWorkoutMode.OUTDOOR)
             val tabs = listOf(
@@ -75,9 +69,11 @@ fun QuickWorkoutHubSheet(
                 qw(language, "Kültéri", "Outdoor", "Outdoor", "Exterior")
             )
             val segShape = RoundedCornerShape(14.dp)
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("quick_workout_header"),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (palette.isLiquidGlass) {
                 LiquidSegmentedTabs(tabs, tab, onSelectTab, "quick_workout_track",
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                    modifier = Modifier.weight(1f),
                     itemTag = { "quick_tab_$it" }, weights = tabs.map { trainPilotLabelWeight(it, tabs) }) { i, label, selected ->
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         WorkoutModeArt(modes[i], Modifier.width(35.dp), height = 28.dp, selected = selected)
@@ -85,7 +81,7 @@ fun QuickWorkoutHubSheet(
                     }
                 }
             } else Surface(shape = segShape, color = palette.glassCardFill(palette.surfaceCard),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+                modifier = Modifier.weight(1f)
                     .trainPilotGlassMaterial(palette, segShape)
                     .trainPilotBorder(1.dp, palette.cardBorder, segShape)) {
                 Row(Modifier.padding(3.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -109,6 +105,8 @@ fun QuickWorkoutHubSheet(
                         }
                     }
                 }
+            }
+                TrainPilotRedCloseButton(onClick = onDismiss, modifier = Modifier.testTag("quick_workout_close"))
             }
             Box(Modifier.fillMaxWidth().weight(1f).testTag("quick_workout_body")) {
                 when (tab) {

@@ -1,5 +1,9 @@
 package com.example.ui.components
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,21 +38,15 @@ fun TrainPilotFullHeightFormSheet(
     closeTestTag: String = "",
     dismissEnabled: Boolean = true,
     content: @Composable () -> Unit,
-    confirmButton: @Composable () -> Unit
+    confirmButton: @Composable () -> Unit,
+    headerExtra: (@Composable () -> Unit)? = null,
+    footerExtra: (@Composable () -> Unit)? = null,
+    inline: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
     val mayDismiss by rememberUpdatedState(dismissEnabled)
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true,
-        confirmValueChange = { it != SheetValue.Hidden || mayDismiss })
-    TrainPilotModalBottomSheet(
-        onDismissRequest = { if (mayDismiss) onDismiss() },
-        modifier = Modifier.trainPilotSheetTopSafeArea().fillMaxHeight().testTag("full_height_form_sheet"),
-        sheetState = sheetState,
-        containerColor = palette.surface,
-        contentColor = palette.textPrimary,
-        dragHandle = null
-    ) {
+    val form: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().fillMaxHeight().imePadding().navigationBarsPadding()) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
@@ -58,6 +56,7 @@ fun TrainPilotFullHeightFormSheet(
                     fontWeight = FontWeight.Bold, color = palette.textPrimary)
                 TrainPilotRedCloseButton(onClick = onDismiss, testTag = closeTestTag, enabled = dismissEnabled)
             }
+            headerExtra?.invoke()
             Box(Modifier.weight(1f).fillMaxWidth().testTag("full_height_form_body").padding(horizontal = 16.dp)) {
                 content()
             }
@@ -69,7 +68,27 @@ fun TrainPilotFullHeightFormSheet(
                 TrainPilotOutlinedButton(onClick = onDismiss, enabled = dismissEnabled, modifier = Modifier.fillMaxWidth()) {
                     Text(strings.cancelBtn, color = palette.textPrimary)
                 }
+                footerExtra?.invoke()
             }
         }
+    }
+    if (inline) {
+        // First-run uses the same form in the activity window, not a second dialog window.
+        BackHandler { if (mayDismiss) onDismiss() }
+        Box(Modifier.fillMaxWidth().fillMaxHeight().windowInsetsPadding(WindowInsets.safeDrawing)
+            .testTag("full_height_form_sheet")) {
+            Box(Modifier.fillMaxWidth().fillMaxHeight().testTag("onboarding_inline_form")) { form() }
+        }
+    } else {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true,
+        confirmValueChange = { it != SheetValue.Hidden || mayDismiss })
+    TrainPilotModalBottomSheet(
+        onDismissRequest = { if (mayDismiss) onDismiss() },
+        modifier = Modifier.trainPilotSheetTopSafeArea().fillMaxHeight().testTag("full_height_form_sheet"),
+        sheetState = sheetState,
+        containerColor = palette.surface,
+        contentColor = palette.textPrimary,
+        dragHandle = null
+    ) { form() }
     }
 }

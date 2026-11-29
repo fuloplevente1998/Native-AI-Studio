@@ -54,6 +54,7 @@ internal object NativeOnboardingPolicy {
     }
 
     fun canTransition(from: String, to: String): Boolean = when (to) {
+        WELCOME -> from == IN_PROGRESS
         IN_PROGRESS -> from == WELCOME || from == "pending" || from == SKIPPED
         SKIPPED -> from == WELCOME || from == "pending" || from == IN_PROGRESS
         else -> false

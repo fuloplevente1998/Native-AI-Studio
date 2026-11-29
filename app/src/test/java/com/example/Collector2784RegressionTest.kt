@@ -92,6 +92,57 @@ class Collector2784RegressionTest {
         compose.onNodeWithTag("progress_section_icon_2", useUnmergedTree = true).assertExists()
     }
 
+    @Test fun liquidProgressOuterDropStretchesBothWaysAndStaysIndependentOfStatisticsTabs() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        android.provider.Settings.Global.putFloat(context.contentResolver,
+            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        var active by mutableStateOf(0)
+        compose.setContent {
+            TrainPilotTheme(palette = com.example.ui.theme.TrainPilotPalettes.getById(35)) {
+                val state = TrainPilotUiState(currentTab = com.example.model.MainTab.PROGRESS, progressMainSection = active)
+                com.example.ui.components.TrainPilotRouteContent(state) {
+                com.example.ui.screens.ProgressTabScreen(
+                    uiState = state,
+                    strings = TrainPilotStrings.forLanguage(AppLanguage.HU),
+                    onSelectMainSection = { active = it },
+                    onSelectExercise = {}, onSelectRange = {}, onSelectVolumeBar = {},
+                    onSelectExpandedStatsCard = {}, onSelectStatsSubTab = {},
+                    onToggleCardioFilterStepsMode = {}, onOpenWorkoutDetail = {},
+                    onOpenSettings = {}, onOpenPalettePicker = {}
+                )
+                }
+            }
+        }
+        val outer = hasTestTag("glass_selection_pill") and hasAnyAncestor(hasTestTag("progress_section_track"))
+        fun pill() = compose.onNode(outer, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        compose.waitForIdle()
+        for (destination in listOf(2, 0, 2, 0)) {
+            val start = pill()
+            val tab = compose.onNodeWithTag("progress_section_tab_$destination")
+            val target = tab.fetchSemanticsNode().boundsInRoot
+            compose.mainClock.autoAdvance = false
+            try {
+                tab.performClick()
+                var widest = start.width
+                var intermediate = false
+                repeat(24) {
+                    compose.mainClock.advanceTimeByFrame()
+                    compose.onAllNodes(outer, useUnmergedTree = true).assertCountEquals(1)
+                    val b = pill()
+                    widest = maxOf(widest, b.width)
+                    if (b.center.x > minOf(start.center.x, target.center.x) + 1f &&
+                        b.center.x < maxOf(start.center.x, target.center.x) - 1f) intermediate = true
+                }
+                assertTrue("Outer section drop must travel", intermediate)
+                assertTrue("Outer section drop must stretch", widest > maxOf(start.width, target.width) + 2f)
+            } finally { compose.mainClock.autoAdvance = true }
+            compose.waitForIdle()
+            tab.assertIsSelected()
+            compose.runOnIdle { assertEquals(destination, active) }
+            assertEquals(target.center.x, pill().center.x, 2f)
+        }
+    }
+
     @Test fun selectedStepDayIsShownOnceAndAllHistorySlidesUpFromFixedButton() {
         val today = LocalDate.now()
         val origin = "jc11f4b421ddb36a29ecd87f514775d"

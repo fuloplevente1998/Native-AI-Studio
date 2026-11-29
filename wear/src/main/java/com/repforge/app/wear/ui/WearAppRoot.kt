@@ -181,7 +181,7 @@ internal fun TrainPilotWearApp(
                     "calendar" -> calendarBackRoute = "home"
                 }
                 route = destination
-            }) {
+            }, screenRoute = route, allowMotion = workout.value == null && !touchLocked) {
                 val active = workout.value
                 when {
                     touchLocked && active != null -> WearTouchLockedScreen189(active,restRemaining.value,health.value,touchCopy,onUnlock={

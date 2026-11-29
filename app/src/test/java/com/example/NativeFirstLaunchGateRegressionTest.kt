@@ -40,7 +40,7 @@ class NativeFirstLaunchGateRegressionTest {
             compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
         }
     }
-    @Test fun firstRunShowsWelcomeAndOnlyACommittedSkipOpensHome() {
+    @Test fun firstRunShowsAppearanceThenAutomaticProfileThenPermissionsAndOnlyCommittedFinishOpensHome() {
         val store = TrainPilotSettingsStore(context)
         runBlocking {
             store.initializeOnboardingForMigration(false)
@@ -50,18 +50,18 @@ class NativeFirstLaunchGateRegressionTest {
         compose.setContent { TrainPilotTheme {
             NativeFirstLaunchGate(com.example.ui.viewmodel.TrainPilotViewModel()) { Text("Home",Modifier.testTag("gated_home")) }
         } }
-        awaitTag("first_run_permissions")
-        compose.onNodeWithTag("first_run_permissions_continue").assertIsNotEnabled()
-        compose.onNodeWithTag("first_run_permissions_skip").performClick()
         awaitTag("onboarding_welcome")
-        assertEquals(false, com.repforge.app.ui.onboarding.firstRunPermissionsPending(context))
+        compose.onNodeWithTag("first_run_permissions").assertDoesNotExist()
+        compose.onNodeWithTag("onboarding_skip").assertDoesNotExist()
+        compose.onNodeWithTag("onboarding_step_1_active").assertExists()
+        compose.onNodeWithTag("onboarding_step_2_active").assertExists()
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
         compose.onNodeWithTag("onboarding_language_EN").performScrollTo().performClick()
         compose.waitUntil(30_000) {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             runBlocking { store.current().language == "en" } &&
-                compose.onAllNodes(hasTestTag("onboarding_skip") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(hasTestTag("onboarding_begin") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("settings_theme_category_toggle_4").performScrollTo().performClick()
         compose.onNodeWithTag("onboarding_palette_34").performScrollTo().performClick()
@@ -69,14 +69,55 @@ class NativeFirstLaunchGateRegressionTest {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             runBlocking { store.current().themeKey == "glass_ice" } &&
-                compose.onAllNodes(hasTestTag("onboarding_skip") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(hasTestTag("onboarding_begin") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag("onboarding_skip").performScrollTo().performClick()
+        compose.onNodeWithTag("onboarding_begin").performScrollTo().performClick()
+        awaitTag("profile_height_box")
+        compose.onNodeWithTag("onboarding_edit_profile").assertDoesNotExist()
+        compose.onNodeWithTag("onboarding_step_3_active").assertExists()
+        compose.waitUntil(30_000) {
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onAllNodes(hasTestTag("onboarding_skip") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("onboarding_skip").assertIsDisplayed().performClick()
+        awaitTag("first_run_permissions")
+        compose.onNodeWithTag("gated_home").assertDoesNotExist()
+        compose.onNodeWithTag("onboarding_step_3_skipped").assertExists()
+        compose.onNodeWithTag("onboarding_step_4_active").assertExists()
+        assertEquals(true, runBlocking { store.current().onboardingPermissionsPending })
+        compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("studio_google_cloud_card"))
+        compose.onNodeWithTag("studio_google_cloud_card").assertExists()
+        compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("first_run_permissions_skip"))
+        compose.onNodeWithTag("first_run_permissions_skip").performClick()
         awaitTag("gated_home")
+        assertEquals(false, runBlocking { store.current().onboardingPermissionsPending })
         assertEquals("skipped",runBlocking { store.current().onboarding128 })
         assertEquals("en", runBlocking { store.current().language })
         assertEquals("glass_ice", runBlocking { store.current().themeKey })
     }
+    @Test fun interruptedFinalPermissionStepResumesAfterProcessRestart() {
+        val store = TrainPilotSettingsStore(context)
+        runBlocking {
+            store.initializeOnboardingForMigration(false)
+            store.markMigrationComplete()
+            val ticket = com.repforge.app.NativeDataReplacement.continuationForCurrentData(context)
+            store.transitionOnboarding("welcome", "in_progress", ticket)
+            store.transitionOnboarding("in_progress", "skipped", ticket)
+            assertEquals(true, store.current().onboardingPermissionsPending)
+        }
+        compose.setContent { TrainPilotTheme {
+            NativeFirstLaunchGate(com.example.ui.viewmodel.TrainPilotViewModel()) { Text("Home", Modifier.testTag("gated_home")) }
+        } }
+        awaitTag("first_run_permissions")
+        compose.onNodeWithTag("onboarding_welcome").assertDoesNotExist()
+        compose.onNodeWithTag("gated_home").assertDoesNotExist()
+        compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("first_run_permissions_continue"))
+        compose.onNodeWithTag("first_run_permissions_continue").performClick()
+        awaitTag("gated_home")
+        assertEquals(false, runBlocking { store.current().onboardingPermissionsPending })
+    }
+
     @Test fun migratedUserDoesNotReceiveFreshInstallOnboarding() {
         val store=TrainPilotSettingsStore(context)
         runBlocking {

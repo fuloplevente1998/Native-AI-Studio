@@ -20,7 +20,11 @@ import com.example.ui.viewmodel.saveInitialProfileAndPlan
 internal fun StudioPersonalPlannerDialog(
     viewModel: TrainPilotViewModel,
     onDismiss: () -> Unit,
-    completeOnboarding: Boolean = false
+    completeOnboarding: Boolean = false,
+    onOnboardingSkip: (() -> Unit)? = null,
+    onboardingHeader: (@Composable () -> Unit)? = null,
+    onboardingBusy: Boolean = false,
+    onboardingFailed: Boolean = false
 ) {
     val state by viewModel.uiState.collectAsState()
     val scope = rememberCoroutineScope()
@@ -29,7 +33,7 @@ internal fun StudioPersonalPlannerDialog(
     var trainingStyle by remember { mutableStateOf<String?>(null) }
     var progressionMode by remember { mutableStateOf<String?>(null) }
     fun save(recommended: Boolean): PersonalPlannerSave = { h, w, goal, exp, loc, eq, days, dur, muscles, exercises ->
-        if (!saving) {
+        if (!saving && !onboardingBusy) {
             saving = true
             failed = false
             viewModel.saveInitialProfileAndPlan(h, w, goal, exp, loc, eq, days, dur, muscles, exercises,
@@ -50,8 +54,10 @@ internal fun StudioPersonalPlannerDialog(
             initialDurationMin = state.userWorkoutDurationMin,
             initialExcludedMuscles = state.userExcludedMusclesHu,
             initialExcludedExercises = state.userExcludedExercisesHu,
-            saving = saving,
-            failed = failed,
+            saving = saving || onboardingBusy,
+            onOnboardingSkip = onOnboardingSkip,
+            onboardingHeader = onboardingHeader,
+            failed = failed || onboardingFailed,
             gentlerStart = com.example.model.suggestGentlerStarterPlan(state.todayRecoveryReading),
             trainingStyle = trainingStyle,
             progressionMode = progressionMode,
@@ -66,7 +72,7 @@ internal fun StudioPersonalPlannerDialog(
                 if (state.programs.isEmpty()) null
                 else viewModel.recommendStarterProgram(equipment, location, experience, goal, days, duration, muscles, exercises)
             },
-            onDismiss = { if (!saving) onDismiss() }
+            onDismiss = { if (!saving && !onboardingBusy) onDismiss() }
         )
     }
 }
