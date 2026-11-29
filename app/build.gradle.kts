@@ -50,8 +50,8 @@ android {
     manifestPlaceholders["TRAINPILOT_MAPS_API_KEY"] = mapsApiKey
     minSdk = 26
     targetSdk = 36
-    versionCode = 282600 // Play scheme: release 2826, mobile suffix 00
-    versionName = "1.5.9"
+    versionCode = 282700 // Play scheme: release 2827, mobile suffix 00
+    versionName = "1.5.10"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     buildConfigField("String", "DEVELOPER_NAME", "\"FulTechStudios\"")
