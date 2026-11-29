@@ -244,6 +244,7 @@ class StudioCoachDomainRegressionTest {
         val upperBounds = upper.getUnclippedBoundsInRoot()
         val headerBounds = header.getUnclippedBoundsInRoot()
         val panelBounds = panel.getUnclippedBoundsInRoot()
+        compose.onNodeWithTag("studio_coach_advice_scroll").performScrollToKey("advice_ex-23_23")
         compose.onNodeWithTag("studio_coach_advice_ex-23").performScrollTo().assertIsDisplayed().performClick()
         compose.onNodeWithText("Gyakorlat részletei").performScrollTo().performClick()
         assertEquals("ex-23", opened)
