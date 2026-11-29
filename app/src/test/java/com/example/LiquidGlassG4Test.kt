@@ -17,8 +17,8 @@ class LiquidGlassG4Test {
             .substringBefore("@Composable")
         assertTrue(material.contains("LocalPinnedGlassChrome.current.forThisWindow()"))
         assertTrue(material.contains("LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current"))
-        assertTrue(material.contains("glassHeaderMaterial(palette, shape)"))
-        assertTrue(material.contains("else paletteGradientChrome(palette, shape)"))
+        assertTrue(material.contains("glassHeaderMaterial(palette, shape, showRim = showRim)"))
+        assertTrue(material.contains("else paletteGradientChrome(palette, shape, showRim = showRim)"))
         for (path in listOf("ui/screens/log/LogTabScreen.kt",
             "ui/components/StudioHealthMetricsBrowser.kt", "ui/screens/workout/ExerciseLibraryScreen.kt",
             "ui/screens/workout/ProgramsListScreen.kt", "ui/components/StudioCoachDomainPanels.kt")) {
@@ -62,7 +62,9 @@ class LiquidGlassG4Test {
         }
         val shared = source("ui/theme/GlassSurfaces.kt").substringAfter("internal fun Modifier.paletteGradientChrome(")
         assertTrue(shared.contains("if (!palette.isLiquidGlass) return this"))
-        assertTrue(shared.contains("background(brush, shape).trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance)"))
+        assertTrue(shared.contains("showRim: Boolean = true"))
+        assertTrue(shared.contains("background(brush, shape).then(if (showRim)"))
+        assertTrue(shared.contains("Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance) else Modifier)"))
         assertFalse(shared.contains("kyantGlass("))
         for (p in LiquidGlassPalettes.all) {
             assertTrue(com.example.ui.theme.paletteChromeStops(p).distinct().size > 1)
