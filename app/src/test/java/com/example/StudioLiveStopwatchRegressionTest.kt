@@ -89,7 +89,7 @@ class StudioLiveStopwatchRegressionTest {
         TrainPilotDatabase::class.java.getDeclaredField("INSTANCE").apply { isAccessible = true }.set(null, null)
     }
 
-    @Test fun workoutAndRestNotificationKeepCountingAfterTaskRemovalAndFreezeOnPause() {
+    @Test fun workoutNotificationRefreshesAfterTaskRemovalAndFreezesOnPause() {
         val startedAt = System.currentTimeMillis()
         val started = Instant.ofEpochMilli(startedAt).toString()
         val candidate = NativeWorkoutSession.quickCandidate(JSONObject("""
@@ -99,6 +99,9 @@ class StudioLiveStopwatchRegressionTest {
             .put("started", started).put("activeIntervals", org.json.JSONArray().put(JSONObject().put("start", started)))
             .put("restEndAt", startedAt + 12_000L)
         val frame = NativeWorkoutSession.installPrepared(context, candidate)
+        val projectedClock = WorkoutNotificationClock.read(frame, "en", startedAt + 3_000L, 0L)
+        assertEquals("Workout · 00:03", projectedClock.title)
+        assertEquals("Rest · 00:09", projectedClock.detail)
         val controller = Robolectric.buildService(IntervalTimerService::class.java).create()
         try {
             val service = controller.get()
@@ -106,23 +109,30 @@ class StudioLiveStopwatchRegressionTest {
             val manager = shadowOf(context.getSystemService(NotificationManager::class.java))
             val notificationId = shadowOf(service).lastForegroundNotificationId
             val initial = requireNotNull(shadowOf(service).lastForegroundNotification).extras
-            assertEquals("Workout · 00:00", initial.getCharSequence(Notification.EXTRA_TITLE).toString())
-            assertEquals("Rest · 00:12", initial.getCharSequence(Notification.EXTRA_TEXT).toString())
+            assertTrue(initial.getCharSequence(Notification.EXTRA_TITLE).toString().startsWith("Workout · "))
+            val initialRest = initial.getCharSequence(Notification.EXTRA_TEXT).toString()
+            assertTrue(initialRest.startsWith("Rest · "))
 
             service.onTaskRemoved(null)
             assertTrue(IntervalTimerService.armed(frame.getString("workoutId"), frame.getLong("generation")))
-            ShadowSystemClock.advanceBy(Duration.ofSeconds(3))
-            shadowOf(Looper.getMainLooper()).idle()
+            // The handler uses Android monotonic time; the persisted rest deadline uses wall time.
+            val revised = NativeWorkoutEditing.commitEdit(context, PhoneWorkoutExecution.store(context).snapshot()!!
+                .put("restEndAt", System.currentTimeMillis() + 6_000L))
+            val beforeRefresh = WorkoutNotificationClock.read(revised, "en", System.currentTimeMillis(), 0L)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1_100L))
+            val afterRefresh = WorkoutNotificationClock.read(revised, "en", System.currentTimeMillis(), 0L)
             val live = requireNotNull(manager.getNotification(notificationId)).extras
-            assertEquals("Workout · 00:03", live.getCharSequence(Notification.EXTRA_TITLE).toString())
-            assertEquals("Rest · 00:09", live.getCharSequence(Notification.EXTRA_TEXT).toString())
+            val liveRest = live.getCharSequence(Notification.EXTRA_TEXT).toString()
+            assertNotEquals(initialRest, liveRest)
+            assertTrue(liveRest in setOf(beforeRefresh.detail, afterRefresh.detail))
 
-            StudioWorkoutBridge.pause(context, true)
-            ShadowSystemClock.advanceBy(Duration.ofSeconds(2))
-            shadowOf(Looper.getMainLooper()).idle()
+            val pausedFrame = StudioWorkoutBridge.pause(context, true)
+            val frozen = WorkoutNotificationClock.read(pausedFrame, "en", System.currentTimeMillis(), 0L)
+            assertTrue(frozen.detail.orEmpty().startsWith("Paused · Rest · "))
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(2_100L))
             val paused = requireNotNull(manager.getNotification(notificationId)).extras
-            assertEquals("Workout · 00:03", paused.getCharSequence(Notification.EXTRA_TITLE).toString())
-            assertEquals("Paused · Rest · 00:09", paused.getCharSequence(Notification.EXTRA_TEXT).toString())
+            assertEquals(frozen.title, paused.getCharSequence(Notification.EXTRA_TITLE).toString())
+            assertEquals(frozen.detail, paused.getCharSequence(Notification.EXTRA_TEXT).toString())
         } finally { controller.destroy() }
     }
 

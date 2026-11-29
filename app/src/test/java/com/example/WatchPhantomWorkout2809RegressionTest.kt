@@ -107,8 +107,14 @@ class WatchPhantomWorkout2809RegressionTest {
         assertSame(admission, model.pendingWatchMeasurementStart.value)
         assertNull(admission.frame(context, JSONObject(resumed.toString()).put("generation", resumed.getLong("generation") + 1)))
         assertNull(admission.frame(context, JSONObject(resumed.toString()).put("ownerEpoch193", 1L)))
+        val execution = PhoneWorkoutExecution.store(context)
+        val current = requireNotNull(execution.snapshot())
+        assertTrue(execution.closeExecution(current.getString("workoutId"), current.getLong("generation"),
+            current.getLong("executionRevision")))
+        ActiveWorkoutStore.clear(context)
         native { NativeDataReplacement.exclusively(context) {} }
         assertNull(admission.frame(context, resumed))
+        start()
         assertEquals(ReconnectPlan.NONE, PhoneMeasurementReconnect351.plan(context))
     }
 

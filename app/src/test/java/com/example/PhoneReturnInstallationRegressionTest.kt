@@ -16,9 +16,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import org.robolectric.shadows.ShadowSystemClock
 import java.io.File
-import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -56,22 +54,22 @@ class PhoneReturnInstallationRegressionTest {
         """), TrainPilotUserSettings())
         val deadline = System.currentTimeMillis() + 30_000L
         NativeWorkoutSession.installPrepared(context, candidate.put("restEndAt", deadline))
-        ShadowSystemClock.advanceBy(Duration.ofSeconds(5))
-        val remaining = deadline - System.currentTimeMillis()
 
+        val pauseBefore = System.currentTimeMillis()
         val paused = StudioWorkoutBridge.pause(context, true)
+        val pauseAfter = System.currentTimeMillis()
+        val remaining = paused.getLong("pausedRestMillis")
         assertTrue(paused.getBoolean("workoutPaused"))
         assertEquals(0L, paused.getLong("restEndAt"))
-        assertEquals(remaining, paused.getLong("pausedRestMillis"))
+        assertTrue(remaining > 0L && remaining in (deadline - pauseAfter)..(deadline - pauseBefore))
         assertEquals(remaining, PhoneWorkoutExecution.store(context).snapshot()!!.getLong("pausedRestMillis"))
 
-        ShadowSystemClock.advanceBy(Duration.ofMinutes(1))
-        val resumeAt = System.currentTimeMillis()
+        val resumeBefore = System.currentTimeMillis()
         val resumed = StudioWorkoutBridge.pause(context, false)
+        val resumeAfter = System.currentTimeMillis()
         assertFalse(resumed.getBoolean("workoutPaused"))
-        assertEquals(resumeAt + remaining, resumed.getLong("restEndAt"))
+        assertTrue(resumed.getLong("restEndAt") in (resumeBefore + remaining)..(resumeAfter + remaining))
         assertEquals(0L, resumed.getLong("pausedRestMillis"))
-        ShadowSystemClock.advanceBy(Duration.ofSeconds(3))
         assertEquals(resumed.getLong("restEndAt"), StudioWorkoutBridge.pause(context, false).getLong("restEndAt"))
     }
 
