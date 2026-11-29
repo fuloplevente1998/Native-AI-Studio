@@ -162,7 +162,7 @@ class ButtonGlowContourTest {
             assertEquals("$tag must not paint the top touch-only margin", Color.Black.toArgb(), pixels[x, top + 1].toArgb())
             assertEquals("$tag must not paint the bottom touch-only margin", Color.Black.toArgb(), pixels[x, bottom - 2].toArgb())
             assertNotEquals("$tag must retain a visible rim or material", Color.Black.toArgb(), pixels[x, top + 5].toArgb())
-            node.performTouchInput { click() }
+            node.performTouchInput { down(center); up() }
         }
         assertEquals(3, clicks)
     }
