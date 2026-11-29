@@ -82,7 +82,8 @@ fun StudioGoogleCloudSyncCard(
     onCloudSyncCompleted: () -> Unit = {},
     settingsViewModel: SettingsViewModel = viewModel(),
     compact: Boolean = false,
-    onSyncAllCloud: (() -> Unit)? = null
+    onSyncAllCloud: (() -> Unit)? = null,
+    initiallyExpanded: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = com.example.localization.LocalTrainPilotStrings.current
@@ -90,7 +91,7 @@ fun StudioGoogleCloudSyncCard(
     val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
     val gs = settingsState.googleSyncState
     val activity = LocalActivity.current
-    var cloudExpanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var cloudExpanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initiallyExpanded) }
     var showDisconnectSheet by remember { mutableStateOf(false) }
     if (showDisconnectSheet) GoogleDisconnectSheet(
         language = lang,
