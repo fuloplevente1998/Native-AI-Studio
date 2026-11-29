@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.matcherCrystalRim
 import androidx.compose.ui.graphics.Color
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.trainPilotGlassRim
@@ -82,6 +83,7 @@ internal fun StudioRestTimerDock(
             modifier = Modifier
                 .fillMaxWidth()
                 .paletteGradientChrome(palette, RoundedCornerShape(14.dp), inset = true)
+                .matcherCrystalRim(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Performance, explicitMeasurement = true)
                 .trainPilotBorder(
                     width = 1.dp,
                     color = if (uiState.restTimerRunning) palette.primary else palette.cardBorder,
@@ -106,6 +108,7 @@ internal fun StudioRestTimerDock(
             modifier = Modifier
                 .fillMaxWidth()
                 .paletteGradientChrome(palette, RoundedCornerShape(16.dp), inset = true)
+                .matcherCrystalRim(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Performance, explicitMeasurement = true)
                 .trainPilotBorder(0.5.dp, palette.primary.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
                 .testTag("sticky_rest_timer_large")
         ) {
