@@ -168,8 +168,7 @@ fun ActiveStrengthWorkoutScreen(
                 // 2778: shared rest dock (same component on every measurement screen).
                 com.example.ui.components.StudioRestTimerDock(uiState, isRestTimerLargeMode,
                     onLarge = { restTimerLarge = it }, onAdjust = onAdjustRestTimer,
-                    onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction,
-                    showIdle = false)
+                    onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction)
 
                 // 2772: ‹ Previous · ⏹ Finish · Next › (Finish = save & finish / discard / keep training).
                 com.example.ui.components.ActiveWorkoutBottomBar(

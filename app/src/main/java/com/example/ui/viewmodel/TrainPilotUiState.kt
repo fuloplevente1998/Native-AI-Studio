@@ -372,7 +372,8 @@ data class TrainPilotUiState(
     val userWorkoutDurationMin: Int = 45,
     val userExcludedMusclesHu: Set<String> = emptySet(),
     val userExcludedExercisesHu: Set<String> = emptySet(),
-    val restTimerRemainingSec: Int = 90,
+    // Zero is idle; defaultRestSec is configuration, never a prepared countdown.
+    val restTimerRemainingSec: Int = 0,
     val restTimerRunning: Boolean = false,
     val restTimerEndRealtimeMs: Long = 0L,
     val restTimerEndEpochMs: Long = 0L,

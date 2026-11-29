@@ -769,7 +769,7 @@ class TrainPilotViewModel : ViewModel() {
                         if (state.activeWorkoutId != frame.optString("workoutId")) state
                         else state.copy(isWorkoutSessionActive = false, pendingIntervalStart = null, activeWorkoutId = "", activeWorkoutGeneration = 0L, workoutStartedEpochMs = 0L,
                             activeWorkoutExercises = emptyList(), activeSets = emptyList(), activeSetsByExerciseId = emptyMap(),
-                            timedCurrentSec = 0, restTimerRunning = false, restTimerEndRealtimeMs = 0L, restTimerEndEpochMs = 0L, restTimerLastTickRealtimeMs = 0L,
+                            timedCurrentSec = 0, restTimerRemainingSec = 0, restTimerRunning = false, restTimerEndRealtimeMs = 0L, restTimerEndEpochMs = 0L, restTimerLastTickRealtimeMs = 0L,
                             homeDemoMode = HomeDemoMode.PLANNED_NEXT,
                             currentSubScreen = if (state.currentSubScreen in activeMeasurementScreens) SubScreen.NONE else state.currentSubScreen,
                             backStack = state.backStack.filterNot { it.subScreen in activeMeasurementScreens })
@@ -833,7 +833,8 @@ class TrainPilotViewModel : ViewModel() {
                         // chosen for the same exercise. Outdoor keeps its dedicated GPS/indoor screen.
                         val targetScreen = if ((adopting || exerciseChanged) && (adopting || state.activeWorkoutSubScreen != SubScreen.ACTIVE_OUTDOOR_GPS))
                             targetSubScreenForExercise(selected) else state.activeWorkoutSubScreen
-                        var nextState = state.copy(isWorkoutSessionActive = true,
+                        var nextState = com.repforge.app.StudioRestTimer.forSession(state, incomingId, frame.optLong("generation"))
+                            .copy(isWorkoutSessionActive = true,
                             activeWorkoutId = incomingId,
                             activeWorkoutGeneration = frame.optLong("generation"),
                             activeWorkoutExercises = projectedExercises,

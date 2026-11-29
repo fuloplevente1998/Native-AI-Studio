@@ -288,8 +288,7 @@ fun ActiveBilateralWorkoutScreen(
                 // 2778: same rest dock as the strength screen (compact <-> large card), not a hint line.
                 com.example.ui.components.StudioRestTimerDock(uiState, restTimerLargeMode,
                     onLarge = { restTimerLargeMode = it }, onAdjust = onAdjustRestTimer,
-                    onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction,
-                    showIdle = false)
+                    onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction)
 
                 // 2772: ‹ Previous · ⏹ Finish · Next › (Finish = save & finish / discard / keep training).
                 com.example.ui.components.ActiveWorkoutBottomBar(
