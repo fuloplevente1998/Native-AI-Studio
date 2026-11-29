@@ -3,7 +3,7 @@ package com.example.ui.screens
 import com.example.ui.theme.trainPilotScreenBackdrop
 import com.example.ui.theme.GlassScrollChrome
 import com.example.ui.theme.LocalGlassChromeUnderlap
-import com.example.ui.theme.glassHeaderMaterial
+import com.example.ui.theme.paletteGradientChrome
 
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -148,8 +148,7 @@ fun ActiveStrengthWorkoutScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .activeWorkoutDockFrame(palette.background, palette.primary, 20.dp, glass = palette.isLiquidGlass)
-                .then(if (liveChrome) Modifier.glassHeaderMaterial(palette, RoundedCornerShape(20.dp))
-                    else Modifier.trainPilotGlassMaterial(palette, RoundedCornerShape(20.dp)))
+                .paletteGradientChrome(palette, RoundedCornerShape(20.dp))
                 .pointerInput(isRestTimerLargeMode) {
                     detectVerticalDragGestures { _, dragAmount ->
                         if (dragAmount < -12f) {
