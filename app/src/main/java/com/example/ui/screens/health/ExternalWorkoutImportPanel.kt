@@ -3,6 +3,8 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import com.example.ui.components.OperationFeedbackKind
+import com.example.ui.components.OperationFeedbackLine
 import com.example.ui.components.TrainPilotAlertDialog
 import com.example.ui.components.TrainPilotFilterChip
 import androidx.compose.material3.MaterialTheme
@@ -99,15 +101,23 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
     var beforeTime by remember { mutableStateOf(0L) }
     var page by remember { mutableStateOf<ExternalWorkoutPage?>(null) }
     var busy by remember { mutableStateOf(true) }
-    var message by remember { mutableStateOf("") }
+    var readFailed by remember { mutableStateOf(false) }
     var results by remember { mutableStateOf(emptyMap<ExternalWorkoutIdentity, ExternalWorkoutImport.Outcome>()) }
     var review by remember { mutableStateOf<ExternalWorkout?>(null) }
     var targets by remember { mutableStateOf(emptyList<com.repforge.app.data.db.WorkoutHistoryEntity>()) }
     val error = tr(language, "Nem olvasható. Ellenőrizd az engedélyeket, majd szinkronizálj.", "Cannot read. Check permissions, then sync.", "Nicht lesbar. Berechtigungen prüfen und synchronisieren.", "Nu se poate citi. Verifică permisiunile, apoi sincronizează.")
+    val processing = tr(language, "Feldolgozás…", "Processing…", "Verarbeitung…", "Se procesează…")
+
+    fun showReadError() {
+        readFailed = true
+        // The error is the first item. Override key-based position retention in the next layout.
+        listState.requestScrollToItem(0)
+    }
+
     LaunchedEffect(provider, days, before, beforeTime) {
         busy = true
         page = null
-        message = ""
+        readFailed = false
         try {
             listState.scrollToItem(0)
             val selectedProvider = provider
@@ -125,7 +135,7 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                 result
             }
         } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { message = error }
+        catch (_: Exception) { showReadError() }
         finally { busy = false }
     }
     TrainPilotAlertDialog(onDismissRequest = { if (!busy) close() },
@@ -134,6 +144,9 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
         text = {
             LazyColumn(state = listState, modifier = Modifier.fillMaxWidth().heightIn(max = 440.dp)
                 .testTag("external_workout_list"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (readFailed) item(key = "message") {
+                    OperationFeedbackLine(OperationFeedbackKind.FAILED, error, color = palette.textPrimary)
+                }
                 item(key = "intro") {
                     Text(tr(language, "A korábban szinkronizált edzések. Frissítéshez használd az Egészség szinkronizálását.",
                         "Previously synced workouts. Use Health sync to refresh.", "Bereits synchronisierte Trainings. Zum Aktualisieren Gesundheit synchronisieren.",
@@ -144,8 +157,6 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                         onProvider = { provider = it; before = 0; beforeTime = 0 },
                         onDays = { days = it; before = 0; beforeTime = 0 })
                 }
-                if (busy) item(key = "busy") { Text(tr(language, "Feldolgozás…", "Processing…", "Verarbeitung…", "Se procesează…")) }
-                if (message.isNotBlank()) item(key = "message") { Text(message, color = palette.danger) }
                 if (!busy && page?.workouts?.isEmpty() == true) item(key = "empty") {
                     Text(tr(language, "Nincs edzés ezen az oldalon.", "No workouts on this page.", "Keine Trainings auf dieser Seite.", "Nu există antrenamente pe această pagină."))
                 }
@@ -161,6 +172,7 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                             if (outcome != null) Text(importOutcome(language, outcome))
                             if (outcome == ExternalWorkoutImport.Outcome.REVIEW_OVERLAP) {
                                 TextButton(enabled = !busy, onClick = {
+                                    readFailed = false
                                     busy = true
                                     scope.launch {
                                         try {
@@ -170,7 +182,7 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                                             }
                                             review = workout
                                         } catch (cancelled: CancellationException) { throw cancelled }
-                                        catch (_: Exception) { message = error }
+                                        catch (_: Exception) { showReadError() }
                                         finally { busy = false }
                                     }
                                 }) { Text(tr(language, "Átfedés feloldása", "Resolve overlap", "Überschneidung klären", "Rezolvă suprapunerea")) }
@@ -179,13 +191,14 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                                 ExternalWorkoutImport.Outcome.IMPORTED, ExternalWorkoutImport.Outcome.UPDATED, ExternalWorkoutImport.Outcome.ALREADY_IMPORTED,
                                 ExternalWorkoutImport.Outcome.LOCALLY_DELETED, ExternalWorkoutImport.Outcome.REVIEW_OVERLAP),
                                 onClick = {
+                                    readFailed = false
                                     busy = true
                                     scope.launch {
                                         try {
                                             val result = ExternalWorkoutImport.importSelected(context, workout.identity, workout.modifiedMs)
                                             results = results + (workout.identity to result)
                                         } catch (cancelled: CancellationException) { throw cancelled }
-                                        catch (_: Exception) { message = error }
+                                        catch (_: Exception) { showReadError() }
                                         finally { busy = false }
                                     }
                                 }) { Text(tr(language, "Importálás", "Import", "Importieren", "Importă")) }
@@ -199,7 +212,14 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                 }
             }
         },
-        confirmButton = { TextButton(enabled = !busy, onClick = close, modifier = Modifier.testTag("external_workout_close")) { Text(tr(language, "Bezárás", "Close", "Schließen", "Închide"), color = palette.primary) } })
+        confirmButton = {
+            if (busy && review == null) {
+                OperationFeedbackLine(OperationFeedbackKind.RUNNING, processing, color = palette.textPrimary)
+            }
+            TextButton(enabled = !busy, onClick = close, modifier = Modifier.testTag("external_workout_close")) {
+                Text(tr(language, "Bezárás", "Close", "Schließen", "Închide"), color = palette.primary)
+            }
+        })
     review?.let { workout ->
         fun resolve(target: String?, separate: Boolean) {
             busy = true
@@ -209,7 +229,10 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                         context, workout.identity, workout.modifiedMs, target, separate))
                     review = null
                 } catch (cancelled: CancellationException) { throw cancelled }
-                catch (_: Exception) { message = error; review = null }
+                catch (_: Exception) {
+                    review = null
+                    showReadError()
+                }
                 finally { busy = false }
             }
         }
@@ -238,9 +261,12 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                     }
                 }
             },
-            confirmButton = { TextButton(enabled = !busy, onClick = { review = null }) {
-                Text(tr(language, "Mégse", "Cancel", "Abbrechen", "Anulează"), color = palette.primary)
-            } })
+            confirmButton = {
+                if (busy) OperationFeedbackLine(OperationFeedbackKind.RUNNING, processing, color = palette.textPrimary)
+                TextButton(enabled = !busy, onClick = { review = null }) {
+                    Text(tr(language, "Mégse", "Cancel", "Abbrechen", "Anulează"), color = palette.primary)
+                }
+            })
     }
 }
 
