@@ -41,7 +41,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -118,12 +117,10 @@ fun ActiveStrengthWorkoutScreen(
     val columnLabels = com.example.ui.components.strengthColumnLabels(currentExercise, uiState.language)
 
     val listState = rememberLazyListState()
-    // #347: the rest starts compact after a set is ticked; the automatic scroll after ticking never opens it.
-    // 2808/9: the user's own scroll (NestedScrollSource.UserInput, with its fling) sizes it by position again:
-    // down onto the set rows -> large, back up above them -> compact. The arrow / dock drag still toggle.
-    var restTimerLarge by remember { mutableStateOf(false) }
-    LaunchedEffect(uiState.restTimerRunning) { if (uiState.restTimerRunning) restTimerLarge = false }
     val restVisible = com.repforge.app.StudioRestTimer.visible(uiState)
+    // Start compact on the first frame of each visible rest. NestedScrollSource.UserInput and
+    // its fling can then size the dock, as can the arrow and a drag on the visible dock.
+    var restTimerLarge by remember(uiState.activeWorkoutId, uiState.activeWorkoutGeneration, restVisible) { mutableStateOf(false) }
     val userScrollSizesRest = com.example.ui.components.rememberRestDockScrollConnection(
         listState, restVisible, restTimerLarge) { restTimerLarge = it }
     val isRestTimerLargeMode = restTimerLarge
@@ -149,7 +146,8 @@ fun ActiveStrengthWorkoutScreen(
                 .fillMaxWidth()
                 .activeWorkoutDockFrame(palette.background, palette.primary, 20.dp, glass = palette.isLiquidGlass)
                 .paletteGradientChrome(palette, RoundedCornerShape(20.dp))
-                .pointerInput(isRestTimerLargeMode) {
+                .pointerInput(restVisible, isRestTimerLargeMode) {
+                    if (!restVisible) return@pointerInput
                     detectVerticalDragGestures { _, dragAmount ->
                         if (dragAmount < -12f) {
                             restTimerLarge = true
@@ -231,7 +229,10 @@ fun ActiveStrengthWorkoutScreen(
                 enabled = canEdit,
                 active = !setItem.completed && uiState.activeSets.firstOrNull { !it.completed }?.setNumber == setItem.setNumber,
                 onValues = { kg, reps, rir -> onUpdateSetValuesExact(setItem.setNumber, kg, reps, rir) },
-                onToggle = { onToggleSetCompleted(setItem.setNumber) },
+                onToggle = {
+                    if (!setItem.completed) restTimerLarge = false
+                    onToggleSetCompleted(setItem.setNumber)
+                },
                 onDelete = { onDeleteSet(setItem.setNumber) },
                 lastLabel = lastSets.firstOrNull { it.setNumber == setItem.setNumber }
                     ?.takeIf { com.example.ui.components.lastSetDiffers(it, setItem) }
