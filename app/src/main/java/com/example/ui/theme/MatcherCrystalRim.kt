@@ -37,6 +37,7 @@ import android.graphics.RadialGradient
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -151,12 +152,12 @@ internal fun Modifier.matcherCrystalRim(palette: TrainPilotPalette, shape: Shape
             val at = origin.value
             if (supportedShape && at != null && scene.image == null && bezel >= 1f && Build.VERSION.SDK_INT >= 33) {
                 drawIntoCanvas { canvas ->
-                    if (canvas.nativeCanvas.isHardwareAccelerated) runCatching {
+                    if (canvas.nativeCanvas.isHardwareAccelerated && MatcherRimProgram33.usable) runCatching {
                         val seconds = matcherTexturePhase(scene.seconds, !fullOptics || !motion || scene.coveredBySheet)
                         val source = scene.matcherBackdropCache.source(palette, width, height, seconds)
                         MatcherRimProgram33.draw(canvas.nativeCanvas, size.width, size.height,
                             radii, bezel, density.density, clear, at, tint, source)
-                    }
+                    }.onFailure { MatcherRimProgram33.disable() }
                 }
             }
             drawContent()
@@ -166,7 +167,15 @@ internal fun Modifier.matcherCrystalRim(palette: TrainPilotPalette, shape: Shape
 
 @RequiresApi(33)
 private object MatcherRimProgram33 {
-    private val program by lazy { runCatching { RuntimeShader(MATCHER_RIM_AGSL) }.getOrNull() }
+    private var disabled = false
+    private val program by lazy {
+        runCatching { RuntimeShader(MATCHER_RIM_AGSL) }.onFailure { disable() }.getOrNull()
+    }
+    val usable: Boolean get() = !disabled && program != null
+    fun disable() {
+        if (!disabled) Log.w("MatcherCrystalRim", "Experimental rim unavailable; existing material retained")
+        disabled = true
+    }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     fun draw(canvas: Canvas, width: Float, height: Float, radii: FloatArray, bezel: Float,
         density: Float, clarity: Float, origin: Offset, tint: Color, source: Shader) {
