@@ -1,3 +1,12 @@
+# Átadás — 2826 készülékes javítások gyűjtő (2026-11-29)
+
+- Gyűjtőág: `fix/2826-feedback-collector`; alap: `05003b5812e47b27e11448ecf72b6b2e8a12a0cd` (telefon 282600, Wear 282602, 1.5.9).
+- #459: a két nyers Material3 AlertDialog helyett közös TrainPilotAlertDialog. Forrás/időszak közös palettás FilterChip, aktív választás nem letiltott, ismételt tap nem tölt újra; busy és Samsung kapu megmarad. Egy-egy bounded LazyColumn a teljes párbeszéd tartalmára, rögzített bezárás/mégse footer; új oldalnál/forrásnál a lista elejére visszaáll. Az átfedés céljai és külön mentés közös gombok. Négy nyelv és minden import/adatvédelmi/restore hívás változatlan. Az eredeti forrásazonosító kijelzése változatlan.
+- Új ExternalWorkoutFiltersRegressionTest: normál és Liquid téma, kiválasztás, ismételt tap, busy, Samsung kapu. A teljes CI a gyűjtő végén szükséges, nincs most build/version bump/main-merge; készülékes normál/Liquid, nagy betűméret és valós import/átfedés ellenőrzés még nyitott. Az optikai anyag a közös dialog meglévő window-local útja, nincs új shader.
+- Alap 2826: main CI [46287205336](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46287205336) 1408/0/0/0 a CI XML log szerint; signing [46287731593](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46287731593) sikeres.
+
+---
+
 # Átadás — 2826 Liquid navigáció és gombkontúrok (2026-11-29)
 
 - Ág: `fix/liquid-nav-bottom-fade`; alap: `c638de681971b6c06764f79c7e109d87d367f7ef` (282500/282502, 1.5.9).
