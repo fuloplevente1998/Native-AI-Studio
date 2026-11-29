@@ -225,3 +225,17 @@ internal fun glassVibrancyMatrix(saturation: Float, scale: Float): FloatArray {
 @Composable
 internal fun Modifier.glassHeaderControl(palette: TrainPilotPalette, shape: Shape, role: GlassMaterialRole): Modifier =
     if (!palette.isLiquidGlass) this else liquidDropMaterial(palette, shape, role, live = false)
+
+
+/** Same protected, sampled material as the Statistics tabs on fixed list chrome.
+ * Retain the cheap multicolor paint whenever this viewport has no eligible local
+ * capture (legacy, battery saver, measurement, or an older device).
+ * Never sample another window or introduce a second capture per header control.
+ */
+@Composable
+internal fun Modifier.referenceListChrome(palette: TrainPilotPalette, shape: Shape): Modifier {
+    if (!palette.isLiquidGlass) return this
+    val pinned = LocalPinnedGlassChrome.current.forThisWindow()
+    return if (pinned != null) glassHeaderMaterial(palette, shape, GlassMaterialRole.Navigation)
+        else paletteGradientChrome(palette, shape)
+}
