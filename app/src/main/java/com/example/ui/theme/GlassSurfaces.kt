@@ -1,5 +1,6 @@
 package com.example.ui.theme
 
+import androidx.compose.foundation.background
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.ClipOp
@@ -211,4 +212,24 @@ internal fun kyantSurfaceCoat(palette: TrainPilotPalette, role: GlassMaterialRol
     }
     val material = accentCoat?.compositeOver(tint) ?: tint
     return chromeCoat?.compositeOver(material) ?: material
+}
+
+
+/** Opaque palette gradient for fixed measurement chrome: no scrolling-content capture,
+ * no extra live blur. All stops stay under the existing contrast ceiling. */
+internal fun paletteChromeStops(palette: TrainPilotPalette, inset: Boolean = false): List<Color> {
+    val cap = if (inset) .105f else .09f
+    val tones = GlassScene.guardedTones(palette, cap)
+    return listOf(tones[1], tones[2], tones[3]).map {
+        GlassContrast.limit(lerp(GlassContrast.limit(palette.background, cap), it, .82f), cap)
+    }
+}
+
+@androidx.compose.runtime.Composable
+internal fun Modifier.paletteGradientChrome(palette: TrainPilotPalette, shape: Shape, inset: Boolean = false): Modifier {
+    if (!palette.isLiquidGlass) return this
+    val brush = androidx.compose.runtime.remember(palette, inset) {
+        androidx.compose.ui.graphics.Brush.linearGradient(paletteChromeStops(palette, inset))
+    }
+    return background(brush, shape).trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance)
 }
