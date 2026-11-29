@@ -110,6 +110,10 @@ fun ProgramsListScreen(
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
+    val programById = remember(state.programs) { state.programs.associateBy { it.id } }
+    val tabIndexById = remember(state.programs, state.programsTabCustomOnly) {
+        state.programs.filter { it.isCustom == state.programsTabCustomOnly }.mapIndexed { index, program -> program.id to index }.toMap()
+    }
     val activeProgram = remember(state.programs) { state.programs.firstOrNull { it.isActive } ?: state.programs.firstOrNull() }
     val filteredPrograms = remember(state.programs, state.programsTabCustomOnly, activeProgram?.id) {
         if (state.programsTabCustomOnly) {
@@ -138,13 +142,13 @@ fun ProgramsListScreen(
     // toggle = card tap; otherwise (menu "Edit") only opens the requested card.
     fun requestInlineEditor(programId: String, host: String, toggle: Boolean = true) {
         if (!toggle && isInlineOpen(programId, host)) return
-        val openProgram = state.programs.firstOrNull { it.id == state.inlineEditorProgramId }
+        val openProgram = programById[state.inlineEditorProgramId]
         if (openProgram != null && hasUnsavedPrescriptionDrafts(openProgram, inlinePending)) pendingInlineSwitch = programId to host
         else onToggleInlineEditor(programId, host)
     }
 
     pendingInlineSwitch?.let { (targetId, targetHost) ->
-        val openProgram = state.programs.firstOrNull { it.id == state.inlineEditorProgramId }
+        val openProgram = programById[state.inlineEditorProgramId]
         AlertDialog(
             onDismissRequest = { pendingInlineSwitch = null },
             containerColor = palette.surface,
@@ -221,7 +225,7 @@ fun ProgramsListScreen(
     }
 
     actionSheetProgramId?.let { targetId ->
-        val liveProgram = state.programs.firstOrNull { it.id == targetId }
+        val liveProgram = programById[targetId]
         val targetProgram = liveProgram ?: actionSheetSnapshot?.takeIf { it.id == targetId }
         val targetName = targetProgram?.localizedName(state.language) ?: targetId
         val sheetState = rememberModalBottomSheetState(
@@ -787,10 +791,9 @@ fun ProgramsListScreen(
                                         onMove = { from, to ->
                                             val fromId = filteredPrograms.getOrNull(from)?.id
                                             val toId = filteredPrograms.getOrNull(to)?.id
-                                            val tabPrograms = state.programs.filter { it.isCustom == state.programsTabCustomOnly }
-                                            onMoveProgramOrder(
-                                                tabPrograms.indexOfFirst { it.id == fromId },
-                                                tabPrograms.indexOfFirst { it.id == toId }
+                                                                                        onMoveProgramOrder(
+                                                (tabIndexById[fromId] ?: -1),
+                                                (tabIndexById[toId] ?: -1)
                                             )
                                         },
                                         modifier = Modifier.padding(end = 2.dp)

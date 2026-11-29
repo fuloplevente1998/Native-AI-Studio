@@ -97,9 +97,9 @@ fun ProgramEditorScreen(
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
-    val program = state.programs.firstOrNull { it.id == state.editingProgramId }
+    val program = remember(state.programs, state.editingProgramId) { state.programs.firstOrNull { it.id == state.editingProgramId }
         ?: state.programs.firstOrNull()
-        ?: com.example.model.TrainingProgramModel(id = "custom_program", nameHu = "Egyéni program", nameEn = "Custom Program", subtitleHu = "Saját program", subtitleEn = "Custom Program", tagsHu = emptyList(), isCustom = true, isActive = false, days = emptyList())
+        ?: com.example.model.TrainingProgramModel(id = "custom_program", nameHu = "Egyéni program", nameEn = "Custom Program", subtitleHu = "Saját program", subtitleEn = "Custom Program", tagsHu = emptyList(), isCustom = true, isActive = false, days = emptyList()) }
     val pendingPrescriptions = remember(program.id) {
         mutableStateMapOf<Pair<String, String>, com.example.model.StudioProgramPrescriptionDraft>()
     }

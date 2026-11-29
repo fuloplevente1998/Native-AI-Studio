@@ -757,10 +757,12 @@ class TrainPilotViewModel : ViewModel() {
         observersScope.launch(Dispatchers.Main.immediate) {
             val warnedUnknownSelections = mutableSetOf<Pair<String, String?>>()
             var lastAppliedRemoteRestEndAt = 0L
+            var lastAppliedRemotePausedRest = false
             var lastAppliedWorkoutId = ""
             ActiveWorkoutStore.snapshotFlow.collect { frame ->
                 if (frame?.optBoolean("active") != true) {
                     lastAppliedRemoteRestEndAt = 0L
+                    lastAppliedRemotePausedRest = false
                     lastAppliedWorkoutId = ""
                     val before = _uiState.value
                     val remoteClose = frame != null && before.isWorkoutSessionActive && !before.isSavingWorkout &&
@@ -856,6 +858,7 @@ class TrainPilotViewModel : ViewModel() {
                         if (lastAppliedWorkoutId != incomingId || state.activeWorkoutGeneration != frame.optLong("generation")) {
                             lastAppliedWorkoutId = incomingId
                             lastAppliedRemoteRestEndAt = 0L
+                            lastAppliedRemotePausedRest = false
                         }
                         val nowEpochMs = System.currentTimeMillis()
                         val nowRealtimeMs = runCatching { android.os.SystemClock.elapsedRealtime() }.getOrDefault(0L)
@@ -874,15 +877,20 @@ class TrainPilotViewModel : ViewModel() {
                             maxOf(frame.optLong("pausedRestMillis"), autoObj?.takeIf { it.optString("phase") == "rest" }?.optLong("remainingMs") ?: 0L)
                             else if (autoObj?.optString("phase") == "rest" && autoObj.optBoolean("paused")) autoObj.optLong("remainingMs") else 0L
                         if (pausedRestMs > 0L) {
+                            lastAppliedRemotePausedRest = true
                             lastAppliedRemoteRestEndAt = 0L
                             nextState = com.repforge.app.StudioRestTimer.fromRemotePausedRest(nextState, pausedRestMs)
                         } else if (frameRestEndAt > nowEpochMs) {
+                            lastAppliedRemotePausedRest = false
                             if (kotlin.math.abs(frameRestEndAt - lastAppliedRemoteRestEndAt) > 1000L || !nextState.restTimerRunning) {
                                 lastAppliedRemoteRestEndAt = frameRestEndAt
                                 if (!nextState.restTimerRunning || kotlin.math.abs(frameRestEndAt - nextState.restTimerEndEpochMs) > 1500L) {
                                     nextState = com.repforge.app.StudioRestTimer.fromRemoteRestEndAt(nextState, frameRestEndAt, nowRealtimeMs, nowEpochMs)
                                 }
                             }
+                        } else if (lastAppliedRemotePausedRest) {
+                            lastAppliedRemotePausedRest = false
+                            nextState = com.repforge.app.StudioRestTimer.skipped(nextState)
                         } else if (lastAppliedRemoteRestEndAt > 0L && (frame.optLong("restEndAt", -1L) == 0L || watchProjection || frame.optBoolean("workoutPaused"))) {
                             lastAppliedRemoteRestEndAt = 0L
                             if (nextState.restTimerRunning) {
