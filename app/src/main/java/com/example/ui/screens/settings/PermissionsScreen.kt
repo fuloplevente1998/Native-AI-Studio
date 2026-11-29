@@ -57,7 +57,10 @@ fun PermissionsScreen(
     hcWorkoutWriteEnabled: Boolean = false,
     hcWorkoutWritePermissionGranted: Boolean = false,
     onToggleHcBackground: (Boolean) -> Unit = {},
-    onToggleHcWorkoutWrite: (Boolean) -> Unit = {}
+    onToggleHcWorkoutWrite: (Boolean) -> Unit = {},
+    onboardingHeader: (@Composable () -> Unit)? = null,
+    onboardingExtras: (@Composable () -> Unit)? = null,
+    onboardingFooter: (@Composable () -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
     val required = tr(uiState.language,
@@ -74,9 +77,11 @@ fun PermissionsScreen(
         verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
     ) {
         item(key = "header") {
-            SubScreenTopBar(title = strings.permissionsTitle, onBack = onBack,
+            if (onboardingHeader != null) onboardingHeader()
+            else SubScreenTopBar(title = strings.permissionsTitle, onBack = onBack,
                 onOpenSettings = onOpenSettings)
         }
+        if (onboardingExtras != null) item(key = "onboarding-extras") { onboardingExtras() }
         item(key = "health-connect") {
             PermissionSettingsGroup("Health Connect") {
                 PermissionToggleRow(
@@ -182,6 +187,7 @@ fun PermissionsScreen(
                     else tr(uiState.language, "Kikapcsolva", "Off", "Aus", "Oprit")) { onManagePermission("central") }
             }
         }
+        if (onboardingFooter != null) item(key = "onboarding-footer") { onboardingFooter() }
     }
 }
 
