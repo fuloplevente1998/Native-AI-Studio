@@ -86,6 +86,16 @@ class NativeFirstLaunchGateRegressionTest {
         compose.onNodeWithTag("onboarding_step_3_skipped").assertExists()
         compose.onNodeWithTag("onboarding_step_4_active").assertExists()
         assertEquals(true, runBlocking { store.current().onboardingPermissionsPending })
+        // The cloud card is intentionally withheld until the asynchronous privacy
+        // initialization completes. Scroll to the stable lazy footer and wait for
+        // its real enabled state, rather than searching for an absent offscreen node.
+        compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-footer")
+        compose.waitUntil(30_000) {
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onAllNodes(hasTestTag("first_run_permissions_skip") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-extras")
         compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("studio_google_cloud_card"))
         compose.onNodeWithTag("studio_google_cloud_card").assertExists()
         compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("first_run_permissions_skip"))
