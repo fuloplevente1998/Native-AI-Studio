@@ -35,7 +35,7 @@ import com.repforge.app.ui.theme.TrainPilotTextButton
 
 @Composable
 internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotViewModel,
-    profileSkipped: Boolean, onFinished: () -> Unit) {
+    profileSkipped: Boolean, saving: Boolean, failed: Boolean, onFinished: () -> Unit) {
     val context = LocalContext.current
     val palette = LocalTrainPilotPalette.current
     val strings = TrainPilotStrings.forLanguage(language)
@@ -63,7 +63,7 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
     LaunchedEffect(state.permissionHealthConnectEnabled, state.permissionSamsungHealthEnabled) {
         healthModel.refreshBackgroundStatus()
     }
-    val busy = settings.googleSyncState.isBusy || settings.replacementBusy || settings.maintenanceBusy || consent != null
+    val busy = saving || settings.googleSyncState.isBusy || settings.replacementBusy || settings.maintenanceBusy || consent != null
     fun label(hu: String, en: String, de: String, ro: String) = when (language) {
         AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
@@ -115,13 +115,14 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
                                 if (Build.VERSION.SDK_INT >= 29) activityAccess.launch(Manifest.permission.ACTIVITY_RECOGNITION)
                             }
                         }
-                        StudioGoogleCloudSyncCard(onShowBanner = model::showBannerMessage,
+                        StudioGoogleCloudSyncCard(onShowBanner = { model.showBannerMessage(it) },
                             onCloudSyncCompleted = { model.refreshAfterCloudSync(context) },
                             settingsViewModel = settingsModel, initiallyExpanded = true)
                     }
                 },
                 onboardingFooter = {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        if (failed) Text(label("Nem sikerült menteni. Próbáld újra.", "Could not save. Try again.", "Speichern fehlgeschlagen. Erneut versuchen.", "Salvarea a eșuat. Încearcă din nou."), color = palette.danger)
                         TrainPilotButton(onClick = onFinished, enabled = !busy,
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("first_run_permissions_continue")) {
                             Text(label("Befejezés", "Finish", "Fertig", "Finalizează"))
