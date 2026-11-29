@@ -58,6 +58,15 @@ class Post2757PresentationRegressionTest {
         }
 
         compose.onNodeWithTag("quick_workout_sheet").assertExists()
+        compose.onNodeWithText("Gyors edzés", substring = false).assertDoesNotExist()
+        val header = compose.onNodeWithTag("quick_workout_header").getUnclippedBoundsInRoot()
+        val close = compose.onNodeWithTag("quick_workout_close").getUnclippedBoundsInRoot()
+        assertTrue(close.top >= header.top && close.bottom <= header.bottom)
+        for (index in 0..2) {
+            val tabBounds = compose.onNodeWithTag("quick_tab_$index").getUnclippedBoundsInRoot()
+            assertTrue(tabBounds.right <= close.left && tabBounds.top >= header.top && tabBounds.bottom <= header.bottom)
+        }
+        assertTrue(header.bottom - header.top < 100.dp)
         assertBodyReachesSheetBottom()
         compose.onNodeWithText("Első gyakorlat").assertExists()
         compose.onNodeWithText("Plank").assertExists()
@@ -78,6 +87,31 @@ class Post2757PresentationRegressionTest {
         compose.runOnIdle { assertEquals("Kerékpározás", outdoor) }
         compose.onNodeWithTag("quick_workout_close").performClick()
         compose.runOnIdle { assertEquals(1, dismissed); assertEquals(last, started) }
+    }
+
+    @Test fun liquidQuickHeaderKeepsModesAndCloseInOneRow() {
+        var tab by mutableIntStateOf(0)
+        var closed = false
+        compose.setContent {
+            TrainPilotTheme(palette = com.example.ui.theme.TrainPilotPalettes.getById(35)) {
+                QuickWorkoutHubSheet(AppLanguage.HU, tab, { tab = it }, { closed = true }, {},
+                    strengthContent = { androidx.compose.material3.Text("Strength") },
+                    timedContent = { androidx.compose.material3.Text("Timed") })
+            }
+        }
+        compose.onNodeWithText("Gyors edzés", substring = false).assertDoesNotExist()
+        val header = compose.onNodeWithTag("quick_workout_header").getUnclippedBoundsInRoot()
+        val close = compose.onNodeWithTag("quick_workout_close").getUnclippedBoundsInRoot()
+        for (i in 0..2) {
+            val item = compose.onNodeWithTag("quick_tab_$i")
+            val bounds = item.getUnclippedBoundsInRoot()
+            assertTrue(bounds.top >= header.top && bounds.bottom <= header.bottom && bounds.right <= close.left)
+            item.performClick()
+            compose.runOnIdle { assertEquals(i, tab) }
+        }
+        assertTrue(header.bottom - header.top < 100.dp)
+        compose.onNodeWithTag("quick_workout_close").performClick()
+        compose.runOnIdle { assertTrue(closed) }
     }
 
     @Test fun quickSheetKeepsFullViewportForShortLongAndOutdoorContent() {
