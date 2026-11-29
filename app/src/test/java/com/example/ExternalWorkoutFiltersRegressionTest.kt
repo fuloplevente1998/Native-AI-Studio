@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import com.example.model.AppLanguage
 import com.example.ui.screens.ExternalWorkoutFilters
+import com.example.ui.screens.ExternalWorkoutImportPanel
 import com.example.ui.theme.TrainPilotPalettes
 import com.example.ui.theme.TrainPilotTheme
 import com.repforge.app.HealthJournalStore
@@ -23,6 +24,22 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], qualifiers = "w400dp-h800dp-mdpi")
 class ExternalWorkoutFiltersRegressionTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun healthImportEntryOpensTheSharedDialogInNormalAndLiquidThemes() {
+        var paletteId by mutableIntStateOf(25)
+        compose.setContent {
+            TrainPilotTheme(TrainPilotPalettes.getById(paletteId)) {
+                ExternalWorkoutImportPanel(AppLanguage.HU, enabled = true, samsungEnabled = false)
+            }
+        }
+        compose.onNodeWithTag("external_workout_import").performClick()
+        for (id in listOf(25, 1, 33)) {
+            compose.runOnIdle { paletteId = id }
+            compose.onNodeWithTag("external_workout_dialog").assertIsDisplayed()
+            compose.onNodeWithTag("external_workout_list").assertIsDisplayed()
+            compose.onNodeWithTag("external_workout_close").assertIsDisplayed()
+        }
+    }
 
     @Test fun selectedFiltersStaySelectedAndDoNotReloadOnRepeatedTap() {
         var paletteId by mutableIntStateOf(1)
