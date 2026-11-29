@@ -1282,7 +1282,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                         onDismiss = { viewModel.dismissSheetRoute(sheetRoute, sheetDepth) },
                         testTag = "route_sheet_${uiState.currentSubScreen.name.lowercase()}",
                         fillHeight = sheetRoute == SubScreen.LOG_WORKOUT_DETAIL ||
-                            sheetRoute == SubScreen.EXERCISE_LIBRARY || sheetRoute == SubScreen.PRIVATE_PHOTOS
+                            sheetRoute == SubScreen.EXERCISE_LIBRARY || sheetRoute == SubScreen.PRIVATE_PHOTOS,
+                        cacheFrozenScene = sheetRoute == SubScreen.EXERCISE_LIBRARY
                     ) { renderRoute(uiState) } // retained browsing route content
                 }
             }
