@@ -198,6 +198,7 @@ internal object GlassScene {
 internal class GlassSceneState {
     // UI-thread cache shared by the visible and recorded scene; no bitmap or view references.
     val paintCache = GlassScenePaintCache()
+    val matcherBackdropCache by lazy { MatcherBackdropCache() }
     var seconds by mutableFloatStateOf(0f)
     private var openSheets by mutableIntStateOf(0)
     val coveredBySheet: Boolean get() = openSheets > 0
