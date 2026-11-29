@@ -225,3 +225,4 @@ internal fun glassVibrancyMatrix(saturation: Float, scale: Float): FloatArray {
 @Composable
 internal fun Modifier.glassHeaderControl(palette: TrainPilotPalette, shape: Shape, role: GlassMaterialRole): Modifier =
     if (!palette.isLiquidGlass) this else liquidDropMaterial(palette, shape, role, live = false)
+        .matcherCrystalRim(palette, shape, role)
