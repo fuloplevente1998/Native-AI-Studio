@@ -40,6 +40,7 @@ import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -85,12 +86,45 @@ internal fun matcherTextureSize(width: Int, height: Int): Pair<Int, Int> {
 internal fun matcherTexturePhase(seconds: Float, frozen: Boolean): Float =
     if (frozen) seconds else floor(seconds * 2f) / 2f
 
+/** The sharp and soft samples have the same window-space coordinates, but separate
+ * cached images. Only the small soft image is convolved; shader sampling is constant cost. */
+internal data class MatcherTextures(val sharp: BitmapShader, val soft: BitmapShader)
+
+internal fun matcherSoftTextureSize(width: Int, height: Int): Pair<Int, Int> {
+    val scale = minOf(1f, 160f / maxOf(width, height, 1))
+    return (width * scale).roundToInt().coerceAtLeast(1) to (height * scale).roundToInt().coerceAtLeast(1)
+}
+
+/** Opaque palette scene, separable 3-tap tent filter with edge clamping. Preserve hue
+ * and the existing sRGB luminance bound by averaging, never adding white. */
+internal fun matcherBlurPixels(pixels: IntArray, w: Int, h: Int): IntArray {
+    require(w > 0 && h > 0 && pixels.size == w * h)
+    fun blend(a: Int, b: Int, c: Int): Int {
+        fun channel(shift: Int): Int =
+            (((a ushr shift) and 255) + 2 * ((b ushr shift) and 255) + ((c ushr shift) and 255)) / 4
+        return (0xff shl 24) or (channel(16) shl 16) or (channel(8) shl 8) or channel(0)
+    }
+    val horizontal = IntArray(pixels.size)
+    val result = IntArray(pixels.size)
+    for (y in 0 until h) for (x in 0 until w) {
+        val i = y * w + x
+        horizontal[i] = blend(pixels[y * w + (x - 1).coerceAtLeast(0)], pixels[i],
+            pixels[y * w + (x + 1).coerceAtMost(w - 1)])
+    }
+    for (y in 0 until h) for (x in 0 until w) {
+        val i = y * w + x
+        result[i] = blend(horizontal[(y - 1).coerceAtLeast(0) * w + x], horizontal[i],
+            horizontal[(y + 1).coerceAtMost(h - 1) * w + x])
+    }
+    return result
+}
+
 internal class MatcherBackdropCache {
     private var key: MatcherTextureKey? = null
-    private var texture: BitmapShader? = null
+    private var texture: MatcherTextures? = null
 
     @RequiresApi(33)
-    fun source(palette: TrainPilotPalette, width: Int, height: Int, seconds: Float): BitmapShader {
+    fun source(palette: TrainPilotPalette, width: Int, height: Int, seconds: Float): MatcherTextures {
         val next = MatcherTextureKey(palette.id, palette.background, palette.primary, width, height, seconds)
         if (key == next) texture?.let { return it }
         val (w, h) = matcherTextureSize(width, height)
@@ -115,11 +149,20 @@ internal class MatcherBackdropCache {
         paint.shader = LinearGradient(0f, 0f, 0f, fh * GlassScene.TOP_LIGHT_END,
             Color.Black.copy(alpha = GlassScene.TOP_SHADE_ALPHA).toArgb(), Color.Transparent.toArgb(), Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, fw, fh, paint)
-        // Do not recycle old bitmaps: a recorded GPU frame may still own the previous texture.
-        return BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
-            setLocalMatrix(Matrix().apply { setScale(1f / sx, 1f / sy) })
+        // Generate the smaller soft source once per cache key, not five times per rim pixel.
+        val (bw, bh) = matcherSoftTextureSize(width, height)
+        val reduced = Bitmap.createScaledBitmap(bitmap, bw, bh, true)
+        val pixels = IntArray(bw * bh)
+        reduced.getPixels(pixels, 0, bw, 0, 0, bw, bh)
+        val blurred = Bitmap.createBitmap(matcherBlurPixels(pixels, bw, bh), bw, bh, Bitmap.Config.ARGB_8888)
+        // Do not recycle old sources: a recorded GPU frame may still own them.
+        fun bind(image: Bitmap): BitmapShader = BitmapShader(image, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+            setLocalMatrix(Matrix().apply {
+                setScale(width.toFloat() / image.width, height.toFloat() / image.height)
+            })
             setFilterMode(BitmapShader.FILTER_MODE_LINEAR)
-        }.also { texture = it; key = next }
+        }
+        return MatcherTextures(bind(bitmap), bind(blurred)).also { texture = it; key = next }
     }
 }
 
@@ -139,6 +182,9 @@ internal fun Modifier.matcherCrystalRim(palette: TrainPilotPalette, shape: Shape
     val width = with(density) { config.screenWidthDp.dp.roundToPx() }.coerceAtLeast(1)
     val height = with(density) { config.screenHeightDp.dp.roundToPx() }.coerceAtLeast(1)
     val motion = rememberGlassMotionEnabled()
+    val phase = remember(scene, fullOptics, motion) { derivedStateOf {
+        matcherTexturePhase(scene.seconds, !fullOptics || !motion || scene.coveredBySheet)
+    } }
     val origin = remember { mutableStateOf<Offset?>(null) }
     val tint = LiquidGlassPalettes.swatchColor(palette.id) ?: palette.primary
     return onGloballyPositioned { origin.value = it.positionInRoot() }.drawWithCache {
@@ -153,8 +199,7 @@ internal fun Modifier.matcherCrystalRim(palette: TrainPilotPalette, shape: Shape
             if (supportedShape && at != null && scene.image == null && bezel >= 1f && Build.VERSION.SDK_INT >= 33) {
                 drawIntoCanvas { canvas ->
                     if (canvas.nativeCanvas.isHardwareAccelerated && MatcherRimProgram33.usable) runCatching {
-                        val seconds = matcherTexturePhase(scene.seconds, !fullOptics || !motion || scene.coveredBySheet)
-                        val source = scene.matcherBackdropCache.source(palette, width, height, seconds)
+                        val source = scene.matcherBackdropCache.source(palette, width, height, phase.value)
                         MatcherRimProgram33.draw(canvas.nativeCanvas, size.width, size.height,
                             radii, bezel, density.density, clear, at, tint, source)
                     }.onFailure { MatcherRimProgram33.disable() }
@@ -178,10 +223,10 @@ private object MatcherRimProgram33 {
     }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     fun draw(canvas: Canvas, width: Float, height: Float, radii: FloatArray, bezel: Float,
-        density: Float, clarity: Float, origin: Offset, tint: Color, source: Shader) {
+        density: Float, clarity: Float, origin: Offset, tint: Color, source: MatcherTextures) {
         val shader = program ?: return
-        shader.setInputShader("uSharp", source)
-        shader.setInputShader("uBlur", source)
+        shader.setInputShader("uSharp", source.sharp)
+        shader.setInputShader("uBlur", source.soft)
         shader.setFloatUniform("uPanelSize", width, height)
         shader.setFloatUniform("uScreenOrigin", origin.x, origin.y)
         shader.setFloatUniform("uRadii", radii[0], radii[1], radii[2], radii[3])
@@ -225,11 +270,7 @@ internal const val MATCHER_RIM_AGSL = """
     uniform float3 uRimTint;
 
     float3 soft(float2 p) {
-        float2 a = float2(5.25, 2.15) * uPx;
-        float2 b = float2(-2.15, 5.25) * uPx;
-        return float3(uBlur.eval(p).rgb) * .36 +
-            (float3(uBlur.eval(p+a).rgb) + float3(uBlur.eval(p-a).rgb) +
-             float3(uBlur.eval(p+b).rgb) + float3(uBlur.eval(p-b).rgb)) * .16;
+        return float3(uBlur.eval(p).rgb);
     }
     float3 limitLuma(float3 c) {
         c = clamp(c, 0.0, 1.0);
