@@ -99,8 +99,10 @@ class Collector2784RegressionTest {
         var active by mutableStateOf(0)
         compose.setContent {
             TrainPilotTheme(palette = com.example.ui.theme.TrainPilotPalettes.getById(35)) {
+                val state = TrainPilotUiState(currentTab = com.example.model.MainTab.PROGRESS, progressMainSection = active)
+                com.example.ui.components.TrainPilotRouteContent(state) {
                 com.example.ui.screens.ProgressTabScreen(
-                    uiState = TrainPilotUiState(progressMainSection = active),
+                    uiState = state,
                     strings = TrainPilotStrings.forLanguage(AppLanguage.HU),
                     onSelectMainSection = { active = it },
                     onSelectExercise = {}, onSelectRange = {}, onSelectVolumeBar = {},
@@ -108,6 +110,7 @@ class Collector2784RegressionTest {
                     onToggleCardioFilterStepsMode = {}, onOpenWorkoutDetail = {},
                     onOpenSettings = {}, onOpenPalettePicker = {}
                 )
+                }
             }
         }
         val outer = hasTestTag("glass_selection_pill") and hasAnyAncestor(hasTestTag("progress_section_track"))
