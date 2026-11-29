@@ -62,6 +62,7 @@ nagy fájlok sorai frissülnek.
 | Pihenő dokk / kompakt pihenő | `ex/ui/components/StudioRestTimerDock.kt`, `StudioCompactRestControls.kt`, `rf/StudioRestTimer.kt`; görgetésfüggő nagy/kompakt (csak felhasználói görgetés): `ex/ui/components/RestDockScrollSizing.kt` |
 | Sorozatkártya | `ex/ui/components/StudioStrengthSetCard.kt` |
 | Intervallum | `ex/ui/screens/measure/IntervalSettingsScreen.kt`, `rf/IntervalTimerService.kt` |
+| Edzésidő és pihenő az Android értesítési sávban | `rf/IntervalTimerService.kt` (meglévő foreground szolgáltatás), `rf/WorkoutNotificationClock.kt` (állapot és natív időpontok), `rf/StudioWorkoutSessionPresentation.kt` |
 | GPS műszerfal, útvonal | `ex/ui/screens/OutdoorGpsDashboard.kt`, `rf/DistanceTrackingService.kt`, `rf/GpsRouteStore.kt` |
 | Edzésösszegzés | `ex/ui/screens/measure/WorkoutSummaryScreen.kt` |
 | Motor, időzítő-tulajdonos, mentés/lezárás | `rf/PhoneWorkoutEngine.kt`, `rf/PhoneWorkoutExecutionStore.kt`, `rf/TrainPilotWorkoutFinalization.kt`, `rf/ActiveWorkoutStore.kt` |

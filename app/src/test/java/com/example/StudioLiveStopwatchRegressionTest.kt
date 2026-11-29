@@ -1,6 +1,8 @@
 package com.example
 
 import android.app.Application
+import android.app.Notification
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.os.Looper
@@ -43,6 +45,7 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.LooperMode
 import org.robolectric.shadows.ShadowSystemClock
 import java.time.Duration
+import java.time.Instant
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
@@ -84,6 +87,43 @@ class StudioLiveStopwatchRegressionTest {
         parent.cancel(); await { parent.isCompleted }
         db.close()
         TrainPilotDatabase::class.java.getDeclaredField("INSTANCE").apply { isAccessible = true }.set(null, null)
+    }
+
+    @Test fun workoutAndRestNotificationKeepCountingAfterTaskRemovalAndFreezeOnPause() {
+        val startedAt = System.currentTimeMillis()
+        val started = Instant.ofEpochMilli(startedAt).toString()
+        val candidate = NativeWorkoutSession.quickCandidate(JSONObject("""
+            {"id":"press","name":"Press","repUnit":"ism.","measurementType":"reps","loadType":"weight",
+             "sets":[{"setId":"notification-set","set":1,"reps":10,"weight":15,"done":false}]}
+        """), com.repforge.app.data.store.TrainPilotUserSettings())
+            .put("started", started).put("activeIntervals", org.json.JSONArray().put(JSONObject().put("start", started)))
+            .put("restEndAt", startedAt + 12_000L)
+        val frame = NativeWorkoutSession.installPrepared(context, candidate)
+        val controller = Robolectric.buildService(IntervalTimerService::class.java).create()
+        try {
+            val service = controller.get()
+            arm(service, frame)
+            val manager = shadowOf(context.getSystemService(NotificationManager::class.java))
+            val notificationId = shadowOf(service).lastForegroundNotificationId
+            val initial = requireNotNull(shadowOf(service).lastForegroundNotification).extras
+            assertEquals("Workout · 00:00", initial.getCharSequence(Notification.EXTRA_TITLE).toString())
+            assertEquals("Rest · 00:12", initial.getCharSequence(Notification.EXTRA_TEXT).toString())
+
+            service.onTaskRemoved(null)
+            assertTrue(IntervalTimerService.armed(frame.getString("workoutId"), frame.getLong("generation")))
+            ShadowSystemClock.advanceBy(Duration.ofSeconds(3))
+            shadowOf(Looper.getMainLooper()).idle()
+            val live = requireNotNull(manager.getNotification(notificationId)).extras
+            assertEquals("Workout · 00:03", live.getCharSequence(Notification.EXTRA_TITLE).toString())
+            assertEquals("Rest · 00:09", live.getCharSequence(Notification.EXTRA_TEXT).toString())
+
+            StudioWorkoutBridge.pause(context, true)
+            ShadowSystemClock.advanceBy(Duration.ofSeconds(2))
+            shadowOf(Looper.getMainLooper()).idle()
+            val paused = requireNotNull(manager.getNotification(notificationId)).extras
+            assertEquals("Workout · 00:03", paused.getCharSequence(Notification.EXTRA_TITLE).toString())
+            assertEquals("Paused · Rest · 00:09", paused.getCharSequence(Notification.EXTRA_TEXT).toString())
+        } finally { controller.destroy() }
     }
 
     @Test fun singleReadoutChangesWhileRunningThenPauseFreezesAndRecordStoresOnlyElapsedWork() {
