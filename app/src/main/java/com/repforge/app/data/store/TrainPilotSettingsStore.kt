@@ -862,7 +862,7 @@ class TrainPilotSettingsStore(private val context: Context,
                     source.optString("onboarding128", "complete"),
                     data.has("draft") && !data.isNull("draft"))
             else if (replaceTrainingModesOnMissing) prefs[KEY_ONBOARDING_128] = NativeOnboardingPolicy.COMPLETE
-            if (source.has("onboarding128") || replaceTrainingModesOnMissing) prefs.remove(KEY_ONBOARDING_PERMISSIONS_PENDING)
+            if (replaceTrainingModesOnMissing) prefs.remove(KEY_ONBOARDING_PERMISSIONS_PENDING)
             // Main #128 profile is a separate document under portable settings,
             // not Google account identity. An explicit empty object clears it.
             if (source.has("profile")) {
