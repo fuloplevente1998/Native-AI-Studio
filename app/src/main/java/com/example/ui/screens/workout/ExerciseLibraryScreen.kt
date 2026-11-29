@@ -38,7 +38,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.layout.PaddingValues
+import com.example.ui.theme.paletteGradientChrome
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -112,7 +115,10 @@ fun ExerciseLibraryScreen(
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
     val startLabel = if (state.exerciseSwapMode) trW(state.language, "Csere", "Swap", "Tauschen", "Schimbă") else strings.startAction
-    val pool = quickWorkoutExercisePool(state.exercises, timedOnly)
+    val pool = remember(state.exercises, timedOnly) { quickWorkoutExercisePool(state.exercises, timedOnly) }
+    val queueIds = remember(state.quickWorkoutQueue) { state.quickWorkoutQueue.mapTo(hashSetOf()) { it.id } }
+    val categoryCounts = remember(pool) { pool.groupingBy { it.category }.eachCount() }
+    val categories = remember(timedOnly, categoryCounts) { ExerciseCategory.entries.filter { !timedOnly || it == ExerciseCategory.ALL || it in categoryCounts } }
     var ownOnly by rememberSaveable { mutableStateOf(false) }
     var pendingDelete by remember { mutableStateOf<ExerciseItem?>(null) }
     pendingDelete?.let { exercise ->
@@ -123,7 +129,8 @@ fun ExerciseLibraryScreen(
             onCancel = { pendingDelete = null }
         )
     }
-    val filtered = pool.filter { ex ->
+    val filtered = remember(pool, state.selectedExerciseCategory, state.exerciseSearchQuery, state.language, ownOnly,
+        state.favoriteExercisesOnly, state.favoriteExerciseIds) { pool.filter { ex ->
         val matchesCategory = state.selectedExerciseCategory == ExerciseCategory.ALL || ex.category == state.selectedExerciseCategory
         val matchesSearch = state.exerciseSearchQuery.isBlank() ||
             ex.nameHu.contains(state.exerciseSearchQuery, ignoreCase = true) ||
@@ -136,7 +143,7 @@ fun ExerciseLibraryScreen(
             ex.equipmentHu.contains(state.exerciseSearchQuery, ignoreCase = true)
         matchesCategory && matchesSearch && (!ownOnly || ex.isCustom) &&
             (!state.favoriteExercisesOnly || ex.id in state.favoriteExerciseIds)
-    }
+    } }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(
@@ -150,12 +157,13 @@ fun ExerciseLibraryScreen(
             modifier = Modifier.weight(1f).fillMaxWidth(),
             rootInset = 0.dp,
             localWindow = true,
+            enabled = false, // Keep list text out of the header; no per-scroll capture.
             top = {
                 Surface(
                     shape = RoundedCornerShape(18.dp),
                     color = if (palette.isLiquidGlass) Color.Transparent else palette.surface,
                     modifier = Modifier.fillMaxWidth()
-                        .glassHeaderMaterial(palette, RoundedCornerShape(18.dp))
+                        .paletteGradientChrome(palette, RoundedCornerShape(18.dp))
                         .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(18.dp))
                 ) {
                     Column(Modifier.padding(4.dp)) {
@@ -187,8 +195,7 @@ fun ExerciseLibraryScreen(
 
             // Compact Horizontal Category Chips with exact counts: Összes (106) | Láb | Mell | Hát | Váll | Kar | Core
             if (palette.isLiquidGlass) {
-                val categories = ExerciseCategory.entries.filter { !timedOnly || it == ExerciseCategory.ALL || pool.any { e -> e.category == it } }
-                val labels = categories.map { cat -> "${cat.localized(state.language)} (${if (cat == ExerciseCategory.ALL) pool.size else pool.count { it.category == cat }})" }
+                val labels = categories.map { cat -> "${cat.localized(state.language)} (${if (cat == ExerciseCategory.ALL) pool.size else categoryCounts[cat] ?: 0})" }
                 com.example.ui.components.LiquidSegmentedTabs(labels, categories.indexOf(state.selectedExerciseCategory),
                     { onSelectCategory(categories[it]) }, "exercise_category_track", scrollable = true) { _, label, _ ->
                     Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1)
@@ -199,12 +206,12 @@ fun ExerciseLibraryScreen(
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                ExerciseCategory.entries.filter { !timedOnly || it == ExerciseCategory.ALL || pool.any { e -> e.category == it } }.forEach { cat ->
+                categories.forEach { cat ->
                     val selected = state.selectedExerciseCategory == cat
                     val catCount = if (cat == ExerciseCategory.ALL) {
                         pool.size
                     } else {
-                        pool.count { it.category == cat }
+                        categoryCounts[cat] ?: 0
                     }
                     val shape = RoundedCornerShape(14.dp)
                     val role = if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Button
@@ -258,7 +265,7 @@ fun ExerciseLibraryScreen(
                 shape = RoundedCornerShape(14.dp),
                 color = if (palette.isLiquidGlass) Color.Transparent else palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.14f)),
                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
-                    .glassHeaderMaterial(palette, RoundedCornerShape(14.dp))
+                    .paletteGradientChrome(palette, RoundedCornerShape(14.dp))
                     .testTag("exercise_library_fixed_queue")
                     .trainPilotBorder(1.5.dp, palette.primary, RoundedCornerShape(14.dp))
             ) {
@@ -298,22 +305,24 @@ fun ExerciseLibraryScreen(
         }
             }
         ) { scrollModifier, topInset, bottomInset ->
-        Column(
-            scrollModifier.padding(top = 4.dp)
-                .trainPilotListPanel().verticalScroll(rememberScrollState())
-                .testTag("exercise_library_scroll")
-                .padding(top = topInset, bottom = bottomInset)
+        LazyColumn(
+            modifier = scrollModifier.padding(top = 4.dp)
+                .then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp))
+                    else Modifier.trainPilotListPanel())
+                .testTag("exercise_library_scroll"),
+            contentPadding = PaddingValues(top = topInset, bottom = bottomInset)
         ) {
-            filtered.forEachIndexed { index, ex -> key(ex.id) {
+            itemsIndexed(filtered, key = { _, ex -> ex.id }, contentType = { _, _ -> "exercise" }) { index, ex ->
+                Column(Modifier.fillMaxWidth()) {
                 if (index > 0) {
                     TrainPilotListDivider()
                 }
-                val inQueue = state.quickWorkoutQueue.any { it.id == ex.id }
+                val inQueue = ex.id in queueIds
                 val favorite = ex.id in state.favoriteExerciseIds
                 val name = ex.localizedName(state.language)
-                val metadata = listOf(ex.category.localized(state.language), ex.localizedPrimaryMuscles(state.language),
+                val metadata = remember(ex, state.language) { listOf(ex.category.localized(state.language), ex.localizedPrimaryMuscles(state.language),
                     ex.localizedEquipment(state.language)).map { it.trim() }.filter { it.isNotBlank() }
-                    .distinctBy { it.lowercase(java.util.Locale.ROOT) }.joinToString(" • ")
+                    .distinctBy { it.lowercase(java.util.Locale.ROOT) }.joinToString(" • ") }
                 val openVideo = LocalOpenExerciseVideo.current
                 var rowMenuOpen by remember(ex.id) { mutableStateOf(false) }
                 val nameStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
