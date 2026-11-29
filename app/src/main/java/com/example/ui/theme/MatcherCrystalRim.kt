@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 internal fun matcherRimAllowed(glass: Boolean, sdk: Int, powerSave: Boolean, overlay: Boolean,
@@ -66,7 +67,8 @@ internal fun matcherRimAllowed(glass: Boolean, sdk: Int, powerSave: Boolean, ove
             role == GlassMaterialRole.Button || (explicitMeasurement && role == GlassMaterialRole.Performance))
 
 /** One small static palette texture per scene/window, never a screenshot or personal photo.
- * Replaced on palette, size or frozen phase change. No cache allocations on a living scene.
+ * Replaced on palette, size or phase change. The slowly drifting palette uses a
+ * 2 Hz texture refresh rather than repeatedly evaluating four scene lights for each rim pixel.
  */
 internal data class MatcherTextureKey(val paletteId: Int, val background: Color, val primary: Color,
     val width: Int, val height: Int, val seconds: Float)
@@ -75,6 +77,12 @@ internal fun matcherTextureSize(width: Int, height: Int): Pair<Int, Int> {
     val scale = minOf(1f, 320f / maxOf(width, height, 1))
     return (width * scale).roundToInt().coerceAtLeast(1) to (height * scale).roundToInt().coerceAtLeast(1)
 }
+
+/** Frozen scenes retain the exact phase. Living scenes drift slowly (53–79 s periods):
+ * reuse a single texture for up to 500 ms, then replace it. No animation clock here.
+ */
+internal fun matcherTexturePhase(seconds: Float, frozen: Boolean): Float =
+    if (frozen) seconds else floor(seconds * 2f) / 2f
 
 internal class MatcherBackdropCache {
     private var key: MatcherTextureKey? = null
@@ -144,11 +152,9 @@ internal fun Modifier.matcherCrystalRim(palette: TrainPilotPalette, shape: Shape
             if (supportedShape && at != null && scene.image == null && bezel >= 1f && Build.VERSION.SDK_INT >= 33) {
                 drawIntoCanvas { canvas ->
                     if (canvas.nativeCanvas.isHardwareAccelerated) runCatching {
-                        val seconds = scene.seconds
-                        val source = if (!fullOptics || !motion || scene.coveredBySheet)
-                            scene.matcherBackdropCache.source(palette, width, height, seconds)
-                        else GlassPrograms33.boundScene(width.toFloat(), height.toFloat(), 0f, 0f, palette, seconds, null, guard = true)
-                        if (source != null) MatcherRimProgram33.draw(canvas.nativeCanvas, size.width, size.height,
+                        val seconds = matcherTexturePhase(scene.seconds, !fullOptics || !motion || scene.coveredBySheet)
+                        val source = scene.matcherBackdropCache.source(palette, width, height, seconds)
+                        MatcherRimProgram33.draw(canvas.nativeCanvas, size.width, size.height,
                             radii, bezel, density.density, clear, at, tint, source)
                     }
                 }
