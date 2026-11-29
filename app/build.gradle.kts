@@ -26,9 +26,6 @@ val mapsApiKey = sequenceOf(
 
 // The normal local and persistent-signing test task still runs every test.
 // Only full CI's phone matrix opts into disjoint exact class filters.
-// Opt-in side-by-side APK only; normal CI, release and signing remain unchanged.
-val isolatedTestApk = providers.gradleProperty("trainpilotIsolatedTestApk").orNull == "true"
-
 val phoneTestShard = providers.gradleProperty("trainpilotPhoneTestShard").orNull
 require(phoneTestShard == null || phoneTestShard in setOf("a", "b")) {
   "trainpilotPhoneTestShard must be a or b"
@@ -50,8 +47,6 @@ android {
 
   defaultConfig {
     applicationId = "com.TrainPilot.com"
-    manifestPlaceholders["TRAINPILOT_APP_LABEL"] = "@string/app_name"
-    manifestPlaceholders["TRAINPILOT_WEAR_SCHEME"] = "trainpilot"
     manifestPlaceholders["TRAINPILOT_MAPS_API_KEY"] = mapsApiKey
     minSdk = 26
     targetSdk = 36
@@ -96,14 +91,6 @@ android {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
-      if (isolatedTestApk) {
-        applicationIdSuffix = ".test"
-        versionNameSuffix = "-test"
-        manifestPlaceholders["TRAINPILOT_APP_LABEL"] = "TrainPilot Test"
-        manifestPlaceholders["TRAINPILOT_WEAR_SCHEME"] = "trainpilot-test"
-        // AGP generates a fresh debug key on the ephemeral runner. Never use release secrets.
-        signingConfig = signingConfigs.getByName("debug")
-      }
     }
   }
   compileOptions {
