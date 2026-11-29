@@ -65,6 +65,15 @@ internal fun refractiveChromeShadeAlpha(clarity: Int): Float =
 internal fun refractiveChromeMinimumBlurDp(clarity: Int): Float =
     12f - 7f * (clarity.coerceIn(0, 100) / 100f)
 
+/** One lens over the local scrolling viewport; retain the cheap palette paint when no local capture is active. */
+@Composable
+internal fun Modifier.pinnedListGlassMaterial(palette: TrainPilotPalette, shape: Shape,
+    showRim: Boolean = true): Modifier =
+    if (LocalPinnedGlassChrome.current.forThisWindow() != null &&
+        LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current)
+        glassHeaderMaterial(palette, shape, showRim = showRim)
+    else paletteGradientChrome(palette, shape, showRim = showRim)
+
 @Composable
 internal fun Modifier.glassHeaderMaterial(palette: TrainPilotPalette, shape: Shape,
     role: GlassMaterialRole = GlassMaterialRole.Navigation,

@@ -160,8 +160,13 @@ fun TrainPilotGlobalTopHeaderAndNav(
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithContent {
                 drawContent()
-                drawRect(Brush.verticalGradient(0f to Color.Black, .65f to Color.Black,
-                    1f to Color.Transparent), blendMode = BlendMode.DstIn)
+                // Anchor the feather to the bottom edge rather than a percentage
+                // of both rows: preserve the five navigation labels' backdrop.
+                val fadeStart = (size.height - 8.dp.toPx()).coerceAtLeast(0f)
+                drawRect(Brush.verticalGradient(
+                    colors = listOf(Color.Black, Color.Transparent),
+                    startY = fadeStart, endY = size.height
+                ), blendMode = BlendMode.DstIn)
             }
             .glassHeaderMaterial(palette, RoundedCornerShape(0.dp), preserveOriginalMaterial = true)
             .testTag("top_header_glass_background"))

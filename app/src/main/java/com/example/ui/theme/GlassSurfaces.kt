@@ -226,10 +226,12 @@ internal fun paletteChromeStops(palette: TrainPilotPalette, inset: Boolean = fal
 }
 
 @androidx.compose.runtime.Composable
-internal fun Modifier.paletteGradientChrome(palette: TrainPilotPalette, shape: Shape, inset: Boolean = false): Modifier {
+internal fun Modifier.paletteGradientChrome(palette: TrainPilotPalette, shape: Shape, inset: Boolean = false,
+    showRim: Boolean = true): Modifier {
     if (!palette.isLiquidGlass) return this
     val brush = androidx.compose.runtime.remember(palette, inset) {
         androidx.compose.ui.graphics.Brush.linearGradient(paletteChromeStops(palette, inset))
     }
-    return background(brush, shape).trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance)
+    return background(brush, shape).then(if (showRim)
+        Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance) else Modifier)
 }

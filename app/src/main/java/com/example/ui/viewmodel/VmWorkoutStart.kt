@@ -163,7 +163,9 @@ internal suspend fun TrainPilotViewModel.presentCanonicalWorkout(requested: JSON
     val currentIndex = frame.optInt("currentExercise").coerceIn(exercises.indices)
     val first = exercises[currentIndex]
     val target = targetSubScreenForExercise(first)
-    _uiState.update { state -> state.copy(
+    _uiState.update { state ->
+        val session = com.repforge.app.StudioRestTimer.forSession(state, frame.getString("workoutId"), frame.getLong("generation"))
+        session.copy(
         isWorkoutSessionActive = true, activeWorkoutId = frame.getString("workoutId"), activeWorkoutGeneration = frame.getLong("generation"),
         workoutStartedEpochMs = Instant.parse(frame.getString("started")).toEpochMilli(),
         activeWorkoutSubScreen = target, activeWorkoutTitleHu = frame.optString("programName"),

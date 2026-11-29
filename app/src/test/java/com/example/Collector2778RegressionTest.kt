@@ -49,12 +49,18 @@ class Collector2778RegressionTest {
     }
 
     @Test fun timedScreenHidesTheUntouchedIdleRestButShowsARunningOne() {
-        var state by mutableStateOf(TrainPilotUiState(restTimerRemainingSec = 90, defaultRestSec = 90, restTimerRunning = false))
+        var state by mutableStateOf(TrainPilotUiState(defaultRestSec = 90))
         compose.setContent { TrainPilotTheme {
-            StudioRestTimerDock(state, false, {}, {}, {}, {}, "Kihagyás", showIdle = false)
+            StudioRestTimerDock(state, false, {}, {}, {}, {}, "Kihagyás")
         } }
         compose.onNodeWithTag("sticky_rest_timer_compact").assertDoesNotExist()
-        compose.runOnIdle { state = state.copy(restTimerRunning = true) }
+        compose.runOnIdle { state = com.repforge.app.StudioRestTimer.start(state) }
+        compose.onNodeWithTag("sticky_rest_timer_compact").assertExists()
+        compose.runOnIdle { state = com.repforge.app.StudioRestTimer.toggled(state) }
+        compose.onNodeWithTag("sticky_rest_timer_compact").assertExists()
+        compose.runOnIdle { state = com.repforge.app.StudioRestTimer.skipped(state) }
+        compose.onNodeWithTag("sticky_rest_timer_compact").assertDoesNotExist()
+        compose.runOnIdle { state = com.repforge.app.StudioRestTimer.start(state) }
         compose.onNodeWithTag("sticky_rest_timer_compact").assertExists()
     }
 }

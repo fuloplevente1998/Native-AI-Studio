@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.pinnedListGlassMaterial
 
 import com.example.ui.theme.trainPilotGlassRim
 
@@ -29,6 +30,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -146,15 +148,14 @@ internal fun StudioHealthMetricsBrowser(
     val dayFormat = remember(language) { java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)
         .withLocale(Locale.forLanguageTag(language)) }
     com.example.ui.theme.GlassScrollChrome(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().clipToBounds(),
         rootInset = 0.dp,
         localWindow = true,
-        enabled = false,
         top = {
             val shape = RoundedCornerShape(18.dp)
             Surface(shape = shape,
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surface,
-                modifier = Modifier.fillMaxWidth().paletteGradientChrome(palette, shape)
+                modifier = Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, shape)
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)) {
                 Column(Modifier.fillMaxWidth().padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     pinnedHeader?.invoke()

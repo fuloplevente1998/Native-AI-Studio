@@ -41,13 +41,15 @@ fun TrainPilotOutlinedButton(
     val glass = enabled && palette.isLiquidGlass &&
         colors.containerColor == MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .45f)
     val paint = if (glass) colors.copy(containerColor = Color.Transparent, contentColor = palette.textPrimary) else colors
-    TrainPilotPressFeedback(paint, enabled, interactionSource) { feedbackColors, source ->
-        val surface = when {
-            glass -> modifier.liquidDropMaterial(palette, shape, GlassMaterialRole.Button, pressSource = source)
-            enabled -> modifier.glassPressMotion(source, enabled, shape, stretchOnDrag = true, includeTouchBubble = false)
-                .trainPilotGlassRim(palette, shape, GlassMaterialRole.Button)
-            else -> modifier
+    TrainPilotPaintedButtonSurface(modifier, enabled && palette.isLiquidGlass) { painted ->
+        TrainPilotPressFeedback(paint, enabled, interactionSource) { feedbackColors, source ->
+            val surface = when {
+                glass -> painted.liquidDropMaterial(palette, shape, GlassMaterialRole.Button, pressSource = source)
+                enabled -> painted.glassPressMotion(source, enabled, shape, stretchOnDrag = true, includeTouchBubble = false)
+                    .trainPilotGlassRim(palette, shape, GlassMaterialRole.Button)
+                else -> painted
+            }
+            OutlinedButton(onClick, surface.glassTouchBubble(source, enabled, shape), enabled, shape, feedbackColors, elevation, effectiveBorder, contentPadding, source, content)
         }
-        OutlinedButton(onClick, surface.glassTouchBubble(source, enabled, shape), enabled, shape, feedbackColors, elevation, effectiveBorder, contentPadding, source, content)
     }
 }

@@ -11,6 +11,25 @@ import java.io.File
 class LiquidGlassG4Test {
     private fun source(path: String) = File("src/main/java/com/example/$path").readText()
 
+    @Test fun fixedListChromeUsesTheApprovedOpticsOnlyWithLocalCapture() {
+        val material = source("ui/theme/GlassContentBackdrop.kt")
+            .substringAfter("internal fun Modifier.pinnedListGlassMaterial(")
+            .substringBefore("@Composable")
+        assertTrue(material.contains("LocalPinnedGlassChrome.current.forThisWindow()"))
+        assertTrue(material.contains("LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current"))
+        assertTrue(material.contains("glassHeaderMaterial(palette, shape, showRim = showRim)"))
+        assertTrue(material.contains("else paletteGradientChrome(palette, shape, showRim = showRim)"))
+        for (path in listOf("ui/screens/log/LogTabScreen.kt",
+            "ui/components/StudioHealthMetricsBrowser.kt", "ui/screens/workout/ExerciseLibraryScreen.kt",
+            "ui/screens/workout/ProgramsListScreen.kt", "ui/components/StudioCoachDomainPanels.kt")) {
+            val file = source(path)
+            assertTrue(path, file.contains("localWindow = true"))
+            assertTrue(path, file.contains(".pinnedListGlassMaterial("))
+            assertFalse(path, file.substringAfter("GlassScrollChrome(").substringBefore("top = {").contains("enabled = false"))
+        }
+        assertTrue(source("ui/screens/StudioStatisticsScreen.kt").contains("protectScrollingContent = true"))
+    }
+
     @Test fun migratedPanelAndTilePaintDoesNotChangeLegacyThemes() {
         val custom = requireNotNull(resolveCustomTheme(
             CustomThemeDraft.fromStyle(CustomThemeStyle.CONTRAST, "G4"), newCustomThemeKey())).palette

@@ -50,8 +50,6 @@ internal fun StudioRestTimerDock(
     onToggle: () -> Unit,
     onSkip: () -> Unit,
     skipLabel: String,
-    /** false: an untouched, not running rest (the default before the first set) stays hidden. */
-    showIdle: Boolean = true,
 ) {
     val palette = LocalTrainPilotPalette.current
     val lang = uiState.language
@@ -60,8 +58,7 @@ internal fun StudioRestTimerDock(
     }
     val secWord = tr(lang, "mp", "s", "Sek.", "sec")
     val formattedRest = String.format("%02d:%02d", uiState.restTimerRemainingSec / 60, uiState.restTimerRemainingSec % 60)
-    val idle = !uiState.restTimerRunning && uiState.restTimerRemainingSec == uiState.defaultRestSec
-    if (com.repforge.app.StudioRestTimer.visible(uiState) && (showIdle || !idle)) {
+    if (com.repforge.app.StudioRestTimer.visible(uiState)) {
     val progress = (uiState.restTimerRemainingSec.toFloat() / uiState.defaultRestSec.coerceAtLeast(1)).coerceIn(0f, 1f)
     // 2779: compact <-> large is a quick fade + size change instead of a jump.
     androidx.compose.animation.AnimatedContent(

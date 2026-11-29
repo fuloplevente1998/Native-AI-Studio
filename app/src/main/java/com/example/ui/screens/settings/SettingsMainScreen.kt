@@ -203,7 +203,7 @@ fun SettingsMainScreen(
                 top = 6.dp + LocalGlassTopInset.current, bottom = 6.dp),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
-        item {
+        item(key = "settings_header", contentType = "section") {
             SubScreenTopBar(
                 title = strings.settingsTitle,
                 onBack = onBack,
@@ -212,7 +212,7 @@ fun SettingsMainScreen(
         }
 
         // Google Cloud Szinkron (Drive appDataFolder + Managed Naptár)
-        item {
+        item(key = "settings_cloud", contentType = "section") {
             StudioGoogleCloudSyncCard(
                 onShowBanner = onShowBanner,
                 onCloudSyncCompleted = onCloudSyncCompleted
@@ -220,7 +220,7 @@ fun SettingsMainScreen(
         }
 
         // One shared frame owns the compact header and the expanded category panels.
-        item(key = "settings_themes") {
+        item(key = "settings_themes", contentType = "section") {
             val toggleThemesHint = if (expandedMainThemesSection) {
                 tr(uiState.language, "Koppints a 5 téma stílus becsukásához", "Tap to collapse 5 theme categories", "Tippen zum Einklappen der 5 Themenkategorien", "Atinge pentru a restrânge cele 5 categorii de teme")
             } else {
@@ -279,7 +279,7 @@ fun SettingsMainScreen(
             }
         }
 
-        item {
+        item(key = "settings_language", contentType = "section") {
             Surface(
                 shape = RoundedCornerShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
@@ -295,7 +295,7 @@ fun SettingsMainScreen(
             }
         }
 
-        item {
+        item(key = "settings_workout", contentType = "section") {
             Surface(
                 shape = RoundedCornerShape(22.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                 modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(22.dp)).testTag("settings_workout_group")
@@ -337,11 +337,11 @@ fun SettingsMainScreen(
         }
 
         // Eszközök és adatok (Óra, Mentés, Engedélyek, Privát fotók, Adatvédelem)
-        item {
+        item(key = "settings_devices_heading", contentType = "section") {
             Text(tr(uiState.language, "Eszközök és adatok", "Devices & Data", "Geräte & Daten", "Dispozitive și date"), style = MaterialTheme.typography.labelLarge, color = palette.textSecondary)
         }
 
-        item {
+        item(key = "settings_watch", contentType = "action") {
             SettingsActionRowCard(
                 title = strings.watchAndSyncTitle,
                 subtitle = when {
@@ -356,7 +356,7 @@ fun SettingsMainScreen(
             )
         }
 
-        item {
+        item(key = "settings_backup", contentType = "action") {
             SettingsActionRowCard(
                 title = strings.backupRestoreTitle,
                 subtitle = tr(uiState.language, "Helyi JSON / ZIP és Google Drive biztonsági mentés", "Local JSON / ZIP and Google Drive backup", "Lokales JSON / ZIP und Google Drive-Backup", "Backup local JSON / ZIP și Google Drive"),
@@ -366,7 +366,7 @@ fun SettingsMainScreen(
             )
         }
 
-        item {
+        item(key = "settings_permissions", contentType = "action") {
             SettingsActionRowCard(
                 title = strings.permissionsTitle,
                 subtitle = tr(uiState.language, "GPS, Értesítések, Health Connect, Samsung Health", "GPS, Notifications, Health Connect, Samsung Health", "GPS, Benachrichtigungen, Health Connect, Samsung Health", "GPS, Notificări, Health Connect, Samsung Health"),
@@ -376,7 +376,7 @@ fun SettingsMainScreen(
             )
         }
 
-        item {
+        item(key = "settings_photos", contentType = "action") {
             SettingsActionRowCard(
                 title = strings.privatePhotosTitle,
                 subtitle = tr(uiState.language, "Privát galéria • Drive-szinkronnal felhőbe kerül", "Private gallery • included in Drive sync", "Private Galerie • wird mit Drive synchronisiert", "Galerie privată • inclusă în sincronizarea Drive"),
@@ -386,7 +386,7 @@ fun SettingsMainScreen(
             )
         }
 
-        item {
+        item(key = "settings_privacy", contentType = "action") {
             SettingsActionRowCard(
                 title = tr(uiState.language, "Adatvédelmi tájékoztató", "Privacy Policy", "Datenschutzhinweise", "Informare privind confidențialitatea"),
                 subtitle = tr(
@@ -403,7 +403,7 @@ fun SettingsMainScreen(
         }
 
         // 2781: About / version – the installed build, developer and contact; opens the website.
-        item {
+        item(key = "settings_about", contentType = "action") {
             val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
             SettingsActionRowCard(
                 title = tr(uiState.language, "Névjegy", "About", "Über", "Despre"),

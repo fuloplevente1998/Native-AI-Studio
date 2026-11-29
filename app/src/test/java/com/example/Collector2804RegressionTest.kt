@@ -47,8 +47,8 @@ class Collector2804RegressionTest {
 
     @Test fun anUntouchedRestStaysHiddenAtTheStart() {
         compose.setContent { TrainPilotTheme {
-            StudioRestTimerDock(TrainPilotUiState(restTimerRemainingSec = 90, defaultRestSec = 90, restTimerRunning = false),
-                false, {}, {}, {}, {}, "Kihagyás", showIdle = false)
+            StudioRestTimerDock(TrainPilotUiState(defaultRestSec = 60),
+                false, {}, {}, {}, {}, "Kihagyás")
         } }
         compose.onNodeWithTag("sticky_rest_timer_compact").assertDoesNotExist()
     }
@@ -74,7 +74,7 @@ class Collector2804RegressionTest {
         val strength = source.substringAfter("fun ActiveStrengthWorkoutScreen(").substringBefore("fun ActiveTimedWorkoutScreen(")
         assertFalse(strength.contains("restTimerManualOverride ?: isScrolledDown"))
         assertTrue(strength.contains("NestedScrollSource.UserInput"))
-        assertTrue(strength.contains("showIdle = false"))
+        assertTrue(strength.contains("StudioRestTimerDock("))
         // 2808/9: the strength list sizes the dock only through the user-scroll hook, which gates on UserInput.
         assertTrue(strength.contains("rememberRestDockScrollConnection("))
         assertTrue(strength.contains(".nestedScroll(userScrollSizesRest)"))

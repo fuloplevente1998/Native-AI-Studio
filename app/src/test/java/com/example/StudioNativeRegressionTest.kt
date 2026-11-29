@@ -91,6 +91,27 @@ class StudioNativeRegressionTest {
         assertEquals("2027-01-01", yearEnd.atZone(zone).toLocalDate().toString())
     }
 
+    @Test fun plannedWorkoutRemainsStartableUntilEndOfItsLocalDay() {
+        val zone = java.time.ZoneId.of("Europe/Budapest")
+        val today = java.time.LocalDate.of(2026, 11, 29)
+        val now = today.atTime(15, 0).atZone(zone).toInstant()
+        val event = com.example.model.CalendarDayEvent(
+            id = "exact-event", dayOfMonth = today.dayOfMonth, dateIso = today.toString(),
+            timeLabel = "08:00", titleHu = "Terv", exerciseCount = 2, durationMinutes = 45,
+            status = com.example.model.CalendarEventStatus.PLANNED, programId = "program", dayId = "day")
+        fun canStart(e: com.example.model.CalendarDayEvent) =
+            com.example.model.StudioCalendarDates.canStart(e, now, zone)
+        assertTrue(canStart(event))
+        assertTrue(canStart(event.copy(timeLabel = "19:00")))
+        assertTrue(canStart(event.copy(dateIso = today.plusDays(1).toString())))
+        assertFalse(canStart(event.copy(dateIso = today.minusDays(1).toString())))
+        assertFalse(canStart(event.copy(status = com.example.model.CalendarEventStatus.COMPLETED)))
+        assertFalse(canStart(event.copy(dayId = "")))
+        assertFalse(canStart(event.copy(programId = "")))
+        assertFalse(canStart(event.copy(timeLabel = "invalid")))
+        assertFalse(canStart(event.copy(durationMinutes = 0)))
+    }
+
     @Test fun nativeStopwatchPauseCheckpointAndResumeDoNotCountTheGap() {
         val frame = started().put("active", true).put("timerOwner", "phone").put("generation", 1)
             .put("exercises", JSONArray().put(JSONObject().put("id", "plank").put("repUnit", "sec")

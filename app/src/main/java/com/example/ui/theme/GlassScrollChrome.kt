@@ -41,8 +41,8 @@ internal fun GlassScrollChrome(
         LocalGlassOpticsEnabled.current && !powerSave
     // New opt-in list chrome also keeps its padded fallback in battery saver;
     // preserve the existing root/measurement routes' original policy.
-    val live = enabled && (!localWindow || !powerSave) &&
-        ((LocalGlassChromeUnderlap.current && sceneLayer != null) || localLive)
+    val live = enabled && if (localWindow) localLive
+        else LocalGlassChromeUnderlap.current && sceneLayer != null
     if (!live) {
         Column(modifier) {
             if (rootInset > 0.dp) Spacer(Modifier.height(rootInset))

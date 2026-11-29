@@ -5,6 +5,7 @@ import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.TrainPilotPalette
 import com.example.ui.theme.liquidDropMaterial
+import com.example.ui.theme.pinnedListGlassMaterial
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.BorderStroke
 import com.example.ui.theme.trainPilotGlassRim
@@ -30,6 +31,38 @@ object TrainPilotButtonLayout {
     val TextContentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
 }
 
+/**
+ * Reserve Material's minimum interactive slot outside all decorative paint. The inner
+ * native button and its rim/lens/glow then share the same size and shape. Keep native
+ * semantics and expanded touch handling; preserve explicitly constrained button sizes.
+ */
+@Composable
+internal fun TrainPilotPaintedButtonSurface(
+    modifier: Modifier,
+    separateTouchSlot: Boolean,
+    content: @Composable (Modifier) -> Unit
+) {
+    if (!separateTouchSlot) {
+        content(modifier)
+        return
+    }
+    val minimumTouchSize = LocalMinimumInteractiveComponentSize.current
+    val painted = modifier.layout { measurable, constraints ->
+        val child = measurable.measure(constraints)
+        val minimumPx = if (!minimumTouchSize.value.isNaN()) {
+            minimumTouchSize.roundToPx().coerceAtLeast(0)
+        } else 0
+        val width = maxOf(child.width, minimumPx).coerceIn(constraints.minWidth, constraints.maxWidth)
+        val height = maxOf(child.height, minimumPx).coerceIn(constraints.minHeight, constraints.maxHeight)
+        layout(width, height) {
+            child.placeRelative((width - child.width) / 2, (height - child.height) / 2)
+        }
+    }
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+        content(painted)
+    }
+}
+
 /** Material filled button with feedback spanning its painted surface. */
 @Composable
 fun TrainPilotButton(
@@ -46,40 +79,12 @@ fun TrainPilotButton(
 ) {
     val palette = com.example.ui.theme.LocalTrainPilotPalette.current
     val paintedGlow = enabled && palette.hasGlow && colors.containerColor == palette.primary
-    val minimumTouchSize = LocalMinimumInteractiveComponentSize.current
-    // Material's minimum touch target is larger than its painted 40 dp button. Put that
-    // reserved space OUTSIDE the glow; otherwise the outline follows the 48 dp hit box
-    // and leaves dark strips above and below the actual painted pill.
-    val surface = if (paintedGlow) {
-        modifier.layout { measurable, constraints ->
-            val painted = measurable.measure(constraints)
-            val minimumPx = if (!minimumTouchSize.value.isNaN()) {
-                minimumTouchSize.roundToPx().coerceAtLeast(0)
-            } else 0
-            val width = maxOf(painted.width, minimumPx)
-                .coerceIn(constraints.minWidth, constraints.maxWidth)
-            val height = maxOf(painted.height, minimumPx)
-                .coerceIn(constraints.minHeight, constraints.maxHeight)
-            layout(width, height) {
-                painted.placeRelative((width - painted.width) / 2, (height - painted.height) / 2)
-            }
-        }.trainPilotSoftGlow(palette.primary, shape)
-    } else modifier
-
-    val materialButton: @Composable () -> Unit = {
+    TrainPilotPaintedButtonSurface(modifier, paintedGlow || (enabled && palette.isLiquidGlass)) { painted ->
+        val surface = if (paintedGlow) painted.trainPilotSoftGlow(palette.primary, shape) else painted
         TrainPilotPressFeedback(colors, enabled, interactionSource) { feedbackColors, source ->
             Button(onClick, surface.glassPressMotion(source, enabled, shape, stretchOnDrag = true)
                 .then(if (enabled) Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Button) else Modifier), enabled, shape, feedbackColors, elevation, border, contentPadding, source, content)
         }
-    }
-    if (paintedGlow) {
-        // The parent layout above reserves the same touch space, while the glow and
-        // Material surface now measure the identical visual size and shape.
-        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-            materialButton()
-        }
-    } else {
-        materialButton()
     }
 }
 
@@ -120,6 +125,7 @@ fun TrainPilotGlassPrimaryButton(
     interactionSource: MutableInteractionSource? = null,
     preserveSemanticPaint: Boolean = false,
     liveMaterial: Boolean = true,
+    pinnedChrome: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -130,11 +136,14 @@ fun TrainPilotGlassPrimaryButton(
         return
     }
     val paint = glassPrimaryActionColors(palette, enabled, colors, preserveSemanticPaint)
-    TrainPilotPressFeedback(paint, enabled, interactionSource) { feedbackColors, source ->
-        val surface = modifier.liquidDropMaterial(palette, shape, GlassMaterialRole.Selection,
-            accent = palette.primary, live = liveMaterial, allowMeasurement = true, pressSource = source)
-        Button(onClick, surface.glassTouchBubble(source, enabled, shape, domeLens = liveMaterial), enabled, shape,
-            feedbackColors, null, border, contentPadding, source, content)
+    TrainPilotPaintedButtonSurface(modifier, separateTouchSlot = true) { painted ->
+        TrainPilotPressFeedback(paint, enabled, interactionSource) { feedbackColors, source ->
+            val surface = if (pinnedChrome) painted.pinnedListGlassMaterial(palette, shape)
+                else painted.liquidDropMaterial(palette, shape, GlassMaterialRole.Selection,
+                    accent = palette.primary, live = liveMaterial, allowMeasurement = true, pressSource = source)
+            Button(onClick, surface.glassTouchBubble(source, enabled, shape, domeLens = liveMaterial && !pinnedChrome), enabled, shape,
+                feedbackColors, null, border, contentPadding, source, content)
+        }
     }
 }
 

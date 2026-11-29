@@ -50,7 +50,8 @@ class ProfileAndRecordLayoutRegressionTest {
     @Test fun equipmentHasOnlyOneMultiSelectAndKeepsSelectionsWhileOpen() {
         profile()
         compose.onNodeWithTag("profile_equipment_chip_0").assertDoesNotExist()
-        compose.onNodeWithTag("profile_equipment_box").performScrollTo().performClick()
+        compose.onNodeWithTag("personal_planner_scroll").performScrollToNode(hasTestTag("profile_equipment_box"))
+        compose.onNodeWithTag("profile_equipment_box").performClick()
         compose.onNodeWithTag("profile_equipment_option_1").performClick()
         compose.onNodeWithTag("profile_equipment_option_0").assertExists()
         compose.onNodeWithText("2 eszköz kiválasztva • A terv ezek alapján épül fel").assertExists()
@@ -169,7 +170,8 @@ class ProfileAndRecordLayoutRegressionTest {
         } }
         compose.onNodeWithTag("profile_goal_box").performClick()
         compose.onNodeWithText("Strength gain").performScrollTo().performClick()
-        compose.onNodeWithTag("profile_equipment_box").performScrollTo()
+        compose.onNodeWithTag("personal_planner_scroll").performScrollToNode(hasTestTag("profile_equipment_box"))
+        compose.onNodeWithTag("profile_equipment_box")
         compose.onNodeWithText("Body weight").assertExists()
         compose.onNodeWithTag("planner_save_button").performClick()
         compose.runOnIdle {

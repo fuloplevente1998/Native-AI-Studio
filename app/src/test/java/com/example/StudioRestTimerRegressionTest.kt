@@ -12,6 +12,29 @@ import org.junit.Test
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class StudioRestTimerRegressionTest {
+    @Test fun remotePausedRestRemainsVisibleWithoutADeadline() {
+        val paused = StudioRestTimer.fromRemotePausedRest(TrainPilotUiState(), 89500L)
+        assertEquals(90, paused.restTimerRemainingSec)
+        assertFalse(paused.restTimerRunning)
+        assertEquals(0L, paused.restTimerEndEpochMs)
+        assertTrue(StudioRestTimer.visible(paused))
+        assertFalse(StudioRestTimer.visible(StudioRestTimer.fromRemotePausedRest(paused, 0L)))
+    }
+
+    @Test fun freshSessionHasNoRestAndPausedFullDurationIsStillVisible() {
+        val fresh = TrainPilotUiState(defaultRestSec = 60, activeWorkoutId = "first", activeWorkoutGeneration = 1)
+        assertFalse(StudioRestTimer.visible(fresh))
+        val started = StudioRestTimer.start(fresh, 60, 10_000L, 1_000_000L)
+        assertTrue(StudioRestTimer.visible(started))
+        val paused = StudioRestTimer.toggled(started, 10_000L, 1_000_000L)
+        assertFalse(paused.restTimerRunning)
+        assertEquals(60, paused.restTimerRemainingSec)
+        assertTrue(StudioRestTimer.visible(paused))
+        assertEquals(paused, StudioRestTimer.forSession(paused, "first", 1))
+        assertFalse(StudioRestTimer.visible(StudioRestTimer.forSession(paused, "second", 1)))
+        assertFalse(StudioRestTimer.visible(StudioRestTimer.forSession(paused, "first", 2)))
+    }
+
     @Test fun expirationHidesTheStripAndCannotRestartAnEmptyRest() {
         val active = TrainPilotUiState(restTimerRemainingSec = 1, restTimerRunning = true)
         val expired = StudioRestTimer.adjusted(active, -1)
