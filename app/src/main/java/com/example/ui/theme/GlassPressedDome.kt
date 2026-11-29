@@ -57,7 +57,7 @@ internal fun Modifier.glassPressedDome(view: View, shape: Shape?,
  * Shader is prepared on the first opted-in press, retained per window, never per row. */
 @RequiresApi(33)
 private object GlassPressedDome33 {
-    private const val MAGNIFY = .14f
+    private const val MAGNIFY = .12f
     private const val SOURCE = """
         uniform shader content;
         uniform float2 center;
@@ -68,9 +68,8 @@ private object GlassPressedDome33 {
             float2 d = pos - center;
             float r = length(d) / max(radius, 1.0);
             if (r >= 1.0 || strength <= 0.0) return content.eval(pos);
-            // A smooth meniscus: zero displacement and slope at the outer edge.
             float dome = 1.0 - r * r;
-            float k = 1.0 - magnify * strength * dome * dome;
+            float k = 1.0 - magnify * strength * dome;
             half4 c = content.eval(center + d * k);
             return c;
         }
