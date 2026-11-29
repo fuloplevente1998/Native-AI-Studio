@@ -8,11 +8,13 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.example.localization.TrainPilotStrings
 import com.example.model.AppLanguage
 import com.example.model.ExerciseItem
+import com.example.model.ExerciseSetItem
 import com.example.ui.screens.ActiveBilateralWorkoutScreen
 import com.example.ui.screens.ActiveStrengthWorkoutScreen
 import com.example.ui.screens.ActiveTimedWorkoutScreen
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
+import com.repforge.app.StudioRestTimer
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -34,6 +36,46 @@ class AuditActiveExerciseNavigationUiTest {
     @Test fun strengthNavigationRespectsOwnershipPendingAndSaving() = checkNavigation("strength")
     @Test fun timedNavigationRespectsOwnershipPendingAndSaving() = checkNavigation("timed")
     @Test fun bilateralNavigationRespectsOwnershipPendingAndSaving() = checkNavigation("bilateral")
+
+    @Test fun completingASetOpensTheNextRestCompactFromItsFirstFrame() {
+        val exercise = exercises.first()
+        var state by mutableStateOf(TrainPilotUiState(
+            exercises = listOf(exercise), activeWorkoutExercises = listOf(exercise), selectedExerciseId = exercise.id,
+            activeWorkoutId = "rest-dock", activeWorkoutGeneration = 1L, isWorkoutSessionActive = true,
+            activeSets = listOf(ExerciseSetItem(1, 10f, 8, 2, false, id = "next-set")),
+            restTimerRemainingSec = 30, restTimerRunning = true
+        ))
+        compose.setContent { TrainPilotTheme {
+            ActiveStrengthWorkoutScreen(state, strings, onBack = {}, onOpenSettings = {}, onSelectMeasurementMode = {},
+                onToggleSetCompleted = { number ->
+                    state = StudioRestTimer.start(state.copy(activeSets = state.activeSets.map {
+                        if (it.setNumber == number) it.copy(completed = true) else it
+                    }))
+                },
+                onAdjustSetValues = { _, _, _, _ -> }, onUndoLastSet = {}, onAdjustRestTimer = {}, onToggleRestRunning = {},
+                onSkipRest = { state = StudioRestTimer.skipped(state) }, onOpenExerciseDetail = {})
+        } }
+        val large = compose.onNodeWithTag("sticky_rest_timer_large")
+        val compact = compose.onNodeWithTag("sticky_rest_timer_compact")
+        val checkbox = compose.onNodeWithTag("toggle_set_1")
+        compose.onNodeWithContentDescription("Pihenő kibontása").performClick()
+        large.assertExists()
+        compose.onNodeWithText(strings.skipAction).performClick()
+        compact.assertDoesNotExist()
+        large.assertDoesNotExist()
+        checkbox.performScrollTo().assertIsOff()
+
+        compose.mainClock.autoAdvance = false
+        try {
+            checkbox.performClick()
+            repeat(8) {
+                compose.mainClock.advanceTimeByFrame()
+                large.assertDoesNotExist()
+            }
+            compact.assertIsDisplayed()
+            checkbox.assertIsOn()
+        } finally { compose.mainClock.autoAdvance = true }
+    }
 
     private fun checkNavigation(mode: String) {
         var state by mutableStateOf(TrainPilotUiState(exercises = exercises, activeWorkoutExercises = exercises,

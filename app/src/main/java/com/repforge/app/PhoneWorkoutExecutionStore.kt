@@ -9,6 +9,7 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import com.repforge.shared.IntervalTimeline193
+import java.time.Instant
 import java.util.UUID
 import kotlin.math.floor
 import kotlin.math.max
@@ -942,8 +943,29 @@ internal class PhoneWorkoutExecutionStore(context: Context) :
                 throw IllegalStateException("staleWorkoutPause")
             }
             if (revision > frame.optLong("pauseRevision")) {
-                if (paused && !frame.optBoolean("workoutPaused")) {
+                val wasPaused = frame.optBoolean("workoutPaused")
+                if (paused && !wasPaused) {
                     frame.put("resumeTimerOnContinue201", running)
+                }
+                if (paused != wasPaused && frame.optInt("nativeEditorProjection") == 1) {
+                    val nowEpochMs = System.currentTimeMillis()
+                    val deadline = frame.optLong("restEndAt")
+                    val pausedRest = frame.optLong("pausedRestMillis")
+                    val remaining = when {
+                        paused -> (deadline - nowEpochMs).coerceAtLeast(0L)
+                        pausedRest > 0L -> pausedRest
+                        deadline > 0L -> {
+                            // Older paused drafts kept the running deadline alongside the closed active interval.
+                            val end = frame.optJSONArray("activeIntervals")?.let { intervals ->
+                                intervals.optJSONObject(intervals.length() - 1)?.optString("end")
+                            }
+                            val pausedAt = end?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() }
+                            pausedAt?.let { (deadline - it).coerceAtLeast(0L) } ?: 0L
+                        }
+                        else -> 0L
+                    }
+                    frame.put("pausedRestMillis", if (paused) remaining else 0L)
+                    frame.put("restEndAt", if (!paused && remaining > 0L) nowEpochMs + remaining else 0L)
                 }
                 val anchor = frame.optJSONObject("manualAnchor162")
                 if (anchor != null && PROCESS == anchor.optString("process")) {

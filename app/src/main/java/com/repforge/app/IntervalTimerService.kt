@@ -502,6 +502,20 @@ class IntervalTimerService : Service() {
         }
     }
 
+    // Interval phases already refresh the notification from update(). For the other
+    // clocks, read the committed projection without creating a timer or writing to disk.
+    private var lastWorkoutClock: WorkoutNotificationClock? = null
+    private val workoutNotificationTick = object : Runnable {
+        override fun run() {
+            if (armedWorkoutId.isEmpty()) return
+            if (!running) notificationWorkout()?.let { frame ->
+                val clock = WorkoutNotificationClock.read(frame, language, System.currentTimeMillis(), SystemClock.elapsedRealtime())
+                if (clock != lastWorkoutClock) notifyStatus()
+            }
+            handler.postDelayed(this, 1000L)
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         instance = this
@@ -541,6 +555,8 @@ class IntervalTimerService : Service() {
             language = intent.getStringExtra("language") ?: "en"
             channel()
             startForeground(NOTIFICATION, notification())
+            handler.removeCallbacks(workoutNotificationTick)
+            handler.postDelayed(workoutNotificationTick, 1000L)
             try {
                 PhoneWorkoutExecution.store(this).beginManualWork(requested, armedGeneration, SystemClock.elapsedRealtime())
             } catch (_: Exception) {
@@ -891,54 +907,17 @@ class IntervalTimerService : Service() {
         }
     }
 
+    private fun notificationWorkout(): JSONObject? = WorkoutNotificationClock.matchingFrame(
+        ActiveWorkoutStore.snapshotFlow.value, armedWorkoutId, armedGeneration)
+
     private fun notification(): Notification {
-        val title = DistanceTrackingService.text(
-            language,
-            "Intervallumidőzítő",
-            "Interval timer",
-            "Intervalltimer",
-            "Cronometru de intervale"
-        )
-        val pause = DistanceTrackingService.text(language, "Szünetel", "Paused", "Pausiert", "În pauză")
-        val tl = timeline
-        if (tl == null || (armedWorkoutId.isNotEmpty() && !running && (stopped || "complete" == tl.at(now()).phase))) {
-            val open = PendingIntent.getActivity(
-                this,
-                162,
-                Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            )
-            val stop = PendingIntent.getService(
-                this,
-                162,
-                Intent(this, IntervalTimerService::class.java).setAction(STOP).putExtra("key", key),
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            )
-            return NotificationCompat.Builder(this, CHANNEL)
-                .setSmallIcon(R.drawable.ic_stat_trainpilot)
-                .setContentTitle(title)
-                .setContentText(
-                    DistanceTrackingService.text(
-                        language,
-                        "Automata edzés · Sorozat rögzítésére vár",
-                        "Automatic workout · Waiting for set recording",
-                        "Automatiktraining · Satz erfassen",
-                        "Antrenament automat · Înregistrează seria"
-                    )
-                )
-                .setContentIntent(open)
-                .setOngoing(true)
-                .setOnlyAlertOnce(true)
-                .addAction(0, DistanceTrackingService.text(language, "Leállítás", "Stop", "Stoppen", "Oprește"), stop)
-                .build()
+        fun text(hu: String, en: String, de: String, ro: String) = DistanceTrackingService.text(language, hu, en, de, ro)
+        val workoutClock = notificationWorkout()?.let {
+            WorkoutNotificationClock.read(it, language, System.currentTimeMillis(), SystemClock.elapsedRealtime())
         }
-        val p = tl.at(now())
-        var label = DistanceTrackingService.text(language, "Munka", "Work", "Belastung", "Efort")
-        if ("rest" == p.phase) {
-            label = DistanceTrackingService.text(language, "Pihenő", "Rest", "Pause", "Odihnă")
-        }
-        val body = (if (running) "$label · ${p.round}/${steps[p.step].rounds} · ${(p.remainingMs + 999L) / 1000L} s" else pause) +
-            " · ${steps[p.step].name}"
+        lastWorkoutClock = workoutClock
+        val title = workoutClock?.title ?: text("Intervallumidőzítő", "Interval timer", "Intervalltimer", "Cronometru de intervale")
+        val pause = text("Szünetel", "Paused", "Pausiert", "În pauză")
         val open = PendingIntent.getActivity(
             this,
             162,
@@ -951,22 +930,43 @@ class IntervalTimerService : Service() {
             Intent(this, IntervalTimerService::class.java).setAction(STOP).putExtra("key", key),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
+        val builder = NotificationCompat.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_trainpilot)
+            .setContentTitle(title)
+            .setContentIntent(open)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+        val phase = timeline?.takeIf {
+            armedWorkoutId.isEmpty() || (workoutId == armedWorkoutId && executionGeneration == armedGeneration)
+        }?.at(now())
+        if (phase == null || (armedWorkoutId.isNotEmpty() && !running && (stopped || "complete" == phase.phase))) {
+            val detail = if (workoutClock != null) workoutClock.detail else text(
+                "Automata edzés · Sorozat rögzítésére vár", "Automatic workout · Waiting for set recording",
+                "Automatiktraining · Satz erfassen", "Antrenament automat · Înregistrează seria")
+            return builder.setContentText(detail).addAction(0, text("Leállítás", "Stop", "Stoppen", "Oprește"), stop).build()
+        }
+        val isRest = phase.phase == "rest"
+        val label = if (isRest) text("Pihenő", "Rest", "Pause", "Odihnă") else text("Munka", "Work", "Belastung", "Efort")
+        val step = steps[phase.step]
+        val duration = StudioWorkoutSessionPresentation.durationLabel((phase.remainingMs + 999L) / 1000L)
+        val timing = "$label · $duration · ${phase.round}/${step.rounds}"
+        val status = when {
+            running -> timing
+            isRest -> "$pause · $timing"
+            else -> pause
+        }
+        val body = "$status · ${step.name}"
         val toggle = PendingIntent.getService(
             this,
             163,
             Intent(this, IntervalTimerService::class.java).setAction(if (running) PAUSE else RESUME).putExtra("key", key),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val toggleLabel = if (running) pause else DistanceTrackingService.text(language, "Folytatás", "Resume", "Fortsetzen", "Continuă")
-        return NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_stat_trainpilot)
-            .setContentTitle(title)
+        val toggleLabel = if (running) pause else text("Folytatás", "Resume", "Fortsetzen", "Continuă")
+        return builder
             .setContentText(body)
-            .setContentIntent(open)
-            .setOngoing(true)
-            .setOnlyAlertOnce(true)
             .addAction(0, toggleLabel, toggle)
-            .addAction(0, DistanceTrackingService.text(language, "Leállítás", "Stop", "Stoppen", "Oprește"), stop)
+            .addAction(0, text("Leállítás", "Stop", "Stoppen", "Oprește"), stop)
             .build()
     }
 
@@ -1010,6 +1010,7 @@ class IntervalTimerService : Service() {
     }
 
     override fun onTaskRemoved(root: Intent?) {
+        if (notificationWorkout() != null) return
         armedWorkoutId = ""
         if (timeline != null) {
             stopRun()
@@ -1022,6 +1023,7 @@ class IntervalTimerService : Service() {
     override fun onDestroy() {
         runCatching { PhoneWorkoutExecution.store(this).checkpointStopwatch(stopwatchOwnerId, stopwatchOwnerGeneration, SystemClock.elapsedRealtime(), pause = true) }
         handler.removeCallbacks(stopwatchTick)
+        handler.removeCallbacks(workoutNotificationTick)
         if (running) {
             cancelVibration()
             elapsed = now()

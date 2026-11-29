@@ -56,7 +56,13 @@ internal object WearBackgroundMeasurement {
             if(active==id)WearHealthService.refreshConfirmation(context)
             return
         }
-        if(WearHealthStore.load(context,id)?.optString("state") in setOf("ended","error","ending"))return
+        val saved = WearHealthStore.load(context, id)
+        val state = saved?.optString("state").orEmpty()
+        if (saved != null && state in setOf("ended", "error", "ending")) {
+            // Confirm the recorder's actual state without restarting it or refreshing the saved measurements.
+            runCatching { WearLiveHealth.publish(context, id, state, saved.optString("message"), saved) }
+            return
+        }
         val previous=lastAttempt
         if(previous?.source==entry.source && previous.request.workoutId==id &&
             previous.request.epoch==request.epoch && previous.request.fresh(now))return

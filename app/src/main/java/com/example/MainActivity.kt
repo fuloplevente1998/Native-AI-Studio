@@ -19,6 +19,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -747,6 +748,14 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     }
 
                     SubScreen.ACTIVE_STRENGTH -> {
+                        val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+                        val measurement: com.repforge.app.ui.workout.ActiveWorkoutViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+                        val phoneWorkoutActive = uiState.isWorkoutSessionActive && uiState.phoneControlsWorkout
+                        LaunchedEffect(lifecycle, uiState.activeWorkoutId, uiState.activeWorkoutGeneration, phoneWorkoutActive) {
+                            if (phoneWorkoutActive) {
+                                lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) { measurement.onEditorVisible() }
+                            }
+                        }
                         ActiveStrengthWorkoutScreen(
                             uiState = uiState,
                             strings = strings,

@@ -17,14 +17,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.localization.LocalTrainPilotStrings
 import com.example.model.SubScreen
 import com.example.ui.theme.LocalTrainPilotPalette
@@ -85,37 +88,19 @@ internal fun StudioRestCountdown(state: TrainPilotUiState, onAdjust: (Int) -> Un
     val frame by ActiveWorkoutStore.snapshotFlow.collectAsState()
     val allowed = com.repforge.app.StudioRestTimer.allowed(state, frame) ||
         com.repforge.app.StudioRestTimer.mirrorAllowed(state, frame)
-    val lifecycleOwner = androidx.compose.ui.platform.LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner, allowed, state.restTimerRunning, state.restTimerRemainingSec) {
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME &&
-                allowed && state.restTimerRunning && state.restTimerRemainingSec > 0
-            ) {
-                onAdjust(-1)
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val adjust by rememberUpdatedState(onAdjust)
+    val hasDeadline by rememberUpdatedState(state.restTimerEndRealtimeMs > 0L || state.restTimerEndEpochMs > 0L)
+    val ticking = allowed && state.restTimerRunning && state.restTimerRemainingSec > 0
+    LaunchedEffect(lifecycleOwner, state.activeWorkoutId, state.activeWorkoutGeneration, ticking) {
+        if (!ticking) return@LaunchedEffect
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (hasDeadline) adjust(-1)
+            // The next tick must happen even when the previous tick didn't change the displayed second.
+            while (isActive) {
+                delay(1000L)
+                adjust(-1)
             }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-    LaunchedEffect(
-        state.activeWorkoutId,
-        state.activeWorkoutGeneration,
-        allowed,
-        state.restTimerRunning,
-        state.restTimerRemainingSec,
-        state.restTimerEndRealtimeMs
-    ) {
-        if (allowed && state.restTimerRunning && state.restTimerRemainingSec > 0) {
-            val nowRealtime = android.os.SystemClock.elapsedRealtime()
-            if (state.restTimerEndRealtimeMs > 0L &&
-                state.restTimerLastTickRealtimeMs > 0L &&
-                nowRealtime - state.restTimerLastTickRealtimeMs >= 1500L
-            ) {
-                onAdjust(-1)
-                return@LaunchedEffect
-            }
-            delay(1000L)
-            onAdjust(-1)
         }
     }
 }

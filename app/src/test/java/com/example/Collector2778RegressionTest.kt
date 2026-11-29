@@ -1,11 +1,16 @@
 package com.example
 
+import android.content.Context
 import androidx.compose.runtime.*
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.test.core.app.ApplicationProvider
 import com.example.ui.components.StudioRestTimerDock
+import com.example.ui.screens.StudioRestCountdown
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
+import com.repforge.app.ActiveWorkoutStore
+import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -17,6 +22,33 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
 class Collector2778RegressionTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun countdownContinuesWhenTicksLeaveTheDisplayedSecondUnchanged() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val workoutId = "countdown-unchanged-second"
+        val frame = JSONObject().put("workoutId", workoutId).put("generation", 7L).put("timerOwner", "phone")
+        ActiveWorkoutStore.saveOwned(context, frame)
+        var state by mutableStateOf(TrainPilotUiState(isWorkoutSessionActive = true, activeWorkoutId = workoutId,
+            activeWorkoutGeneration = 7L, phoneControlsWorkout = true, restTimerRunning = true,
+            restTimerRemainingSec = 12, restTimerEndEpochMs = Long.MAX_VALUE))
+        var ticks = 0
+        compose.mainClock.autoAdvance = false
+        try {
+            compose.setContent { StudioRestCountdown(state) { ticks++ } }
+            compose.mainClock.advanceTimeBy(3_200L)
+            compose.runOnIdle {
+                assertTrue("The next tick must not depend on a new displayed second", ticks >= 3)
+                state = state.copy(restTimerRunning = false)
+            }
+            compose.mainClock.advanceTimeBy(1_100L)
+            val pausedTicks = compose.runOnIdle { ticks }
+            compose.mainClock.advanceTimeBy(2_100L)
+            compose.runOnIdle { assertEquals(pausedTicks, ticks) }
+        } finally {
+            compose.mainClock.autoAdvance = true
+            ActiveWorkoutStore.clear(context)
+        }
+    }
 
     @Test fun sharedRestDockExpandsToTheLargeCardAndKeepsItsActions() {
         // 2778: the bilateral/timed screens use the same dock as strength (not a hint line).

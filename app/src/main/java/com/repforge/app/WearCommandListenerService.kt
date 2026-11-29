@@ -93,7 +93,7 @@ class WearCommandListenerService : WearableListenerService() {
         WearSyncRepository.refreshWatchHomeAsync(this)
         // Retry the durable terminal projection when a previous Data Layer write failed.
         // 2809: an active draft is not re-pushed here (the Data Layer syncs it by itself), and a
-        // measurement is re-requested only for a start this process made. A reconnect after an
+        // measurement is re-requested only for an explicit start/continue in this process. A reconnect after an
         // app update/reboot therefore never makes the watch start or resurrect a workout.
         val current = ActiveWorkoutStore.current(this) ?: return
         when (PhoneMeasurementReconnect351.plan(this)) {

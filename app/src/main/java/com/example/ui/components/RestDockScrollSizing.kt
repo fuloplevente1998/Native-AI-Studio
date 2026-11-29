@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.geometry.Offset
@@ -47,17 +48,17 @@ internal fun rememberRestDockScrollConnection(
     restVisible: Boolean,
     large: Boolean,
     onLarge: (Boolean) -> Unit,
-): NestedScrollConnection {
+): NestedScrollConnection = key(restVisible) {
     val currentLarge = rememberUpdatedState(large)
-    val currentVisible = rememberUpdatedState(restVisible)
     val currentOnLarge = rememberUpdatedState(onLarge)
-    return remember(listState) {
+    // A drag or fling from before the rest appeared cannot resize its new dock.
+    remember(listState) {
         object : NestedScrollConnection {
             var userGesture = false
             var lastDelta = 0f
 
             fun resize(delta: Float) {
-                if (!currentVisible.value) return
+                if (!restVisible) return
                 val next = RestDockScrollSizing.afterScroll(currentLarge.value, userGesture,
                     RestDockScrollSizing.scrolledToSetRows(listState.firstVisibleItemIndex,
                         listState.firstVisibleItemScrollOffset), delta)
@@ -80,6 +81,7 @@ internal fun rememberRestDockScrollConnection(
                 // The final position after the fling settles decides once more, then the gesture ends.
                 resize(lastDelta)
                 userGesture = false
+                lastDelta = 0f
                 return Velocity.Zero
             }
         }

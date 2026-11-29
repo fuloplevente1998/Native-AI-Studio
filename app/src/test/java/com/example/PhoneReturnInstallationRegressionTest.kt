@@ -47,6 +47,32 @@ class PhoneReturnInstallationRegressionTest {
         assertFalse(com.repforge.shared.WorkoutOwnership193.pending(paused))
     }
 
+    @Test fun workoutPauseFreezesDurableRestAndContinuationRestoresItsDeadline() {
+        val candidate = NativeWorkoutSession.quickCandidate(JSONObject("""
+            {"id":"press","name":"Press","repUnit":"ism.","measurementType":"reps","loadType":"weight",
+             "sets":[{"setId":"rest-one","set":1,"reps":10,"weight":15,"done":true}]}
+        """), TrainPilotUserSettings())
+        val deadline = System.currentTimeMillis() + 30_000L
+        NativeWorkoutSession.installPrepared(context, candidate.put("restEndAt", deadline))
+
+        val pauseBefore = System.currentTimeMillis()
+        val paused = StudioWorkoutBridge.pause(context, true)
+        val pauseAfter = System.currentTimeMillis()
+        val remaining = paused.getLong("pausedRestMillis")
+        assertTrue(paused.getBoolean("workoutPaused"))
+        assertEquals(0L, paused.getLong("restEndAt"))
+        assertTrue(remaining > 0L && remaining in (deadline - pauseAfter)..(deadline - pauseBefore))
+        assertEquals(remaining, PhoneWorkoutExecution.store(context).snapshot()!!.getLong("pausedRestMillis"))
+
+        val resumeBefore = System.currentTimeMillis()
+        val resumed = StudioWorkoutBridge.pause(context, false)
+        val resumeAfter = System.currentTimeMillis()
+        assertFalse(resumed.getBoolean("workoutPaused"))
+        assertTrue(resumed.getLong("restEndAt") in (resumeBefore + remaining)..(resumeAfter + remaining))
+        assertEquals(0L, resumed.getLong("pausedRestMillis"))
+        assertEquals(resumed.getLong("restEndAt"), StudioWorkoutBridge.pause(context, false).getLong("restEndAt"))
+    }
+
     private fun roundTrip(timed: Boolean = false): JSONObject {
         val input = NativeWorkoutSession.quickCandidate(JSONObject("""
             {"id":"press","name":"Press","repUnit":"ism.","measurementType":"reps","loadType":"weight",
