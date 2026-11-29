@@ -135,7 +135,8 @@ internal fun TrainPilotModalBottomSheet(
                             drawIntoCanvas { hardware = it.nativeCanvas.isHardwareAccelerated }
                             if (hardware) {
                                 if (!recorded) {
-                                    cachedLayer.record {
+                                    cachedLayer.record(this, layoutDirection, androidx.compose.ui.unit.IntSize(
+                                        size.width.toInt().coerceAtLeast(1), size.height.toInt().coerceAtLeast(1))) {
                                         drawGlassSceneCompose(palette, frozen, Offset.Zero,
                                             size.width.coerceAtLeast(1f), size.height.coerceAtLeast(1f), cap)
                                     }
