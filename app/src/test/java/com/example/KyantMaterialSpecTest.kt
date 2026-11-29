@@ -197,27 +197,29 @@ class KyantMaterialSpecTest {
         }
     }
 
-    @Test fun crystalExperimentIsBoundedAndPreservesFallbacks() {
-        val baseline = com.example.ui.theme.GlassCrystalProfile()
-        val eligibleRoles = listOf(GlassMaterialRole.Navigation, GlassMaterialRole.Selection, GlassMaterialRole.Button)
-        for (role in GlassMaterialRole.entries) {
-            assertEquals(baseline, com.example.ui.theme.glassCrystalProfile(role, 0, true))
-            var previous = baseline
-            for (step in 0..100) {
-                val current = com.example.ui.theme.glassCrystalProfile(role, step, true)
-                assertEquals(baseline, com.example.ui.theme.glassCrystalProfile(role, step, false))
-                if (role !in eligibleRoles) assertEquals(baseline, current)
-                else {
-                    assertTrue(current.heightScale in 1f..1.121f)
-                    assertTrue(current.amountScale in 1f..1.181f)
-                    assertTrue(current.rimScale in 1f..1.141f)
-                    assertTrue(current.rimAlphaScale in 1f..1.061f)
-                    assertTrue(current.amountScale >= previous.amountScale)
-                    assertEquals(step >= 50, current.dispersion)
-                }
-                previous = current
-            }
+    @Test fun matcherBezelIsExplicitAndNeverAdmittedOnDenseOrUnsafeSurfaces() {
+        for (role in GlassMaterialRole.entries) for (full in listOf(false, true)) for (explicit in listOf(false, true)) {
+            val expected = (full || explicit) && (role in listOf(GlassMaterialRole.Navigation,
+                GlassMaterialRole.Selection, GlassMaterialRole.Button) || (explicit && role == GlassMaterialRole.Performance))
+            fun admitted(glass: Boolean = true, sdk: Int = 33, saver: Boolean = false,
+                overlay: Boolean = false, clarity: Int = 65) =
+                com.example.ui.theme.matcherRimAllowed(glass, sdk, saver, overlay, clarity, role, explicit, full)
+            assertEquals(expected, admitted())
+            assertFalse(admitted(glass = false))
+            assertFalse(admitted(sdk = 32))
+            assertFalse(admitted(saver = true))
+            assertFalse(admitted(overlay = true))
+            assertFalse(admitted(clarity = 0))
         }
-        assertTrue(com.example.ui.theme.glassCrystalProfile(GlassMaterialRole.Selection, 100, true).amountScale > 1f)
+    }
+
+    @Test fun matcherTextureBudgetAndPhaseAreBounded() {
+        assertEquals(144 to 320, com.example.ui.theme.matcherTextureSize(1080, 2400))
+        assertEquals(320 to 144, com.example.ui.theme.matcherTextureSize(2400, 1080))
+        assertEquals(100 to 50, com.example.ui.theme.matcherTextureSize(100, 50))
+        assertEquals(1 to 320, com.example.ui.theme.matcherTextureSize(1, 20000))
+        assertEquals(12.5f, com.example.ui.theme.matcherTexturePhase(12.99f, false), .001f)
+        assertEquals(13f, com.example.ui.theme.matcherTexturePhase(13f, false), .001f)
+        assertEquals(12.99f, com.example.ui.theme.matcherTexturePhase(12.99f, true), .001f)
     }
 }
