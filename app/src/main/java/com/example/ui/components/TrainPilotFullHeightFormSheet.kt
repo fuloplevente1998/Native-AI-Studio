@@ -34,7 +34,9 @@ fun TrainPilotFullHeightFormSheet(
     closeTestTag: String = "",
     dismissEnabled: Boolean = true,
     content: @Composable () -> Unit,
-    confirmButton: @Composable () -> Unit
+    confirmButton: @Composable () -> Unit,
+    headerExtra: (@Composable () -> Unit)? = null,
+    footerExtra: (@Composable () -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
@@ -58,6 +60,7 @@ fun TrainPilotFullHeightFormSheet(
                     fontWeight = FontWeight.Bold, color = palette.textPrimary)
                 TrainPilotRedCloseButton(onClick = onDismiss, testTag = closeTestTag, enabled = dismissEnabled)
             }
+            headerExtra?.invoke()
             Box(Modifier.weight(1f).fillMaxWidth().testTag("full_height_form_body").padding(horizontal = 16.dp)) {
                 content()
             }
@@ -69,6 +72,7 @@ fun TrainPilotFullHeightFormSheet(
                 TrainPilotOutlinedButton(onClick = onDismiss, enabled = dismissEnabled, modifier = Modifier.fillMaxWidth()) {
                     Text(strings.cancelBtn, color = palette.textPrimary)
                 }
+                footerExtra?.invoke()
             }
         }
     }
