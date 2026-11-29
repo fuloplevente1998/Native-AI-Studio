@@ -16,7 +16,9 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowSystemClock
 import java.io.File
+import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -45,6 +47,32 @@ class PhoneReturnInstallationRegressionTest {
         assertEquals(before.optString("workoutId"), paused.optString("workoutId"))
         assertEquals("phone", paused.optString("timerOwner"))
         assertFalse(com.repforge.shared.WorkoutOwnership193.pending(paused))
+    }
+
+    @Test fun workoutPauseFreezesDurableRestAndContinuationRestoresItsDeadline() {
+        val candidate = NativeWorkoutSession.quickCandidate(JSONObject("""
+            {"id":"press","name":"Press","repUnit":"ism.","measurementType":"reps","loadType":"weight",
+             "sets":[{"setId":"rest-one","set":1,"reps":10,"weight":15,"done":true}]}
+        """), TrainPilotUserSettings())
+        val deadline = System.currentTimeMillis() + 30_000L
+        NativeWorkoutSession.installPrepared(context, candidate.put("restEndAt", deadline))
+        ShadowSystemClock.advanceBy(Duration.ofSeconds(5))
+        val remaining = deadline - System.currentTimeMillis()
+
+        val paused = StudioWorkoutBridge.pause(context, true)
+        assertTrue(paused.getBoolean("workoutPaused"))
+        assertEquals(0L, paused.getLong("restEndAt"))
+        assertEquals(remaining, paused.getLong("pausedRestMillis"))
+        assertEquals(remaining, PhoneWorkoutExecution.store(context).snapshot()!!.getLong("pausedRestMillis"))
+
+        ShadowSystemClock.advanceBy(Duration.ofMinutes(1))
+        val resumeAt = System.currentTimeMillis()
+        val resumed = StudioWorkoutBridge.pause(context, false)
+        assertFalse(resumed.getBoolean("workoutPaused"))
+        assertEquals(resumeAt + remaining, resumed.getLong("restEndAt"))
+        assertEquals(0L, resumed.getLong("pausedRestMillis"))
+        ShadowSystemClock.advanceBy(Duration.ofSeconds(3))
+        assertEquals(resumed.getLong("restEndAt"), StudioWorkoutBridge.pause(context, false).getLong("restEndAt"))
     }
 
     private fun roundTrip(timed: Boolean = false): JSONObject {
