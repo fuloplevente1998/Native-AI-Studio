@@ -80,41 +80,37 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
     LaunchedEffect(state.permissionHealthConnectEnabled, state.permissionSamsungHealthEnabled) {
         healthModel.refreshBackgroundStatus()
     }
-    val busy = saving || settings.googleSyncState.isBusy || settings.replacementBusy || settings.maintenanceBusy || consent != null
+    val busy = !choicesReady || saving || settings.googleSyncState.isBusy || settings.replacementBusy || settings.maintenanceBusy || consent != null
     fun label(hu: String, en: String, de: String, ro: String) = when (language) {
         AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     // Back must not silently skip the permission step. All grants remain explicit.
     BackHandler { }
-    if (!choicesReady) {
-        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            OnboardingProgress(language, stage = 4, profileSkipped = profileSkipped)
-            if (choicesFailed) TrainPilotButton(onClick = { retryChoices++ }) {
-                Text(label("Újrapróbálás", "Retry", "Erneut versuchen", "Reîncearcă"))
-            } else androidx.compose.material3.CircularProgressIndicator()
-        }
-        return
-    }
     CompositionLocalProvider(LocalTrainPilotStrings provides strings) {
         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).testTag("first_run_permissions")) {
             PermissionsScreen(
-                uiState = state.copy(language = language), strings = strings,
+                uiState = state.copy(language = language,
+                    permissionHealthConnectEnabled = choicesReady && state.permissionHealthConnectEnabled,
+                    permissionSamsungHealthEnabled = choicesReady && state.permissionSamsungHealthEnabled,
+                    permissionGpsEnabled = choicesReady && state.permissionGpsEnabled,
+                    permissionNotificationsEnabled = choicesReady && state.permissionNotificationsEnabled), strings = strings,
                 onBack = {}, onOpenSettings = {},
-                onTogglePermission = { key, enabled -> requestPlatform("${key}_${if (enabled) "on" else "off"}") },
-                onManagePermission = requestPlatform,
+                onTogglePermission = { key, enabled -> if (choicesReady) requestPlatform("${key}_${if (enabled) "on" else "off"}") },
+                onManagePermission = { if (choicesReady) requestPlatform(it) },
                 hcBackgroundEnabled = health.hcBackground,
                 hcBackgroundPermissionGranted = HealthBackgroundJob.permitted(context),
                 hcWorkoutWriteEnabled = settings.settings.autoWriteWorkoutToHealthConnect,
                 hcWorkoutWritePermissionGranted = Build.VERSION.SDK_INT >= 34 &&
                     context.checkSelfPermission(HealthConnectRepository.WRITE_EXERCISE_PERMISSION) == PackageManager.PERMISSION_GRANTED,
                 onToggleHcBackground = { enabled ->
-                    if (enabled && health.hcBackgroundBlock == BackgroundBlock.BACKGROUND_PERMISSION)
+                    if (!choicesReady) Unit
+                    else if (enabled && health.hcBackgroundBlock == BackgroundBlock.BACKGROUND_PERMISSION)
                         backgroundAccess.launch(HealthConnectRepository.BACKGROUND_READ_PERMISSION)
                     else healthModel.toggleHcBackground(enabled)
                 },
                 onToggleHcWorkoutWrite = { enabled ->
-                    if (!enabled) settingsModel.setAutoWriteHc(false)
+                    if (!choicesReady) Unit
+                    else if (!enabled) settingsModel.setAutoWriteHc(false)
                     else if (Build.VERSION.SDK_INT >= 34 && HealthConnectRepository.isSupported(context)) {
                         settingsModel.setAutoWriteHc(true)
                         if (context.checkSelfPermission(HealthConnectRepository.WRITE_EXERCISE_PERMISSION) != PackageManager.PERMISSION_GRANTED)
@@ -130,6 +126,11 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
                         Text(label("Utolsó lépés – válaszd ki, mit szeretnél használni.",
                             "Final step – choose what to use.", "Letzter Schritt – wähle, was du nutzen möchtest.",
                             "Ultimul pas – alege ce vrei să folosești."), color = palette.textSecondary)
+                        if (!choicesReady) {
+                            if (choicesFailed) TrainPilotButton(onClick = { retryChoices++ }) {
+                                Text(label("Újrapróbálás", "Retry", "Erneut versuchen", "Reîncearcă"))
+                            } else androidx.compose.material3.CircularProgressIndicator()
+                        }
                         state.statusBannerMessage?.takeIf { it.isNotBlank() }?.let {
                             Text(it, color = palette.textSecondary, modifier = Modifier.testTag("onboarding_permission_feedback"))
                         }
@@ -142,10 +143,10 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
                                 "Berechtigung zur Aktivitätserkennung", "Permisiune detectare activitate"), "onboarding_activity_access",
                                 if (activityGranted) label("Engedélyezve", "Allowed", "Erlaubt", "Permis") else
                                     label("Nincs engedély", "Not granted", "Nicht erlaubt", "Neacordat")) {
-                                if (Build.VERSION.SDK_INT >= 29) activityAccess.launch(Manifest.permission.ACTIVITY_RECOGNITION)
+                                if (choicesReady && Build.VERSION.SDK_INT >= 29) activityAccess.launch(Manifest.permission.ACTIVITY_RECOGNITION)
                             }
                         }
-                        StudioGoogleCloudSyncCard(onShowBanner = { model.showBannerMessage(it) },
+                        if (choicesReady) StudioGoogleCloudSyncCard(onShowBanner = { model.showBannerMessage(it) },
                             onCloudSyncCompleted = { model.refreshAfterCloudSync(context) },
                             settingsViewModel = settingsModel, initiallyExpanded = true)
                     }
