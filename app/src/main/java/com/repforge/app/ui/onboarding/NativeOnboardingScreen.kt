@@ -72,8 +72,8 @@ internal fun NativeOnboardingScreen(
     val strings = remember(context, settings.language) { nativeResources(context, settings.language) }
     BackHandler { if (!saving) onBack() }
 
-    // Root-sized backdrop, not a gradient that stretches when a family expands.
-    Box(Modifier.fillMaxSize().trainPilotPageBackdrop(palette)) {
+    // The gate owns the single stable full-window backdrop.
+    Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
             .verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
