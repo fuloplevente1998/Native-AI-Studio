@@ -20,7 +20,10 @@ import com.example.ui.viewmodel.saveInitialProfileAndPlan
 internal fun StudioPersonalPlannerDialog(
     viewModel: TrainPilotViewModel,
     onDismiss: () -> Unit,
-    completeOnboarding: Boolean = false
+    completeOnboarding: Boolean = false,
+    onOnboardingSkip: (() -> Unit)? = null,
+    onboardingHeader: (@Composable () -> Unit)? = null,
+    onboardingBusy: Boolean = false
 ) {
     val state by viewModel.uiState.collectAsState()
     val scope = rememberCoroutineScope()
@@ -50,7 +53,9 @@ internal fun StudioPersonalPlannerDialog(
             initialDurationMin = state.userWorkoutDurationMin,
             initialExcludedMuscles = state.userExcludedMusclesHu,
             initialExcludedExercises = state.userExcludedExercisesHu,
-            saving = saving,
+            saving = saving || onboardingBusy,
+            onOnboardingSkip = onOnboardingSkip,
+            onboardingHeader = onboardingHeader,
             failed = failed,
             gentlerStart = com.example.model.suggestGentlerStarterPlan(state.todayRecoveryReading),
             trainingStyle = trainingStyle,
@@ -66,7 +71,7 @@ internal fun StudioPersonalPlannerDialog(
                 if (state.programs.isEmpty()) null
                 else viewModel.recommendStarterProgram(equipment, location, experience, goal, days, duration, muscles, exercises)
             },
-            onDismiss = { if (!saving) onDismiss() }
+            onDismiss = { if (!saving && !onboardingBusy) onDismiss() }
         )
     }
 }
