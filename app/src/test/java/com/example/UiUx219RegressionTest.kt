@@ -271,7 +271,7 @@ class UiUx219RegressionTest {
         compose.onNodeWithTag("program_header_home-basic").performClick()
 
         val previousPalette = currentPalette
-        compose.runOnIdle { currentPalette = com.example.ui.theme.TrainPilotPalettes.allPalettes.first { it.isLiquidGlass } }
+        compose.runOnIdle { currentPalette = com.example.ui.theme.LiquidGlassPalettes.all.first() }
         val singleAction = compose.onNodeWithTag("programs_create_custom_program_button").getUnclippedBoundsInRoot()
         val footer = compose.onNodeWithTag("programs_fixed_actions").getUnclippedBoundsInRoot()
         assertEquals("Single Liquid action must span the footer without a nested frame inset", footer.left, singleAction.left)

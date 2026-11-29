@@ -62,7 +62,9 @@ class LiquidGlassG4Test {
         }
         val shared = source("ui/theme/GlassSurfaces.kt").substringAfter("internal fun Modifier.paletteGradientChrome(")
         assertTrue(shared.contains("if (!palette.isLiquidGlass) return this"))
-        assertTrue(shared.contains("background(brush, shape).trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance)"))
+        assertTrue(shared.contains("showRim: Boolean = true"))
+        assertTrue(shared.contains("background(brush, shape).then(if (showRim)"))
+        assertTrue(shared.contains("Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance) else Modifier)"))
         assertFalse(shared.contains("kyantGlass("))
         for (p in LiquidGlassPalettes.all) {
             assertTrue(com.example.ui.theme.paletteChromeStops(p).distinct().size > 1)
