@@ -71,7 +71,7 @@ fun PermissionsScreen(
     LazyColumn(
         modifier = Modifier
             .then(com.example.ui.components.sheetAwareFillMaxSize())
-            .trainPilotScreenBackdrop(palette)
+            .then(if (onboardingHeader == null) Modifier.trainPilotScreenBackdrop(palette) else Modifier)
             .testTag("permissions_screen"),
         contentPadding = PaddingValues(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
