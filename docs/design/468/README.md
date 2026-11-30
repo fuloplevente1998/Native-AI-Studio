@@ -11,3 +11,10 @@ A képek ehhez a projekthez készültek az OpenAI képgenerátorával. Az egysé
 A `generated_for_review` állapot a képfájl elkészültét jelzi. A fogás, a támaszpont, a mozgásváltozat, az eszköz geometriája és a testhelyzet edzői ellenőrzése szükséges az alkalmazásbeli felhasználáshoz. A tíz korábbi mozgásminta külön, stilizált 3D-videós pilot volt. A jelenlegi képek alkalmazásbeli bekötése és telefonos ellenőrzése későbbi munkaszakasz.
 
 A T-rudas evezés (`t-bar-row`) külön képet kapott a hibás eszközelrendezésű első minta helyére. Az oldalnézet mutatja a sportoló mögötti padlórögzítést és az előtte lévő terhelt rúdvéget.
+
+A vizuális átnézés után hét további gyakorlat önálló képet kapott.
+
+- Az ülő lábhajlításnál mindkét lábszár a hengeren nyugszik a kezdőhelyzetben. Az egylábas változatnál az egyik sarok az ülés alá húzódik, a másik láb a talajon támaszkodik.
+- Mindkét archúzás oldalnézete mutatja az edző előtt, arcmagasságban elhelyezett rögzítést és a húzás irányát.
+- A gépi csípőtávolításnál a combok külső felülete a párnákhoz támaszkodik.
+- A Pendlay-evezés a padlón nyugvó rúddal indul. A lábtolón végzett vádliemelésnél látszik az előláb támasza és a platform szélén túlnyúló sarok.

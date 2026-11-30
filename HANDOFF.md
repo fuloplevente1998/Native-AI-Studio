@@ -421,3 +421,5 @@ A felhasználó jóváhagyta a #450 merge-ét, valamint a belső és külső ver
 ## #468 – gyakorlatképek
 
 A `design/468-exercise-stills` ág 140 fotórealisztikus WebP-mintát ad át képi és edzői felülvizsgálatra. A [képkészlet és a manifest](docs/design/468/README.md) a main `2d8d9153` natív katalógusának azonosítóit követi. A tíz korábbi videós pilot stilizált 3D-minta. Az állóképek elfogadása és a felületi integráció következő munkaszakasz. [Fejlesztési jegy #468](https://github.com/fuloplevente1998/Native-AI-Studio/issues/468)
+
+A [#471-es draft PR](https://github.com/fuloplevente1998/Native-AI-Studio/pull/471) hét képcseréje az ülő lábhajlításokat, az archúzásokat, a gépi csípőtávolítást, a Pendlay-evezést és a lábtolón végzett vádliemelést érinti. Az edzői jóváhagyás függőben van.

@@ -229,7 +229,7 @@
       "file": "stills/face-pull.webp",
       "hu": "Köteles húzás archoz",
       "equipment": "csiga + kötél",
-      "sha256": "46a9b76328ba5ed5eaca74944d14d7d0dd5e788908d92be1a9091ec3bb77df63"
+      "sha256": "2c5e691ca88b7dca5ad77d7bd7ed1cee7b148e0262025fc8045d8560e1bdb9d1"
     },
     "leg-extension": {
       "file": "stills/leg-extension.webp",
@@ -343,19 +343,19 @@
       "file": "stills/seated-leg-curl.webp",
       "hu": "Ülő lábhajlítás gépen",
       "equipment": "ülő lábhajlító gép",
-      "sha256": "d80607174168d21ae4175136371ced1c4466606420870aa960cefad38f54f34d"
+      "sha256": "c9d9510932736cf9b3dc3fb6680374be11947de8a7b1cd8bc264957d1e72a1dc"
     },
     "single-leg-seated-curl": {
       "file": "stills/single-leg-seated-curl.webp",
       "hu": "Egylábas ülő lábhajlítás",
       "equipment": "ülő lábhajlító gép",
-      "sha256": "bd277a6517a6d8d6fcaa93e031829f15c27a4081cb1db24b5008ec8acee98b51"
+      "sha256": "4a24951bbf5683b98cdcdbdbd783f431bd8d149c4c4bac7f4cc1a8f2e6193719"
     },
     "leg-press-calf": {
       "file": "stills/leg-press-calf.webp",
       "hu": "Vádliemelés lábtoló gépen",
       "equipment": "lábtoló gép",
-      "sha256": "d64102829031a2867b10d8051b64350e6c9c9656516d128e4c44581794140c21"
+      "sha256": "462620363b8578fbec8577d6933fec8ac71be92c8c0c9c1c903d16d5ba8b9fe7"
     },
     "close-grip-bench": {
       "file": "stills/close-grip-bench.webp",
@@ -475,7 +475,7 @@
       "file": "stills/band-face-pull.webp",
       "hu": "Gumiszalagos face pull",
       "equipment": "gumiszalag + stabil rögzítés",
-      "sha256": "67991934e3da97d8497ec6c4e35c25f7d0581ccbae0a74bcc4e433791515f4c0"
+      "sha256": "ed739e80e4a675852d14fc6c71ac49e3ec42d0131842846f2eeed9daec05942e"
     },
     "band-biceps-curl": {
       "file": "stills/band-biceps-curl.webp",
@@ -787,7 +787,7 @@
       "file": "stills/pendlay-row.webp",
       "hu": "Pendlay-evezés",
       "equipment": "kétkezes rúd",
-      "sha256": "7fc27d8e750fbb4ad2152e1f1f71298b7bd9c072ea445c656a450604d12b9727"
+      "sha256": "360a1a9e463cb155440118c1b51a3151868b8b118357e0890aa47515125ba7f7"
     },
     "stiff-leg-deadlift": {
       "file": "stills/stiff-leg-deadlift.webp",
@@ -799,7 +799,7 @@
       "file": "stills/hip-abduction-machine.webp",
       "hu": "Csípőtávolítás gépen",
       "equipment": "csípőtávolító gép",
-      "sha256": "5e5f064dae3b65ee72b8eb107ab03c0290b76dd1f28fc28d6582dd58ca163f1f"
+      "sha256": "9225c86807d5ae9e82ac7d4dc44cef5f0ec4eeb4ff64a8104303e63ca8cb5da8"
     },
     "hip-adduction-machine": {
       "file": "stills/hip-adduction-machine.webp",
