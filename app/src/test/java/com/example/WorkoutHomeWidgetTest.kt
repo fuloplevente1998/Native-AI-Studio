@@ -85,6 +85,7 @@ class WorkoutHomeWidgetTest {
         assertEquals(WorkoutWidgetSize.WIDE, wide)
         assertEquals(WorkoutWidgetSize.LARGE, large)
         assertEquals(WorkoutWidgetSize.TALL, WorkoutWidgetSize.from(180, 156, 1f))
+        assertEquals(WorkoutWidgetSize.LARGE, WorkoutWidgetSize.from(180, 125, 1f))
         assertNotEquals(WorkoutWidgetSize.TALL, WorkoutWidgetSize.from(180, 156, 1.4f))
         val idle = render(WorkoutWidgetState(), compact, 9)
         assertTrue(idle.findViewById<TextView>(R.id.widget_action).text.startsWith("Edzés indítása"))
@@ -138,6 +139,7 @@ class WorkoutHomeWidgetTest {
                 val action = bounds(idle, R.id.widget_action)
                 assertEquals(View.VISIBLE, idle.findViewById<View>(R.id.widget_icon).visibility)
                 assertTrue(icon.bottom <= title.top && title.bottom <= action.top)
+                assertEquals(action, bounds(idle, R.id.widget_action_background))
                 assertEquals(View.GONE, idle.findViewById<View>(R.id.widget_counters).visibility)
 
                 val active = render(WorkoutWidgetState.read(frame(), live, epoch, 20_000L), language, paletteId)
@@ -149,6 +151,31 @@ class WorkoutHomeWidgetTest {
                 assertTrue(elapsed.textSize > rest.textSize)
                 assertTrue(bounds(active, R.id.widget_elapsed).bottom <= bounds(active, R.id.widget_rest).top)
                 assertTrue(bounds(active, R.id.widget_rest).bottom <= bounds(active, R.id.widget_action).top)
+            }
+        }
+    }
+
+    @Test fun smallIdleWidgetKeepsActionInsideItsHostInAllLanguages() {
+        val density = context.resources.displayMetrics.density
+        for ((widthDp, heightDp) in listOf(110 to 52, 180 to 52, 180 to 125)) {
+            for (language in listOf("hu", "en", "de", "ro")) {
+                val root = WorkoutWidgetViews.create(context, WorkoutWidgetState(),
+                    WorkoutWidgetSize.from(widthDp, heightDp, 1f), TrainPilotPalettes.getById(9), language)
+                    .apply(context, FrameLayout(context)) as ViewGroup
+                val width = (widthDp * density).toInt()
+                val height = (heightDp * density).toInt()
+                root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+                root.layout(0, 0, width, height)
+                val action = root.findViewById<TextView>(R.id.widget_action)
+                val rect = Rect(0, 0, action.width, action.height)
+                root.offsetDescendantRectToMyCoords(action, rect)
+                assertTrue("$widthDp x $heightDp ($language): action outside host",
+                    rect.top >= 0 && rect.bottom <= root.height && rect.height() > 0)
+                val layout = action.layout
+                assertTrue("Action text must fit: $language", layout.lineCount > 0 &&
+                    layout.getLineEnd(layout.lineCount - 1) >= action.text.length &&
+                    layout.height <= action.height - action.compoundPaddingTop - action.compoundPaddingBottom)
             }
         }
     }
