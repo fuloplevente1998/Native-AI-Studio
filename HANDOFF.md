@@ -4,6 +4,14 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## Jóváhagyott közös integráció – #476 / #478 / #479 (2026-11-30)
+
+- [#476](https://github.com/fuloplevente1998/Native-AI-Studio/pull/476): magas és adaptív widget, palettafüggő CTA, olvasható ikon/stopper; változatlan natív állapot és megnyitás. A két hibás elférési teszt javítása után zöld [CI 46489467750](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46489467750), HEAD `37e771fc0272299670b459b505ca40297f5bf0fb`.
+- [#478](https://github.com/fuloplevente1998/Native-AI-Studio/pull/478): opcionális emulátoros vizuális workflow; javított instrumentációs BuildConfig és AVD-regiszter. HEAD `229df9f3e5475fc83b7c636398d775252822219e`, zöld [regresszió 46502689236](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46502689236) és [emulátor 46502689256](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46502689256); artifact 15418607550, 15 PNG, manifest, tesztlog; SHA-256 `d78fafcd9de9ecee8c639dddf295ac044d75be23310ecc9c3a65034c51241c5a`. Fixture nem élő edzés, debug host nem launcher. [Használat](docs/VISUAL_PREVIEW.md).
+- [#479](https://github.com/fuloplevente1998/Native-AI-Studio/pull/479): opcionális felhasználói vizuális elfogadás, külön engedélyhez kötött agent-review a közös munkarendben. #478 és #479 az integrációs `design/475-widget` ágba merge-elve, közös állapot `fcfc84bb42c1c0a79bcf4bc8878361748a258447`.
+- A felhasználó jóváhagyta a három PR közös main merge-ét és egy közös teljes main CI-kört. A végleges main SHA és eredmény külön ellenőrzendő; korábbi zöld futások nem az új main SHA bizonyítékai. Verzióemelés/Play/Drive nincs újonnan engedélyezve.
+- Fizikai Samsung launcher és valódi live edzés integráció továbbra is függő. #471 (140 fotórealisztikus gyakorlatkép) változatlanul nyitott draft; felhasználói kérésre holnapra marad.
+
 ## Main – 1.5.11 / 2829, jóváhagyott páros verziófrissítés
 
 - A felhasználó jóváhagyta a #473 main merge-et, majd a widget újdonsága miatt mindkét verzió frissítését

@@ -63,7 +63,7 @@ nagy fájlok sorai frissülnek.
 | Sorozatkártya | `ex/ui/components/StudioStrengthSetCard.kt` |
 | Intervallum | `ex/ui/screens/measure/IntervalSettingsScreen.kt`, `rf/IntervalTimerService.kt` |
 | Edzésidő és pihenő az Android értesítési sávban | `rf/IntervalTimerService.kt` (meglévő foreground szolgáltatás), `rf/WorkoutNotificationClock.kt` (állapot és natív időpontok), `rf/StudioWorkoutSessionPresentation.kt` |
-| Átméretezhető Android-főképernyőwidget: edzésidő, pihenő, mentett paletta és Edzés megnyitása | `rf/WorkoutHomeWidget.kt`, `rf/WorkoutWidgetState.kt`, `rf/IntervalTimerService.kt`, `rf/MainActivity.kt`, `app/src/main/res/layout/workout_home_widget.xml` |
+| Átméretezhető Android-főképernyőwidget: edzésidő, pihenő, mentett paletta és Edzés megnyitása | `rf/WorkoutHomeWidget.kt`, `rf/WorkoutWidgetState.kt`, `rf/IntervalTimerService.kt`, `rf/MainActivity.kt`, `app/src/main/res/layout/workout_home_widget.xml`, `workout_home_widget_tall.xml`, `drawable/workout_widget_{icon,action}.xml`; teszt `app/src/test/java/com/example/WorkoutHomeWidgetTest.kt` |
 | GPS műszerfal, útvonal | `ex/ui/screens/OutdoorGpsDashboard.kt`, `rf/DistanceTrackingService.kt`, `rf/GpsRouteStore.kt` |
 | Edzésösszegzés | `ex/ui/screens/measure/WorkoutSummaryScreen.kt` |
 | Motor, időzítő-tulajdonos, mentés/lezárás | `rf/PhoneWorkoutEngine.kt`, `rf/PhoneWorkoutExecutionStore.kt`, `rf/TrainPilotWorkoutFinalization.kt`, `rf/ActiveWorkoutStore.kt` |
@@ -122,6 +122,7 @@ nagy fájlok sorai frissülnek.
 |---|---|
 | Gyűjtő regressziós tesztek | `app/src/test/java/com/example/Collector*RegressionTest.kt` |
 | Fájlméret-őr, áthelyezés-ellenőrzés | `app/src/test/java/com/example/SourceSizeGuardTest.kt`, `scripts/verify_move.py` |
+| Opcionális Android-emulátoros vizuális előnézet (#477) | `.github/workflows/trainpilot-visual-preview.yml`, `scripts/run_visual_preview.sh`, `app/src/debug/AndroidManifest.xml`, `app/src/debug/java/com/repforge/app/VisualPreviewActivity.kt`, `app/src/androidTest/java/com/repforge/app/VisualPreviewTest.kt`; [leírás](VISUAL_PREVIEW.md) |
 | CI, aláírt kiadás, Play | `.github/workflows/trainpilot-android-ci.yml`, `trainpilot-persistent-signing.yml`, `trainpilot-play-internal-aab.yml` |
 | Verzió | `app/build.gradle.kts`, `wear/build.gradle.kts` |
 | Play kiadási megjegyzés | `docs/PLAY_LISTING.md` |

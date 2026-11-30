@@ -73,13 +73,16 @@ class WorkoutHomeWidget : AppWidgetProvider() {
 }
 
 internal enum class WorkoutWidgetSize {
-    COMPACT, WIDE, LARGE;
+    COMPACT, WIDE, LARGE, TALL;
 
     companion object {
         fun from(widthDp: Int, heightDp: Int, fontScale: Float): WorkoutWidgetSize {
             val scale = fontScale.coerceAtLeast(1f)
             return when {
+                // A Samsung 3x2 widget is often tall but narrower than a wide 4x2 widget.
+                widthDp >= 150 * scale && heightDp >= 144 * scale -> TALL
                 widthDp >= 246 * scale && heightDp >= 104 * scale -> LARGE
+                widthDp >= 166 * scale && heightDp >= 116 * scale -> LARGE
                 widthDp >= 166 * scale && heightDp >= 51 * scale -> WIDE
                 else -> COMPACT
             }
@@ -189,7 +192,8 @@ internal object WorkoutWidgetUpdates {
 
 internal object WorkoutWidgetViews {
     fun create(context: Context, state: WorkoutWidgetState, size: WorkoutWidgetSize, palette: TrainPilotPalette, language: String): RemoteViews {
-        val background = palette.cardPaint.compositeOver(palette.background.compositeOver(Color.Black))
+        // Match the selected theme's page background, not its translucent card layer.
+        val background = palette.background.compositeOver(Color.Black)
         fun foreground(color: Color, ratio: Float): Int {
             val paint = color.compositeOver(background)
             val end = NativeThemeTokens.onFill(background)
@@ -200,16 +204,27 @@ internal object WorkoutWidgetViews {
             return end.toArgb()
         }
         fun text(hu: String, en: String, de: String, ro: String) = DistanceTrackingService.text(language, hu, en, de, ro)
-        val panel = RemoteViews(context.packageName, R.layout.workout_home_widget)
+        val tall = size == WorkoutWidgetSize.TALL
+        val expanded = tall || size == WorkoutWidgetSize.LARGE
+        val panel = RemoteViews(context.packageName,
+            if (tall) R.layout.workout_home_widget_tall else R.layout.workout_home_widget)
         val mainText = foreground(palette.textPrimary, 4.5f)
         val secondary = foreground(palette.textSecondary, 4.5f)
         val accent = foreground(palette.primary, 4.5f)
         panel.setInt(R.id.widget_border, "setColorFilter", foreground(palette.cardBorder, 3f))
         panel.setInt(R.id.widget_panel, "setColorFilter", background.toArgb())
         val hasCounters = state.elapsed != null || state.rest != null
+        val showAction = !hasCounters || expanded
+        val showIcon = expanded && !state.hasWorkout && !hasCounters
+        panel.setViewVisibility(R.id.widget_icon, if (showIcon) View.VISIBLE else View.GONE)
+        panel.setInt(R.id.widget_icon, "setColorFilter", accent)
+        panel.setInt(R.id.widget_action_background, "setColorFilter", accent)
+        // The layout reserves a bounded button height independently of its tinted backdrop.
+        panel.setViewVisibility(R.id.widget_action_container, if (showAction) View.VISIBLE else View.GONE)
+        val actionTextColor = NativeThemeTokens.onFill(Color(accent)).toArgb()
         val header = when {
             state.paused -> text("Szünetel", "Paused", "Pausiert", "În pauză")
-            hasCounters -> text("Edzés", "Workout", "Training", "Antrenament")
+            hasCounters || state.hasWorkout -> text("Edzés", "Workout", "Training", "Antrenament")
             else -> "TrainPilot"
         }
         val action = if (state.hasWorkout) {
@@ -218,12 +233,26 @@ internal object WorkoutWidgetViews {
             text("Edzés indítása", "Start workout", "Training starten", "Începe antrenamentul")
         }
         panel.setTextViewText(R.id.widget_header, header)
-        panel.setTextColor(R.id.widget_header, accent)
-        panel.setViewVisibility(R.id.widget_header, if (size != WorkoutWidgetSize.COMPACT || state.paused) View.VISIBLE else View.GONE)
+        panel.setTextColor(R.id.widget_header, if (showIcon) mainText else accent)
+        panel.setViewVisibility(R.id.widget_header, if (expanded || state.paused) View.VISIBLE else View.GONE)
         panel.setViewVisibility(R.id.widget_counters, if (hasCounters) View.VISIBLE else View.GONE)
-        panel.setViewVisibility(R.id.widget_action, if (!hasCounters || size == WorkoutWidgetSize.LARGE) View.VISIBLE else View.GONE)
-        panel.setTextViewText(R.id.widget_action, "$action  ›")
-        panel.setTextColor(R.id.widget_action, accent)
+        panel.setViewVisibility(R.id.widget_action, if (showAction) View.VISIBLE else View.GONE)
+        panel.setTextViewText(R.id.widget_action, if (size == WorkoutWidgetSize.COMPACT) action else "$action  ›")
+        panel.setTextColor(R.id.widget_action, actionTextColor)
+        val headerSp = when (size) {
+            WorkoutWidgetSize.COMPACT -> 11f
+            WorkoutWidgetSize.WIDE -> 12f
+            WorkoutWidgetSize.LARGE -> 16f
+            WorkoutWidgetSize.TALL -> if (showIcon) 20f else 14f
+        }
+        val actionSp = when (size) {
+            WorkoutWidgetSize.COMPACT -> 12f
+            WorkoutWidgetSize.WIDE -> 14f
+            WorkoutWidgetSize.LARGE -> 15f
+            WorkoutWidgetSize.TALL -> if (hasCounters) 12f else 15f
+        }
+        panel.setTextViewTextSize(R.id.widget_header, android.util.TypedValue.COMPLEX_UNIT_SP, headerSp)
+        panel.setTextViewTextSize(R.id.widget_action, android.util.TypedValue.COMPLEX_UNIT_SP, actionSp)
         panel.setTextViewText(R.id.widget_elapsed_label, text("Edzésidő", "Elapsed", "Dauer", "Durată"))
         panel.setTextViewText(R.id.widget_rest_label, text("Pihenő", "Rest", "Pause", "Odihnă"))
         panel.setTextColor(R.id.widget_elapsed_label, secondary)
@@ -241,6 +270,7 @@ internal object WorkoutWidgetViews {
                 WorkoutWidgetSize.COMPACT -> 14f
                 WorkoutWidgetSize.WIDE -> 18f
                 WorkoutWidgetSize.LARGE -> 25f
+                WorkoutWidgetSize.TALL -> if (countdown) 19f else 27f
             }
             panel.setTextViewTextSize(liveId, android.util.TypedValue.COMPLEX_UNIT_SP, digitsSp)
             panel.setTextViewTextSize(staticId, android.util.TypedValue.COMPLEX_UNIT_SP, digitsSp)

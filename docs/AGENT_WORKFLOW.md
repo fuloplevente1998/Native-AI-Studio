@@ -14,6 +14,7 @@ a tényleges issue-ból vagy a felhasználói kérésből származnak; ha nincs 
 | --- | --- | --- |
 | Funkcióhiba, új funkció | [Issue workflow](ISSUE_WORKFLOW_FUNCTION_DESIGN.md), [constitution](../.specify/memory/constitution.md), CODEMAP | Reprodukció, ok javítása, elfogadási regresszió |
 | UI / layout / kontraszt | [FRAME_DESIGN_SYSTEM](FRAME_DESIGN_SYSTEM.md), CODEMAP | Jóváhagyott mockup, közös komponens, olvashatóság és 48 dp érintés |
+| Emulátoros vizuális ellenőrzés | A `trainpilot-visual-preview.yml` workflow és a `docs/VISUAL_PREVIEW.md` leírás, ha az adott ágon elérhetők | Valódi renderelt képek, felhasználói vagy engedélyezett agent-review, telepítés nélkül |
 | Liquid Glass / saját téma | [KYANT_GLASS_PLAN](KYANT_GLASS_PLAN.md), [LIQUID_GLASS_THEMES](LIQUID_GLASS_THEMES.md), szükség szerint [CUSTOM_THEME_EDITOR_350](CUSTOM_THEME_EDITOR_350.md) | Egy anyagrendszer; kontraszt, fallback és teljesítmény |
 | GPS / mérés / aktív edzés | constitution, CODEMAP mérési/ownership része | Valós mérés, explicit művelet, időzítő, adatmegőrzés |
 | Phone–Wear / Health | constitution, shared szerződések, releváns [WEAR_367_CONTROL_INTEGRATION](WEAR_367_CONTROL_INTEGRATION.md), [WEAR_AUTO_MEASUREMENT_351](WEAR_AUTO_MEASUREMENT_351.md), [WORKOUT_HEALTH_2814](WORKOUT_HEALTH_2814.md) | Egy motor, ACK, forráshelyes mérés, deduplikáció |
@@ -169,6 +170,42 @@ A főagent rögzíti a ténylegesen igazolható modellkiosztást (nem feltétele
   TrainPilot Native Drive-mappába kerülnek, régi fájlok megőrzésével és metaadat-visszaolvasással.
 - Átadáskor frissítsd a rövid handoffot: ág/commit/PR, konkrét változás,
   ellenőrzés, korlát és következő lépés. Múló státuszt ne halmozz ebbe a szabályfájlba.
+
+## Emulátoros vizuális ellenőrzés (opcionális)
+
+- UI-, layout-, widget- és témaváltozásnál ajánld fel a GitHub Actions emulátoros
+  előnézetet, hogy a felhasználó saját telefonjára telepítés nélkül ellenőrizhesse a
+  tényleges megjelenést. A vizuális buildet a felhasználó indíthatja, vagy az agent
+  az adott feladatra szóló egyértelmű felhasználói engedéllyel indíthatja és
+  értékelheti. Nem kötelező minden commitra; egy célzott futás, a releváns
+  méretek, témák és állapotok elegendők, ismétlés csak indokkal.
+- A külön `trainpilot-visual-preview.yml` workflow (ha az adott forráson már
+  elérhető és működése igazolt) izolált Android-emulátoron debug APK-t és
+  instrumentációt használhat. A normál PR CI debug APK nélküli szerződését,
+  a teljes JVM-kaput, a persistent signingot és a release-folyamatot nem
+  helyettesíti vagy gyengíti. A helyi emulátor/Gradle telepítése továbbra sem cél.
+- A képek valódi futó alkalmazásból vagy Android-renderelésből készüljenek,
+  ne generált mockupból. A választott képernyő, widgetméret, téma, nyelv és
+  állapot szerint rögzíts PNG-ket; tartsd meg a pontos forrás SHA-t,
+  emulátor/API/méret metaadatot, teszteredményt és artifact/PNG hash-t.
+  Adj át ellenőrizhető Actions/artifact-hivatkozást. A hiányzó vagy hibás
+  képet ne jelentsd sikernek.
+- A felhasználó vizuálisan elfogadhatja a változást a képek alapján.
+  Ha az adott feladatra engedélyezte az agent-review-t, az agent ténylegesen
+  nyissa meg és vizsgálja meg a képeket az elfogadási feltételek szerint:
+  kontraszt, elférés, hierarchia, méret, fordítás és állapotok. A talált
+  hibákat rögzítse, a javítást az engedélyezett hatókörben végezze, és szükség
+  szerint új SHA-n ellenőrizze. Ne állítson vizuális ellenőrzést pusztán zöld CI
+  vagy PNG-fájl létezése alapján. Alagent csak külön engedéllyel vonható be.
+- Egy debug teszthostban renderelt RemoteViews nem valódi launcher-binding,
+  a szintetikus fixture nem élő edzés vagy mérés. AOSP nem Samsung One UI;
+  Wear, Health Connect, fizikai érintés/szinkron és teljes működés külön
+  ellenőrzési állapot. Csak a ténylegesen támogatott felületeket és állapotokat
+  jelentsd ellenőrzöttnek. Az agent vizuális review-ja nem jelent automatikus
+  main-merge, kiadás vagy fizikai készülékes elfogadási engedélyt.
+- Kizárólag izolált tesztadat és debug kulcs; valódi felhasználói adat, titok,
+  release signer és külső feltöltés nincs. Részletes használat a
+  `docs/VISUAL_PREVIEW.md` fájlban, amikor az integrált workflow rendelkezésre áll.
 
 ## Kiadás és lezárás
 

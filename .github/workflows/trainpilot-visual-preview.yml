@@ -1,0 +1,85 @@
+name: TrainPilot visual preview (emulator)
+# Optional visual evidence only. Never replaces the main regression/signing gate.
+on:
+  workflow_dispatch:
+    inputs:
+      palette_id:
+        description: 'Widget palette ID (9 = graphite/gold contrast)'
+        type: string
+        default: '9'
+      language:
+        description: 'Widget language'
+        type: choice
+        options: [hu, en, de, ro]
+        default: hu
+  # Bootstrap/review of this new workflow before it reaches the default branch.
+  # Other PRs do not run the optional emulator job.
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/trainpilot-visual-preview.yml'
+      - 'scripts/run_visual_preview.sh'
+      - 'app/src/debug/AndroidManifest.xml'
+      - 'app/src/debug/java/com/repforge/app/VisualPreviewActivity.kt'
+      - 'app/src/androidTest/java/com/repforge/app/VisualPreviewTest.kt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/visual-preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PALETTE_ID: ${{ inputs.palette_id || '9' }}
+      PREVIEW_LANGUAGE: ${{ inputs.language || 'hu' }}
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install existing compile SDK
+        run: bash scripts/install_android_build_sdk.sh
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+        with:
+          gradle-version: '9.9.3'
+          cache-read-only: false
+
+      - name: Prepare preview output and ephemeral debug key
+        shell: bash
+        run: |
+          mkdir -p visual-preview
+          git rev-parse HEAD > visual-preview/source-sha.txt
+          if [[ ! -f debug.keystore ]]; then
+            keytool -genkeypair -keystore debug.keystore -storetype JKS -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Compile debug APK and instrumentation APK
+        run: gradle :app:assembleDebug :app:assembleDebugAndroidTest --stacktrace
+
+      - name: Boot emulator and capture real Android screenshots
+        run: bash scripts/run_visual_preview.sh
+
+      - name: Upload visual evidence (including diagnostics on failure)
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: trainpilot-visual-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: visual-preview/
+          if-no-files-found: warn
+          retention-days: 7
