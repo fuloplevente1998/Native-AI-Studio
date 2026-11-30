@@ -1,7 +1,9 @@
 package com.example
 
 import android.content.Context
+import android.graphics.Rect
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Chronometer
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -82,6 +84,8 @@ class WorkoutHomeWidgetTest {
         assertEquals(WorkoutWidgetSize.COMPACT, compact)
         assertEquals(WorkoutWidgetSize.WIDE, wide)
         assertEquals(WorkoutWidgetSize.LARGE, large)
+        assertEquals(WorkoutWidgetSize.TALL, WorkoutWidgetSize.from(180, 156, 1f))
+        assertNotEquals(WorkoutWidgetSize.TALL, WorkoutWidgetSize.from(180, 156, 1.4f))
         val idle = render(WorkoutWidgetState(), compact, 9)
         assertTrue(idle.findViewById<TextView>(R.id.widget_action).text.startsWith("Edzés indítása"))
         assertEquals(View.GONE, idle.findViewById<View>(R.id.widget_counters).visibility)
@@ -100,5 +104,52 @@ class WorkoutHomeWidgetTest {
         assertEquals("Szünetel", paused.findViewById<TextView>(R.id.widget_header).text.toString())
         assertEquals("00:06", paused.findViewById<TextView>(R.id.widget_rest_static).text.toString())
         assertEquals(View.GONE, paused.findViewById<Chronometer>(R.id.widget_rest).visibility)
+    }
+
+    @Test fun tallWidgetRendersIconAndPrimaryActionWithoutClippingAndPreservesLiveCounters() {
+        val widthDp = 180
+        val heightDp = 156
+        val density = context.resources.displayMetrics.density
+        val width = (widthDp * density).toInt()
+        val height = (heightDp * density).toInt()
+        val size = WorkoutWidgetSize.from(widthDp, heightDp, 1f)
+        fun render(state: WorkoutWidgetState, language: String, paletteId: Int): ViewGroup {
+            val root = WorkoutWidgetViews.create(context, state, size, TrainPilotPalettes.getById(paletteId), language)
+                .apply(context, FrameLayout(context)) as ViewGroup
+            root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+            root.layout(0, 0, width, height)
+            return root
+        }
+        fun bounds(root: ViewGroup, id: Int): Rect {
+            val child = root.findViewById<View>(id)
+            val rect = Rect(0, 0, child.width, child.height)
+            root.offsetDescendantRectToMyCoords(child, rect)
+            assertTrue("Widget child must be visible inside host: $id", rect.width() > 0 && rect.height() > 0 &&
+                rect.left >= 0 && rect.top >= 0 && rect.right <= root.width && rect.bottom <= root.height)
+            return rect
+        }
+
+        for (language in listOf("hu", "en", "de", "ro")) {
+            for (paletteId in listOf(9, 11)) {
+                val idle = render(WorkoutWidgetState(), language, paletteId)
+                val icon = bounds(idle, R.id.widget_icon)
+                val title = bounds(idle, R.id.widget_header)
+                val action = bounds(idle, R.id.widget_action)
+                assertEquals(View.VISIBLE, idle.findViewById<View>(R.id.widget_icon).visibility)
+                assertTrue(icon.bottom <= title.top && title.bottom <= action.top)
+                assertEquals(View.GONE, idle.findViewById<View>(R.id.widget_counters).visibility)
+
+                val active = render(WorkoutWidgetState.read(frame(), live, epoch, 20_000L), language, paletteId)
+                assertEquals(View.GONE, active.findViewById<View>(R.id.widget_icon).visibility)
+                val elapsed = active.findViewById<Chronometer>(R.id.widget_elapsed)
+                val rest = active.findViewById<Chronometer>(R.id.widget_rest)
+                assertEquals(12_000L, elapsed.base)
+                assertEquals(26_000L, rest.base)
+                assertTrue(elapsed.textSize > rest.textSize)
+                assertTrue(bounds(active, R.id.widget_elapsed).bottom <= bounds(active, R.id.widget_rest).top)
+                assertTrue(bounds(active, R.id.widget_rest).bottom <= bounds(active, R.id.widget_action).top)
+            }
+        }
     }
 }
