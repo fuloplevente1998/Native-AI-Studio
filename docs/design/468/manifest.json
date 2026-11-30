@@ -181,13 +181,13 @@
       "file": "stills/bird-dog.webp",
       "hu": "Bird dog – négykézláb kar-láb nyújtás",
       "equipment": "testsúly",
-      "sha256": "49b7cd6d7d9bacd6ca4871480a5c81e9674dbc1f862ed0efb61bc3584a5c56e8"
+      "sha256": "29d293ececc2f64f7f2f65f36bf1a28eeb0dbac36dd89c5e5128b176eeda057b"
     },
     "side-plank": {
       "file": "stills/side-plank.webp",
       "hu": "Oldalsó plank",
       "equipment": "testsúly",
-      "sha256": "af158e8d5d41dea36834dcabcbaa47ffe37e1adc0dd664ed3b1f3b725e6ad7c3"
+      "sha256": "d8b444988891b991d8ecf1dfeb41c5aea20cda1197a7d05c3129015dd4231925"
     },
     "calf-raise": {
       "file": "stills/calf-raise.webp",
@@ -229,7 +229,7 @@
       "file": "stills/face-pull.webp",
       "hu": "Köteles húzás archoz",
       "equipment": "csiga + kötél",
-      "sha256": "2c5e691ca88b7dca5ad77d7bd7ed1cee7b148e0262025fc8045d8560e1bdb9d1"
+      "sha256": "1e948bfbed11b877a918c508dcb0059a03dc10e993a29c57e4ba194e53ddcc9e"
     },
     "leg-extension": {
       "file": "stills/leg-extension.webp",
@@ -349,7 +349,7 @@
       "file": "stills/single-leg-seated-curl.webp",
       "hu": "Egylábas ülő lábhajlítás",
       "equipment": "ülő lábhajlító gép",
-      "sha256": "4a24951bbf5683b98cdcdbdbd783f431bd8d149c4c4bac7f4cc1a8f2e6193719"
+      "sha256": "5fc600cc9d4d719feda3b489f19ccc57ca0ddb4940f4d2e22d9097746eb63fbf"
     },
     "leg-press-calf": {
       "file": "stills/leg-press-calf.webp",
@@ -385,7 +385,7 @@
       "file": "stills/scapular-pullup.webp",
       "hu": "Lapockás húzódzkodás",
       "equipment": "húzódzkodórúd",
-      "sha256": "fb3d0b225a9c27ca2417675c34294aec34e8c32971d3e14255af9f581d2b536e"
+      "sha256": "6a8fd0f7d38135b1723eaa761cd21aaba9b4339f6090ac2f0bbb0c2c6879183a"
     },
     "inverted-row": {
       "file": "stills/inverted-row.webp",
@@ -409,7 +409,7 @@
       "file": "stills/diamond-pushup.webp",
       "hu": "Gyémánt fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "e7283f12b2753ac8f2b2045130894734587de586386050badadaf62ee1710116"
+      "sha256": "7246f0f5beba6037e49e32137e5ae2f00d49fcd2e448e91e1b718aee9dbc795b"
     },
     "pseudo-planche-pushup": {
       "file": "stills/pseudo-planche-pushup.webp",
@@ -475,7 +475,7 @@
       "file": "stills/band-face-pull.webp",
       "hu": "Gumiszalagos face pull",
       "equipment": "gumiszalag + stabil rögzítés",
-      "sha256": "ed739e80e4a675852d14fc6c71ac49e3ec42d0131842846f2eeed9daec05942e"
+      "sha256": "4ed7adc4c94e9454aa3139c5abad36db4d3f970fb73b3a45439ab69e23d1c126"
     },
     "band-biceps-curl": {
       "file": "stills/band-biceps-curl.webp",
@@ -541,7 +541,7 @@
       "file": "stills/kb-halo.webp",
       "hu": "Kettlebell halo",
       "equipment": "kettlebell",
-      "sha256": "f668b605d9cd21a4f732bda38755933b40e82eaa8c8ff2b6688da406c33770ea"
+      "sha256": "40669a1c73db33d02f7d67580a6c11e358c439ff18dd7a8710a26e1edf9f51a8"
     },
     "barbell-back-squat": {
       "file": "stills/barbell-back-squat.webp",
@@ -583,7 +583,7 @@
       "file": "stills/pec-deck.webp",
       "hu": "Tárogatás pec-deck gépen",
       "equipment": "pec-deck gép",
-      "sha256": "2e97373978942cf7a3f78e588a86b3b08b19287c27b579cfcb64c1a66769e62f"
+      "sha256": "fb92ad1e369c96195bb0432b846f565fc4101e7c9881663df3e798f82478016d"
     },
     "cable-lateral-raise": {
       "file": "stills/cable-lateral-raise.webp",
@@ -643,7 +643,7 @@
       "file": "stills/barbell-floor-press.webp",
       "hu": "Földön fekvenyomás – kétkezes rúddal",
       "equipment": "kétkezes rúd + biztonságos tartó/segítő",
-      "sha256": "0202e1327cc3926cbe00d5739040b14ede5b00015e11cd5881c6014b4bd54fcf"
+      "sha256": "da8f5772d15415d6d6fc1799eb46b133a538a52d152699650fb5b97d870a7374"
     },
     "barbell-curl": {
       "file": "stills/barbell-curl.webp",
@@ -691,7 +691,7 @@
       "file": "stills/db-chest-fly.webp",
       "hu": "Kézisúlyzós tárogatás padon",
       "equipment": "2 kézisúlyzó + pad",
-      "sha256": "be78459b2510b9131b17d0fb7643f7c523ea8962a9ba248034fb3e044197ff0e"
+      "sha256": "819a6ceea4f74ff38b5b013299dad05d2b75e6d19edf8f530645741b7fcd9b1a"
     },
     "chest-supported-db-row": {
       "file": "stills/chest-supported-db-row.webp",
@@ -769,7 +769,7 @@
       "file": "stills/preacher-curl.webp",
       "hu": "Scott-pados bicepszhajlítás",
       "equipment": "Scott-pad + EZ-rúd",
-      "sha256": "ec7db3377a1e7c25e449c8573caa1f7a5803a809f7e86ef8952e4add6403953c"
+      "sha256": "dfb770fbb67c8fb44dd2dcea3cc83355273ba45e32b82a9e3937655a312a96e3"
     },
     "cross-body-hammer-curl": {
       "file": "stills/cross-body-hammer-curl.webp",
@@ -787,7 +787,7 @@
       "file": "stills/pendlay-row.webp",
       "hu": "Pendlay-evezés",
       "equipment": "kétkezes rúd",
-      "sha256": "360a1a9e463cb155440118c1b51a3151868b8b118357e0890aa47515125ba7f7"
+      "sha256": "ebce7785267ed1f4e65e3f3778c7280111490b186d37208a6efbb28f8233cdc1"
     },
     "stiff-leg-deadlift": {
       "file": "stills/stiff-leg-deadlift.webp",
@@ -829,13 +829,13 @@
       "file": "stills/farmer-carry.webp",
       "hu": "Farmer séta",
       "equipment": "2 kézisúlyzó",
-      "sha256": "499e9403e0e8032f409e9256a4a503d133e80107258b418d49fbdc7d9fa85d02"
+      "sha256": "56dc24fa96844e02fe3f34f3f6b9aa1e9c260e7232f60ffabe717fb576c0e76c"
     },
     "bear-crawl": {
       "file": "stills/bear-crawl.webp",
       "hu": "Medvejárás",
       "equipment": "testsúly",
-      "sha256": "472166d53dbbb56a61d11955c4ad5259e6534410e10dc643d2c5abd92ea7196e"
+      "sha256": "6ec21b8d93300d09f8a2b4fa5e1473cfad91c297c861c48565d5ba2a2ebb793e"
     },
     "lateral-lunge": {
       "file": "stills/lateral-lunge.webp",
