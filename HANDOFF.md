@@ -4,18 +4,13 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
-## Aktív vizuális pilot – #477
+## Jóváhagyott közös integráció – #476 / #478 / #479 (2026-11-30)
 
-- [#477](https://github.com/fuloplevente1998/Native-AI-Studio/issues/477), ág `ci/visual-preview`, alap #476 HEAD `37e771fc0272299670b459b505ca40297f5bf0fb` (zöld CI 46489467750). Kód/workflow SHA `2b016b565b1d927e15d60449f7ca49901151417c`.
-- Külön emulátoros workflow, debug-only host és instrumentáció, 15 valódi PNG + SHA/manifest. Widget fixture nem live edzés; host nem launcher. App friss indítás; paletta/nyelv a widgetre.
-- Ellenőrzés: forrás elkészült, első emulátoros futás és képek még nem igazoltak. Külön stacked draft PR #476-ra; default branch merge után manuális indítás. Helyi worktree és közvetlen workflow-dispatch nem elérhető. Meglévő regressziós/release kapu érintetlen. [Leírás](docs/VISUAL_PREVIEW.md).
-
-## Aktív dizájnjavítás – #475 (widget)
-
-- [#475](https://github.com/fuloplevente1998/Native-AI-Studio/issues/475), ág [design/475-widget](https://github.com/fuloplevente1998/Native-AI-Studio/tree/design/475-widget), kód/teszt SHA `2f04df2e2bfd992a01dc95ff319496a4ccc015ad`; alap `dc0a4d0d6c393597fea61bbd7ea3014e3a730ec0`.
-- Külön magas RemoteViews elrendezés, palettafüggő kitöltött CTA, nagyobb ikon és stopper, keskeny/széles fallback; változatlan natív állapot és megnyitási útvonal.
-- Teszt hozzáadva: ténylegesen mért RemoteViews elrendezés, négy nyelv, két paletta, élő időalap. Az első PR CI (46477867346, HEAD 65515448) 5/7 job: phone-a 576 tesztből 2 failure, 0 error (widget); a nyers phone-a artifact SHA-256 egyezik. Célzott javítás: fix gombmagasság, kisebb betűméretek, natív Robolectric fontmérés, változatlan elférési ellenőrzések. Az új SHA CI-je még nem igazolt; fizikai Samsung launcher elfogadás függő.
-- GitHub-ág izoláció, helyi worktree nem elérhető. [Draft PR #476](https://github.com/fuloplevente1998/Native-AI-Studio/pull/476). Következő: a draft PR pontos HEAD-jén CI és review, majd Samsung méret/téma/aktív-pihenő/szünet ellenőrzés. Main merge, verzióemelés és kiadás nincs engedélyezve.
+- [#476](https://github.com/fuloplevente1998/Native-AI-Studio/pull/476): magas és adaptív widget, palettafüggő CTA, olvasható ikon/stopper; változatlan natív állapot és megnyitás. A két hibás elférési teszt javítása után zöld [CI 46489467750](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46489467750), HEAD `37e771fc0272299670b459b505ca40297f5bf0fb`.
+- [#478](https://github.com/fuloplevente1998/Native-AI-Studio/pull/478): opcionális emulátoros vizuális workflow; javított instrumentációs BuildConfig és AVD-regiszter. HEAD `229df9f3e5475fc83b7c636398d775252822219e`, zöld [regresszió 46502689236](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46502689236) és [emulátor 46502689256](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46502689256); artifact 15418607550, 15 PNG, manifest, tesztlog; SHA-256 `d78fafcd9de9ecee8c639dddf295ac044d75be23310ecc9c3a65034c51241c5a`. Fixture nem élő edzés, debug host nem launcher. [Használat](docs/VISUAL_PREVIEW.md).
+- [#479](https://github.com/fuloplevente1998/Native-AI-Studio/pull/479): opcionális felhasználói vizuális elfogadás, külön engedélyhez kötött agent-review a közös munkarendben. #478 és #479 az integrációs `design/475-widget` ágba merge-elve, közös állapot `fcfc84bb42c1c0a79bcf4bc8878361748a258447`.
+- A felhasználó jóváhagyta a három PR közös main merge-ét és egy közös teljes main CI-kört. A végleges main SHA és eredmény külön ellenőrzendő; korábbi zöld futások nem az új main SHA bizonyítékai. Verzióemelés/Play/Drive nincs újonnan engedélyezve.
+- Fizikai Samsung launcher és valódi live edzés integráció továbbra is függő. #471 (140 fotórealisztikus gyakorlatkép) változatlanul nyitott draft; felhasználói kérésre holnapra marad.
 
 ## Main – 1.5.11 / 2829, jóváhagyott páros verziófrissítés
 
