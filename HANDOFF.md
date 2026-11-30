@@ -1,3 +1,8 @@
+## Android-főképernyőwidget
+
+- `feat/workout-home-widget` a `8617aadd` mainről. Az elrendezés követi a launcher méretét, a színek a mentett TrainPilot-palettát. Edzés nélkül az Edzés fül nyílik meg. Az aktív telefonos edzés és pihenő a meglévő edzésállapotból és szolgáltatásból látszik. Az Android Chronometer jeleníti meg a másodperceket.
+- Ellenőrzés: natív állapot- és RemoteViews-regresszió, draft PR Android CI. Samsung launcherben a fizikai átméretezés, témafrissítés és háttérből megnyitás ellenőrzése függőben van.
+
 # Átadás — 2828 (#466/#467, 2026-11-30)
 
 - A felhasználó jóváhagyta a #470 main merge-et és a telefon/Wear APK+AAB kiadás előkészítését változatlan 1.5.10 külső verzióval. Merge SHA: `1fe05a398223cba8544ee333132b75ea74de911a`. Telefon 282800, Wear 282802. Új teljes main CI és automatikus persistent signing szükséges az új forrásból. Play feltöltés nincs engedélyezve; fizikai vizuális ellenőrzés továbbra is nyitott. #468/#471 nem része a kiadásnak.

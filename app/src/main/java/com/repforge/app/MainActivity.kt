@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -59,12 +60,17 @@ import com.repforge.app.data.store.TrainPilotSettingsStore
 import com.repforge.app.ui.theme.TrainPilotTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 
 import androidx.activity.viewModels
 import com.example.TrainPilotAppRoot
+import com.example.model.MainTab
 import com.example.ui.theme.TrainPilotPalettes
 import com.example.ui.viewmodel.TrainPilotViewModel
 import com.example.ui.viewmodel.syncNativeSettings
+import com.example.ui.viewmodel.navigateToSubScreen
+import com.example.ui.viewmodel.selectTab
 
 class MainActivity : ComponentActivity() {
     private lateinit var startupScreen: StartupScreen
@@ -79,6 +85,17 @@ class MainActivity : ComponentActivity() {
     private var migrationReady by mutableStateOf(false)
     private var migrationFailure by mutableStateOf(false)
     private var migrationJob: Job? = null
+    private var widgetOpenPending by mutableStateOf(false)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == WorkoutHomeWidget.OPEN_WORKOUT) widgetOpenPending = true
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(WorkoutHomeWidget.OPEN_WORKOUT, widgetOpenPending)
+    }
 
     override fun onStop() {
         viewModel.onAppBackground()
@@ -88,6 +105,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         startupScreen = StartupScreen.install(this, restored = savedInstanceState != null)
         super.onCreate(savedInstanceState)
+        widgetOpenPending = savedInstanceState?.getBoolean(WorkoutHomeWidget.OPEN_WORKOUT)
+            ?: (intent.action == WorkoutHomeWidget.OPEN_WORKOUT)
+        WorkoutWidgetUpdates.refresh(applicationContext)
         // Establish transparent edge-to-edge bars before the selected palette is loaded.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
@@ -210,6 +230,11 @@ class MainActivity : ComponentActivity() {
                         LocalGlassOpticsEnabled provides glassOpticsEnabledFor(uiState)) {
                         GlassSceneHost(settings.glassBackdropImage, { GlassBackdropImages.load(applicationContext, it) }) {
                             com.repforge.app.ui.onboarding.NativeFirstLaunchGate(viewModel) {
+                                LaunchedEffect(widgetOpenPending) {
+                                    if (!widgetOpenPending) return@LaunchedEffect
+                                    openWorkoutFromWidget()
+                                    widgetOpenPending = false
+                                }
                                 TrainPilotAppRoot(viewModel = viewModel)
                             }
                         }
@@ -252,6 +277,23 @@ class MainActivity : ComponentActivity() {
             }
         }
         startupScreen.attach()
+    }
+
+    private suspend fun openWorkoutFromWidget() {
+        val liveSession = IntervalTimerService.widgetSession.value
+        val active = liveSession?.let { session ->
+            withTimeoutOrNull(3_000L) {
+                viewModel.uiState.first { state ->
+                    state.isWorkoutSessionActive && state.activeWorkoutId == session.workoutId &&
+                        state.activeWorkoutGeneration == session.generation
+                }
+            }
+        }
+        if (active != null && IntervalTimerService.armed(active.activeWorkoutId, active.activeWorkoutGeneration)) {
+            viewModel.navigateToSubScreen(active.activeWorkoutSubScreen, MainTab.WORKOUT)
+        } else {
+            viewModel.selectTab(MainTab.WORKOUT)
+        }
     }
 
     private fun startMigration() {

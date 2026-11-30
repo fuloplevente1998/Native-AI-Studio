@@ -1,0 +1,4 @@
+<resources>
+    <string name="workout_widget_label">Workout widget</string>
+    <string name="widget_start_workout">Start workout</string>
+</resources>

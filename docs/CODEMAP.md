@@ -63,6 +63,7 @@ nagy fájlok sorai frissülnek.
 | Sorozatkártya | `ex/ui/components/StudioStrengthSetCard.kt` |
 | Intervallum | `ex/ui/screens/measure/IntervalSettingsScreen.kt`, `rf/IntervalTimerService.kt` |
 | Edzésidő és pihenő az Android értesítési sávban | `rf/IntervalTimerService.kt` (meglévő foreground szolgáltatás), `rf/WorkoutNotificationClock.kt` (állapot és natív időpontok), `rf/StudioWorkoutSessionPresentation.kt` |
+| Átméretezhető Android-főképernyőwidget: edzésidő, pihenő, mentett paletta és Edzés megnyitása | `rf/WorkoutHomeWidget.kt`, `rf/WorkoutWidgetState.kt`, `rf/IntervalTimerService.kt`, `rf/MainActivity.kt`, `app/src/main/res/layout/workout_home_widget.xml` |
 | GPS műszerfal, útvonal | `ex/ui/screens/OutdoorGpsDashboard.kt`, `rf/DistanceTrackingService.kt`, `rf/GpsRouteStore.kt` |
 | Edzésösszegzés | `ex/ui/screens/measure/WorkoutSummaryScreen.kt` |
 | Motor, időzítő-tulajdonos, mentés/lezárás | `rf/PhoneWorkoutEngine.kt`, `rf/PhoneWorkoutExecutionStore.kt`, `rf/TrainPilotWorkoutFinalization.kt`, `rf/ActiveWorkoutStore.kt` |

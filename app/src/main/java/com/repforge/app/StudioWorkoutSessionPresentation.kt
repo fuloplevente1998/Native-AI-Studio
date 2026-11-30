@@ -6,7 +6,9 @@ import java.time.Instant
 
 /** Read-only display of the existing canonical activity windows; never a second clock. */
 internal object StudioWorkoutSessionPresentation {
-    fun elapsedSeconds(frame: JSONObject, now: Instant): Long? = runCatching {
+    fun elapsedSeconds(frame: JSONObject, now: Instant): Long? = elapsedMillis(frame, now)?.div(1000L)
+
+    fun elapsedMillis(frame: JSONObject, now: Instant): Long? = runCatching {
         val projection = if (frame.optBoolean("workoutPaused")) {
             // A paused session must never grow, even if an incomplete legacy window is open.
             val intervals = org.json.JSONArray((frame.optJSONArray("activeIntervals") ?: return null).toString())
@@ -15,7 +17,7 @@ internal object StudioWorkoutSessionPresentation {
             }
             JSONObject().put("started", frame.getString("started")).put("activeIntervals", intervals)
         } else frame
-        NativeWorkoutActiveWindows.read(projection, now).sumOf { Duration.between(it.start, it.end).toMillis() } / 1000
+        NativeWorkoutActiveWindows.read(projection, now).sumOf { Duration.between(it.start, it.end).toMillis() }
     }.getOrNull()
 
     fun dayLabel(frame: JSONObject): String? = if (frame.optBoolean("quickWorkout") || frame.optString("type") == "quick") null
