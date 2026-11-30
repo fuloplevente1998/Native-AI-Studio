@@ -6,10 +6,10 @@ Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE
 
 ## Aktív dizájnjavítás – #475 (widget)
 
-- [#475](https://github.com/fuloplevente1998/Native-AI-Studio/issues/475), ág [design/475-widget](https://github.com/fuloplevente1998/Native-AI-Studio/tree/design/475-widget), kód/teszt SHA `bd173d11198a39fe676d75ad03fe0ced057550f1`; alap `dc0a4d0d6c393597fea61bbd7ea3014e3a730ec0`.
+- [#475](https://github.com/fuloplevente1998/Native-AI-Studio/issues/475), ág [design/475-widget](https://github.com/fuloplevente1998/Native-AI-Studio/tree/design/475-widget), kód/teszt SHA `2f04df2e2bfd992a01dc95ff319496a4ccc015ad`; alap `dc0a4d0d6c393597fea61bbd7ea3014e3a730ec0`.
 - Külön magas RemoteViews elrendezés, palettafüggő kitöltött CTA, nagyobb ikon és stopper, keskeny/széles fallback; változatlan natív állapot és megnyitási útvonal.
-- Teszt hozzáadva: ténylegesen mért RemoteViews elrendezés, négy nyelv, két paletta, élő időalap. CI még nem igazolt, fizikai Samsung launcher elfogadás függő.
-- GitHub-ág izoláció, helyi worktree nem elérhető. [Draft PR összehasonlítás](https://github.com/fuloplevente1998/Native-AI-Studio/compare/main...design/475-widget). Következő: a draft PR pontos HEAD-jén CI és review, majd Samsung méret/téma/aktív-pihenő/szünet ellenőrzés. Main merge, verzióemelés és kiadás nincs engedélyezve.
+- Teszt hozzáadva: ténylegesen mért RemoteViews elrendezés, négy nyelv, két paletta, élő időalap. Az első PR CI (46477867346, HEAD 65515448) 5/7 job: phone-a 576 tesztből 2 failure, 0 error (widget); a nyers phone-a artifact SHA-256 egyezik. Célzott javítás: fix gombmagasság, kisebb betűméretek, natív Robolectric fontmérés, változatlan elférési ellenőrzések. Az új SHA CI-je még nem igazolt; fizikai Samsung launcher elfogadás függő.
+- GitHub-ág izoláció, helyi worktree nem elérhető. [Draft PR #476](https://github.com/fuloplevente1998/Native-AI-Studio/pull/476). Következő: a draft PR pontos HEAD-jén CI és review, majd Samsung méret/téma/aktív-pihenő/szünet ellenőrzés. Main merge, verzióemelés és kiadás nincs engedélyezve.
 
 ## Main – 1.5.11 / 2829, jóváhagyott páros verziófrissítés
 
