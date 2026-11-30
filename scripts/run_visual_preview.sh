@@ -13,15 +13,53 @@ test -x "$manager"
     set +o pipefail
     yes 2>/dev/null | "$manager" --sdk_root="$sdk_root" --install 'emulator' 'platform-tools' 'system-images;android-34;google_apis;x86_64'
 )
-echo no | "$(dirname "$manager")/avdmanager" create avd --force --name trainpilot-preview --package 'system-images;android-34;google_apis;x86_64'
+# avdmanager and emulator must resolve the same AVD registry. The previous run
+# installed the image successfully but emulator reported Unknown AVD name.
+export ANDROID_USER_HOME="${RUNNER_TEMP:?Runner temp required}/trainpilot-android"
+export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+avd_name=trainpilot-preview
+avd_dir="$ANDROID_AVD_HOME/$avd_name.avd"
 export PATH="$sdk_root/platform-tools:$sdk_root/emulator:$PATH"
+printf 'no\n' | "$(dirname "$manager")/avdmanager" create avd --force \
+    --name "$avd_name" --path "$avd_dir" --package 'system-images;android-34;google_apis;x86_64' 2>&1 | tee "$out/avd-create.log"
+# AVD registration is a real configuration prerequisite, not a boot result.
+test -s "$avd_dir/config.ini"
+test -s "$ANDROID_AVD_HOME/$avd_name.ini"
+emulator -list-avds | tee "$out/avd-list.txt"
+grep -Fxq "$avd_name" "$out/avd-list.txt"
 test -e /dev/kvm
 sudo chmod a+rw /dev/kvm
-emulator -avd trainpilot-preview -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$out/emulator.log" 2>&1 &
+export ANDROID_SERIAL=emulator-5554
+emulator -avd "$avd_name" -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$out/emulator.log" 2>&1 &
 emulator_pid=$!
-trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
-timeout 300 adb wait-for-device
-timeout 300 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
+cleanup() {
+    local rc=$?
+    if (( rc != 0 )); then
+        tail -n 80 "$out/emulator.log" >&2 || true
+        adb devices -l >"$out/adb-devices.txt" 2>&1 || true
+        timeout 10 adb logcat -d -t 500 >"$out/logcat.txt" 2>&1 || true
+    fi
+    kill "$emulator_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+# Do not wait five minutes for an emulator that has already exited.
+deadline=$((SECONDS + 300))
+while :; do
+    if ! kill -0 "$emulator_pid" 2>/dev/null; then
+        echo "Emulator exited before Android finished booting" >&2
+        exit 1
+    fi
+    if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then
+        break
+    fi
+    if (( SECONDS >= deadline )); then
+        echo "Android boot timed out" >&2
+        exit 124
+    fi
+    sleep 2
+done
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell wm size 1080x2340
