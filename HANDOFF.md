@@ -1,3 +1,8 @@
+## #474 – kültéri térkép Liquid felületei
+
+- A #473-as gyűjtőágon az átlátszatlan, palettafüggő háttér takarja a térképfeliratokat a teljes képernyős fejléc, mérőszámok és vezérlők mögött. A kültéri térképstílus-választó a közös Liquid felületszínt használja. Az indítógomb Liquid témánál körvonalas.
+- A widget és a GPS javítás egy PR CI-ben fut. A tényleges Google Maps térképen a sötét és világos stílus, a kész/aktív képernyő és az érintések készülékes ellenőrzése függőben van.
+
 ## Android-főképernyőwidget
 
 - `feat/workout-home-widget` a `8617aadd` mainről. Az elrendezés követi a launcher méretét, a színek a mentett TrainPilot-palettát. Edzés nélkül az Edzés fül nyílik meg. Az aktív telefonos edzés és pihenő a meglévő edzésállapotból és szolgáltatásból látszik. Az Android Chronometer jeleníti meg a másodperceket.

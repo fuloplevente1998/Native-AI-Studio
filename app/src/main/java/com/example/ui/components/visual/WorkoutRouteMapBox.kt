@@ -50,7 +50,8 @@ fun NativeWorkoutRouteMapBox(
     refreshToken: Int = 0,
     mapContentPadding: androidx.compose.foundation.layout.PaddingValues = androidx.compose.foundation.layout.PaddingValues(0.dp),
     showZoomControls: Boolean = true,
-    fitRecordedRoute: Boolean = false
+    fitRecordedRoute: Boolean = false,
+    outdoorLiquidControls: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -227,6 +228,7 @@ fun NativeWorkoutRouteMapBox(
             }
             MapAppearanceSelector(
                 appearance = mapAppearance,
+                outdoorLiquidControls = outdoorLiquidControls,
                 onSelect = { selected -> preferenceScope.launch { preferences.setMapAppearance(selected) } },
                 modifier = Modifier.align(Alignment.TopEnd)
                     .padding(top = mapContentPadding.calculateTopPadding() + 8.dp, end = 8.dp)

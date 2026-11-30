@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.glassOverlayFill
 import com.repforge.app.data.store.MapAppearance
 import com.repforge.app.ui.theme.trainPilotBorder
 
@@ -33,12 +34,14 @@ import com.repforge.app.ui.theme.trainPilotBorder
 internal fun MapAppearanceSelector(
     appearance: MapAppearance,
     onSelect: (MapAppearance) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    outdoorLiquidControls: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     var expanded by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(12.dp)
+    val useMapLiquidPaint = outdoorLiquidControls && palette.isLiquidGlass
     fun labelFor(choice: MapAppearance): String = when (choice) {
         MapAppearance.FOLLOW_APP -> when (lang) {
             com.example.model.AppLanguage.HU -> "App témája"
@@ -69,8 +72,10 @@ internal fun MapAppearanceSelector(
     Box(modifier) {
         Surface(
             shape = shape,
-            color = palette.surfaceCard.copy(alpha = 0.97f),
-            modifier = Modifier.trainPilotBorder(0.75.dp, palette.cardBorder, shape)
+            color = if (useMapLiquidPaint) palette.glassOverlayFill(palette.surfaceCard)
+                else palette.surfaceCard.copy(alpha = 0.97f),
+            modifier = Modifier.trainPilotBorder(0.75.dp,
+                if (useMapLiquidPaint) palette.sectionBorder else palette.cardBorder, shape)
                 .testTag("route_map_style_surface")
         ) {
             TextButton(
