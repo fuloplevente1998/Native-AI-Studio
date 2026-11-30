@@ -219,6 +219,7 @@ internal object WorkoutWidgetViews {
         panel.setViewVisibility(R.id.widget_icon, if (showIcon) View.VISIBLE else View.GONE)
         panel.setInt(R.id.widget_icon, "setColorFilter", accent)
         panel.setInt(R.id.widget_action_background, "setColorFilter", accent)
+        // The layout reserves a bounded button height independently of its tinted backdrop.
         panel.setViewVisibility(R.id.widget_action_container, if (showAction) View.VISIBLE else View.GONE)
         val actionTextColor = NativeThemeTokens.onFill(Color(accent)).toArgb()
         val header = when {
@@ -245,10 +246,10 @@ internal object WorkoutWidgetViews {
             WorkoutWidgetSize.TALL -> if (showIcon) 20f else 14f
         }
         val actionSp = when (size) {
-            WorkoutWidgetSize.COMPACT -> 13f
-            WorkoutWidgetSize.WIDE -> 15f
-            WorkoutWidgetSize.LARGE -> 17f
-            WorkoutWidgetSize.TALL -> if (hasCounters) 13f else 16f
+            WorkoutWidgetSize.COMPACT -> 12f
+            WorkoutWidgetSize.WIDE -> 14f
+            WorkoutWidgetSize.LARGE -> 15f
+            WorkoutWidgetSize.TALL -> if (hasCounters) 12f else 15f
         }
         panel.setTextViewTextSize(R.id.widget_header, android.util.TypedValue.COMPLEX_UNIT_SP, headerSp)
         panel.setTextViewTextSize(R.id.widget_action, android.util.TypedValue.COMPLEX_UNIT_SP, actionSp)
@@ -269,7 +270,7 @@ internal object WorkoutWidgetViews {
                 WorkoutWidgetSize.COMPACT -> 14f
                 WorkoutWidgetSize.WIDE -> 18f
                 WorkoutWidgetSize.LARGE -> 25f
-                WorkoutWidgetSize.TALL -> if (countdown) 21f else 29f
+                WorkoutWidgetSize.TALL -> if (countdown) 19f else 27f
             }
             panel.setTextViewTextSize(liveId, android.util.TypedValue.COMPLEX_UNIT_SP, digitsSp)
             panel.setTextViewTextSize(staticId, android.util.TypedValue.COMPLEX_UNIT_SP, digitsSp)
