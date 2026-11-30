@@ -147,6 +147,21 @@ Nehéz lépés után térj vissza alacsonyabb szintre, ahol ez lehetséges.
   ágra külön teljes futást; az automatikus PR-kör a javító commitban `[skip ci]`
   jelöléssel kihagyható, utána a teljes main-kapu kötelező. A workflow ellenőrzéseit
   ne gyengítsd. Félkész kód nem része a kész csomagnak; külön APK-kör nem kell.
+- Jóváhagyott main APK/AAB kiadás blokkoló hibája esetén a felhasználó
+  engedélyezi a célzott javítást közvetlenül mainen, külön PR és köztes
+  teljes CI-kör nélkül. Ez kizárólag az adott kiadás bizonyított blokkolójára
+  vonatkozik; új funkció, verzióemelés, tesztgyengítés, signer- vagy kapumódosítás
+  nem tartozik bele. Először a hibás job logját és pontos source SHA-ját nézd.
+  Átmeneti runner/infra/gyanús flaky hibánál kódváltoztatás nélkül elsőként a
+  hibás jobot vagy failed jobs csoportot futtasd újra, függő kapukkal együtt.
+  Azonos SHA sikeres shardjait és aláírt artifactjait a meglévő workflow
+  szabályai szerint használd újra. GitHub rerun az eredeti SHA-t futtatja,
+  ezért valódi kód- vagy tesztjavítás után új commit pontos SHA-ján kell
+  ellenőrizni a változást; a régi futás zöld eredménye nem igazolja az új kódot.
+  Az új SHA-ra egy közös kötelező main kapu, majd persistent signing; ne
+  indíts felesleges külön PR CI-t, ne kerüld meg a teljes kaput.
+  Aktív kiadás közben ne mozdítsd el szükségtelenül a main HEAD-et; külön
+  dokumentációs merge ne veszélyeztesse a trusted-source ellenőrzést.
 - Pontos source SHA és nyers XML alapján jelents: tesztszám, failure/error/skipped.
   A letöltött artifact digestjét ellenőrizd. APK-nál package/verzió/hash/tartós signer
   és phone/Wear páros ellenőrzés kell. Teljes aláírt URL-t vagy hosszú logot ne írj ki.
