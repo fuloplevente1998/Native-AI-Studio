@@ -275,7 +275,7 @@ object TrainPilotPalettes {
         ),
 
         // =========================================================================
-        // 9..16: KONTRASZTOS TÉMÁK (Mélyfekete háttér #000000/#030508, hófehér szöveg, erős keret, éles kontraszt)
+        // 9..16: KONTRASZTOS TÉMÁK (#466: közel fekete lap, telített kártya, sötétebb belső felület, élénk akcentus)
         // =========================================================================
         TrainPilotPalette(
             id = 9,
@@ -286,15 +286,15 @@ object TrainPilotPalettes {
             nameDe = "Kontrast Graphit & Gold",
             nameRo = "Contrast Grafit & Auriu",
             category = PaletteCategory.BASIC,
-            background = Color(0xFF101216),
-            surface = Color(0xFF262D36),
-            surfaceElevated = Color(0xFF1B2129),
+            background = Color(0xFF030507),
+            surface = Color(0xFF343E4D),
+            surfaceElevated = Color(0xFF10151D),
             primary = Color(TRAIN_PILOT_GOLD),
             onPrimary = Color(0xFF171305),
             secondary = Color(0xFF00E5FF),
             textPrimary = Color(0xFFF5F7FB),
             textSecondary = Color(0xFFC7D0DD),
-            cardBorder = Color(0xFF3D4754)
+            cardBorder = Color(0xFF8796AB)
         ),
         TrainPilotPalette(
             id = 10,
@@ -304,15 +304,15 @@ object TrainPilotPalettes {
             nameDe = "Kontrast Schwarz & Smaragd",
             nameRo = "Contrast Negru & Smarald",
             category = PaletteCategory.BASIC,
-            background = Color(0xFF000000),
-            surface = Color(0xFF192D26),
-            surfaceElevated = Color(0xFF2C463B),
+            background = Color(0xFF020604),
+            surface = Color(0xFF174632),
+            surfaceElevated = Color(0xFF091D14),
             primary = Color(0xFF00F59B),
             onPrimary = Color(0xFF000000),
             secondary = Color(0xFFFFD166),
             textPrimary = Color(0xFFFFFFFF),
             textSecondary = Color(0xFFD5EDE2),
-            cardBorder = Color(0xFF2D5A44)
+            cardBorder = Color(0xFF689D83)
         ),
         TrainPilotPalette(
             id = 11,
@@ -322,15 +322,15 @@ object TrainPilotPalettes {
             nameDe = "Kontrast Onyx & Eisblau",
             nameRo = "Contrast Onix & Albastru Gheață",
             category = PaletteCategory.BASIC,
-            background = Color(0xFF020408),
-            surface = Color(0xFF1E2A3A),
-            surfaceElevated = Color(0xFF32465C),
-            primary = Color(0xFF38BDF8),
+            background = Color(0xFF020609),
+            surface = Color(0xFF24476A),
+            surfaceElevated = Color(0xFF0B1828),
+            primary = Color(0xFF65D3FF),
             onPrimary = Color(0xFF000000),
             secondary = Color(0xFFFACC15),
             textPrimary = Color(0xFFFFFFFF),
             textSecondary = Color(0xFFD8E6F8),
-            cardBorder = Color(0xFF334E68)
+            cardBorder = Color(0xFF789FBE)
         ),
         TrainPilotPalette(
             id = 12,
@@ -340,15 +340,15 @@ object TrainPilotPalettes {
             nameDe = "Kontrast Karbon & Karmesin",
             nameRo = "Contrast Carbon & Stacojiu",
             category = PaletteCategory.BASIC,
-            background = Color(0xFF030203),
-            surface = Color(0xFF30212A),
-            surfaceElevated = Color(0xFF4A3440),
-            primary = Color(0xFFFF8299), // 2806: ≥4.5:1 on its elevated surface (was FF4769, 3.4:1)
+            background = Color(0xFF070305),
+            surface = Color(0xFF512536),
+            surfaceElevated = Color(0xFF1D0B15),
+            primary = Color(0xFFFF8299),
             onPrimary = Color(0xFF000000),
             secondary = Color(0xFF38BDF8),
             textPrimary = Color(0xFFFFFFFF),
             textSecondary = Color(0xFFF2D8DF),
-            cardBorder = Color(0xFF5C2B39)
+            cardBorder = Color(0xFFB48091)
         ),
         TrainPilotPalette(
             id = 13,
@@ -359,15 +359,15 @@ object TrainPilotPalettes {
             nameDe = "Kontrast Kobaltblau & Limette",
             nameRo = "Contrast Cobalt & Lime",
             category = PaletteCategory.BASIC,
-            background = Color(0xFF0E1432),
+            background = Color(0xFF030617),
             surface = Color(0xFF293C8A),
-            surfaceElevated = Color(0xFF1B285D),
+            surfaceElevated = Color(0xFF111B43),
             primary = Color(0xFFD9FA3D),
             onPrimary = Color(0xFF181D06),
             secondary = Color(0xFF00E5FF),
             textPrimary = Color(0xFFF4F6FF),
             textSecondary = Color(0xFFE0E6FF),
-            cardBorder = Color(0xFF4257B0)
+            cardBorder = Color(0xFF8398DB)
         ),
         TrainPilotPalette(
             id = 14,
@@ -377,15 +377,15 @@ object TrainPilotPalettes {
             nameDe = "Kontrast Obsidian & Feuerorange",
             nameRo = "Contrast Obsidian & Portocaliu Intens",
             category = PaletteCategory.BASIC,
-            background = Color(0xFF040200),
-            surface = Color(0xFF30251D),
-            surfaceElevated = Color(0xFF4A3A2C),
-            primary = Color(0xFFFF8800),
+            background = Color(0xFF070300),
+            surface = Color(0xFF50321A),
+            surfaceElevated = Color(0xFF1A1008),
+            primary = Color(0xFFFFA044),
             onPrimary = Color(0xFF000000),
             secondary = Color(0xFF00F0FF),
             textPrimary = Color(0xFFFFFFFF),
             textSecondary = Color(0xFFF5E2D0),
-            cardBorder = Color(0xFF5E3A1C)
+            cardBorder = Color(0xFFBA8C5D)
         ),
         TrainPilotPalette(
             id = 15,
@@ -395,15 +395,15 @@ object TrainPilotPalettes {
             nameDe = "Kontrast Mitternacht & Ultraviolett",
             nameRo = "Contrast Miez de Noapte & Ultraviolet",
             category = PaletteCategory.BASIC,
-            background = Color(0xFF020106),
-            surface = Color(0xFF282138),
-            surfaceElevated = Color(0xFF403456),
-            primary = Color(0xFFC894FC), // 2806: ≥4.5:1 on its elevated surface (was C084FC, 4.3:1)
+            background = Color(0xFF05030B),
+            surface = Color(0xFF452F65),
+            surfaceElevated = Color(0xFF191025),
+            primary = Color(0xFFD6ACFF),
             onPrimary = Color(0xFF000000),
             secondary = Color(0xFF2DD4BF),
             textPrimary = Color(0xFFFFFFFF),
             textSecondary = Color(0xFFE6DCF5),
-            cardBorder = Color(0xFF4B3675)
+            cardBorder = Color(0xFFA290C5)
         ),
         TrainPilotPalette(
             id = 16,
@@ -414,15 +414,15 @@ object TrainPilotPalettes {
             nameDe = "Kontrast Petrol & Minze",
             nameRo = "Contrast Petrol & Mentă",
             category = PaletteCategory.BASIC,
-            background = Color(0xFF0D2024),
-            surface = Color(0xFF1C3F46),
-            surfaceElevated = Color(0xFF142F35),
+            background = Color(0xFF020708),
+            surface = Color(0xFF20505A),
+            surfaceElevated = Color(0xFF092027),
             primary = Color(0xFF69EDC2),
             onPrimary = Color(0xFF07291F),
             secondary = Color(0xFFFFB703),
             textPrimary = Color(0xFFEFF8F7),
             textSecondary = Color(0xFFC7E1E0),
-            cardBorder = Color(0xFF2D5C65)
+            cardBorder = Color(0xFF76A9AE)
         ),
 
         // =========================================================================

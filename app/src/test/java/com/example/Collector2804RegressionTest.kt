@@ -130,20 +130,32 @@ class Collector2804RegressionTest {
 
     // ---- #349 ----
 
-    @Test fun threeContrastPalettesAreReplacedInPlace() {
+    @Test fun eightContrastPalettesAreUpdatedInPlace() {
         val all = TrainPilotPalettes.allPalettes
         assertEquals(32, all.size)
         assertEquals(8, all.count { it.id in 9..16 })
         val expected = mapOf(
-            9 to Triple("copper_forge", "Kontraszt Grafit & Arany", listOf(0xFF101216, 0xFF262D36, 0xFF1B2129, 0xFFFFD426, 0xFF171305)),
-            13 to Triple("titanium_lime", "Kontraszt Kobaltkék & Lime", listOf(0xFF0E1432, 0xFF293C8A, 0xFF1B285D, 0xFFD9FA3D, 0xFF181D06)),
-            16 to Triple("espresso_bronze", "Kontraszt Petrol & Menta", listOf(0xFF0D2024, 0xFF1C3F46, 0xFF142F35, 0xFF69EDC2, 0xFF07291F)))
+            9 to Triple("copper_forge", "Kontraszt Grafit & Arany", listOf(0xFF030507, 0xFF343E4D, 0xFF10151D, 0xFFFFD426, 0xFF171305)),
+            10 to Triple("forest_pine", "Kontraszt Éjfekete & Smaragd", listOf(0xFF020604, 0xFF174632, 0xFF091D14, 0xFF00F59B, 0xFF000000)),
+            11 to Triple("sandstone_warm", "Kontraszt Onyx & Jégkék", listOf(0xFF020609, 0xFF24476A, 0xFF0B1828, 0xFF65D3FF, 0xFF000000)),
+            12 to Triple("ocean_abyss", "Kontraszt Karbon & Bíborvörös", listOf(0xFF070305, 0xFF512536, 0xFF1D0B15, 0xFFFF8299, 0xFF000000)),
+            13 to Triple("titanium_lime", "Kontraszt Kobaltkék & Lime", listOf(0xFF030617, 0xFF293C8A, 0xFF111B43, 0xFFD9FA3D, 0xFF181D06)),
+            14 to Triple("burgundy_velvet", "Kontraszt Obszidián & Narancs", listOf(0xFF070300, 0xFF50321A, 0xFF1A1008, 0xFFFFA044, 0xFF000000)),
+            15 to Triple("nordic_sage", "Kontraszt Éjfél & Ultraibolya", listOf(0xFF05030B, 0xFF452F65, 0xFF191025, 0xFFD6ACFF, 0xFF000000)),
+            16 to Triple("espresso_bronze", "Kontraszt Petrol & Menta", listOf(0xFF020708, 0xFF20505A, 0xFF092027, 0xFF69EDC2, 0xFF07291F)))
         for ((id, e) in expected) {
             val p = TrainPilotPalettes.getById(id)
             assertEquals("saved key kept", e.first, p.key)
+            assertEquals(p, TrainPilotPalettes.getByKey(e.first))
             assertEquals(e.second, p.nameHu)
             assertEquals(e.third.map { androidx.compose.ui.graphics.Color(it) },
                 listOf(p.background, p.surfaceCard, p.surfaceElevated, p.primary, p.onPrimary))
+            assertTrue("palette $id: distinct page/card", NativeThemeTokens.contrast(p.background, p.surfaceCard) >= 1.6f)
+            assertTrue("palette $id: distinct card/inner", NativeThemeTokens.contrast(p.surfaceCard, p.surfaceElevated) >= 1.5f)
+            for (bg in listOf(p.background, p.surfaceCard, p.surfaceElevated)) {
+                assertTrue("palette $id: visible frame", NativeThemeTokens.contrast(p.cardBorder, bg) >= 3f)
+                assertTrue("palette $id: secondary accent", NativeThemeTokens.contrast(p.secondary, bg) >= 4.5f)
+            }
         }
         assertEquals("graphite_gold", TrainPilotPalettes.getById(1).key)
     }
