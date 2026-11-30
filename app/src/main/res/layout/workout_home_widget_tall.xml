@@ -132,7 +132,7 @@
         <FrameLayout
             android:id="@+id/widget_action_container"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="42dp"
             android:layout_marginTop="4dp">
 
             <ImageView
@@ -146,13 +146,12 @@
             <TextView
                 android:id="@+id/widget_action"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:minHeight="32dp"
                 android:maxLines="2"
                 android:paddingHorizontal="3dp"
-                android:paddingVertical="3dp"
+                android:paddingVertical="1dp"
                 android:text="@string/widget_start_workout"
                 android:textColor="#161616"
                 android:textSize="13sp"
