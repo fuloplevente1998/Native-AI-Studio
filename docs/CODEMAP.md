@@ -122,6 +122,7 @@ nagy fájlok sorai frissülnek.
 |---|---|
 | Gyűjtő regressziós tesztek | `app/src/test/java/com/example/Collector*RegressionTest.kt` |
 | Fájlméret-őr, áthelyezés-ellenőrzés | `app/src/test/java/com/example/SourceSizeGuardTest.kt`, `scripts/verify_move.py` |
+| Opcionális Android-emulátoros vizuális előnézet (#477) | `.github/workflows/trainpilot-visual-preview.yml`, `scripts/run_visual_preview.sh`, `app/src/debug/AndroidManifest.xml`, `app/src/debug/java/com/repforge/app/VisualPreviewActivity.kt`, `app/src/androidTest/java/com/repforge/app/VisualPreviewTest.kt`; [leírás](VISUAL_PREVIEW.md) |
 | CI, aláírt kiadás, Play | `.github/workflows/trainpilot-android-ci.yml`, `trainpilot-persistent-signing.yml`, `trainpilot-play-internal-aab.yml` |
 | Verzió | `app/build.gradle.kts`, `wear/build.gradle.kts` |
 | Play kiadási megjegyzés | `docs/PLAY_LISTING.md` |
