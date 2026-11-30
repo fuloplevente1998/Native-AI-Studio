@@ -82,6 +82,7 @@ internal enum class WorkoutWidgetSize {
                 // A Samsung 3x2 widget is often tall but narrower than a wide 4x2 widget.
                 widthDp >= 150 * scale && heightDp >= 144 * scale -> TALL
                 widthDp >= 246 * scale && heightDp >= 104 * scale -> LARGE
+                widthDp >= 166 * scale && heightDp >= 116 * scale -> LARGE
                 widthDp >= 166 * scale && heightDp >= 51 * scale -> WIDE
                 else -> COMPACT
             }
@@ -214,7 +215,7 @@ internal object WorkoutWidgetViews {
         panel.setInt(R.id.widget_panel, "setColorFilter", background.toArgb())
         val hasCounters = state.elapsed != null || state.rest != null
         val showAction = !hasCounters || expanded
-        val showIcon = tall && !state.hasWorkout && !hasCounters
+        val showIcon = expanded && !state.hasWorkout && !hasCounters
         panel.setViewVisibility(R.id.widget_icon, if (showIcon) View.VISIBLE else View.GONE)
         panel.setInt(R.id.widget_icon, "setColorFilter", accent)
         panel.setInt(R.id.widget_action_background, "setColorFilter", accent)
@@ -232,7 +233,7 @@ internal object WorkoutWidgetViews {
         }
         panel.setTextViewText(R.id.widget_header, header)
         panel.setTextColor(R.id.widget_header, if (showIcon) mainText else accent)
-        panel.setViewVisibility(R.id.widget_header, if (size != WorkoutWidgetSize.COMPACT || state.paused) View.VISIBLE else View.GONE)
+        panel.setViewVisibility(R.id.widget_header, if (expanded || state.paused) View.VISIBLE else View.GONE)
         panel.setViewVisibility(R.id.widget_counters, if (hasCounters) View.VISIBLE else View.GONE)
         panel.setViewVisibility(R.id.widget_action, if (showAction) View.VISIBLE else View.GONE)
         panel.setTextViewText(R.id.widget_action, if (size == WorkoutWidgetSize.COMPACT) action else "$action  ›")
