@@ -29,11 +29,21 @@
         android:paddingHorizontal="8dp"
         android:paddingVertical="3dp">
 
+        <ImageView
+            android:id="@+id/widget_icon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="center_horizontal"
+            android:importantForAccessibility="no"
+            android:src="@drawable/workout_widget_icon"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/widget_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
+            android:gravity="center"
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textSize="12sp"
@@ -125,15 +135,34 @@
             </LinearLayout>
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/widget_action"
+        <FrameLayout
+            android:id="@+id/widget_action_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:minHeight="32dp"
-            android:text="@string/widget_start_workout"
-            android:textColor="#FFD426"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="2dp">
+
+            <ImageView
+                android:id="@+id/widget_action_background"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:src="@drawable/workout_widget_action" />
+
+            <TextView
+                android:id="@+id/widget_action"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:minHeight="32dp"
+                android:maxLines="2"
+                android:paddingHorizontal="3dp"
+                android:paddingVertical="3dp"
+                android:text="@string/widget_start_workout"
+                android:textColor="#161616"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </FrameLayout>
     </LinearLayout>
 </FrameLayout>
