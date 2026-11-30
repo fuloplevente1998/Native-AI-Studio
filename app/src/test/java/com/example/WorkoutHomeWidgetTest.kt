@@ -25,6 +25,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.time.Instant
 
 @RunWith(RobolectricTestRunner::class)
@@ -107,6 +108,8 @@ class WorkoutHomeWidgetTest {
         assertEquals(View.GONE, paused.findViewById<Chronometer>(R.id.widget_rest).visibility)
     }
 
+    // Real Android text metrics, rather than Robolectric legacy synthetic glyph widths.
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
     @Test fun tallWidgetRendersIconAndPrimaryActionWithoutClippingAndPreservesLiveCounters() {
         val widthDp = 180
         val heightDp = 156
@@ -126,7 +129,7 @@ class WorkoutHomeWidgetTest {
             val child = root.findViewById<View>(id)
             val rect = Rect(0, 0, child.width, child.height)
             root.offsetDescendantRectToMyCoords(child, rect)
-            assertTrue("Widget child must be visible inside host: $id", rect.width() > 0 && rect.height() > 0 &&
+            assertTrue("Widget child must be visible inside host: ${child.resources.getResourceEntryName(id)} $rect / ${root.width}x${root.height}", rect.width() > 0 && rect.height() > 0 &&
                 rect.left >= 0 && rect.top >= 0 && rect.right <= root.width && rect.bottom <= root.height)
             return rect
         }
@@ -155,6 +158,7 @@ class WorkoutHomeWidgetTest {
         }
     }
 
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
     @Test fun smallIdleWidgetKeepsActionInsideItsHostInAllLanguages() {
         val density = context.resources.displayMetrics.density
         for ((widthDp, heightDp) in listOf(110 to 52, 180 to 52, 180 to 125)) {
@@ -173,7 +177,7 @@ class WorkoutHomeWidgetTest {
                 assertTrue("$widthDp x $heightDp ($language): action outside host",
                     rect.top >= 0 && rect.bottom <= root.height && rect.height() > 0)
                 val layout = action.layout
-                assertTrue("Action text must fit: $language", layout.lineCount > 0 &&
+                assertTrue("Action text must fit: $widthDp x $heightDp ($language), text=${action.text}, lines=${layout.lineCount}, layoutHeight=${layout.height}, viewHeight=${action.height}", layout.lineCount > 0 &&
                     layout.getLineEnd(layout.lineCount - 1) >= action.text.length &&
                     layout.height <= action.height - action.compoundPaddingTop - action.compoundPaddingBottom)
             }
