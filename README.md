@@ -1,15 +1,10 @@
 # TrainPilot – native AI Studio app
 
-**Agent workflow and model/thinking rules: [AGENTS.md](AGENTS.md). Short continuation handoff: [WORK_HANDOFF](docs/archive/WORK_HANDOFF.md).**
+**Start here for every agent: [AGENTS.md](AGENTS.md).** One entry point for Codex, Claude Code and other models: shared workflow, platform profile, current handoff, targeted source map.
 
-**Current source, verified APKs and pending device checks: [CURRENT_STATUS](docs/archive/CURRENT_STATUS.md).**
+**Current continuation and evidence:** [HANDOFF.md](HANDOFF.md) · [Agent workflow](docs/AGENT_WORKFLOW.md) · [CODEMAP](docs/CODEMAP.md).
 
-**Continue from the latest `main`, using the current handoff:**
-
-- [Native implementation / verification handoff](docs/archive/AI_STUDIO_HANDOFF_2026-11-02.md)
-- [Exact Hungarian AI Studio continuation prompt](docs/archive/AI_STUDIO_CONTINUE_PROMPT.md)
-- [Current beta fixes, source and verification status: PR #20](https://github.com/fuloplevente1998/Native-AI-Studio/pull/20)
-- [Original audit / open task list: PR #1](https://github.com/fuloplevente1998/Native-AI-Studio/pull/1)
+Use the actual task branch, issue, PR and CI source SHA. Historical reports in [docs/archive](docs/archive/) are reference material, not current work instructions.
 
 The existing Compose UI, original logo, native anatomy, top navigation,
 `com.TrainPilot.com` identity, Room/native engine, privacy, migrations and release
@@ -43,6 +38,6 @@ backup/restart acceptance remain separate from JVM/Compose fixture test results.
 [Earlier PR #2 checkpoint (historical)](docs/archive/MAIN_TEST_CHECKPOINT_2026-11-01.md).
 
 Future APK uploads go to the **[TrainPilot Native Drive folder](https://drive.google.com/drive/folders/1ywHgrManynjV9uNvZfVncOmCr3SbHIb9)**.
-The current handoff distinguishes proven automated results from pending device checks and preserves the existing data/privacy rules.
+The [current handoff](HANDOFF.md) distinguishes proven automated results from pending device checks and preserves the existing data/privacy rules.
 
 Device-reported progress/Health/workout acceptance checklist: [tracker](docs/archive/PROGRESS_HEALTH_BUG_TRACKER_2026-11-02.md), [GitHub #19](https://github.com/fuloplevente1998/Native-AI-Studio/issues/19).

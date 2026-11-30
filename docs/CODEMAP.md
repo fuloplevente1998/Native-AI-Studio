@@ -1,9 +1,9 @@
 # Kódtérkép (funkció → fájl)
 
-Előbb ezt olvasd, utána csak a megnevezett fájlt. Nagy fájlban: `rg -n "fun Név" fájl` és célzott
+Belépés: [AGENTS.md](../AGENTS.md), közös munkarend: [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md). A feladathoz csak a releváns szakaszt olvasd, utána a megnevezett fájlokat és teszteket. Ha hiányzik egy útvonal vagy szimbólum, célzott `rg --files` / `rg -n` kereséssel igazold a helyét; frissítsd a leképezést ugyanabban a PR-ban. Ne töltsd be a teljes repót. Nagy fájlban: `rg -n "fun Név" fájl` és célzott
 sortartomány. Gyökerek: telefon `app/src/main/java/`, óra `wear/src/main/java/com/repforge/app/wear/`,
 közös szerződések `shared/` (`com.repforge.shared`). Rövidítések: `ex/` = `com/example/`,
-`rf/` = `com/repforge/app/`. Új funkció/fájl → új sor ide. A szétszedés (docs/REFACTOR_PLAN.md) után a
+`rf/` = `com/repforge/app/`. Új funkció, fájl, áthelyezés, átnevezés vagy megváltozott tesztleképezés → frissítés ide. A szétszedés (docs/REFACTOR_PLAN.md) után a
 nagy fájlok sorai frissülnek.
 
 ## Belépés, keret
