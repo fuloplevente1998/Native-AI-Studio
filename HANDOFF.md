@@ -4,6 +4,12 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## Aktív vizuális pilot – #477
+
+- [#477](https://github.com/fuloplevente1998/Native-AI-Studio/issues/477), ág `ci/visual-preview`, alap #476 HEAD `37e771fc0272299670b459b505ca40297f5bf0fb` (zöld CI 46489467750). Kód/workflow SHA `2b016b565b1d927e15d60449f7ca49901151417c`.
+- Külön emulátoros workflow, debug-only host és instrumentáció, 15 valódi PNG + SHA/manifest. Widget fixture nem live edzés; host nem launcher. App friss indítás; paletta/nyelv a widgetre.
+- Ellenőrzés: forrás elkészült, első emulátoros futás és képek még nem igazoltak. Külön stacked draft PR #476-ra; default branch merge után manuális indítás. Helyi worktree és közvetlen workflow-dispatch nem elérhető. Meglévő regressziós/release kapu érintetlen. [Leírás](docs/VISUAL_PREVIEW.md).
+
 ## Aktív dizájnjavítás – #475 (widget)
 
 - [#475](https://github.com/fuloplevente1998/Native-AI-Studio/issues/475), ág [design/475-widget](https://github.com/fuloplevente1998/Native-AI-Studio/tree/design/475-widget), kód/teszt SHA `2f04df2e2bfd992a01dc95ff319496a4ccc015ad`; alap `dc0a4d0d6c393597fea61bbd7ea3014e3a730ec0`.
