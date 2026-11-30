@@ -46,6 +46,9 @@ class IntervalTimerService : Service() {
         @JvmStatic
         private var instance: IntervalTimerService? = null
 
+        private val _widgetSession = MutableStateFlow<WorkoutWidgetSession?>(null)
+        internal val widgetSession = _widgetSession.asStateFlow()
+
         private val _timerStateFlow = MutableStateFlow(JSONObject())
         val timerStateFlow: StateFlow<JSONObject> = _timerStateFlow.asStateFlow()
 
@@ -446,6 +449,10 @@ class IntervalTimerService : Service() {
     private var lastToken: String = ""
     private var workoutId: String = ""
     private var armedWorkoutId: String = ""
+        set(value) {
+            field = value
+            if (value.isEmpty()) _widgetSession.value = null
+        }
     private var armedGeneration: Long = 0L
     private var stopwatchOwnerId: String = ""
     private var stopwatchOwnerGeneration: Long = 0L
@@ -910,7 +917,28 @@ class IntervalTimerService : Service() {
     private fun notificationWorkout(): JSONObject? = WorkoutNotificationClock.matchingFrame(
         ActiveWorkoutStore.snapshotFlow.value, armedWorkoutId, armedGeneration)
 
+    private fun publishWidgetSession() {
+        if (armedWorkoutId.isEmpty()) return
+        val sampledAt = SystemClock.elapsedRealtime()
+        val phase = timeline?.takeIf {
+            !stopped && workoutId == armedWorkoutId && executionGeneration == armedGeneration
+        }?.at(elapsed + if (running) (sampledAt - began).coerceAtLeast(0L) else 0L)
+        val rest = phase?.takeIf { it.phase == "rest" && it.remainingMs > 0L }?.let {
+            if (running) WidgetCounter.Running(sampledAt + it.remainingMs)
+            else WidgetCounter.Frozen((it.remainingMs + 999L) / 1000L)
+        }
+        val manualRestExpired = phase == null && notificationWorkout()?.let {
+            !it.optBoolean("workoutPaused") && it.optLong("restEndAt").let { end ->
+                end > 0L && end <= System.currentTimeMillis()
+            }
+        } == true
+        _widgetSession.value = WorkoutWidgetSession(
+            armedWorkoutId, armedGeneration, phase != null && phase.phase != "complete", rest, manualRestExpired
+        )
+    }
+
     private fun notification(): Notification {
+        publishWidgetSession()
         fun text(hu: String, en: String, de: String, ro: String) = DistanceTrackingService.text(language, hu, en, de, ro)
         val workoutClock = notificationWorkout()?.let {
             WorkoutNotificationClock.read(it, language, System.currentTimeMillis(), SystemClock.elapsedRealtime())
@@ -1036,7 +1064,10 @@ class IntervalTimerService : Service() {
         handler.removeCallbacks(expire)
         release()
         tones?.release()
-        if (instance === this) instance = null
+        if (instance === this) {
+            _widgetSession.value = null
+            instance = null
+        }
         super.onDestroy()
     }
 }

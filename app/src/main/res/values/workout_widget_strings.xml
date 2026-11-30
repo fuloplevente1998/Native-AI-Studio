@@ -1,0 +1,4 @@
+<resources>
+    <string name="workout_widget_label">Edzéswidget</string>
+    <string name="widget_start_workout">Edzés indítása</string>
+</resources>

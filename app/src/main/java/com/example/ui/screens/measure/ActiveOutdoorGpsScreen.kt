@@ -545,7 +545,7 @@ fun ActiveOutdoorGpsScreen(
         NativeWorkoutRouteMapBox(modifier = modifier, interactiveControls = true,
             routeKeys = listOf(routeOwnerKey), refreshToken = realGpsFixesCount,
             showZoomControls = mapPadding.calculateTopPadding() > 0.dp,
-            mapContentPadding = mapPadding)
+            mapContentPadding = mapPadding, outdoorLiquidControls = true)
     }
     // 2778: rest is optional on continuous distance workouts: a "Pihenő" chip shows the shared rest dock.
     val restVisible = com.repforge.app.StudioRestTimer.visible(uiState)

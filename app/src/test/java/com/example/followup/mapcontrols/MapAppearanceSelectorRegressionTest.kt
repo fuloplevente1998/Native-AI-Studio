@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.example.ui.components.mapcontrols.MapAppearanceSelector
 import com.example.ui.theme.TrainPilotTheme
+import com.example.ui.theme.TrainPilotPalettes
 import com.repforge.app.data.store.MapAppearance
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -26,6 +27,21 @@ import org.robolectric.annotation.LooperMode
 @LooperMode(LooperMode.Mode.PAUSED)
 class MapAppearanceSelectorRegressionTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun outdoorLiquidControlShowsAndChangesTheMapAppearance() {
+        var selected by mutableStateOf(MapAppearance.FOLLOW_APP)
+        compose.setContent {
+            TrainPilotTheme(palette = TrainPilotPalettes.getById(40)) {
+                MapAppearanceSelector(appearance = selected, onSelect = { selected = it }, outdoorLiquidControls = true)
+            }
+        }
+        compose.onNodeWithTag("route_map_style_toggle").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("route_map_choose_light").performClick()
+        assertEquals(MapAppearance.LIGHT, selected)
+        compose.onNodeWithTag("route_map_style_toggle").performClick()
+        compose.onNodeWithTag("route_map_choose_dark").performClick()
+        assertEquals(MapAppearance.DARK, selected)
+    }
 
     @Test fun condensedStyleControlKeepsAllThreePersistedChoicesReachable() {
         var selected by mutableStateOf(MapAppearance.FOLLOW_APP)

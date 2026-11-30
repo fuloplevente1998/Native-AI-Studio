@@ -3,6 +3,9 @@ package com.example
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -21,6 +24,11 @@ import com.example.ui.screens.OutdoorGpsDashboard
 import com.example.ui.screens.OutdoorGpsFullscreenDialog
 import com.example.ui.screens.OutdoorGpsDisplay
 import com.example.ui.theme.TrainPilotTheme
+import com.example.ui.theme.TrainPilotPalettes
+import com.example.ui.theme.LiquidGlassPalettes
+import com.example.ui.theme.withGlassClarity
+import com.example.ui.screens.outdoorMapOverlayBacking
+import com.repforge.app.ui.theme.NativeThemeTokens
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -228,6 +236,40 @@ class OutdoorGpsLayoutRegressionTest {
         assertTrue("Start fits Android visible display bottom", origin[1] + bounds.bottom <= visible.bottom)
         start.performClick()
         assertEquals(1, started)
+    }
+
+    @Test fun liquidFullscreenStartAndPauseStayReachableOverTheMap() {
+        var display by mutableStateOf(state.copy(started = false))
+        compose.setContent {
+            TrainPilotTheme(palette = TrainPilotPalettes.getById(40).withGlassClarity(100)) {
+                OutdoorGpsDashboard(
+                    display, TrainPilotStrings.forLanguage(display.language),
+                    actions.copy(start = { started++; display = display.copy(started = true) }),
+                    modifier = Modifier.size(380.dp, 600.dp), fullscreen = true
+                ) { mapModifier ->
+                    Box(mapModifier.background(if (display.started) Color.Black else Color.White))
+                }
+            }
+        }
+        compose.onNodeWithTag("gps_start_workout_btn").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("gps_pause_resume_btn").assertIsDisplayed().performClick()
+        assertEquals(1, started)
+        assertEquals(1, paused)
+    }
+
+    @Test fun liquidMapBackingIsOpaqueAndContrastSafeAcrossTheThemeRange() {
+        LiquidGlassPalettes.all.forEach { seed ->
+            for (clarity in listOf(0, 65, 100)) {
+                val palette = seed.withGlassClarity(clarity)
+                val backing = outdoorMapOverlayBacking(palette)
+                assertEquals("Map labels must be hidden under ${palette.key}", 1f, backing.alpha, 0f)
+                listOf(palette.textPrimary, palette.textSecondary, palette.primary, palette.warning, palette.danger).forEach { foreground ->
+                    assertTrue("${palette.key} clarity=$clarity: $foreground on $backing",
+                        NativeThemeTokens.contrast(foreground, backing) >= 4.5f)
+                }
+            }
+        }
+        assertEquals(Color.Transparent, outdoorMapOverlayBacking(TrainPilotPalettes.getById(1)))
     }
 
     @Test fun activityChoicesRemainAvailableBeforeStarting() {
