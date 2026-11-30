@@ -263,7 +263,7 @@ class OutdoorGpsLayoutRegressionTest {
                 val palette = seed.withGlassClarity(clarity)
                 val backing = outdoorMapOverlayBacking(palette)
                 assertEquals("Map labels must be hidden under ${palette.key}", 1f, backing.alpha, 0f)
-                listOf(palette.textPrimary, palette.textSecondary, palette.primary, palette.warning).forEach { foreground ->
+                listOf(palette.textPrimary, palette.textSecondary, palette.primary, palette.warning, palette.danger).forEach { foreground ->
                     assertTrue("${palette.key} clarity=$clarity: $foreground on $backing",
                         NativeThemeTokens.contrast(foreground, backing) >= 4.5f)
                 }

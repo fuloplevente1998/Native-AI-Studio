@@ -1,3 +1,5 @@
+> **Indulás agenteknek.** A [CODEMAP.md](docs/CODEMAP.md) funkció → fájl térképe alapján dolgozz célzottan. A feladathoz tartozó fájlokat és szakaszokat nyisd meg. A munkarendet az [AGENTS.md](AGENTS.md) rögzíti.
+
 ## #474 – kültéri térkép Liquid felületei
 
 - A #473-as gyűjtőágon az átlátszatlan, palettafüggő háttér takarja a térképfeliratokat a teljes képernyős fejléc, mérőszámok és vezérlők mögött. A kültéri térképstílus-választó a közös Liquid felületszínt használja. Az indítógomb Liquid témánál körvonalas.

@@ -225,8 +225,14 @@ internal fun OutdoorGpsDashboard(
                         Column(Modifier.heightIn(max = (viewportHeight * 0.24f).coerceIn(52.dp, 180.dp))
                             .verticalScroll(rememberScrollState()).testTag("outdoor_fullscreen_metrics_scroll")) {
                             MetricsPanel(state, strings, showTimer = false, overMap = true)
-                            if (state.error.isNotBlank()) Text(state.error, color = palette.danger,
-                                modifier = Modifier.testTag("outdoor_finish_error"))
+                            if (state.error.isNotBlank()) {
+                                val backing = if (palette.isLiquidGlass) {
+                                    Modifier.background(outdoorMapOverlayBacking(palette), RoundedCornerShape(12.dp))
+                                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                                } else Modifier
+                                Text(state.error, color = palette.danger,
+                                    modifier = Modifier.testTag("outdoor_finish_error").then(backing))
+                            }
                         }
                         DashboardControls(state, strings, actions, overMap = true)
                     }
