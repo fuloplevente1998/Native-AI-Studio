@@ -14,7 +14,7 @@ android {
         applicationId = "com.TrainPilot.com"
         minSdk = 30
         targetSdk = 36
-        versionCode = 282702 // Play scheme: release 2827, Wear suffix 02
+        versionCode = 282802 // Play scheme: release 2828, Wear suffix 02
         versionName = "1.5.10"
     }
     signingConfigs {

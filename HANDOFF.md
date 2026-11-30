@@ -1,3 +1,10 @@
+# Átadás — 2828 (#466/#467, 2026-11-30)
+
+- A felhasználó jóváhagyta a #470 main merge-et és a telefon/Wear APK+AAB kiadás előkészítését változatlan 1.5.10 külső verzióval. Merge SHA: `1fe05a398223cba8544ee333132b75ea74de911a`. Telefon 282800, Wear 282802. Új teljes main CI és automatikus persistent signing szükséges az új forrásból. Play feltöltés nincs engedélyezve; fizikai vizuális ellenőrzés továbbra is nyitott. #468/#471 nem része a kiadásnak.
+- Magyar Play változásnapló: Megújult mind a nyolc kontrasztos téma, jobban elkülönülő felületekkel. A Naplóban külön ikon jelzi a külső forrásból importált edzéseket.
+
+---
+
 # Átadás — 2827 kontrasztos témák és importikon (#466/#467, 2026-11-29)
 
 - Gyűjtőág: `fix/2827-contrast-import-icon`; alap: `2d8d9153b424a4cdec0d8faccdb7b912df5cc886`, 1.5.10, 282700/282702. Utolsó stabil signed run 46308501548, 2. kísérlet 1417/0/0/0. A felhasználó általánosan elfogadta a korábbi Liquid, teljesítmény és aktív edzés javításokat; Matcher #452 merge nélkül lezárva, ág megőrizve. #468 Claude külön fejlesztés, nem része ennek a csomagnak.
