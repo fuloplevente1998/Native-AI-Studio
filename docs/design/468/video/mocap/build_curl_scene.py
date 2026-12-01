@@ -8,18 +8,10 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
-
-def material(name, color, metallic=0.0):
-    mat = bpy.data.materials.new(name)
-    mat.diffuse_color = (*color, 1)
-    mat.use_nodes = True
-    shader = mat.node_tree.nodes["Principled BSDF"]
-    shader.inputs["Base Color"].default_value = mat.diffuse_color
-    shader.inputs["Metallic"].default_value = metallic
-    shader.inputs["Roughness"].default_value = 0.32 if metallic else 0.44
-    return mat
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pilot_scene import basis, load_studio, material, point_bone
 
 
 def dumbbell_part(radius, length, sides, mat, parent, x):
@@ -35,21 +27,6 @@ def dumbbell_part(radius, length, sides, mat, parent, x):
     part.modifiers.new("Face normals", "WEIGHTED_NORMAL")
 
 
-def point_bone(bone, direction):
-    current = bone.matrix.copy()
-    delta = (bone.tail - bone.head).rotation_difference(direction)
-    result = (delta.to_matrix() @ current.to_3x3()).to_4x4()
-    result.translation = current.translation
-    bone.matrix = result
-    bpy.context.view_layer.update()
-
-
-def basis(long_axis, thumb):
-    long_axis = long_axis.normalized()
-    thumb = (thumb - long_axis * long_axis.dot(thumb)).normalized()
-    return Matrix((long_axis, thumb, long_axis.cross(thumb))).transposed()
-
-
 def main():
     studio, motion, output = (Path(arg) for arg in sys.argv[sys.argv.index("--") + 1:])
     data = json.loads(motion.read_text())
@@ -57,12 +34,7 @@ def main():
     arm = bpy.data.objects["TP_Athlete"]
     pose, rest = arm.pose.bones, arm.data.bones
     arm.animation_data_clear()
-    with bpy.data.libraries.load(str(studio), link=False) as (source, target):
-        target.objects = [name for name in source.objects if name.startswith("Area") or name == "Stúdiópadló"]
-        target.worlds = ["Stúdió"]
-    for obj in target.objects:
-        scene.collection.objects.link(obj)
-    scene.world = target.worlds[0]
+    load_studio(scene, studio)
 
     camera = bpy.data.objects.new("Curl Camera", bpy.data.cameras.new("Curl Camera"))
     scene.collection.objects.link(camera)

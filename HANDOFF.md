@@ -7,7 +7,7 @@ Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE
 ## #468 videós forráskutatás és motion capture
 
 - A [forrásjegyzék](docs/design/468/video/motion-capture-sources.tsv) mind a 140 gyári ID-hoz rögzíti a meglévő referenciát és a capture útvonalát. 73 ID-hoz talált videójelölteket. A [gyártási terv](docs/design/468/video/MOTION_CAPTURE_PLAN.md) a meglévő képek karakterét és a #481 rigjét kapcsolja össze.
-- A [bicepszezés-pilot](docs/design/468/video/mocap/README.md) a CDC-videó két karjának mozgását viszi a #481 rigjére. A fotóhoz illesztett végleges arc és a szakmai ellenőrzés függőben. A V-fogantyús T-rúdhoz megfelelő forrásfájl kell. #468 és #481 nyitva.
+- Két ellenőrzött MP4-próba a #481 rigjével: [bicepszezés](docs/design/468/video/mocap/README.md) és [ülő lábhajlítás](docs/design/468/video/mocap/SEATED_LEG_CURL.md). A fotószerű karakter és a szakmai ellenőrzés függőben. A V-fogantyús T-rúdhoz megfelelő forrásfájl kell. #468 és #481 nyitva.
 
 ## GitHub Releases – páros build
 

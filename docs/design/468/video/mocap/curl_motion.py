@@ -7,19 +7,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d, median_filter
 
 
-def angles(frames, shoulder):
-    flex = []
-    for frame in frames:
-        landmarks = frame["joints"]
-        arm = [landmarks.get(str(index)) for index in (shoulder, shoulder + 2, shoulder + 4)]
-        if any(joint is None or joint[3] < 0.7 for joint in arm):
-            flex.append(np.nan)
-            continue
-        shoulder_point, elbow, wrist = np.array(arm)[:, :3]
-        upper, lower = elbow - shoulder_point, wrist - elbow
-        cosine = np.dot(upper, lower) / (np.linalg.norm(upper) * np.linalg.norm(lower))
-        flex.append(np.degrees(np.arccos(np.clip(cosine, -1.0, 1.0))))
-    return np.array(flex)
+from joint_angles import angles
 
 
 def main():

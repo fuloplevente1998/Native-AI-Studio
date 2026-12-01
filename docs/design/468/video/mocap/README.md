@@ -32,8 +32,12 @@ ffmpeg -framerate 24 -start_number 1 -i work/frames/%04d.png \
   -vf hqdn3d=3:2:5:4 -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart -an work/db-curl-pilot.mp4
 ```
 
+## Második próba
+
+Az [ülő lábhajlítás](SEATED_LEG_CURL.md) a lábakból követett térdmozgást a gép közös, fix tengelyű görgőjére viszi át.
+
 ## #481 T-rudas evezés
 
-A [V-fogantyús MuscleWiki bemutató](https://musclewiki.com/exercise/landmine-t-bar-rows) a helyes variáció vizuális referenciája. A konkrét felvételt feldolgozásra engedélyező licenc vagy letölthető eredeti nem igazolt. A Commons nyílt videója ennek a változatnak nem felel meg, a FLEX gyűjtemény pedig nem kereskedelmi licencet ad. [Commons gépes változat](https://commons.wikimedia.org/wiki/File:How_to_do_a_T-Bar_Row_in_strength_training_workouts.webm) · [FLEX](https://openreview.net/pdf?id=Fje6v8JnB0)
+A [V-fogantyús MuscleWiki bemutató](https://musclewiki.com/exercise/landmine-t-bar-rows) a helyes variáció vizuális referenciája. A konkrét felvételt feldolgozásra engedélyező licenc vagy letölthető eredeti nem igazolt. A Trainlike variációja ugyanezt a V-fogantyús gépbeállítást írja le. [Trainlike gyakorlat](https://trainlikeapp.com/exercises/bent-over-row-with-v-bar-machine) A Commons nyílt videója ennek a változatnak nem felel meg, a FLEX gyűjtemény pedig nem kereskedelmi licencet ad. [Commons gépes változat](https://commons.wikimedia.org/wiki/File:How_to_do_a_T-Bar_Row_in_strength_training_workouts.webm) · [FLEX](https://openreview.net/pdf?id=Fje6v8JnB0)
 
 Pontos capture-bemenethez 2–3 ismétlés szükséges a hátul rögzített rúddal és V-fogantyúval. Az oldalnézet mutassa a hátsó forgáspontot, a tárcsát és a teljes testet. A háromnegyedes nézet mutassa mindkét kezet és a fogantyút. Ugyanahhoz a #481 jelenethez kapcsoljuk a mért mozgást, hogy a kézi jelölt és a videóalapú változat azonos kamerával legyen összehasonlítható.
