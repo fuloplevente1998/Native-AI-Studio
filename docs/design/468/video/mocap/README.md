@@ -2,6 +2,8 @@
 
 [**5,2 mp-es MP4-előnézet**](db-curl-pilot.mp4) · [Mozgásgörbék](db-curl-motion.json) · [Jelenetellenőrzés](db-curl-qa.json)
 
+MP4: 512 × 384, 24 fps, 125 képkocka, H.264, 207065 bájt. SHA-256 `e0c280e233d59ff02703b6b444177ce2756630f83026fe66598a41a6bba538a7`.
+
 ## Mi működik
 
 - A [CDC közkincsnek jelölt felvételén](https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Bicep_Curls.webm) az egyidejű, két kézisúlyzós ismétlés mindkét karja látszik. A 49–54,25 mp-es részben 157/157 képkockán érvényes váll–könyök–csukló adat jött ki karonként, a lábfejek kívül esnek ezen a képkivágáson. A videó és a modell SHA-256 lenyomata a mozgásfájlban szerepel.
