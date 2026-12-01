@@ -1,0 +1,3 @@
+# Bemásolható Claude-indító
+
+A TrainPilot Native #468 videós tervén dolgozunk. A #471 draft PR `design/468-exercise-stills` ága tartalmazza a 140 állóképet és a T-rudas Blender-pilotot. Claude Code-ban futtasd a `/trainpilot-video-plan` skillt. Ha a skill nem érhető el, nyisd meg a `docs/design/468/video/ATADO.md` fájlt, és kövesd a benne leírt tervezési feladatot. Először a tömör leltárt használd, és csak az érintett ID-k részleteit töltsd be. A tervet és a 140 soros gyártási táblát fájlba írd. A chatben röviden add meg a választott eszközláncot, a lefedettség ellenőrzését és a nyitott döntéseket.

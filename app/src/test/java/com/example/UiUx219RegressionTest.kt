@@ -391,11 +391,11 @@ class UiUx219RegressionTest {
             defaultSets = 3,
             defaultReps = 10
         )
-        val state = TrainPilotUiState(
+        var state by mutableStateOf(TrainPilotUiState(
             language = AppLanguage.HU,
             exercises = listOf(arnold),
             selectedExerciseId = "arnold-press"
-        )
+        ))
 
         compose.setContent {
             TrainPilotTheme {
@@ -422,6 +422,13 @@ class UiUx219RegressionTest {
         compose.onNodeWithText("100%", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("50%", useUnmergedTree = true).assertExists()
 
+        compose.waitUntil(30_000) {
+            shadowOf(Looper.getMainLooper()).idle()
+            compose.onAllNodesWithTag("exercise_detail_movement_photo").fetchSemanticsNodes().size == 1
+        }
+        compose.onNodeWithTag("exercise_detail_movement_photo").assertIsDisplayed()
+        compose.onNodeWithText("Mozdulatminta").assertIsDisplayed()
+
         // Wait for the bitmap anatomy layers to load and verify both shoulders (primary) and arms (secondary) light up
         compose.waitUntil(30_000) {
             shadowOf(Looper.getMainLooper()).idle()
@@ -429,6 +436,10 @@ class UiUx219RegressionTest {
         }
         compose.onNodeWithTag("progress_anatomy_layer_shoulders", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("progress_anatomy_layer_arms", useUnmergedTree = true).assertExists()
+
+        compose.runOnIdle { state = state.copy(exercises = listOf(arnold.copy(isCustom = true))) }
+        compose.onNodeWithTag("exercise_detail_movement_photo").assertDoesNotExist()
+        compose.onNodeWithTag("exercise_detail_metadata_card").assertIsDisplayed()
     }
 
     @Test

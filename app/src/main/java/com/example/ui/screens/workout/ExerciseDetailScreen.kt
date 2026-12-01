@@ -108,18 +108,14 @@ fun ExerciseDetailScreen(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = exercise.localizedName(state.language),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = palette.textPrimary,
-                    modifier = Modifier.weight(1f)
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                    color = palette.textPrimary
                 )
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -136,7 +132,7 @@ fun ExerciseDetailScreen(
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                         )
                     }
-                    // Compact favourite toggle in the title row (was a full-width button row).
+                    Spacer(Modifier.weight(1f))
                     val isFavorite = exercise.id in state.favoriteExerciseIds
                     val favoriteLabel = if (isFavorite)
                         trW(state.language, "Eltávolítás a kedvencekből", "Remove from favorites", "Aus Favoriten entfernen", "Elimină din favorite")
@@ -170,14 +166,7 @@ fun ExerciseDetailScreen(
                     .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
                     .testTag("exercise_detail_metadata_card")
             ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    ExerciseMetaRow(label = trW(state.language, "Eszköz", "Equipment", "Gerät", "Echipament"), value = exercise.localizedEquipment(state.language))
-                    ExerciseMetaRow(label = trW(state.language, "Fő izmok", "Primary muscles", "Hauptmuskeln", "Mușchi principali"), value = exercise.localizedPrimaryMuscles(state.language))
-                    ExerciseMetaRow(label = trW(state.language, "Másodlagos izmok", "Secondary muscles", "Sekundärmuskeln", "Mușchi secundari"), value = exercise.localizedSecondaryMuscles(state.language))
-                }
+                ExerciseDetailMetadata(exercise, state.language)
             }
 
             // Dual Front & Back Anatomical Muscle Map highlighting the target & secondary muscles of this exercise

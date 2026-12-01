@@ -100,6 +100,7 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
     var before by remember { mutableStateOf(0L) }
     var beforeTime by remember { mutableStateOf(0L) }
     var page by remember { mutableStateOf<ExternalWorkoutPage?>(null) }
+    var sourceLabels by remember { mutableStateOf(emptyMap<String, String>()) }
     var busy by remember { mutableStateOf(true) }
     var readFailed by remember { mutableStateOf(false) }
     var results by remember { mutableStateOf(emptyMap<ExternalWorkoutIdentity, ExternalWorkoutImport.Outcome>()) }
@@ -122,7 +123,7 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
             listState.scrollToItem(0)
             val selectedProvider = provider
             val requestedDays = days
-            page = withContext(Dispatchers.IO) {
+            val (loadedPage, labels) = withContext(Dispatchers.IO) {
                 val ticket = NativeDataReplacement.continuationForCurrentData(context)
                 check(ExternalWorkoutImport.hasReadGrant(context, selectedProvider) { ticket.requireCurrent(context) })
                 val journal = HealthJournalStore.get(context)
@@ -132,8 +133,13 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                     today.toString(), context.packageName, before, beforeTime, provider = selectedProvider)
                 ticket.requireCurrent(context)
                 check(journal.generation() == generation && journal.pendingRestore().isEmpty())
-                result
+                val labels = result.workouts.map { it.identity.source }.distinct().associateWith { source ->
+                    healthSourceAppLabel(context.packageManager, source)
+                }
+                result to labels
             }
+            sourceLabels = labels
+            page = loadedPage
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { showReadError() }
         finally { busy = false }
@@ -167,7 +173,8 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                                 .format(Instant.ofEpochMilli(workout.startMs))
                             Text(workout.title ?: tr(language, "Külső edzés", "External workout", "Externes Training", "Antrenament extern"),
                                 style = MaterialTheme.typography.titleSmall, color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
-                            Text("$date · ${workout.elapsedMs / 60_000} min · ${workout.identity.source}", color = palette.textSecondary)
+                            val source = sourceLabels[workout.identity.source] ?: workout.identity.source
+                            Text("$date · ${workout.elapsedMs / 60_000} min · $source", color = palette.textSecondary)
                             val outcome = results[workout.identity]
                             if (outcome != null) Text(importOutcome(language, outcome))
                             if (outcome == ExternalWorkoutImport.Outcome.REVIEW_OVERLAP) {

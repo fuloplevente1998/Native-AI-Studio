@@ -25,6 +25,20 @@ a tényleges issue-ból vagy a felhasználói kérésből származnak; ha nincs 
 | Play | [PLAY_LISTING](PLAY_LISTING.md), [PLAY_HEALTH_DECLARATIONS](PLAY_HEALTH_DECLARATIONS_2026-11-13.md), tényleges kiadási workflow | Tényszerű lokalizált kiadási információ, külön engedély |
 | Docs / státusz / review | Csak érintett dokumentum, issue, diff, vagy log; CODEMAP ha kódot érint | Aktualizálás, hivatkozás, bizonyíték; nem implementáció |
 
+## Opcionális fejlesztői eszközök
+
+A feladathoz illő eszközt akkor használd, ha az adott platformon elérhető.
+Az indítási sorrend, a platformprofil, az alagentek engedélyezése és a repo
+ellenőrzési kapui az eszközök használatakor is érvényesek.
+
+| Eszköz | Mikor használd |
+| --- | --- |
+| [SkillSpector (NVIDIA)](https://github.com/NVIDIA/SkillSpector) | Külső agent skill biztonsági átvizsgálásához, telepítés előtt. |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | Implementáláskor a legegyszerűbb helyes megoldás és a meglévő komponensek újrahasználatának mérlegeléséhez. |
+| [Context7](https://github.com/upstash/context7) | Külső könyvtár vagy API dokumentációjához, a Gradle-ban ténylegesen használt verzió alapján. |
+| [Superpowers](https://github.com/obra/superpowers) | Összetett feladat tervezéséhez, módszeres hibakereséshez és ellenőrzéshez, a repo feladatbontási és CI-szabályai szerint. |
+| [Context Mode](https://github.com/mksglu/context-mode) | Nagy Actions-napló vagy eszközkimenet célzott kereséséhez. A CI megállapításait továbbra is a pontos SHA-hoz tartozó eredeti bizonyíték alapján ellenőrizd. |
+
 ## Főagent – végrehajtás és feladatbontás
 
 - Feladat, issue és elfogadási feltételek alapján rövid terv: cél, határok, függőségek, kockázat,
