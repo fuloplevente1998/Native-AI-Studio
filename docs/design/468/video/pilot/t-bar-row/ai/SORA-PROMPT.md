@@ -46,3 +46,11 @@ Egységes kódolás (`clip.mp4` 784×576, 24 fps CFR, aránytartó, nyújtás n�
 
 - Vízjel és kereskedelmi felhasználás: a felület feltételei szerint ellenőrizendő a generálás előtt.
 - A 140-es sorozathoz kell egy rögzített, közös edzőreferencia. Egy klip ezt nem bizonyítja.
+
+## A3: Seedance (alternatíva, ugyanezzel a feladattal)
+
+Ugyanaz a prompt, referenciakép, kísérletszám és tiltás, mint fent. Kép → videó módot használj a `t-bar-row.webp` képpel, rögzített kamerával, ~5 s, 24 fps, fekvő formátum.
+
+- Fájlnevek: `seedance-attempt-1.mp4` (… `-2`, `-3`), az eredeti letöltés újrakódolás nélkül.
+- Az `input-manifest.json`-ban külön bejegyzés: felület (pl. Dreamina / CapCut / BytePlus API), modellverzió, beállítások, vízjel, felhasználási feltételek linkje és a kereskedelmi felhasználásra vonatkozó megállapítás.
+- Commit üzenet: `#468 P0-01 t-bar-row: Seedance-kísérletek (A3) [skip ci]`.
