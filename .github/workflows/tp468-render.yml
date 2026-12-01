@@ -1,0 +1,107 @@
+name: TP468 Blender render (pilot)
+# Párhuzamos CPU-render a #468 videós pilothoz. Csak a render-queue.json változására fut,
+# csak ezen az ágon; az app buildjét és tesztjeit nem érinti.
+on:
+  push:
+    branches: [claude/trainpilot-native-handoff-g28fst]
+    paths: [docs/design/468/video/pilot/render-queue.json]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: tp468-render-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  BLENDER_VER: "4.3.2"
+  BLENDER_SHA256: "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6"
+  PILOT: docs/design/468/video/pilot
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          q = json.load(open("${{ env.PILOT }}/render-queue.json"))
+          inc = [{"id": j["id"], "chunk": c, "chunks": q.get("chunks", 6), "samples": j.get("samples", q.get("samples", 24))}
+                 for j in q["jobs"] for c in range(q.get("chunks", 6))]
+          print("matrix=" + json.dumps({"include": inc}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VER }}-${{ env.BLENDER_SHA256 }}
+      - name: Blender (hivatalos, SHA-256 ellenőrzött)
+        run: |
+          if [ ! -x ~/blender/blender ]; then
+            curl -sSL -o /tmp/b.tar.xz "https://download.blender.org/release/Blender4.3/blender-${BLENDER_VER}-linux-x64.tar.xz"
+            echo "${BLENDER_SHA256}  /tmp/b.tar.xz" | sha256sum -c -
+            mkdir -p ~/blender && tar -xf /tmp/b.tar.xz -C ~/blender --strip-components=1
+          fi
+          sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libgl1 >/dev/null
+          ~/blender/blender --version | head -1
+      - name: Render chunk
+        run: |
+          set -euo pipefail
+          S="${PILOT}/${{ matrix.id }}/blender/scene.blend"
+          cat > /tmp/q.py <<'PY'
+          import bpy, sys
+          a = sys.argv[sys.argv.index("--") + 1:]
+          s = bpy.context.scene
+          n, k, c = s.frame_end - s.frame_start + 1, int(a[0]), int(a[1])
+          per = -(-n // c)
+          s.frame_start, s.frame_end = s.frame_start + k * per, min(s.frame_end, s.frame_start + (k + 1) * per - 1)
+          s.cycles.samples = int(a[2])
+          print("TP_RANGE", s.frame_start, s.frame_end)
+          PY
+          mkdir -p out
+          start=$(date +%s)
+          ~/blender/blender -b "$S" --python /tmp/q.py -o "$PWD/out/frame_####" -F PNG -a -- \
+            ${{ matrix.chunk }} ${{ matrix.chunks }} ${{ matrix.samples }} > render.log 2>&1 || { tail -50 render.log; exit 1; }
+          echo "chunk=${{ matrix.chunk }} seconds=$(( $(date +%s) - start )) frames=$(ls out | wc -l) nproc=$(nproc)" | tee out/time-${{ matrix.chunk }}.txt
+          grep TP_RANGE render.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.id }}-${{ matrix.chunk }}
+          path: out
+          retention-days: 7
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: MP4 + poster + technikai kapu
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          for id in $(python3 -c "import json;print(' '.join(j['id'] for j in json.load(open('${PILOT}/render-queue.json'))['jobs']))"); do
+            mkdir -p "res/$id/frames"; cp art/frames-$id-*/frame_*.png "res/$id/frames/"; cat art/frames-$id-*/time-*.txt > "res/$id/render-times.txt"
+            ffmpeg -v error -y -framerate 24 -start_number 1 -i "res/$id/frames/frame_%04d.png" -an -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart "res/$id/clip.mp4"
+            P=$(python3 -c "import json;q=json.load(open('${PILOT}/render-queue.json'));print([j for j in q['jobs'] if j['id']=='$id'][0].get('poster_s',1.5))")
+            ffmpeg -v error -y -ss "$P" -i "res/$id/clip.mp4" -frames:v 1 -c:v libwebp -quality 82 "res/$id/poster.webp"
+            ffprobe -v error -show_streams -show_format -count_frames -of json "res/$id/clip.mp4" > "res/$id/ffprobe.json"
+            ffmpeg -v error -xerror -i "res/$id/clip.mp4" -f null -
+            (cd "res/$id" && sha256sum clip.mp4 poster.webp > SHA256SUMS)
+            rm -rf "res/$id/frames"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tp468-results
+          path: res
+          retention-days: 30
