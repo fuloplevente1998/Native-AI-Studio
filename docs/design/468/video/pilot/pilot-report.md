@@ -20,6 +20,7 @@ MakeHuman CC0 alap (commit `a8bc2d54`) → `scripts/tp_character.py` (riggelt k�
 
 **Mért erőforrás (B1):** Cycles CPU 48 minta + OIDN: 1647 s / 108 kocka = 15,3 s/kocka; driver (12 minta) 601 s. Csúcs-RAM ~95 MB/folyamat. Kísérletek: 4 (3 geometriai/biomechanikai javítókör, ebből egy render 10/108-nál leállítva), lásd `attempts.tsv`.
 **140-es nyers rendersáv (csak mért adat):** ~108 kocka/klip esetén ~15 100 kocka ≈ 64 óra CPU ezen a 4 vCPU-s gépen (párhuzamosítható; GPU-s gépen nem mértük). A művészi/beállítási munka nem lineáris: a T-rúd egyszeri alapozást (karakter, rig, QA) is tartalmazott; a családsablonokra épülő további ID-k egységideje a 2–8. pilotból mérendő.
+**GitHub Actions render (mért, run 46648389297):** 24 minta, 6 párhuzamos darab (ubuntu-latest, 4 vCPU): faliidő 6 perc/klip (render 2,4–4,6 perc/darab), összesen 1163 runner-másodperc ≈ 10,8 s/kocka. Minőség a helyi 48 mintás klippel azonos (PSNR 49,3 dB). 140 klip × 6 darab, 20 párhuzamos job mellett becsülten ~2,5 óra faliidő, publikus repóban díjmentes percekkel. Indítás: `pilot/render-queue.json` módosítása ezen az ágon.
 Kimenetek: `t-bar-row/blender/{scene.blend,clip.mp4,driver.mp4,poster.webp,qa-*.json,render*.log,SHA256SUMS}`.
 
 ## Mi nem igazolt (nem PASS)
