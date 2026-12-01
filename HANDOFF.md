@@ -4,6 +4,11 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## #468 videós forráskutatás és motion capture
+
+- A [forrásjegyzék](docs/design/468/video/motion-capture-sources.tsv) mind a 140 gyári ID-hoz rögzíti a meglévő referenciát és a capture útvonalát. 73 ID-hoz talált videójelölteket. A [gyártási terv](docs/design/468/video/MOTION_CAPTURE_PLAN.md) a meglévő képek karakterét és a #481 rigjét kapcsolja össze.
+- Első összevetés: bicepszezés és V-fogantyús landmine T-rúd. A T-rúd pontos felvételéhez saját klip vagy alkotói engedély kell. A #468 és a #481 továbbra is nyitott.
+
 ## Páros build – 1.5.12 / 2830 (2026-12-01)
 
 - Felhasználói jóváhagyással a telefon és Wear külső verziója 1.5.12, a belső kód 283000 és 283002. Alap: a #483-at tartalmazó main `9b93e630`.
