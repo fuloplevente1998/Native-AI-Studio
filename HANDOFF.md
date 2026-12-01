@@ -6,7 +6,7 @@ Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE
 
 ## #468 – saját kulcspózos rudas videók
 
-- A `handkey/codex-barbell` ág a kétkezes bicepszhajlítást és a szűk fogású fekvenyomást tartalmazza. A [pilot dokumentációja](docs/design/468/video/handkey-codex-barbell/README.md) rögzíti a saját kulcspózokat, az ellenőrzést és Claude 20, helyi ágon foglalt gyakorlatát. A #485 a korábbi videóalapú próbák ága.
+- A `handkey/codex-barbell` ág a kétkezes bicepszhajlítást és a szűk fogású fekvenyomást tartalmazza. A [pilot dokumentációja](docs/design/468/video/handkey-codex-barbell/README.md) rögzíti a saját kulcspózokat, az ellenőrzést és Claude 20, helyi ágon foglalt gyakorlatát. A jelenlegi sorozat közös stilizált karakterrel készül. A fotószerű illesztést későbbre halasztottuk. A #485 a korábbi videóalapú próbák ága.
 
 ## GitHub Releases – páros build
 

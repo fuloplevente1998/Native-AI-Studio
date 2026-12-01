@@ -7,7 +7,7 @@ A [#468 gyakorlatvideók](https://github.com/fuloplevente1998/Native-AI-Studio/i
 | [Bicepszhajlítás kétkezes rúddal](../../stills/barbell-curl.webp) | [MP4](barbell-curl.mp4) | A két fogás távolsága állandó. A rúd a comb és a törzs előtt marad a mért középső szakaszon. [96 képkocka](barbell-curl-qa.json) |
 | [Szűk fogású fekvenyomás](../../stills/close-grip-bench.webp) | [MP4](close-grip-bench.mp4) | A rig fogásszélessége 430 mm. A szűkebb fogásnál a könyök a törzshöz közelebb halad. Ellenőrizve a két fogáspont, a talp, a pad, a mellkas és a biztonsági karok helyzete. [96 képkocka](close-grip-bench-qa.json) |
 
-Mindkét klip 4 mp, 512 × 384, 24 fps, néma H.264. A stúdió, a ruházat és a stilizált modell közös. A fotóhoz igazított végleges arc és a szakmai elfogadás külön lépés.
+Mindkét klip 4 mp, 512 × 384, 24 fps, néma H.264. A jelenlegi sorozathoz a felhasználó a közös stilizált modellt választotta, azonos ruhával és stúdióval. A fotószerű karakter illesztését későbbre halasztjuk. A mozdulatok, fogások és eszközpályák szakmai elfogadása külön lépés.
 
 ## Újrafuttatás
 
