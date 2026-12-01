@@ -2,6 +2,8 @@
 
 A [#468 gyakorlatvideók](https://github.com/fuloplevente1998/Native-AI-Studio/issues/468) és a [#481 T-rudas pilot](https://github.com/fuloplevente1998/Native-AI-Studio/pull/481) közös gyártási terve. Alap: a `2f6ba7fb` main 140 gyári exercise ID-ja, a [140 állókép](../manifest.json), a [meglévő gyakorlatonkénti terv](exercise-video-plan.tsv) és a #481 `9efdc7ae6` pilotja. Felmérés: 2026-12-01.
 
+Az első videóalapú bicepszezés-jelölt, a mért mozgás és a futtatás leírása a [pilot mappában](mocap/README.md) érhető el.
+
 ## Videóforrások
 
 A [forrásjegyzék](motion-capture-sources.tsv) mind a 140 azonosítót lefedi. Minden gyakorlatnál megvan a jelenlegi hivatkozás, a pontos változat, a kamera, a kritikus kontaktus és a tervezett capture út. Több jelölt esetén egy azonosító több sorban szerepel. A jelenlegi referenciákból 135 YouTube-link és 5 Muscle & Strength útmutatóoldal. Ezek a meglévő katalógusból jönnek. A lejátszás, a teljes gyakorlatváltozat és a feldolgozási jog egyedi ellenőrzésre vár.
