@@ -231,6 +231,9 @@ A főagent rögzíti a ténylegesen igazolható modellkiosztást (nem feltétele
   vagy csak engedélyezett és ténylegesen támogatott feltöltést. Régi fájlok megőrzése.
 - Play változásnapló: négy nyelv Play-címkékkel `<hu-HU>` `<de-DE>` `<en-US>` `<ro>`,
   nyelvenként ≤500 karakter, külön telefon és óra, az utolsó tényleges Play kiadás óta összes újítás.
+- Páros verzióemelésnél a Play-szöveget is add hozzá a `docs/play-release-notes/<versionName>.md`
+  fájlban, a [minta](PLAY_LISTING.md#github-releases--páros-build) szerint. Az ellenőrzött négyfájlos
+  csomagot a GitHub Release workflow teszi elérhetővé. Az átadóban a GitHub Release linkje elegendő.
 - PR-átadó: issue, ág, SHA, változás és indok, érintett fájlok, releváns regresszió,
   ellenőrzés előtte/utána (ha tényleges), első review-pont és nyitott kockázat.
   Végső jelentés: Módosítva / Teszt / GitHub / Következő lépés, tényleges modellkiosztás,

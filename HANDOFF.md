@@ -4,6 +4,11 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## GitHub Releases – páros build
+
+- A `ci/github-signed-releases` ág a sikeres main aláírási futás négy ellenőrzött fájlját publikálja. A kiadási leírás két platform és négy nyelv szerint készül a [Play-mintából](docs/PLAY_LISTING.md#github-releases--páros-build).
+- Az első csomag az 1.5.12 / 2830 meglévő, sikeres [46667433256-os buildje](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46667433256). A publikáló workflow a futás azonosítójával indítható.
+
 ## Páros build – 1.5.12 / 2830 (2026-12-01)
 
 - Felhasználói jóváhagyással a telefon és Wear külső verziója 1.5.12, a belső kód 283000 és 283002. Alap: a #483-at tartalmazó main `9b93e630`.
