@@ -395,13 +395,9 @@ object HealthConnectRepository {
 
         private fun sourceLabels(p: Access, sources: Set<String>): JSONObject {
             val labels = JSONObject()
-            val pm = p.getContext().packageManager
+            val packageManager = p.getContext().packageManager
             for (pkg in sources) {
-                try {
-                    labels.put(pkg, pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString())
-                } catch (_: Exception) {
-                    labels.put(pkg, pkg)
-                }
+                labels.put(pkg, healthSourceAppLabel(packageManager, pkg))
             }
             return labels
         }
