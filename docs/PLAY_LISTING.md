@@ -132,3 +132,21 @@ A telefonos változások a Play Console 280600-as buildjéhez (1.5.0) viszonyít
 • Măsurare automată pe ceas la pornirea antrenamentului de pe telefon, cu o conexiune compatibilă și permisiunile necesare.
 </ro>
 ```
+
+## GitHub Releases – páros build
+
+A sikeres `TrainPilot persistent signed APK and AAB pairs` futás után a
+`TrainPilot GitHub Release` a két APK-t és a két AAB-t a
+[GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases)
+oldalon teszi elérhetővé. A címke a külső verziót, a közös belső buildszámot
+és a forráscommitot azonosítja. A kiadásban mind a négy fájl SHA-256 lenyomata
+és a sikeres aláírási futás linkje is szerepel.
+
+Verzióemelésnél a [play-release-notes](play-release-notes/) mappába kerüljön a
+`<versionName>.md` az [1.5.12-es minta](play-release-notes/1.5.12.md) szerint.
+A telefonos és Wear leírásban is külön `hu-HU`, `de-DE`, `en-US`, `ro` blokk
+szerepel. A határ 500 karakter blokkonként. Azonos külső verzióhoz a workflow
+ugyanezt a verzióleírást használja. Az AAB-k Play Console feltöltése külön művelet.
+
+Meglévő, még elérhető artifact pár publikálásához a GitHub Release workflow
+kézzel is indítható a sikeres aláírási futás azonosítójával.
