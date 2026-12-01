@@ -8,7 +8,19 @@ MakeHuman CC0 alap (commit `a8bc2d54`) → `scripts/tp_character.py` (riggelt k�
 
 ## T-rúd – B jelölt eredménye
 
-__RESULTS__
+| Kapu | Eredmény | Bizonyíték |
+|---|---|---|
+| Q1 Forrás/változat | UNKNOWN (edzői) | landmine, hátsó csap, mellkastámasz nélkül, rúd a lábak között, V-fogantyú; külső klip nem lejátszható; ROM 0,15 m |
+| Q2 Azonos edző | PASS (azonosság) | egy közös háló/rig; látvány stilizált (nyitott) |
+| Q3 Biomechanika | UNKNOWN (edzői), előszűrés OK | törzs 26–28° stabil, térd 29°, könyök 17°→92°, nyak 18–19° (`qa-biomech.json`) |
+| Q4 Kontaktus/pálya | **PASS** | kéz/talp célpont ≤0,1 mm, csap 0 mm, rúd/tárcsa méret 0%, egy körív, 0 áthatolás 108/108 kockán; legkisebb hézag: rúd 3,9 cm, tárcsa 3,6 cm (`qa-geometry.json`) |
+| Q5 Geometria/kép | PASS (kozmetikai nyitott) | 9 kontaktlap + teljes felbontás; lépcsős ruha-/hajhatár |
+| Q6 Idő/hurok | PASS | 4,5 s: 0,5 tartás + 1,25 húzás + 0,5 tartás + 2,0 visszaengedés + 0,25 tartás; varratmentes hurok |
+| Q7 Technika | PASS; mobil BLOCKED | H.264 High, yuv420p, 784×576, 24 fps CFR, 108 kocka, 70 802 B, nincs hang; poster 8 260 B |
+
+**Mért erőforrás (B1):** Cycles CPU 48 minta + OIDN: 1647 s / 108 kocka = 15,3 s/kocka; driver (12 minta) 601 s. Csúcs-RAM ~95 MB/folyamat. Kísérletek: 4 (3 geometriai/biomechanikai javítókör, ebből egy render 10/108-nál leállítva), lásd `attempts.tsv`.
+**140-es nyers rendersáv (csak mért adat):** ~108 kocka/klip esetén ~15 100 kocka ≈ 64 óra CPU ezen a 4 vCPU-s gépen (párhuzamosítható; GPU-s gépen nem mértük). A művészi/beállítási munka nem lineáris: a T-rúd egyszeri alapozást (karakter, rig, QA) is tartalmazott; a családsablonokra épülő további ID-k egységideje a 2–8. pilotból mérendő.
+Kimenetek: `t-bar-row/blender/{scene.blend,clip.mp4,driver.mp4,poster.webp,qa-*.json,render*.log,SHA256SUMS}`.
 
 ## Mi nem igazolt (nem PASS)
 

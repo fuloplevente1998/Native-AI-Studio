@@ -1,0 +1,17 @@
+exercise_id	method	attempted	attempt_count	first_pass	final_pass	Q1	Q2	Q3	Q4	Q5	Q6	Q7	coach_status	active_min	total_compute_min	total_cost	bytes	seconds	peak_vram_mb	blocking_reason
+t-bar-row	blender	YES	4	NO	PENDING	UNKNOWN	PASS	UNKNOWN	PASS	PASS	PASS	PASS	FÜGGŐBEN	NA	37.5	NA	70802	4.5	0	edzői és Android-elfogadás függőben
+t-bar-row	ai	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	BLOCKED: nincs GPU (Wan2.2-Animate-14B)
+seated-leg-curl	blender	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+seated-leg-curl	ai	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+bench-press	blender	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+bench-press	ai	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+arnold-press	blender	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+arnold-press	ai	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+plank	blender	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+plank	ai	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+cycling	blender	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+cycling	ai	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+face-pull	blender	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+face-pull	ai	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+one-arm-row	blender	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után
+one-arm-row	ai	NO	0	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	nem kezdett: a T-rúd döntés után

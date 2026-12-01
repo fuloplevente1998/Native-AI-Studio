@@ -22,7 +22,7 @@ PY
 ffprobe -v error -select_streams v:0 -show_frames -show_entries frame=best_effort_timestamp_time -of csv=p=0 "$D/clip.mp4" > "$D/frame-times.csv"
 python3 - "$D/frame-times.csv" <<'PY'
 import sys
-t=[float(x.strip().rstrip(',')) for x in open(sys.argv[1]) if x.strip()]
+t=[float(x.split(',')[0]) for x in open(sys.argv[1]) if x.strip()]
 d=[b-a for a,b in zip(t,t[1:])]
 bad=[x for x in d if abs(x-1/24)>0.0011]
 print('CFR', 'PASS' if not bad else 'FAIL', 'frames',len(t),'min_dt',round(min(d),5),'max_dt',round(max(d),5))

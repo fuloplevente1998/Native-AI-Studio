@@ -425,3 +425,5 @@ A `design/468-exercise-stills` ág 140 fotórealisztikus WebP-mintát ad át ké
 A [#471-es draft PR](https://github.com/fuloplevente1998/Native-AI-Studio/pull/471) hét képcseréje az ülő lábhajlításokat, az archúzásokat, a gépi csípőtávolítást, a Pendlay-evezést és a lábtolón végzett vádliemelést érinti. Az edzői jóváhagyás függőben van.
 
 A #471-es ágon a [T-rudas MP4, WebP és Blender-jelenet, valamint a videós átadó](docs/design/468/video/ATADO.md) is elérhető. A [Claude-indító](docs/design/468/video/CLAUDE-INDITAS.md) egy tömör leltárra és kézzel indítható skillre épül. Az átadás a 140 gyakorlat tervezésére és a következő próbacsomag kiválasztására vonatkozik.
+
+**#468 videós pilot (2026-12-01):** P0-01 `t-bar-row` B (Blender) jelölt kész, `docs/design/468/video/pilot/` (jelentés: `pilot-report.md`). Közös CC0 riggelt karakter (MakeHuman), régi stúdió újrahasznosítva, geometriai QA 108/108 PASS, technikai kapu PASS; edzői (ROM 0,15 m) és Android-elfogadás függőben. A (AI) út BLOCKED: nincs GPU. Nyitott döntés: ROM/tárcsa, fotószerű karakter, AI-próba GPU/API-kerettel; a 2–8. pilot-ID csak ezután.
