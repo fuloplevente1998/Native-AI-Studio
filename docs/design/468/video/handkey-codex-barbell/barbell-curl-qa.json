@@ -1,0 +1,16 @@
+{
+  "frames": 96,
+  "fps": 24,
+  "grip_width_mm": 420.393168926239,
+  "max_grip_alignment_error_mm": 0.0030713838097486713,
+  "max_grip_width_drift_mm": 0.00216066837310791,
+  "max_elbow_flexion_error_deg": 0.000646557098029632,
+  "bar_seam_error_mm": 0.004217739390736916,
+  "minimum_sampled_shaft_clearance_mm": 16.41732311248778,
+  "normalized_screen_bounds": [
+    0.200469,
+    0.059199,
+    0.757343,
+    0.917533
+  ]
+}

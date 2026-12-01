@@ -1,0 +1,19 @@
+{
+  "frames": 96,
+  "fps": 24,
+  "normalized_screen_bounds": [
+    0.227256,
+    0.136965,
+    0.815718,
+    0.92701
+  ],
+  "grip_width_mm": 430.0,
+  "bar_vertical_travel_mm": 385.7494722693693,
+  "bar_path_error_max_mm": 0.0,
+  "grip_error_max_mm": 0.013829465775990302,
+  "floor_error_max_mm": 0.0001315124364964504,
+  "pad_support_gap_max_mm": 2.9925107955932617,
+  "chest_clearance_min_mm": 4.000006675720202,
+  "safety_clearance_min_mm": 61.000002980232225,
+  "bar_seam_mm": 0.0
+}

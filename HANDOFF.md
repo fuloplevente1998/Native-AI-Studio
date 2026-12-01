@@ -4,6 +4,10 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## #468 – saját kulcspózos rudas videók
+
+- A `handkey/codex-barbell` ág a kétkezes bicepszhajlítást és a szűk fogású fekvenyomást tartalmazza. A [pilot dokumentációja](docs/design/468/video/handkey-codex-barbell/README.md) rögzíti a saját kulcspózokat, az ellenőrzést és Claude 20, helyi ágon foglalt gyakorlatát. A #485 a korábbi videóalapú próbák ága.
+
 ## GitHub Releases – páros build
 
 - A `ci/github-signed-releases` ág a sikeres main aláírási futás négy ellenőrzött fájlját publikálja. A kiadási leírás két platform és négy nyelv szerint készül a [Play-mintából](docs/PLAY_LISTING.md#github-releases--páros-build).
