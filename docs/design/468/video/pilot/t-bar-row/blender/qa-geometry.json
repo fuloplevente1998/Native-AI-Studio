@@ -1,0 +1,3505 @@
+{
+ "limits": {
+  "contact_m": 0.02,
+  "pivot_m": 0.01,
+  "rigid_rel": 0.01,
+  "floor_m": -0.01
+ },
+ "summary": {
+  "frames": 108,
+  "max_contact_m": 6.997812808532321e-06,
+  "max_hand_contact_m": 5.213277245919675e-07,
+  "max_foot_contact_m": 6.997812808532321e-06,
+  "max_pivot_drift_m": 0.0,
+  "bar_len_rel_change": 7.751793390082748e-08,
+  "plate_arc_rel_change": 1.49073251510766e-07,
+  "plate_center_x_max_abs": 0.0,
+  "min_floor_z": -6.91101831762353e-06,
+  "overlap_frames": {
+   "EQ_Bar": [],
+   "EQ_Sleeve": [],
+   "EQ_Collar": [],
+   "EQ_Plate": [],
+   "EQ_Handle": [],
+   "EQ_Grip.L": [],
+   "EQ_Grip.R": []
+  },
+  "min_clearance_m": {
+   "EQ_Bar": 0.03880373761057854,
+   "EQ_Sleeve": 0.16409985721111298,
+   "EQ_Collar": 0.156284898519516,
+   "EQ_Plate": 0.03639119863510132,
+   "EQ_Handle": 0.05563132092356682,
+   "EQ_Grip.L": 0.048455286771059036,
+   "EQ_Grip.R": 0.04845501855015755
+  },
+  "checks": {
+   "hand_contact": true,
+   "foot_contact": true,
+   "pivot_fixed": true,
+   "bar_rigid": true,
+   "plate_single_arc": true,
+   "no_floor_penetration": true,
+   "no_body_equipment_intersection": true
+  },
+  "verdict_geometry": "PASS"
+ },
+ "frames": [
+  {
+   "frame": 1,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485509514808655,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 2,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485509514808655,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 3,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485509514808655,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 4,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485509514808655,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 5,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485509514808655,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 6,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485508024692535,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 7,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485508024692535,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 8,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485508024692535,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 9,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.2248551845550537,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 10,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.2248551845550537,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 11,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.2248551845550537,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 12,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.2248551845550537,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 13,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9737058346681454e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911259025335312,
+    "EQ_Sleeve": 0.1641000360250473,
+    "EQ_Collar": 0.24560756981372833,
+    "EQ_Plate": 0.22485505044460297,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112504377961159,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 14,
+   "bar_len": 2.3199999434989067,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.467706078541159e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.0547380447387695e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.0391116589307785,
+    "EQ_Sleeve": 0.16411805152893066,
+    "EQ_Collar": 0.24562793970108032,
+    "EQ_Plate": 0.2242412120103836,
+    "EQ_Handle": 0.06525198370218277,
+    "EQ_Grip.L": 0.06101815775036812,
+    "EQ_Grip.R": 0.061018120497465134
+   }
+  },
+  {
+   "frame": 15,
+   "bar_len": 2.319999994882222,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167499903939585,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.6924465733171325e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.590617336439149e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03910912945866585,
+    "EQ_Sleeve": 0.16417011618614197,
+    "EQ_Collar": 0.24568620324134827,
+    "EQ_Plate": 0.2224557250738144,
+    "EQ_Handle": 0.0650414377450943,
+    "EQ_Grip.L": 0.06072348356246948,
+    "EQ_Grip.R": 0.06072321906685829
+   }
+  },
+  {
+   "frame": 16,
+   "bar_len": 2.319999994882222,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167499917689215,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.488272401904948e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.819467311494439e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03910429775714874,
+    "EQ_Sleeve": 0.1642548143863678,
+    "EQ_Collar": 0.2457803636789322,
+    "EQ_Plate": 0.21958205103874207,
+    "EQ_Handle": 0.06468811631202698,
+    "EQ_Grip.L": 0.06028112396597862,
+    "EQ_Grip.R": 0.06028109788894653
+   }
+  },
+  {
+   "frame": 17,
+   "bar_len": 2.3199999691905644,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999589381057,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.0745380149674383e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.68709654559452e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03909846767783165,
+    "EQ_Sleeve": 0.1643691509962082,
+    "EQ_Collar": 0.24590809643268585,
+    "EQ_Plate": 0.21570391952991486,
+    "EQ_Handle": 0.06424664705991745,
+    "EQ_Grip.L": 0.059734687209129333,
+    "EQ_Grip.R": 0.05973435938358307
+   }
+  },
+  {
+   "frame": 18,
+   "bar_len": 2.319999879269761,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.3514129182113002e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.3657139822709083e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.0390908308327198,
+    "EQ_Sleeve": 0.1645105481147766,
+    "EQ_Collar": 0.2460659146308899,
+    "EQ_Plate": 0.2109048068523407,
+    "EQ_Handle": 0.06375707685947418,
+    "EQ_Grip.L": 0.0591210313141346,
+    "EQ_Grip.R": 0.05912100523710251
+   }
+  },
+  {
+   "frame": 19,
+   "bar_len": 2.3199998278864435,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500027686254,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.7314279645418166e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.981163415870451e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03908182680606842,
+    "EQ_Sleeve": 0.16467680037021637,
+    "EQ_Collar": 0.24625164270401,
+    "EQ_Plate": 0.2052682787179947,
+    "EQ_Handle": 0.06323806941509247,
+    "EQ_Grip.L": 0.05846727266907692,
+    "EQ_Grip.R": 0.058467090129852295
+   }
+  },
+  {
+   "frame": 20,
+   "bar_len": 2.319999994882222,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000826847715,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 6.664001874625056e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.3383430878036045e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03907187655568123,
+    "EQ_Sleeve": 0.16486571729183197,
+    "EQ_Collar": 0.2464628666639328,
+    "EQ_Plate": 0.1988779753446579,
+    "EQ_Handle": 0.06270048767328262,
+    "EQ_Grip.L": 0.05778586119413376,
+    "EQ_Grip.R": 0.05778598412871361
+   }
+  },
+  {
+   "frame": 21,
+   "bar_len": 2.320000020573879,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16749989706477,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 9.541398640621973e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.3838839248572819e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03906075656414032,
+    "EQ_Sleeve": 0.16507495939731598,
+    "EQ_Collar": 0.24669651687145233,
+    "EQ_Plate": 0.19181743264198303,
+    "EQ_Handle": 0.06215599551796913,
+    "EQ_Grip.L": 0.05709965154528618,
+    "EQ_Grip.R": 0.057099584490060806
+   }
+  },
+  {
+   "frame": 22,
+   "bar_len": 2.3200000077280505,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500020811439,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.9200193199910854e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.2731557704981462e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03904847428202629,
+    "EQ_Sleeve": 0.16530175507068634,
+    "EQ_Collar": 0.246950164437294,
+    "EQ_Plate": 0.1841701865196228,
+    "EQ_Handle": 0.06161338463425636,
+    "EQ_Grip.L": 0.05641978979110718,
+    "EQ_Grip.R": 0.05641980841755867
+   }
+  },
+  {
+   "frame": 23,
+   "bar_len": 2.3199999049614197,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500020811439,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.5463115409962923e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 4.3800289799866286e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.039035387337207794,
+    "EQ_Sleeve": 0.1655438095331192,
+    "EQ_Collar": 0.2472205013036728,
+    "EQ_Plate": 0.17602013051509857,
+    "EQ_Handle": 0.06107839196920395,
+    "EQ_Grip.L": 0.055754125118255615,
+    "EQ_Grip.R": 0.05575449764728546
+   }
+  },
+  {
+   "frame": 24,
+   "bar_len": 2.320000020573879,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16749999331218,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.3276357876976293e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.9097336557472194e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03902174159884453,
+    "EQ_Sleeve": 0.16579917073249817,
+    "EQ_Collar": 0.24748709797859192,
+    "EQ_Plate": 0.16745057702064514,
+    "EQ_Handle": 0.06055716797709465,
+    "EQ_Grip.L": 0.055109940469264984,
+    "EQ_Grip.R": 0.05511019006371498
+   }
+  },
+  {
+   "frame": 25,
+   "bar_len": 2.3200000077280505,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999108144,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.5269146510898468e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 4.2173182064547854e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.039007216691970825,
+    "EQ_Sleeve": 0.16606484353542328,
+    "EQ_Collar": 0.24776123464107513,
+    "EQ_Plate": 0.15854541957378387,
+    "EQ_Handle": 0.06005215644836426,
+    "EQ_Grip.L": 0.05448901280760765,
+    "EQ_Grip.R": 0.05448847636580467
+   }
+  },
+  {
+   "frame": 26,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000483106985,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.9556887072930765e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.0719530773294425e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03899245709180832,
+    "EQ_Sleeve": 0.16633842885494232,
+    "EQ_Collar": 0.2480437159538269,
+    "EQ_Plate": 0.1493884027004242,
+    "EQ_Handle": 0.0595613457262516,
+    "EQ_Grip.L": 0.05388261377811432,
+    "EQ_Grip.R": 0.053882502019405365
+   }
+  },
+  {
+   "frame": 27,
+   "bar_len": 2.319999879269761,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500020811439,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.1912814929861936e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.1086591032273927e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03897712379693985,
+    "EQ_Sleeve": 0.16661785542964935,
+    "EQ_Collar": 0.2483328878879547,
+    "EQ_Plate": 0.14006313681602478,
+    "EQ_Handle": 0.059094686061143875,
+    "EQ_Grip.L": 0.05330836772918701,
+    "EQ_Grip.R": 0.053308043628931046
+   }
+  },
+  {
+   "frame": 28,
+   "bar_len": 2.319999840732273,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999795625505,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.2013700229374393e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.422298223824629e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03896171227097511,
+    "EQ_Sleeve": 0.16690054535865784,
+    "EQ_Collar": 0.24862514436244965,
+    "EQ_Plate": 0.13065341114997864,
+    "EQ_Handle": 0.05865553021430969,
+    "EQ_Grip.L": 0.052768442779779434,
+    "EQ_Grip.R": 0.052768390625715256
+   }
+  },
+  {
+   "frame": 29,
+   "bar_len": 2.319999815040614,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500020811439,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.538829710196828e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.4131141216608354e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038946304470300674,
+    "EQ_Sleeve": 0.16704516112804413,
+    "EQ_Collar": 0.24061919748783112,
+    "EQ_Plate": 0.12124312669038773,
+    "EQ_Handle": 0.05823922157287598,
+    "EQ_Grip.L": 0.05225370079278946,
+    "EQ_Grip.R": 0.05225362628698349
+   }
+  },
+  {
+   "frame": 30,
+   "bar_len": 2.319999815040614,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675001170588444,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.5503653918716917e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.744136200952474e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03893082216382027,
+    "EQ_Sleeve": 0.16706129908561707,
+    "EQ_Collar": 0.23136639595031738,
+    "EQ_Plate": 0.11191609501838684,
+    "EQ_Handle": 0.057852230966091156,
+    "EQ_Grip.L": 0.051773589104413986,
+    "EQ_Grip.R": 0.0517735630273819
+   }
+  },
+  {
+   "frame": 31,
+   "bar_len": 2.3199999049614197,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999658129206,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.422298223824629e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 8.429369702178807e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03891587257385254,
+    "EQ_Sleeve": 0.16707764565944672,
+    "EQ_Collar": 0.22227486968040466,
+    "EQ_Plate": 0.10275601595640182,
+    "EQ_Handle": 0.057497818022966385,
+    "EQ_Grip.L": 0.05133255943655968,
+    "EQ_Grip.R": 0.05133228003978729
+   }
+  },
+  {
+   "frame": 32,
+   "bar_len": 2.319999930653078,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500020811439,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.3348812510944096e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.2114548205816492e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03890083730220795,
+    "EQ_Sleeve": 0.16709424555301666,
+    "EQ_Collar": 0.2134282886981964,
+    "EQ_Plate": 0.09384697675704956,
+    "EQ_Handle": 0.057176750153303146,
+    "EQ_Grip.L": 0.05093048885464668,
+    "EQ_Grip.R": 0.0509304478764534
+   }
+  },
+  {
+   "frame": 33,
+   "bar_len": 2.3199999434989067,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 4.293629388279888e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.3075715880680267e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038886524736881256,
+    "EQ_Sleeve": 0.16711030900478363,
+    "EQ_Collar": 0.2049102932214737,
+    "EQ_Plate": 0.08527261763811111,
+    "EQ_Handle": 0.05688968673348427,
+    "EQ_Grip.L": 0.050568532198667526,
+    "EQ_Grip.R": 0.05056818947196007
+   }
+  },
+  {
+   "frame": 34,
+   "bar_len": 2.3200000719571925,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000483106985,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.3075715880680267e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.1372817696983924e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03887283429503441,
+    "EQ_Sleeve": 0.16712644696235657,
+    "EQ_Collar": 0.19680482149124146,
+    "EQ_Plate": 0.07711683958768845,
+    "EQ_Handle": 0.05663324147462845,
+    "EQ_Grip.L": 0.05019416660070419,
+    "EQ_Grip.R": 0.05019403249025345
+   }
+  },
+  {
+   "frame": 35,
+   "bar_len": 2.319999815040614,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675001170588444,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.573418027038953e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.4901161193847656e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03886003792285919,
+    "EQ_Sleeve": 0.1671420931816101,
+    "EQ_Collar": 0.18919594585895538,
+    "EQ_Plate": 0.06946367770433426,
+    "EQ_Handle": 0.05640779435634613,
+    "EQ_Grip.L": 0.0498201884329319,
+    "EQ_Grip.R": 0.04981984943151474
+   }
+  },
+  {
+   "frame": 36,
+   "bar_len": 2.320000020573879,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500020811439,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 5.213277245919675e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.8980710510696465e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038847751915454865,
+    "EQ_Sleeve": 0.16715691983699799,
+    "EQ_Collar": 0.18216776847839355,
+    "EQ_Plate": 0.06239694729447365,
+    "EQ_Handle": 0.056214965879917145,
+    "EQ_Grip.L": 0.049493931233882904,
+    "EQ_Grip.R": 0.04949403181672096
+   }
+  },
+  {
+   "frame": 37,
+   "bar_len": 2.3199999691905644,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999520632903,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.838648718484203e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.228781230931777e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03883714601397514,
+    "EQ_Sleeve": 0.16717034578323364,
+    "EQ_Collar": 0.17580412328243256,
+    "EQ_Plate": 0.05600031092762947,
+    "EQ_Handle": 0.05605268478393555,
+    "EQ_Grip.L": 0.04921475052833557,
+    "EQ_Grip.R": 0.04921474680304527
+   }
+  },
+  {
+   "frame": 38,
+   "bar_len": 2.3199997508114647,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 8.462232866585662e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.884864366154897e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.0388275645673275,
+    "EQ_Sleeve": 0.16718252003192902,
+    "EQ_Collar": 0.1701892912387848,
+    "EQ_Plate": 0.05035786330699921,
+    "EQ_Handle": 0.05591966211795807,
+    "EQ_Grip.L": 0.048981163650751114,
+    "EQ_Grip.R": 0.048981089144945145
+   }
+  },
+  {
+   "frame": 39,
+   "bar_len": 2.319999763657295,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.9443017766922547e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.341104507446289e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03881930932402611,
+    "EQ_Sleeve": 0.16719311475753784,
+    "EQ_Collar": 0.16540710628032684,
+    "EQ_Plate": 0.04555331915616989,
+    "EQ_Handle": 0.055813755840063095,
+    "EQ_Grip.L": 0.04879172518849373,
+    "EQ_Grip.R": 0.0487917959690094
+   }
+  },
+  {
+   "frame": 40,
+   "bar_len": 2.3200000719571925,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500062060328,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.0047462056687042e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.2236140449023154e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03881295770406723,
+    "EQ_Sleeve": 0.16720181703567505,
+    "EQ_Collar": 0.16154177486896515,
+    "EQ_Plate": 0.04167063161730766,
+    "EQ_Handle": 0.05573352053761482,
+    "EQ_Grip.L": 0.0486452579498291,
+    "EQ_Grip.R": 0.04864533618092537
+   }
+  },
+  {
+   "frame": 41,
+   "bar_len": 2.3199999691905644,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000483106985,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.4027400458748785e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.8189185285171422e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880777582526207,
+    "EQ_Sleeve": 0.16720809042453766,
+    "EQ_Collar": 0.1586771160364151,
+    "EQ_Plate": 0.03879351168870926,
+    "EQ_Handle": 0.05567658692598343,
+    "EQ_Grip.L": 0.048540376126766205,
+    "EQ_Grip.R": 0.048540063202381134
+   }
+  },
+  {
+   "frame": 42,
+   "bar_len": 2.3199999820363932,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500062060328,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.6010283153040923e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.1151007970493857e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038804780691862106,
+    "EQ_Sleeve": 0.167212575674057,
+    "EQ_Collar": 0.15689672529697418,
+    "EQ_Plate": 0.037005532532930374,
+    "EQ_Handle": 0.055642712861299515,
+    "EQ_Grip.L": 0.048476673662662506,
+    "EQ_Grip.R": 0.048476692289114
+   }
+  },
+  {
+   "frame": 43,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 44,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 45,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 46,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 47,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 48,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 49,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 50,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 51,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 52,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 53,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 54,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880373761057854,
+    "EQ_Sleeve": 0.16721372306346893,
+    "EQ_Collar": 0.156284898519516,
+    "EQ_Plate": 0.03639119863510132,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.048455286771059036,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 55,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.112345721454236e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038803987205028534,
+    "EQ_Sleeve": 0.16721375286579132,
+    "EQ_Collar": 0.15628503262996674,
+    "EQ_Plate": 0.03639133274555206,
+    "EQ_Handle": 0.05563132092356682,
+    "EQ_Grip.L": 0.04845532029867172,
+    "EQ_Grip.R": 0.04845501855015755
+   }
+  },
+  {
+   "frame": 56,
+   "bar_len": 2.319999866423932,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.5463115409962923e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.802055034406159e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038804225623607635,
+    "EQ_Sleeve": 0.16721315681934357,
+    "EQ_Collar": 0.1565260887145996,
+    "EQ_Plate": 0.03663332760334015,
+    "EQ_Handle": 0.05563554912805557,
+    "EQ_Grip.L": 0.04846378043293953,
+    "EQ_Grip.R": 0.04846334457397461
+   }
+  },
+  {
+   "frame": 57,
+   "bar_len": 2.3199999691905644,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999658129206,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.0848209096909341e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.4975481660844222e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038805484771728516,
+    "EQ_Sleeve": 0.167211651802063,
+    "EQ_Collar": 0.1572357565164566,
+    "EQ_Plate": 0.0373460054397583,
+    "EQ_Handle": 0.05564913898706436,
+    "EQ_Grip.L": 0.04848875477910042,
+    "EQ_Grip.R": 0.04848859831690788
+   }
+  },
+  {
+   "frame": 58,
+   "bar_len": 2.3199999563447355,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999658129206,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 4.807789863616728e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.4466410755327046e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03880752995610237,
+    "EQ_Sleeve": 0.1672091782093048,
+    "EQ_Collar": 0.15839356184005737,
+    "EQ_Plate": 0.03850862383842468,
+    "EQ_Handle": 0.055671121925115585,
+    "EQ_Grip.L": 0.048530228435993195,
+    "EQ_Grip.R": 0.04852985218167305
+   }
+  },
+  {
+   "frame": 59,
+   "bar_len": 2.319999815040614,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16749992456403,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.105203208949373e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.9371509552001953e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038810014724731445,
+    "EQ_Sleeve": 0.16720549762248993,
+    "EQ_Collar": 0.15997909009456635,
+    "EQ_Plate": 0.04010111466050148,
+    "EQ_Handle": 0.055702220648527145,
+    "EQ_Grip.L": 0.04858749359846115,
+    "EQ_Grip.R": 0.04858764633536339
+   }
+  },
+  {
+   "frame": 60,
+   "bar_len": 2.319999840732273,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500062060328,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.5359765386647212e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.84393648564701e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03881366550922394,
+    "EQ_Sleeve": 0.16720068454742432,
+    "EQ_Collar": 0.1619720458984375,
+    "EQ_Plate": 0.04210280254483223,
+    "EQ_Handle": 0.05574185401201248,
+    "EQ_Grip.L": 0.04866134747862816,
+    "EQ_Grip.R": 0.048660892993211746
+   }
+  },
+  {
+   "frame": 61,
+   "bar_len": 2.3199997893489543,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16749999331218,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.6049041769309353e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.3348812510944096e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03881767764687538,
+    "EQ_Sleeve": 0.16719543933868408,
+    "EQ_Collar": 0.16435173153877258,
+    "EQ_Plate": 0.044493112713098526,
+    "EQ_Handle": 0.05579143390059471,
+    "EQ_Grip.L": 0.048751287162303925,
+    "EQ_Grip.R": 0.048751212656497955
+   }
+  },
+  {
+   "frame": 62,
+   "bar_len": 2.3199998921155904,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500062060328,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 6.828569911354542e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.1490760299348766e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03882234916090965,
+    "EQ_Sleeve": 0.167189359664917,
+    "EQ_Collar": 0.1670975685119629,
+    "EQ_Plate": 0.04725160822272301,
+    "EQ_Handle": 0.05585042014718056,
+    "EQ_Grip.L": 0.0488576740026474,
+    "EQ_Grip.R": 0.04885784909129143
+   }
+  },
+  {
+   "frame": 63,
+   "bar_len": 2.3199997508114647,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.457562461863554e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.4901161193847656e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03882741555571556,
+    "EQ_Sleeve": 0.16718225181102753,
+    "EQ_Collar": 0.17018942534923553,
+    "EQ_Plate": 0.05035799741744995,
+    "EQ_Handle": 0.05591948330402374,
+    "EQ_Grip.L": 0.0489811971783638,
+    "EQ_Grip.R": 0.04898093268275261
+   }
+  },
+  {
+   "frame": 64,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000483106985,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 9.424321830774485e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.2128666487410446e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03883347287774086,
+    "EQ_Sleeve": 0.1671753078699112,
+    "EQ_Collar": 0.17360644042491913,
+    "EQ_Plate": 0.05379168689250946,
+    "EQ_Handle": 0.05599938705563545,
+    "EQ_Grip.L": 0.04912181198596954,
+    "EQ_Grip.R": 0.049121737480163574
+   }
+  },
+  {
+   "frame": 65,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675001170588444,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.9824705564454303e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.884864366154897e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03883994743227959,
+    "EQ_Sleeve": 0.16716723144054413,
+    "EQ_Collar": 0.17732827365398407,
+    "EQ_Plate": 0.05753221735358238,
+    "EQ_Handle": 0.05609036237001419,
+    "EQ_Grip.L": 0.04928030073642731,
+    "EQ_Grip.R": 0.04928020015358925
+   }
+  },
+  {
+   "frame": 66,
+   "bar_len": 2.319999994882222,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000895595864,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.9213254687529247e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 6.705522537231445e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038846686482429504,
+    "EQ_Sleeve": 0.16715863347053528,
+    "EQ_Collar": 0.1813344806432724,
+    "EQ_Plate": 0.06155912205576897,
+    "EQ_Handle": 0.0561927892267704,
+    "EQ_Grip.L": 0.04945651441812515,
+    "EQ_Grip.R": 0.04945636913180351
+   }
+  },
+  {
+   "frame": 67,
+   "bar_len": 2.3200000719571925,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999520632903,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.421152116249788e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.0485709734063626e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038853757083415985,
+    "EQ_Sleeve": 0.16714949905872345,
+    "EQ_Collar": 0.18560421466827393,
+    "EQ_Plate": 0.06585191190242767,
+    "EQ_Handle": 0.05630730465054512,
+    "EQ_Grip.L": 0.04965094476938248,
+    "EQ_Grip.R": 0.049651019275188446
+   }
+  },
+  {
+   "frame": 68,
+   "bar_len": 2.319999866423932,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16749999331218,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.2549548671277697e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.6863436927953305e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03886138275265694,
+    "EQ_Sleeve": 0.16713997721672058,
+    "EQ_Collar": 0.19011732935905457,
+    "EQ_Plate": 0.07039017230272293,
+    "EQ_Handle": 0.05643434077501297,
+    "EQ_Grip.L": 0.049864206463098526,
+    "EQ_Grip.R": 0.04986436292529106
+   }
+  },
+  {
+   "frame": 69,
+   "bar_len": 2.319999930653078,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16749999331218,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.7837666410609194e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 6.828569911354542e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03886958956718445,
+    "EQ_Sleeve": 0.16713061928749084,
+    "EQ_Collar": 0.19485296308994293,
+    "EQ_Plate": 0.07515335828065872,
+    "EQ_Handle": 0.056573811918497086,
+    "EQ_Grip.L": 0.05009603500366211,
+    "EQ_Grip.R": 0.050096020102500916
+   }
+  },
+  {
+   "frame": 70,
+   "bar_len": 2.3199999691905644,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675001308084734,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.2519031826846593e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9950963321688443e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038878120481967926,
+    "EQ_Sleeve": 0.16712050139904022,
+    "EQ_Collar": 0.1997908502817154,
+    "EQ_Plate": 0.08012111485004425,
+    "EQ_Handle": 0.05672612413764,
+    "EQ_Grip.L": 0.05034709721803665,
+    "EQ_Grip.R": 0.05034670606255531
+   }
+  },
+  {
+   "frame": 71,
+   "bar_len": 2.3199999691905644,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.739355553676002e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.914088812271525e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03888668492436409,
+    "EQ_Sleeve": 0.16711053252220154,
+    "EQ_Collar": 0.2049102932214737,
+    "EQ_Plate": 0.08527275174856186,
+    "EQ_Handle": 0.05688943713903427,
+    "EQ_Grip.L": 0.050568338483572006,
+    "EQ_Grip.R": 0.05056804046034813
+   }
+  },
+  {
+   "frame": 72,
+   "bar_len": 2.3200000077280505,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000895595864,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.1086591032273927e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.7133502347401117e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03889536112546921,
+    "EQ_Sleeve": 0.1671002209186554,
+    "EQ_Collar": 0.21019113063812256,
+    "EQ_Plate": 0.09058808535337448,
+    "EQ_Handle": 0.05706535279750824,
+    "EQ_Grip.L": 0.050790030509233475,
+    "EQ_Grip.R": 0.05079032853245735
+   }
+  },
+  {
+   "frame": 73,
+   "bar_len": 2.3199998535781026,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.025522903240763e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.739355553676002e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03890456631779671,
+    "EQ_Sleeve": 0.16709010303020477,
+    "EQ_Collar": 0.215612530708313,
+    "EQ_Plate": 0.09604630619287491,
+    "EQ_Handle": 0.057254090905189514,
+    "EQ_Grip.L": 0.051027413457632065,
+    "EQ_Grip.R": 0.051027148962020874
+   }
+  },
+  {
+   "frame": 74,
+   "bar_len": 2.3199998535781026,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500020811439,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.8115454709698567e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.8672637648722316e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03891364485025406,
+    "EQ_Sleeve": 0.1670798510313034,
+    "EQ_Collar": 0.2211540788412094,
+    "EQ_Plate": 0.10162710398435593,
+    "EQ_Handle": 0.05745602026581764,
+    "EQ_Grip.L": 0.05127997696399689,
+    "EQ_Grip.R": 0.05128003656864166
+   }
+  },
+  {
+   "frame": 75,
+   "bar_len": 2.319999994882222,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500075809957,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.0563021062879134e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.025522903240763e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038923248648643494,
+    "EQ_Sleeve": 0.16706959903240204,
+    "EQ_Collar": 0.22679530084133148,
+    "EQ_Plate": 0.10730994492769241,
+    "EQ_Handle": 0.05767098814249039,
+    "EQ_Grip.L": 0.05154809728264809,
+    "EQ_Grip.R": 0.05154824256896973
+   }
+  },
+  {
+   "frame": 76,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674998833151395,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.3000462413479583e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.725290298461914e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03893278166651726,
+    "EQ_Sleeve": 0.16705913841724396,
+    "EQ_Collar": 0.2325160801410675,
+    "EQ_Plate": 0.11307463049888611,
+    "EQ_Handle": 0.05789869278669357,
+    "EQ_Grip.L": 0.05183156207203865,
+    "EQ_Grip.R": 0.051831360906362534
+   }
+  },
+  {
+   "frame": 77,
+   "bar_len": 2.320000020573879,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.2098083538618706e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.4919776018337002e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03894253820180893,
+    "EQ_Sleeve": 0.16704918444156647,
+    "EQ_Collar": 0.23829567432403564,
+    "EQ_Plate": 0.11890053749084473,
+    "EQ_Handle": 0.05813925713300705,
+    "EQ_Grip.L": 0.05213017016649246,
+    "EQ_Grip.R": 0.05212985724210739
+   }
+  },
+  {
+   "frame": 78,
+   "bar_len": 2.3199999820363932,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500185806988,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.9097336557472194e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.3701747835556963e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03895222023129463,
+    "EQ_Sleeve": 0.1670394390821457,
+    "EQ_Collar": 0.2441137731075287,
+    "EQ_Plate": 0.1247669905424118,
+    "EQ_Handle": 0.0583922453224659,
+    "EQ_Grip.L": 0.05244310945272446,
+    "EQ_Grip.R": 0.05244314670562744
+   }
+  },
+  {
+   "frame": 79,
+   "bar_len": 2.319999840732273,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999795625505,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 8.971687092477304e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.2731557704981462e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03896171972155571,
+    "EQ_Sleeve": 0.166900634765625,
+    "EQ_Collar": 0.248625248670578,
+    "EQ_Plate": 0.13065357506275177,
+    "EQ_Handle": 0.058655425906181335,
+    "EQ_Grip.L": 0.052768345922231674,
+    "EQ_Grip.R": 0.05276840925216675
+   }
+  },
+  {
+   "frame": 80,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675001308084734,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.838648718484203e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.2302015940987714e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.038971513509750366,
+    "EQ_Sleeve": 0.16672372817993164,
+    "EQ_Collar": 0.24844203889369965,
+    "EQ_Plate": 0.13654008507728577,
+    "EQ_Handle": 0.058926619589328766,
+    "EQ_Grip.L": 0.05310158059000969,
+    "EQ_Grip.R": 0.05310177430510521
+   }
+  },
+  {
+   "frame": 81,
+   "bar_len": 2.320000020573879,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 7.450580596923828e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.725290298461914e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03898114338517189,
+    "EQ_Sleeve": 0.1665477305650711,
+    "EQ_Collar": 0.24826009571552277,
+    "EQ_Plate": 0.1424056738615036,
+    "EQ_Handle": 0.05920897424221039,
+    "EQ_Grip.L": 0.053448695689439774,
+    "EQ_Grip.R": 0.053448643535375595
+   }
+  },
+  {
+   "frame": 82,
+   "bar_len": 2.3200000848030204,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675001308084734,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.0981025457872038e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 6.664001874625056e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03899078071117401,
+    "EQ_Sleeve": 0.16637329757213593,
+    "EQ_Collar": 0.24807991087436676,
+    "EQ_Plate": 0.14823023974895477,
+    "EQ_Handle": 0.05950181558728218,
+    "EQ_Grip.L": 0.0538090281188488,
+    "EQ_Grip.R": 0.05380907282233238
+   }
+  },
+  {
+   "frame": 83,
+   "bar_len": 2.3199999563447355,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674998420662477,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 8.560065398421926e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9802322387695312e-08,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03899983689188957,
+    "EQ_Sleeve": 0.16620072722434998,
+    "EQ_Collar": 0.2479015290737152,
+    "EQ_Plate": 0.153993159532547,
+    "EQ_Handle": 0.05980402231216431,
+    "EQ_Grip.L": 0.05418185144662857,
+    "EQ_Grip.R": 0.054181940853595734
+   }
+  },
+  {
+   "frame": 84,
+   "bar_len": 2.3199999563447355,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16749992456403,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.8907453925087333e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.2731557704981462e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03900901600718498,
+    "EQ_Sleeve": 0.16603101789951324,
+    "EQ_Collar": 0.24772629141807556,
+    "EQ_Plate": 0.1596740484237671,
+    "EQ_Handle": 0.060115303844213486,
+    "EQ_Grip.L": 0.05456684157252312,
+    "EQ_Grip.R": 0.054566606879234314
+   }
+  },
+  {
+   "frame": 85,
+   "bar_len": 2.319999930653078,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.5359765386647212e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.5262583393452264e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.039017997682094574,
+    "EQ_Sleeve": 0.165864497423172,
+    "EQ_Collar": 0.24755443632602692,
+    "EQ_Plate": 0.16525255143642426,
+    "EQ_Handle": 0.060429539531469345,
+    "EQ_Grip.L": 0.05495300143957138,
+    "EQ_Grip.R": 0.054952893406152725
+   }
+  },
+  {
+   "frame": 86,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500075809957,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 7.920075813483186e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 7.450580596923828e-09,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03902684897184372,
+    "EQ_Sleeve": 0.16570186614990234,
+    "EQ_Collar": 0.24738647043704987,
+    "EQ_Plate": 0.1707080453634262,
+    "EQ_Handle": 0.0607508160173893,
+    "EQ_Grip.L": 0.055348776280879974,
+    "EQ_Grip.R": 0.055348776280879974
+   }
+  },
+  {
+   "frame": 87,
+   "bar_len": 2.3199999434989067,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000483106985,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.9990952313898927e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 4.204795080281038e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03903556242585182,
+    "EQ_Sleeve": 0.1655435711145401,
+    "EQ_Collar": 0.24722039699554443,
+    "EQ_Plate": 0.17602016031742096,
+    "EQ_Handle": 0.06107879430055618,
+    "EQ_Grip.L": 0.0557546392083168,
+    "EQ_Grip.R": 0.055754419416189194
+   }
+  },
+  {
+   "frame": 88,
+   "bar_len": 2.320000020573879,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16749999331218,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.4248366756919634e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.4057727354849284e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03904398903250694,
+    "EQ_Sleeve": 0.165390744805336,
+    "EQ_Collar": 0.24704952538013458,
+    "EQ_Plate": 0.18116851150989532,
+    "EQ_Handle": 0.061411358416080475,
+    "EQ_Grip.L": 0.05616828799247742,
+    "EQ_Grip.R": 0.056167908012866974
+   }
+  },
+  {
+   "frame": 89,
+   "bar_len": 2.3199999563447355,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500062060328,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.384185791015625e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.5474013384101925e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.0390515960752964,
+    "EQ_Sleeve": 0.16524355113506317,
+    "EQ_Collar": 0.24688485264778137,
+    "EQ_Plate": 0.1861325353384018,
+    "EQ_Handle": 0.061748359352350235,
+    "EQ_Grip.L": 0.056588467210531235,
+    "EQ_Grip.R": 0.05658845603466034
+   }
+  },
+  {
+   "frame": 90,
+   "bar_len": 2.319999802194784,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500062060328,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 7.920075813483186e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.666641796853137e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.039059169590473175,
+    "EQ_Sleeve": 0.16510233283042908,
+    "EQ_Collar": 0.24672715365886688,
+    "EQ_Plate": 0.1908920407295227,
+    "EQ_Handle": 0.06208806112408638,
+    "EQ_Grip.L": 0.05701419711112976,
+    "EQ_Grip.R": 0.05701420083642006
+   }
+  },
+  {
+   "frame": 91,
+   "bar_len": 2.320000097648849,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999658129206,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.3572582035595738e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.862645149230957e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03906628489494324,
+    "EQ_Sleeve": 0.16496776044368744,
+    "EQ_Collar": 0.24657680094242096,
+    "EQ_Plate": 0.19542624056339264,
+    "EQ_Handle": 0.06242850050330162,
+    "EQ_Grip.L": 0.05744253844022751,
+    "EQ_Grip.R": 0.05744273588061333
+   }
+  },
+  {
+   "frame": 92,
+   "bar_len": 2.319999866423932,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.568019619526578e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.7772406998092776e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.039073262363672256,
+    "EQ_Sleeve": 0.16484077274799347,
+    "EQ_Collar": 0.24643482267856598,
+    "EQ_Plate": 0.19971519708633423,
+    "EQ_Handle": 0.06276814639568329,
+    "EQ_Grip.L": 0.05787169560790062,
+    "EQ_Grip.R": 0.0578714944422245
+   }
+  },
+  {
+   "frame": 93,
+   "bar_len": 2.3199999691905644,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.7120130796843852e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.6049041769309353e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.039079368114471436,
+    "EQ_Sleeve": 0.1647220104932785,
+    "EQ_Collar": 0.2463023066520691,
+    "EQ_Plate": 0.20373819768428802,
+    "EQ_Handle": 0.06310483068227768,
+    "EQ_Grip.L": 0.058297861367464066,
+    "EQ_Grip.R": 0.05829787254333496
+   }
+  },
+  {
+   "frame": 94,
+   "bar_len": 2.3199998921155904,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000139366247,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 4.0011768287711e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.7120130796843852e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03908560797572136,
+    "EQ_Sleeve": 0.16461150348186493,
+    "EQ_Collar": 0.2461787760257721,
+    "EQ_Plate": 0.207474946975708,
+    "EQ_Handle": 0.06343543529510498,
+    "EQ_Grip.L": 0.05871642380952835,
+    "EQ_Grip.R": 0.058715950697660446
+   }
+  },
+  {
+   "frame": 95,
+   "bar_len": 2.319999879269761,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500034561069,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 8.72068100476237e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.2489448945403256e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03909099102020264,
+    "EQ_Sleeve": 0.1645106077194214,
+    "EQ_Collar": 0.24606604874134064,
+    "EQ_Plate": 0.21090486645698547,
+    "EQ_Handle": 0.06375717371702194,
+    "EQ_Grip.L": 0.05912122502923012,
+    "EQ_Grip.R": 0.059121064841747284
+   }
+  },
+  {
+   "frame": 96,
+   "bar_len": 2.319999815040614,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675001033092154,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.375038997204937e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.573418027038953e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.0390954464673996,
+    "EQ_Sleeve": 0.1644192636013031,
+    "EQ_Collar": 0.24596406519412994,
+    "EQ_Plate": 0.21400772035121918,
+    "EQ_Handle": 0.06406848132610321,
+    "EQ_Grip.L": 0.05951269716024399,
+    "EQ_Grip.R": 0.05951271578669548
+   }
+  },
+  {
+   "frame": 97,
+   "bar_len": 2.3200000334197073,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1675000689351425,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.497889789080651e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.812804499357408e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03910022974014282,
+    "EQ_Sleeve": 0.16433773934841156,
+    "EQ_Collar": 0.24587300419807434,
+    "EQ_Plate": 0.21676310896873474,
+    "EQ_Handle": 0.06436228007078171,
+    "EQ_Grip.L": 0.05987812578678131,
+    "EQ_Grip.R": 0.05987796187400818
+   }
+  },
+  {
+   "frame": 98,
+   "bar_len": 2.319999802194784,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.1674999383136604,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 3.217581343902526e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.301187962038292e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.039103712886571884,
+    "EQ_Sleeve": 0.16426780819892883,
+    "EQ_Collar": 0.2457948923110962,
+    "EQ_Plate": 0.2191506028175354,
+    "EQ_Handle": 0.0646367222070694,
+    "EQ_Grip.L": 0.06021789833903313,
+    "EQ_Grip.R": 0.06021799147129059
+   }
+  },
+  {
+   "frame": 99,
+   "bar_len": 2.3199998535781026,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500062060328,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 8.560065398421926e-08,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.9200193199910854e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03910695016384125,
+    "EQ_Sleeve": 0.16420872509479523,
+    "EQ_Collar": 0.24572905898094177,
+    "EQ_Plate": 0.22114978730678558,
+    "EQ_Handle": 0.06488152593374252,
+    "EQ_Grip.L": 0.060516566038131714,
+    "EQ_Grip.R": 0.060516223311424255
+   }
+  },
+  {
+   "frame": 100,
+   "bar_len": 2.3200000077280505,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500062060328,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.4919776018337002e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 2.457562461863554e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.039109427481889725,
+    "EQ_Sleeve": 0.16416200995445251,
+    "EQ_Collar": 0.24567687511444092,
+    "EQ_Plate": 0.22274011373519897,
+    "EQ_Handle": 0.06507433205842972,
+    "EQ_Grip.L": 0.06076981872320175,
+    "EQ_Grip.R": 0.060770150274038315
+   }
+  },
+  {
+   "frame": 101,
+   "bar_len": 2.3199999820363932,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500158307731,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.9097336557472194e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.6049041769309353e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911115601658821,
+    "EQ_Sleeve": 0.16412779688835144,
+    "EQ_Collar": 0.24563859403133392,
+    "EQ_Plate": 0.22390151023864746,
+    "EQ_Handle": 0.06521080434322357,
+    "EQ_Grip.L": 0.06096072867512703,
+    "EQ_Grip.R": 0.060960803180933
+   }
+  },
+  {
+   "frame": 102,
+   "bar_len": 2.3199998921155904,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.16750000706181,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 2.497889789080651e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 1.3328003749250113e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911237046122551,
+    "EQ_Sleeve": 0.16410700976848602,
+    "EQ_Collar": 0.24561548233032227,
+    "EQ_Plate": 0.2246132493019104,
+    "EQ_Handle": 0.06529860198497772,
+    "EQ_Grip.L": 0.06108275055885315,
+    "EQ_Grip.R": 0.06108275428414345
+   }
+  },
+  {
+   "frame": 103,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.4600096599955427e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911255672574043,
+    "EQ_Sleeve": 0.16409985721111298,
+    "EQ_Collar": 0.24560734629631042,
+    "EQ_Plate": 0.22485515475273132,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112516671419144,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 104,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.4600096599955427e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911255672574043,
+    "EQ_Sleeve": 0.16409985721111298,
+    "EQ_Collar": 0.24560734629631042,
+    "EQ_Plate": 0.22485515475273132,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112516671419144,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 105,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.4600096599955427e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911255672574043,
+    "EQ_Sleeve": 0.16409985721111298,
+    "EQ_Collar": 0.24560734629631042,
+    "EQ_Plate": 0.22485515475273132,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112516671419144,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 106,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.4600096599955427e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911255672574043,
+    "EQ_Sleeve": 0.16409985721111298,
+    "EQ_Collar": 0.24560734629631042,
+    "EQ_Plate": 0.22485515475273132,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112516671419144,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 107,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.4600096599955427e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911255672574043,
+    "EQ_Sleeve": 0.16409985721111298,
+    "EQ_Collar": 0.24560734629631042,
+    "EQ_Plate": 0.22485515475273132,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112516671419144,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  },
+  {
+   "frame": 108,
+   "bar_len": 2.3199999178072486,
+   "pivot_drift_m": 0.0,
+   "plate_radius_from_pivot": 2.167500165182545,
+   "plate_center_x": 0.0,
+   "floor_min_z": -6.91101831762353e-06,
+   "contacts_m": {
+    "hand.L": 1.4600096599955427e-07,
+    "foot.L": 6.997812808532321e-06,
+    "hand.R": 3.796142102139293e-07,
+    "foot.R": 6.664376714188438e-06
+   },
+   "overlap_tris": {
+    "EQ_Bar": 0,
+    "EQ_Sleeve": 0,
+    "EQ_Collar": 0,
+    "EQ_Plate": 0,
+    "EQ_Handle": 0,
+    "EQ_Grip.L": 0,
+    "EQ_Grip.R": 0
+   },
+   "min_dist_m": {
+    "EQ_Bar": 0.03911255672574043,
+    "EQ_Sleeve": 0.16409985721111298,
+    "EQ_Collar": 0.24560734629631042,
+    "EQ_Plate": 0.22485515475273132,
+    "EQ_Handle": 0.06532896310091019,
+    "EQ_Grip.L": 0.06112516671419144,
+    "EQ_Grip.R": 0.06112481281161308
+   }
+  }
+ ]
+}

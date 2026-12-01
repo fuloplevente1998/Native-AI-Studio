@@ -273,3 +273,15 @@ docs/design/468/video/
 - Készre jelentés feltétele: forrásleltár egyezik (140 ID, 8 audit), ténylegesen létező és dekódolható pilotkimenetek vagy pontos blokker, QA és valós mérőszámok, a teljes gyártásról szóló döntési javaslat, draft PR/worktree/HEAD és fájlhivatkozások. Frissítsd a rövid HANDOFF #468 részt a konkrét eredménnyel, a nyitott kérdésekkel, ne jelents teljes #468 kész állapotot. Ha nincs edzői/Android-jóváhagyás, `pilot technikailag elkészült, elfogadás függőben` vagy `BLOCKED`, nem végleges PASS.
 
 **STOP:** a felhasználónak küldd a 8-as pilot mért eredményét és a döntési javaslatot. A 140 teljes klip, appbeli integráció, merge, kiadás, fizetős szolgáltatás és ticket-zárás csak külön, erre vonatkozó felhasználói engedély után. Ne indítsd el előre a többi gyakorlat renderelését.
+
+## Végrehajtási korrekciók – P0-01 (2026-12-01, Claude Code)
+
+Az átadó állításait a repóval és helyi méréssel összevetve az alábbiak módosultak; a részletek a `pilot/` mappában.
+
+1. **Kiinduló HEAD:** a #471 ág friss feje `d2d2b1d8` (a `307d3fcb` után still-javítások, `VISUAL_REVIEW.md`, terv + TSV). A 140 ID és a leltárkapu változatlanul PASS.
+2. **Régi `.blend`:** nem üres, Blender 4.3.2-ben megnyílik (`pilot/t-bar-row/old-pilot-audit.md`). A 90 kocka / 24 fps / 784×576 / H.264 állapot mérve igazolt; a 37 alakkulcs a Basis + 36 „Emelés” kulcs. Az ember, a rúd, a tárcsa és a fogantyú **egy hálóban** van, ezért a régi rúd/tárcsa nem újrahasználható merev eszközként; csak a hátsó talplemez + csapágybak, a padló, a 3 fény és a világ.
+3. **Renderelő:** GPU nincs, ezért EEVEE/viewport helyett az első teszt is Cycles CPU (48 minta, adaptív + OIDN). 4 vCPU-n ~15 s/kocka 784×576-on.
+4. **A (AI) út:** `BLOCKED` – nincs GPU, a Wan2.2-Animate-14B feltételei nem teljesülnek; fizetős GPU engedély nélkül nem indult. A B-driver és a karakter master képei saját renderek, így egy későbbi engedélyezett futás bemenete jogilag tiszta.
+5. **Referencia:** a P0-01 YouTube-link oEmbed szerint nyilvános és beágyazható (szerző egyezik a `demo.credit`-tel), de lejátszani itt nem lehetett: `viewed=NO`, változat és időbélyeg nem igazolt. A változatot a katalógusjegyzet és a still (VISUAL_REVIEW #130 Pass) rögzíti.
+6. **Geometriai korlát (új mérés):** V-fogantyúval a rúd alatt a mozgástartományt a tárcsa–áll és a rúd–comb/alhas távolság korlátozza. Ütközésmentesen 15 cm kézemelés (könyök 17°→92°) érhető el 3,6 cm legkisebb hézaggal; a fogantyú a felső helyzetben ~12 cm-re marad a mellkas alsó részétől. 5 kg-os (r = 0,115 m) tárcsával ~20 cm érhető el. Edzői döntés kell (lásd `pilot/pilot-report.md`).
+7. **Karakter:** a jogtiszta, riggelt közös karakter elkészült (MakeHuman CC0, 163 csont), de stilizált. A fotószerű végleges látványhoz jogtiszta fotószerű karakter kell; ez nyitott döntés.
