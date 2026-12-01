@@ -4,6 +4,8 @@ Fotórealisztikus állóképek a gyakorlatkönyvtár vizuális és szakmai felü
 
 A [manifest.json](manifest.json) az eredeti katalógussorrendben tartalmazza a magyar nevet, az eszközt, a kép elérési útját és SHA-256 lenyomatát. A forrás a `native-catalog-main-7473.json`, a main `2d8d9153` változatában. Az eredeti videókapcsolatok a katalógus `demo` mezőjében olvashatók.
 
+A [képenkénti értékelés](VISUAL_REVIEW.md) tartalmazza a 15 képcsere eredményét és az öt további ellenőrzésre váró gyakorlatot.
+
 ## Képeredet és állapot
 
 A képek ehhez a projekthez készültek az OpenAI képgenerátorával. Az egységes edző, ruházat és stúdió alapja a TrainPilot számára generált bicepszezős stílusreferencia. A képenkénti utasítást a gyári angol név, eszköz és végrehajtási leírás adta. Négymezős munkalapokból külön WebP készült minden azonosítóhoz.
