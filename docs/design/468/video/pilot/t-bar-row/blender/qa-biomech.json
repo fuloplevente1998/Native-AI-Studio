@@ -1,0 +1,148 @@
+{
+ "phases": {
+  "start": {
+   "frame": 1,
+   "trunk_above_horizontal": 27.72,
+   "elbow_flex.L": 17.36,
+   "knee_flex.L": 29.48,
+   "hip_angle.L": 80.28,
+   "shoulder_to_trunk.L": 58.6,
+   "elbow_behind_trunk_m.L": 0.13,
+   "elbow_flex.R": 17.36,
+   "knee_flex.R": 29.47,
+   "hip_angle.R": 80.28,
+   "shoulder_to_trunk.R": 58.6,
+   "elbow_behind_trunk_m.R": 0.13,
+   "neck_head_vs_trunk": 18.16,
+   "wrist_z.L": 0.66
+  },
+  "start_hold_end": {
+   "frame": 13,
+   "trunk_above_horizontal": 27.72,
+   "elbow_flex.L": 17.36,
+   "knee_flex.L": 29.48,
+   "hip_angle.L": 80.28,
+   "shoulder_to_trunk.L": 58.6,
+   "elbow_behind_trunk_m.L": 0.13,
+   "elbow_flex.R": 17.36,
+   "knee_flex.R": 29.47,
+   "hip_angle.R": 80.28,
+   "shoulder_to_trunk.R": 58.6,
+   "elbow_behind_trunk_m.R": 0.13,
+   "neck_head_vs_trunk": 18.16,
+   "wrist_z.L": 0.66
+  },
+  "concentric_mid": {
+   "frame": 28,
+   "trunk_above_horizontal": 27.04,
+   "elbow_flex.L": 67.17,
+   "knee_flex.L": 29.48,
+   "hip_angle.L": 80.96,
+   "shoulder_to_trunk.L": 32.37,
+   "elbow_behind_trunk_m.L": 0.21,
+   "elbow_flex.R": 67.17,
+   "knee_flex.R": 29.47,
+   "hip_angle.R": 80.96,
+   "shoulder_to_trunk.R": 32.37,
+   "elbow_behind_trunk_m.R": 0.21,
+   "neck_head_vs_trunk": 18.83,
+   "wrist_z.L": 0.74
+  },
+  "peak": {
+   "frame": 43,
+   "trunk_above_horizontal": 26.39,
+   "elbow_flex.L": 91.92,
+   "knee_flex.L": 29.48,
+   "hip_angle.L": 81.6,
+   "shoulder_to_trunk.L": 19.11,
+   "elbow_behind_trunk_m.L": 0.23,
+   "elbow_flex.R": 91.92,
+   "knee_flex.R": 29.47,
+   "hip_angle.R": 81.6,
+   "shoulder_to_trunk.R": 19.11,
+   "elbow_behind_trunk_m.R": 0.23,
+   "neck_head_vs_trunk": 19.48,
+   "wrist_z.L": 0.81
+  },
+  "peak_hold_end": {
+   "frame": 55,
+   "trunk_above_horizontal": 26.39,
+   "elbow_flex.L": 91.92,
+   "knee_flex.L": 29.48,
+   "hip_angle.L": 81.6,
+   "shoulder_to_trunk.L": 19.11,
+   "elbow_behind_trunk_m.L": 0.23,
+   "elbow_flex.R": 91.92,
+   "knee_flex.R": 29.47,
+   "hip_angle.R": 81.6,
+   "shoulder_to_trunk.R": 19.11,
+   "elbow_behind_trunk_m.R": 0.23,
+   "neck_head_vs_trunk": 19.48,
+   "wrist_z.L": 0.81
+  },
+  "eccentric_mid": {
+   "frame": 79,
+   "trunk_above_horizontal": 27.04,
+   "elbow_flex.L": 67.17,
+   "knee_flex.L": 29.48,
+   "hip_angle.L": 80.96,
+   "shoulder_to_trunk.L": 32.37,
+   "elbow_behind_trunk_m.L": 0.21,
+   "elbow_flex.R": 67.17,
+   "knee_flex.R": 29.47,
+   "hip_angle.R": 80.96,
+   "shoulder_to_trunk.R": 32.37,
+   "elbow_behind_trunk_m.R": 0.21,
+   "neck_head_vs_trunk": 18.83,
+   "wrist_z.L": 0.74
+  },
+  "eccentric_end": {
+   "frame": 103,
+   "trunk_above_horizontal": 27.72,
+   "elbow_flex.L": 17.36,
+   "knee_flex.L": 29.48,
+   "hip_angle.L": 80.28,
+   "shoulder_to_trunk.L": 58.6,
+   "elbow_behind_trunk_m.L": 0.13,
+   "elbow_flex.R": 17.36,
+   "knee_flex.R": 29.47,
+   "hip_angle.R": 80.28,
+   "shoulder_to_trunk.R": 58.6,
+   "elbow_behind_trunk_m.R": 0.13,
+   "neck_head_vs_trunk": 18.16,
+   "wrist_z.L": 0.66
+  },
+  "last": {
+   "frame": 108,
+   "trunk_above_horizontal": 27.72,
+   "elbow_flex.L": 17.36,
+   "knee_flex.L": 29.48,
+   "hip_angle.L": 80.28,
+   "shoulder_to_trunk.L": 58.6,
+   "elbow_behind_trunk_m.L": 0.13,
+   "elbow_flex.R": 17.36,
+   "knee_flex.R": 29.47,
+   "hip_angle.R": 80.28,
+   "shoulder_to_trunk.R": 58.6,
+   "elbow_behind_trunk_m.R": 0.13,
+   "neck_head_vs_trunk": 18.16,
+   "wrist_z.L": 0.66
+  }
+ },
+ "summary": {
+  "hand_rise_m": 0.15,
+  "elbow_flex_range_deg": [
+   17.36,
+   91.92
+  ],
+  "trunk_angle_range_deg": [
+   26.39,
+   27.72
+  ],
+  "knee_flex_range_deg": [
+   29.48,
+   29.48
+  ],
+  "loop_start_equals_end": true
+ }
+}

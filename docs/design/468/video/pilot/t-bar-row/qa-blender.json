@@ -1,0 +1,101 @@
+{
+ "exercise_id": "t-bar-row",
+ "method": "blender",
+ "candidate": "B1",
+ "scene": "t-bar-row/blender/scene.blend",
+ "reviewer": "Claude Code (előszűrés; nem szakmai jóváhagyás)",
+ "reviewed_utc": "2026-12-01T12:15Z",
+ "coach_status": "FÜGGŐBEN",
+ "Q1": {
+  "status": "UNKNOWN",
+  "evidence": "Változat a katalógusjegyzet + still (VISUAL_REVIEW #130 Pass) szerint: hátul rögzített landmine, mellkastámasz nélkül, rúd a lábak között, V/dupla semleges fogantyú, lapockazárás, kontrollált visszaengedés. Külső referencia nem volt lejátszható (reference-audit.tsv). ROM korlátozott: kézemelés 0,15 m, a fogantyú a csúcson ~0,12 m-re a mellkas alsó részétől.",
+  "needs": "edzői döntés a ROM-ról (5 kg-os tárcsával mért ~0,20 m)"
+ },
+ "Q2": {
+  "status": "PASS",
+  "evidence": "Egyetlen közös háló/rig/anyag minden kockán (identitásváltozás konstrukciósan kizárt); kontaktlapok: nincs arc- vagy aránytorzulás.",
+  "open": "a látvány stilizált, nem fotószerű – a végleges sorozatcélhoz nyitott döntés"
+ },
+ "Q3": {
+  "status": "UNKNOWN",
+  "prefilter": "PASS",
+  "evidence": {
+   "hand_rise_m": 0.15,
+   "elbow_flex_range_deg": [
+    17.36,
+    91.92
+   ],
+   "trunk_angle_range_deg": [
+    26.39,
+    27.72
+   ],
+   "knee_flex_range_deg": [
+    29.48,
+    29.48
+   ],
+   "loop_start_equals_end": true
+  },
+  "phase_angles_file": "t-bar-row/blender/qa-biomech.json",
+  "note": "törzs 26–28° stabil (nincs lendítés), térd 29° fix, könyök 17°→92°, nyak 18–19° semleges; edzői felülvizsgálat kell"
+ },
+ "Q4": {
+  "status": "PASS",
+  "evidence": {
+   "max_hand_contact_m": 5.213277245919675e-07,
+   "max_foot_contact_m": 6.997812808532321e-06,
+   "max_pivot_drift_m": 0.0,
+   "bar_len_rel_change": 7.751793390082748e-08,
+   "plate_arc_rel_change": 1.49073251510766e-07,
+   "min_floor_z": -6.91101831762353e-06
+  },
+  "min_clearance_m": {
+   "EQ_Bar": 0.03880373761057854,
+   "EQ_Sleeve": 0.16409985721111298,
+   "EQ_Collar": 0.156284898519516,
+   "EQ_Plate": 0.03639119863510132,
+   "EQ_Handle": 0.05563132092356682,
+   "EQ_Grip.L": 0.048455286771059036,
+   "EQ_Grip.R": 0.04845501855015755
+  },
+  "overlap_frames": {
+   "EQ_Bar": 0,
+   "EQ_Sleeve": 0,
+   "EQ_Collar": 0,
+   "EQ_Plate": 0,
+   "EQ_Handle": 0,
+   "EQ_Grip.L": 0,
+   "EQ_Grip.R": 0
+  },
+  "file": "t-bar-row/blender/qa-geometry.json"
+ },
+ "Q5": {
+  "status": "PASS",
+  "evidence": "9 kontaktlap (12 kocka/lap) + teljes felbontású 1., 43. kocka: nincs végtag-/eszközszaporodás, olvadás, ugrás, villogás.",
+  "cosmetic_open": "ruha- és hajhatár lépcsős (régióanyag a háló éleinél) – végleges látvány előtt javítandó"
+ },
+ "Q6": {
+  "status": "PASS",
+  "evidence": "1 teljes ismétlés: 0,5 s alsó tartás, 1,25 s húzás, 0,5 s felső tartás, 2,0 s visszaengedés, 0,25 s alsó tartás = 4,5 s; hurok: 1. és 108. kocka átlagos eltérése 0,36/255; poster a csúcsfázisból (1,75 s)."
+ },
+ "Q7": {
+  "status": "PASS",
+  "mobile": "BLOCKED (nincs fizikai Android, mobile-check.md)",
+  "evidence": {
+   "codec": "h264",
+   "profile": "High",
+   "pix_fmt": "yuv420p",
+   "size": [
+    784,
+    576
+   ],
+   "fps": "24/1",
+   "frames": 108,
+   "duration_s": 4.5,
+   "bytes": 70802,
+   "audio": "nincs",
+   "cfr": "PASS (108 kocka, dt=1/24)",
+   "poster_bytes": 8260
+  }
+ },
+ "verdict": "pilot technikailag elkészült, elfogadás függőben (Q1, Q3 edzői; mobil BLOCKED)"
+}

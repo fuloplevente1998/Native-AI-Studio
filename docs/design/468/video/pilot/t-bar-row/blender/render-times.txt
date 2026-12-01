@@ -1,0 +1,1 @@
+render_final_s=1647 render_driver_s=601 samples=48 driver_samples=12

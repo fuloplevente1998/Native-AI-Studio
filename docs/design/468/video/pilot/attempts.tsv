@@ -1,0 +1,6 @@
+exercise_id	method	attempt	seed	source_hash	workflow_hash	hardware	setup_min	driver_min	human_edit_min	render_or_infer_min	review_min	wall_min	peak_vram_mb	peak_ram_mb	output_bytes	compute_cost	currency	cost_basis	qa_status	fail_codes	artifact_path
+t-bar-row	blender	1	468	NA	NA	4vCPU/15.7GiB, CPU-only	NA	NA	0	0.1	NA	NA	0	95	NA	NA	NA	NA	FAIL	Q4:rúd–comb,alkar–rúd,tárcsa–mellkas ütközés	(nem őrzött, előnézet)
+t-bar-row	blender	2	468	NA	NA	4vCPU/15.7GiB, CPU-only	NA	NA	0	0.1	NA	NA	0	95	NA	NA	NA	NA	FAIL	Q4:térd befelé (rossz IK-pólus), felső ROM ütközés	(nem őrzött)
+t-bar-row	blender	3	468	NA	NA	4vCPU/15.7GiB, CPU-only	NA	NA	0	0.1	NA	NA	0	95	NA	NA	NA	NA	FAIL	Q3:könyök 31° kiinduláskor, térd 48°; Q5:kéz nem öleli a markolatot	(render 10/108 után leállítva)
+t-bar-row	blender	4	468	ca6ca0b7	NA	4vCPU/15.7GiB, CPU-only	NA	NA	0	37.5	NA	NA	0	95	70802	NA	NA	NA	PASS_PREFILTER	Q1,Q3 edzői függő; mobil BLOCKED	t-bar-row/blender/
+t-bar-row	ai	1	NA	NA	NA	4vCPU/15.7GiB, CPU-only	NA	NA	0	0	0	NA	NA	NA	NA	NA	NA	NA	BLOCKED	nincs GPU	t-bar-row/ai/BLOCKED.md

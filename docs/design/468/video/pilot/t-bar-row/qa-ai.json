@@ -1,0 +1,14 @@
+{
+ "exercise_id": "t-bar-row",
+ "method": "ai",
+ "status": "BLOCKED",
+ "reason": "nincs GPU; Wan2.2-Animate-14B nem futtatható; fizetős GPU engedély nélkül nem indult",
+ "file": "t-bar-row/ai/BLOCKED.md",
+ "Q1": "NA",
+ "Q2": "NA",
+ "Q3": "NA",
+ "Q4": "NA",
+ "Q5": "NA",
+ "Q6": "NA",
+ "Q7": "NA"
+}

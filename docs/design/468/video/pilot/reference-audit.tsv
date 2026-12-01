@@ -1,0 +1,9 @@
+exercise_id	original_url	resolved_url	url_present	playable	viewed	variant_match	rep_start_s	rep_peak_s	rep_end_s	credit	reviewed_utc	reviewer	ai_input_rights	rights_evidence	notes
+t-bar-row	https://www.youtube.com/watch?v=j3Igk5nyZE4	https://www.youtube.com/watch?v=j3Igk5nyZE4	YES	UNKNOWN	NO	UNKNOWN	NA	NA	NA	ScottHermanFitness (katalógus demo.credit; oEmbed author_name egyezik)	2026-12-01T11:45Z	Claude (előszűrés, nem szakmai jóváhagyás)	NO	NA	oEmbed 200: cím "How To: T-Bar Row", nyilvános és beágyazható. Videót ebben a környezetben nem lehetett lejátszani → változat és ismétlés-időbélyeg nem igazolt. Külső klip nem AI-bemenet. A B-jelölt saját driver; a változatot a katalógusjegyzet + still (VISUAL_REVIEW #130 Pass) rögzíti.
+seated-leg-curl	https://www.youtube.com/watch?v=_2Kd0d-JEUM	NA	YES	UNKNOWN	NO	UNKNOWN	NA	NA	NA	NA	NA	NA	NO	NA	nem vizsgált: a T-rúd lezárása és felhasználói döntés után
+bench-press	https://www.youtube.com/watch?v=rT7DgCr-3pg	NA	YES	UNKNOWN	NO	UNKNOWN	NA	NA	NA	NA	NA	NA	NO	NA	nem vizsgált: a T-rúd lezárása és felhasználói döntés után
+arnold-press	https://www.youtube.com/watch?v=6Z15_WdXmVw	NA	YES	UNKNOWN	NO	UNKNOWN	NA	NA	NA	NA	NA	NA	NO	NA	nem vizsgált: a T-rúd lezárása és felhasználói döntés után
+plank	https://www.youtube.com/watch?v=pSHjTRCQxIw	NA	YES	UNKNOWN	NO	UNKNOWN	NA	NA	NA	NA	NA	NA	NO	NA	nem vizsgált: a T-rúd lezárása és felhasználói döntés után
+cycling	https://www.youtube.com/results?search_query=Cycling%20technique%20tutorial	NA	YES	UNKNOWN	NO	UNKNOWN	NA	NA	NA	NA	NA	NA	NO	NA	nem vizsgált: a T-rúd lezárása és felhasználói döntés után
+face-pull	https://www.youtube.com/watch?v=rep-qVOkqgk	NA	YES	UNKNOWN	NO	UNKNOWN	NA	NA	NA	NA	NA	NA	NO	NA	nem vizsgált: a T-rúd lezárása és felhasználói döntés után
+one-arm-row	https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html	NA	YES	UNKNOWN	NO	UNKNOWN	NA	NA	NA	NA	NA	NA	NO	NA	nem vizsgált: a T-rúd lezárása és felhasználói döntés után
