@@ -9,6 +9,10 @@ Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE
 - A [forrásjegyzék](docs/design/468/video/motion-capture-sources.tsv) mind a 140 gyári ID-hoz rögzíti a meglévő referenciát és a capture útvonalát. 73 ID-hoz talált videójelölteket. A [gyártási terv](docs/design/468/video/MOTION_CAPTURE_PLAN.md) a meglévő képek karakterét és a #481 rigjét kapcsolja össze.
 - A [bicepszezés-pilot](docs/design/468/video/mocap/README.md) a CDC-videó két karjának mozgását viszi a #481 rigjére. A fotóhoz illesztett végleges arc és a szakmai ellenőrzés függőben. A V-fogantyús T-rúdhoz megfelelő forrásfájl kell. #468 és #481 nyitva.
 
+## GitHub Releases – páros build
+
+- A main aláírási futása után a [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases/latest) adja a két APK-t, két AAB-t és a négynyelvű [Play-szöveget](docs/PLAY_LISTING.md#github-releases--páros-build). Az első közzétett csomag az 1.5.12 / 2830, forrása a [46667433256-os aláírt build](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46667433256).
+
 ## Páros build – 1.5.12 / 2830 (2026-12-01)
 
 - Felhasználói jóváhagyással a telefon és Wear külső verziója 1.5.12, a belső kód 283000 és 283002. Alap: a #483-at tartalmazó main `9b93e630`.
