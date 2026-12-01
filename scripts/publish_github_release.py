@@ -90,8 +90,8 @@ def prepare(artifacts, out, repo, source, run_id):
     return tag, title, files
 
 
-def gh(*arguments):
-    return subprocess.check_output(["gh", *arguments], text=True)
+def gh(*arguments, input=None):
+    return subprocess.run(["gh", *arguments], input=input, text=True, stdout=subprocess.PIPE, check=True).stdout
 
 
 def publish(out, repo, source, tag, title, files):
@@ -113,9 +113,15 @@ def publish(out, repo, source, tag, title, files):
     if existing:
         release = existing[0]
     else:
-        gh("release", "create", tag, "--repo", repo, "--draft", "--target", source, "--title", title,
-           "--notes-file", str(out / "release.md"))
-        [release] = releases()
+        request = {
+            "tag_name": tag,
+            "target_commitish": source,
+            "name": title,
+            "body": (out / "release.md").read_text(encoding="utf-8"),
+            "draft": True,
+        }
+        release = json.loads(gh("api", "--method", "POST", f"repos/{repo}/releases", "--input", "-",
+                                input=json.dumps(request)))
 
     require(release["target_commitish"] == source, "Existing release targets a different source")
     release_id = release["id"]
@@ -128,14 +134,20 @@ def publish(out, repo, source, tag, title, files):
         require(not pending, "Existing published release is incomplete")
     else:
         for name in sorted(pending):
-            gh("release", "upload", tag, str(out / name), "--repo", repo)
+            upload = f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={name}"
+            asset = json.loads(gh("api", "--method", "POST", upload, "--input", str(out / name),
+                                  "-H", "Content-Type: application/octet-stream"))
+            require(asset["name"] == name and asset["state"] == "uploaded" and
+                    asset["digest"] == "sha256:" + files[name], "Uploaded asset verification failed")
         actual = {asset["name"]: asset["digest"] for asset in assets(release_id) if asset["state"] == "uploaded"}
         require(actual == {name: "sha256:" + digest for name, digest in files.items()}, "Release asset verification failed")
         # A late run can be released without superseding a newer build.
         newer_release = gh("api", f"repos/{repo}/releases?per_page=100", "--paginate", "--jq",
                            f'.[] | select(.draft == false and .prerelease == false and .tag_name != "{tag}") | .target_commitish')
         latest = not newer_release.strip() or gh("api", f"repos/{repo}/git/ref/heads/main", "--jq", ".object.sha").strip() == source
-        gh("release", "edit", tag, "--repo", repo, "--draft=false", f"--latest={str(latest).lower()}")
+        published = json.loads(gh("api", "--method", "PATCH", f"repos/{repo}/releases/{release_id}",
+                                      "-F", "draft=false", "-f", f"make_latest={str(latest).lower()}"))
+        require(published["draft"] is False, "Release is still a draft")
     print(f"https://github.com/{repo}/releases/tag/{tag}")
 
 
