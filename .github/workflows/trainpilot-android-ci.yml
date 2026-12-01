@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'app/**'
+      - 'docs/design/468/stills/**'
       - 'wear/**'
       - 'shared/**'
       - 'gradle/**'
@@ -19,6 +20,7 @@ on:
   pull_request:
     paths:
       - 'app/**'
+      - 'docs/design/468/stills/**'
       - 'wear/**'
       - 'shared/**'
       - 'gradle/**'

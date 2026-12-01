@@ -4,9 +4,11 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
-## Agent eszközök – 2026-12-01
+## Gyakorlatfotók, külső edzések és agent eszközök – 2026-12-01
 
-- A `docs/agent-tools-20261201` ág rögzíti az öt [opcionális fejlesztői eszközt](docs/AGENT_WORKFLOW.md#opcionális-fejlesztői-eszközök). Ellenőrzés: dokumentációs diff és belső hivatkozás. Review után a mainre kerüléshez jóváhagyás szükséges.
+- [#483](https://github.com/fuloplevente1998/Native-AI-Studio/pull/483) a jóváhagyott közös csomag (#471, #480, #482). A részletes nézet a gyári ID alapján tölti be a kis Mozdulatminta képet. Saját vagy kép nélküli gyakorlatnál a metaadatok önállóan jelennek meg.
+- A #480 listáján elérhető alkalmazásnév látszik, az import az eredeti forrásazonosítót használja. Az öt [opcionális fejlesztői eszköz](docs/AGENT_WORKFLOW.md#opcionális-fejlesztői-eszközök) a közös munkarendben szerepel.
+- Ellenőrzés: 140 WebP azonosító, SHA-256 és dekódolás, célzott regressziós esetek és a #483 saját CI-je. [#468](https://github.com/fuloplevente1998/Native-AI-Studio/issues/468) és [#481](https://github.com/fuloplevente1998/Native-AI-Studio/pull/481) az illusztrációk és animációk folytatásához nyitva marad.
 
 ## Jóváhagyott közös integráció – #476 / #478 / #479 (2026-11-30)
 

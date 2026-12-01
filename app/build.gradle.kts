@@ -43,6 +43,9 @@ val phoneShardBClasses = if (phoneTestShard != null) {
 
 android {
   namespace = "com.repforge.app"
+  sourceSets.named("main") {
+    assets.srcDir(rootProject.file("docs/design/468/stills"))
+  }
   compileSdk { version = release(37) { minorApiLevel = 1 } }
 
   defaultConfig {
