@@ -1,8 +1,12 @@
-# TrainPilot – aktuális átadás (2026-11-30)
+# TrainPilot – aktuális átadás (2026-12-01)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Innen minden modell a saját profilját és a közös munkarendet éri el.
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
+
+## Agent eszközök – 2026-12-01
+
+- A `docs/agent-tools-20261201` ág rögzíti az öt [opcionális fejlesztői eszközt](docs/AGENT_WORKFLOW.md#opcionális-fejlesztői-eszközök). Ellenőrzés: dokumentációs diff és belső hivatkozás. Review után a mainre kerüléshez jóváhagyás szükséges.
 
 ## Jóváhagyott közös integráció – #476 / #478 / #479 (2026-11-30)
 
