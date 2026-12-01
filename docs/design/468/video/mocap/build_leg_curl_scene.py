@@ -8,36 +8,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pilot_scene import basis, load_studio, material, point_bone
-
-
-def finish(obj, name, mat, radius):
-    obj.name = name
-    obj.data.materials.append(mat)
-    bevel = obj.modifiers.new("Rounded edges", "BEVEL")
-    bevel.width = radius
-    bevel.segments = 3
-    obj.modifiers.new("Face normals", "WEIGHTED_NORMAL")
-    return obj
-
-
-def box(name, center, size, mat, radius=0.012):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=center)
-    obj = bpy.context.object
-    obj.dimensions = size
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    return finish(obj, name, mat, radius)
-
-
-def cylinder(name, start, end, size, mat, parent=None):
-    start, end = Vector(start), Vector(end)
-    axis = end - start
-    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=size, depth=axis.length)
-    obj = bpy.context.object
-    obj.parent = parent
-    obj.location = (start + end) / 2
-    obj.rotation_euler = axis.to_track_quat("Z", "Y").to_euler()
-    return finish(obj, name, mat, 0.004)
+from pilot_scene import basis, box, cylinder, load_studio, material, point_bone
 
 
 def main():

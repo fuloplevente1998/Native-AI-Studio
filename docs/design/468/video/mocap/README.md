@@ -32,9 +32,9 @@ ffmpeg -framerate 24 -start_number 1 -i work/frames/%04d.png \
   -vf hqdn3d=3:2:5:4 -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart -an work/db-curl-pilot.mp4
 ```
 
-## Második próba
+## További próbák
 
-Az [ülő lábhajlítás](SEATED_LEG_CURL.md) a lábakból követett térdmozgást a gép közös, fix tengelyű görgőjére viszi át.
+Az [ülő lábhajlítás](SEATED_LEG_CURL.md) a lábakból követett térdmozgást a gép közös, fix tengelyű görgőjére viszi át. A [fekvenyomás](BENCH_PRESS.md) két követett tárcsaagyból állítja elő egy merev rúd mozgását.
 
 ## #481 T-rudas evezés
 
