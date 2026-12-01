@@ -4,6 +4,12 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## Páros build – 1.5.12 / 2830 (2026-12-01)
+
+- Felhasználói jóváhagyással a telefon és Wear külső verziója 1.5.12, a belső kód 283000 és 283002. Alap: a #483-at tartalmazó main `9b93e630`.
+- A verzióforrás a két Gradle-fájl. Átadási kapu: az új main SHA teljes CI-je és automatikus persistent signing, nyers XML, telefon/Wear APK+AAB metaadat, signer és SHA-256 ellenőrzés.
+- Az előző 1.5.11-es main CI zöld volt. Az ahhoz tartozó aláírási körben a `UnifiedHealthJournalUiRegressionTest` időtúllépése megállította az átadást.
+
 ## Gyakorlatfotók, külső edzések és agent eszközök – 2026-12-01
 
 - [#483](https://github.com/fuloplevente1998/Native-AI-Studio/pull/483) a jóváhagyott közös csomag (#471, #480, #482). A részletes nézet a gyári ID alapján tölti be a kis Mozdulatminta képet. Saját vagy kép nélküli gyakorlatnál a metaadatok önállóan jelennek meg.
