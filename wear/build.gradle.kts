@@ -14,8 +14,8 @@ android {
         applicationId = "com.TrainPilot.com"
         minSdk = 30
         targetSdk = 36
-        versionCode = 283002 // Play scheme: release 2830, Wear suffix 02
-        versionName = "1.5.12"
+        versionCode = 283102 // Play scheme: release 2831, Wear suffix 02
+        versionName = "1.5.13"
     }
     signingConfigs {
         create("phoneDebug") { initWith(phoneAndroid.signingConfigs.getByName("debugConfig")) }
