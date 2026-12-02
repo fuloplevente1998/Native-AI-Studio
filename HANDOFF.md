@@ -4,10 +4,14 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## #468 videós forráskutatás és motion capture
+
+- A [forrásjegyzék](docs/design/468/video/motion-capture-sources.tsv) mind a 140 gyári ID-hoz rögzíti a meglévő referenciát és a capture útvonalát. 73 ID-hoz talált videójelölteket. A [gyártási terv](docs/design/468/video/MOTION_CAPTURE_PLAN.md) a meglévő képek karakterét és a #481 rigjét kapcsolja össze.
+- Három ellenőrzött MP4-próba a #481 rigjével: [bicepszezés](docs/design/468/video/mocap/README.md), [ülő lábhajlítás](docs/design/468/video/mocap/SEATED_LEG_CURL.md) és [fekvenyomás](docs/design/468/video/mocap/BENCH_PRESS.md). A fotószerű karakter és a szakmai ellenőrzés függőben. A V-fogantyús T-rúdhoz megfelelő forrásfájl kell. #468 és #481 nyitva.
+
 ## GitHub Releases – páros build
 
-- A `ci/github-signed-releases` ág a sikeres main aláírási futás négy ellenőrzött fájlját publikálja. A kiadási leírás két platform és négy nyelv szerint készül a [Play-mintából](docs/PLAY_LISTING.md#github-releases--páros-build).
-- Az első csomag az 1.5.12 / 2830 meglévő, sikeres [46667433256-os buildje](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46667433256). A publikáló workflow a futás azonosítójával indítható.
+- A main aláírási futása után a [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases/latest) adja a két APK-t, két AAB-t és a négynyelvű [Play-szöveget](docs/PLAY_LISTING.md#github-releases--páros-build). Az első közzétett csomag az 1.5.12 / 2830, forrása a [46667433256-os aláírt build](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46667433256).
 
 ## Páros build – 1.5.13 / 2831 (2026-12-02)
 

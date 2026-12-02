@@ -1,0 +1,30 @@
+{
+  "frames": 125,
+  "fps": 24,
+  "normalized_screen_bounds": [
+    0.342367,
+    0.035469,
+    0.635083,
+    0.940734
+  ],
+  "sides": {
+    "L": {
+      "elbow_error_max_deg": 2.8274403601796934,
+      "grip_offset_error_max_mm": 0.002314612181729204,
+      "first_to_last_grip_mm": 0.5548948754841381,
+      "elbow_range_deg": [
+        5.151873379609925,
+        118.9305596398203
+      ]
+    },
+    "R": {
+      "elbow_error_max_deg": 2.823280910518946,
+      "grip_offset_error_max_mm": 0.014727849680923012,
+      "first_to_last_grip_mm": 0.5771367747449749,
+      "elbow_range_deg": [
+        8.667709839779404,
+        103.91871908948106
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "frames": 84,
+  "fps": 24,
+  "normalized_screen_bounds": [
+    0.274627,
+    0.056031,
+    0.814588,
+    0.990623
+  ],
+  "knee_flexion_error_max_deg": 2.0669523819921185,
+  "knee_axis_error_max_mm": 0.002528810910653642,
+  "pivot_drift_max_mm": 0.0,
+  "roller_radius_error_max_mm": 6.267125812753349e-05,
+  "calf_gap_interval_mm": [
+    -0.045037084134162686,
+    -0.04219790388935302
+  ],
+  "thigh_gap_interval_mm": [
+    -0.21752405166630684,
+    0.02733182907099785
+  ],
+  "roller_seam_mm": 1.9957308203448978
+}
