@@ -1,4 +1,4 @@
-# TrainPilot – aktuális átadás (2026-12-01)
+# TrainPilot – aktuális átadás (2026-12-02)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Innen minden modell a saját profilját és a közös munkarendet éri el.
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
@@ -8,6 +8,11 @@ Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE
 
 - A `ci/github-signed-releases` ág a sikeres main aláírási futás négy ellenőrzött fájlját publikálja. A kiadási leírás két platform és négy nyelv szerint készül a [Play-mintából](docs/PLAY_LISTING.md#github-releases--páros-build).
 - Az első csomag az 1.5.12 / 2830 meglévő, sikeres [46667433256-os buildje](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/46667433256). A publikáló workflow a futás azonosítójával indítható.
+
+## Páros build – 1.5.13 / 2831 (2026-12-02)
+
+- A felhasználó új, emelt verziójú buildet kért a `1dd148f6` main forrásból. Telefon 283100, Wear 283102.
+- A [Play-leírás](docs/play-release-notes/1.5.13.md) az 1.5.11 óta biztosan új, felhasználói változásokat foglalja össze. A teljes main CI és a külön aláírási kapu a buildet ellenőrzi.
 
 ## Páros build – 1.5.12 / 2830 (2026-12-01)
 
