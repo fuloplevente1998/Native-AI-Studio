@@ -96,9 +96,9 @@ android {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
+      manifestPlaceholders["trainPilotDebugLabel"] = if (exerciseVideoPreviewApk) "TrainPilot Teszt" else "@string/app_name"
       if (exerciseVideoPreviewApk) {
         applicationIdSuffix = ".preview"
-        resValue("string", "app_name", "TrainPilot Teszt")
       }
     }
   }
