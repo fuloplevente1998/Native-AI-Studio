@@ -12,6 +12,7 @@ grep -q "^package: name='com.TrainPilot.com.preview' " "$out/apk-metadata.txt"
 grep -q '^application-debuggable$' "$out/apk-metadata.txt"
 git rev-parse HEAD >"$out/source-sha.txt"
 (cd "$out" && sha256sum TrainPilot-offline-videok-teszt.apk > SHA256SUMS)
+cp "$out"/{apk-metadata.txt,signer.txt,SHA256SUMS} visual-preview/
 python3 - "$apk" <<'PY'
 import hashlib
 import json

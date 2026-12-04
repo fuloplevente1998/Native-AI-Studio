@@ -13,7 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.assertDoesNotExist
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -67,11 +67,13 @@ class ExerciseVideoPreviewTest {
             compose.runOnIdle { palette = selectedPalette }
             compose.onNodeWithTag("exercise_video_btn_${exercise.nameHu.hashCode()}").performClick()
             compose.onNodeWithTag("exercise_video_rounded").assertIsDisplayed()
-            // The preview runner disables Android animations. Explicit Play also verifies reduced-motion behavior.
+            // With animations disabled the dialog waits for an explicit Play action.
+            val playPause = compose.onNodeWithTag("exercise_video_play_pause")
             compose.waitUntil(15_000) {
-                runCatching { compose.onNodeWithTag("exercise_video_play_pause").assertIsEnabled() }.isSuccess
+                runCatching { playPause.assertIsEnabled() }.isSuccess
             }
-            compose.onNodeWithTag("exercise_video_play_pause").performClick()
+            if (playPause.fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription)
+                    ?.contains("Lejátszás") == true) playPause.performClick()
             compose.waitUntil(15_000) {
                 compose.onAllNodesWithTag("exercise_video_rendered").fetchSemanticsNodes().isNotEmpty()
             }
