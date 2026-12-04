@@ -27,14 +27,18 @@ class ExerciseMediaCoverageTest {
         val entries = JSONObject(manifest.readText()).getJSONObject("exercises")
         val ids = NativeBuiltinCatalog.exercises.map { it.id }.toSet()
         assertEquals(ids, entries.keys().asSequence().toSet())
-        assertEquals(ids, assets.list("exercise-videos").orEmpty().toSet())
+        val expectedFiles = ids.flatMap { listOf("$it/clip.mp4", "$it/poster.webp") }.toSet()
+        // Android lists the child folders, while Robolectric also returns recursive asset paths.
+        val files = assets.list("exercise-videos").orEmpty().flatMap { entry ->
+            if ('/' in entry) listOf(entry) else assets.list("exercise-videos/$entry").orEmpty().map { "$entry/$it" }
+        }
+        assertEquals(expectedFiles, files.toSet())
 
         val digest = MessageDigest.getInstance("SHA-256")
         val seenClips = mutableSetOf<String>()
         for (id in ids) {
             val paths = requireNotNull(ExerciseMediaAssets.forExercise(id, isCustom = false))
             val video = entries.getJSONObject(id).getJSONObject("offlineVideo")
-            assertEquals(setOf("clip.mp4", "poster.webp"), assets.list("exercise-videos/$id").orEmpty().toSet())
             for ((key, filename) in listOf("clip" to "clip.mp4", "poster" to "poster.webp")) {
                 val expected = video.getJSONObject(key)
                 val path = if (key == "clip") paths.clip else paths.poster

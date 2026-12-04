@@ -44,7 +44,7 @@ class ExerciseVideoPreviewTest {
         val exercise = ExerciseItem(id = "db-curl", nameHu = "Bicepszezés",
             videoUrl = "https://www.youtube.com/watch?v=v_c67Omje48")
         val graphite = TrainPilotPalettes.allPalettes.single { it.id == 9 }
-        val glass = TrainPilotPalettes.allPalettes.first { it.isLiquidGlass }
+        val glass = TrainPilotPalettes.selectablePalettes.single { it.id == 40 && it.isLiquidGlass }
         var palette by mutableStateOf(graphite)
         compose.setContent {
             TrainPilotTheme(palette) {
