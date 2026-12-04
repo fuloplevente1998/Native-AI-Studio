@@ -40,9 +40,11 @@ val phoneShardBClasses = if (phoneTestShard != null) {
       }
     }
 } else emptyList()
+val exerciseVideoPreviewApk = providers.gradleProperty("trainpilotExerciseVideoPreviewApk").orNull == "true"
 
 android {
   namespace = "com.repforge.app"
+  androidResources { noCompress += "mp4" }
   sourceSets.named("main") {
     assets.srcDir(rootProject.file("docs/design/468/stills"))
   }
@@ -94,6 +96,10 @@ android {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
+      if (exerciseVideoPreviewApk) {
+        applicationIdSuffix = ".preview"
+        resValue("string", "app_name", "TrainPilot Teszt")
+      }
     }
   }
   compileOptions {

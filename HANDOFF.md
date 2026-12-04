@@ -4,6 +4,11 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## #468 Offline gyakorlatvideók – 2026-12-04
+
+- A `codex/468-offline-exercise-videos` ág 140 ellenőrzött MP4-et és 140 posztert csomagol a gyári azonosítókhoz. A Videó gomb a lekerekített, témakövető lejátszót nyitja. A `kb-halo` hurokhatárán a renderellenőrzés kis képi ugrást jelzett.
+- Fizikai átnézéshez a vizuális preview workflow `exercise_video_test_apk` kapcsolója ad külön telepíthető `com.TrainPilot.com.preview` APK-t. Az emulátorteszt repülő módban két témán ellenőrzi a lejátszást, a teljes képernyőt és a bezárást. A készülékes elfogadást a felhasználó végzi.
+
 ## Izomrész szerinti gyakorlatválasztó · 1.5.14 / 2832
 
 - `feat/exercise-muscle-regions` a `801e6886` mainről. A jóváhagyott mockup alapján a lista fölé nyílik az izomválasztó, választás után összecsukódik, és a vízszintes sávban marad az izomrész. A felszerelés szűrő együtt működik vele.

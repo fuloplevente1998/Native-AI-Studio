@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.model.AppLanguage
 import com.example.model.ExerciseItem
+import com.example.ui.components.ExerciseMediaAssets
 import com.example.ui.theme.LocalTrainPilotPalette
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -36,11 +37,12 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun ExerciseDetailMetadata(exercise: ExerciseItem, language: AppLanguage) {
     val assets = LocalContext.current.assets
-    val photo = if (exercise.isCustom || !exercise.id.matches(Regex("[a-z0-9-]+"))) null else key(exercise.id, assets) {
+    val still = ExerciseMediaAssets.forExercise(exercise.id, exercise.isCustom)?.still
+    val photo = if (still == null) null else key(still, assets) {
         val image by produceState<ImageBitmap?>(null) {
             value = withContext(Dispatchers.IO) {
                 try {
-                    assets.open("${exercise.id}.webp").use { stream ->
+                    assets.open(still).use { stream ->
                         val options = BitmapFactory.Options().apply { inSampleSize = 2 }
                         BitmapFactory.decodeStream(stream, null, options)?.asImageBitmap()
                     }

@@ -29,13 +29,41 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.localization.LocalTrainPilotStrings
+import com.example.model.ExerciseItem
+import com.example.ui.components.inappvideo.OfflineExerciseVideoDialog
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 import com.repforge.app.ui.theme.trainPilotSoftGlow
 
+@Composable
+internal fun ExerciseVideoModal(
+    title: String,
+    exerciseId: String?,
+    exercises: List<ExerciseItem>,
+    onDismiss: () -> Unit,
+) {
+    val language = LocalTrainPilotStrings.current.language
+    val exercise = remember(exercises, title, exerciseId) { exercises.findExerciseForVideo(title, exerciseId) }
+    val displayTitle = exercise?.localizedName(language) ?: title
+    val media = remember(exercise, exerciseId) {
+        ExerciseMediaAssets.forExercise(exercise?.id ?: exerciseId, exercise?.isCustom == true)
+    }
+    if (media != null) {
+        OfflineExerciseVideoDialog(displayTitle, media, onDismiss)
+    } else {
+        ExerciseYouTubeVideoModalDialog(
+            exerciseTitle = displayTitle,
+            storedVideoUrl = exercise?.takeIf { it.isCustom }?.videoUrl,
+            isCustom = true,
+            allowCatalogByTitle = false,
+            selectedNotesHu = exercise?.localizedSteps(language)?.joinToString(" "),
+            onDismiss = onDismiss,
+        )
+    }
+}
+
 /**
- * Fallback exercise video dialog shown only when an exercise has no video,
- * an invalid URL, or when launching the external browser / YouTube app fails.
+ * Execution notes for exercises without bundled media, including explicit custom links.
  */
 @Composable
 fun ExerciseYouTubeVideoModalDialog(

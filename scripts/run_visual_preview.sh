@@ -74,6 +74,25 @@ test_apk=app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 test -s "$apk" && test -s "$test_apk"
 adb install -t "$apk"
 adb install -t "$test_apk"
+if [[ "${EXERCISE_VIDEO_TEST_APK:-false}" == true ]]; then
+    package=com.TrainPilot.com.preview
+    adb shell svc wifi disable
+    adb shell svc data disable
+    adb shell cmd connectivity airplane-mode enable
+    test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+    adb shell am instrument -w -r -e class com.repforge.app.ExerciseVideoPreviewTest \
+        "$package.test/androidx.test.runner.AndroidJUnitRunner" | tr -d '\r' | tee "$out/instrumentation.txt"
+    grep -Eq '^OK \(1 test\)' "$out/instrumentation.txt"
+    grep -q '^INSTRUMENTATION_CODE: -1' "$out/instrumentation.txt"
+    for theme in normal liquid; do
+        for suffix in '' '-fullscreen'; do
+            name="exercise-video-$theme$suffix.png"
+            adb exec-out run-as "$package" cat "files/visual-preview/$name" >"$out/$name"
+            test -s "$out/$name"
+        done
+    done
+    exit 0
+fi
 package=com.TrainPilot.com
 adb shell am instrument -w -r -e class com.repforge.app.VisualPreviewTest \
     -e paletteId "$PALETTE_ID" -e language "$PREVIEW_LANGUAGE" \

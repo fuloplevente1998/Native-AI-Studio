@@ -19,7 +19,7 @@ nagy fájlok sorai frissülnek.
 | Felső fejléc, alsó nav, piros X | `ex/ui/components/common/TopHeaderAndNav.kt` |
 | Palettaválasztó lap, céldialógus | `ex/ui/components/common/PalettePickerSheet.kt`, `ex/ui/components/common/GoalsEditDialog.kt` |
 | Gyakorlatvideó gomb, görgetés-segédek | `ex/ui/components/common/ExerciseVideoButton.kt`, `ex/ui/components/common/ScrollHelpers.kt` |
-| Gyári gyakorlatmédia és lefedettség | `app/src/main/assets/exercise-videos/`, `docs/design/468/manifest.json`, `app/src/test/java/com/example/ui/components/ExerciseMediaCoverageTest.kt` |
+| Offline gyakorlatvideók (#468) | `ex/ui/components/ExerciseMediaAssets.kt`, `ExerciseVideoDialog.kt`, `inappvideo/OfflineExerciseVideoDialog.kt`, `inappvideo/OfflineExercisePlayback.kt`, `app/src/main/assets/exercise-videos/`, `docs/design/468/manifest.json`; teszt `ExerciseMediaCoverageTest`, emulátor `ExerciseVideoPreviewTest` |
 | Alulról nyíló lapok, útvonalak | `ex/ui/components/TrainPilotSheetRoutes.kt`, `TrainPilotScreenSheet.kt`, `TrainPilotModalBottomSheet.kt` |
 | Közös Liquid fülválasztó, kompakt piros X, rögzített gyorsedzés-viewport | `ex/ui/components/common/LiquidSegmentedTabs.kt`, `GlassSelectionPill.kt`, `TopHeaderAndNav.kt` (`TrainPilotRedCloseButton`), `ex/ui/components/QuickWorkoutHubSheet.kt`; valódi hosts regresszió: `DeviceSheetFeedbackRegressionTest.kt`, `FullHeightJournalEditorRegressionTest.kt` |
 | Gombok, chipek, nyomásvisszajelzés, keretek | `ex/ui/components/TrainPilotControls.kt`, `rf/ui/theme/TrainPilotPressFeedback.kt`, `TrainPilotFrames.kt`, `TrainPilotButton.kt` |

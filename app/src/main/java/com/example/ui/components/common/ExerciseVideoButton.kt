@@ -46,7 +46,7 @@ val LocalOpenExerciseVideo = androidx.compose.runtime.compositionLocalOf<(String
 
 /**
  * Compact reusable "▶ Videó" button placed on exercise rows in lists, workouts, quick workouts, program editor, and logs.
- * Opens the embedded YouTube exercise demonstration popup dialog.
+ * Opens the exercise demonstration for the selected catalog ID.
  */
 @Composable
 fun SmallExerciseVideoButton(

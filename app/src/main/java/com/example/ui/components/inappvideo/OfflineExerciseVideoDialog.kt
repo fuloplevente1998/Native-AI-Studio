@@ -1,0 +1,221 @@
+package com.example.ui.components.inappvideo
+
+import android.animation.ValueAnimator
+import android.graphics.BitmapFactory
+import android.graphics.Outline
+import android.view.TextureView
+import android.view.View
+import android.view.ViewOutlineProvider
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.localization.LocalTrainPilotStrings
+import com.example.ui.components.ExerciseMediaAssets
+import com.example.ui.components.TrainPilotRedCloseButton
+import com.example.ui.screens.trW
+import com.example.ui.theme.GlassMaterialRole
+import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.photoViewerBackground
+import com.example.ui.theme.trainPilotGlassRim
+import com.repforge.app.ui.theme.TrainPilotFrames
+import com.repforge.app.ui.theme.trainPilotFrame
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import java.io.IOException
+
+private val popupShape = RoundedCornerShape(28.dp)
+private val videoCorner = 24.dp
+private const val renderAspect = 784f / 576f
+
+@Composable
+internal fun OfflineExerciseVideoDialog(title: String, media: ExerciseMediaAssets, onDismiss: () -> Unit) {
+    val palette = LocalTrainPilotPalette.current
+    val strings = LocalTrainPilotStrings.current
+    val language = strings.language
+    val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val playback = remember(context.assets, media.clip) {
+        OfflineExercisePlayback(context.assets, media.clip, autoplay = ValueAnimator.areAnimatorsEnabled())
+    }
+    var fullscreen by rememberSaveable(media.clip) { mutableStateOf(false) }
+    val poster by produceState<ImageBitmap?>(null, context.assets, media.poster) {
+        value = withContext(Dispatchers.IO) {
+            try {
+                context.assets.open(media.poster).use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+            } catch (_: IOException) {
+                null
+            }
+        }
+    }
+    DisposableEffect(playback) { onDispose { playback.release() } }
+    DisposableEffect(lifecycle, playback) {
+        val observer = LifecycleEventObserver { _, _ ->
+            playback.setForeground(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+        }
+        lifecycle.addObserver(observer)
+        playback.setForeground(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(playback, playback.playing) {
+        while (playback.playing) {
+            playback.samplePosition()
+            delay(100)
+        }
+    }
+
+    Dialog(
+        onDismissRequest = { if (fullscreen) fullscreen = false else onDismiss() },
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
+        ExerciseVideoSystemBars(fullscreen)
+        val frame = if (fullscreen) Modifier.fillMaxSize().background(Color(0xFF090B10)).safeDrawingPadding()
+        else Modifier.widthIn(max = 560.dp).fillMaxWidth(.94f).clip(popupShape)
+            .background(palette.photoViewerBackground(palette.surfaceCard))
+            .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, popupShape, GlassMaterialRole.Overlay)
+                else Modifier.trainPilotFrame(TrainPilotFrames.page(palette.sectionBorder, palette.primary), popupShape))
+        Box(Modifier.fillMaxSize().then(if (fullscreen) Modifier else Modifier.safeDrawingPadding().padding(vertical = 8.dp)),
+            contentAlignment = Alignment.Center) {
+            Column(frame.padding(horizontal = 12.dp, vertical = 8.dp).testTag("exercise_video_dialog"),
+                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, modifier = Modifier.weight(1f), color = if (fullscreen) Color.White else palette.textPrimary,
+                        style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    TrainPilotRedCloseButton(onClick = onDismiss, testTag = "exercise_video_close")
+                }
+                BoxWithConstraints(Modifier.fillMaxWidth().weight(1f, fill = fullscreen), contentAlignment = Alignment.Center) {
+                    val width = minOf(maxWidth, maxHeight * renderAspect)
+                    val shape = RoundedCornerShape(if (fullscreen) 0.dp else videoCorner)
+                    val radiusPx = with(LocalDensity.current) { if (fullscreen) 0f else videoCorner.toPx() }
+                    Box(Modifier.size(width, width / renderAspect).clip(shape).background(Color.Black)
+                        .testTag(if (fullscreen) "exercise_video_fullscreen" else "exercise_video_rounded"),
+                        contentAlignment = Alignment.Center) {
+                        AndroidView(
+                            factory = { TextureView(it).apply { surfaceTextureListener = playback } },
+                            modifier = Modifier.fillMaxSize().testTag(
+                                if (playback.videoVisible) "exercise_video_rendered" else "exercise_video_preparing"
+                            ),
+                            update = { view ->
+                                view.clipToOutline = radiusPx > 0f
+                                view.outlineProvider = object : ViewOutlineProvider() {
+                                    override fun getOutline(v: View, outline: Outline) {
+                                        outline.setRoundRect(0, 0, v.width, v.height, radiusPx)
+                                    }
+                                }
+                            },
+                        )
+                        if (!playback.videoVisible || playback.failed) {
+                            poster?.let { Image(it, contentDescription = null, modifier = Modifier.fillMaxSize()) }
+                        }
+                        if (playback.failed) {
+                            Text(trW(language, "A videó nem játszható le.", "The video cannot be played.",
+                                "Das Video kann nicht abgespielt werden.", "Videoclipul nu poate fi redat."),
+                                modifier = Modifier.background(Color.Black.copy(alpha = .8f)).padding(8.dp)
+                                    .testTag("exercise_video_error"), color = Color.White)
+                        }
+                    }
+                }
+                ExerciseVideoControls(playback, fullscreen) { fullscreen = !fullscreen }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseVideoControls(playback: OfflineExercisePlayback, fullscreen: Boolean, toggleFullscreen: () -> Unit) {
+    val palette = LocalTrainPilotPalette.current
+    val language = LocalTrainPilotStrings.current.language
+    val ready = playback.durationMs > 0
+    val foreground = if (fullscreen) Color.White else palette.textPrimary
+    val accent = if (fullscreen) Color(0xFFF0CB5A) else palette.primary
+    var seekPreview by remember(playback) { mutableStateOf<Float?>(null) }
+    val playLabel = if (playback.playing) trW(language, "Szünet", "Pause", "Pause", "Pauză")
+        else trW(language, "Lejátszás", "Play", "Wiedergabe", "Redare")
+    val expandLabel = if (fullscreen) trW(language, "Kilépés a teljes képernyőből", "Exit full screen",
+        "Vollbild verlassen", "Ieșire din ecran complet")
+        else trW(language, "Teljes képernyő", "Full screen", "Vollbild", "Ecran complet")
+    val seekLabel = trW(language, "Lejátszási helyzet", "Playback position", "Wiedergabeposition", "Poziția redării")
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+        .background(if (fullscreen) Color(0xFF171A22) else palette.surfaceElevated), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = playback::togglePlayback, enabled = ready, modifier = Modifier.testTag("exercise_video_play_pause")) {
+            Icon(if (playback.playing) Icons.Default.Pause else Icons.Default.PlayArrow, playLabel,
+                tint = foreground.copy(alpha = if (ready) 1f else .45f))
+        }
+        Slider(value = seekPreview ?: playback.positionMs.toFloat(),
+            onValueChange = { seekPreview = it },
+            onValueChangeFinished = { seekPreview?.let { playback.seekTo(it.toInt()) }; seekPreview = null },
+            valueRange = 0f..playback.durationMs.coerceAtLeast(1).toFloat(), enabled = ready,
+            colors = SliderDefaults.colors(thumbColor = accent, activeTrackColor = accent, inactiveTrackColor = foreground.copy(alpha = .24f)),
+            modifier = Modifier.weight(1f).semantics { contentDescription = seekLabel }.testTag("exercise_video_seek"))
+        IconButton(onClick = toggleFullscreen, modifier = Modifier.testTag("exercise_video_expand")) {
+            Icon(if (fullscreen) Icons.Default.FullscreenExit else Icons.Default.Fullscreen, expandLabel, tint = foreground)
+        }
+    }
+}
+
+@Composable
+private fun ExerciseVideoSystemBars(fullscreen: Boolean) {
+    val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+    DisposableEffect(window, fullscreen) {
+        val controller = window?.let { WindowInsetsControllerCompat(it, it.decorView) }
+        if (fullscreen) {
+            controller?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller?.hide(WindowInsetsCompat.Type.systemBars())
+        }
+        onDispose { if (fullscreen) controller?.show(WindowInsetsCompat.Type.systemBars()) }
+    }
+}

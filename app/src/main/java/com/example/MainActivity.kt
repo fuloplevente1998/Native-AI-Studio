@@ -64,7 +64,7 @@ import com.example.model.HomeDemoMode
 import com.example.model.MainTab
 import com.example.model.SubScreen
 import androidx.compose.runtime.CompositionLocalProvider
-import com.example.ui.components.ExerciseYouTubeVideoModalDialog
+import com.example.ui.components.ExerciseVideoModal
 import com.example.ui.components.GoalsEditDialog
 import com.example.ui.components.LocalOpenExerciseVideo
 import com.example.ui.components.PalettePickerBottomSheet
@@ -353,63 +353,15 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         com.example.ui.components.LocalRequestWorkoutHealthPermission provides { provider -> requestPlatformPermission(if (provider == com.repforge.app.HealthJournalStore.SAMSUNG) "samsung_permission" else "hc_permission") },
         com.example.ui.components.LocalSyncDailyHealth provides { provider -> requestPlatformPermission(if (provider == com.repforge.app.HealthJournalStore.SAMSUNG) "samsung" else "hc") },
         LocalOpenExerciseVideo provides { exTitle, exId ->
-            val requestedId = exId?.takeIf { it.isNotBlank() }
-            val nameMatches = if (requestedId == null) {
-                uiState.exercises.filter { ex ->
-                    listOf(ex.nameHu, ex.nameEn, ex.nameDe, ex.nameRo)
-                        .any { it.equals(exTitle, ignoreCase = true) }
-                }
-            } else emptyList()
-            val selectedExercise = if (requestedId != null) {
-                uiState.exercises.firstOrNull { it.id == requestedId }
-            } else nameMatches.singleOrNull()
-            val details = com.example.ui.components.resolveExerciseVideoAndNotes(
-                exerciseTitle = exTitle,
-                exerciseId = selectedExercise?.id ?: requestedId,
-                storedVideoUrl = selectedExercise?.videoUrl,
-                isCustom = selectedExercise?.isCustom == true,
-                selectedNotesHu = selectedExercise?.localizedSteps(uiState.language)
-                    ?.joinToString(" ")
-                    ?.takeIf { it.isNotBlank() },
-                allowCatalogByTitle = nameMatches.size <= 1,
-                language = uiState.language.code.lowercase()
-            )
-            val externalUrl = details.link.externalUrl
-            val openedExternally = if (externalUrl != null) {
-                com.example.ui.components.openExternalExerciseVideoUrl(context, externalUrl)
-            } else false
-            if (!openedExternally) {
-                viewModel.openExerciseVideoModal(exTitle, exId)
-            }
+            viewModel.openExerciseVideoModal(exTitle, exId)
         }
     ) {
         if (showLiveHealth) com.example.ui.components.StudioLiveWorkoutHealthDialog(
             uiState.showConnectedWatch, uiState.permissionSamsungHealthEnabled
         ) { showLiveHealth = false }
 
-        // 0. Fallback Exercise Video Modal Dialog (only when missing/invalid URL or external browser launch fails)
         uiState.videoModalExerciseTitle?.let { exTitle ->
-            val requestedId = uiState.videoModalExerciseId
-            val nameMatches = if (requestedId == null) {
-                uiState.exercises.filter { ex ->
-                    listOf(ex.nameHu, ex.nameEn, ex.nameDe, ex.nameRo)
-                        .any { it.equals(exTitle, ignoreCase = true) }
-                }
-            } else emptyList()
-            val selectedExercise = if (requestedId != null) {
-                uiState.exercises.firstOrNull { it.id == requestedId }
-            } else nameMatches.singleOrNull()
-            ExerciseYouTubeVideoModalDialog(
-                exerciseTitle = selectedExercise?.localizedName(uiState.language) ?: exTitle,
-                exerciseId = selectedExercise?.id ?: requestedId,
-                storedVideoUrl = selectedExercise?.videoUrl,
-                isCustom = selectedExercise?.isCustom == true,
-                allowCatalogByTitle = nameMatches.size <= 1,
-                selectedNotesHu = selectedExercise?.localizedSteps(uiState.language)
-                    ?.joinToString(" ")
-                    ?.takeIf { it.isNotBlank() },
-                onDismiss = { viewModel.closeExerciseVideoModal() }
-            )
+            ExerciseVideoModal(exTitle, uiState.videoModalExerciseId, uiState.exercises, viewModel::closeExerciseVideoModal)
         }
 
         // 1. 32 Color Palette Picker Bottom Sheet
