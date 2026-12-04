@@ -39,7 +39,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.PaddingValues
 import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
@@ -64,7 +63,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -127,30 +125,27 @@ fun ExerciseLibraryScreen(
     var musclePickerOpen by rememberSaveable(timedOnly) { mutableStateOf(false) }
     var region by rememberSaveable(timedOnly) { mutableStateOf<ExerciseMuscleRegion?>(null) }
     var equipment by rememberSaveable(timedOnly) { mutableStateOf<ExerciseEquipmentFilter?>(null) }
-    val availableRegions = remember(pool) {
-        ExerciseMuscleRegion.entries.filter { option -> pool.any(option::matches) }.groupBy { it.category }
-    }
-    val regionOptions = availableRegions[state.selectedExerciseCategory].orEmpty()
-    val selectedRegion = region?.takeIf { it in regionOptions }
     val availableEquipment = remember(pool) {
         ExerciseEquipmentFilter.entries.filter { option -> pool.any { option.matches(it.equipmentHu) } }
     }
     val selectedEquipment = equipment?.takeIf { it in availableEquipment }
-    val listState = rememberLazyListState()
-    LaunchedEffect(musclePickerOpen) {
-        if (musclePickerOpen) listState.scrollToItem(0)
-    }
     fun selectCategory(category: ExerciseCategory) {
-        if (category != state.selectedExerciseCategory) region = null
-        musclePickerOpen = category in availableRegions
+        region = null
         onSelectCategory(category)
     }
     fun categoryLabel(category: ExerciseCategory): String {
-        if (category == state.selectedExerciseCategory && selectedRegion != null) {
-            return "${category.localized(state.language)} · ${selectedRegion.label(state.language)}"
-        }
         val count = if (category == ExerciseCategory.ALL) pool.size else categoryCounts[category] ?: 0
         return "${category.localized(state.language)} ($count)"
+    }
+    if (musclePickerOpen) {
+        ExerciseMusclePicker(state.language, region,
+            onSelect = { muscle ->
+                region = muscle
+                if (muscle != null) onSelectCategory(ExerciseCategory.ALL)
+                musclePickerOpen = false
+            },
+            onDismiss = { musclePickerOpen = false }
+        )
     }
     var pendingDelete by remember { mutableStateOf<ExerciseItem?>(null) }
     pendingDelete?.let { exercise ->
@@ -162,7 +157,7 @@ fun ExerciseLibraryScreen(
         )
     }
     val filtered = remember(pool, state.selectedExerciseCategory, state.exerciseSearchQuery, state.language, ownOnly,
-        state.favoriteExercisesOnly, state.favoriteExerciseIds, selectedRegion, selectedEquipment) { pool.filter { ex ->
+        state.favoriteExercisesOnly, state.favoriteExerciseIds, region, selectedEquipment) { pool.filter { ex ->
         val matchesCategory = state.selectedExerciseCategory == ExerciseCategory.ALL || ex.category == state.selectedExerciseCategory
         val matchesSearch = state.exerciseSearchQuery.isBlank() ||
             ex.nameHu.contains(state.exerciseSearchQuery, ignoreCase = true) ||
@@ -170,10 +165,13 @@ fun ExerciseLibraryScreen(
             ex.nameDe.contains(state.exerciseSearchQuery, ignoreCase = true) ||
             ex.nameRo.contains(state.exerciseSearchQuery, ignoreCase = true) ||
             ex.localizedPrimaryMuscles(state.language).contains(state.exerciseSearchQuery, ignoreCase = true) ||
+            ex.localizedSecondaryMuscles(state.language).contains(state.exerciseSearchQuery, ignoreCase = true) ||
+            ex.catalogMuscleKeys.any { ExerciseMuscleRegion.catalogLabel(it, state.language)
+                .contains(state.exerciseSearchQuery, ignoreCase = true) } ||
             ex.localizedEquipment(state.language).contains(state.exerciseSearchQuery, ignoreCase = true) ||
             ex.primaryMusclesHu.contains(state.exerciseSearchQuery, ignoreCase = true) ||
             ex.equipmentHu.contains(state.exerciseSearchQuery, ignoreCase = true)
-        matchesCategory && matchesSearch && (selectedRegion?.matches(ex) != false) &&
+        matchesCategory && matchesSearch && (region?.matches(ex) != false) &&
             (selectedEquipment?.matches(ex.equipmentHu) != false) && (!ownOnly || ex.isCustom) &&
             (!state.favoriteExercisesOnly || ex.id in state.favoriteExerciseIds)
     } }
@@ -225,22 +223,18 @@ fun ExerciseLibraryScreen(
                     modifier = Modifier.testTag("exercise_library_custom_only"), liveGlass = false)
             }
 
-            if (availableRegions.isNotEmpty() || availableEquipment.isNotEmpty()) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (availableRegions.isNotEmpty()) {
-                        com.example.ui.components.TrainPilotFilterChip(
-                            selected = musclePickerOpen, onClick = { musclePickerOpen = !musclePickerOpen },
-                            label = { Text(trW(state.language, "Izomtérkép", "Muscle map", "Muskelkarte", "Hartă musculară")) },
-                            modifier = Modifier.testTag("exercise_muscle_toggle"), liveGlass = false
-                        )
-                    }
-                    if (availableEquipment.isNotEmpty()) {
-                        ExerciseEquipmentPicker(state.language, availableEquipment, selectedEquipment) { equipment = it }
-                    }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                com.example.ui.components.TrainPilotFilterChip(
+                    selected = region != null, onClick = { musclePickerOpen = true },
+                    label = { Text(region?.label(state.language) ?: trW(state.language,
+                        "Izomtérkép", "Muscle map", "Muskelkarte", "Hartă musculară")) },
+                    modifier = Modifier.testTag("exercise_muscle_toggle"), liveGlass = false
+                )
+                if (availableEquipment.isNotEmpty()) {
+                    ExerciseEquipmentPicker(state.language, availableEquipment, selectedEquipment) { equipment = it }
                 }
             }
 
-            // The active category chip shows the selected region when the panel has collapsed.
             if (palette.isLiquidGlass) {
                 val labels = categories.map(::categoryLabel)
                 com.example.ui.components.LiquidSegmentedTabs(labels, categories.indexOf(state.selectedExerciseCategory),
@@ -350,35 +344,13 @@ fun ExerciseLibraryScreen(
             }
         ) { scrollModifier, topInset, bottomInset ->
         LazyColumn(
-            state = listState,
             modifier = scrollModifier.padding(top = 4.dp)
                 .then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp))
                     else Modifier.trainPilotListPanel())
                 .testTag("exercise_library_scroll"),
             contentPadding = PaddingValues(top = topInset, bottom = bottomInset)
         ) {
-            if (musclePickerOpen && availableRegions.isNotEmpty()) {
-                item(key = "muscle_picker") {
-                    if (regionOptions.isEmpty()) {
-                        FlowRow(Modifier.padding(10.dp).testTag("exercise_muscle_picker"),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            availableRegions.keys.forEach { category ->
-                                com.example.ui.components.TrainPilotFilterChip(
-                                    selected = false, onClick = { selectCategory(category) },
-                                    label = { Text(category.localized(state.language)) },
-                                    modifier = Modifier.heightIn(min = 48.dp), liveGlass = false
-                                )
-                            }
-                        }
-                    } else {
-                        ExerciseMusclePicker(state.language, regionOptions, selectedRegion) {
-                            region = it
-                            musclePickerOpen = false
-                        }
-                    }
-                }
-            }
-            if (filtered.isEmpty() && (selectedRegion != null || selectedEquipment != null)) {
+            if (filtered.isEmpty() && (region != null || selectedEquipment != null)) {
                 item(key = "filtered_empty") {
                     Text(trW(state.language, "Nincs találat ezekkel a szűrőkkel.", "No exercises match these filters.",
                         "Keine Übungen entsprechen diesen Filtern.", "Niciun exercițiu nu corespunde filtrelor."),
@@ -393,9 +365,23 @@ fun ExerciseLibraryScreen(
                 val inQueue = ex.id in queueIds
                 val favorite = ex.id in state.favoriteExerciseIds
                 val name = ex.localizedName(state.language)
-                val metadata = remember(ex, state.language) { listOf(ex.category.localized(state.language), ex.localizedPrimaryMuscles(state.language),
-                    ex.localizedEquipment(state.language)).map { it.trim() }.filter { it.isNotBlank() }
-                    .distinctBy { it.lowercase(java.util.Locale.ROOT) }.joinToString(" • ") }
+                val metadata = remember(ex, state.language) {
+                    val primary = ex.catalogMuscleKeys.firstOrNull()?.let { ExerciseMuscleRegion.catalogLabel(it, state.language) }
+                        ?: ex.localizedPrimaryMuscles(state.language)
+                    listOf(ex.category.localized(state.language), primary, ex.localizedEquipment(state.language))
+                        .map(String::trim).filter(String::isNotBlank).distinctBy { it.lowercase(java.util.Locale.ROOT) }
+                        .joinToString(" • ")
+                }
+                val secondary = remember(ex, state.language) {
+                    if (ex.catalogMuscleKeys.isEmpty()) {
+                        ex.localizedSecondaryMuscles(state.language).takeUnless {
+                            ex.secondaryMusclesHu in setOf("Törzs", "Stabilizáló izmok")
+                        }.orEmpty()
+                    } else {
+                        val muscles = ex.catalogMuscleKeys.map { ExerciseMuscleRegion.catalogLabel(it, state.language) }
+                        muscles.distinct().drop(1).joinToString(", ")
+                    }
+                }
                 val openVideo = LocalOpenExerciseVideo.current
                 var rowMenuOpen by remember(ex.id) { mutableStateOf(false) }
                 val nameStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
@@ -438,6 +424,13 @@ fun ExerciseLibraryScreen(
                                     style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
                                     color = palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.fillMaxWidth().testTag("exercise_library_meta_${ex.id}"))
+                                if (secondary.isNotBlank()) {
+                                    Text(trW(state.language, "Segédizmok: $secondary", "Secondary: $secondary",
+                                        "Sekundär: $secondary", "Secundari: $secondary"),
+                                        style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
+                                        color = palette.textSecondary,
+                                        modifier = Modifier.fillMaxWidth().testTag("exercise_library_secondary_${ex.id}"))
+                                }
                             }
                         }
                         // Approved option B: one primary "Start" action + a more button; video and

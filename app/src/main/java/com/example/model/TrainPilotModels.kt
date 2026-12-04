@@ -119,7 +119,8 @@ data class ExerciseItem(
     val loadType: String = "",
     val repUnit: String = "",
     val measurementType: String = "",
-    val targetRepsText: String = ""
+    val targetRepsText: String = "",
+    val catalogMuscleKeys: List<String> = emptyList()
 ) {
     fun localizedName(lang: AppLanguage): String = when (lang) {
         AppLanguage.HU -> nameHu

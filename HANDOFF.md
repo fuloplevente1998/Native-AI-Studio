@@ -4,6 +4,12 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## Izomtérkép párbeszédablak és segédizmok
+
+- `fix/library-muscle-dialog` a `0e1d8e1e` mainről. Az 1.5.14 készülékes visszajelzése alapján a fő kategóriák közvetlenül szűrnek, a típusok és régiók kizárólag az Izomtérkép külön párbeszédablakában választhatók.
+- A könyvtár a meglévő katalógus elsődleges és segédizom-kulcsait használja. A segédizmok saját sort kapnak, a címlista és a rendes edzésindítás megmarad. A felszerelés menü a már meglévő témás popup és kijelölés festékét használja.
+- A vádli szűrhető, és a térdnél vágott fotó helyett a meglévő teljes alakos sematikus ábrán jelenik meg. Normál és Liquid Compose-regresszió. Fizikai vizuális ellenőrzés és kiadás külön.
+
 ## Izomrész szerinti gyakorlatválasztó · 1.5.14 / 2832
 
 - `feat/exercise-muscle-regions` a `801e6886` mainről. A jóváhagyott mockup alapján a lista fölé nyílik az izomválasztó, választás után összecsukódik, és a vízszintes sávban marad az izomrész. A felszerelés szűrő együtt működik vele.

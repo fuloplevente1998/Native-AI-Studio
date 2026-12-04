@@ -44,21 +44,19 @@ import com.example.ui.viewmodel.selectLanguage
 class ExerciseLibraryCompactRegressionTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Test fun muscleRegionCollapsesAndRemainsInTheSelectedChipInStandardAndLiquidThemes() {
+    @Test fun muscleDialogIncludesSecondaryMusclesAndLeavesCategoryTabsSimpleInBothThemes() {
         val chest = com.example.model.ExerciseCategory.CHEST
         val all = com.example.model.ExerciseCategory.ALL
-        fun exercise(id: String, name: String, equipment: String) =
-            ExerciseItem(id = id, nameHu = name, category = chest, equipmentHu = equipment)
-        val upperDumbbell = exercise("incline-db-press", "Ferdepados kézisúlyzós nyomás", "2 kézisúlyzó")
-        val upperBarbell = exercise("incline-bench-press", "Ferdepados rúdos nyomás", "kétkezes rúd")
-        val lower = exercise("dip", "Tolódzkodás", "tolódzkodó korlát")
-        val untagged = exercise("unclassified", "Általános mellgyakorlat", "2 kézisúlyzó")
+        val exercise = ExerciseItem(id = "incline-db-press", nameHu = "Ferdepados nyomás",
+            category = chest, equipmentHu = "2 kézisúlyzó", catalogMuscleKeys = listOf("chest", "triceps", "shoulders"))
+        val other = ExerciseItem(id = "leg-curl", nameHu = "Lábhajlítás", category = com.example.model.ExerciseCategory.LEGS,
+            equipmentHu = "lábhajlító gép", catalogMuscleKeys = listOf("legs"))
         var category by mutableStateOf(all)
         var paletteId by mutableIntStateOf(1)
         compose.setContent {
             TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(paletteId)) {
                 ExerciseLibraryScreen(
-                    TrainPilotUiState(language = AppLanguage.HU, exercises = listOf(upperDumbbell, upperBarbell, lower, untagged),
+                    TrainPilotUiState(language = AppLanguage.HU, exercises = listOf(exercise, other),
                         selectedExerciseCategory = category),
                     onBack = {}, onOpenSettings = {}, onSearchQueryChange = {},
                     onSelectCategory = { category = it }, onSelectExercise = {}
@@ -68,24 +66,29 @@ class ExerciseLibraryCompactRegressionTest {
         listOf(1, 33).forEach { palette ->
             compose.runOnIdle { paletteId = palette }
             compose.onNodeWithTag("exercise_category_CHEST").performClick()
+            compose.onNodeWithTag("exercise_muscle_picker").assertDoesNotExist()
+            compose.onNodeWithText("Mell (1)").assertIsDisplayed()
+            compose.onNodeWithTag("exercise_library_secondary_incline-db-press", useUnmergedTree = true)
+                .assertTextEquals("Segédizmok: Tricepsz, Váll").assertIsDisplayed()
+            compose.onNodeWithTag("exercise_muscle_toggle").performClick()
             compose.onNodeWithTag("exercise_muscle_picker").assertIsDisplayed()
-            compose.onNodeWithTag("exercise_muscle_UPPER_CHEST").performClick()
+            compose.onNodeWithTag("exercise_muscle_CORE").assertExists()
+            compose.onNodeWithTag("exercise_muscle_UPPER_CHEST").assertExists()
+            compose.onNodeWithTag("exercise_muscle_CALVES").assertExists()
+            compose.onNodeWithTag("exercise_muscle_TRICEPS").performScrollTo().performClick()
             compose.onNodeWithTag("exercise_muscle_picker").assertDoesNotExist()
-            compose.onNodeWithText("Mell · Felső mell").assertIsDisplayed()
+            compose.onNodeWithText("Tricepsz").assertIsDisplayed()
             compose.onNodeWithTag("exercise_library_row_incline-db-press").assertIsDisplayed()
-            compose.onNodeWithTag("exercise_library_row_dip").assertDoesNotExist()
-            compose.onNodeWithTag("exercise_library_row_unclassified").assertDoesNotExist()
-            compose.onNodeWithTag("exercise_category_CHEST").performClick()
-            compose.onNodeWithTag("exercise_muscle_all").performClick()
-            compose.onNodeWithTag("exercise_muscle_picker").assertDoesNotExist()
-            compose.onNodeWithTag("exercise_category_ALL").performClick()
+            compose.onNodeWithTag("exercise_library_row_leg-curl").assertDoesNotExist()
+            compose.onNodeWithTag("exercise_muscle_toggle").performClick()
+            compose.onNodeWithTag("exercise_muscle_all").performScrollTo().performClick()
+            compose.onNodeWithTag("exercise_library_row_leg-curl").assertIsDisplayed()
+            compose.onNodeWithTag("exercise_equipment_filter").performClick()
+            compose.onNodeWithTag("exercise_equipment_DUMBBELL").performClick()
+            compose.onNodeWithTag("exercise_library_row_leg-curl").assertDoesNotExist()
+            compose.onNodeWithTag("exercise_equipment_filter").performClick()
+            compose.onNodeWithTag("exercise_equipment_ALL").performClick()
         }
-        compose.onNodeWithTag("exercise_equipment_filter").performClick()
-        compose.onNodeWithTag("exercise_equipment_DUMBBELL").performClick()
-        compose.onNodeWithTag("exercise_category_CHEST").performClick()
-        compose.onNodeWithTag("exercise_muscle_UPPER_CHEST").performClick()
-        compose.onNodeWithTag("exercise_library_row_incline-db-press").assertIsDisplayed()
-        compose.onNodeWithTag("exercise_library_row_incline-bench-press").assertDoesNotExist()
     }
 
     @Test fun ownFilterAndMenuOfferConfirmedDeletionOnlyForCustomExercises() {

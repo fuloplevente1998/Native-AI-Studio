@@ -24,7 +24,8 @@ internal fun DrawScope.drawAnatomicalFigure(
     armColor: Color,
     coreColor: Color,
     legColor: Color,
-    backColor: Color
+    backColor: Color,
+    calfColor: Color = legColor.copy(alpha = 0.85f)
 ) {
     val stroke = Stroke(width = 1.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
 
@@ -162,13 +163,13 @@ internal fun DrawScope.drawAnatomicalFigure(
 
     // 7. Lower Legs (Calves / Vádli)
     drawRoundRect(
-        color = legColor.copy(alpha = 0.85f),
+        color = calfColor,
         topLeft = Offset(cx - h * 0.09f, h * 0.735f),
         size = Size(h * 0.072f, h * 0.19f),
         cornerRadius = CornerRadius(12f, 12f)
     )
     drawRoundRect(
-        color = legColor.copy(alpha = 0.85f),
+        color = calfColor,
         topLeft = Offset(cx + h * 0.018f, h * 0.735f),
         size = Size(h * 0.072f, h * 0.19f),
         cornerRadius = CornerRadius(12f, 12f)
