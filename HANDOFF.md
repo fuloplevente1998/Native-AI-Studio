@@ -4,6 +4,12 @@
 Kódmunka: [CODEMAP](docs/CODEMAP.md) releváns része → célzott forrás/teszt. Ez a lap állapot, nem engedély.
 Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE_AGENT_WORKFLOW.md).
 
+## Izomrész szerinti gyakorlatválasztó · 1.5.14 / 2832
+
+- `feat/exercise-muscle-regions` a `801e6886` mainről. A jóváhagyott mockup alapján a lista fölé nyílik az izomválasztó, választás után összecsukódik, és a vízszintes sávban marad az izomrész. A felszerelés szűrő együtt működik vele.
+- A mell, váll, hát és láb pilot régiói stabil katalógus-ID-khez és külön anatómiai maszkokhoz kötöttek. A besorolás a könyvtár szűréséhez tartozik, a napló és az izomterhelés számítása érintetlen. Normál és Liquid Compose-regresszió.
+- Jóváhagyott kiadási kódok: telefon 283200, Wear 283202. Draft PR, teljes CI, main, aláírás és a GitHub Release státuszát a PR átadója rögzíti. Fizikai megjelenés külön ellenőrzendő.
+
 ## GitHub Releases – páros build
 
 - A `ci/github-signed-releases` ág a sikeres main aláírási futás négy ellenőrzött fájlját publikálja. A kiadási leírás két platform és négy nyelv szerint készül a [Play-mintából](docs/PLAY_LISTING.md#github-releases--páros-build).
