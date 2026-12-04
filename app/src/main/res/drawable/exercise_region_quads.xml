@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp" android:height="200dp"
+    android:viewportWidth="1536" android:viewportHeight="1024">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M322 722Q358 703 381 811Q387 875 337 939Q301 932 305 851Q308 778 322 722Z M547 722Q585 706 606 801Q619 882 590 939Q555 936 529 855Q528 798 547 722Z" />
+</vector>
