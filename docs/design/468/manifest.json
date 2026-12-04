@@ -7,841 +7,2673 @@
       "file": "stills/db-squat.webp",
       "hu": "Guggolás 2 kézisúlyzóval",
       "equipment": "2 kézisúlyzó",
-      "sha256": "a053afdb9ad764d9c000be6ba042f68f340a1930070c2f6fd3ea08fbe8c42006"
+      "sha256": "a053afdb9ad764d9c000be6ba042f68f340a1930070c2f6fd3ea08fbe8c42006",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-squat/clip.mp4",
+          "sha256": "9aa17c2262b2313a5ac52229f7d515785c339457f9119ee986d6eb86369ac600",
+          "bytes": 46521
+        },
+        "poster": {
+          "asset": "exercise-videos/db-squat/poster.webp",
+          "sha256": "d8025304f5aaa0f731d253d2ba2d73904c29f957f25a9255164e8467f5dfa6ac",
+          "bytes": 4992
+        }
+      }
     },
     "db-floor-press": {
       "file": "stills/db-floor-press.webp",
       "hu": "Földön fekve nyomás",
       "equipment": "2 kézisúlyzó",
-      "sha256": "a79d9ef4a5c1b2188cff9728d919b66d7bc123e38adb0c28dec79d4806473cc9"
+      "sha256": "a79d9ef4a5c1b2188cff9728d919b66d7bc123e38adb0c28dec79d4806473cc9",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-floor-press/clip.mp4",
+          "sha256": "8f7d3ae61648b29c8503be496c64ee2ef58a5043ec5b99012c2701c8373e5459",
+          "bytes": 38656
+        },
+        "poster": {
+          "asset": "exercise-videos/db-floor-press/poster.webp",
+          "sha256": "ed6d4c6c02ad3a8d3a66c9868df5862d7a7963b2474abf9effc21ce94bd51f4d",
+          "bytes": 7806
+        }
+      }
     },
     "one-arm-row": {
       "file": "stills/one-arm-row.webp",
       "hu": "Egykezes evezés",
       "equipment": "1 kézisúlyzó + támasz",
-      "sha256": "67ee061a9d2d6496098d0c880afd38f055804f6857e3313a786a655f67984f3d"
+      "sha256": "67ee061a9d2d6496098d0c880afd38f055804f6857e3313a786a655f67984f3d",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/one-arm-row/clip.mp4",
+          "sha256": "9332b9abdafead5e50b381c7c11f01ece5ae2d629ee365d10b9861790ae61014",
+          "bytes": 40638
+        },
+        "poster": {
+          "asset": "exercise-videos/one-arm-row/poster.webp",
+          "sha256": "28c5570cfec4bfb8058f706cfa3af26389206caad83712834bdfc57055b028ac",
+          "bytes": 10158
+        }
+      }
     },
     "rdl": {
       "file": "stills/rdl.webp",
       "hu": "Román felhúzás – kétkezes rúddal",
       "equipment": "kétkezes rúd",
-      "sha256": "7925b8f9da861221731faca5dec881b715be92364f19bc3e599bbe784afd0482"
+      "sha256": "7925b8f9da861221731faca5dec881b715be92364f19bc3e599bbe784afd0482",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/rdl/clip.mp4",
+          "sha256": "be5313cfa7a9fa4b86a7396154f1c6440ef1b2521ba227f31f10f820385d291a",
+          "bytes": 52494
+        },
+        "poster": {
+          "asset": "exercise-videos/rdl/poster.webp",
+          "sha256": "579fd7c69b7103c8c2bfd0a181ad0fde286e39536704096bb776637b74d61dbe",
+          "bytes": 5876
+        }
+      }
     },
     "db-curl": {
       "file": "stills/db-curl.webp",
       "hu": "Bicepszezés",
       "equipment": "2 kézisúlyzó",
-      "sha256": "6d7d7208d71ca1c921c93bb0f1cd30c64a5c9891cbb00f0c40f2692385bf87cb"
+      "sha256": "6d7d7208d71ca1c921c93bb0f1cd30c64a5c9891cbb00f0c40f2692385bf87cb",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-curl/clip.mp4",
+          "sha256": "7ea9fc13b7684fc8235fa49877ad0243b36d9da99a17501e7a70120df21fa90e",
+          "bytes": 30219
+        },
+        "poster": {
+          "asset": "exercise-videos/db-curl/poster.webp",
+          "sha256": "db46d33fa133be1a62613a68b5d8783cfa44ac4c599a6ae9e86386f1c969718f",
+          "bytes": 5012
+        }
+      }
     },
     "reverse-lunge": {
       "file": "stills/reverse-lunge.webp",
       "hu": "Hátralépős kitörés",
       "equipment": "2 kézisúlyzó",
-      "sha256": "49b733e6261e5d57af4b0f0f51ac9b7c7010717991b890766e9ea2a5f4ff53c4"
+      "sha256": "49b733e6261e5d57af4b0f0f51ac9b7c7010717991b890766e9ea2a5f4ff53c4",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/reverse-lunge/clip.mp4",
+          "sha256": "9d9a8e90abd69b06754c30090201abea93e30e1ee5a16f3f0eee3373230e6637",
+          "bytes": 42654
+        },
+        "poster": {
+          "asset": "exercise-videos/reverse-lunge/poster.webp",
+          "sha256": "458ac9363719141aef2ab02d3ae5081e2ef3b0099c47a0b492e6848157868278",
+          "bytes": 4878
+        }
+      }
     },
     "db-ohp": {
       "file": "stills/db-ohp.webp",
       "hu": "Fej fölé nyomás",
       "equipment": "2 kézisúlyzó",
-      "sha256": "d1c1121fe229e8d89753b7be976d5b562e4e4f5cbef5afd13826b58012049492"
+      "sha256": "d1c1121fe229e8d89753b7be976d5b562e4e4f5cbef5afd13826b58012049492",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-ohp/clip.mp4",
+          "sha256": "7fcccd8e5c7b36de943af2609f72fb36227afd931375dc6752b860aa644c865e",
+          "bytes": 26659
+        },
+        "poster": {
+          "asset": "exercise-videos/db-ohp/poster.webp",
+          "sha256": "cb7837872cb03abfe7522c84c3b682f42477b35eabc9f6b9ce28c1e423a46d22",
+          "bytes": 5008
+        }
+      }
     },
     "barbell-row": {
       "file": "stills/barbell-row.webp",
       "hu": "Döntött törzsű evezés – kétkezes rúddal",
       "equipment": "kétkezes rúd",
-      "sha256": "2f979dc30e71cff05f9db41a0fa24fe913e123969770c158aeff737217971bc0"
+      "sha256": "2f979dc30e71cff05f9db41a0fa24fe913e123969770c158aeff737217971bc0",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/barbell-row/clip.mp4",
+          "sha256": "6195d8ae724f30ba5bb004348d5352626fc065bca85381154a004b9fb0803c0d",
+          "bytes": 45770
+        },
+        "poster": {
+          "asset": "exercise-videos/barbell-row/poster.webp",
+          "sha256": "f33987152c96c49f6f2d3975025b313f1bee95a5cfdc7e06f2b858a26e5d6406",
+          "bytes": 7636
+        }
+      }
     },
     "pushup": {
       "file": "stills/pushup.webp",
       "hu": "Fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "c3de0429d4fe9674d0ddb06958d8504c48bd02512e8c4220a02c7996e57347be"
+      "sha256": "c3de0429d4fe9674d0ddb06958d8504c48bd02512e8c4220a02c7996e57347be",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/pushup/clip.mp4",
+          "sha256": "7edba32eb98b39c32a20c04efffc9f49d0c19c746561e4c0be18f9969c86ed08",
+          "bytes": 67778
+        },
+        "poster": {
+          "asset": "exercise-videos/pushup/poster.webp",
+          "sha256": "dd794a78f69ba2cf8151ca59f826ba4d6f7cceaea5d3e8781d5aaf7ece3752d3",
+          "bytes": 7468
+        }
+      }
     },
     "oh-triceps": {
       "file": "stills/oh-triceps.webp",
       "hu": "Tricepsz fej fölött",
       "equipment": "1 kézisúlyzó",
-      "sha256": "09717212bd6a5a46f6e1eba4e758592aefc2d386845cfb18cc8d701c30bed5e0"
+      "sha256": "09717212bd6a5a46f6e1eba4e758592aefc2d386845cfb18cc8d701c30bed5e0",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/oh-triceps/clip.mp4",
+          "sha256": "584d8cd92b19c8a591bfc256b526020e0ddceb2d745cc73e5701f4c820f4635a",
+          "bytes": 22269
+        },
+        "poster": {
+          "asset": "exercise-videos/oh-triceps/poster.webp",
+          "sha256": "05d19a99ac3829f4e51579a42ccef1c9344367c9912b3e25a5d3b3eddf0f069b",
+          "bytes": 4578
+        }
+      }
     },
     "crunch": {
       "file": "stills/crunch.webp",
       "hu": "Hasprés",
       "equipment": "testsúly",
-      "sha256": "99c1b2c6332ae3f22f6fdd3d5efd47bcf94691eef90d4e1462ad09129adc462c"
+      "sha256": "99c1b2c6332ae3f22f6fdd3d5efd47bcf94691eef90d4e1462ad09129adc462c",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/crunch/clip.mp4",
+          "sha256": "51b58824848f822f4b8d9d8545642f3dfc56f317fdfd40f6506fdcfa52517574",
+          "bytes": 29793
+        },
+        "poster": {
+          "asset": "exercise-videos/crunch/poster.webp",
+          "sha256": "2fc597b47e51aa8d4d0c433aa9a9c459f8666f2b7021d6945ee158de75d7218e",
+          "bytes": 6714
+        }
+      }
     },
     "plank": {
       "file": "stills/plank.webp",
       "hu": "Plank (alkartámasz)",
       "equipment": "testsúly",
-      "sha256": "bed98716858d3e9878e51cb86abe9db679ac763797ede78ffd884fe1658e5b5e"
+      "sha256": "bed98716858d3e9878e51cb86abe9db679ac763797ede78ffd884fe1658e5b5e",
+      "offlineVideo": {
+        "frames": 96,
+        "clip": {
+          "asset": "exercise-videos/plank/clip.mp4",
+          "sha256": "5c5714fc269fc6d9d82baa8acfdc2b78261d903f3b7112de3a377a6e6a311ef2",
+          "bytes": 18520
+        },
+        "poster": {
+          "asset": "exercise-videos/plank/poster.webp",
+          "sha256": "99a5ed47a0e2c58085ca399f0d760084e2d77fc02ef7c10f5385dec75192f768",
+          "bytes": 7340
+        }
+      }
     },
     "goblet-squat": {
       "file": "stills/goblet-squat.webp",
       "hu": "Goblet guggolás",
       "equipment": "1 kézisúlyzó",
-      "sha256": "8c5f814edd4c092ee2c463f12ee60854ea05e31a054d6eebc205e85bb15239f0"
+      "sha256": "8c5f814edd4c092ee2c463f12ee60854ea05e31a054d6eebc205e85bb15239f0",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/goblet-squat/clip.mp4",
+          "sha256": "88a5e2564225c14afd4f73c353023f48300bc5a5d87827a7c0c646aa0377f86e",
+          "bytes": 39897
+        },
+        "poster": {
+          "asset": "exercise-videos/goblet-squat/poster.webp",
+          "sha256": "52d1ad7cdb5863f104dfd74e8f1062b1e9f3d4f698d5d990d88876455208d6d9",
+          "bytes": 4794
+        }
+      }
     },
     "bulgarian-split-squat": {
       "file": "stills/bulgarian-split-squat.webp",
       "hu": "Bolgár guggolás",
       "equipment": "2 kézisúlyzó + támasz",
-      "sha256": "b3c8e067c42b407dda2e492fd0f8a543224c0f39a81e21cf3254e7777c492bc6"
+      "sha256": "b3c8e067c42b407dda2e492fd0f8a543224c0f39a81e21cf3254e7777c492bc6",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/bulgarian-split-squat/clip.mp4",
+          "sha256": "353fa91b4d458142c7722b844f1db9ccb5f7e691b59d13aafa7f481fbd889515",
+          "bytes": 34437
+        },
+        "poster": {
+          "asset": "exercise-videos/bulgarian-split-squat/poster.webp",
+          "sha256": "2d1273e31658a2d45fd4c479955e8543f9970010820f0fa468a4800d785ae1fb",
+          "bytes": 5274
+        }
+      }
     },
     "db-pullover": {
       "file": "stills/db-pullover.webp",
       "hu": "Kézisúlyzós pullover",
       "equipment": "1 kézisúlyzó",
-      "sha256": "ad2e14258c7c80e4b52efb6221e91c40d32eb60583b34a7a230db457a59730c9"
+      "sha256": "ad2e14258c7c80e4b52efb6221e91c40d32eb60583b34a7a230db457a59730c9",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-pullover/clip.mp4",
+          "sha256": "272c8e3e3ff890fd6489af6d8a150b2b0187cf2e1e35e4e00dd9a125c9c0e61d",
+          "bytes": 32399
+        },
+        "poster": {
+          "asset": "exercise-videos/db-pullover/poster.webp",
+          "sha256": "e34b8bf6aee2e088b6d34e990c26e2aafc89a1e847124161eb959edbb4682ea9",
+          "bytes": 7946
+        }
+      }
     },
     "lateral-raise": {
       "file": "stills/lateral-raise.webp",
       "hu": "Oldalemelés",
       "equipment": "2 kézisúlyzó",
-      "sha256": "5829e55d8ace3f415856fbf517e50e00d342fab5aa525d2f508b8c4b4f6d3279"
+      "sha256": "5829e55d8ace3f415856fbf517e50e00d342fab5aa525d2f508b8c4b4f6d3279",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/lateral-raise/clip.mp4",
+          "sha256": "ed56ad5ebf3f39a812c01749e6f091baf3f494cb663a27d752d7ad02280d574c",
+          "bytes": 30262
+        },
+        "poster": {
+          "asset": "exercise-videos/lateral-raise/poster.webp",
+          "sha256": "6e3fd29d3021bb60a832a757cf94130cf6352274bf7f146d28d0634252992bf6",
+          "bytes": 5316
+        }
+      }
     },
     "hammer-curl": {
       "file": "stills/hammer-curl.webp",
       "hu": "Kalapács bicepszezés",
       "equipment": "2 kézisúlyzó",
-      "sha256": "14f45dad41d7eab59c9b22c9a6c4da63a4ec8cce01a26ac58ccbb8826bae4879"
+      "sha256": "14f45dad41d7eab59c9b22c9a6c4da63a4ec8cce01a26ac58ccbb8826bae4879",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/hammer-curl/clip.mp4",
+          "sha256": "2d1a4fc56bb0c6791e8a48492d197873db1507946177f506d970001793be1a36",
+          "bytes": 29601
+        },
+        "poster": {
+          "asset": "exercise-videos/hammer-curl/poster.webp",
+          "sha256": "2b573ab08fefecebcd000f3ededb82fa58164e709c667a36650fe2463b4381be",
+          "bytes": 4986
+        }
+      }
     },
     "close-pushup": {
       "file": "stills/close-pushup.webp",
       "hu": "Szűk fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "914edf46a8e2d40c372dc8b2a952c72d9f7c77cb21cd35882ed494b4ce9e5672"
+      "sha256": "914edf46a8e2d40c372dc8b2a952c72d9f7c77cb21cd35882ed494b4ce9e5672",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/close-pushup/clip.mp4",
+          "sha256": "67c580f8b43e9c9194b0b362930f557ee42f22467db70b713117a2063d9befe4",
+          "bytes": 67096
+        },
+        "poster": {
+          "asset": "exercise-videos/close-pushup/poster.webp",
+          "sha256": "310609c0da303fbf892c8d65456794f1482396d0db4ecf26a25fb6c5722e7529",
+          "bytes": 8078
+        }
+      }
     },
     "leg-press": {
       "file": "stills/leg-press.webp",
       "hu": "Lábtoló gép",
       "equipment": "lábtoló gép",
-      "sha256": "01647ba7350d2e0c2c2732f3b91d0415c21349cc485ac5e0d2048fb3ceeda5b5"
+      "sha256": "01647ba7350d2e0c2c2732f3b91d0415c21349cc485ac5e0d2048fb3ceeda5b5",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/leg-press/clip.mp4",
+          "sha256": "391e8ce74462c6756e3d5c58e14957ecbf82e4fbcb6cc9c8140be99f8a619dcc",
+          "bytes": 54292
+        },
+        "poster": {
+          "asset": "exercise-videos/leg-press/poster.webp",
+          "sha256": "e71cc7700bdae67dd6a4d9774055fd53a1b1bfb82e14bbb3daeb8ac7d0d02719",
+          "bytes": 12500
+        }
+      }
     },
     "machine-chest-press": {
       "file": "stills/machine-chest-press.webp",
       "hu": "Mellnyomó gép",
       "equipment": "mellnyomó gép",
-      "sha256": "f513bb9372e6029845efb1dc5e7fb5516c9cca93d369b749c180ffdbd33a24ad"
+      "sha256": "f513bb9372e6029845efb1dc5e7fb5516c9cca93d369b749c180ffdbd33a24ad",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/machine-chest-press/clip.mp4",
+          "sha256": "737974ca37464873d771b5251b0db4fd1464c9e5c905105594b3df978bc780a1",
+          "bytes": 49918
+        },
+        "poster": {
+          "asset": "exercise-videos/machine-chest-press/poster.webp",
+          "sha256": "ac137f0eceaa0f6f198f89f58db1c2c86e0c2327ce709cf32e66a6051353ee55",
+          "bytes": 9608
+        }
+      }
     },
     "lat-pulldown": {
       "file": "stills/lat-pulldown.webp",
       "hu": "Lehúzás mellhez",
       "equipment": "csigás lehúzó",
-      "sha256": "90fbc06b7208d0045985b685b1d420823e5b0acc115a93be65158e9514800b97"
+      "sha256": "90fbc06b7208d0045985b685b1d420823e5b0acc115a93be65158e9514800b97",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/lat-pulldown/clip.mp4",
+          "sha256": "4c99695f7f5086227ce1d22620a24b871b78744b151c5d210e6a5046c599b63f",
+          "bytes": 32552
+        },
+        "poster": {
+          "asset": "exercise-videos/lat-pulldown/poster.webp",
+          "sha256": "321f1919344ee6a9c7aad83c90fc8f87f50cc86f12d5482d41c8771f106e6f29",
+          "bytes": 7826
+        }
+      }
     },
     "seated-cable-row": {
       "file": "stills/seated-cable-row.webp",
       "hu": "Ülő csigás evezés",
       "equipment": "csigás gép",
-      "sha256": "46217b3bbff62bbc4579e1c472c97ca4905ed3f589aee7d019b119498e874160"
+      "sha256": "46217b3bbff62bbc4579e1c472c97ca4905ed3f589aee7d019b119498e874160",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/seated-cable-row/clip.mp4",
+          "sha256": "51d2126a95b07f3b5ab2508b506e570a63c888581c6bc74e1e9c02f856ab0292",
+          "bytes": 40252
+        },
+        "poster": {
+          "asset": "exercise-videos/seated-cable-row/poster.webp",
+          "sha256": "cd683cb4b6a6e7803791cd8f9fdaa6bb602e120f324943ce5f60c5cfc2acef6f",
+          "bytes": 8388
+        }
+      }
     },
     "leg-curl": {
       "file": "stills/leg-curl.webp",
       "hu": "Lábhajlító gép",
       "equipment": "lábhajlító gép",
-      "sha256": "0de7420d9bd17f721913cbaedba0ab17daf1be81f38b57f1998349d608d92203"
+      "sha256": "0de7420d9bd17f721913cbaedba0ab17daf1be81f38b57f1998349d608d92203",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/leg-curl/clip.mp4",
+          "sha256": "242304c63560b95e0bb78f2834462b176aa8e87a11405f958da0b2fd3346b877",
+          "bytes": 41913
+        },
+        "poster": {
+          "asset": "exercise-videos/leg-curl/poster.webp",
+          "sha256": "d946c57d57c48fa8ebe39e2527947e052ab49458b3fa1795f7587548096ce4cf",
+          "bytes": 8226
+        }
+      }
     },
     "machine-shoulder-press": {
       "file": "stills/machine-shoulder-press.webp",
       "hu": "Vállnyomó gép",
       "equipment": "vállnyomó gép",
-      "sha256": "ce89c80dcd923c637e72486238c71eba4ea61d4fb21384794d654cfa2842a0aa"
+      "sha256": "ce89c80dcd923c637e72486238c71eba4ea61d4fb21384794d654cfa2842a0aa",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/machine-shoulder-press/clip.mp4",
+          "sha256": "47a6cc1ceb13e8ef3488630eb70b7c8807482711edb753b36604693be99646d0",
+          "bytes": 39166
+        },
+        "poster": {
+          "asset": "exercise-videos/machine-shoulder-press/poster.webp",
+          "sha256": "30a899ec732e1a2c90177474b6c4ef35af4f010699ec1b3f93dd7f6d3db2d72b",
+          "bytes": 8068
+        }
+      }
     },
     "cable-triceps": {
       "file": "stills/cable-triceps.webp",
       "hu": "Csigás tricepsz lenyomás",
       "equipment": "csiga",
-      "sha256": "f7bea736be920379f3a047ab8cf6d5e62e28b76397f708a7b5a729bd680d31b9"
+      "sha256": "f7bea736be920379f3a047ab8cf6d5e62e28b76397f708a7b5a729bd680d31b9",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/cable-triceps/clip.mp4",
+          "sha256": "026064cb501aed8065860d425e1d951eee3392c53ed2630b29c63da9f5bc67ae",
+          "bytes": 25727
+        },
+        "poster": {
+          "asset": "exercise-videos/cable-triceps/poster.webp",
+          "sha256": "589ae9b784724cab2bf20dddf16c3cfc8e8ccb00773ae6a99a1ebc197dd77b53",
+          "bytes": 5864
+        }
+      }
     },
     "cable-curl": {
       "file": "stills/cable-curl.webp",
       "hu": "Csigás bicepszezés",
       "equipment": "csiga",
-      "sha256": "b6b5464aa3450b464efebc44fdf45514a224f8b8cd84df8e60f984799768e1b8"
+      "sha256": "b6b5464aa3450b464efebc44fdf45514a224f8b8cd84df8e60f984799768e1b8",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/cable-curl/clip.mp4",
+          "sha256": "477bdd9c9979685a1fd89853f369388ce217bc2a5d46eec2dc15a91a288fc52c",
+          "bytes": 24291
+        },
+        "poster": {
+          "asset": "exercise-videos/cable-curl/poster.webp",
+          "sha256": "877a926eb39db3114c7b6e2498ca320aee0523dcb63681e2cec70b5d32a5be60",
+          "bytes": 5946
+        }
+      }
     },
     "bodyweight-squat": {
       "file": "stills/bodyweight-squat.webp",
       "hu": "Saját testsúlyos guggolás",
       "equipment": "testsúly",
-      "sha256": "52b8fc9c0fa294496cd398659897994cc766b2d31d1387f6cfba8c096bf9a516"
+      "sha256": "52b8fc9c0fa294496cd398659897994cc766b2d31d1387f6cfba8c096bf9a516",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/bodyweight-squat/clip.mp4",
+          "sha256": "ea845f4341d27066698b93c9eab5c50975955f7513559f511e360ba45292b3e7",
+          "bytes": 45938
+        },
+        "poster": {
+          "asset": "exercise-videos/bodyweight-squat/poster.webp",
+          "sha256": "a63915e0c36d92868044656a39a3f8c7959fdb38f3d948f8976157bd7ece7d88",
+          "bytes": 4638
+        }
+      }
     },
     "glute-bridge": {
       "file": "stills/glute-bridge.webp",
       "hu": "Farizomhíd",
       "equipment": "testsúly",
-      "sha256": "e4ce75f888263fecf01e7a4b71e7af3823d2f08415ec4107e1ed8e4f68921ce8"
+      "sha256": "e4ce75f888263fecf01e7a4b71e7af3823d2f08415ec4107e1ed8e4f68921ce8",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/glute-bridge/clip.mp4",
+          "sha256": "c141a88df6dc8d299d07b8100faf8a6875dd895a952a3ce73356c63450ac9f81",
+          "bytes": 38282
+        },
+        "poster": {
+          "asset": "exercise-videos/glute-bridge/poster.webp",
+          "sha256": "7995a6f62bb3a50e16765b2bce93ffdb4b30e7425ba1ca00203ddfaf944e541e",
+          "bytes": 6770
+        }
+      }
     },
     "dead-bug": {
       "file": "stills/dead-bug.webp",
       "hu": "Dead bug – ellentétes kar-láb nyújtás",
       "equipment": "testsúly",
-      "sha256": "b8b8510fb0b89d01279d884ec0b7d3aff50e6c6ed0d0c1b2995b9909e8ed436c"
+      "sha256": "b8b8510fb0b89d01279d884ec0b7d3aff50e6c6ed0d0c1b2995b9909e8ed436c",
+      "offlineVideo": {
+        "frames": 120,
+        "clip": {
+          "asset": "exercise-videos/dead-bug/clip.mp4",
+          "sha256": "727105f26af24226423cd2f6ffccae582bf9cdbafd660f2a82a184f3421cb605",
+          "bytes": 57929
+        },
+        "poster": {
+          "asset": "exercise-videos/dead-bug/poster.webp",
+          "sha256": "a70eaf20a8d629d7f5d1a33a44d007132b49cc3dda452f0212408069d4e54131",
+          "bytes": 6092
+        }
+      }
     },
     "bird-dog": {
       "file": "stills/bird-dog.webp",
       "hu": "Bird dog – négykézláb kar-láb nyújtás",
       "equipment": "testsúly",
-      "sha256": "29d293ececc2f64f7f2f65f36bf1a28eeb0dbac36dd89c5e5128b176eeda057b"
+      "sha256": "29d293ececc2f64f7f2f65f36bf1a28eeb0dbac36dd89c5e5128b176eeda057b",
+      "offlineVideo": {
+        "frames": 120,
+        "clip": {
+          "asset": "exercise-videos/bird-dog/clip.mp4",
+          "sha256": "c09950a3148ed6675ee6ca194c612a0846b4e1fd4bf2d88360d7417cdca4c3b3",
+          "bytes": 59185
+        },
+        "poster": {
+          "asset": "exercise-videos/bird-dog/poster.webp",
+          "sha256": "d49fde234abb8198d7b2db5ec16ce1de915632fc2d3e1162390feda94724e4eb",
+          "bytes": 6102
+        }
+      }
     },
     "side-plank": {
       "file": "stills/side-plank.webp",
       "hu": "Oldalsó plank",
       "equipment": "testsúly",
-      "sha256": "d8b444988891b991d8ecf1dfeb41c5aea20cda1197a7d05c3129015dd4231925"
+      "sha256": "d8b444988891b991d8ecf1dfeb41c5aea20cda1197a7d05c3129015dd4231925",
+      "offlineVideo": {
+        "frames": 96,
+        "clip": {
+          "asset": "exercise-videos/side-plank/clip.mp4",
+          "sha256": "b861b1943cc255ef21ffe7e7c1f3836087e90eba9294acf8d0fd17ddce0525e4",
+          "bytes": 15475
+        },
+        "poster": {
+          "asset": "exercise-videos/side-plank/poster.webp",
+          "sha256": "a44e72cd84b2f343840b4de612e40ff1ef63fb32e614af66a8b22b44a99d1e94",
+          "bytes": 5576
+        }
+      }
     },
     "calf-raise": {
       "file": "stills/calf-raise.webp",
       "hu": "Álló vádliemelés",
       "equipment": "testsúly + stabil támasz",
-      "sha256": "a0651b8e992429d1619f9c0a57c4c35e98d597c17e528ff77a4cc970fa0f7a1f"
+      "sha256": "a0651b8e992429d1619f9c0a57c4c35e98d597c17e528ff77a4cc970fa0f7a1f",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/calf-raise/clip.mp4",
+          "sha256": "e5f937dd4eae1de3220cb6ac58235d77b6be9cdf399ca0ab3cd9bdb53cb551d6",
+          "bytes": 22191
+        },
+        "poster": {
+          "asset": "exercise-videos/calf-raise/poster.webp",
+          "sha256": "a2075a1f72e5a43c0b7e8a5dec69c712c25380eb411c6d12d5abf679a346968c",
+          "bytes": 6080
+        }
+      }
     },
     "db-step-up": {
       "file": "stills/db-step-up.webp",
       "hu": "Fellépés kézisúlyzókkal",
       "equipment": "2 kézisúlyzó + stabil fellépő",
-      "sha256": "5b1e7aee5a3a9c945251203b4e2f4a51671d18e66f8f9285b722417c62be4101"
+      "sha256": "5b1e7aee5a3a9c945251203b4e2f4a51671d18e66f8f9285b722417c62be4101",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-step-up/clip.mp4",
+          "sha256": "ec9d43698ce1b5b162b504a098195135dd1b346dd28d835d39a1a5c6b47947d5",
+          "bytes": 37810
+        },
+        "poster": {
+          "asset": "exercise-videos/db-step-up/poster.webp",
+          "sha256": "ccc97c5b96b98be185c6fe46e51acd1eb93787d4b9b608512e7178743007aec7",
+          "bytes": 5326
+        }
+      }
     },
     "db-rdl": {
       "file": "stills/db-rdl.webp",
       "hu": "Román felhúzás kézisúlyzókkal",
       "equipment": "2 kézisúlyzó",
-      "sha256": "496471c5bc4c239e532128b0ba0116ccf697e84bed31d5071b911b8d04001b0b"
+      "sha256": "496471c5bc4c239e532128b0ba0116ccf697e84bed31d5071b911b8d04001b0b",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-rdl/clip.mp4",
+          "sha256": "6caeb99086ce9247b913bcc1dfc1b80e5fffc44509f1a08b13ae055676aca79a",
+          "bytes": 44007
+        },
+        "poster": {
+          "asset": "exercise-videos/db-rdl/poster.webp",
+          "sha256": "29cd44221185197dbed22e93444b8e5a164e17d213f135a2e0d5e528f7a3b427",
+          "bytes": 5008
+        }
+      }
     },
     "db-bench-press": {
       "file": "stills/db-bench-press.webp",
       "hu": "Kézisúlyzós fekvenyomás padon",
       "equipment": "2 kézisúlyzó + vízszintes pad",
-      "sha256": "f93f3e32216be43701d917be20d2013c27cd5ea36277564c6ad58742635076bf"
+      "sha256": "f93f3e32216be43701d917be20d2013c27cd5ea36277564c6ad58742635076bf",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-bench-press/clip.mp4",
+          "sha256": "5138a6975d46d1e4a34b15eea146a15599750f967209f37e94bc140c0738e09e",
+          "bytes": 34855
+        },
+        "poster": {
+          "asset": "exercise-videos/db-bench-press/poster.webp",
+          "sha256": "73d3f0cf7fb52aa332eb6fc361c8a24f6e61976974b150fa5b065e5438d35474",
+          "bytes": 9112
+        }
+      }
     },
     "incline-db-press": {
       "file": "stills/incline-db-press.webp",
       "hu": "Kézisúlyzós nyomás ferde padon",
       "equipment": "2 kézisúlyzó + állítható pad",
-      "sha256": "452a98f9aa81e9b9902b1e30ef21ec5c75b50a7378973ab6142f2e20a4c4c96a"
+      "sha256": "452a98f9aa81e9b9902b1e30ef21ec5c75b50a7378973ab6142f2e20a4c4c96a",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/incline-db-press/clip.mp4",
+          "sha256": "057f3c43741697bb061a004fc750f1d9d3f27674acf84e9f7b2141e3a3b380ce",
+          "bytes": 34277
+        },
+        "poster": {
+          "asset": "exercise-videos/incline-db-press/poster.webp",
+          "sha256": "94c97bbcc31fbbb7efad8f02c4e60172ffca3b6e2ed085ff94971f71e5e9b92f",
+          "bytes": 8576
+        }
+      }
     },
     "db-reverse-fly": {
       "file": "stills/db-reverse-fly.webp",
       "hu": "Döntött törzsű oldalemelés",
       "equipment": "2 kézisúlyzó",
-      "sha256": "deae39fe152f2cdeb74e2289274c3aa60d97e64e14df290501b7a19484397bcb"
+      "sha256": "deae39fe152f2cdeb74e2289274c3aa60d97e64e14df290501b7a19484397bcb",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-reverse-fly/clip.mp4",
+          "sha256": "2e9b4345934cf79169e489b7b70d3f5fe24b607ada9db7bdbc97d7ba0164752e",
+          "bytes": 37496
+        },
+        "poster": {
+          "asset": "exercise-videos/db-reverse-fly/poster.webp",
+          "sha256": "8f80aa368a0abe47f8ccdf36354940e942713881d15080499bbd41336f40a408",
+          "bytes": 6020
+        }
+      }
     },
     "face-pull": {
       "file": "stills/face-pull.webp",
       "hu": "Köteles húzás archoz",
       "equipment": "csiga + kötél",
-      "sha256": "1e948bfbed11b877a918c508dcb0059a03dc10e993a29c57e4ba194e53ddcc9e"
+      "sha256": "1e948bfbed11b877a918c508dcb0059a03dc10e993a29c57e4ba194e53ddcc9e",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/face-pull/clip.mp4",
+          "sha256": "9b6901b1a592fd2d97c05cad6966191a038ae5dfa619b9d0209355d106459fb6",
+          "bytes": 25257
+        },
+        "poster": {
+          "asset": "exercise-videos/face-pull/poster.webp",
+          "sha256": "bc56ed4e7a4d2b05399842dc0276c13e09fdaae9a53c3a44135e0954597c580c",
+          "bytes": 6050
+        }
+      }
     },
     "leg-extension": {
       "file": "stills/leg-extension.webp",
       "hu": "Lábnyújtó gép",
       "equipment": "lábnyújtó gép",
-      "sha256": "863fcd743dbd6519bcd9e892f8a2b0f33825c7d8c34f854a8827825f53e333c7"
+      "sha256": "863fcd743dbd6519bcd9e892f8a2b0f33825c7d8c34f854a8827825f53e333c7",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/leg-extension/clip.mp4",
+          "sha256": "f282047abcf6c93c565e661f737257b196868a23c210bdac5cc8f0d86b154a02",
+          "bytes": 51239
+        },
+        "poster": {
+          "asset": "exercise-videos/leg-extension/poster.webp",
+          "sha256": "e53052a9dd792b1322a9ac29df6bef1f7bd87552a2529370803824867dfc6b80",
+          "bytes": 9306
+        }
+      }
     },
     "cable-fly": {
       "file": "stills/cable-fly.webp",
       "hu": "Álló csigás tárogatás",
       "equipment": "kétoldali csiga",
-      "sha256": "b361a1f4cd2551df3e643c8e81b5568d3fd44d0bfacdac71cb15285b06975216"
+      "sha256": "b361a1f4cd2551df3e643c8e81b5568d3fd44d0bfacdac71cb15285b06975216",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/cable-fly/clip.mp4",
+          "sha256": "c1a5f7530c88179cbf1741861cfeaa5327959c7792e68dfe4384d812e6a925d8",
+          "bytes": 28200
+        },
+        "poster": {
+          "asset": "exercise-videos/cable-fly/poster.webp",
+          "sha256": "e14a064804fd310f05bf10be806337788d5eb9a903f724d62436c40c75fba701",
+          "bytes": 7292
+        }
+      }
     },
     "incline-pushup": {
       "file": "stills/incline-pushup.webp",
       "hu": "Emelt fekvőtámasz",
       "equipment": "testsúly + stabil pad/támasz",
-      "sha256": "225718f7feea06439680c76e9120f2aac0eb6fac91c68bae127ba84a3ca1709c"
+      "sha256": "225718f7feea06439680c76e9120f2aac0eb6fac91c68bae127ba84a3ca1709c",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/incline-pushup/clip.mp4",
+          "sha256": "85a64dee89a6ace0cf8eec8e1006a44924d73bfb485425d526fb0ced3f2b47e8",
+          "bytes": 54476
+        },
+        "poster": {
+          "asset": "exercise-videos/incline-pushup/poster.webp",
+          "sha256": "cb0ad793039c71e74338836553b89bd83d371f615fd804439fc71595e364ed88",
+          "bytes": 8512
+        }
+      }
     },
     "modified-pushup": {
       "file": "stills/modified-pushup.webp",
       "hu": "Térdelős fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "e2aca0a82b6c72565d7175047423c067f76ad1a7bfbce9d5a04e8bc0d4239837"
+      "sha256": "e2aca0a82b6c72565d7175047423c067f76ad1a7bfbce9d5a04e8bc0d4239837",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/modified-pushup/clip.mp4",
+          "sha256": "d66a777cf543e12afa0ceca7f3a2f87b61c21c5230cae4d00119110ab1b4cb1d",
+          "bytes": 55411
+        },
+        "poster": {
+          "asset": "exercise-videos/modified-pushup/poster.webp",
+          "sha256": "261a833989e86e924f7e6a62d1f0a2350cfb85a415bfbd7a01cf97b8657ee459",
+          "bytes": 7492
+        }
+      }
     },
     "decline-pushup": {
       "file": "stills/decline-pushup.webp",
       "hu": "Lábemelt fekvőtámasz",
       "equipment": "testsúly + pad",
-      "sha256": "281d43a3028376bac83e900d92cc6b86a84d524f2e31f7ac0d4474ea30ac80dd"
+      "sha256": "281d43a3028376bac83e900d92cc6b86a84d524f2e31f7ac0d4474ea30ac80dd",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/decline-pushup/clip.mp4",
+          "sha256": "990620d190a7a631fe93c88ea07c488512382549568e77ffab372ffba6848c0b",
+          "bytes": 55135
+        },
+        "poster": {
+          "asset": "exercise-videos/decline-pushup/poster.webp",
+          "sha256": "c63dca0472546e2f86af60d7f61d54577496a71172f86bf1a092feb883718ae2",
+          "bytes": 8610
+        }
+      }
     },
     "pike-pushup": {
       "file": "stills/pike-pushup.webp",
       "hu": "Pike fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "451024fda6043bdc9f9effd8432eb8793fc06c316a83f755ccabf422e9566db5"
+      "sha256": "451024fda6043bdc9f9effd8432eb8793fc06c316a83f755ccabf422e9566db5",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/pike-pushup/clip.mp4",
+          "sha256": "5efc2f7b4d9a1d3bbdf9f9c2ce7ad1fb37e6dc9b8957ff5437d6e8e8071f88d1",
+          "bytes": 50807
+        },
+        "poster": {
+          "asset": "exercise-videos/pike-pushup/poster.webp",
+          "sha256": "7c2ae89cd9a827db1049e6e0b9eb1f0387a7c535bc005ff8a655cf67ed88905e",
+          "bytes": 8084
+        }
+      }
     },
     "plyo-pushup": {
       "file": "stills/plyo-pushup.webp",
       "hu": "Robbanékony fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "993dd9542f864695303a32ce88bc9bdf881c3a69cbd8f915b0bd3bc649714653"
+      "sha256": "993dd9542f864695303a32ce88bc9bdf881c3a69cbd8f915b0bd3bc649714653",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/plyo-pushup/clip.mp4",
+          "sha256": "325af9b060b10062f57f2254a2d68f5b27497e6c9b539e14ee58b195e1421cc2",
+          "bytes": 74423
+        },
+        "poster": {
+          "asset": "exercise-videos/plyo-pushup/poster.webp",
+          "sha256": "50a0b5a3918f8901f011fdbfede39e64083a0b24561d341d41ff315fd92ee979",
+          "bytes": 6446
+        }
+      }
     },
     "archer-pushup": {
       "file": "stills/archer-pushup.webp",
       "hu": "Íjász fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "d50030112c3627b5b6a895ee4ad80832b3dce5dc8225678c2041f93d88f8227c"
+      "sha256": "d50030112c3627b5b6a895ee4ad80832b3dce5dc8225678c2041f93d88f8227c",
+      "offlineVideo": {
+        "frames": 120,
+        "clip": {
+          "asset": "exercise-videos/archer-pushup/clip.mp4",
+          "sha256": "985c694d6209213ef46082b4ebc411772c7c30c362c2c6817f17cd4194044c97",
+          "bytes": 73488
+        },
+        "poster": {
+          "asset": "exercise-videos/archer-pushup/poster.webp",
+          "sha256": "e3d9d016a1868d8a96ca17d958b5101fff592a50891ac54f63640395499faebb",
+          "bytes": 5776
+        }
+      }
     },
     "prisoner-squat": {
       "file": "stills/prisoner-squat.webp",
       "hu": "Tarkóra tett kézzel guggolás",
       "equipment": "testsúly",
-      "sha256": "2b2abcf6bf329ebb8895578eddd7cd54d3eb7b5fcc942539210526505a628928"
+      "sha256": "2b2abcf6bf329ebb8895578eddd7cd54d3eb7b5fcc942539210526505a628928",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/prisoner-squat/clip.mp4",
+          "sha256": "d8d86255e1370482918f10f645b527ffa75ad8f585ea4294cfbcf876d31f8f38",
+          "bytes": 41922
+        },
+        "poster": {
+          "asset": "exercise-videos/prisoner-squat/poster.webp",
+          "sha256": "de0e54489420e68fae0532b071143f873cbc10f21663910ffe5250449e8fa41b",
+          "bytes": 4914
+        }
+      }
     },
     "single-leg-squat": {
       "file": "stills/single-leg-squat.webp",
       "hu": "Egylábas guggolás támasz mellett",
       "equipment": "testsúly + opcionális stabil támasz",
-      "sha256": "3a172fa83bc90ee21e3335982942bd1ebdfec9a3b60335b134933e12493ed966"
+      "sha256": "3a172fa83bc90ee21e3335982942bd1ebdfec9a3b60335b134933e12493ed966",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/single-leg-squat/clip.mp4",
+          "sha256": "8350835dd06f5cc8e83db9b1ff3f598d80b3b54e705d7c44b8d842402c2f38a8",
+          "bytes": 42819
+        },
+        "poster": {
+          "asset": "exercise-videos/single-leg-squat/poster.webp",
+          "sha256": "9fc36b81a11574cfe0d5f3b92890b19d6d9a6a50c6bb095dd38606e4b953d14f",
+          "bytes": 4804
+        }
+      }
     },
     "squat-jump": {
       "file": "stills/squat-jump.webp",
       "hu": "Guggolásból felugrás",
       "equipment": "testsúly",
-      "sha256": "de70311da859c161bee49e8e6b50eebe46aedda3af976306eb32550ec2a966c0"
+      "sha256": "de70311da859c161bee49e8e6b50eebe46aedda3af976306eb32550ec2a966c0",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/squat-jump/clip.mp4",
+          "sha256": "331a28e655b39d5dd472f1e2077d95f6bb4980fdfa97f82ae988325d4b45bdc1",
+          "bytes": 45645
+        },
+        "poster": {
+          "asset": "exercise-videos/squat-jump/poster.webp",
+          "sha256": "82b499d7a42f64ccf838a252459d3142513ecc9d07ef2874fbc688242165fce0",
+          "bytes": 4360
+        }
+      }
     },
     "lunge-jump": {
       "file": "stills/lunge-jump.webp",
       "hu": "Váltott kitörésből felugrás",
       "equipment": "testsúly",
-      "sha256": "66f697d1031dfaaebcc382fd128c4cfc77c572a8fc5f8df68f754b6df194f7f8"
+      "sha256": "66f697d1031dfaaebcc382fd128c4cfc77c572a8fc5f8df68f754b6df194f7f8",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/lunge-jump/clip.mp4",
+          "sha256": "6e97808f8b6749afb285f0cdedb8bd99664d8d9c55aae3e208da4f7d53fc3e4a",
+          "bytes": 50537
+        },
+        "poster": {
+          "asset": "exercise-videos/lunge-jump/poster.webp",
+          "sha256": "4ea819ace1d5595960a1086f4f5c04f77fbc8ccaeebc2e977df82d72bc53f68a",
+          "bytes": 4490
+        }
+      }
     },
     "jumping-jacks": {
       "file": "stills/jumping-jacks.webp",
       "hu": "Terpesz-zár szökdelés",
       "equipment": "testsúly",
-      "sha256": "f75af0ad925efae3acfc221612a72045b7ef5b27776888f39f6835fd84fdcf95"
+      "sha256": "f75af0ad925efae3acfc221612a72045b7ef5b27776888f39f6835fd84fdcf95",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/jumping-jacks/clip.mp4",
+          "sha256": "a0e58ac9057fbb5c2f4af30093b54aa2ce64842db11773fbe977205aaf9e5b48",
+          "bytes": 27778
+        },
+        "poster": {
+          "asset": "exercise-videos/jumping-jacks/poster.webp",
+          "sha256": "055064128d5e88669eb042e6379dbc5d1eb7b2dbb8db543231d727765d4c501a",
+          "bytes": 4694
+        }
+      }
     },
     "box-jump": {
       "file": "stills/box-jump.webp",
       "hu": "Dobozra felugrás",
       "equipment": "stabil fellépő/doboz",
-      "sha256": "f6835387ead36e3bcb2a767985404691668ac87b03e717da0f34046e683bd693"
+      "sha256": "f6835387ead36e3bcb2a767985404691668ac87b03e717da0f34046e683bd693",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/box-jump/clip.mp4",
+          "sha256": "efb075ed7943dd949a31591a37c24e6d829ff180cda9f04d7f613248ec2bd53e",
+          "bytes": 53519
+        },
+        "poster": {
+          "asset": "exercise-videos/box-jump/poster.webp",
+          "sha256": "5af6fb64b53ae5b807e52fa3c230c8dca6a0b70fe7f627c967d83b3ee724b50d",
+          "bytes": 5060
+        }
+      }
     },
     "db-front-squat": {
       "file": "stills/db-front-squat.webp",
       "hu": "Két kézisúlyzós elöl guggolás",
       "equipment": "2 kézisúlyzó",
-      "sha256": "fa9c5d0759e4a33fe73f2343c4b641dd10a176755219f24d0450cdd50f8ed7b2"
+      "sha256": "fa9c5d0759e4a33fe73f2343c4b641dd10a176755219f24d0450cdd50f8ed7b2",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-front-squat/clip.mp4",
+          "sha256": "bbcba7177f8c51c0e7e83e2014aa393acb8ffe8d21962432e8c2b865f04b8370",
+          "bytes": 39771
+        },
+        "poster": {
+          "asset": "exercise-videos/db-front-squat/poster.webp",
+          "sha256": "fcd15251a0115699891e71644f3769f0c277349b5772d71a6d027573d71ac563",
+          "bytes": 4936
+        }
+      }
     },
     "single-arm-db-press": {
       "file": "stills/single-arm-db-press.webp",
       "hu": "Egykezes kézisúlyzós fekvenyomás",
       "equipment": "1 kézisúlyzó + pad",
-      "sha256": "65b3f6539556d8657d81e7456e945441b90544cafb1ea2557ec47fc20ecdbbfb"
+      "sha256": "65b3f6539556d8657d81e7456e945441b90544cafb1ea2557ec47fc20ecdbbfb",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/single-arm-db-press/clip.mp4",
+          "sha256": "e04ddf9a9aaef6e4f8ef8f479f176ffee7a4b4d263b402eedd15250e8c7a5ebe",
+          "bytes": 28441
+        },
+        "poster": {
+          "asset": "exercise-videos/single-arm-db-press/poster.webp",
+          "sha256": "615de6bb6abba39911884277e5026068cc618787e0a0bc9943ddc4d9c8b6facc",
+          "bytes": 8748
+        }
+      }
     },
     "single-arm-incline-press": {
       "file": "stills/single-arm-incline-press.webp",
       "hu": "Egykezes ferdepados kézisúlyzós nyomás",
       "equipment": "1 kézisúlyzó + állítható pad",
-      "sha256": "f3285e30485295bd26e5f6d3f0027822b3f9378f8b92c7da98446f68d3e90823"
+      "sha256": "f3285e30485295bd26e5f6d3f0027822b3f9378f8b92c7da98446f68d3e90823",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/single-arm-incline-press/clip.mp4",
+          "sha256": "700c61c123ac9845b1d831f94ab1b508820ab467084db36affc0e1d48191b0b2",
+          "bytes": 27121
+        },
+        "poster": {
+          "asset": "exercise-videos/single-arm-incline-press/poster.webp",
+          "sha256": "2c8f22f44a3a9e770333134745d88f15c4c4ffb459ac2d2c6c4a17563f345396",
+          "bytes": 7812
+        }
+      }
     },
     "single-leg-press": {
       "file": "stills/single-leg-press.webp",
       "hu": "Egylábas lábtoló",
       "equipment": "lábtoló gép",
-      "sha256": "c1c2682957a652c161c491bf6006efed77d57b7d8ba0816eab6288782bfdefd1"
+      "sha256": "c1c2682957a652c161c491bf6006efed77d57b7d8ba0816eab6288782bfdefd1",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/single-leg-press/clip.mp4",
+          "sha256": "c92c5488d0cfbeae9718d5ff4adb4728385a60e5f37760a41c78e448ce614d31",
+          "bytes": 46426
+        },
+        "poster": {
+          "asset": "exercise-videos/single-leg-press/poster.webp",
+          "sha256": "f7a14d86df554385929aeefbe3187a78ef6a73b86933b4cdb2ce018034983c53",
+          "bytes": 12152
+        }
+      }
     },
     "seated-leg-curl": {
       "file": "stills/seated-leg-curl.webp",
       "hu": "Ülő lábhajlítás gépen",
       "equipment": "ülő lábhajlító gép",
-      "sha256": "c9d9510932736cf9b3dc3fb6680374be11947de8a7b1cd8bc264957d1e72a1dc"
+      "sha256": "c9d9510932736cf9b3dc3fb6680374be11947de8a7b1cd8bc264957d1e72a1dc",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/seated-leg-curl/clip.mp4",
+          "sha256": "c0cc571c99a95e87b1b00debaf47630addf3cc670e8d88a3e9fad1b6c7294c24",
+          "bytes": 50992
+        },
+        "poster": {
+          "asset": "exercise-videos/seated-leg-curl/poster.webp",
+          "sha256": "187c393ad035485e806a01a0e72d930fcc32560b578e58c9b62e753f6399398b",
+          "bytes": 8320
+        }
+      }
     },
     "single-leg-seated-curl": {
       "file": "stills/single-leg-seated-curl.webp",
       "hu": "Egylábas ülő lábhajlítás",
       "equipment": "ülő lábhajlító gép",
-      "sha256": "5fc600cc9d4d719feda3b489f19ccc57ca0ddb4940f4d2e22d9097746eb63fbf"
+      "sha256": "5fc600cc9d4d719feda3b489f19ccc57ca0ddb4940f4d2e22d9097746eb63fbf",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/single-leg-seated-curl/clip.mp4",
+          "sha256": "a3288fd934e88b73a2446679b97fe4d0ac5cd2ad823315849366f748edf4c1cf",
+          "bytes": 29954
+        },
+        "poster": {
+          "asset": "exercise-videos/single-leg-seated-curl/poster.webp",
+          "sha256": "3ea301f9debc4936b8f6f3de4f056663a40e19a12aeff954cfb94e821616eef6",
+          "bytes": 7294
+        }
+      }
     },
     "leg-press-calf": {
       "file": "stills/leg-press-calf.webp",
       "hu": "Vádliemelés lábtoló gépen",
       "equipment": "lábtoló gép",
-      "sha256": "462620363b8578fbec8577d6933fec8ac71be92c8c0c9c1c903d16d5ba8b9fe7"
+      "sha256": "462620363b8578fbec8577d6933fec8ac71be92c8c0c9c1c903d16d5ba8b9fe7",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/leg-press-calf/clip.mp4",
+          "sha256": "9e52073733c3c948e42139d1ad34464226d642bed6be2cd1669022300ca6f6b2",
+          "bytes": 42154
+        },
+        "poster": {
+          "asset": "exercise-videos/leg-press-calf/poster.webp",
+          "sha256": "201694aa5d24cfeead1f1ac19ebdb4f6e1c6dd6d938e901c0e07a785f11edfbd",
+          "bytes": 11812
+        }
+      }
     },
     "close-grip-bench": {
       "file": "stills/close-grip-bench.webp",
       "hu": "Szűk fogású fekvenyomás",
       "equipment": "kétkezes rúd + pad",
-      "sha256": "c18529c086ddd9762ec323a3bcbcb28d4170288982a07fd30920026e0c8bf9e4"
+      "sha256": "c18529c086ddd9762ec323a3bcbcb28d4170288982a07fd30920026e0c8bf9e4",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/close-grip-bench/clip.mp4",
+          "sha256": "98b9e6ed553b13545e730b8fbb5ba2b0ddd014f66dcbd9b3ff7f6bbf0621fef2",
+          "bytes": 48290
+        },
+        "poster": {
+          "asset": "exercise-videos/close-grip-bench/poster.webp",
+          "sha256": "eeb8948935d94222a9d570fe87ad7c59a1e17b485a9529fe4e5b0a3ba2e21b29",
+          "bytes": 10300
+        }
+      }
     },
     "pullup": {
       "file": "stills/pullup.webp",
       "hu": "Húzódzkodás",
       "equipment": "húzódzkodórúd",
-      "sha256": "318157404aaa83703b97dd84f6e3dd8433d6f1417ddaa786202882ba179b7e8a"
+      "sha256": "318157404aaa83703b97dd84f6e3dd8433d6f1417ddaa786202882ba179b7e8a",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/pullup/clip.mp4",
+          "sha256": "d7e8409c3819e0ee9b9c9fffd59d9be9259d8c12b7191969f1bfc9a863d98657",
+          "bytes": 32318
+        },
+        "poster": {
+          "asset": "exercise-videos/pullup/poster.webp",
+          "sha256": "d50800bd338d959c49a4a8ba9f389b37aca31bc511d13cea797c1af65fbe26b8",
+          "bytes": 6174
+        }
+      }
     },
     "chinup": {
       "file": "stills/chinup.webp",
       "hu": "Húzódzkodás alsó fogással",
       "equipment": "húzódzkodórúd",
-      "sha256": "d2140d28396ae55ad7f8a74301acfb1185f03f8da7cb4c119a9e5d973e99b57d"
+      "sha256": "d2140d28396ae55ad7f8a74301acfb1185f03f8da7cb4c119a9e5d973e99b57d",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/chinup/clip.mp4",
+          "sha256": "0fc983b94dd1224242b17cc692239845934c504a7c50e84aabe7868fb49fcd9a",
+          "bytes": 32630
+        },
+        "poster": {
+          "asset": "exercise-videos/chinup/poster.webp",
+          "sha256": "b59f77fc301592dcad295e05cece497a79bbc35c102a45bd5eb3816c5a856ea7",
+          "bytes": 6178
+        }
+      }
     },
     "negative-pullup": {
       "file": "stills/negative-pullup.webp",
       "hu": "Negatív húzódzkodás",
       "equipment": "húzódzkodórúd",
-      "sha256": "bfe0197425df74bc3ef17987c2ecce642a89358555744e6083a7d91315530df8"
+      "sha256": "bfe0197425df74bc3ef17987c2ecce642a89358555744e6083a7d91315530df8",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/negative-pullup/clip.mp4",
+          "sha256": "1785342f82950eed59348e49dcd14efc2e039628239c3bfa3e17a926fd06a9e8",
+          "bytes": 31543
+        },
+        "poster": {
+          "asset": "exercise-videos/negative-pullup/poster.webp",
+          "sha256": "0614be7a6a9ba8b712a50c913c1fbd2dd980f6a5fd47b93d8cd8d34b12ac15ab",
+          "bytes": 6146
+        }
+      }
     },
     "scapular-pullup": {
       "file": "stills/scapular-pullup.webp",
       "hu": "Lapockás húzódzkodás",
       "equipment": "húzódzkodórúd",
-      "sha256": "6a8fd0f7d38135b1723eaa761cd21aaba9b4339f6090ac2f0bbb0c2c6879183a"
+      "sha256": "6a8fd0f7d38135b1723eaa761cd21aaba9b4339f6090ac2f0bbb0c2c6879183a",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/scapular-pullup/clip.mp4",
+          "sha256": "359ce0c57b21bccddc7f48b040c5aaf9a69b1f3fbd7692a956d9270137ac87c3",
+          "bytes": 21796
+        },
+        "poster": {
+          "asset": "exercise-videos/scapular-pullup/poster.webp",
+          "sha256": "120056457866293b3c67d047dcaae6481f1feedae236ca22490f36ccbd45c9d3",
+          "bytes": 6566
+        }
+      }
     },
     "inverted-row": {
       "file": "stills/inverted-row.webp",
       "hu": "Fordított evezés",
       "equipment": "stabil alacsony rúd / heveder",
-      "sha256": "67af4f8cf16eacf9426cdf802719756f2ec70b7de5e5794100a65ca93b780dad"
+      "sha256": "67af4f8cf16eacf9426cdf802719756f2ec70b7de5e5794100a65ca93b780dad",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/inverted-row/clip.mp4",
+          "sha256": "18d9503135cee631cff2d22c62a513a101be0d715c57596fb25648b1bb519b0f",
+          "bytes": 50863
+        },
+        "poster": {
+          "asset": "exercise-videos/inverted-row/poster.webp",
+          "sha256": "f47ca76adbe3234729e22e76016fc0db0f420bd9a01ebadfef43b3ac21d9e097",
+          "bytes": 8180
+        }
+      }
     },
     "dip": {
       "file": "stills/dip.webp",
       "hu": "Tolódzkodás",
       "equipment": "tolódzkodó korlát",
-      "sha256": "d416212c4b5d4e58218ca8d3a2a29c67cf11c1ac2b8abf2925f98fb9190043e4"
+      "sha256": "d416212c4b5d4e58218ca8d3a2a29c67cf11c1ac2b8abf2925f98fb9190043e4",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/dip/clip.mp4",
+          "sha256": "2d1519886c0432845cea8e4a3ece3862d3bb76f8553ea08622aa4dc55ec0c4de",
+          "bytes": 32140
+        },
+        "poster": {
+          "asset": "exercise-videos/dip/poster.webp",
+          "sha256": "4b26b27f0c94085ce7399e6fa31558fbe5c1aaed7a7b66003fe8a466fa9a2773",
+          "bytes": 6392
+        }
+      }
     },
     "bench-dip": {
       "file": "stills/bench-dip.webp",
       "hu": "Pados tolódzkodás",
       "equipment": "stabil pad",
-      "sha256": "3470c6fa2049d9fac61f2c69e648b4f139f2859b8a7eb44ccfdaaa3ae1f5992f"
+      "sha256": "3470c6fa2049d9fac61f2c69e648b4f139f2859b8a7eb44ccfdaaa3ae1f5992f",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/bench-dip/clip.mp4",
+          "sha256": "a7f87365c64ae1fb92c1e64b3466982c3a40d2468fd07abff5572dc9c696860c",
+          "bytes": 34190
+        },
+        "poster": {
+          "asset": "exercise-videos/bench-dip/poster.webp",
+          "sha256": "9bd5742683c5b4443213f39919175be4a660f2cff655e872e5aa60c1132fc14c",
+          "bytes": 7458
+        }
+      }
     },
     "diamond-pushup": {
       "file": "stills/diamond-pushup.webp",
       "hu": "Gyémánt fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "7246f0f5beba6037e49e32137e5ae2f00d49fcd2e448e91e1b718aee9dbc795b"
+      "sha256": "7246f0f5beba6037e49e32137e5ae2f00d49fcd2e448e91e1b718aee9dbc795b",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/diamond-pushup/clip.mp4",
+          "sha256": "5c1711cd50e5225566501d1cd5a575c243c69846e55aeb13c29f47b938b61b15",
+          "bytes": 64156
+        },
+        "poster": {
+          "asset": "exercise-videos/diamond-pushup/poster.webp",
+          "sha256": "956e28d0a3e1f908ed77c4f0713890a950c714d535be86614a2b8284a48c6958",
+          "bytes": 6058
+        }
+      }
     },
     "pseudo-planche-pushup": {
       "file": "stills/pseudo-planche-pushup.webp",
       "hu": "Pseudo planche fekvőtámasz",
       "equipment": "testsúly",
-      "sha256": "4c7755099d33b45954fe81ec5fcdb740b915dc5207289929f30e5cfe6c32e18d"
+      "sha256": "4c7755099d33b45954fe81ec5fcdb740b915dc5207289929f30e5cfe6c32e18d",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/pseudo-planche-pushup/clip.mp4",
+          "sha256": "212bde9a65cb262ff1ed7ce837c28699f0dca2a807f2558e4c7df402628d989d",
+          "bytes": 59679
+        },
+        "poster": {
+          "asset": "exercise-videos/pseudo-planche-pushup/poster.webp",
+          "sha256": "83902b20abac25d66d15c93092913db7a6ec6d4a4618a6fd1c9abc8750880e4a",
+          "bytes": 7372
+        }
+      }
     },
     "hanging-knee-raise": {
       "file": "stills/hanging-knee-raise.webp",
       "hu": "Függésben térdemelés",
       "equipment": "húzódzkodórúd",
-      "sha256": "5daf09ad2b924908a47df0ad562ce4ea91a5abf6f724d3a2fa4039e3dfe29fec"
+      "sha256": "5daf09ad2b924908a47df0ad562ce4ea91a5abf6f724d3a2fa4039e3dfe29fec",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/hanging-knee-raise/clip.mp4",
+          "sha256": "f2efb941826bd536dbba95741153382b0bbbf1bd05f0322db0ca17aa395f9983",
+          "bytes": 39367
+        },
+        "poster": {
+          "asset": "exercise-videos/hanging-knee-raise/poster.webp",
+          "sha256": "a8f274e5d4686e628d3657541d6ccdc90ebcb6a6a7ca7f744abbf4fa863c221d",
+          "bytes": 6356
+        }
+      }
     },
     "hanging-leg-raise": {
       "file": "stills/hanging-leg-raise.webp",
       "hu": "Függésben lábemelés",
       "equipment": "húzódzkodórúd",
-      "sha256": "802b5352bb336441fad76c2c162cf023c7862d541019224d29490ef6d04bead5"
+      "sha256": "802b5352bb336441fad76c2c162cf023c7862d541019224d29490ef6d04bead5",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/hanging-leg-raise/clip.mp4",
+          "sha256": "ce998cbef8ec45e0a23b150ea9d30960f404ec38353795c010451575424afdfc",
+          "bytes": 43432
+        },
+        "poster": {
+          "asset": "exercise-videos/hanging-leg-raise/poster.webp",
+          "sha256": "73377151ee0f5d320a6c9f64f43bdf77bf118adb83a86f36b3e9c59a380ee5a7",
+          "bytes": 6490
+        }
+      }
     },
     "hollow-hold": {
       "file": "stills/hollow-hold.webp",
       "hu": "Hollow tartás",
       "equipment": "testsúly",
-      "sha256": "5f205687f60be1f68464a422711aff28edf556d740c3fe953e5131704f945c68"
+      "sha256": "5f205687f60be1f68464a422711aff28edf556d740c3fe953e5131704f945c68",
+      "offlineVideo": {
+        "frames": 96,
+        "clip": {
+          "asset": "exercise-videos/hollow-hold/clip.mp4",
+          "sha256": "aabc3b363035c3e98c67c734847ca0b17dba7643ca1367570b71f83378dca404",
+          "bytes": 12856
+        },
+        "poster": {
+          "asset": "exercise-videos/hollow-hold/poster.webp",
+          "sha256": "c8da5b556a672d57e66f4fe9d4faf6dab2e027e74374a63f0f7ffdcedb9cb021",
+          "bytes": 5834
+        }
+      }
     },
     "superman-hold": {
       "file": "stills/superman-hold.webp",
       "hu": "Superman tartás",
       "equipment": "testsúly",
-      "sha256": "04662758bff72141d547b48acef9e8393785f845ad75fa6c0cadb81e270a3d41"
+      "sha256": "04662758bff72141d547b48acef9e8393785f845ad75fa6c0cadb81e270a3d41",
+      "offlineVideo": {
+        "frames": 96,
+        "clip": {
+          "asset": "exercise-videos/superman-hold/clip.mp4",
+          "sha256": "efe9e5b8be2687aaebafb5fd744183a25ef2f2a404838b41113022633b6d46de",
+          "bytes": 14654
+        },
+        "poster": {
+          "asset": "exercise-videos/superman-hold/poster.webp",
+          "sha256": "4493a0aa5a394be0b84f5d806a0dd3842572bf513dc4d8e16399ce89e86af5ba",
+          "bytes": 5958
+        }
+      }
     },
     "mountain-climber": {
       "file": "stills/mountain-climber.webp",
       "hu": "Hegymászó",
       "equipment": "testsúly",
-      "sha256": "c2d8ace95a9cb9362920a3fc91fd747d58df97e28e6a0287cc9c149457dd7af1"
+      "sha256": "c2d8ace95a9cb9362920a3fc91fd747d58df97e28e6a0287cc9c149457dd7af1",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/mountain-climber/clip.mp4",
+          "sha256": "0dec433dfa98d8e1e8739f1ab92f7d06b91042d4f7ca04818c26fd28ee8e39f4",
+          "bytes": 45858
+        },
+        "poster": {
+          "asset": "exercise-videos/mountain-climber/poster.webp",
+          "sha256": "5d270ccad01f85538fe40c6adced6fc80532f581416151d56dd6c6b074ab53ab",
+          "bytes": 7608
+        }
+      }
     },
     "band-row": {
       "file": "stills/band-row.webp",
       "hu": "Gumiszalagos evezés",
       "equipment": "gumiszalag",
-      "sha256": "87e61287670062bf0838466ea3e64c763c1d83d58fac748f809c4faf69539964"
+      "sha256": "87e61287670062bf0838466ea3e64c763c1d83d58fac748f809c4faf69539964",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/band-row/clip.mp4",
+          "sha256": "ee0457d294eef37513bd58e2e8b4bf8c68ff6806752fc6198b8566611c656886",
+          "bytes": 31284
+        },
+        "poster": {
+          "asset": "exercise-videos/band-row/poster.webp",
+          "sha256": "4f3af9cf2de836b2df26fa64d3b5cbbb74de4b6889e9c024725293bf977467f0",
+          "bytes": 6616
+        }
+      }
     },
     "band-lat-pulldown": {
       "file": "stills/band-lat-pulldown.webp",
       "hu": "Gumiszalagos lehúzás",
       "equipment": "gumiszalag + magas rögzítés",
-      "sha256": "0a035806fec364470b4ed47c0916ff089d17a874ee0635c0fed461f759bedea1"
+      "sha256": "0a035806fec364470b4ed47c0916ff089d17a874ee0635c0fed461f759bedea1",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/band-lat-pulldown/clip.mp4",
+          "sha256": "b2bd8ac4b8f7330d40e1811a10ee966adee67996f1d56757d64e5fbb96b5f898",
+          "bytes": 22391
+        },
+        "poster": {
+          "asset": "exercise-videos/band-lat-pulldown/poster.webp",
+          "sha256": "6598ae7e37f0ba194d7b7ca2ecedbdc98260836bd089be33b9407dd506a59653",
+          "bytes": 4660
+        }
+      }
     },
     "band-chest-press": {
       "file": "stills/band-chest-press.webp",
       "hu": "Gumiszalagos mellnyomás",
       "equipment": "gumiszalag + stabil rögzítés",
-      "sha256": "6ec971f503ecb0870fc3c85e842d8e8c8b4ae6369b792f6a400607c7e59e503e"
+      "sha256": "6ec971f503ecb0870fc3c85e842d8e8c8b4ae6369b792f6a400607c7e59e503e",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/band-chest-press/clip.mp4",
+          "sha256": "f693cd446d6061d4038b61fbb50843bc21c8a4ca4642d02a73ee3f1a2d0422d7",
+          "bytes": 26265
+        },
+        "poster": {
+          "asset": "exercise-videos/band-chest-press/poster.webp",
+          "sha256": "a8bbf0ef9407e5c0989c66172c7401fa49b3de387f542ea24b48e8c4f70dd988",
+          "bytes": 6032
+        }
+      }
     },
     "band-overhead-press": {
       "file": "stills/band-overhead-press.webp",
       "hu": "Gumiszalagos vállnyomás",
       "equipment": "gumiszalag",
-      "sha256": "d4d93a46ea9f945f498739ca9ef5574c6c567904b0e02e2ea12abf607bdc29e4"
+      "sha256": "d4d93a46ea9f945f498739ca9ef5574c6c567904b0e02e2ea12abf607bdc29e4",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/band-overhead-press/clip.mp4",
+          "sha256": "ddfab3313cc1ffb5bd00572b55d7cb1f586beb1eeb687dd69d6a62926ee2f6b2",
+          "bytes": 23518
+        },
+        "poster": {
+          "asset": "exercise-videos/band-overhead-press/poster.webp",
+          "sha256": "101e3608002171ba7cf022fea0e40e887676c9f933759b4ea25a72c891bbb367",
+          "bytes": 5022
+        }
+      }
     },
     "band-face-pull": {
       "file": "stills/band-face-pull.webp",
       "hu": "Gumiszalagos face pull",
       "equipment": "gumiszalag + stabil rögzítés",
-      "sha256": "4ed7adc4c94e9454aa3139c5abad36db4d3f970fb73b3a45439ab69e23d1c126"
+      "sha256": "4ed7adc4c94e9454aa3139c5abad36db4d3f970fb73b3a45439ab69e23d1c126",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/band-face-pull/clip.mp4",
+          "sha256": "7ff13ce11e30151ffb3884d9063544a8bbb06120857b14fd4ac9af4d43a780f9",
+          "bytes": 21903
+        },
+        "poster": {
+          "asset": "exercise-videos/band-face-pull/poster.webp",
+          "sha256": "a93f8adce1d5487e8367b462d8b3425227e9bbe689a8e9969fe6801932b7ef82",
+          "bytes": 5380
+        }
+      }
     },
     "band-biceps-curl": {
       "file": "stills/band-biceps-curl.webp",
       "hu": "Gumiszalagos bicepszezés",
       "equipment": "gumiszalag",
-      "sha256": "c4e27cdbb7740a3795d4875ee086e136c9a8b5ece8cf3811d25b2cb416c0bdcc"
+      "sha256": "c4e27cdbb7740a3795d4875ee086e136c9a8b5ece8cf3811d25b2cb416c0bdcc",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/band-biceps-curl/clip.mp4",
+          "sha256": "d5dea5ec0d9a3fa5d043ad17a0f9a378b8c76463675e9cab40910528f5fe9dc9",
+          "bytes": 29467
+        },
+        "poster": {
+          "asset": "exercise-videos/band-biceps-curl/poster.webp",
+          "sha256": "a696ccc04a3f8f218efd28f2f3180806ba6e272e75b9ef101e95b5e61f1462e6",
+          "bytes": 5426
+        }
+      }
     },
     "band-triceps-pushdown": {
       "file": "stills/band-triceps-pushdown.webp",
       "hu": "Gumiszalagos tricepsz lenyomás",
       "equipment": "gumiszalag + magas rögzítés",
-      "sha256": "6135269eb80b19aed5d1ddfa3e808e66cf1da75ba67f4fa09de9a075068033ba"
+      "sha256": "6135269eb80b19aed5d1ddfa3e808e66cf1da75ba67f4fa09de9a075068033ba",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/band-triceps-pushdown/clip.mp4",
+          "sha256": "549b3eeb25fc79a1f2094f5faf8ae8c784ffa40c80a0b7f054d371c9d38863e5",
+          "bytes": 20503
+        },
+        "poster": {
+          "asset": "exercise-videos/band-triceps-pushdown/poster.webp",
+          "sha256": "7793e658555f50aab604eefa21dcefeb035a6fb8b8d95e1cb3a0a2e8ad0d1a45",
+          "bytes": 4968
+        }
+      }
     },
     "band-pallof-press": {
       "file": "stills/band-pallof-press.webp",
       "hu": "Gumiszalagos Pallof-nyomás",
       "equipment": "gumiszalag + oldalsó rögzítés",
-      "sha256": "20ab0c64ad83d063e0259f4ce0d64af8152370144e95bea6447a0dae601f2ac3"
+      "sha256": "20ab0c64ad83d063e0259f4ce0d64af8152370144e95bea6447a0dae601f2ac3",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/band-pallof-press/clip.mp4",
+          "sha256": "5cb73b0fffd233f0595c055465946114d34d2d6c17eea95a3de08e94f7b543ac",
+          "bytes": 24108
+        },
+        "poster": {
+          "asset": "exercise-videos/band-pallof-press/poster.webp",
+          "sha256": "22d55cc9de92d1c8f351aca5834313046cc3ceb96653287ba959f5d0be4b84de",
+          "bytes": 5682
+        }
+      }
     },
     "kb-goblet-squat": {
       "file": "stills/kb-goblet-squat.webp",
       "hu": "Kettlebell goblet guggolás",
       "equipment": "kettlebell",
-      "sha256": "f449e3b938456bb58d03b248944dc7418d8b6dc40042719f255b4d2767ff649f"
+      "sha256": "f449e3b938456bb58d03b248944dc7418d8b6dc40042719f255b4d2767ff649f",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/kb-goblet-squat/clip.mp4",
+          "sha256": "0271c62499acb0fde413bd89be4282d2d1a8e048189cdfaae9416bf1a0b3d73d",
+          "bytes": 39901
+        },
+        "poster": {
+          "asset": "exercise-videos/kb-goblet-squat/poster.webp",
+          "sha256": "75ba93863aa4ad2c48abf34fe4dbc2161f850874d0b9b435d79266598b570ed5",
+          "bytes": 4924
+        }
+      }
     },
     "kb-deadlift": {
       "file": "stills/kb-deadlift.webp",
       "hu": "Kettlebell felhúzás",
       "equipment": "kettlebell",
-      "sha256": "8c7eabfb9f02ee2af1adb8f8059ce6b72117b8a4fe60df0b73944e912f041a99"
+      "sha256": "8c7eabfb9f02ee2af1adb8f8059ce6b72117b8a4fe60df0b73944e912f041a99",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/kb-deadlift/clip.mp4",
+          "sha256": "c4fd2a9b27497c626d57f54985cd208b4f7a897c93f150bdfe4eb2a3231240fa",
+          "bytes": 44552
+        },
+        "poster": {
+          "asset": "exercise-videos/kb-deadlift/poster.webp",
+          "sha256": "8a95b6a5f365539a34fc1a250b380484c81f9e6da2acd2f4295e37add9f7cb6a",
+          "bytes": 4928
+        }
+      }
     },
     "kb-swing": {
       "file": "stills/kb-swing.webp",
       "hu": "Kettlebell swing",
       "equipment": "kettlebell",
-      "sha256": "5790ed4092061dde26486b8b13f1e53bf03f9d60f55c27aafac8cc600498632b"
+      "sha256": "5790ed4092061dde26486b8b13f1e53bf03f9d60f55c27aafac8cc600498632b",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/kb-swing/clip.mp4",
+          "sha256": "946c63360b7f3bf2e4fc5a274d22cab1a3ffe50c0d310c45cfdae2adf4ee490a",
+          "bytes": 47588
+        },
+        "poster": {
+          "asset": "exercise-videos/kb-swing/poster.webp",
+          "sha256": "2ab45a87ad1a94cce48c95cbd4dd9bfde1d8acd9591acb56f9a1b8881fb2cbaa",
+          "bytes": 4988
+        }
+      }
     },
     "kb-clean": {
       "file": "stills/kb-clean.webp",
       "hu": "Kettlebell clean",
       "equipment": "kettlebell",
-      "sha256": "eb69411cf697d7dfaac51ef493c924edd5443ccc18881d1cb0f9b75124a98635"
+      "sha256": "eb69411cf697d7dfaac51ef493c924edd5443ccc18881d1cb0f9b75124a98635",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/kb-clean/clip.mp4",
+          "sha256": "fdb34aa00834233b2533f7ab12649b813c7dac9469da48facf009fb432f654af",
+          "bytes": 43099
+        },
+        "poster": {
+          "asset": "exercise-videos/kb-clean/poster.webp",
+          "sha256": "fc57bf76886a4b3568c43d7fe69da51f6e103ad1983f298fc854efefff8ef360",
+          "bytes": 4846
+        }
+      }
     },
     "kb-press": {
       "file": "stills/kb-press.webp",
       "hu": "Egykezes kettlebell vállnyomás",
       "equipment": "kettlebell",
-      "sha256": "80f5dcaf18f5265c95740f6fc2277f910b2e3fa1ff70ddaeeb169730e4a46aae"
+      "sha256": "80f5dcaf18f5265c95740f6fc2277f910b2e3fa1ff70ddaeeb169730e4a46aae",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/kb-press/clip.mp4",
+          "sha256": "daba1496fe59bbbbe91b0bfa8d7e053b224d9f798035569ae967caf3fa5939ae",
+          "bytes": 18528
+        },
+        "poster": {
+          "asset": "exercise-videos/kb-press/poster.webp",
+          "sha256": "480a0e661c588dce628912e75134ae6f172f9cab57a0da8cb8ae4e35febad220",
+          "bytes": 4834
+        }
+      }
     },
     "kb-row": {
       "file": "stills/kb-row.webp",
       "hu": "Egykezes kettlebell evezés",
       "equipment": "kettlebell",
-      "sha256": "743f6da559c4d3cb9cac32a216d4a18dfe8747ad7d22b9b47f1cb0916f3fec2d"
+      "sha256": "743f6da559c4d3cb9cac32a216d4a18dfe8747ad7d22b9b47f1cb0916f3fec2d",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/kb-row/clip.mp4",
+          "sha256": "8be8c6041bfdcce1516b79b4f91726501eb39ca58d987ea7800365432c67acd7",
+          "bytes": 31172
+        },
+        "poster": {
+          "asset": "exercise-videos/kb-row/poster.webp",
+          "sha256": "1917a1d8e2df993aaeb76f1732133d4382f3cee9faa673ea6410995e35e5abd3",
+          "bytes": 6302
+        }
+      }
     },
     "kb-reverse-lunge": {
       "file": "stills/kb-reverse-lunge.webp",
       "hu": "Kettlebelles hátralépős kitörés",
       "equipment": "kettlebell",
-      "sha256": "4e2cb7b8c7b069082e5e0db6d7eb2e74696c38528c4719f5a13d46fd56fe1d30"
+      "sha256": "4e2cb7b8c7b069082e5e0db6d7eb2e74696c38528c4719f5a13d46fd56fe1d30",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/kb-reverse-lunge/clip.mp4",
+          "sha256": "d1a08793a25f4aab70fa94f419b4bbde431ddbc71b071c2a47e83b374af6d14c",
+          "bytes": 37775
+        },
+        "poster": {
+          "asset": "exercise-videos/kb-reverse-lunge/poster.webp",
+          "sha256": "53318fb416a6d3802580cf786e1c21bcf02b949173ad76df484b04f048c2a6ff",
+          "bytes": 4478
+        }
+      }
     },
     "kb-halo": {
       "file": "stills/kb-halo.webp",
       "hu": "Kettlebell halo",
       "equipment": "kettlebell",
-      "sha256": "40669a1c73db33d02f7d67580a6c11e358c439ff18dd7a8710a26e1edf9f51a8"
+      "sha256": "40669a1c73db33d02f7d67580a6c11e358c439ff18dd7a8710a26e1edf9f51a8",
+      "offlineVideo": {
+        "frames": 96,
+        "clip": {
+          "asset": "exercise-videos/kb-halo/clip.mp4",
+          "sha256": "65c3b3587524bb4eed8a02aeceb078d4b9a00d72c6a40364839a264058904acb",
+          "bytes": 25545
+        },
+        "poster": {
+          "asset": "exercise-videos/kb-halo/poster.webp",
+          "sha256": "803a04def1ed6137341dc2bb25f9bc6ddded27c63ae09bd8e219398723b1d60a",
+          "bytes": 5038
+        }
+      }
     },
     "barbell-back-squat": {
       "file": "stills/barbell-back-squat.webp",
       "hu": "Guggolás rúddal",
       "equipment": "kétkezes rúd + biztonságos állvány",
-      "sha256": "3de11bed8defbf72d26db96407e2304a8424c03a1ef05520165da637b495d3a3"
+      "sha256": "3de11bed8defbf72d26db96407e2304a8424c03a1ef05520165da637b495d3a3",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/barbell-back-squat/clip.mp4",
+          "sha256": "0f1eea8c41cfcdfdd6639a31bdb63ac76f6913465975e94976d4a2518e8f522f",
+          "bytes": 57465
+        },
+        "poster": {
+          "asset": "exercise-videos/barbell-back-squat/poster.webp",
+          "sha256": "2fa7bb7e28caa4493a30ab283ce897c88b8f2955733d3c02eb57595af05c1cae",
+          "bytes": 6980
+        }
+      }
     },
     "conventional-deadlift": {
       "file": "stills/conventional-deadlift.webp",
       "hu": "Hagyományos felhúzás",
       "equipment": "kétkezes rúd",
-      "sha256": "b8cb79a4c4128db0b15c87be56c7f7331bdb1f2dfa0e4c59c2346a895496c6c1"
+      "sha256": "b8cb79a4c4128db0b15c87be56c7f7331bdb1f2dfa0e4c59c2346a895496c6c1",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/conventional-deadlift/clip.mp4",
+          "sha256": "83d644547cc60c5a5f9f457b18407703eebe2bb8800d217446f2346ece9096ce",
+          "bytes": 61060
+        },
+        "poster": {
+          "asset": "exercise-videos/conventional-deadlift/poster.webp",
+          "sha256": "0aa49cddde6658bac444056ce4977f2921fdaaf101f724dcd412429d2a6c5310",
+          "bytes": 6154
+        }
+      }
     },
     "bench-press": {
       "file": "stills/bench-press.webp",
       "hu": "Fekvenyomás rúddal",
       "equipment": "kétkezes rúd + pad",
-      "sha256": "eaa206a70c76e8395d789a165d04e22874300f3ba0c14e7726e641e508bc1313"
+      "sha256": "eaa206a70c76e8395d789a165d04e22874300f3ba0c14e7726e641e508bc1313",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/bench-press/clip.mp4",
+          "sha256": "747975b0268980a941804ecd277d11e360760cc241975b2956418eb0051ca2ea",
+          "bytes": 47979
+        },
+        "poster": {
+          "asset": "exercise-videos/bench-press/poster.webp",
+          "sha256": "aedf7cd40fd6c4835a570ee2e847c6f32801cc3e8c52fa62bf4148a85a0bce16",
+          "bytes": 10110
+        }
+      }
     },
     "incline-bench-press": {
       "file": "stills/incline-bench-press.webp",
       "hu": "Ferdepados fekvenyomás rúddal",
       "equipment": "kétkezes rúd + ferde pad",
-      "sha256": "37bc6149af8593f2482b836f6814d16e671c6b177188ae3d9b47a29ba341cce7"
+      "sha256": "37bc6149af8593f2482b836f6814d16e671c6b177188ae3d9b47a29ba341cce7",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/incline-bench-press/clip.mp4",
+          "sha256": "e9ee3f087c84c7b7e9747b2cbf238aa58246f384561cc4e81842f8c7a8808e5d",
+          "bytes": 43969
+        },
+        "poster": {
+          "asset": "exercise-videos/incline-bench-press/poster.webp",
+          "sha256": "16e3fb95e55a67da7c5fca64790888d093408def953b92d275175452df4428b0",
+          "bytes": 9138
+        }
+      }
     },
     "barbell-overhead-press": {
       "file": "stills/barbell-overhead-press.webp",
       "hu": "Álló vállból nyomás rúddal",
       "equipment": "kétkezes rúd",
-      "sha256": "b66fff1d5573528189e657242ca6e60e125cc7da77ea9ab747642f6549126b09"
+      "sha256": "b66fff1d5573528189e657242ca6e60e125cc7da77ea9ab747642f6549126b09",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/barbell-overhead-press/clip.mp4",
+          "sha256": "df9438532b71a2cad0292e5a3b12e3e81c22c8d4f01d2ea83a088465c0a71c5b",
+          "bytes": 33358
+        },
+        "poster": {
+          "asset": "exercise-videos/barbell-overhead-press/poster.webp",
+          "sha256": "2e8d944a02c2965370113ff732451a1b2d52334ba8d599ac943029914a42176b",
+          "bytes": 5796
+        }
+      }
     },
     "assisted-pullup-machine": {
       "file": "stills/assisted-pullup-machine.webp",
       "hu": "Rásegítéses húzódzkodás gépen",
       "equipment": "rásegítéses húzódzkodó gép",
-      "sha256": "593d8c65ae2ca5ff0f4c1836d06f635b9d6aaa942049e0147c52b6727dff5b6a"
+      "sha256": "593d8c65ae2ca5ff0f4c1836d06f635b9d6aaa942049e0147c52b6727dff5b6a",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/assisted-pullup-machine/clip.mp4",
+          "sha256": "d12daa321c1d3fb8e203f66adfbb909a8e900e6dbfcab87b76bfb1d27301fa7a",
+          "bytes": 36300
+        },
+        "poster": {
+          "asset": "exercise-videos/assisted-pullup-machine/poster.webp",
+          "sha256": "c0c81533c18ade6360b88e3453195b821711d7773ae40df1cff02bb5fb94700a",
+          "bytes": 6926
+        }
+      }
     },
     "pec-deck": {
       "file": "stills/pec-deck.webp",
       "hu": "Tárogatás pec-deck gépen",
       "equipment": "pec-deck gép",
-      "sha256": "fb92ad1e369c96195bb0432b846f565fc4101e7c9881663df3e798f82478016d"
+      "sha256": "fb92ad1e369c96195bb0432b846f565fc4101e7c9881663df3e798f82478016d",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/pec-deck/clip.mp4",
+          "sha256": "3823ce5c184871967ca110a3413eb4eed1396c4cc400c96968ad23d4eff0f526",
+          "bytes": 44693
+        },
+        "poster": {
+          "asset": "exercise-videos/pec-deck/poster.webp",
+          "sha256": "3b8e1177eac5a3867f06eb9c3eb111d3f502644afc29dbaf28c2e4bfbedc0739",
+          "bytes": 7544
+        }
+      }
     },
     "cable-lateral-raise": {
       "file": "stills/cable-lateral-raise.webp",
       "hu": "Csigás oldalemelés",
       "equipment": "alsó csiga",
-      "sha256": "f3f1ee21ea15e56113786ac041d8c4ef15575332b0ecfd35b1434864afa3470a"
+      "sha256": "f3f1ee21ea15e56113786ac041d8c4ef15575332b0ecfd35b1434864afa3470a",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/cable-lateral-raise/clip.mp4",
+          "sha256": "aa3da06ab9906e0f1b1092b782bb05581e063691f9c8cd77d6bdcedece0cce7d",
+          "bytes": 23720
+        },
+        "poster": {
+          "asset": "exercise-videos/cable-lateral-raise/poster.webp",
+          "sha256": "1e20f76fdb008a05da2fbe775e8acb2b1e12eae68efd370f1591d461482d40b8",
+          "bytes": 6156
+        }
+      }
     },
     "hack-squat": {
       "file": "stills/hack-squat.webp",
       "hu": "Hack guggolás gépen",
       "equipment": "hack guggoló gép",
-      "sha256": "2af2ed579038936b801fdfc3df97d46d04ffdddd8a39fd641a039e68042a6211"
+      "sha256": "2af2ed579038936b801fdfc3df97d46d04ffdddd8a39fd641a039e68042a6211",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/hack-squat/clip.mp4",
+          "sha256": "20838c9e77996ea48a6844ba5e2954fee67fd54510833273d36971a71a5f8926",
+          "bytes": 47660
+        },
+        "poster": {
+          "asset": "exercise-videos/hack-squat/poster.webp",
+          "sha256": "1c38b8422e3c8d6c8810fbb20f8b7b3d9d4a3ba4e3931b9e94cab4f45a38af38",
+          "bytes": 9402
+        }
+      }
     },
     "standing-calf-raise": {
       "file": "stills/standing-calf-raise.webp",
       "hu": "Álló vádliemelés gépen",
       "equipment": "álló vádligép",
-      "sha256": "bdae86b4d53f0bcccf60b64f0b9a32e4b7a387837d0daf4f132821eede3bd748"
+      "sha256": "bdae86b4d53f0bcccf60b64f0b9a32e4b7a387837d0daf4f132821eede3bd748",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/standing-calf-raise/clip.mp4",
+          "sha256": "0e2916e68ef1b4bff76086f48b3fe221408e8a3a8fd51a8ef161511a57a477f7",
+          "bytes": 26001
+        },
+        "poster": {
+          "asset": "exercise-videos/standing-calf-raise/poster.webp",
+          "sha256": "de04a037946f94d80826688b87a39bb56219a0685fd6a9be99d37c4ddf539dc6",
+          "bytes": 6114
+        }
+      }
     },
     "running": {
       "file": "stills/running.webp",
       "hu": "Futás",
       "equipment": "Futócipő",
-      "sha256": "c894ff3a308f9a7f0e4e9ec1c654963fc432400e1ed8594b6ce86c105a5a5819"
+      "sha256": "c894ff3a308f9a7f0e4e9ec1c654963fc432400e1ed8594b6ce86c105a5a5819",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/running/clip.mp4",
+          "sha256": "b0443d0c024f20205ae83438bc2d33aafb770eff23f574fbe99a17abf733d454",
+          "bytes": 48266
+        },
+        "poster": {
+          "asset": "exercise-videos/running/poster.webp",
+          "sha256": "9aea302c88930dffc99a768f38ef6690db3cef4f94183c324483abdc0cb91a9e",
+          "bytes": 5082
+        }
+      }
     },
     "jogging": {
       "file": "stills/jogging.webp",
       "hu": "Kocogás",
       "equipment": "Futócipő",
-      "sha256": "e945ff835f9a928affedee146660b6bae915f230e853d70fbb0d697c7a96a506"
+      "sha256": "e945ff835f9a928affedee146660b6bae915f230e853d70fbb0d697c7a96a506",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/jogging/clip.mp4",
+          "sha256": "447e818bccbdf4b0c023e852461c5fc660a9f0f3fd8f5ec160b2812d65ce7550",
+          "bytes": 41146
+        },
+        "poster": {
+          "asset": "exercise-videos/jogging/poster.webp",
+          "sha256": "0d37c7d3a3136598a986d44fe3e98a745f990818f685d75a110f0cc8cad50907",
+          "bytes": 5092
+        }
+      }
     },
     "inline-skating": {
       "file": "stills/inline-skating.webp",
       "hu": "Görkorcsolyázás / görkori",
       "equipment": "Görkorcsolya",
-      "sha256": "64fa575be4bbead3618365ed789ddaa58858361782f3e7e42425b7a3df7a59af"
+      "sha256": "64fa575be4bbead3618365ed789ddaa58858361782f3e7e42425b7a3df7a59af",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/inline-skating/clip.mp4",
+          "sha256": "11a622463578a0a580261c9b154ad46bd44414526a72757899219ebfc97282af",
+          "bytes": 38142
+        },
+        "poster": {
+          "asset": "exercise-videos/inline-skating/poster.webp",
+          "sha256": "c0397f980d1b0922fd0f1ecd5b672dd2d636fae13099b64a2cde86b5ec5b929b",
+          "bytes": 6106
+        }
+      }
     },
     "cycling": {
       "file": "stills/cycling.webp",
       "hu": "Kerékpározás / bicikli",
       "equipment": "Kerékpár",
-      "sha256": "739f0ae99b9d2f2907729fcc14ffca4fd3bad8c9390f6a04e34b9b99416ea8bf"
+      "sha256": "739f0ae99b9d2f2907729fcc14ffca4fd3bad8c9390f6a04e34b9b99416ea8bf",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/cycling/clip.mp4",
+          "sha256": "bc6b4937e664b1513177dc195c5f40196a85c6247a8a889dcdd3ae17a870a364",
+          "bytes": 37375
+        },
+        "poster": {
+          "asset": "exercise-videos/cycling/poster.webp",
+          "sha256": "e5083b36494244b17ac7be8457f1156844a0b9b32de56e239f35fcf2d4d3e21c",
+          "bytes": 10988
+        }
+      }
     },
     "walking": {
       "file": "stills/walking.webp",
       "hu": "Séta / gyaloglás",
       "equipment": "Gyaloglócipő",
-      "sha256": "680fea4d00e01813cb9859945b4dc126a52185fbc6d3712c5ce41eec4223ad78"
+      "sha256": "680fea4d00e01813cb9859945b4dc126a52185fbc6d3712c5ce41eec4223ad78",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/walking/clip.mp4",
+          "sha256": "b22cc2a84810be684de43cff1ef77a4949568575d3cec59d91a1976a5237410b",
+          "bytes": 34051
+        },
+        "poster": {
+          "asset": "exercise-videos/walking/poster.webp",
+          "sha256": "e50432d7d20b72ff55b55b2c03b825885ac83d55460303b57c4e4b9541d942a9",
+          "bytes": 5194
+        }
+      }
     },
     "hiking": {
       "file": "stills/hiking.webp",
       "hu": "Túrázás",
       "equipment": "Túracipő",
-      "sha256": "6f19a333255667a4e660d5644ad81a906306f76402168fe88374ea7e431c0c7a"
+      "sha256": "6f19a333255667a4e660d5644ad81a906306f76402168fe88374ea7e431c0c7a",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/hiking/clip.mp4",
+          "sha256": "6164573485e533882e9a72a050dfa6cca38ceb9e14368304eea04bafece44287",
+          "bytes": 36054
+        },
+        "poster": {
+          "asset": "exercise-videos/hiking/poster.webp",
+          "sha256": "897a163c64bf49da2ec478f328f986757a367bbbbd0889e5555652aff7ac5eb9",
+          "bytes": 5320
+        }
+      }
     },
     "barbell-floor-press": {
       "file": "stills/barbell-floor-press.webp",
       "hu": "Földön fekvenyomás – kétkezes rúddal",
       "equipment": "kétkezes rúd + biztonságos tartó/segítő",
-      "sha256": "da8f5772d15415d6d6fc1799eb46b133a538a52d152699650fb5b97d870a7374"
+      "sha256": "da8f5772d15415d6d6fc1799eb46b133a538a52d152699650fb5b97d870a7374",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/barbell-floor-press/clip.mp4",
+          "sha256": "7609dade663eb30cfca03d457236195f704b9bc67551b7c820c89ee2f05ccd1c",
+          "bytes": 50275
+        },
+        "poster": {
+          "asset": "exercise-videos/barbell-floor-press/poster.webp",
+          "sha256": "ffd1cd7d69459cc4e1c831d2d8ff3a534ceb228a618312d6b38761c48bb1e73e",
+          "bytes": 8432
+        }
+      }
     },
     "barbell-curl": {
       "file": "stills/barbell-curl.webp",
       "hu": "Bicepszhajlítás – kétkezes rúddal",
       "equipment": "kétkezes rúd",
-      "sha256": "7dede1c5127850d22bc9a770c5066131a7dcebe046b985ab82dc5a074b47eff3"
+      "sha256": "7dede1c5127850d22bc9a770c5066131a7dcebe046b985ab82dc5a074b47eff3",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/barbell-curl/clip.mp4",
+          "sha256": "8ba789e54943184dea8821729976a8a72fd7b56f8b5196c40bac4af3efef5406",
+          "bytes": 33968
+        },
+        "poster": {
+          "asset": "exercise-videos/barbell-curl/poster.webp",
+          "sha256": "ce38630a7678075342d636d121b989d714b5a53795fae9aa8a8edda37e3f3392",
+          "bytes": 5396
+        }
+      }
     },
     "barbell-front-squat": {
       "file": "stills/barbell-front-squat.webp",
       "hu": "Elölguggolás – kétkezes rúddal",
       "equipment": "kétkezes rúd + biztonságos állvány",
-      "sha256": "ec68c3554d10e3918deb0148222ba67d39afeff1193a8fcff0b88bd1dde10048"
+      "sha256": "ec68c3554d10e3918deb0148222ba67d39afeff1193a8fcff0b88bd1dde10048",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/barbell-front-squat/clip.mp4",
+          "sha256": "8f837a00409c24e77c262f32407e670a9f5c90913d7e601514291c2e82477221",
+          "bytes": 55363
+        },
+        "poster": {
+          "asset": "exercise-videos/barbell-front-squat/poster.webp",
+          "sha256": "22ea5fb75940fd0c7b19d98c496f28c985a6025e8d835960d649708b0fbffce7",
+          "bytes": 7154
+        }
+      }
     },
     "barbell-hip-thrust": {
       "file": "stills/barbell-hip-thrust.webp",
       "hu": "Csípőemelés – kétkezes rúddal",
       "equipment": "kétkezes rúd + stabil pad",
-      "sha256": "59c3b16ec4f563ad903aec66b3d65593cd3b7b8d5905bbf7bbf4dc4d7874d4da"
+      "sha256": "59c3b16ec4f563ad903aec66b3d65593cd3b7b8d5905bbf7bbf4dc4d7874d4da",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/barbell-hip-thrust/clip.mp4",
+          "sha256": "818996f09e5be03587fd9033fce8068dd14861b0fe7c54659bdcc1a758a3a9a6",
+          "bytes": 55189
+        },
+        "poster": {
+          "asset": "exercise-videos/barbell-hip-thrust/poster.webp",
+          "sha256": "81d364a03040c52c4e1afc3b14b97150694ad8eacc19afab72fd91c225f67880",
+          "bytes": 9878
+        }
+      }
     },
     "lying-barbell-triceps-extension": {
       "file": "stills/lying-barbell-triceps-extension.webp",
       "hu": "Fekvő tricepsznyújtás rúddal",
       "equipment": "rúd/EZ-rúd + pad",
-      "sha256": "bf23f1e2b8036b146a79e2b71cbf77ff24c155891be9862ee61bfd70a6832c93"
+      "sha256": "bf23f1e2b8036b146a79e2b71cbf77ff24c155891be9862ee61bfd70a6832c93",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/lying-barbell-triceps-extension/clip.mp4",
+          "sha256": "192001bc60ed57269bb4d7977004e2174517f36cae114797cd91054cdebd6a17",
+          "bytes": 48289
+        },
+        "poster": {
+          "asset": "exercise-videos/lying-barbell-triceps-extension/poster.webp",
+          "sha256": "19810e4f391ff85e4e8b3f53538fd9d379ad89386c4432ef782f51d4d11ae758",
+          "bytes": 9252
+        }
+      }
     },
     "sumo-deadlift": {
       "file": "stills/sumo-deadlift.webp",
       "hu": "Szumó felhúzás – kétkezes rúddal",
       "equipment": "kétkezes rúd",
-      "sha256": "716d79f97166f5e9b2989379ef36867fce00125685932b4511de4ec1a53c7759"
+      "sha256": "716d79f97166f5e9b2989379ef36867fce00125685932b4511de4ec1a53c7759",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/sumo-deadlift/clip.mp4",
+          "sha256": "a8382043a827b4a50041bcfef9b67f01c3fc25cdce19312dc5eedeeb582b734c",
+          "bytes": 61839
+        },
+        "poster": {
+          "asset": "exercise-videos/sumo-deadlift/poster.webp",
+          "sha256": "3172f4b52c0ad8de541b2177f53de1dcf1800ecf21e27ab2a93e4419beaa4ebc",
+          "bytes": 6186
+        }
+      }
     },
     "barbell-good-morning": {
       "file": "stills/barbell-good-morning.webp",
       "hu": "Jó reggelt gyakorlat – rúddal",
       "equipment": "kétkezes rúd + biztonságos állvány",
-      "sha256": "eca5fffc9905f8d86a2d2243dadb768b375a8f31b7fb66ec58e5a673a5420ea3"
+      "sha256": "eca5fffc9905f8d86a2d2243dadb768b375a8f31b7fb66ec58e5a673a5420ea3",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/barbell-good-morning/clip.mp4",
+          "sha256": "ab08cfe5a9e14ddfeba12a9ff7afeab2b00e2a7b2b76491e852bd2a5ffc65c13",
+          "bytes": 57645
+        },
+        "poster": {
+          "asset": "exercise-videos/barbell-good-morning/poster.webp",
+          "sha256": "32c0e7ab974cf3d96ccf71245cbe3fbc75a420b5f852892c359bf7c9e8dc3074",
+          "bytes": 7694
+        }
+      }
     },
     "single-arm-db-ohp": {
       "file": "stills/single-arm-db-ohp.webp",
       "hu": "Egykezes vállból nyomás",
       "equipment": "1 kézisúlyzó",
-      "sha256": "2757bdaf030b59e5e86e89704993d141f10a136274e69de633c7d2b47f824c17"
+      "sha256": "2757bdaf030b59e5e86e89704993d141f10a136274e69de633c7d2b47f824c17",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/single-arm-db-ohp/clip.mp4",
+          "sha256": "19c1ce46a5ffb8850fe45cd9500c577fcaedfa2755c73d45416cf2f1e84312fe",
+          "bytes": 20494
+        },
+        "poster": {
+          "asset": "exercise-videos/single-arm-db-ohp/poster.webp",
+          "sha256": "769c49f047a836fa1a1f029389823b24479078e30bb0b9fb6324f57b82a2f67a",
+          "bytes": 4712
+        }
+      }
     },
     "db-chest-fly": {
       "file": "stills/db-chest-fly.webp",
       "hu": "Kézisúlyzós tárogatás padon",
       "equipment": "2 kézisúlyzó + pad",
-      "sha256": "819a6ceea4f74ff38b5b013299dad05d2b75e6d19edf8f530645741b7fcd9b1a"
+      "sha256": "819a6ceea4f74ff38b5b013299dad05d2b75e6d19edf8f530645741b7fcd9b1a",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-chest-fly/clip.mp4",
+          "sha256": "185b5b4e5bb57f6eadf595a52747e225b5832e25481047737f0a0f1073386720",
+          "bytes": 38154
+        },
+        "poster": {
+          "asset": "exercise-videos/db-chest-fly/poster.webp",
+          "sha256": "3ed203df6101618e32a4ff606615299fe04080e0409d945cb3ccac8016640d22",
+          "bytes": 7916
+        }
+      }
     },
     "chest-supported-db-row": {
       "file": "stills/chest-supported-db-row.webp",
       "hu": "Mellkason támasztott evezés",
       "equipment": "2 kézisúlyzó + ferde pad",
-      "sha256": "ab8597b3834095ef21387b3dbc9eef7935ecbe98a99bef3cf6e5bd94819c7564"
+      "sha256": "ab8597b3834095ef21387b3dbc9eef7935ecbe98a99bef3cf6e5bd94819c7564",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/chest-supported-db-row/clip.mp4",
+          "sha256": "26c395d916455ff45d82b3d2244a64f094fbfdeeeecbd18a1da8ba4351906faa",
+          "bytes": 55568
+        },
+        "poster": {
+          "asset": "exercise-videos/chest-supported-db-row/poster.webp",
+          "sha256": "dae848990e66b4f42a9809a85575799ebd9d0381b0bfa2f0be3de17a8dba61fa",
+          "bytes": 8558
+        }
+      }
     },
     "concentration-curl": {
       "file": "stills/concentration-curl.webp",
       "hu": "Koncentrált bicepszhajlítás",
       "equipment": "1 kézisúlyzó",
-      "sha256": "c71d66fefc5ade6f847f61ecea9b8da78cfafc668af564cfff4636496ebb032f"
+      "sha256": "c71d66fefc5ade6f847f61ecea9b8da78cfafc668af564cfff4636496ebb032f",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/concentration-curl/clip.mp4",
+          "sha256": "697e9be138e3bd1146a2ee424f20cf3662a879ac9a4a1d13ecc15cb10886a501",
+          "bytes": 36971
+        },
+        "poster": {
+          "asset": "exercise-videos/concentration-curl/poster.webp",
+          "sha256": "b626994cf915e58552e701e21f9b542bcae67d463e4b3bcabb853a79ed10a3a3",
+          "bytes": 7982
+        }
+      }
     },
     "db-triceps-kickback": {
       "file": "stills/db-triceps-kickback.webp",
       "hu": "Tricepsznyújtás hátrafelé",
       "equipment": "1 kézisúlyzó + támasz",
-      "sha256": "f7aa0630ba5937aee71781c5b146d87663dacdda45a2105e5625df33c835e058"
+      "sha256": "f7aa0630ba5937aee71781c5b146d87663dacdda45a2105e5625df33c835e058",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-triceps-kickback/clip.mp4",
+          "sha256": "82883a968f0d99d50543905c863060b3a53fb442993940aaf4d71dce2d4f3c66",
+          "bytes": 40325
+        },
+        "poster": {
+          "asset": "exercise-videos/db-triceps-kickback/poster.webp",
+          "sha256": "5125782dcc8fd6fa0ddddfea60b58d698bd31f09cd96d529fb44e20a2725beaf",
+          "bytes": 9828
+        }
+      }
     },
     "walking-lunge": {
       "file": "stills/walking-lunge.webp",
       "hu": "Sétáló kitörés",
       "equipment": "2 kézisúlyzó",
-      "sha256": "fe155e9c2544459f7ce79140c1dafe6638b49f99d7ffa06dd5d5c87c99c41558"
+      "sha256": "fe155e9c2544459f7ce79140c1dafe6638b49f99d7ffa06dd5d5c87c99c41558",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/walking-lunge/clip.mp4",
+          "sha256": "5203d6dd30cb9a036485c77dcd64a03ac9326644f0f059d84007c41c0dcdfebc",
+          "bytes": 50182
+        },
+        "poster": {
+          "asset": "exercise-videos/walking-lunge/poster.webp",
+          "sha256": "bd86120a17f4813b9667006c4dbc024701f3f24e8230b6e7bdb6a7be98bee0f1",
+          "bytes": 4778
+        }
+      }
     },
     "single-leg-db-rdl": {
       "file": "stills/single-leg-db-rdl.webp",
       "hu": "Egylábas román felhúzás",
       "equipment": "1 kézisúlyzó",
-      "sha256": "b468025f24811125b3131be28d8fd0ecadb9a8e1e66a0d01a0b94bb8748069bf"
+      "sha256": "b468025f24811125b3131be28d8fd0ecadb9a8e1e66a0d01a0b94bb8748069bf",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/single-leg-db-rdl/clip.mp4",
+          "sha256": "56e5d64f15dcbfdef3f633b3efa0d7c8b6de9cf9972543902d91890982255313",
+          "bytes": 49477
+        },
+        "poster": {
+          "asset": "exercise-videos/single-leg-db-rdl/poster.webp",
+          "sha256": "0de02a76bc773b2c50b23ca22df41034abef0871d7169a620b511e23ac8969b0",
+          "bytes": 5082
+        }
+      }
     },
     "single-leg-glute-bridge": {
       "file": "stills/single-leg-glute-bridge.webp",
       "hu": "Egylábas csípőemelés",
       "equipment": "testsúly",
-      "sha256": "3aaa1e2adb4fb63a8ada546c31ddc49747a111c9835e21c8c8dede280f62862f"
+      "sha256": "3aaa1e2adb4fb63a8ada546c31ddc49747a111c9835e21c8c8dede280f62862f",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/single-leg-glute-bridge/clip.mp4",
+          "sha256": "4732e4fdfeac1927c6006ba5f977746d536a254b491157553b4bc5af08c54ef4",
+          "bytes": 48935
+        },
+        "poster": {
+          "asset": "exercise-videos/single-leg-glute-bridge/poster.webp",
+          "sha256": "9e852c2211b94391719c0efee665aedf04c2beec6c6f125d0008c6aa6821c864",
+          "bytes": 6740
+        }
+      }
     },
     "reverse-crunch": {
       "file": "stills/reverse-crunch.webp",
       "hu": "Fordított hasprés",
       "equipment": "testsúly",
-      "sha256": "2b6cc444f2910d774636ad7d5103d6590dd6bbaae8d62be97f0d6084ed32e86d"
+      "sha256": "2b6cc444f2910d774636ad7d5103d6590dd6bbaae8d62be97f0d6084ed32e86d",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/reverse-crunch/clip.mp4",
+          "sha256": "0275151bd0f38d2ecbefcad30c703119f77bf9948d7f7dd61dc3320f8f4711f2",
+          "bytes": 52609
+        },
+        "poster": {
+          "asset": "exercise-videos/reverse-crunch/poster.webp",
+          "sha256": "fe7271f05d9bd2c3b74e6cda59d6e65eff39e71cffefcb3971088bf5caa9bb78",
+          "bytes": 6038
+        }
+      }
     },
     "cable-pallof-press": {
       "file": "stills/cable-pallof-press.webp",
       "hu": "Pallof-nyomás csigán",
       "equipment": "csigás gép",
-      "sha256": "4023af2e3b3087d21b8ea0dee2a56e61c7476a8c774392ca184fe73f79ca9a9d"
+      "sha256": "4023af2e3b3087d21b8ea0dee2a56e61c7476a8c774392ca184fe73f79ca9a9d",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/cable-pallof-press/clip.mp4",
+          "sha256": "91c2cb5b3bb58e3823ad45e32bf4656b54089345191b6c0ffdb9dfb4c77673a9",
+          "bytes": 23118
+        },
+        "poster": {
+          "asset": "exercise-videos/cable-pallof-press/poster.webp",
+          "sha256": "9e3d9d8489d664f159aae09bf23c26eb67ad7ed8a3fba513136a07bfbf9259db",
+          "bytes": 5952
+        }
+      }
     },
     "seated-calf-raise": {
       "file": "stills/seated-calf-raise.webp",
       "hu": "Ülő vádliemelés",
       "equipment": "ülő vádligép",
-      "sha256": "6db12f4114391379568f7bf173abf84c268595765cbff61bde0ef87ab585fd9e"
+      "sha256": "6db12f4114391379568f7bf173abf84c268595765cbff61bde0ef87ab585fd9e",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/seated-calf-raise/clip.mp4",
+          "sha256": "dbe10fc5ec1129591ffc751e323be93ce476a1de8b7267880d5d78ee2d8cdf29",
+          "bytes": 47964
+        },
+        "poster": {
+          "asset": "exercise-videos/seated-calf-raise/poster.webp",
+          "sha256": "a43b32716db6504ec59d1f3f8809f3809be0dfc1ad13883e17171dc9c4f69d68",
+          "bytes": 8306
+        }
+      }
     },
     "arnold-press": {
       "file": "stills/arnold-press.webp",
       "hu": "Arnold-nyomás",
       "equipment": "2 kézisúlyzó",
-      "sha256": "4b91f8aa31a8ee94ab2170af1d1738aeb24fcafeb5c1271beb1331aa1782227b"
+      "sha256": "4b91f8aa31a8ee94ab2170af1d1738aeb24fcafeb5c1271beb1331aa1782227b",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/arnold-press/clip.mp4",
+          "sha256": "c54b4a17f25d06744c1e8973ae0ec81f0643d1576994921c97d3dcbab999142a",
+          "bytes": 28193
+        },
+        "poster": {
+          "asset": "exercise-videos/arnold-press/poster.webp",
+          "sha256": "444e54bc6fe2b9c671e861eeb2440a37602496526958f59958d0e223dd74b244",
+          "bytes": 4982
+        }
+      }
     },
     "db-front-raise": {
       "file": "stills/db-front-raise.webp",
       "hu": "Előreemelés kézisúlyzóval",
       "equipment": "2 kézisúlyzó",
-      "sha256": "9940dbce99f0b359abaec9828199a59bdb01b92ea9bbaf535722ce341dd648ee"
+      "sha256": "9940dbce99f0b359abaec9828199a59bdb01b92ea9bbaf535722ce341dd648ee",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-front-raise/clip.mp4",
+          "sha256": "3abfcf5633c2cafe5f5757bba0fd1f7aef919192eac0386249d2df06dbc97776",
+          "bytes": 35593
+        },
+        "poster": {
+          "asset": "exercise-videos/db-front-raise/poster.webp",
+          "sha256": "8535afff228f7cb76b8e5b1015cf6bd8cc7bf3c2d7137b5ab38f309766b412ec",
+          "bytes": 5328
+        }
+      }
     },
     "db-shrug": {
       "file": "stills/db-shrug.webp",
       "hu": "Vállvonogatás kézisúlyzóval",
       "equipment": "2 kézisúlyzó",
-      "sha256": "335d2e3547eda49f47dc275d26a44bb2b5f5e90b1fe939c0066225343233e143"
+      "sha256": "335d2e3547eda49f47dc275d26a44bb2b5f5e90b1fe939c0066225343233e143",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/db-shrug/clip.mp4",
+          "sha256": "d3e75b8a161a7e936ade297d484ceee67fde425598b4b8ff62692498e84a41a7",
+          "bytes": 17078
+        },
+        "poster": {
+          "asset": "exercise-videos/db-shrug/poster.webp",
+          "sha256": "ff55f7f9b06ecd3685b307257d8cd21f5ac85ff9fedcd8fa099c246a5aaf818b",
+          "bytes": 5142
+        }
+      }
     },
     "preacher-curl": {
       "file": "stills/preacher-curl.webp",
       "hu": "Scott-pados bicepszhajlítás",
       "equipment": "Scott-pad + EZ-rúd",
-      "sha256": "dfb770fbb67c8fb44dd2dcea3cc83355273ba45e32b82a9e3937655a312a96e3"
+      "sha256": "dfb770fbb67c8fb44dd2dcea3cc83355273ba45e32b82a9e3937655a312a96e3",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/preacher-curl/clip.mp4",
+          "sha256": "12a8415cb5fe09ac87b1fb9239c46d363178e6769388d0073741c645da762a8e",
+          "bytes": 40412
+        },
+        "poster": {
+          "asset": "exercise-videos/preacher-curl/poster.webp",
+          "sha256": "c8d3b98737f8292e6bc30b68e15979aab36209941110943fe28dbe4a758911d3",
+          "bytes": 7756
+        }
+      }
     },
     "cross-body-hammer-curl": {
       "file": "stills/cross-body-hammer-curl.webp",
       "hu": "Keresztfogású kalapács bicepszhajlítás",
       "equipment": "2 kézisúlyzó",
-      "sha256": "e3815075820f8692fdfe9bef9f19fc04519ba2e833b15e70bcb2e3abcb397a08"
+      "sha256": "e3815075820f8692fdfe9bef9f19fc04519ba2e833b15e70bcb2e3abcb397a08",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/cross-body-hammer-curl/clip.mp4",
+          "sha256": "6d3d90c9ff62fbc74fae6df6d623b0bbc84003b767d2f0d9c90f45457f2d211e",
+          "bytes": 27026
+        },
+        "poster": {
+          "asset": "exercise-videos/cross-body-hammer-curl/poster.webp",
+          "sha256": "11c95320a8950b23d5d3737cfe588defbda9c8081a616a974e2e526135f22570",
+          "bytes": 5054
+        }
+      }
     },
     "t-bar-row": {
       "file": "stills/t-bar-row.webp",
       "hu": "T-rudas evezés",
       "equipment": "T-rúd / landmine",
-      "sha256": "f1632f12f515d1f301edbfa68e9d7a203860b97a60fcd89c97e759d35e49124e"
+      "sha256": "f1632f12f515d1f301edbfa68e9d7a203860b97a60fcd89c97e759d35e49124e",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/t-bar-row/clip.mp4",
+          "sha256": "0eb7481755e349b5a190a6976f14079261a9752be8460877894a508af7b64e73",
+          "bytes": 45323
+        },
+        "poster": {
+          "asset": "exercise-videos/t-bar-row/poster.webp",
+          "sha256": "bd5265df14e78856130ffc2817b30cd1ecd54c13d201f5db89d6032911a78a3d",
+          "bytes": 6418
+        }
+      }
     },
     "pendlay-row": {
       "file": "stills/pendlay-row.webp",
       "hu": "Pendlay-evezés",
       "equipment": "kétkezes rúd",
-      "sha256": "ebce7785267ed1f4e65e3f3778c7280111490b186d37208a6efbb28f8233cdc1"
+      "sha256": "ebce7785267ed1f4e65e3f3778c7280111490b186d37208a6efbb28f8233cdc1",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/pendlay-row/clip.mp4",
+          "sha256": "700a2b24b605a230f19e2fa8452cc39e60aea3da540477202b36f695b8a6b7ca",
+          "bytes": 83858
+        },
+        "poster": {
+          "asset": "exercise-videos/pendlay-row/poster.webp",
+          "sha256": "23e1264eb7b5096c07eb72646bf55e467b007ef1854344a5e4a2f114b8dd0725",
+          "bytes": 8642
+        }
+      }
     },
     "stiff-leg-deadlift": {
       "file": "stills/stiff-leg-deadlift.webp",
       "hu": "Merevlábas felhúzás",
       "equipment": "kétkezes rúd",
-      "sha256": "37999430a9f6df8f8cc79d8b6e00616a2b1b15ff5ceae5054a781a40e7c9f648"
+      "sha256": "37999430a9f6df8f8cc79d8b6e00616a2b1b15ff5ceae5054a781a40e7c9f648",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/stiff-leg-deadlift/clip.mp4",
+          "sha256": "1e8d5922ec09de4acedf17b74d55cc1a76d3f23d1042a728e7f08af549bfa43e",
+          "bytes": 60908
+        },
+        "poster": {
+          "asset": "exercise-videos/stiff-leg-deadlift/poster.webp",
+          "sha256": "582ec6534a4410cd56abe6f66f887979c9160a16fdb9c534b03aa560cffc6d4b",
+          "bytes": 5868
+        }
+      }
     },
     "hip-abduction-machine": {
       "file": "stills/hip-abduction-machine.webp",
       "hu": "Csípőtávolítás gépen",
       "equipment": "csípőtávolító gép",
-      "sha256": "9225c86807d5ae9e82ac7d4dc44cef5f0ec4eeb4ff64a8104303e63ca8cb5da8"
+      "sha256": "9225c86807d5ae9e82ac7d4dc44cef5f0ec4eeb4ff64a8104303e63ca8cb5da8",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/hip-abduction-machine/clip.mp4",
+          "sha256": "4eb444207d76ef02d41e09decbcd38ebf1279d6e6eaa241d2af10632161e3215",
+          "bytes": 35906
+        },
+        "poster": {
+          "asset": "exercise-videos/hip-abduction-machine/poster.webp",
+          "sha256": "a1ec43d389f7793d436f37a4725cfd182ba8aacaf98eeb3959dc2d51dbfff34d",
+          "bytes": 7128
+        }
+      }
     },
     "hip-adduction-machine": {
       "file": "stills/hip-adduction-machine.webp",
       "hu": "Csípőközelítés gépen",
       "equipment": "csípőközelítő gép",
-      "sha256": "06f0b140b7da5aebe6512ca7a01d22f886a3079b6b21d6ca7a3805a44dd9a754"
+      "sha256": "06f0b140b7da5aebe6512ca7a01d22f886a3079b6b21d6ca7a3805a44dd9a754",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/hip-adduction-machine/clip.mp4",
+          "sha256": "2c9afb16c11ede487d46ec5ddf215a06905c93702dd9a3ac5f5ecfcc9a4961d3",
+          "bytes": 46481
+        },
+        "poster": {
+          "asset": "exercise-videos/hip-adduction-machine/poster.webp",
+          "sha256": "434042a5bdf83c716ced2e8ef28ee184b9273aa2b8b1488897b48c92cf3f3156",
+          "bytes": 7698
+        }
+      }
     },
     "back-extension-45": {
       "file": "stills/back-extension-45.webp",
       "hu": "Hátnyújtás 45 fokos padon",
       "equipment": "45 fokos hátpad",
-      "sha256": "3f48ad746881e196c6ce7c8e389bade5695a14c9cff4e098aa96dfbad25c43e6"
+      "sha256": "3f48ad746881e196c6ce7c8e389bade5695a14c9cff4e098aa96dfbad25c43e6",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/back-extension-45/clip.mp4",
+          "sha256": "dbfde8cacd021534e6beba93aa83a30a350a58b40272443dff797f87dd64e119",
+          "bytes": 55366
+        },
+        "poster": {
+          "asset": "exercise-videos/back-extension-45/poster.webp",
+          "sha256": "9f6e5275b5a770816a69d58f46f1b4a754651303a8adf126008d2835b4331e42",
+          "bytes": 8024
+        }
+      }
     },
     "russian-twist": {
       "file": "stills/russian-twist.webp",
       "hu": "Ülő törzsfordítás",
       "equipment": "testsúly",
-      "sha256": "9586af69083da1ab53131a1d468bb4c88d21b2d4ece6cb1356c7515f31a88018"
+      "sha256": "9586af69083da1ab53131a1d468bb4c88d21b2d4ece6cb1356c7515f31a88018",
+      "offlineVideo": {
+        "frames": 120,
+        "clip": {
+          "asset": "exercise-videos/russian-twist/clip.mp4",
+          "sha256": "dc8fe119ff94a4fc0574694f2570aabebdad41a06b8aaa3569fa5129d187ee23",
+          "bytes": 41977
+        },
+        "poster": {
+          "asset": "exercise-videos/russian-twist/poster.webp",
+          "sha256": "d9455ac22d395e95d79352543fa7dadb88758a798e9d06da72a43534ce02c76a",
+          "bytes": 5530
+        }
+      }
     },
     "cable-crunch": {
       "file": "stills/cable-crunch.webp",
       "hu": "Hasprés csigán",
       "equipment": "csigás gép + kötél",
-      "sha256": "e43756643315ab4474dd5b95177b662c92dd112b51dbf6224afd0c262d36deb0"
+      "sha256": "e43756643315ab4474dd5b95177b662c92dd112b51dbf6224afd0c262d36deb0",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/cable-crunch/clip.mp4",
+          "sha256": "385d975ff3f224923d0f7b9e14f5e384bdfe8e6e5b60376163e829887d8876b1",
+          "bytes": 38731
+        },
+        "poster": {
+          "asset": "exercise-videos/cable-crunch/poster.webp",
+          "sha256": "c135e8ae6f735d68abf28e1a20fc9b1341afb172ad78227baae6aa60af4cba4a",
+          "bytes": 5902
+        }
+      }
     },
     "farmer-carry": {
       "file": "stills/farmer-carry.webp",
       "hu": "Farmer séta",
       "equipment": "2 kézisúlyzó",
-      "sha256": "56dc24fa96844e02fe3f34f3f6b9aa1e9c260e7232f60ffabe717fb576c0e76c"
+      "sha256": "56dc24fa96844e02fe3f34f3f6b9aa1e9c260e7232f60ffabe717fb576c0e76c",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/farmer-carry/clip.mp4",
+          "sha256": "f7b5fc8729ea459d1659ab68b9556de3d5259479cc219e4a915f4f01c4943b2e",
+          "bytes": 24750
+        },
+        "poster": {
+          "asset": "exercise-videos/farmer-carry/poster.webp",
+          "sha256": "6abbdd748a04d7b2b51e9f27e04fff720adfe1f030027885a4bfbc7b2abb2d01",
+          "bytes": 5058
+        }
+      }
     },
     "bear-crawl": {
       "file": "stills/bear-crawl.webp",
       "hu": "Medvejárás",
       "equipment": "testsúly",
-      "sha256": "6ec21b8d93300d09f8a2b4fa5e1473cfad91c297c861c48565d5ba2a2ebb793e"
+      "sha256": "6ec21b8d93300d09f8a2b4fa5e1473cfad91c297c861c48565d5ba2a2ebb793e",
+      "offlineVideo": {
+        "frames": 48,
+        "clip": {
+          "asset": "exercise-videos/bear-crawl/clip.mp4",
+          "sha256": "e538b731cc552f326c2b0ae79369fecb1f7f04d6c7ecf45fd48bb95b403edd72",
+          "bytes": 41940
+        },
+        "poster": {
+          "asset": "exercise-videos/bear-crawl/poster.webp",
+          "sha256": "800b2059f0dd489ce748cdcb495fd58f81a5914b7b2c718f78a66edf24183ad5",
+          "bytes": 8280
+        }
+      }
     },
     "lateral-lunge": {
       "file": "stills/lateral-lunge.webp",
       "hu": "Oldalirányú kitörés",
       "equipment": "2 kézisúlyzó",
-      "sha256": "475ce1fc90050840c72cf568f90fe681b8d3d0446cbbad6c9292455ef51395d7"
+      "sha256": "475ce1fc90050840c72cf568f90fe681b8d3d0446cbbad6c9292455ef51395d7",
+      "offlineVideo": {
+        "frames": 108,
+        "clip": {
+          "asset": "exercise-videos/lateral-lunge/clip.mp4",
+          "sha256": "1d645f844d89cee17cb61fca1f65fadc34a4cedf627d4494b493098d1c486a4e",
+          "bytes": 44973
+        },
+        "poster": {
+          "asset": "exercise-videos/lateral-lunge/poster.webp",
+          "sha256": "e4520747d4aadd65b0f42a74007aa014517c7c696168a79912bc32649f38ec28",
+          "bytes": 5164
+        }
+      }
     }
+  },
+  "offlineVideoSource": {
+    "repository": "fuloplevente1998/TrainPilot-Exercise-Lab",
+    "commit": "12898226acf256d1479e07c40ec5cdb32be94dab",
+    "actionsRun": 47276213815,
+    "variant": "gemini",
+    "character": "textured",
+    "fps": 24,
+    "width": 784,
+    "height": 576,
+    "samples": 16,
+    "crf": 28
   }
 }
