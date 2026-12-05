@@ -11,6 +11,12 @@ Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE
 - A `feat/468-video-sources` előkészítő ág a #492 draft PR-ra épül. Az ülő csigás evezés és az egylábas román felhúzás ellenőrzött új MP4-je és posztere a stabil katalógus-ID szerinti helyre került. A manifest klipenként rögzíti a forráscommitot, a futást és a lenyomatokat. A helyi ellenőrzésben mind a 280 csomagolt médiafájl egyezett a manifesttel. [Ellenőrzött render](https://github.com/fuloplevente1998/TrainPilot-Exercise-Lab/actions/runs/47472183479)
 - A #495 draftban a fordított evezés 16 mintás klipje és posztere is cserélődött. A YouTube-gomb a korábbi katalóguslinket használja, és a másik TrainPilot-repó lejátszását követő meglévő WebView-t nyitja ugyanabban a párbeszédablakban. A szűk sorokban a forrásváltás az ablakból érhető el. A hat keresőlinkhez nincs beágyazott videógomb. [Fordított evezés render](https://github.com/fuloplevente1998/TrainPilot-Exercise-Lab/actions/runs/47499144954)
 
+## Izomtérkép párbeszédablak és segédizmok
+
+- [#491](https://github.com/fuloplevente1998/Native-AI-Studio/pull/491), `fix/library-muscle-dialog` a `0e1d8e1e` mainről. A fő kategóriák közvetlenül szűrnek. Az Izomtérkép külön párbeszédablakban nyílik, választás után bezárul. A kiválasztott izom a vízszintes szűrősáv elején aktív, az Izomtérkép gomb megtartja a feliratát.
+- A könyvtár a meglévő katalógus elsődleges és segédizom-kulcsait használja. A segédizmok saját sort kapnak, a címlista és a rendes edzésindítás megmarad. A felszerelés menü a már meglévő témás popup és kijelölés festékét használja.
+- A vádli szűrhető, és a térdnél vágott fotó helyett a meglévő teljes alakos sematikus ábrán jelenik meg. Normál és Liquid Compose-regresszió. Fizikai vizuális ellenőrzés és kiadás külön.
+
 ## Izomrész szerinti gyakorlatválasztó · 1.5.14 / 2832
 
 - `feat/exercise-muscle-regions` a `801e6886` mainről. A jóváhagyott mockup alapján a lista fölé nyílik az izomválasztó, választás után összecsukódik, és a vízszintes sávban marad az izomrész. A felszerelés szűrő együtt működik vele.

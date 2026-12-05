@@ -64,13 +64,14 @@ internal fun TrainPilotViewModel.mapExerciseEntity(entity: com.repforge.app.data
     val rawObj = runCatching { JSONObject(entity.rawJson) }.getOrNull()
     val rawEquip = rawObj?.optString("equipment").orEmpty()
     val rawTarget = rawObj?.optString("target").orEmpty()
-    val parsedMuscleList = runCatching {
+    val muscleKeys = runCatching {
         val arr = JSONArray(entity.muscleGroupsJson)
         (0 until arr.length()).mapNotNull { idx ->
-            arr.optString(idx)?.takeIf { it.isNotBlank() }?.let { translateMuscleTokenHu(it) }
+            arr.optString(idx).takeIf { it.isNotBlank() }
         }.distinct()
     }.getOrDefault(emptyList())
 
+    val parsedMuscleList = muscleKeys.map(::translateMuscleTokenHu).distinct()
     val primaryKey = entity.primaryMuscle.lowercase()
     val cat = when (primaryKey) {
         "chest", "mell", "mellkas", "push" -> ExerciseCategory.CHEST
@@ -161,7 +162,9 @@ internal fun TrainPilotViewModel.mapExerciseEntity(entity: com.repforge.app.data
         videoUrl = entity.videoUrl.orEmpty(),
         isCustom = entity.custom,
         loadType = entity.loadType, repUnit = entity.repUnit, measurementType = entity.measurementType,
-        targetRepsText = entity.defaultReps
+        targetRepsText = entity.defaultReps,
+        catalogMuscleKeys = (listOf(entity.primaryMuscle) + muscleKeys)
+            .map { it.trim().lowercase() }.filter(String::isNotBlank).distinct()
     )
 }
 
