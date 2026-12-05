@@ -275,7 +275,7 @@ fun LogWorkoutDetailScreen(
                                 }
                                 SmallExerciseVideoButton(
                                     exerciseName = exerciseName,
-                                    exerciseId = uiState.exercises.firstOrNull { it.nameHu.equals(exDetail.nameHu, ignoreCase = true) }?.id
+                                    exerciseId = uiState.exercises.filter { it.nameHu.equals(exDetail.nameHu, ignoreCase = true) }.singleOrNull()?.id
                                 )
                                 Icon(
                                     imageVector = if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,

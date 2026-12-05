@@ -119,7 +119,11 @@ internal fun StudioActiveExerciseTitleRow(
         }
         Row(Modifier.fillMaxWidth().testTag("active_exercise_tools"), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SmallExerciseVideoButton(exerciseName = name, exerciseId = exerciseId)
+            SmallExerciseVideoButton(
+                exerciseName = name,
+                exerciseId = exerciseId,
+                reservedWidth = if (coachOwner != null && !coachExerciseId.isNullOrBlank()) 212.dp else 112.dp,
+            )
             if (coachOwner != null && !coachExerciseId.isNullOrBlank()) StudioWorkoutCoachChip(coachExerciseId, coachOwner)
             val shape = RoundedCornerShape(8.dp)
             Box(Modifier.heightIn(min = 48.dp).clip(shape)

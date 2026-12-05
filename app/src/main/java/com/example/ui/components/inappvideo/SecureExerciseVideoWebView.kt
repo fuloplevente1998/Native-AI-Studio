@@ -43,8 +43,8 @@ fun SecureExerciseVideoWebView(
     modifier: Modifier = Modifier,
     language: String = "hu",
     onLoad: (ExerciseVideoLoad) -> Unit,
-    onLocationChanged: (String) -> Unit,
-    onHistoryChanged: (Boolean) -> Unit,
+    onLocationChanged: (String) -> Unit = { _ -> },
+    onHistoryChanged: (Boolean) -> Unit = { _ -> },
     onViewChanged: (WebView?) -> Unit,
     onSwitchToBrowser: (String) -> Unit = {}
 ) {

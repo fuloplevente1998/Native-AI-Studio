@@ -66,6 +66,18 @@ class ExerciseVideoResolverTest {
         assertNull(result.externalUrl)
     }
 
+    @Test fun embeddedSourceUsesOnlyTheSelectedExerciseOrItsExactCatalogId() {
+        val builtin = ExerciseItem(id = "goblet-squat", nameHu = "Goblet guggolás")
+        val custom = builtin.copy(id = "custom-goblet", isCustom = true)
+        assertEquals(gobletId, resolveExerciseYouTubeLink(builtin, builtin.id)?.youtubeId)
+        assertEquals(gobletId, resolveExerciseYouTubeLink(null, builtin.id)?.youtubeId)
+        assertEquals(plankId, resolveExerciseYouTubeLink(custom.copy(videoUrl = "https://youtu.be/$plankId"), custom.id)?.youtubeId)
+        assertNull(resolveExerciseYouTubeLink(custom, builtin.id))
+        assertNull(resolveExerciseYouTubeLink(builtin.copy(videoUrl = "https://example.org/demo"), builtin.id))
+        assertNull(resolveExerciseYouTubeLink(null, null))
+        assertNull(resolveExerciseYouTubeLink(null, "unrelated-id"))
+    }
+
     @Test fun missingUnknownHasNoGenericOrUnrelatedVideo() {
         val result = resolveExerciseVideoAndNotes("Egyedi, ismeretlen guggolás")
         assertEquals(ExerciseVideoState.MISSING, result.link.state)

@@ -453,7 +453,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                             SmallExerciseVideoButton(
                                                                 exerciseName = locPrName,
                                                                 compactIconOnly = true,
-                                                                exerciseId = uiState.exercises.firstOrNull { it.nameHu.equals(pr.exerciseNameHu, ignoreCase = true) }?.id
+                                                                exerciseId = uiState.exercises.filter { it.nameHu.equals(pr.exerciseNameHu, ignoreCase = true) }.singleOrNull()?.id
                                                             )
                                                             Spacer(modifier = Modifier.width(6.dp))
                                                             Text("${pr.previousLabel} → ${pr.localizedNewLabel(uiState.language)}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = palette.primary)

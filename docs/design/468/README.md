@@ -6,6 +6,10 @@ A [manifest.json](manifest.json) az eredeti katalógussorrendben tartalmazza a m
 
 A [képenkénti értékelés](VISUAL_REVIEW.md) tartalmazza a 15 képcsere eredményét és az öt további ellenőrzésre váró gyakorlatot.
 
+## Offline mozgásbemutatók
+
+A telefonos csomag 140 gyári azonosítóhoz tartalmaz saját, néma H.264-videót és WebP-posztert az `app/src/main/assets/exercise-videos/` alatt. A klipek 784×576 képpontosak és 24 képkocka/másodperc sebességűek. A manifest a fotó mellett rögzíti a klip és a poszter útvonalát, méretét és SHA-256 lenyomatát. A fájlok összesen 6 567 928 bájtot foglalnak. [Exercise Lab renderfutás](https://github.com/fuloplevente1998/TrainPilot-Exercise-Lab/actions/runs/47276213815)
+
 ## Képeredet és állapot
 
 A képek ehhez a projekthez készültek az OpenAI képgenerátorával. Az egységes edző, ruházat és stúdió alapja a TrainPilot számára generált bicepszezős stílusreferencia. A képenkénti utasítást a gyári angol név, eszköz és végrehajtási leírás adta. Négymezős munkalapokból külön WebP készült minden azonosítóhoz.

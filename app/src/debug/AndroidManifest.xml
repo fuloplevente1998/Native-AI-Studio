@@ -1,5 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application android:label="${trainPilotDebugLabel}" tools:replace="android:label">
         <!-- Test host, present in debug APKs only. No external entry point. -->
         <activity
             android:name="com.repforge.app.VisualPreviewActivity"
