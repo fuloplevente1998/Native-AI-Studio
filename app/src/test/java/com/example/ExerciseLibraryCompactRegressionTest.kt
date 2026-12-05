@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -44,7 +45,9 @@ import com.example.ui.viewmodel.selectLanguage
 class ExerciseLibraryCompactRegressionTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Test fun muscleDialogIncludesSecondaryMusclesAndLeavesCategoryTabsSimpleInBothThemes() {
+    @Test
+    @Config(qualifiers = "w393dp-h760dp-mdpi")
+    fun muscleDialogPreviewsSelectionWithoutClosingInBothThemes() {
         val chest = com.example.model.ExerciseCategory.CHEST
         val all = com.example.model.ExerciseCategory.ALL
         val exercise = ExerciseItem(id = "incline-db-press", nameHu = "Ferdepados nyomás",
@@ -72,10 +75,42 @@ class ExerciseLibraryCompactRegressionTest {
                 .assertTextEquals("Segédizmok: Tricepsz, Váll").assertIsDisplayed()
             compose.onNodeWithTag("exercise_muscle_toggle").performClick()
             compose.onNodeWithTag("exercise_muscle_picker").assertIsDisplayed()
-            compose.onNodeWithTag("exercise_muscle_CORE").assertExists()
-            compose.onNodeWithTag("exercise_muscle_UPPER_CHEST").assertExists()
-            compose.onNodeWithTag("exercise_muscle_CALVES").assertExists()
+            compose.onNodeWithTag("exercise_muscle_CORE").assertIsDisplayed()
+            compose.onNodeWithTag("exercise_muscle_UPPER_CHEST").assertIsDisplayed()
+            compose.onNodeWithTag("exercise_muscle_GLUTES").assertIsDisplayed()
+            val preview = compose.onNodeWithTag("exercise_muscle_preview")
+            fun previewPixels(): Pair<Int, Int> {
+                val node = preview.fetchSemanticsNode()
+                val bounds = node.boundsInRoot
+                return compose.runOnIdle {
+                    val view = (node.root as ViewRootForTest).view
+                    val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+                    try {
+                        view.draw(Canvas(bitmap))
+                        val chestPixel = bitmap.getPixel((bounds.left + bounds.width * .241f).toInt(),
+                            (bounds.top + bounds.height * .391f).toInt())
+                        val outsideMask = bitmap.getPixel((bounds.left + bounds.width * .065f).toInt(),
+                            (bounds.top + bounds.height * .068f).toInt())
+                        chestPixel to outsideMask
+                    } finally {
+                        bitmap.recycle()
+                    }
+                }
+            }
+            val unselectedPixels = if (palette == 1) previewPixels() else null
+            compose.onNodeWithTag("exercise_muscle_CHEST").performClick().assertIsSelected()
+            compose.onNodeWithContentDescription("Mell").assertIsDisplayed()
+            if (unselectedPixels != null) {
+                val selectedPixels = previewPixels()
+                assertNotEquals("The pectoral region must be tinted", unselectedPixels.first, selectedPixels.first)
+                assertEquals("Outside the chest mask must be untouched", unselectedPixels.second, selectedPixels.second)
+            }
+            compose.onNodeWithTag("exercise_muscle_UPPER_CHEST").performClick().assertIsSelected()
+            compose.onNodeWithContentDescription("Felső mell").assertIsDisplayed()
             compose.onNodeWithTag("exercise_muscle_TRICEPS").performScrollTo().performClick()
+            compose.onNodeWithTag("exercise_muscle_TRICEPS").assertIsSelected()
+            compose.onNodeWithContentDescription("Tricepsz").assertIsDisplayed()
+            compose.onNodeWithTag("exercise_muscle_close").performClick()
             compose.onNodeWithTag("exercise_muscle_picker").assertDoesNotExist()
             compose.onNodeWithTag("exercise_category_REGION").assertIsSelected()
                 .assertTextEquals("Tricepsz").assertIsDisplayed()
@@ -85,6 +120,8 @@ class ExerciseLibraryCompactRegressionTest {
             compose.onNodeWithTag("exercise_library_row_leg-curl").assertDoesNotExist()
             compose.onNodeWithTag("exercise_category_REGION").performClick()
             compose.onNodeWithTag("exercise_muscle_all").performScrollTo().performClick()
+            compose.onNodeWithTag("exercise_muscle_all").assertIsSelected()
+            compose.onNodeWithTag("exercise_muscle_close").performClick()
             compose.onNodeWithTag("exercise_category_REGION").assertDoesNotExist()
             compose.onNodeWithTag("exercise_library_row_leg-curl").assertIsDisplayed()
             compose.onNodeWithTag("exercise_equipment_filter").performClick()

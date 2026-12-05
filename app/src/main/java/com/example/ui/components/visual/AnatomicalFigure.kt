@@ -6,12 +6,22 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+
+/** Grayscale muscle bitmaps encode highlight opacity in their intensity, not in alpha. */
+internal fun muscleMaskTint(color: Color) = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
+    0f, 0f, 0f, 0f, color.red * 255f,
+    0f, 0f, 0f, 0f, color.green * 255f,
+    0f, 0f, 0f, 0f, color.blue * 255f,
+    1f, 0f, 0f, 0f, 0f
+)))
 
 internal fun DrawScope.drawAnatomicalFigure(
     cx: Float,

@@ -8,13 +8,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
@@ -25,17 +27,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.model.AppLanguage
 import com.example.model.ExerciseEquipmentFilter
 import com.example.model.ExerciseMuscleRegion
 import com.example.ui.components.TrainPilotAlertDialog
 import com.example.ui.components.drawAnatomicalFigure
+import com.example.ui.components.muscleMaskTint
 import com.example.ui.components.TrainPilotDropdownMenu
 import com.example.ui.components.trainPilotMenuSelection
 import com.example.ui.components.TrainPilotFilterChip
@@ -91,54 +99,44 @@ internal fun ExerciseMusclePicker(
     onSelect: (ExerciseMuscleRegion?) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val palette = LocalTrainPilotPalette.current
-    val grayscale = remember { ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) }
     TrainPilotAlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.testTag("exercise_muscle_picker"),
         title = { Text(trW(language, "Izomtérkép", "Muscle map", "Muskelkarte", "Hartă musculară")) },
         confirmButton = {
-            TrainPilotOutlinedButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+            TrainPilotOutlinedButton(onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_muscle_close")) {
                 Text(trW(language, "Bezárás", "Close", "Schließen", "Închide"))
             }
         },
         text = {
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (selected == ExerciseMuscleRegion.CALVES) {
-                    // The photo ends at the knees. Use the existing full-body schematic for the calf.
-                    Canvas(Modifier.fillMaxWidth().aspectRatio(1.5f)) {
-                        drawAnatomicalFigure(size.width / 2f, size.height, isFront = false,
-                            baseColor = palette.surfaceElevated, outlineColor = palette.cardBorder,
-                            chestColor = palette.surfaceElevated, shoulderColor = palette.surfaceElevated,
-                            armColor = palette.surfaceElevated, coreColor = palette.surfaceElevated,
-                            legColor = palette.surfaceElevated, backColor = palette.surfaceElevated,
-                            calfColor = palette.primary)
-                    }
-                } else {
-                    Box(Modifier.fillMaxWidth().aspectRatio(1.5f)) {
-                        Image(painterResource(R.drawable.progress_anatomy_main), contentDescription = null,
-                            modifier = Modifier.matchParentSize(), colorFilter = grayscale)
-                        selected?.layer?.let { layer ->
-                            Image(painterResource(layer), contentDescription = null,
-                                modifier = Modifier.matchParentSize(),
-                                colorFilter = ColorFilter.tint(palette.primary.copy(alpha = .8f)))
-                        }
-                    }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val density = LocalDensity.current
+                val columns = if (maxWidth >= 280.dp && density.fontScale <= 1.25f) 3 else 2
+                val gap = 4.dp
+                val chipWidth = with(density) {
+                    ((maxWidth.roundToPx() - gap.roundToPx() * (columns - 1)) / columns).toDp()
                 }
-                TrainPilotFilterChip(
-                    selected = selected == null, onClick = { onSelect(null) },
-                    label = { Text(trW(language, "Összes izom", "All muscles", "Alle Muskeln", "Toți mușchii")) },
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_muscle_all"), liveGlass = false
-                )
-                muscleSections.forEach { (category, muscles) ->
-                    Text(category.localized(language), style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        muscles.forEach { muscle ->
+                val previewHeight = minOf(148.dp, maxHeight * .36f, maxWidth / 1.5f)
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    MuscleSelectionPreview(language, selected,
+                        Modifier.align(Alignment.CenterHorizontally)
+                            .height(previewHeight).aspectRatio(1.5f, matchHeightConstraintsFirst = true))
+                    FlowRow(
+                        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(gap),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                        maxItemsInEachRow = columns
+                    ) {
+                        muscleOptions.forEach { muscle ->
+                            val label = muscle?.label(language) ?: trW(language,
+                                "Összes izom", "All muscles", "Alle Muskeln", "Toți mușchii")
                             TrainPilotFilterChip(
                                 selected = selected == muscle, onClick = { onSelect(muscle) },
-                                label = { Text(muscle.label(language)) },
-                                modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_muscle_${muscle.name}"),
+                                label = { Text(label, textAlign = TextAlign.Center,
+                                    fontSize = MaterialTheme.typography.labelMedium.fontSize) },
+                                modifier = Modifier.width(chipWidth).heightIn(min = 48.dp)
+                                    .testTag("exercise_muscle_${muscle?.name ?: "all"}"),
                                 liveGlass = false
                             )
                         }
@@ -149,7 +147,45 @@ internal fun ExerciseMusclePicker(
     )
 }
 
-private val muscleSections = ExerciseMuscleRegion.entries.groupBy { it.category }
+@Composable
+private fun MuscleSelectionPreview(language: AppLanguage, selected: ExerciseMuscleRegion?, modifier: Modifier) {
+    val palette = LocalTrainPilotPalette.current
+    val grayscale = remember { ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) }
+    val label = selected?.label(language)
+    Box(modifier.testTag("exercise_muscle_preview")) {
+        if (selected == ExerciseMuscleRegion.CALVES) {
+            // The anatomy portrait ends at the knees. The full-body schematic shows the calf.
+            Canvas(Modifier.matchParentSize().semantics { contentDescription = selected.label(language) }) {
+                drawAnatomicalFigure(size.width / 2f, size.height, isFront = false,
+                    baseColor = palette.surfaceElevated, outlineColor = palette.cardBorder,
+                    chestColor = palette.surfaceElevated, shoulderColor = palette.surfaceElevated,
+                    armColor = palette.surfaceElevated, coreColor = palette.surfaceElevated,
+                    legColor = palette.surfaceElevated, backColor = palette.surfaceElevated,
+                    calfColor = palette.primary)
+            }
+        } else {
+            Image(painterResource(R.drawable.progress_anatomy_main), contentDescription = null,
+                modifier = Modifier.matchParentSize(), colorFilter = grayscale)
+            selected?.layer?.let { layer ->
+                val highlight = remember(palette.primary, selected) {
+                    if (selected.grayscaleMask) muscleMaskTint(palette.primary)
+                    else ColorFilter.tint(palette.primary.copy(alpha = .75f))
+                }
+                Image(painterResource(layer), contentDescription = label,
+                    modifier = Modifier.matchParentSize(), colorFilter = highlight)
+            }
+        }
+    }
+}
+
+private val muscleOptions = listOf(null) + ExerciseMuscleRegion.entries.groupBy { it.category }.values.flatten()
+
+private val ExerciseMuscleRegion.grayscaleMask: Boolean
+    get() = when (this) {
+        ExerciseMuscleRegion.CHEST, ExerciseMuscleRegion.BACK, ExerciseMuscleRegion.SHOULDERS,
+        ExerciseMuscleRegion.LEGS, ExerciseMuscleRegion.CORE -> true
+        else -> false
+    }
 
 private val ExerciseMuscleRegion.layer: Int?
     get() = when (this) {

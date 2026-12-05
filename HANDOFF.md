@@ -3,6 +3,12 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## Izomtérkép – helyben látható kijelölés
+
+- `fix/exercise-muscle-map-preview` a `47188576` mainről. Koppintáskor az izom kiemelése az ablakban változik. Bezárás után a könyvtár aktív szűrője továbbra is látható.
+- A kompakt rács fölött rögzített testkép marad. Keskeny kijelzőn vagy nagy betűméretnél két oszlop és görgethető lista van. Az öt szürkeárnyalatos fő izommaszk a Fejlődés nézet közös színezését használja.
+- A normál és Liquid Compose-regresszió ellenőrzi a nyitva maradó választót, a látható előnézetet és a szűrőt. A mell maszkjánál a regresszió külön összeveti a színezett és az érintetlen képpontot.
+
 ## 1.6.0 / 2833 – közös integráció
 
 - A `release/1.6.0` ág alapja `0e1d8e1e`. Gyakorlatkönyvtár [#491](https://github.com/fuloplevente1998/Native-AI-Studio/pull/491) `5abadaf0`, offline lejátszó [#492](https://github.com/fuloplevente1998/Native-AI-Studio/pull/492) `449bbd84`, videócsere és YouTube [#495](https://github.com/fuloplevente1998/Native-AI-Studio/pull/495) `48f55f9d`.
