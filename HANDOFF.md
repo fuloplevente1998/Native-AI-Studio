@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## Izomtérkép – teljes alak és vádli
+
+- `fix/full-body-muscle-map` a `8412c68f` mainről. A könyvtár eredeti elöl- és hátulnézeti anatómiai képéhez térdtől lefelé illesztett rajz készült. A vádli választása ugyanazt a teljes alakos képet használja, a hátulsó vádlik saját maszkkal emelkednek ki.
+- A többi izom meglévő rétege az eredeti kép koordinátáin marad. A 3 oszlopos választó megmarad. A normál és Liquid regresszió ellenőrzi a vádli kijelölését, a standard témában a vádli és a mell képpontjának változását is.
+
 ## Izomtérkép – helyben látható kijelölés
 
 - `fix/exercise-muscle-map-preview` a `47188576` mainről. Koppintáskor az izom kiemelése az ablakban változik. Bezárás után a könyvtár aktív szűrője továbbra is látható.
