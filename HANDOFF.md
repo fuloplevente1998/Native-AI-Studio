@@ -6,7 +6,7 @@ A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó]
 ## YouTube – fekete lejátszó az Arnold-nyomásnál
 
 - `fix/exercise-youtube-black` a `8412c68f` mainről. Az eredeti Arnold-nyomás katalógus-ID és YouTube-link megmarad. A WebView helyi HTML-t tölt be az alkalmazás HTTPS alapcímével a YouTube dokumentált referrer-kezelése szerint.
-- A betöltés látható, az elakadt betöltés vagy indítás 18 másodperc után hibát ad. Ekkor a WebView bezárul, és újrapróbálkozás vagy a pontos YouTube-link kézi megnyitása választható. Az offline kliphez a Videó gombbal vissza lehet váltani.
+- Az elakadt betöltés vagy indítás 18 másodperc után hibát jelez. Újrapróbálkozás, belső böngésző és külső YouTube-megnyitás érhető el. A [#59 készülékes visszajelzése](https://github.com/fuloplevente1998/Native-AI-Studio/issues/59) szerint az appon belüli normál YouTube-oldal lejátszható volt a régi fekete iframe mellett. Az offline kliphez a Videó gombbal vissza lehet váltani.
 - JVM regresszió az Arnold-linkre és az időtúllépésre, Node a lejátszó eseményeire, az emulátorteszt repülő módban a hibajelzésre. A tényleges online lejátszás telefonon ellenőrzendő.
 
 ## Izomtérkép – helyben látható kijelölés

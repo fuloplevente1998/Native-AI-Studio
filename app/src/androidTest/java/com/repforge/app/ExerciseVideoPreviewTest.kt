@@ -18,10 +18,12 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -137,6 +139,14 @@ class ExerciseVideoPreviewTest {
             }
             compose.onNodeWithTag("exercise_video_youtube_retry").assertIsEnabled()
             compose.onNodeWithTag("exercise_video_youtube_external").assertIsEnabled()
+            compose.onNodeWithTag("exercise_video_youtube_browser").performScrollTo().performClick()
+            compose.onNodeWithTag("exercise_video_youtube_browser_page").assertIsDisplayed()
+            embed.assertDoesNotExist()
+            compose.waitUntil(22_000) {
+                compose.onAllNodesWithTag("exercise_video_youtube_error").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("exercise_video_youtube_browser").assertDoesNotExist()
+            compose.onNodeWithTag("exercise_video_source_youtube").assertIsNotEnabled()
         }
         compose.onNodeWithTag("exercise_video_source_offline").performClick()
         offline.assertIsDisplayed()

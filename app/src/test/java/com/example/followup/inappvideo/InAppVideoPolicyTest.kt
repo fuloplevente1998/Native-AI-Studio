@@ -89,25 +89,29 @@ class InAppVideoPolicyTest {
             EXERCISE_VIDEO_ORIGIN)
     }
 
-    @Test fun frameReadyAloneDoesNotMarkReadyAndObserverUnavailableTriggersBrowserFallback() {
+    @Test fun frameReadyAloneDoesNotMarkReadyAndOnlyAFailedEmbedOffersTheInAppBrowser() {
         val afterFrameReady = exerciseVideoPlayerEvent(ExerciseVideoLoad.Loading, "frame-ready")
         assertEquals(ExerciseVideoLoad.Loading, afterFrameReady)
         val afterObserverUnavailable = exerciseVideoPlayerEvent(afterFrameReady, "observer-unavailable")
         assertTrue(afterObserverUnavailable is ExerciseVideoLoad.Failed)
         assertTrue(
-            com.example.ui.components.inappvideo.shouldAutoFallbackToBrowser(
+            com.example.ui.components.inappvideo.canOpenVideoInAppBrowser(
                 ExerciseVideoMode.EMBED,
                 afterObserverUnavailable,
                 "https://www.youtube.com/watch?v=$selected"
             )
         )
         assertFalse(
-            com.example.ui.components.inappvideo.shouldAutoFallbackToBrowser(
+            com.example.ui.components.inappvideo.canOpenVideoInAppBrowser(
                 ExerciseVideoMode.BROWSER,
                 afterObserverUnavailable,
                 "https://www.youtube.com/watch?v=$selected"
             )
         )
+        assertFalse(com.example.ui.components.inappvideo.canOpenVideoInAppBrowser(
+            ExerciseVideoMode.EMBED, afterObserverUnavailable, "intent://youtube/#Intent"))
+        assertFalse(com.example.ui.components.inappvideo.canOpenVideoInAppBrowser(
+            ExerciseVideoMode.EMBED, ExerciseVideoLoad.Ready, "https://www.youtube.com/watch?v=$selected"))
     }
 
     @Test fun silentIframeAndStalledPlaybackTimeOutButReadyAndPlayingDoNot() {

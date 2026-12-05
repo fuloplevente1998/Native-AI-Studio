@@ -57,7 +57,7 @@ fun embeddedYouTubeError(code: Int, language: String = "hu"): String = when (lan
 /** HTTPS app identity used for both the WebView referrer and IFrame API origin. */
 const val EXERCISE_VIDEO_ORIGIN = "https://com.trainpilot.com"
 
-fun shouldAutoFallbackToBrowser(
+fun canOpenVideoInAppBrowser(
     mode: ExerciseVideoMode,
     load: ExerciseVideoLoad,
     externalUrl: String?

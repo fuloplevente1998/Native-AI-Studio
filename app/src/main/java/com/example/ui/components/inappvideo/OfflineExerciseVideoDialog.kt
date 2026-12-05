@@ -128,7 +128,7 @@ internal fun OfflineExerciseVideoDialog(
                     TrainPilotRedCloseButton(onClick = onDismiss, testTag = "exercise_video_close")
                 }
                 if (showYouTube && youtubeLink != null) {
-                    EmbeddedExerciseVideoContent(youtubeLink)
+                    YouTubeExerciseVideoContent(youtubeLink)
                 } else {
                     BundledExerciseVideoContent(media, fullscreen) { fullscreen = !fullscreen }
                 }
@@ -230,7 +230,7 @@ private fun ColumnScope.BundledExerciseVideoContent(
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
-private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
+private fun ColumnScope.YouTubeExerciseVideoContent(link: ExerciseVideoLink) {
     val language = LocalTrainPilotStrings.current.language
     val languageCode = language.code.lowercase()
     val context = LocalContext.current
@@ -239,6 +239,7 @@ private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
     val url = requireNotNull(link.externalUrl)
     val radiusPx = with(LocalDensity.current) { videoCorner.toPx() }
     var retryKey by remember(id) { mutableStateOf(0) }
+    var mode by remember(id) { mutableStateOf(ExerciseVideoMode.EMBED) }
     var load by remember(id, retryKey) { mutableStateOf<ExerciseVideoLoad>(ExerciseVideoLoad.Loading) }
     val failure = load as? ExerciseVideoLoad.Failed
     val shape = RoundedCornerShape(videoCorner)
@@ -255,17 +256,19 @@ private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
         Modifier.fillMaxWidth().weight(1f, fill = false),
         contentAlignment = Alignment.Center,
     ) {
-        // A YouTube iframe lejátszó minimális viewportja 200 × 200.
-        val height = minOf(maxHeight, maxOf(200.dp, maxWidth / (16f / 9f)))
+        // The watch page needs more room for its browser controls and consent screen.
+        val minHeight = if (mode == ExerciseVideoMode.BROWSER) 320.dp else 200.dp
+        val height = minOf(maxHeight, maxOf(minHeight, maxWidth / (16f / 9f)))
         Box(
             Modifier.size(maxWidth, height).background(Color.Black, shape)
-                .testTag("exercise_video_youtube_embedded"),
+                .testTag(if (mode == ExerciseVideoMode.EMBED) "exercise_video_youtube_embedded"
+                    else "exercise_video_youtube_browser_page"),
             contentAlignment = Alignment.Center,
         ) {
             if (failure == null) {
                 key(id, retryKey) {
                     SecureExerciseVideoWebView(
-                        mode = ExerciseVideoMode.EMBED,
+                        mode = mode,
                         url = url,
                         youtubeId = id,
                         retryKey = retryKey,
@@ -311,6 +314,15 @@ private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
                         TrainPilotOutlinedButton(onClick = { retryKey++ }, modifier = Modifier.heightIn(min = 48.dp)
                             .testTag("exercise_video_youtube_retry")) {
                             Text(trW(language, "Újra", "Retry", "Erneut", "Încearcă din nou"))
+                        }
+                        if (canOpenVideoInAppBrowser(mode, failure, url)) {
+                            TrainPilotOutlinedButton(onClick = {
+                                mode = ExerciseVideoMode.BROWSER
+                                retryKey++
+                            }, modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_video_youtube_browser")) {
+                                Text(trW(language, "Belső böngésző", "In-app browser", "In-App-Browser",
+                                    "Browser intern"))
+                            }
                         }
                         TrainPilotOutlinedButton(onClick = {
                             if (!openExternalExerciseVideoUrl(context, url)) {
