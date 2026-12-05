@@ -72,9 +72,10 @@ fun SmallExerciseVideoButton(
     } else {
         val pairMinWidth = (152.dp + reservedWidth) * LocalDensity.current.fontScale.coerceAtLeast(1f)
         BoxWithConstraints(modifier) {
+            val showYouTubeInline = maxWidth >= pairMinWidth
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 ExerciseVideoPill(exerciseName, label) { openVideo(exerciseName, exerciseId) }
-                if (maxWidth >= pairMinWidth) {
+                if (showYouTubeInline) {
                     ExerciseVideoPill(exerciseName, "YouTube", youtube = true, onClick = openYouTube)
                 }
             }
