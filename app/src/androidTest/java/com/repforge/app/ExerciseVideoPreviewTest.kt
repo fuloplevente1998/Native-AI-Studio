@@ -1,6 +1,7 @@
 package com.repforge.app
 
 import android.graphics.Bitmap
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -17,10 +18,12 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -98,7 +101,7 @@ class ExerciseVideoPreviewTest {
     }
 
     @Test fun youtubeOpensInTheSameDialogAndRemainsReachableFromANarrowRow() {
-        val exercise = ExerciseItem(id = "db-curl", nameHu = "Bicepszezés")
+        val exercise = ExerciseItem(id = "arnold-press", nameHu = "Arnold-nyomás")
         val palette = TrainPilotPalettes.allPalettes.single { it.id == 9 }
         var narrow by mutableStateOf(false)
         compose.setContent {
@@ -129,6 +132,22 @@ class ExerciseVideoPreviewTest {
         youtubeButton.performClick()
         embed.assertIsDisplayed()
         offline.assertDoesNotExist()
+        val settings = InstrumentationRegistry.getInstrumentation().targetContext.contentResolver
+        if (Settings.Global.getInt(settings, Settings.Global.AIRPLANE_MODE_ON, 0) == 1) {
+            compose.waitUntil(22_000) {
+                compose.onAllNodesWithTag("exercise_video_youtube_error").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("exercise_video_youtube_retry").assertIsEnabled()
+            compose.onNodeWithTag("exercise_video_youtube_external").assertIsEnabled()
+            compose.onNodeWithTag("exercise_video_youtube_browser").performScrollTo().performClick()
+            compose.onNodeWithTag("exercise_video_youtube_browser_page").assertIsDisplayed()
+            embed.assertDoesNotExist()
+            compose.waitUntil(22_000) {
+                compose.onAllNodesWithTag("exercise_video_youtube_error").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("exercise_video_youtube_browser").assertDoesNotExist()
+            compose.onNodeWithTag("exercise_video_source_youtube").assertIsNotEnabled()
+        }
         compose.onNodeWithTag("exercise_video_source_offline").performClick()
         offline.assertIsDisplayed()
         embed.assertDoesNotExist()

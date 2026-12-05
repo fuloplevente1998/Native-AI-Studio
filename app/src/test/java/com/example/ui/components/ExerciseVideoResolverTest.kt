@@ -78,6 +78,12 @@ class ExerciseVideoResolverTest {
         assertNull(resolveExerciseYouTubeLink(null, "unrelated-id"))
     }
 
+    @Test fun arnoldPressKeepsTheOriginalYouTubeIdForItsEmbedAndFallback() {
+        val link = requireNotNull(resolveExerciseYouTubeLink(null, "arnold-press"))
+        assertEquals("6Z15_WdXmVw", link.youtubeId)
+        assertEquals("https://www.youtube.com/watch?v=6Z15_WdXmVw", link.externalUrl)
+    }
+
     @Test fun missingUnknownHasNoGenericOrUnrelatedVideo() {
         val result = resolveExerciseVideoAndNotes("Egyedi, ismeretlen guggolás")
         assertEquals(ExerciseVideoState.MISSING, result.link.state)

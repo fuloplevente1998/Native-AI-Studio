@@ -183,30 +183,12 @@ fun SecureExerciseVideoWebView(
                     }
 
                     webViewClient = object : WebViewClient() {
-                        override fun shouldInterceptRequest(
-                            view: WebView,
-                            request: WebResourceRequest
-                        ): WebResourceResponse? {
-                            if (mode == ExerciseVideoMode.EMBED &&
-                                youtubeId != null &&
-                                request.url.toString().trimEnd('/') == EXERCISE_VIDEO_ORIGIN
-                            ) {
-                                return WebResourceResponse(
-                                    "text/html",
-                                    "UTF-8",
-                                    exerciseYouTubeEmbedHtml(youtubeId).byteInputStream(Charsets.UTF_8)
-                                )
-                            }
-                            return super.shouldInterceptRequest(view, request)
-                        }
-
                         override fun shouldOverrideUrlLoading(
                             view: WebView, request: WebResourceRequest
                         ): Boolean {
                             val next = request.url.toString()
                             val scheme = request.url.scheme?.lowercase(java.util.Locale.ROOT).orEmpty()
                             if (mode == ExerciseVideoMode.EMBED) {
-                                if (next.trimEnd('/') == EXERCISE_VIDEO_ORIGIN) return false
                                 if (!request.isForMainFrame && isYouTubeEmbedFrame(mode, request)) return false
                                 if (allowedInAppVideoNavigation(next)) {
                                     latestSwitchToBrowser(next)
@@ -273,7 +255,10 @@ fun SecureExerciseVideoWebView(
                     }
 
                     if (mode == ExerciseVideoMode.EMBED && youtubeId != null) {
-                        loadUrl("$EXERCISE_VIDEO_ORIGIN/")
+                        // YouTube uses the HTTPS base URL of locally supplied HTML as the referrer.
+                        val baseUrl = "$EXERCISE_VIDEO_ORIGIN/"
+                        loadDataWithBaseURL(baseUrl, exerciseYouTubeEmbedHtml(youtubeId),
+                            "text/html", "UTF-8", baseUrl)
                     } else if (mode == ExerciseVideoMode.BROWSER && allowedInAppVideoNavigation(url)) {
                         loadUrl(url)
                     } else {
@@ -302,29 +287,29 @@ private fun localizedWebViewError(kind: String, language: String, statusCode: In
     when (language.lowercase(java.util.Locale.ROOT)) {
         "en" -> when (kind) {
             "disallowed_nav" -> "The player attempted an unpermitted navigation."
-            "network" -> "Network or player error. Try the in-app browser."
-            "http" -> "The video page returned HTTP $statusCode. Try the in-app browser."
+            "network" -> "The video could not load. Check your internet connection."
+            "http" -> "The video page returned HTTP $statusCode."
             "ssl" -> "Invalid HTTPS certificate. Video loading was aborted."
             else -> "Unpermitted or missing HTTPS video link."
         }
         "de" -> when (kind) {
             "disallowed_nav" -> "Der Player hat eine nicht erlaubte Navigation versucht."
-            "network" -> "Netzwerk- oder Playerfehler. Versuche den In-App-Browser."
-            "http" -> "Die Videoseite meldete HTTP $statusCode. Versuche den In-App-Browser."
+            "network" -> "Das Video konnte nicht geladen werden. Prüfe deine Internetverbindung."
+            "http" -> "Die Videoseite meldete HTTP $statusCode."
             "ssl" -> "Ungültiges HTTPS-Zertifikat. Das Laden des Videos wurde abgebrochen."
             else -> "Nicht erlaubter oder fehlender HTTPS-Videolink."
         }
         "ro" -> when (kind) {
             "disallowed_nav" -> "Playerul a încercat o navigare nepermisă."
-            "network" -> "Eroare de rețea sau player. Încearcă browserul intern."
-            "http" -> "Pagina video a returnat HTTP $statusCode. Încearcă browserul intern."
+            "network" -> "Videoclipul nu s-a încărcat. Verifică legătura la internet."
+            "http" -> "Pagina video a returnat HTTP $statusCode."
             "ssl" -> "Certificat HTTPS invalid. Încărcarea videoclipului a fost oprită."
             else -> "Link video HTTPS nepermis sau lipsă."
         }
         else -> when (kind) {
             "disallowed_nav" -> "A lejátszó nem engedélyezett navigációt próbált megnyitni."
-            "network" -> "Hálózati vagy lejátszóhiba. Próbáld a belső böngészőt."
-            "http" -> "A videóoldal HTTP $statusCode hibát adott. Próbáld a belső böngészőt."
+            "network" -> "A videó nem töltődött be. Ellenőrizd az internetkapcsolatot."
+            "http" -> "A videóoldal HTTP $statusCode hibát adott."
             "ssl" -> "Hibás HTTPS-tanúsítvány. A videó betöltését megszakítottuk."
             else -> "Nem engedélyezett vagy hiányzó HTTPS-videóhivatkozás."
         }
