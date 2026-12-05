@@ -411,13 +411,20 @@
         "frames": 108,
         "clip": {
           "asset": "exercise-videos/seated-cable-row/clip.mp4",
-          "sha256": "51d2126a95b07f3b5ab2508b506e570a63c888581c6bc74e1e9c02f856ab0292",
-          "bytes": 40252
+          "sha256": "cdebbfbc4dc665feb604a8a3b1b4f3b5ed9b6412a819e0219018049000f52210",
+          "bytes": 32379
         },
         "poster": {
           "asset": "exercise-videos/seated-cable-row/poster.webp",
-          "sha256": "cd683cb4b6a6e7803791cd8f9fdaa6bb602e120f324943ce5f60c5cfc2acef6f",
-          "bytes": 8388
+          "sha256": "91d3f624d4b376bb9a442f4b4d0dfd2babb0a499952dd4d35e677afde0f46351",
+          "bytes": 8044
+        },
+        "source": {
+          "repository": "fuloplevente1998/TrainPilot-Exercise-Lab",
+          "commit": "28ae8fdb869eb5045cdcb54300c0d5c58a761007",
+          "actionsRun": 47472183479,
+          "samples": 8,
+          "crf": 28
         }
       }
     },
@@ -2273,13 +2280,20 @@
         "frames": 108,
         "clip": {
           "asset": "exercise-videos/single-leg-db-rdl/clip.mp4",
-          "sha256": "56e5d64f15dcbfdef3f633b3efa0d7c8b6de9cf9972543902d91890982255313",
-          "bytes": 49477
+          "sha256": "5a6afa6175807f1fc346cd487e76da0e925e6b20760beeee00d3f8e2c65ea2f5",
+          "bytes": 48669
         },
         "poster": {
           "asset": "exercise-videos/single-leg-db-rdl/poster.webp",
-          "sha256": "0de02a76bc773b2c50b23ca22df41034abef0871d7169a620b511e23ac8969b0",
-          "bytes": 5082
+          "sha256": "4dddc4f452ed6b4962a8f3d592bbdaa6767cf0c08cb1ea2983249085ff5d463c",
+          "bytes": 4618
+        },
+        "source": {
+          "repository": "fuloplevente1998/TrainPilot-Exercise-Lab",
+          "commit": "28ae8fdb869eb5045cdcb54300c0d5c58a761007",
+          "actionsRun": 47472183479,
+          "samples": 8,
+          "crf": 28
         }
       }
     },
