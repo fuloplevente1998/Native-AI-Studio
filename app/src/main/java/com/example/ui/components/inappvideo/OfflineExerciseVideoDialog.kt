@@ -234,10 +234,10 @@ private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
         Modifier.fillMaxWidth().weight(1f, fill = false),
         contentAlignment = Alignment.Center,
     ) {
-        val aspect = 16f / 9f
-        val width = minOf(maxWidth, maxHeight * aspect)
+        // A YouTube iframe lejátszó minimális viewportja 200 × 200.
+        val height = minOf(maxHeight, maxOf(200.dp, maxWidth / (16f / 9f)))
         Box(
-            Modifier.size(width, width / aspect).clip(RoundedCornerShape(videoCorner))
+            Modifier.size(maxWidth, height).clip(RoundedCornerShape(videoCorner))
                 .background(Color.Black).testTag("exercise_video_youtube_embedded"),
             contentAlignment = Alignment.Center,
         ) {
@@ -248,7 +248,9 @@ private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
                 retryKey = retryKey,
                 modifier = Modifier.fillMaxSize(),
                 language = language.code.lowercase(),
-                onLoad = { load = it },
+                onLoad = { next ->
+                    if (load !is ExerciseVideoLoad.Failed || next is ExerciseVideoLoad.Failed) load = next
+                },
                 onLocationChanged = {},
                 onHistoryChanged = {},
                 onViewChanged = { view ->
