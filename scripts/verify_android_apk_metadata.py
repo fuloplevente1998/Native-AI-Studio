@@ -6,6 +6,7 @@ import pathlib
 import re
 import shutil
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 
 def signer_digests(output):
@@ -36,7 +37,14 @@ def signer_digests(output):
     return identities.pop()
 
 
-if __name__ == "__main__" and __import__("sys").argv[1:] == ["--self-test"]:
+if __name__ == "__main__" and sys.argv[1:2] == ["--signer-sha256"]:
+    if len(sys.argv) != 3:
+        raise SystemExit("Usage: verify_android_apk_metadata.py --signer-sha256 <apksigner-output>")
+    print(signer_digests(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))[1])
+    raise SystemExit(0)
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["--self-test"]:
     import unittest
 
     class SignerDigestsTest(unittest.TestCase):

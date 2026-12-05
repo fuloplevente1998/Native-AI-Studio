@@ -91,9 +91,8 @@ PY
 
 if [[ "$mode" == optimized ]]; then
     apk_sha=$(cut -d' ' -f1 "$out/SHA256SUMS")
-    cert_sha=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$out/signer.txt")
     check="Signer SHA-256 could not be read"
-    test -n "$cert_sha"
+    cert_sha=$(python3 scripts/verify_android_apk_metadata.py --signer-sha256 "$out/signer.txt")
     printf '::notice title=Verified optimized APK::%s bytes | %s | APK SHA-256 %s | signer SHA-256 %s | 140 offline clips verified\n' \
         "$size" "$package" "$apk_sha" "$cert_sha"
 fi
