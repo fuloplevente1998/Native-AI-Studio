@@ -16,6 +16,10 @@ on:
         description: 'Exercise video review: test offline playback and upload a side-by-side debug APK'
         type: boolean
         default: false
+      optimized_test_apk:
+        description: 'Build a side-by-side test APK with release optimizations'
+        type: boolean
+        default: false
   # Bootstrap/review of this new workflow before it reaches the default branch.
   # Other PRs do not run the optional emulator job.
   pull_request:
@@ -43,6 +47,7 @@ jobs:
       PALETTE_ID: ${{ inputs.palette_id || '9' }}
       PREVIEW_LANGUAGE: ${{ inputs.language || 'hu' }}
       EXERCISE_VIDEO_TEST_APK: ${{ inputs.exercise_video_test_apk || false }}
+      OPTIMIZED_TEST_APK: ${{ inputs.optimized_test_apk || false }}
     steps:
       - name: Checkout exact source
         uses: actions/checkout@v7.0.1
@@ -75,17 +80,19 @@ jobs:
           fi
 
       - name: Compile debug APK and instrumentation APK
+        if: env.OPTIMIZED_TEST_APK != 'true'
         run: gradle :app:assembleDebug :app:assembleDebugAndroidTest -PtrainpilotExerciseVideoPreviewApk="$EXERCISE_VIDEO_TEST_APK" --stacktrace
 
       - name: Boot emulator and capture real Android screenshots
+        if: env.OPTIMIZED_TEST_APK != 'true'
         run: bash scripts/run_visual_preview.sh
 
       - name: Verify the exercise video test APK
-        if: inputs.exercise_video_test_apk
+        if: inputs.exercise_video_test_apk && env.OPTIMIZED_TEST_APK != 'true'
         run: bash scripts/stage_exercise_video_test_apk.sh
 
       - name: Upload exercise video test APK
-        if: inputs.exercise_video_test_apk
+        if: inputs.exercise_video_test_apk && env.OPTIMIZED_TEST_APK != 'true'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: trainpilot-exercise-video-test-${{ github.sha }}
@@ -93,8 +100,24 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Compile and verify optimized test APK
+        if: env.OPTIMIZED_TEST_APK == 'true'
+        run: |
+          gradle --no-daemon --stacktrace :app:assembleOptimizedPreview -PtrainpilotOptimizedPreviewApk=true
+          test -s app/build/outputs/mapping/optimizedPreview/mapping.txt
+          bash scripts/stage_exercise_video_test_apk.sh optimized
+
+      - name: Upload optimized test APK
+        if: env.OPTIMIZED_TEST_APK == 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: trainpilot-optimized-test-${{ github.sha }}
+          path: optimized-test-apk/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Upload visual evidence (including diagnostics on failure)
-        if: always()
+        if: always() && env.OPTIMIZED_TEST_APK != 'true'
         uses: actions/upload-artifact@v7.0.2
         with:
           name: trainpilot-visual-preview-${{ github.run_id }}-${{ github.run_attempt }}

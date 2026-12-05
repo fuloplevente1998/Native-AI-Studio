@@ -41,6 +41,7 @@ val phoneShardBClasses = if (phoneTestShard != null) {
     }
 } else emptyList()
 val exerciseVideoPreviewApk = providers.gradleProperty("trainpilotExerciseVideoPreviewApk").orNull == "true"
+val optimizedPreviewApk = providers.gradleProperty("trainpilotOptimizedPreviewApk").orNull == "true"
 
 android {
   namespace = "com.repforge.app"
@@ -99,6 +100,15 @@ android {
       manifestPlaceholders["trainPilotDebugLabel"] = if (exerciseVideoPreviewApk) "TrainPilot Teszt" else "@string/app_name"
       if (exerciseVideoPreviewApk) {
         applicationIdSuffix = ".preview"
+      }
+    }
+    if (optimizedPreviewApk) {
+      val releaseBuildType = getByName("release")
+      create("optimizedPreview") {
+        initWith(releaseBuildType)
+        applicationIdSuffix = ".preview.optimized"
+        signingConfig = signingConfigs.getByName("debugConfig")
+        matchingFallbacks += "release"
       }
     }
   }

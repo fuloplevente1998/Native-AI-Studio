@@ -2,17 +2,43 @@
 set -euo pipefail
 sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK is required}}"
 build_tools="$sdk_root/build-tools/37.0.0"
-out=exercise-video-test-apk
+mode="${1:-debug}"
+case "$mode" in
+    debug)
+        out=exercise-video-test-apk
+        source_apk=app/build/outputs/apk/debug/app-debug.apk
+        file=TrainPilot-offline-videok-teszt.apk
+        package=com.TrainPilot.com.preview
+        ;;
+    optimized)
+        out=optimized-test-apk
+        source_apk=app/build/outputs/apk/optimizedPreview/app-optimizedPreview.apk
+        file=TrainPilot-optimalizalt-teszt.apk
+        package=com.TrainPilot.com.preview.optimized
+        ;;
+    *) exit 2 ;;
+esac
 mkdir -p "$out"
-apk="$out/TrainPilot-offline-videok-teszt.apk"
-cp app/build/outputs/apk/debug/app-debug.apk "$apk"
+apk="$out/$file"
+cp "$source_apk" "$apk"
 "$build_tools/apksigner" verify --print-certs "$apk" >"$out/signer.txt"
 "$build_tools/aapt2" dump badging "$apk" >"$out/apk-metadata.txt"
-grep -q "^package: name='com.TrainPilot.com.preview' " "$out/apk-metadata.txt"
-grep -q '^application-debuggable$' "$out/apk-metadata.txt"
+grep -Fq "package: name='$package' " "$out/apk-metadata.txt"
 git rev-parse HEAD >"$out/source-sha.txt"
-(cd "$out" && sha256sum TrainPilot-offline-videok-teszt.apk > SHA256SUMS)
-cp "$out"/{apk-metadata.txt,signer.txt,SHA256SUMS} visual-preview/
+(cd "$out" && sha256sum "$file" > SHA256SUMS)
+size=$(stat -c '%s' "$apk")
+if [[ "$mode" == optimized ]]; then
+    ! grep -q '^application-debuggable$' "$out/apk-metadata.txt" || exit 1
+    grep -Fq "application-label:'TrainPilot Teszt'" "$out/apk-metadata.txt"
+    grep -q '^launchable-activity:' "$out/apk-metadata.txt"
+    if (( size > 18000000 )); then
+        echo "Optimized APK exceeds 18 MB: $size bytes" >&2
+        exit 1
+    fi
+else
+    grep -q '^application-debuggable$' "$out/apk-metadata.txt"
+    cp "$out"/{apk-metadata.txt,signer.txt,SHA256SUMS} visual-preview/
+fi
 python3 - "$apk" <<'PY'
 import hashlib
 import json
@@ -37,3 +63,11 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
             assert info.compress_type == zipfile.ZIP_STORED, name
 print('APK assets: 140 uncompressed MP4 clips and 140 WebP posters verified by SHA-256.')
 PY
+
+if [[ "$mode" == optimized ]]; then
+    apk_sha=$(cut -d' ' -f1 "$out/SHA256SUMS")
+    cert_sha=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$out/signer.txt")
+    test -n "$cert_sha"
+    printf '::notice title=Verified optimized APK::%s bytes | %s | APK SHA-256 %s | signer SHA-256 %s | 140 offline clips verified\n' \
+        "$size" "$package" "$apk_sha" "$cert_sha"
+fi

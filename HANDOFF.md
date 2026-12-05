@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## Közös telefonos tesztcsomag
+
+- `test/optimized-muscle-map-youtube` egyesíti a [#498](https://github.com/fuloplevente1998/Native-AI-Studio/pull/498) és [#499](https://github.com/fuloplevente1998/Native-AI-Studio/pull/499) javítását. A vizuális workflow `optimized_test_apk` opciója release optimalizálással csomagolja a külön telepíthető TrainPilot Teszt alkalmazást.
+- A CI ellenőrzi a csomagazonosítót, az aláírást, a 18 MB-os mérethatárt és a 140 offline klipet a posztereikkel. A két javítás fizikai készülékes próbája külön lépés.
+
 ## Izomtérkép – teljes alak és vádli
 
 - `fix/full-body-muscle-map` a `8412c68f` mainről. A könyvtár eredeti elöl- és hátulnézeti anatómiai képéhez térdtől lefelé illesztett rajz készült. A vádli választása ugyanazt a teljes alakos képet használja, a hátulsó vádlik saját maszkkal emelkednek ki.
