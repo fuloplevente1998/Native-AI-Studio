@@ -1,14 +1,25 @@
 package com.example.model
 
-/** Curated UI metadata for the built-in catalog. No changes to stored exercise or workload data. */
+/** Library filters for catalog muscle roles and curated exercise-level regions. */
 internal enum class ExerciseMuscleRegion(
     val category: ExerciseCategory,
     private val hu: String,
     private val en: String,
     private val de: String,
     private val ro: String,
-    private vararg val exerciseIds: String
+    private vararg val exerciseIds: String,
+    private val catalogKey: String? = null
 ) {
+    CHEST(ExerciseCategory.CHEST, "Mell", "Chest", "Brust", "Piept", catalogKey = "chest"),
+    BACK(ExerciseCategory.BACK, "Hát", "Back", "Rücken", "Spate", catalogKey = "back"),
+    SHOULDERS(ExerciseCategory.SHOULDERS, "Váll", "Shoulders", "Schultern", "Umeri", catalogKey = "shoulders"),
+    BICEPS(ExerciseCategory.ARMS, "Bicepsz", "Biceps", "Bizeps", "Biceps", catalogKey = "biceps"),
+    TRICEPS(ExerciseCategory.ARMS, "Tricepsz", "Triceps", "Trizeps", "Triceps", catalogKey = "triceps"),
+    FOREARMS(ExerciseCategory.ARMS, "Alkar", "Forearms", "Unterarme", "Antebrațe", catalogKey = "forearms"),
+    CORE(ExerciseCategory.CORE, "Törzs", "Core", "Rumpf", "Trunchi", catalogKey = "core"),
+    LEGS(ExerciseCategory.LEGS, "Láb", "Legs", "Beine", "Picioare", catalogKey = "legs"),
+    CALVES(ExerciseCategory.LEGS, "Vádli", "Calves", "Waden", "Gambe",
+        "calf-raise", "leg-press-calf", "standing-calf-raise", "seated-calf-raise"),
     UPPER_CHEST(ExerciseCategory.CHEST, "Felső mell", "Upper chest", "Obere Brust", "Piept superior",
         "incline-db-press", "single-arm-incline-press", "incline-bench-press", "decline-pushup"),
     LOWER_CHEST(ExerciseCategory.CHEST, "Alsó mell", "Lower chest", "Untere Brust", "Piept inferior",
@@ -43,8 +54,31 @@ internal enum class ExerciseMuscleRegion(
         AppLanguage.RO -> ro
     }
 
-    fun matches(exercise: ExerciseItem) =
-        !exercise.isCustom && exercise.category == category && exercise.id in exerciseIds
+    fun matches(exercise: ExerciseItem): Boolean {
+        if (catalogKey == null) return !exercise.isCustom && exercise.category == category && exercise.id in exerciseIds
+        if (exercise.catalogMuscleKeys.isNotEmpty()) return exercise.catalogMuscleKeys.any { canonicalMuscleKey(it) == catalogKey }
+        return catalogKey in categoryMuscleKeys && exercise.category == category
+    }
+
+    companion object {
+        private val categoryMuscleKeys = setOf("chest", "back", "shoulders", "core", "legs")
+
+        fun catalogLabel(key: String, language: AppLanguage): String =
+            entries.firstOrNull { it.catalogKey == canonicalMuscleKey(key) }?.label(language)
+                ?: translateSingleMuscleLabel(key.replaceFirstChar { it.uppercase() }, language)
+    }
+}
+
+private fun canonicalMuscleKey(key: String): String = when (key) {
+    "mell", "mellkas", "push" -> "chest"
+    "hát", "pull", "lats" -> "back"
+    "váll", "delts" -> "shoulders"
+    "bicepsz" -> "biceps"
+    "tricepsz" -> "triceps"
+    "alkar" -> "forearms"
+    "has", "törzs", "abs" -> "core"
+    "láb", "comb", "quads", "hamstrings", "glutes", "calves", "farizom", "vádli" -> "legs"
+    else -> key
 }
 
 internal enum class ExerciseEquipmentFilter(

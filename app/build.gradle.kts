@@ -40,9 +40,11 @@ val phoneShardBClasses = if (phoneTestShard != null) {
       }
     }
 } else emptyList()
+val exerciseVideoPreviewApk = providers.gradleProperty("trainpilotExerciseVideoPreviewApk").orNull == "true"
 
 android {
   namespace = "com.repforge.app"
+  androidResources { noCompress += "mp4" }
   sourceSets.named("main") {
     assets.srcDir(rootProject.file("docs/design/468/stills"))
   }
@@ -53,8 +55,8 @@ android {
     manifestPlaceholders["TRAINPILOT_MAPS_API_KEY"] = mapsApiKey
     minSdk = 26
     targetSdk = 36
-    versionCode = 283200 // Play scheme: release 2832, mobile suffix 00
-    versionName = "1.5.14"
+    versionCode = 283300 // Play scheme: release 2833, mobile suffix 00
+    versionName = "1.6.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     buildConfigField("String", "DEVELOPER_NAME", "\"FulTechStudios\"")
@@ -94,6 +96,10 @@ android {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
+      manifestPlaceholders["trainPilotDebugLabel"] = if (exerciseVideoPreviewApk) "TrainPilot Teszt" else "@string/app_name"
+      if (exerciseVideoPreviewApk) {
+        applicationIdSuffix = ".preview"
+      }
     }
   }
   compileOptions {

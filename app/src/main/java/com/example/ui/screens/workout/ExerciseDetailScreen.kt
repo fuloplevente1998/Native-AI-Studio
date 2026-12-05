@@ -119,7 +119,11 @@ fun ExerciseDetailScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    SmallExerciseVideoButton(exerciseName = exercise.localizedName(state.language), exerciseId = exercise.id)
+                    SmallExerciseVideoButton(
+                        exerciseName = exercise.localizedName(state.language),
+                        exerciseId = exercise.id,
+                        reservedWidth = 184.dp,
+                    )
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.18f)),
