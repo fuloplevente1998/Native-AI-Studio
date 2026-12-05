@@ -235,12 +235,15 @@ private fun ColumnScope.YouTubeExerciseVideoContent(link: ExerciseVideoLink) {
     val languageCode = language.code.lowercase()
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val dialogWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
     val id = requireNotNull(link.youtubeId)
     val url = requireNotNull(link.externalUrl)
     val radiusPx = with(LocalDensity.current) { videoCorner.toPx() }
     var retryKey by remember(id) { mutableStateOf(0) }
     var mode by remember(id) { mutableStateOf(ExerciseVideoMode.EMBED) }
     var load by remember(id, retryKey) { mutableStateOf<ExerciseVideoLoad>(ExerciseVideoLoad.Loading) }
+    var playerView by remember(id, retryKey) { mutableStateOf<View?>(null) }
+    var previewChecked by remember(id, retryKey) { mutableStateOf(false) }
     val failure = load as? ExerciseVideoLoad.Failed
     val shape = RoundedCornerShape(videoCorner)
     LaunchedEffect(lifecycle, id, retryKey, load) {
@@ -248,6 +251,27 @@ private fun ColumnScope.YouTubeExerciseVideoContent(link: ExerciseVideoLink) {
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 delay(18_000)
                 load = exerciseVideoPlayerEvent(load, "timeout", languageCode)
+            }
+        }
+    }
+    LaunchedEffect(lifecycle, dialogWindow, playerView, mode, load) {
+        val window = dialogWindow ?: return@LaunchedEffect
+        val view = playerView ?: return@LaunchedEffect
+        if (mode != ExerciseVideoMode.EMBED || previewChecked) return@LaunchedEffect
+        if (load == ExerciseVideoLoad.Playing) {
+            previewChecked = true
+        } else if (load == ExerciseVideoLoad.Ready) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                if (previewChecked) return@repeatOnLifecycle
+                delay(3_000)
+                val first = youtubePreviewHasVisiblePixels(window, view)
+                if (first == false) {
+                    delay(1_500)
+                    if (youtubePreviewHasVisiblePixels(window, view) == false && load == ExerciseVideoLoad.Ready) {
+                        load = exerciseVideoPlayerEvent(load, "blank-preview", languageCode)
+                    }
+                }
+                previewChecked = true
             }
         }
     }
@@ -276,6 +300,7 @@ private fun ColumnScope.YouTubeExerciseVideoContent(link: ExerciseVideoLink) {
                         language = languageCode,
                         onLoad = { next -> if (load !is ExerciseVideoLoad.Failed) load = next },
                         onViewChanged = { view ->
+                            playerView = view
                             view?.outlineProvider = object : ViewOutlineProvider() {
                                 override fun getOutline(v: View, outline: Outline) {
                                     outline.setRoundRect(0, 0, v.width, v.height, radiusPx)
@@ -337,6 +362,15 @@ private fun ColumnScope.YouTubeExerciseVideoContent(link: ExerciseVideoLink) {
                     }
                 }
             }
+        }
+    }
+    if (failure == null && mode == ExerciseVideoMode.EMBED && load == ExerciseVideoLoad.Ready) {
+        TrainPilotOutlinedButton(onClick = {
+            mode = ExerciseVideoMode.BROWSER
+            retryKey++
+        }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .testTag("exercise_video_youtube_browser_ready")) {
+            Text(trW(language, "Belső böngésző", "In-app browser", "In-App-Browser", "Browser intern"))
         }
     }
 }

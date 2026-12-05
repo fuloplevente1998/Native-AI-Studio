@@ -7,6 +7,7 @@ import com.example.ui.components.inappvideo.ExerciseVideoMode
 import com.example.ui.components.inappvideo.allowedInAppVideoNavigation
 import com.example.ui.components.inappvideo.embeddedYouTubeError
 import com.example.ui.components.inappvideo.exerciseYouTubeEmbedHtml
+import com.example.ui.components.inappvideo.hasVisibleYouTubePixels
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -125,5 +126,18 @@ class InAppVideoPolicyTest {
         for (responsive in listOf(ExerciseVideoLoad.Ready, ExerciseVideoLoad.Playing)) {
             assertEquals(responsive, exerciseVideoPlayerEvent(responsive, "timeout"))
         }
+    }
+
+    @Test fun anApiReadyEmbedWithNoVisiblePixelsCanOfferTheInAppBrowser() {
+        val blackFrame = IntArray(32 * 24) { 0xff080808.toInt() }
+        blackFrame[0] = 0xffeeeeee.toInt()
+        assertFalse(hasVisibleYouTubePixels(blackFrame))
+        val ready = exerciseVideoPlayerEvent(ExerciseVideoLoad.Loading, "ready")
+        val failure = exerciseVideoPlayerEvent(ready, "blank-preview")
+        assertTrue(failure is ExerciseVideoLoad.Failed)
+        assertEquals(failure, exerciseVideoPlayerEvent(failure, "playing"))
+        for (i in 0..15) blackFrame[i] = 0xffeeeeee.toInt()
+        assertTrue(hasVisibleYouTubePixels(blackFrame))
+        assertEquals(ExerciseVideoLoad.Playing, exerciseVideoPlayerEvent(ExerciseVideoLoad.Playing, "blank-preview"))
     }
 }

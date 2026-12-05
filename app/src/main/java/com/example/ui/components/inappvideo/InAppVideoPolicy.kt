@@ -80,6 +80,14 @@ fun exerciseVideoPlayerEvent(
         event == "playing" -> ExerciseVideoLoad.Playing
         event == "paused" -> if (current == ExerciseVideoLoad.Playing || current == ExerciseVideoLoad.Starting)
             ExerciseVideoLoad.Ready else current
+        event == "blank-preview" -> if (current == ExerciseVideoLoad.Ready) ExerciseVideoLoad.Failed(
+            when (language.lowercase()) {
+                "en" -> "The embedded player did not display a picture."
+                "de" -> "Der eingebettete Player zeigt kein Bild."
+                "ro" -> "Playerul încorporat nu a afișat imaginea."
+                else -> "A beágyazott lejátszó nem jelenítette meg a képet."
+            }
+        ) else current
         event == "timeout" -> when (current) {
             ExerciseVideoLoad.Loading, ExerciseVideoLoad.Starting -> ExerciseVideoLoad.Failed(
                 when (language.lowercase()) {

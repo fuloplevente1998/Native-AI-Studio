@@ -8,6 +8,7 @@ A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó]
 - `fix/exercise-youtube-black` a `8412c68f` mainről. Az eredeti Arnold-nyomás katalógus-ID és YouTube-link megmarad. A WebView helyi HTML-t tölt be az alkalmazás HTTPS alapcímével a YouTube dokumentált referrer-kezelése szerint.
 - Az elakadt betöltés vagy indítás 18 másodperc után hibát jelez. Újrapróbálkozás, belső böngésző és külső YouTube-megnyitás érhető el. A [#59 készülékes visszajelzése](https://github.com/fuloplevente1998/Native-AI-Studio/issues/59) szerint az appon belüli normál YouTube-oldal lejátszható volt a régi fekete iframe mellett. Az offline kliphez a Videó gombbal vissza lehet váltani.
 - JVM regresszió az Arnold-linkre és az időtúllépésre, Node a lejátszó eseményeire, az emulátorteszt repülő módban a hibajelzésre. A tényleges online lejátszás telefonon ellenőrzendő.
+- A visszateszten a betöltésjelzés eltűnt, de a kép fekete maradt. A #498 ellenőrzi a készen álló beágyazás két képmintáját, és a belső böngésző gomb kész állapotban is elérhető. A mintát helyben feldolgozza és eldobja.
 
 ## Izomtérkép – helyben látható kijelölés
 
