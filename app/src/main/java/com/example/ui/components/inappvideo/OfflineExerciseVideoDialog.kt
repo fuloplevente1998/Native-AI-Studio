@@ -251,8 +251,6 @@ private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
                 onLoad = { next ->
                     if (load !is ExerciseVideoLoad.Failed || next is ExerciseVideoLoad.Failed) load = next
                 },
-                onLocationChanged = {},
-                onHistoryChanged = {},
                 onViewChanged = { view ->
                     view?.clipToOutline = true
                     view?.outlineProvider = object : ViewOutlineProvider() {
