@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
@@ -39,6 +40,7 @@ internal fun LiquidSegmentedTabs(
     // A shared track's host must call GlassPillTrackMotion above the disposable header.
     sharedTrack: GlassPillTrack? = null,
     domeLens: Boolean = false,
+    scrollState: ScrollState? = null,
     label: @Composable RowScope.(Int, String, Boolean) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -46,7 +48,7 @@ internal fun LiquidSegmentedTabs(
     val shape = RoundedCornerShape(50)
     val localTrack = remember { GlassPillTrack() }
     val track = sharedTrack ?: localTrack
-    val scroll = if (scrollable) Modifier.horizontalScroll(rememberScrollState()) else Modifier
+    val scroll = if (scrollable) Modifier.horizontalScroll(scrollState ?: rememberScrollState()) else Modifier
     Box(modifier.fillMaxWidth().then(scroll)
         .then(if (protectScrollingContent) Modifier.glassHeaderMaterial(palette, shape, GlassMaterialRole.Navigation)
             else Modifier.glassHeaderControl(palette, shape, GlassMaterialRole.Navigation))

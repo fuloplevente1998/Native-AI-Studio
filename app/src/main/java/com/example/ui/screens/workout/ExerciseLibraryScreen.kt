@@ -63,6 +63,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,6 +74,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -124,6 +126,7 @@ fun ExerciseLibraryScreen(
     var ownOnly by rememberSaveable { mutableStateOf(false) }
     var musclePickerOpen by rememberSaveable(timedOnly) { mutableStateOf(false) }
     var region by rememberSaveable(timedOnly) { mutableStateOf<ExerciseMuscleRegion?>(null) }
+    val categoryScroll = rememberScrollState()
     var equipment by rememberSaveable(timedOnly) { mutableStateOf<ExerciseEquipmentFilter?>(null) }
     val availableEquipment = remember(pool) {
         ExerciseEquipmentFilter.entries.filter { option -> pool.any { option.matches(it.equipmentHu) } }
@@ -136,6 +139,19 @@ fun ExerciseLibraryScreen(
     fun categoryLabel(category: ExerciseCategory): String {
         val count = if (category == ExerciseCategory.ALL) pool.size else categoryCounts[category] ?: 0
         return "${category.localized(state.language)} ($count)"
+    }
+    val activeRegion = region
+    val filterTabs: List<ExerciseCategory?> =
+        if (activeRegion == null) categories else listOf(null) + categories
+    val selectedFilter = filterTabs.indexOf(if (activeRegion == null) state.selectedExerciseCategory else null)
+    fun filterLabel(category: ExerciseCategory?) =
+        category?.let(::categoryLabel) ?: requireNotNull(activeRegion).label(state.language)
+    fun filterTag(category: ExerciseCategory?) = "exercise_category_${category?.name ?: "REGION"}"
+    fun selectFilter(category: ExerciseCategory?) {
+        if (category == null) musclePickerOpen = true else selectCategory(category)
+    }
+    LaunchedEffect(activeRegion) {
+        if (activeRegion != null) categoryScroll.scrollTo(0)
     }
     if (musclePickerOpen) {
         ExerciseMusclePicker(state.language, region,
@@ -225,8 +241,8 @@ fun ExerciseLibraryScreen(
 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 com.example.ui.components.TrainPilotFilterChip(
-                    selected = region != null, onClick = { musclePickerOpen = true },
-                    label = { Text(region?.label(state.language) ?: trW(state.language,
+                    selected = false, onClick = { musclePickerOpen = true },
+                    label = { Text(trW(state.language,
                         "Izomtérkép", "Muscle map", "Muskelkarte", "Hartă musculară")) },
                     modifier = Modifier.testTag("exercise_muscle_toggle"), liveGlass = false
                 )
@@ -236,41 +252,40 @@ fun ExerciseLibraryScreen(
             }
 
             if (palette.isLiquidGlass) {
-                val labels = categories.map(::categoryLabel)
-                com.example.ui.components.LiquidSegmentedTabs(labels, categories.indexOf(state.selectedExerciseCategory),
-                    { selectCategory(categories[it]) }, "exercise_category_track", scrollable = true,
-                    itemTag = { "exercise_category_${categories[it].name}" }) { _, label, _ ->
+                com.example.ui.components.LiquidSegmentedTabs(filterTabs.map(::filterLabel), selectedFilter,
+                    { selectFilter(filterTabs[it]) }, "exercise_category_track", scrollable = true,
+                    scrollState = categoryScroll, itemTag = { filterTag(filterTabs[it]) }) { _, label, _ ->
                     Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1)
                 }
             } else Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
+                    .horizontalScroll(categoryScroll),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                categories.forEach { cat ->
-                    val selected = state.selectedExerciseCategory == cat
+                filterTabs.forEachIndexed { index, category ->
+                    val isSelected = selectedFilter == index
                     val shape = RoundedCornerShape(14.dp)
-                    val role = if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Button
-                    Box(Modifier.heightIn(min = 48.dp).trainPilotClickable(shape) { selectCategory(cat) }
-                        .testTag("exercise_category_${cat.name}"),
+                    val role = if (isSelected) GlassMaterialRole.Selection else GlassMaterialRole.Button
+                    Box(Modifier.heightIn(min = 48.dp).trainPilotClickable(shape) { selectFilter(category) }
+                        .semantics { selected = isSelected }.testTag(filterTag(category)),
                         contentAlignment = Alignment.Center) {
                         Surface(
                             shape = shape,
-                            color = palette.glassControlFill(if (selected) palette.primary else palette.surface, role),
+                            color = palette.glassControlFill(if (isSelected) palette.primary else palette.surface, role),
                             modifier = Modifier.heightIn(min = 40.dp)
                                 .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, shape, role)
-                                    else Modifier.trainPilotBorder(1.dp, if (selected) palette.primary else palette.cardBorder, shape))
+                                    else Modifier.trainPilotBorder(1.dp, if (isSelected) palette.primary else palette.cardBorder, shape))
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             ) {
                                 Text(
-                                    text = categoryLabel(cat),
+                                    text = filterLabel(category),
                                     style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (selected && !palette.isLiquidGlass) palette.onPrimary else palette.textPrimary
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (isSelected && !palette.isLiquidGlass) palette.onPrimary else palette.textPrimary
                                 )
                             }
                         }

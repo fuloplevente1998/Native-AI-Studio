@@ -6,7 +6,7 @@ Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE
 
 ## Izomtérkép párbeszédablak és segédizmok
 
-- `fix/library-muscle-dialog` a `0e1d8e1e` mainről. Az 1.5.14 készülékes visszajelzése alapján a fő kategóriák közvetlenül szűrnek, a típusok és régiók kizárólag az Izomtérkép külön párbeszédablakában választhatók.
+- [#491](https://github.com/fuloplevente1998/Native-AI-Studio/pull/491), `fix/library-muscle-dialog` a `0e1d8e1e` mainről. A fő kategóriák közvetlenül szűrnek. Az Izomtérkép külön párbeszédablakban nyílik, választás után bezárul. A kiválasztott izom a vízszintes szűrősáv elején aktív, az Izomtérkép gomb megtartja a feliratát.
 - A könyvtár a meglévő katalógus elsődleges és segédizom-kulcsait használja. A segédizmok saját sort kapnak, a címlista és a rendes edzésindítás megmarad. A felszerelés menü a már meglévő témás popup és kijelölés festékét használja.
 - A vádli szűrhető, és a térdnél vágott fotó helyett a meglévő teljes alakos sematikus ábrán jelenik meg. Normál és Liquid Compose-regresszió. Fizikai vizuális ellenőrzés és kiadás külön.
 
