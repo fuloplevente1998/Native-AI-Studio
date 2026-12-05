@@ -82,7 +82,7 @@ if [[ "${EXERCISE_VIDEO_TEST_APK:-false}" == true ]]; then
     test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
     adb shell am instrument -w -r -e class com.repforge.app.ExerciseVideoPreviewTest \
         "$package.test/androidx.test.runner.AndroidJUnitRunner" | tr -d '\r' | tee "$out/instrumentation.txt"
-    grep -Eq '^OK \(1 test\)' "$out/instrumentation.txt"
+    grep -Eq '^OK \(2 tests\)' "$out/instrumentation.txt"
     grep -q '^INSTRUMENTATION_CODE: -1' "$out/instrumentation.txt"
     for theme in normal liquid; do
         for suffix in '' '-fullscreen'; do

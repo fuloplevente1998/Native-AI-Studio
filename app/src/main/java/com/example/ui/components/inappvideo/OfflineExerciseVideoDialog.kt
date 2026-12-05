@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -65,6 +67,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.localization.LocalTrainPilotStrings
 import com.example.ui.components.ExerciseMediaAssets
+import com.example.ui.components.ExerciseVideoLink
 import com.example.ui.components.TrainPilotRedCloseButton
 import com.example.ui.screens.trW
 import com.example.ui.theme.GlassMaterialRole
@@ -72,6 +75,7 @@ import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.photoViewerBackground
 import com.example.ui.theme.trainPilotGlassRim
 import com.repforge.app.ui.theme.TrainPilotFrames
+import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 import com.repforge.app.ui.theme.trainPilotFrame
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -83,16 +87,79 @@ private val videoCorner = 24.dp
 private const val renderAspect = 784f / 576f
 
 @Composable
-internal fun OfflineExerciseVideoDialog(title: String, media: ExerciseMediaAssets, onDismiss: () -> Unit) {
+internal fun OfflineExerciseVideoDialog(
+    title: String,
+    media: ExerciseMediaAssets,
+    youtubeLink: ExerciseVideoLink?,
+    youtubeFirst: Boolean,
+    onDismiss: () -> Unit,
+) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
-    val language = strings.language
+    var fullscreen by rememberSaveable(media.clip) { mutableStateOf(false) }
+    var youtube by rememberSaveable(media.clip, youtubeFirst) { mutableStateOf(youtubeFirst) }
+    val showYouTube = youtube && youtubeLink != null
+
+    Dialog(
+        onDismissRequest = { if (fullscreen) fullscreen = false else onDismiss() },
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
+        ExerciseVideoSystemBars(fullscreen)
+        val frame = if (fullscreen) Modifier.fillMaxSize().background(Color(0xFF090B10)).safeDrawingPadding()
+        else Modifier.widthIn(max = 560.dp).fillMaxWidth(.94f).clip(popupShape)
+            .background(palette.photoViewerBackground(palette.surfaceCard))
+            .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, popupShape, GlassMaterialRole.Overlay)
+                else Modifier.trainPilotFrame(TrainPilotFrames.page(palette.sectionBorder, palette.primary), popupShape))
+        Box(Modifier.fillMaxSize().then(if (fullscreen) Modifier else Modifier.safeDrawingPadding().padding(vertical = 8.dp)),
+            contentAlignment = Alignment.Center) {
+            Column(frame.padding(horizontal = 12.dp, vertical = 8.dp).testTag("exercise_video_dialog"),
+                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, modifier = Modifier.weight(1f), color = if (fullscreen) Color.White else palette.textPrimary,
+                        style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    TrainPilotRedCloseButton(onClick = onDismiss, testTag = "exercise_video_close")
+                }
+                if (showYouTube && youtubeLink != null) {
+                    EmbeddedExerciseVideoContent(youtubeLink)
+                } else {
+                    BundledExerciseVideoContent(media, fullscreen) { fullscreen = !fullscreen }
+                }
+                if (!fullscreen && youtubeLink != null) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        TrainPilotOutlinedButton(
+                            onClick = { youtube = false },
+                            enabled = showYouTube,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                .testTag("exercise_video_source_offline"),
+                        ) { Text(strings.videoLabel) }
+                        TrainPilotOutlinedButton(
+                            onClick = { youtube = true },
+                            enabled = !showYouTube,
+                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                .testTag("exercise_video_source_youtube"),
+                        ) { Text("YouTube") }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.BundledExerciseVideoContent(
+    media: ExerciseMediaAssets,
+    fullscreen: Boolean,
+    toggleFullscreen: () -> Unit,
+) {
+    val language = LocalTrainPilotStrings.current.language
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val playback = remember(context.assets, media.clip) {
         OfflineExercisePlayback(context.assets, media.clip, autoplay = ValueAnimator.areAnimatorsEnabled())
     }
-    var fullscreen by rememberSaveable(media.clip) { mutableStateOf(false) }
     val poster by produceState<ImageBitmap?>(null, context.assets, media.poster) {
         value = withContext(Dispatchers.IO) {
             try {
@@ -118,58 +185,101 @@ internal fun OfflineExerciseVideoDialog(title: String, media: ExerciseMediaAsset
         }
     }
 
-    Dialog(
-        onDismissRequest = { if (fullscreen) fullscreen = false else onDismiss() },
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-    ) {
-        ExerciseVideoSystemBars(fullscreen)
-        val frame = if (fullscreen) Modifier.fillMaxSize().background(Color(0xFF090B10)).safeDrawingPadding()
-        else Modifier.widthIn(max = 560.dp).fillMaxWidth(.94f).clip(popupShape)
-            .background(palette.photoViewerBackground(palette.surfaceCard))
-            .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, popupShape, GlassMaterialRole.Overlay)
-                else Modifier.trainPilotFrame(TrainPilotFrames.page(palette.sectionBorder, palette.primary), popupShape))
-        Box(Modifier.fillMaxSize().then(if (fullscreen) Modifier else Modifier.safeDrawingPadding().padding(vertical = 8.dp)),
+    BoxWithConstraints(Modifier.fillMaxWidth().weight(1f, fill = fullscreen), contentAlignment = Alignment.Center) {
+        val width = minOf(maxWidth, maxHeight * renderAspect)
+        val shape = RoundedCornerShape(if (fullscreen) 0.dp else videoCorner)
+        val radiusPx = with(LocalDensity.current) { if (fullscreen) 0f else videoCorner.toPx() }
+        Box(Modifier.size(width, width / renderAspect).clip(shape).background(Color.Black)
+            .testTag(if (fullscreen) "exercise_video_fullscreen" else "exercise_video_rounded"),
             contentAlignment = Alignment.Center) {
-            Column(frame.padding(horizontal = 12.dp, vertical = 8.dp).testTag("exercise_video_dialog"),
-                verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, modifier = Modifier.weight(1f), color = if (fullscreen) Color.White else palette.textPrimary,
-                        style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    TrainPilotRedCloseButton(onClick = onDismiss, testTag = "exercise_video_close")
-                }
-                BoxWithConstraints(Modifier.fillMaxWidth().weight(1f, fill = fullscreen), contentAlignment = Alignment.Center) {
-                    val width = minOf(maxWidth, maxHeight * renderAspect)
-                    val shape = RoundedCornerShape(if (fullscreen) 0.dp else videoCorner)
-                    val radiusPx = with(LocalDensity.current) { if (fullscreen) 0f else videoCorner.toPx() }
-                    Box(Modifier.size(width, width / renderAspect).clip(shape).background(Color.Black)
-                        .testTag(if (fullscreen) "exercise_video_fullscreen" else "exercise_video_rounded"),
-                        contentAlignment = Alignment.Center) {
-                        AndroidView(
-                            factory = { TextureView(it).apply { surfaceTextureListener = playback } },
-                            modifier = Modifier.fillMaxSize().testTag(
-                                if (playback.videoVisible) "exercise_video_rendered" else "exercise_video_preparing"
-                            ),
-                            update = { view ->
-                                view.clipToOutline = radiusPx > 0f
-                                view.outlineProvider = object : ViewOutlineProvider() {
-                                    override fun getOutline(v: View, outline: Outline) {
-                                        outline.setRoundRect(0, 0, v.width, v.height, radiusPx)
-                                    }
-                                }
-                            },
-                        )
-                        if (!playback.videoVisible || playback.failed) {
-                            poster?.let { Image(it, contentDescription = null, modifier = Modifier.fillMaxSize()) }
-                        }
-                        if (playback.failed) {
-                            Text(trW(language, "A videó nem játszható le.", "The video cannot be played.",
-                                "Das Video kann nicht abgespielt werden.", "Videoclipul nu poate fi redat."),
-                                modifier = Modifier.background(Color.Black.copy(alpha = .8f)).padding(8.dp)
-                                    .testTag("exercise_video_error"), color = Color.White)
+            AndroidView(
+                factory = { TextureView(it).apply { surfaceTextureListener = playback } },
+                modifier = Modifier.fillMaxSize().testTag(
+                    if (playback.videoVisible) "exercise_video_rendered" else "exercise_video_preparing"
+                ),
+                update = { view ->
+                    view.clipToOutline = radiusPx > 0f
+                    view.outlineProvider = object : ViewOutlineProvider() {
+                        override fun getOutline(v: View, outline: Outline) {
+                            outline.setRoundRect(0, 0, v.width, v.height, radiusPx)
                         }
                     }
+                },
+            )
+            if (!playback.videoVisible || playback.failed) {
+                poster?.let { Image(it, contentDescription = null, modifier = Modifier.fillMaxSize()) }
+            }
+            if (playback.failed) {
+                Text(trW(language, "A videó nem játszható le.", "The video cannot be played.",
+                    "Das Video kann nicht abgespielt werden.", "Videoclipul nu poate fi redat."),
+                    modifier = Modifier.background(Color.Black.copy(alpha = .8f)).padding(8.dp)
+                        .testTag("exercise_video_error"), color = Color.White)
+            }
+        }
+    }
+    ExerciseVideoControls(playback, fullscreen, toggleFullscreen)
+}
+
+@Composable
+private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
+    val strings = LocalTrainPilotStrings.current
+    val language = strings.language
+    val id = requireNotNull(link.youtubeId)
+    val url = requireNotNull(link.externalUrl)
+    val radiusPx = with(LocalDensity.current) { videoCorner.toPx() }
+    var retryKey by remember(id) { mutableStateOf(0) }
+    var load by remember(id, retryKey) { mutableStateOf<ExerciseVideoLoad>(ExerciseVideoLoad.Loading) }
+
+    BoxWithConstraints(
+        Modifier.fillMaxWidth().weight(1f, fill = false),
+        contentAlignment = Alignment.Center,
+    ) {
+        val aspect = 16f / 9f
+        val width = minOf(maxWidth, maxHeight * aspect)
+        Box(
+            Modifier.size(width, width / aspect).clip(RoundedCornerShape(videoCorner))
+                .background(Color.Black).testTag("exercise_video_youtube_embedded"),
+            contentAlignment = Alignment.Center,
+        ) {
+            SecureExerciseVideoWebView(
+                mode = ExerciseVideoMode.EMBED,
+                url = url,
+                youtubeId = id,
+                retryKey = retryKey,
+                modifier = Modifier.fillMaxSize(),
+                language = language.code.lowercase(),
+                onLoad = { load = it },
+                onLocationChanged = {},
+                onHistoryChanged = {},
+                onViewChanged = { view ->
+                    view?.clipToOutline = true
+                    view?.outlineProvider = object : ViewOutlineProvider() {
+                        override fun getOutline(v: View, outline: Outline) {
+                            outline.setRoundRect(0, 0, v.width, v.height, radiusPx)
+                        }
+                    }
+                },
+                onSwitchToBrowser = {
+                    load = ExerciseVideoLoad.Failed(trW(language,
+                        "A videó nem nyitható meg a beágyazott lejátszóban.",
+                        "The video could not open in the embedded player.",
+                        "Das Video konnte im eingebetteten Player nicht geöffnet werden.",
+                        "Videoclipul nu s-a putut deschide în playerul încorporat."))
+                },
+            )
+            val failure = load as? ExerciseVideoLoad.Failed
+            if (failure != null) {
+                Column(
+                    Modifier.fillMaxWidth().background(Color.Black.copy(alpha = .88f)).padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(failure.message, color = Color.White)
+                    TrainPilotOutlinedButton(
+                        onClick = { retryKey++ },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) { Text(trW(language, "Újra", "Retry", "Erneut", "Încearcă din nou")) }
                 }
-                ExerciseVideoControls(playback, fullscreen) { fullscreen = !fullscreen }
             }
         }
     }

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import com.example.model.ExerciseItem
 import com.repforge.app.data.db.TrainPilotDatabase
 import java.net.URI
 import java.util.Locale
@@ -101,6 +102,18 @@ fun resolveExerciseVideoLink(
 }
 
 data class ExerciseVideoDetails(val link: ExerciseVideoLink, val notesHu: String)
+
+internal fun resolveExerciseYouTubeLink(
+    exercise: ExerciseItem?,
+    requestedId: String?
+): ExerciseVideoLink? {
+    val id = exercise?.id ?: requestedId?.takeIf { it.isNotBlank() } ?: return null
+    val isCustom = exercise?.isCustom == true
+    val catalogUrl = if (isCustom) null else
+        TrainPilotDatabase.defaultExercises().firstOrNull { it.id == id }?.videoUrl
+    return resolveExerciseVideoLink(exercise?.videoUrl, catalogUrl, isCustom)
+        .takeIf { it.state == ExerciseVideoState.YOUTUBE }
+}
 
 /**
  * Lookup by exact library ID, or (only without an ID) one unambiguous exact

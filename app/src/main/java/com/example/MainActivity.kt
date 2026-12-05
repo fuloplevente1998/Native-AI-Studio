@@ -67,6 +67,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import com.example.ui.components.ExerciseVideoModal
 import com.example.ui.components.GoalsEditDialog
 import com.example.ui.components.LocalOpenExerciseVideo
+import com.example.ui.components.findExerciseForVideo
 import com.example.ui.components.PalettePickerBottomSheet
 import com.example.ui.components.TrainPilotGlobalTopHeaderAndNav
 import com.example.ui.components.TrainPilotRedCloseButton
@@ -354,6 +355,12 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         com.example.ui.components.LocalSyncDailyHealth provides { provider -> requestPlatformPermission(if (provider == com.repforge.app.HealthJournalStore.SAMSUNG) "samsung" else "hc") },
         LocalOpenExerciseVideo provides { exTitle, exId ->
             viewModel.openExerciseVideoModal(exTitle, exId)
+        },
+        com.example.ui.components.LocalExerciseYouTubeAction provides { title, id ->
+            val exercise = uiState.exercises.findExerciseForVideo(title, id)
+            if (exercise?.isCustom == true ||
+                com.example.ui.components.resolveExerciseYouTubeLink(exercise, id) == null) null
+            else ({ viewModel.openExerciseVideoModal(title, id, youtube = true) })
         }
     ) {
         if (showLiveHealth) com.example.ui.components.StudioLiveWorkoutHealthDialog(
@@ -361,7 +368,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         ) { showLiveHealth = false }
 
         uiState.videoModalExerciseTitle?.let { exTitle ->
-            ExerciseVideoModal(exTitle, uiState.videoModalExerciseId, uiState.exercises, viewModel::closeExerciseVideoModal)
+            ExerciseVideoModal(exTitle, uiState.videoModalExerciseId, uiState.exercises, uiState.videoModalYouTube,
+                onDismiss = viewModel::closeExerciseVideoModal)
         }
 
         // 1. 32 Color Palette Picker Bottom Sheet

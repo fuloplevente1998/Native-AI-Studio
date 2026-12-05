@@ -12,6 +12,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -32,9 +33,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Dp
 import com.example.ui.theme.LocalTrainPilotPalette
 
 import androidx.compose.foundation.layout.sizeIn
@@ -43,32 +46,63 @@ import androidx.compose.ui.semantics.semantics
 import com.example.localization.LocalTrainPilotStrings
 
 val LocalOpenExerciseVideo = androidx.compose.runtime.compositionLocalOf<(String, String?) -> Unit> { { _, _ -> } }
+internal val LocalExerciseYouTubeAction =
+    androidx.compose.runtime.compositionLocalOf<(String, String?) -> (() -> Unit)?> { { _, _ -> null } }
 
 /**
  * Compact reusable "▶ Videó" button placed on exercise rows in lists, workouts, quick workouts, program editor, and logs.
- * Opens the exercise demonstration for the selected catalog ID.
+ * The offline clip remains the default. The separate YouTube action fits only
+ * when there is enough room left for the rest of the exercise row.
  */
 @Composable
 fun SmallExerciseVideoButton(
     exerciseName: String,
     modifier: Modifier = Modifier,
     compactIconOnly: Boolean = false,
-    exerciseId: String? = null
+    exerciseId: String? = null,
+    reservedWidth: Dp = 96.dp,
+) {
+    val openVideo = LocalOpenExerciseVideo.current
+    val label = LocalTrainPilotStrings.current.videoLabel
+    val openYouTube = if (compactIconOnly) null else LocalExerciseYouTubeAction.current(exerciseName, exerciseId)
+    if (openYouTube == null) {
+        ExerciseVideoPill(exerciseName, label, compactIconOnly, modifier = modifier) {
+            openVideo(exerciseName, exerciseId)
+        }
+    } else {
+        val pairMinWidth = (152.dp + reservedWidth) * LocalDensity.current.fontScale.coerceAtLeast(1f)
+        BoxWithConstraints(modifier) {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                ExerciseVideoPill(exerciseName, label) { openVideo(exerciseName, exerciseId) }
+                if (maxWidth >= pairMinWidth) {
+                    ExerciseVideoPill(exerciseName, "YouTube", youtube = true, onClick = openYouTube)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseVideoPill(
+    exerciseName: String,
+    label: String,
+    compactIconOnly: Boolean = false,
+    youtube: Boolean = false,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
-    val strings = LocalTrainPilotStrings.current
     val interaction = remember { MutableInteractionSource() }
     val pressed = if (palette.isLiquidGlass) false else interaction.collectIsPressedAsState().value
-    val openVideo = LocalOpenExerciseVideo.current
 
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .clip(RoundedCornerShape(8.dp))
-            .clickable(interactionSource = interaction, indication = null) { openVideo(exerciseName, exerciseId) }
-            .semantics { contentDescription = "${strings.videoLabel}: $exerciseName" }
-            .testTag("exercise_video_btn_${exerciseName.hashCode()}")
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .semantics { contentDescription = "$label: $exerciseName" }
+            .testTag("exercise_${if (youtube) "youtube" else "video"}_btn_${exerciseName.hashCode()}")
     ) {
         Surface(
             shape = RoundedCornerShape(8.dp),
@@ -99,7 +133,7 @@ fun SmallExerciseVideoButton(
                 }
                 if (!compactIconOnly) {
                     Text(
-                        text = strings.videoLabel,
+                        text = label,
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.sp

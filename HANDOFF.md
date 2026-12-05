@@ -9,6 +9,7 @@ Régi teljes átadó: [archív pillanatkép](docs/archive/HANDOFF_2026-11-30_PRE
 - A `codex/468-offline-exercise-videos` ág 140 ellenőrzött MP4-et és 140 posztert csomagol a gyári azonosítókhoz. A Videó gomb a lekerekített, témakövető lejátszót nyitja. A `kb-halo` hurokhatárán a renderellenőrzés kis képi ugrást jelzett.
 - Fizikai átnézéshez a vizuális preview workflow `exercise_video_test_apk` kapcsolója ad külön telepíthető `com.TrainPilot.com.preview` APK-t. Az emulátorteszt repülő módban két témán ellenőrzi a lejátszást, a teljes képernyőt és a bezárást. A készülékes elfogadást a felhasználó végzi.
 - A `feat/468-video-sources` előkészítő ág a #492 draft PR-ra épül. Az ülő csigás evezés és az egylábas román felhúzás ellenőrzött új MP4-je és posztere a stabil katalógus-ID szerinti helyre került. A manifest klipenként rögzíti a forráscommitot, a futást és a lenyomatokat. A helyi ellenőrzésben mind a 280 csomagolt médiafájl egyezett a manifesttel. [Ellenőrzött render](https://github.com/fuloplevente1998/TrainPilot-Exercise-Lab/actions/runs/47472183479)
+- A #495 draftban a fordított evezés 16 mintás klipje és posztere is cserélődött. A YouTube-gomb a korábbi katalóguslinket használja, és a másik TrainPilot-repó lejátszását követő meglévő WebView-t nyitja ugyanabban a párbeszédablakban. A szűk sorokban a forrásváltás az ablakból érhető el. A hat keresőlinkhez nincs beágyazott videógomb. [Fordított evezés render](https://github.com/fuloplevente1998/TrainPilot-Exercise-Lab/actions/runs/47499144954)
 
 ## Izomrész szerinti gyakorlatválasztó · 1.5.14 / 2832
 

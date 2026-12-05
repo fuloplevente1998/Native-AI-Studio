@@ -1235,13 +1235,20 @@
         "frames": 108,
         "clip": {
           "asset": "exercise-videos/inverted-row/clip.mp4",
-          "sha256": "18d9503135cee631cff2d22c62a513a101be0d715c57596fb25648b1bb519b0f",
-          "bytes": 50863
+          "sha256": "9e43de64f43a47bc11e29eb9a5e4b3d1ed8d4c3e2bbc529f505d39ac5def7718",
+          "bytes": 47270
         },
         "poster": {
           "asset": "exercise-videos/inverted-row/poster.webp",
-          "sha256": "f47ca76adbe3234729e22e76016fc0db0f420bd9a01ebadfef43b3ac21d9e097",
-          "bytes": 8180
+          "sha256": "92eecd368510363c54493f399e3146883a1e9c44ef94935a675276eeb5f0aaff",
+          "bytes": 7348
+        },
+        "source": {
+          "repository": "fuloplevente1998/TrainPilot-Exercise-Lab",
+          "commit": "e6608257a9585481cc1482f502bd32bf50de457c",
+          "actionsRun": 47499144954,
+          "samples": 16,
+          "crf": 28
         }
       }
     },

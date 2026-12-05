@@ -46,15 +46,19 @@ fun TrainPilotViewModel.toggleCardioFilterStepsMode(stepsMode: Boolean) {
     _uiState.update { it.copy(cardioFilterStepsMode = stepsMode) }
 }
 
-fun TrainPilotViewModel.openExerciseVideoModal(exerciseTitle: String, exerciseId: String? = null) {
+fun TrainPilotViewModel.openExerciseVideoModal(
+    exerciseTitle: String,
+    exerciseId: String? = null,
+    youtube: Boolean = false
+) {
     _uiState.update {
-        it.copy(videoModalExerciseTitle = exerciseTitle, videoModalExerciseId = exerciseId)
+        it.copy(videoModalExerciseTitle = exerciseTitle, videoModalExerciseId = exerciseId, videoModalYouTube = youtube)
     }
 }
 
 fun TrainPilotViewModel.closeExerciseVideoModal() {
     _uiState.update {
-        it.copy(videoModalExerciseTitle = null, videoModalExerciseId = null)
+        it.copy(videoModalExerciseTitle = null, videoModalExerciseId = null, videoModalYouTube = false)
     }
 }
 
