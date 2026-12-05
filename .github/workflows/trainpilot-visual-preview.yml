@@ -100,12 +100,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Compile and verify optimized test APK
+      - name: Compile optimized test APK
         if: env.OPTIMIZED_TEST_APK == 'true'
+        shell: bash
         run: |
-          gradle --no-daemon --stacktrace :app:assembleOptimizedPreview -PtrainpilotOptimizedPreviewApk=true
-          test -s app/build/outputs/mapping/optimizedPreview/mapping.txt
-          bash scripts/stage_exercise_video_test_apk.sh optimized
+          if ! gradle --no-daemon --stacktrace :app:assembleOptimizedPreview -PtrainpilotOptimizedPreviewApk=true 2>&1 | tee "$RUNNER_TEMP/optimized-apk-build.log"; then
+            message=$(grep -m 2 -A 3 -E '^\* What went wrong:|^e: |^ERROR:|^Gradle build daemon disappeared' "$RUNNER_TEMP/optimized-apk-build.log" | cut -c1-300 | tr '\n' ' ' || true)
+            echo "::error title=Optimized APK build failed::${message:-See the Gradle log for details.}"
+            exit 1
+          fi
+
+      - name: Verify optimized test APK
+        if: env.OPTIMIZED_TEST_APK == 'true'
+        run: bash scripts/stage_exercise_video_test_apk.sh optimized
 
       - name: Upload optimized test APK
         if: env.OPTIMIZED_TEST_APK == 'true'
