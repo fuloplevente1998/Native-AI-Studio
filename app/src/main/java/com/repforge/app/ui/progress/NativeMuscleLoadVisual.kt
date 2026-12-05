@@ -1,5 +1,7 @@
 package com.repforge.app.ui.progress
 
+import com.example.ui.components.muscleMaskTint
+
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -40,14 +42,6 @@ internal fun muscleLoadColor(ratio: Float, colors: TrainPilotExtendedColors): Co
     ratio * 100f <= 66f -> colors.loadMedium
     else -> colors.loadHigh
 }
-
-/** Main's grayscale masks carry intensity, not alpha. Convert that intensity only while painting. */
-private fun maskTint(color: Color) = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
-    0f, 0f, 0f, 0f, color.red * 255f,
-    0f, 0f, 0f, 0f, color.green * 255f,
-    0f, 0f, 0f, 0f, color.blue * 255f,
-    1f, 0f, 0f, 0f, 0f
-)))
 
 private val anatomyResources = mapOf(
     "base" to R.drawable.progress_anatomy_main,
@@ -119,7 +113,8 @@ private fun AnatomyPaint(loads: List<MuscleLoadUiModel>, language: String, modif
                 images?.get(load.muscleKey)?.let { bitmap ->
                     Image(bitmap, null, Modifier.fillMaxSize().testTag("progress_anatomy_layer_${load.muscleKey}"), contentScale = ContentScale.Fit,
                         alpha = if (highlight != null && highlight != "all" && highlight != load.muscleKey) 0.55f else 1f,
-                        colorFilter = maskTint(loadColor?.invoke(load.loadPercentage) ?: muscleLoadColor(load.loadPercentage, colors)))
+                        colorFilter = muscleMaskTint(loadColor?.invoke(load.loadPercentage)
+                            ?: muscleLoadColor(load.loadPercentage, colors)))
                 }
             }
         }

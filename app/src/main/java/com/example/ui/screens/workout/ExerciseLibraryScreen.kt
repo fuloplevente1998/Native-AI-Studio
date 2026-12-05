@@ -158,7 +158,6 @@ fun ExerciseLibraryScreen(
             onSelect = { muscle ->
                 region = muscle
                 if (muscle != null) onSelectCategory(ExerciseCategory.ALL)
-                musclePickerOpen = false
             },
             onDismiss = { musclePickerOpen = false }
         )
