@@ -1,6 +1,7 @@
 package com.repforge.app
 
 import android.graphics.Bitmap
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -98,7 +99,7 @@ class ExerciseVideoPreviewTest {
     }
 
     @Test fun youtubeOpensInTheSameDialogAndRemainsReachableFromANarrowRow() {
-        val exercise = ExerciseItem(id = "db-curl", nameHu = "Bicepszezés")
+        val exercise = ExerciseItem(id = "arnold-press", nameHu = "Arnold-nyomás")
         val palette = TrainPilotPalettes.allPalettes.single { it.id == 9 }
         var narrow by mutableStateOf(false)
         compose.setContent {
@@ -129,6 +130,14 @@ class ExerciseVideoPreviewTest {
         youtubeButton.performClick()
         embed.assertIsDisplayed()
         offline.assertDoesNotExist()
+        val settings = InstrumentationRegistry.getInstrumentation().targetContext.contentResolver
+        if (Settings.Global.getInt(settings, Settings.Global.AIRPLANE_MODE_ON, 0) == 1) {
+            compose.waitUntil(22_000) {
+                compose.onAllNodesWithTag("exercise_video_youtube_error").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("exercise_video_youtube_retry").assertIsEnabled()
+            compose.onNodeWithTag("exercise_video_youtube_external").assertIsEnabled()
+        }
         compose.onNodeWithTag("exercise_video_source_offline").performClick()
         offline.assertIsDisplayed()
         embed.assertDoesNotExist()

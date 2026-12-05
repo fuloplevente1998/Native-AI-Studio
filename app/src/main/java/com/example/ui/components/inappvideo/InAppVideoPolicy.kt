@@ -80,20 +80,31 @@ fun exerciseVideoPlayerEvent(
         event == "playing" -> ExerciseVideoLoad.Playing
         event == "paused" -> if (current == ExerciseVideoLoad.Playing || current == ExerciseVideoLoad.Starting)
             ExerciseVideoLoad.Ready else current
+        event == "timeout" -> when (current) {
+            ExerciseVideoLoad.Loading, ExerciseVideoLoad.Starting -> ExerciseVideoLoad.Failed(
+                when (language.lowercase()) {
+                    "en" -> "The YouTube player did not respond in time."
+                    "de" -> "Der YouTube-Player hat nicht rechtzeitig geantwortet."
+                    "ro" -> "Playerul YouTube nu a răspuns la timp."
+                    else -> "A YouTube-lejátszó nem válaszolt időben."
+                }
+            )
+            else -> current
+        }
         event == "blocked" -> ExerciseVideoLoad.Failed(
             when (language.lowercase()) {
-                "en" -> "YouTube blocked playback start. Try the in-app browser."
-                "de" -> "YouTube hat den Wiedergabestart blockiert. Versuche den In-App-Browser."
-                "ro" -> "YouTube a blocat pornirea redării. Încearcă browserul intern."
-                else -> "A YouTube blokkolta az indítást. Próbáld a belső böngészőt."
+                "en" -> "YouTube blocked playback start."
+                "de" -> "YouTube hat den Wiedergabestart blockiert."
+                "ro" -> "YouTube a blocat pornirea redării."
+                else -> "A YouTube blokkolta az indítást."
             }
         )
         event == "observer-unavailable" -> ExerciseVideoLoad.Failed(
             when (language.lowercase()) {
-                "en" -> "Embedded YouTube player API is unavailable. Switching to in-app browser."
-                "de" -> "Eingebettete YouTube-Player-API nicht verfügbar. Wechsel zum In-App-Browser."
-                "ro" -> "API-ul playerului YouTube încorporat nu este disponibil. Se comută la browserul intern."
-                else -> "A beágyazott YouTube lejátszó nem érhető el. Váltás a belső böngészőre."
+                "en" -> "The embedded YouTube player is unavailable."
+                "de" -> "Der eingebettete YouTube-Player ist nicht verfügbar."
+                "ro" -> "Playerul YouTube încorporat nu este disponibil."
+                else -> "A beágyazott YouTube-lejátszó nem érhető el."
             }
         )
         event.startsWith("error:") -> ExerciseVideoLoad.Failed(

@@ -8,11 +8,15 @@ import android.view.View
 import android.view.ViewOutlineProvider
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,6 +33,7 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -37,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -65,10 +71,12 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.localization.LocalTrainPilotStrings
 import com.example.ui.components.ExerciseMediaAssets
 import com.example.ui.components.ExerciseVideoLink
 import com.example.ui.components.TrainPilotRedCloseButton
+import com.example.ui.components.openExternalExerciseVideoUrl
 import com.example.ui.screens.trW
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.LocalTrainPilotPalette
@@ -221,14 +229,27 @@ private fun ColumnScope.BundledExerciseVideoContent(
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
-    val strings = LocalTrainPilotStrings.current
-    val language = strings.language
+    val language = LocalTrainPilotStrings.current.language
+    val languageCode = language.code.lowercase()
+    val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     val id = requireNotNull(link.youtubeId)
     val url = requireNotNull(link.externalUrl)
     val radiusPx = with(LocalDensity.current) { videoCorner.toPx() }
     var retryKey by remember(id) { mutableStateOf(0) }
     var load by remember(id, retryKey) { mutableStateOf<ExerciseVideoLoad>(ExerciseVideoLoad.Loading) }
+    val failure = load as? ExerciseVideoLoad.Failed
+    val shape = RoundedCornerShape(videoCorner)
+    LaunchedEffect(lifecycle, id, retryKey, load) {
+        if (load == ExerciseVideoLoad.Loading || load == ExerciseVideoLoad.Starting) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                delay(18_000)
+                load = exerciseVideoPlayerEvent(load, "timeout", languageCode)
+            }
+        }
+    }
 
     BoxWithConstraints(
         Modifier.fillMaxWidth().weight(1f, fill = false),
@@ -237,48 +258,71 @@ private fun ColumnScope.EmbeddedExerciseVideoContent(link: ExerciseVideoLink) {
         // A YouTube iframe lejátszó minimális viewportja 200 × 200.
         val height = minOf(maxHeight, maxOf(200.dp, maxWidth / (16f / 9f)))
         Box(
-            Modifier.size(maxWidth, height).clip(RoundedCornerShape(videoCorner))
-                .background(Color.Black).testTag("exercise_video_youtube_embedded"),
+            Modifier.size(maxWidth, height).background(Color.Black, shape)
+                .testTag("exercise_video_youtube_embedded"),
             contentAlignment = Alignment.Center,
         ) {
-            SecureExerciseVideoWebView(
-                mode = ExerciseVideoMode.EMBED,
-                url = url,
-                youtubeId = id,
-                retryKey = retryKey,
-                modifier = Modifier.fillMaxSize(),
-                language = language.code.lowercase(),
-                onLoad = { next ->
-                    if (load !is ExerciseVideoLoad.Failed || next is ExerciseVideoLoad.Failed) load = next
-                },
-                onViewChanged = { view ->
-                    view?.clipToOutline = true
-                    view?.outlineProvider = object : ViewOutlineProvider() {
-                        override fun getOutline(v: View, outline: Outline) {
-                            outline.setRoundRect(0, 0, v.width, v.height, radiusPx)
-                        }
+            if (failure == null) {
+                key(id, retryKey) {
+                    SecureExerciseVideoWebView(
+                        mode = ExerciseVideoMode.EMBED,
+                        url = url,
+                        youtubeId = id,
+                        retryKey = retryKey,
+                        modifier = Modifier.fillMaxSize(),
+                        language = languageCode,
+                        onLoad = { next -> if (load !is ExerciseVideoLoad.Failed) load = next },
+                        onViewChanged = { view ->
+                            view?.outlineProvider = object : ViewOutlineProvider() {
+                                override fun getOutline(v: View, outline: Outline) {
+                                    outline.setRoundRect(0, 0, v.width, v.height, radiusPx)
+                                }
+                            }
+                            view?.clipToOutline = true
+                        },
+                        onSwitchToBrowser = {
+                            load = ExerciseVideoLoad.Failed(trW(language,
+                                "A videó nem nyitható meg a beágyazott lejátszóban.",
+                                "The video could not open in the embedded player.",
+                                "Das Video konnte im eingebetteten Player nicht geöffnet werden.",
+                                "Videoclipul nu s-a putut deschide în playerul încorporat."))
+                        },
+                    )
+                }
+                if (load == ExerciseVideoLoad.Loading) {
+                    Row(Modifier.background(Color.Black, shape).padding(10.dp)
+                        .testTag("exercise_video_youtube_loading"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CircularProgressIndicator(Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
+                        Text(trW(language, "YouTube betöltése…", "Loading YouTube…", "YouTube wird geladen…",
+                            "Se încarcă YouTube…"), color = Color.White)
                     }
-                },
-                onSwitchToBrowser = {
-                    load = ExerciseVideoLoad.Failed(trW(language,
-                        "A videó nem nyitható meg a beágyazott lejátszóban.",
-                        "The video could not open in the embedded player.",
-                        "Das Video konnte im eingebetteten Player nicht geöffnet werden.",
-                        "Videoclipul nu s-a putut deschide în playerul încorporat."))
-                },
-            )
-            val failure = load as? ExerciseVideoLoad.Failed
-            if (failure != null) {
+                }
+            } else {
                 Column(
-                    Modifier.fillMaxWidth().background(Color.Black.copy(alpha = .88f)).padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp)
+                        .testTag("exercise_video_youtube_error"),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(failure.message, color = Color.White)
-                    TrainPilotOutlinedButton(
-                        onClick = { retryKey++ },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text(trW(language, "Újra", "Retry", "Erneut", "Încearcă din nou")) }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
+                        TrainPilotOutlinedButton(onClick = { retryKey++ }, modifier = Modifier.heightIn(min = 48.dp)
+                            .testTag("exercise_video_youtube_retry")) {
+                            Text(trW(language, "Újra", "Retry", "Erneut", "Încearcă din nou"))
+                        }
+                        TrainPilotOutlinedButton(onClick = {
+                            if (!openExternalExerciseVideoUrl(context, url)) {
+                                load = ExerciseVideoLoad.Failed(trW(language, "A YouTube-link nem nyitható meg.",
+                                    "Could not open the YouTube link.", "Der YouTube-Link konnte nicht geöffnet werden.",
+                                    "Linkul YouTube nu a putut fi deschis."))
+                            }
+                        }, modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_video_youtube_external")) {
+                            Text(trW(language, "Megnyitás YouTube-on", "Open on YouTube", "Auf YouTube öffnen",
+                                "Deschide pe YouTube"))
+                        }
+                    }
                 }
             }
         }

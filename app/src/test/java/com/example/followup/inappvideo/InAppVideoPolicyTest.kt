@@ -109,4 +109,17 @@ class InAppVideoPolicyTest {
             )
         )
     }
+
+    @Test fun silentIframeAndStalledPlaybackTimeOutButReadyAndPlayingDoNot() {
+        val silent = exerciseVideoPlayerEvent(ExerciseVideoLoad.Loading, "frame-ready")
+        for (waiting in listOf(silent, ExerciseVideoLoad.Starting)) {
+            val failure = exerciseVideoPlayerEvent(waiting, "timeout", "hu")
+            assertTrue(failure is ExerciseVideoLoad.Failed)
+            assertEquals(failure, exerciseVideoPlayerEvent(failure, "ready"))
+            assertEquals(failure, exerciseVideoPlayerEvent(failure, "playing"))
+        }
+        for (responsive in listOf(ExerciseVideoLoad.Ready, ExerciseVideoLoad.Playing)) {
+            assertEquals(responsive, exerciseVideoPlayerEvent(responsive, "timeout"))
+        }
+    }
 }

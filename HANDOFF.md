@@ -3,6 +3,12 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## YouTube – fekete lejátszó az Arnold-nyomásnál
+
+- `fix/exercise-youtube-black` a `8412c68f` mainről. Az eredeti Arnold-nyomás katalógus-ID és YouTube-link megmarad. A WebView helyi HTML-t tölt be az alkalmazás HTTPS alapcímével a YouTube dokumentált referrer-kezelése szerint.
+- A betöltés látható, az elakadt betöltés vagy indítás 18 másodperc után hibát ad. Ekkor a WebView bezárul, és újrapróbálkozás vagy a pontos YouTube-link kézi megnyitása választható. Az offline kliphez a Videó gombbal vissza lehet váltani.
+- JVM regresszió az Arnold-linkre és az időtúllépésre, Node a lejátszó eseményeire, az emulátorteszt repülő módban a hibajelzésre. A tényleges online lejátszás telefonon ellenőrzendő.
+
 ## Izomtérkép – helyben látható kijelölés
 
 - `fix/exercise-muscle-map-preview` a `47188576` mainről. Koppintáskor az izom kiemelése az ablakban változik. Bezárás után a könyvtár aktív szűrője továbbra is látható.
