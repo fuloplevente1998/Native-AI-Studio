@@ -79,7 +79,7 @@ class ExerciseLibraryCompactRegressionTest {
             compose.onNodeWithTag("exercise_muscle_UPPER_CHEST").assertIsDisplayed()
             compose.onNodeWithTag("exercise_muscle_GLUTES").assertIsDisplayed()
             val preview = compose.onNodeWithTag("exercise_muscle_preview")
-            fun previewPixels(): Pair<Int, Int> {
+            fun previewPixels(): Triple<Int, Int, Int> {
                 val node = preview.fetchSemanticsNode()
                 val bounds = node.boundsInRoot
                 return compose.runOnIdle {
@@ -88,10 +88,12 @@ class ExerciseLibraryCompactRegressionTest {
                     try {
                         view.draw(Canvas(bitmap))
                         val chestPixel = bitmap.getPixel((bounds.left + bounds.width * .241f).toInt(),
-                            (bounds.top + bounds.height * .391f).toInt())
+                            (bounds.top + bounds.height * .278f).toInt())
                         val outsideMask = bitmap.getPixel((bounds.left + bounds.width * .065f).toInt(),
                             (bounds.top + bounds.height * .068f).toInt())
-                        chestPixel to outsideMask
+                        val calf = bitmap.getPixel((bounds.left + bounds.width * .619f).toInt(),
+                            (bounds.top + bounds.height * .778f).toInt())
+                        Triple(chestPixel, outsideMask, calf)
                     } finally {
                         bitmap.recycle()
                     }
@@ -107,6 +109,14 @@ class ExerciseLibraryCompactRegressionTest {
             }
             compose.onNodeWithTag("exercise_muscle_UPPER_CHEST").performClick().assertIsSelected()
             compose.onNodeWithContentDescription("Felső mell").assertIsDisplayed()
+            compose.onNodeWithTag("exercise_muscle_CALVES").performScrollTo().performClick().assertIsSelected()
+            compose.onNodeWithContentDescription("Vádli").assertIsDisplayed()
+            compose.onNodeWithTag("exercise_muscle_anatomy_full").assertIsDisplayed()
+            if (unselectedPixels != null) {
+                val calfPixels = previewPixels()
+                assertEquals("Calf selection must preserve the chest image", unselectedPixels.first, calfPixels.first)
+                assertNotEquals("The rear calf must be tinted", unselectedPixels.third, calfPixels.third)
+            }
             compose.onNodeWithTag("exercise_muscle_TRICEPS").performScrollTo().performClick()
             compose.onNodeWithTag("exercise_muscle_TRICEPS").assertIsSelected()
             compose.onNodeWithContentDescription("Tricepsz").assertIsDisplayed()

@@ -3,6 +3,24 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## 1.6.0 / 2834 – izomtérkép és YouTube
+
+- A [#499](https://github.com/fuloplevente1998/Native-AI-Studio/pull/499) és [#498](https://github.com/fuloplevente1998/Native-AI-Studio/pull/498) közös integrációja. Telefon `283400`, Wear `283402`, a megjelenített verzió `1.6.0`.
+- A két javítás forrását tartalmazó [optimalizált teszt-APK](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/47556895728) mérete 16,97 MB. A tesztcsomagolás külön ágon van.
+- A main CI és a megszokott aláírási folyamat a 2834-es forrást ellenőrzi. Az Arnold-nyomás online lejátszását fizikai eszközön lehet igazolni.
+
+## Izomtérkép – teljes alak és vádli
+
+- `fix/full-body-muscle-map` a `8412c68f` mainről. A könyvtár eredeti elöl- és hátulnézeti anatómiai képéhez térdtől lefelé illesztett rajz készült. A vádli választása ugyanazt a teljes alakos képet használja, a hátulsó vádlik saját maszkkal emelkednek ki.
+- A többi izom meglévő rétege az eredeti kép koordinátáin marad. A 3 oszlopos választó megmarad. A normál és Liquid regresszió ellenőrzi a vádli kijelölését, a standard témában a vádli és a mell képpontjának változását is.
+
+## YouTube – fekete lejátszó az Arnold-nyomásnál
+
+- `fix/exercise-youtube-black` a `8412c68f` mainről. Az eredeti Arnold-nyomás katalógus-ID és YouTube-link megmarad. A WebView helyi HTML-t tölt be az alkalmazás HTTPS alapcímével a YouTube dokumentált referrer-kezelése szerint.
+- Az elakadt betöltés vagy indítás 18 másodperc után hibát jelez. Újrapróbálkozás, belső böngésző és külső YouTube-megnyitás érhető el. A [#59 készülékes visszajelzése](https://github.com/fuloplevente1998/Native-AI-Studio/issues/59) szerint az appon belüli normál YouTube-oldal lejátszható volt a régi fekete iframe mellett. Az offline kliphez a Videó gombbal vissza lehet váltani.
+- JVM regresszió az Arnold-linkre és az időtúllépésre, Node a lejátszó eseményeire, az emulátorteszt repülő módban a hibajelzésre. A tényleges online lejátszás telefonon ellenőrzendő.
+- A visszateszten a betöltésjelzés eltűnt, de a kép fekete maradt. A #498 ellenőrzi a készen álló beágyazás két képmintáját, és a belső böngésző gomb kész állapotban is elérhető. A mintát helyben feldolgozza és eldobja.
+
 ## Izomtérkép – helyben látható kijelölés
 
 - `fix/exercise-muscle-map-preview` a `47188576` mainről. Koppintáskor az izom kiemelése az ablakban változik. Bezárás után a könyvtár aktív szűrője továbbra is látható.
