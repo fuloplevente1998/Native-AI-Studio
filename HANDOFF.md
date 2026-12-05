@@ -3,6 +3,12 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## 1.6.0 / 2834 – izomtérkép és YouTube
+
+- A [#499](https://github.com/fuloplevente1998/Native-AI-Studio/pull/499) és [#498](https://github.com/fuloplevente1998/Native-AI-Studio/pull/498) közös integrációja. Telefon `283400`, Wear `283402`, a megjelenített verzió `1.6.0`.
+- A két javítás forrását tartalmazó [optimalizált teszt-APK](https://github.com/fuloplevente1998/Native-AI-Studio/actions/runs/47556895728) mérete 16,97 MB. A tesztcsomagolás külön ágon van.
+- A main CI és a megszokott aláírási folyamat a 2834-es forrást ellenőrzi. Az Arnold-nyomás online lejátszását fizikai eszközön lehet igazolni.
+
 ## Izomtérkép – teljes alak és vádli
 
 - `fix/full-body-muscle-map` a `8412c68f` mainről. A könyvtár eredeti elöl- és hátulnézeti anatómiai képéhez térdtől lefelé illesztett rajz készült. A vádli választása ugyanazt a teljes alakos képet használja, a hátulsó vádlik saját maszkkal emelkednek ki.
