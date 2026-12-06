@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## Napló – készülékes visszajelzés
+
+- A [#505](https://github.com/fuloplevente1998/Native-AI-Studio/pull/505) változtatásai a `fix/journal-liquid-mockup` ágon vannak. A Napló menüikonja témaszínű, a szerkesztő törlőikonja kisebb, a Teljesítve állapot a sor jobb oldalán van.
+- A készülékes ellenőrzéshez a Napló listája, a műveletmenü és egy szerkesztett sorozat képe segít összevetni a keretet és az áttetszőséget a látványtervvel.
+
 ## Liquid felületfinomítások a main ágon
 
 - A [#503](https://github.com/fuloplevente1998/Native-AI-Studio/pull/503) egységesíti a plusz és a bezárás látható méretét. Erősebb kijelölést ad az izom- és felszerelésszűrőnek, és az Új gyakorlat űrlap közös Liquid felületeket használ.
