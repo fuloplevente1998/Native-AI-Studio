@@ -22,4 +22,9 @@
     <string name="journal_edit_stale">Die Trainingszeiten wurden geändert. Beibehaltene Gesundheitsmessungen gehören zum ursprünglichen Messzeitraum.</string>
     <string name="journal_feedback_edit">Trainingsfeedback bearbeiten</string>
     <string name="journal_feedback_locked">Dieses Feedback wurde bereits auf ein Programm angewendet und kann nicht geändert werden.</string>
+    <string name="journal_edit_timing">Trainingszeit</string>
+    <string name="journal_edit_workout_feedback">Rückmeldung zum Training</string>
+    <string name="journal_edit_exercise_feedback">Rückmeldung zur Übung</string>
+    <string name="journal_edit_remove_exercise">Übung entfernen</string>
+    <string name="journal_edit_remove_set">Satz entfernen</string>
 </resources>

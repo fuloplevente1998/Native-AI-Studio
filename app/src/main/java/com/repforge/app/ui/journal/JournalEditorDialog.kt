@@ -114,6 +114,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                         }
                         item {
                             JournalEditorPanel {
+                                Text(text.getString(R.string.journal_edit_timing), style = MaterialTheme.typography.titleSmall)
                                 JournalDateTimeField(started, zone, language, text.getString(R.string.journal_edit_started),
                                     "journal_editor_started", !state.saving, onDate = { picker = "started_date" },
                                     onTime = { picker = "started_time" })
@@ -124,7 +125,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                         }
                         item {
                             JournalEditorPanel {
-                                Text(text.getString(R.string.journal_feedback), style = MaterialTheme.typography.titleSmall)
+                                Text(text.getString(R.string.journal_edit_workout_feedback), style = MaterialTheme.typography.titleSmall)
                                 if (feedbackLocked) Text(text.getString(R.string.journal_feedback_locked), color = colors.muted)
                                 val choices = listOf("easy" to R.string.journal_effort_easy, "light" to R.string.journal_effort_light,
                                     "good" to R.string.journal_effort_good, "challenging" to R.string.journal_effort_challenging,
@@ -157,11 +158,11 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                 JournalEditorPanel {
                                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                         Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                                        com.example.ui.components.TrainPilotRedCloseButton(
+                                        com.example.ui.components.TrainPilotDeleteIcon(
                                             onClick = { onChange(draft.copy(exercises = draft.exercises.filterIndexed { i, _ -> i != e })) },
                                             enabled = !state.saving && draft.exercises.size > 1,
-                                            size = 38.dp, testTag = "journal_editor_remove_exercise_$e",
-                                            closeDescription = text.getString(R.string.journal_edit_remove))
+                                            compactVisual = true, tag = "journal_editor_remove_exercise_$e",
+                                            description = text.getString(R.string.journal_edit_remove_exercise))
                                 }
                                 com.example.ui.components.ExerciseFeedbackControl(
                                     effort = exercise.effort, note = exercise.note, language = language,
@@ -169,7 +170,8 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                     onNote = { replaceExercise(e, exercise.copy(note = it)) },
                                     enabled = !state.saving,
                                     effortLocked = feedbackLocked || source?.optJSONObject("feedback")?.optBoolean("applied") == true,
-                                    tag = "journal_exercise_feedback_$e")
+                                    title = text.getString(R.string.journal_edit_exercise_feedback),
+                                    tag = "journal_exercise_feedback_$e", useGlassTile = true)
                                 }
                             }
                             exercise.sets.forEachIndexed { s, set ->
@@ -185,11 +187,11 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                                 Checkbox(set.done, onCheckedChange = null, enabled = !state.saving)
                                                 Text(text.getString(R.string.journal_edit_done), style = MaterialTheme.typography.labelMedium)
                                             }
-                                            com.example.ui.components.TrainPilotRedCloseButton(
+                                            com.example.ui.components.TrainPilotDeleteIcon(
                                                 onClick = { replaceExercise(e, exercise.copy(sets = exercise.sets.filterIndexed { i, _ -> i != s })) },
                                                 enabled = !state.saving && exercise.sets.size > 1,
-                                                size = 38.dp, testTag = "journal_editor_remove_set_${e}_$s",
-                                                closeDescription = text.getString(R.string.journal_edit_remove))
+                                                compactVisual = true, tag = "journal_editor_remove_set_${e}_$s",
+                                                description = text.getString(R.string.journal_edit_remove_set))
                                         }
                                         fun shortLabel(hu: String, en: String, de: String, ro: String) = when (language) { "en" -> en; "de" -> de; "ro" -> ro; else -> hu }
                                         val customLabel = when (language) { "en" -> "Custom"; "de" -> "Eigener Wert"; "ro" -> "Personalizat"; else -> "Egyéni" }

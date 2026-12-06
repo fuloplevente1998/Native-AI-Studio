@@ -45,10 +45,11 @@ internal fun TrainPilotDeleteIcon(
     onClick: () -> Unit,
     enabled: Boolean,
     tag: String,
-    compactVisual: Boolean = false
+    compactVisual: Boolean = false,
+    description: String? = null
 ) {
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
-    val desc = when (lang) {
+    val desc = description ?: when (lang) {
         com.example.model.AppLanguage.HU -> "Edzés törlése"
         com.example.model.AppLanguage.EN -> "Delete workout"
         com.example.model.AppLanguage.DE -> "Training löschen"
