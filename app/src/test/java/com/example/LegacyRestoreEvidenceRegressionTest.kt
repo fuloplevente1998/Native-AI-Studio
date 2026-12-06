@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
 import android.os.Looper
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
@@ -19,6 +20,9 @@ import com.repforge.app.data.db.TrainPilotDatabase
 import com.repforge.app.data.migration.LegacyWebViewMigrator
 import com.repforge.app.data.store.TrainPilotSettingsStore
 import com.repforge.app.ui.journal.JournalHealthPanel
+import com.repforge.app.ui.progress.NativeProgressPhoto
+import com.repforge.app.ui.progress.NativeProgressPhotoGallery
+import com.repforge.app.ui.progress.ProgressUiState
 import com.repforge.app.ui.progress.ProgressViewModel
 import com.repforge.app.ui.text.nativeResources
 import kotlinx.coroutines.runBlocking
@@ -52,6 +56,35 @@ class LegacyRestoreEvidenceRegressionTest {
     private val models = androidx.lifecycle.ViewModelStore()
     private val photo = "12345678-1234-1234-1234-123456789abc"
     private val start = "2026-10-29T19:11:00Z"
+    @Test fun galleryOpensTheTappedPhotoAndPagesInVisibleOrder() {
+        val photos = listOf(1, 3, 2).map { day ->
+            NativeProgressPhoto(id = "00000000-0000-0000-0000-00000000000$day", label = "",
+                workoutStartedEpochMs = day * 86_400_000L, programName = "Workout $day",
+                dayName = "", originDevice = "phone", workoutId = "workout-$day")
+        }
+        val state = mutableStateOf(ProgressUiState(progressPhotos = photos, photosLoading = false))
+        compose.setContent {
+            TrainPilotTheme {
+                NativeProgressPhotoGallery(state.value, vertical = true,
+                    open = { state.value = state.value.copy(selectedPhotoKey = it) },
+                    close = { state.value = state.value.copy(selectedPhotoKey = null) })
+            }
+        }
+
+        compose.onNodeWithTag("progress_photo_${photos.last().id}").performClick()
+        compose.onNodeWithTag("progress_photo_count").assertTextEquals("2 / 3")
+        compose.onNodeWithTag("progress_photo_next").performClick()
+        compose.onNodeWithTag("progress_photo_count").assertTextEquals("3 / 3")
+        compose.onNodeWithTag("progress_photo_next").assertIsNotEnabled()
+        compose.onNodeWithTag("progress_photo_pager").performTouchInput { swipeRight() }
+        compose.onNodeWithTag("progress_photo_count").assertTextEquals("2 / 3")
+        compose.onNodeWithTag("progress_photo_previous").performClick()
+        compose.onNodeWithTag("progress_photo_count").assertTextEquals("1 / 3")
+        compose.onNodeWithTag("progress_photo_previous").assertIsNotEnabled()
+        compose.onNodeWithTag("progress_photo_close").performClick()
+        compose.onNodeWithTag("progress_photo_detail").assertDoesNotExist()
+    }
+
     private fun raw() = JSONObject().put("id", "restored").put("syncId", "watch-session")
         .put("started", start).put("finished", "2026-10-29T20:15:00Z")
         .put("programName", "Restored workout").put("exercises", JSONArray())
