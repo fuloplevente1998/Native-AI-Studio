@@ -58,6 +58,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import com.repforge.app.ui.theme.TrainPilotButton as Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -341,65 +342,67 @@ fun SettingsMainScreen(
             Text(tr(uiState.language, "Eszközök és adatok", "Devices & Data", "Geräte & Daten", "Dispozitive și date"), style = MaterialTheme.typography.labelLarge, color = palette.textSecondary)
         }
 
-        item(key = "settings_watch", contentType = "action") {
-            SettingsActionRowCard(
-                title = strings.watchAndSyncTitle,
-                subtitle = when {
-                    !uiState.trainPilotWearEnabled -> "TrainPilot Wear OS"
-                    uiState.watchAppAvailable -> "${uiState.watchName} • ${tr(uiState.language, "Wear OS adatkapcsolat", "Wear OS data link", "Wear OS-Datenverbindung", "Conexiune date Wear OS")}"
-                    uiState.watchConnected -> tr(uiState.language, "Wear OS rendszerkapcsolat • TrainPilot óraapp nincs telepítve", "Wear OS system connection • TrainPilot watch app not installed", "Wear OS-Systemverbindung • TrainPilot-Uhren-App nicht installiert", "Conexiune sistem Wear OS • Aplicația de ceas TrainPilot nu este instalată")
-                    else -> tr(uiState.language, "Nincs csatlakoztatott óra", "No watch connected", "Keine Uhr verbunden", "Niciun ceas conectat")
-                },
-                badgeText = if (!uiState.trainPilotWearEnabled) "" else if (uiState.watchAppAvailable) tr(uiState.language, "Adatkapcsolat", "Data link", "Datenlink", "Conexiune") else tr(uiState.language, "Nincs kapcsolat", "Disconnected", "Getrennt", "Deconectat"),
-                onClick = { onNavigateToSubScreen(SubScreen.WATCH_AND_SYNC) },
-                testTag = "settings_open_watch_row"
-            )
-        }
-
-        item(key = "settings_backup", contentType = "action") {
-            SettingsActionRowCard(
-                title = strings.backupRestoreTitle,
-                subtitle = tr(uiState.language, "Helyi JSON / ZIP és Google Drive biztonsági mentés", "Local JSON / ZIP and Google Drive backup", "Lokales JSON / ZIP und Google Drive-Backup", "Backup local JSON / ZIP și Google Drive"),
-                badgeText = uiState.selectedBackupFormat,
-                onClick = { onNavigateToSubScreen(SubScreen.BACKUP_RESTORE) },
-                testTag = "settings_open_backup_row"
-            )
-        }
-
-        item(key = "settings_permissions", contentType = "action") {
-            SettingsActionRowCard(
-                title = strings.permissionsTitle,
-                subtitle = tr(uiState.language, "GPS, Értesítések, Health Connect, Samsung Health", "GPS, Notifications, Health Connect, Samsung Health", "GPS, Benachrichtigungen, Health Connect, Samsung Health", "GPS, Notificări, Health Connect, Samsung Health"),
-                badgeText = tr(uiState.language, "Kezelés", "Manage", "Verwalten", "Gestionează"),
-                onClick = { onNavigateToSubScreen(SubScreen.PERMISSIONS_SCREEN) },
-                testTag = "settings_open_permissions_row"
-            )
-        }
-
-        item(key = "settings_photos", contentType = "action") {
-            SettingsActionRowCard(
-                title = strings.privatePhotosTitle,
-                subtitle = tr(uiState.language, "Privát galéria • Drive-szinkronnal felhőbe kerül", "Private gallery • included in Drive sync", "Private Galerie • wird mit Drive synchronisiert", "Galerie privată • inclusă în sincronizarea Drive"),
-                badgeText = "${uiState.privatePhotoCount} ${tr(uiState.language, "fotó", "photos", "Fotos", "foto")}",
-                onClick = { onNavigateToSubScreen(SubScreen.PRIVATE_PHOTOS) },
-                testTag = "settings_open_photos_row"
-            )
-        }
-
-        item(key = "settings_privacy", contentType = "action") {
-            SettingsActionRowCard(
-                title = tr(uiState.language, "Adatvédelmi tájékoztató", "Privacy Policy", "Datenschutzhinweise", "Informare privind confidențialitatea"),
-                subtitle = tr(
-                    uiState.language,
-                    "Helyi adattárolás, Health Connect, Samsung Health, Wear OS és felhőmentés",
-                    "Local storage, Health Connect, Samsung Health, Wear OS & cloud backup",
-                    "Lokale Speicherung, Health Connect, Samsung Health, Wear OS & Cloud-Backup",
-                    "Stocare locală, Health Connect, Samsung Health, Wear OS și backup în cloud"
-                ),
-                badgeText = tr(uiState.language, "Megnyitás", "View", "Ansehen", "Vezi"),
-                onClick = { showPrivacyPolicyDialog = true },
-                testTag = "settings_open_privacy_row"
-            )
+        item(key = "settings_devices_actions", contentType = "action_group") {
+            val shape = RoundedCornerShape(18.dp)
+            Surface(
+                shape = shape,
+                color = palette.glassCardFill(palette.surfaceCard),
+                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, shape)
+                    .trainPilotBorder(1.dp, palette.sectionBorder, shape).testTag("settings_devices_actions")
+            ) {
+                Column {
+                    SettingsActionRowCard(
+                        title = strings.watchAndSyncTitle,
+                        subtitle = when {
+                            !uiState.trainPilotWearEnabled -> "TrainPilot Wear OS"
+                            uiState.watchAppAvailable -> "${uiState.watchName} • ${tr(uiState.language, "Wear OS adatkapcsolat", "Wear OS data link", "Wear OS-Datenverbindung", "Conexiune date Wear OS")}"
+                            uiState.watchConnected -> tr(uiState.language, "Wear OS rendszerkapcsolat • TrainPilot óraapp nincs telepítve", "Wear OS system connection • TrainPilot watch app not installed", "Wear OS-Systemverbindung • TrainPilot-Uhren-App nicht installiert", "Conexiune sistem Wear OS • Aplicația de ceas TrainPilot nu este instalată")
+                            else -> tr(uiState.language, "Nincs csatlakoztatott óra", "No watch connected", "Keine Uhr verbunden", "Niciun ceas conectat")
+                        },
+                        badgeText = if (!uiState.trainPilotWearEnabled) "" else if (uiState.watchAppAvailable) tr(uiState.language, "Adatkapcsolat", "Data link", "Datenlink", "Conexiune") else tr(uiState.language, "Nincs kapcsolat", "Disconnected", "Getrennt", "Deconectat"),
+                        onClick = { onNavigateToSubScreen(SubScreen.WATCH_AND_SYNC) },
+                        testTag = "settings_open_watch_row", inGroup = true
+                    )
+                    HorizontalDivider(color = palette.cardBorder, modifier = Modifier.padding(horizontal = 12.dp))
+                    SettingsActionRowCard(
+                        title = strings.backupRestoreTitle,
+                        subtitle = tr(uiState.language, "Helyi JSON / ZIP és Google Drive biztonsági mentés", "Local JSON / ZIP and Google Drive backup", "Lokales JSON / ZIP und Google Drive-Backup", "Backup local JSON / ZIP și Google Drive"),
+                        badgeText = uiState.selectedBackupFormat,
+                        onClick = { onNavigateToSubScreen(SubScreen.BACKUP_RESTORE) },
+                        testTag = "settings_open_backup_row", inGroup = true
+                    )
+                    HorizontalDivider(color = palette.cardBorder, modifier = Modifier.padding(horizontal = 12.dp))
+                    SettingsActionRowCard(
+                        title = strings.permissionsTitle,
+                        subtitle = tr(uiState.language, "GPS, Értesítések, Health Connect, Samsung Health", "GPS, Notifications, Health Connect, Samsung Health", "GPS, Benachrichtigungen, Health Connect, Samsung Health", "GPS, Notificări, Health Connect, Samsung Health"),
+                        badgeText = tr(uiState.language, "Kezelés", "Manage", "Verwalten", "Gestionează"),
+                        onClick = { onNavigateToSubScreen(SubScreen.PERMISSIONS_SCREEN) },
+                        testTag = "settings_open_permissions_row", inGroup = true
+                    )
+                    HorizontalDivider(color = palette.cardBorder, modifier = Modifier.padding(horizontal = 12.dp))
+                    SettingsActionRowCard(
+                        title = strings.privatePhotosTitle,
+                        subtitle = tr(uiState.language, "Privát galéria • Drive-szinkronnal felhőbe kerül", "Private gallery • included in Drive sync", "Private Galerie • wird mit Drive synchronisiert", "Galerie privată • inclusă în sincronizarea Drive"),
+                        badgeText = "${uiState.privatePhotoCount} ${tr(uiState.language, "fotó", "photos", "Fotos", "foto")}",
+                        onClick = { onNavigateToSubScreen(SubScreen.PRIVATE_PHOTOS) },
+                        testTag = "settings_open_photos_row", inGroup = true
+                    )
+                    HorizontalDivider(color = palette.cardBorder, modifier = Modifier.padding(horizontal = 12.dp))
+                    SettingsActionRowCard(
+                        title = tr(uiState.language, "Adatvédelmi tájékoztató", "Privacy Policy", "Datenschutzhinweise", "Informare privind confidențialitatea"),
+                        subtitle = tr(
+                            uiState.language,
+                            "Helyi adattárolás, Health Connect, Samsung Health, Wear OS és felhőmentés",
+                            "Local storage, Health Connect, Samsung Health, Wear OS & cloud backup",
+                            "Lokale Speicherung, Health Connect, Samsung Health, Wear OS & Cloud-Backup",
+                            "Stocare locală, Health Connect, Samsung Health, Wear OS și backup în cloud"
+                        ),
+                        badgeText = tr(uiState.language, "Megnyitás", "View", "Ansehen", "Vezi"),
+                        onClick = { showPrivacyPolicyDialog = true },
+                        testTag = "settings_open_privacy_row", inGroup = true
+                    )
+                }
+            }
         }
 
         // 2781: About / version – the installed build, developer and contact; opens the website.
@@ -440,21 +443,21 @@ internal fun SettingsActionRowCard(
     onClick: () -> Unit,
     testTag: String = "",
     isExpanded: Boolean? = null,
-    subtleBorder: Boolean = false
+    subtleBorder: Boolean = false,
+    inGroup: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
+    val shape = RoundedCornerShape(if (inGroup) 8.dp else 18.dp)
+    val panel = if (inGroup) Modifier else Modifier
+        .trainPilotGlassMaterial(palette, shape)
+        .trainPilotBorder(if (subtleBorder) 0.75.dp else 1.25.dp,
+            if (subtleBorder) palette.cardBorder.copy(alpha = 0.45f) else palette.sectionBorder, shape)
+        .clip(shape)
     Surface(
-        shape = RoundedCornerShape(18.dp),
-        // 2810/2: Liquid Glass rows sample the page backdrop like every card; legacy fill unchanged.
-        color = palette.glassCardFill(palette.surfaceCard),
-        modifier = Modifier
-            .fillMaxWidth()
-            .trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
-            .trainPilotBorder(if (subtleBorder) 0.75.dp else 1.25.dp,
-                if (subtleBorder) palette.cardBorder.copy(alpha = 0.45f) else palette.sectionBorder,
-                RoundedCornerShape(18.dp))
-            .clip(RoundedCornerShape(18.dp))
-            .trainPilotClickable(RoundedCornerShape(18.dp), onClick = onClick)
+        shape = shape,
+        color = if (inGroup) Color.Transparent else palette.glassCardFill(palette.surfaceCard),
+        modifier = Modifier.fillMaxWidth().then(panel)
+            .trainPilotClickable(shape, onClick = onClick)
             .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
     ) {
         Row(
