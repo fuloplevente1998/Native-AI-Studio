@@ -133,9 +133,21 @@ class ExerciseLibraryCompactRegressionTest {
             compose.onNodeWithTag("exercise_library_row_leg-curl").assertIsDisplayed()
             compose.onNodeWithTag("exercise_equipment_filter").performClick()
             compose.onNodeWithTag("exercise_equipment_DUMBBELL").performClick()
+            compose.onNodeWithTag("exercise_equipment_filter").assertIsSelected()
             compose.onNodeWithTag("exercise_library_row_leg-curl").assertDoesNotExist()
             compose.onNodeWithTag("exercise_equipment_filter").performClick()
+            compose.onNodeWithTag("exercise_equipment_DUMBBELL").assertIsSelected()
             compose.onNodeWithTag("exercise_equipment_ALL").performClick()
+            compose.onNodeWithTag("exercise_equipment_filter").assertIsNotSelected()
+
+            val plus = compose.onNodeWithTag("exercise_library_add_custom_button", useUnmergedTree = true)
+            val plusVisual = compose.onNodeWithTag("exercise_library_add_custom_button_visual", useUnmergedTree = true)
+                .getUnclippedBoundsInRoot()
+            val closeVisual = compose.onNodeWithTag("subscreen_back_button_visual", useUnmergedTree = true)
+                .getUnclippedBoundsInRoot()
+            plus.assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
+            assertEquals(closeVisual.right - closeVisual.left, plusVisual.right - plusVisual.left)
+            assertEquals(closeVisual.bottom - closeVisual.top, plusVisual.bottom - plusVisual.top)
         }
     }
 
