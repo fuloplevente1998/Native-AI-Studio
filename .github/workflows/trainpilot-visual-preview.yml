@@ -27,7 +27,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: 47683312893
-          name: trainpilot-jvm-shard-phone-a-attempt-1
+          name: trainpilot-jvm-shard-phone-b-attempt-1
           path: existing-results
       - name: Report failed tests from the existing shard
         run: |
