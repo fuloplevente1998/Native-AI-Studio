@@ -52,12 +52,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CoachRecommendationMetadata(
-    id: String, labelColor: androidx.compose.ui.graphics.Color, label: String, target: String, sets: Int?
+    id: String, labelColor: androidx.compose.ui.graphics.Color, label: String?, target: String, sets: Int?
 ) {
     val palette = LocalTrainPilotPalette.current
     val chipShape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(8.dp)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Surface(color = palette.glassStateTile(labelColor, labelColor.copy(alpha = .16f)), shape = chipShape,
+        if (label != null) Surface(color = palette.glassStateTile(labelColor, labelColor.copy(alpha = .16f)), shape = chipShape,
             modifier = Modifier.trainPilotGlassRim(palette, chipShape, GlassMaterialRole.Tile)) {
             Text(label, color = labelColor, style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp).testTag("studio_coach_action_$id"))
@@ -136,6 +136,10 @@ internal fun StudioCoachRecommendations(
         if (showTarget) StudioCoachNextTrainingCard(state, onStart, onWorkout)
         // Keep shared advice above the list and let the name and recommendation wrap independently.
         if (state.exercises.isNotEmpty()) {
+            val sharedAction = remember(state.exercises) {
+                val action = state.exercises.first().advice.action
+                action.takeIf { state.exercises.size > 1 && state.exercises.all { row -> row.advice.action == action } }
+            }
             val sharedReason = remember(state.exercises, text) {
                 val reason = state.exercises.first().advice.reason
                 if (state.exercises.all { it.advice.reason == reason })
@@ -149,6 +153,12 @@ internal fun StudioCoachRecommendations(
                     style = MaterialTheme.typography.titleSmall, color = palette.textPrimary,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
                         .testTag("studio_coach_fixed_advice_header"))
+                if (sharedAction != null) Text(
+                    NativeCoachAdviceText.label(text, sharedAction),
+                    color = palette.textPrimary, style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 6.dp)
+                        .testTag("studio_coach_shared_action")
+                )
             }
             val adviceReason: @Composable () -> Unit = {
                     if (sharedReason != null) Surface(color = palette.glassStateTile(palette.warning, palette.warning.copy(alpha = 0.14f)), shape = RoundedCornerShape(10.dp),
@@ -178,7 +188,7 @@ internal fun StudioCoachRecommendations(
                                     tint = palette.textSecondary, modifier = Modifier.size(18.dp))
                             }
                             CoachRecommendationMetadata(row.id, chipColor,
-                                NativeCoachAdviceText.label(text, row.advice.action),
+                                if (sharedAction == null) NativeCoachAdviceText.label(text, row.advice.action) else null,
                                 if (row.advice.target.text.isNotBlank()) coachTargetText(row.advice.target, row.repUnit, lang) else "",
                                 row.modePreview?.workingSets)
                         }

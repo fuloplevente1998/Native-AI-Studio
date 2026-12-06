@@ -182,7 +182,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         volumeChange < 0 -> "▼ $volumeChange%"
                                                         else -> "0%"
                                                     },
-                                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                                                     color = when { volumeChange == null || volumeChange == 0L -> palette.textSecondary
                                                         volumeChange > 0 -> palette.success else -> palette.danger },
                                                     modifier = Modifier.testTag("progress_volume_change")
