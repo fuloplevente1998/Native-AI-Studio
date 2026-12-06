@@ -26,22 +26,23 @@ jobs:
         uses: actions/download-artifact@v8.0.2
         with:
           github-token: ${{ github.token }}
-          run-id: 47631606427
-          name: trainpilot-jvm-test-reports
+          run-id: 47634175781
+          name: trainpilot-jvm-shard-phone-a-attempt-1
           path: existing-results
-      - name: Count canonical JUnit tests for the exact commit
+      - name: Report failed tests from the existing shard
         run: |
           python3 - <<'REPORT'
-          from collections import Counter
           from pathlib import Path
           from xml.etree import ElementTree
-          root = Path('existing-results')
-          for module in ('app', 'wear', 'shared'):
-              counts = Counter()
-              for file in (root / module / 'build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
-                  suite = ElementTree.parse(file).getroot()
-                  for field in ('tests', 'failures', 'errors', 'skipped'):
-                      counts[field] += int(suite.get(field, '0'))
-              assert counts['tests'] > 0, module
-              print(f'::notice title={module} raw JUnit::' + ', '.join(f'{key}={value}' for key,value in counts.items()))
+          files = sorted(Path('existing-results').rglob('TEST-*.xml'))
+          assert files, 'Missing raw tests'
+          for file in files:
+              for case in ElementTree.parse(file).getroot().findall('testcase'):
+                  failure = case.find('failure')
+                  if failure is None:
+                      failure = case.find('error')
+                  if failure is not None:
+                      frames = [line.strip() for line in (failure.text or '').splitlines() if 'RegressionTest.kt:' in line]
+                      message = ' '.join((failure.get('message', '') + ' ' + ' '.join(frames[:2])).split())[:1200]
+                      print(f'::error title={case.get("name")}::{message}')
           REPORT
