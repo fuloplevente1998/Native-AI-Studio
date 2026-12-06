@@ -45,11 +45,14 @@ class Post2757PresentationRegressionTest {
         var started: ExerciseItem? = null
         var outdoor: String? = null
         var dismissed = 0
+        var addRequests = 0
         val state = TrainPilotUiState(exercises = listOf(strength, timed) + moreTimed)
         compose.setContent { TrainPilotTheme {
             QuickWorkoutHubSheet(AppLanguage.HU, tab, { tab = it }, { dismissed++ }, { outdoor = it },
-                strengthContent = { ExerciseLibraryScreen(state, {}, {}, {}, {}, {}, onStartExerciseNow = { started = it }, embedded = true) },
-                timedContent = { ExerciseLibraryScreen(state, {}, {}, {}, {}, {}, onStartExerciseNow = { started = it }, embedded = true, timedOnly = true) })
+                strengthContent = { ExerciseLibraryScreen(state, {}, {}, {}, {}, {}, onStartExerciseNow = { started = it },
+                    embedded = true, onOpenAddCustomExercise = { addRequests++ }) },
+                timedContent = { ExerciseLibraryScreen(state, {}, {}, {}, {}, {}, onStartExerciseNow = { started = it },
+                    embedded = true, timedOnly = true, onOpenAddCustomExercise = { addRequests++ }) })
         } }
         fun assertBodyReachesSheetBottom() {
             val sheet = compose.onNodeWithTag("quick_workout_sheet_host_body").getUnclippedBoundsInRoot()
@@ -70,8 +73,10 @@ class Post2757PresentationRegressionTest {
         assertBodyReachesSheetBottom()
         compose.onNodeWithText("Első gyakorlat").assertExists()
         compose.onNodeWithText("Plank").assertExists()
+        compose.onNodeWithTag("exercise_library_add_custom_button").assertIsDisplayed().performClick()
         compose.onNodeWithTag("quick_tab_1").performClick()
-        compose.runOnIdle { assertEquals(1, tab) }
+        compose.onNodeWithTag("exercise_library_add_custom_button").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(1, tab); assertEquals(2, addRequests) }
         assertBodyReachesSheetBottom()
         // Timed tab lists only time-based exercises.
         compose.onNodeWithText("Első gyakorlat").assertDoesNotExist()
