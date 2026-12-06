@@ -48,6 +48,7 @@ import com.example.ui.theme.fieldOutline
 import com.example.ui.theme.readablePrimaryLabel
 import androidx.compose.runtime.remember
 import com.repforge.app.ui.theme.trainPilotClickable
+import com.repforge.app.ui.theme.trainPilotFrameStroke
 import com.repforge.app.ui.theme.trainPilotPressIndication
 
 /**
@@ -93,9 +94,8 @@ fun TrainPilotFilterChip(
             selected -> selection.surface
             else -> p.surfaceCard
         },
-        border = com.repforge.app.ui.theme.trainPilotFrameStroke(
-            BorderStroke(if (markedSelection) 2.dp else 1.dp, if (selected) selection.border else p.cardBorder)
-        ),
+        border = if (markedSelection) trainPilotFrameStroke(BorderStroke(2.dp, selection.border))
+            else trainPilotFrameStroke(BorderStroke(1.dp, if (selected) selection.border else p.cardBorder)),
         modifier = modifier.heightIn(min = if (p.isLiquidGlass) 48.dp else 40.dp)
             .semantics { this.selected = selected }
             .trainPilotClickable(shape, enabled = enabled, stretchOnDrag = true) { onClick() }

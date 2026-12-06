@@ -191,8 +191,9 @@ class LiquidGlass2809Test {
         assertTrue(src("com/example/MainActivity.kt").contains(".trainPilotFrame(TrainPilotFrames.page(palette.cardBorder, palette.primary)"))
         assertFalse(src("com/example/MainActivity.kt").contains(".border(TrainPilotFrames.page"))
         assertFalse("nav pill uses rim light", src("com/example/ui/components/common/GlassSelectionPill.kt").contains(".border("))
-        assertTrue(src("com/example/ui/components/TrainPilotControls.kt").contains(
-            "trainPilotFrameStroke(BorderStroke(1.dp, if (selected) selection.border else p.cardBorder))"))
+        val controls = src("com/example/ui/components/TrainPilotControls.kt")
+        assertTrue(controls.contains("trainPilotFrameStroke(BorderStroke(1.dp, if (selected) selection.border else p.cardBorder))"))
+        assertTrue(controls.contains("trainPilotFrameStroke(BorderStroke(2.dp, selection.border))"))
         assertTrue("search row", src("com/example/ui/screens/log/LogTabScreen.kt").contains(".trainPilotFrame(1.dp, palette.cardBorder, shape)"))
     }
 
