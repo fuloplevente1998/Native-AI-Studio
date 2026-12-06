@@ -149,10 +149,13 @@ class Collector2779UiRegressionTest {
                 com.example.ui.screens.LogTabScreen(TrainPilotUiState(loggedWorkouts = rows),
                     com.example.localization.TrainPilotStrings.forLanguage(AppLanguage.HU), {}, {}, {}, {}, {})
             } }
-            compose.onNodeWithText("2026-11-29 20:40").assertExists()
-            compose.onNodeWithText("2026-07-12 01:30").assertExists()
-            compose.onNodeWithText("2026-01-12 08:15").assertExists()
-            compose.onNodeWithText("2026-11-29 19:40").assertDoesNotExist()
+            val winter = compose.onNodeWithTag("journal_list_summary_winter", useUnmergedTree = true)
+            winter.assertTextContains("2026-11-29 20:40 · ", substring = true)
+            compose.onNodeWithText("2026-11-29 19:40", substring = true).assertDoesNotExist()
+            compose.onNodeWithTag("journal_list_summary_summer", useUnmergedTree = true)
+                .assertTextContains("2026-07-12 01:30 · ", substring = true)
+            compose.onNodeWithTag("journal_list_summary_legacy", useUnmergedTree = true)
+                .assertTextContains("2026-01-12 08:15 · ", substring = true)
         } finally { TimeZone.setDefault(previousZone) }
     }
 
