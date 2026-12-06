@@ -43,6 +43,6 @@ jobs:
                       failure = case.find('error')
                   if failure is not None:
                       frames = [line.strip() for line in (failure.text or '').splitlines() if 'RegressionTest.kt:' in line]
-                      message = ' '.join((failure.get('message', '') + ' ' + ' '.join(frames[:2])).split())[:1200]
+                      message = ' '.join((failure.get('message', '') + ' ' + ' '.join(frames[:8])).split())[:1200]
                       print(f'::error title={case.get("name")}::{message}')
           REPORT
