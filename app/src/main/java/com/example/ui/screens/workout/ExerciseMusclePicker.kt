@@ -53,6 +53,7 @@ import com.example.ui.components.TrainPilotMenuItem
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.selectionColors
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
+import com.repforge.app.ui.theme.trainPilotFrame
 import com.repforge.app.R
 
 @Composable
@@ -71,7 +72,8 @@ internal fun ExerciseEquipmentPicker(
             selected = selected != null, onClick = { expanded = true },
             label = { Text(selected?.label(language) ?: trW(language, "Felszerelés", "Equipment", "Ausrüstung", "Echipament")) },
             leadingIcon = { Icon(Icons.Default.FitnessCenter, null, modifier = Modifier.size(18.dp)) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("exercise_equipment_filter"), liveGlass = false
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("exercise_equipment_filter"),
+            liveGlass = false, prominentSelection = true
         )
         TrainPilotDropdownMenu(
             expanded, onDismissRequest = { expanded = false },
@@ -87,6 +89,8 @@ internal fun ExerciseEquipmentPicker(
                         "Alle Geräte", "Orice echipament"), color = tint) },
                     onClick = { onSelect(option); expanded = false },
                     modifier = Modifier.trainPilotMenuSelection(isSelected, selection.surface)
+                        .then(if (isSelected && palette.isLiquidGlass)
+                            Modifier.trainPilotFrame(1.5.dp, selection.border, RoundedCornerShape(10.dp)) else Modifier)
                         .testTag("exercise_equipment_${option?.name ?: "ALL"}"),
                     trailingIcon = if (isSelected) {{ Icon(Icons.Default.Check, null, tint = tint) }} else null
                 )
@@ -141,7 +145,7 @@ internal fun ExerciseMusclePicker(
                                     fontSize = MaterialTheme.typography.labelMedium.fontSize) },
                                 modifier = Modifier.width(chipWidth).heightIn(min = 48.dp)
                                     .testTag("exercise_muscle_${muscle?.name ?: "all"}"),
-                                liveGlass = false
+                                liveGlass = false, prominentSelection = true
                             )
                         }
                     }

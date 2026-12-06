@@ -3,11 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
-## Liquid felületfinomítások
+## Liquid felületfinomítások a main ágon
 
-- Fejlesztési ág: `develop/liquid-design-refinements`. A 21 látványterv alapján a módosítások képernyőcsoportonként követhetők.
-- A fotónapló lapozható. A Napló és a Programok egy videóforrás-választót használ. Az Egészség ablakainak fejléce rögzített.
-- A naptár előnézete az alkalmazott tervezési szabályból számolja az első edzéseket. A naplózott edzések megmaradnak.
+- A [#503](https://github.com/fuloplevente1998/Native-AI-Studio/pull/503) egységesíti a plusz és a bezárás látható méretét. Erősebb kijelölést ad az izom- és felszerelésszűrőnek, és az Új gyakorlat űrlap közös Liquid felületeket használ.
+- A [#504](https://github.com/fuloplevente1998/Native-AI-Studio/pull/504) lapozható fotónaplót, közös videóforrás-választót, rögzített egészségügyi fejléceket és pontos naptárelőnézetet ad. A két PR közös main regresszióban fut.
 - A készülékes ellenőrzés témái a kis kijelzős Liquid nézet, a fotógesztus és a tényleges videólejátszás.
 
 ## 1.6.1 / 2836 – kompakt gyakorlatválasztó
