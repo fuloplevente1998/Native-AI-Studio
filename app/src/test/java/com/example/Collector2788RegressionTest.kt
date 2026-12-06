@@ -185,7 +185,10 @@ class Collector2788RegressionTest {
             ), hu, {}, {}, {}, { _, _ -> }, {}, {}, {}, {})
         } }
         compose.onNodeWithTag("health_today_calories").performClick()
-        compose.onNodeWithText("Teljes napi energia (nyugalmival): 2180 kcal", substring = true).assertExists()
+        compose.onNodeWithText("Aktív energia").assertIsDisplayed()
+        compose.onNodeWithText("177 kcal").assertIsDisplayed()
+        compose.onNodeWithText("Teljes napi energia").assertIsDisplayed()
+        compose.onNodeWithText("2180 kcal").assertIsDisplayed()
         compose.onNodeWithText(origin, substring = true).assertDoesNotExist()
         compose.onNodeWithTag("health_today_tile_close").performClick()
         compose.onNodeWithTag("health_today_steps").performClick()

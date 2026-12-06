@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Looper
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
@@ -76,7 +77,10 @@ class LegacyRestoreEvidenceRegressionTest {
         compose.onNodeWithTag("progress_photo_next").performClick()
         compose.onNodeWithTag("progress_photo_count").assertTextEquals("3 / 3")
         compose.onNodeWithTag("progress_photo_next").assertIsNotEnabled()
-        compose.onNodeWithTag("progress_photo_pager").performTouchInput { swipeRight() }
+        compose.onNodeWithTag("progress_photo_pager").performTouchInput {
+            val y = height * 0.4f
+            swipe(start = Offset(width * 0.20f, y), end = Offset(width * 0.82f, y))
+        }
         compose.onNodeWithTag("progress_photo_count").assertTextEquals("2 / 3")
         compose.onNodeWithTag("progress_photo_previous").performClick()
         compose.onNodeWithTag("progress_photo_count").assertTextEquals("1 / 3")
