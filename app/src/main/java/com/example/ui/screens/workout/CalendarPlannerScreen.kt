@@ -1041,42 +1041,9 @@ fun CalendarPlannerScreen(
                         color = palette.textPrimary
                     )
 
-                    val previewItems = remember(state.calendarEvents, state.programs, state.calendarYearMonth,
-                        state.selectedCalendarDay, state.planningCadenceHu, state.planningTime, state.planningWeeksCount,
-                        state.planningDurationMin, state.language, selectedProgObj?.id, selectedFirstDay, selectedNewStartDate) {
-                        selectedProgObj?.let { program ->
-                            com.example.model.StudioCalendarPlanning.preview(state, selectedNewStartDate, selectedFirstDay, program.id)
-                                .take(3)
-                        }.orEmpty()
-                    }
-                    val dateFormat = remember(state.language) {
-                        java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)
-                            .withLocale(java.util.Locale.forLanguageTag(state.language.code))
-                    }
-                    if (previewItems.isNotEmpty()) Text(
-                        trW(state.language, "Az első tervezett edzések", "First planned workouts",
-                            "Erste geplante Trainings", "Primele antrenamente planificate"),
-                        style = MaterialTheme.typography.labelLarge, color = palette.textSecondary
+                    CalendarReplanPreview(
+                        state, selectedNewStartDate, selectedFirstDay, selectedProgObj?.id
                     )
-                    previewItems.forEach { event ->
-                        Column(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                                .testTag("calendar_replan_preview_${event.dateIso}"),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = event.titleHu.substringAfterLast(" • "),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = palette.textPrimary
-                            )
-                            Text(
-                                text = "${java.time.LocalDate.parse(event.dateIso).format(dateFormat)} · ${event.timeLabel}",
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                color = palette.primary
-                            )
-                            HorizontalDivider(color = palette.cardBorder)
-                        }
-                    }
 
                     Spacer(modifier = Modifier.height(6.dp))
                     TrainPilotGlassPrimaryButton(
