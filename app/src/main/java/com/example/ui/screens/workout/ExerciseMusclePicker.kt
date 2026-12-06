@@ -41,6 +41,8 @@ import com.example.model.AppLanguage
 import com.example.model.ExerciseEquipmentFilter
 import com.example.model.ExerciseMuscleRegion
 import com.example.ui.components.TrainPilotAlertDialog
+import com.example.ui.components.FullAnatomyAspectRatio
+import com.example.ui.components.OriginalAnatomyHeightFraction
 import com.example.ui.components.muscleMaskTint
 import com.example.ui.components.TrainPilotDropdownMenu
 import com.example.ui.components.trainPilotMenuSelection
@@ -50,9 +52,6 @@ import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.selectionColors
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 import com.repforge.app.R
-
-private const val anatomyAspect = 1536f / 1440f
-private const val anatomyOriginalHeight = 1024f / 1440f
 
 @Composable
 internal fun ExerciseEquipmentPicker(
@@ -118,11 +117,11 @@ internal fun ExerciseMusclePicker(
                 val chipWidth = with(density) {
                     ((maxWidth.roundToPx() - gap.roundToPx() * (columns - 1)) / columns).toDp()
                 }
-                val previewHeight = minOf(176.dp, maxHeight * .36f, maxWidth / anatomyAspect)
+                val previewHeight = minOf(176.dp, maxHeight * .36f, maxWidth / FullAnatomyAspectRatio)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     MuscleSelectionPreview(language, selected,
                         Modifier.align(Alignment.CenterHorizontally)
-                            .height(previewHeight).aspectRatio(anatomyAspect, matchHeightConstraintsFirst = true))
+                            .height(previewHeight).aspectRatio(FullAnatomyAspectRatio, matchHeightConstraintsFirst = true))
                     FlowRow(
                         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(gap),
@@ -166,7 +165,7 @@ private fun MuscleSelectionPreview(language: AppLanguage, selected: ExerciseMusc
             val highlight = if (selected.grayscaleMask) remember(palette.primary) { muscleMaskTint(palette.primary) }
                 else tint
             Image(painterResource(selected.layer), selected.label(language),
-                modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().fillMaxHeight(anatomyOriginalHeight),
+                modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().fillMaxHeight(OriginalAnatomyHeightFraction),
                 contentScale = ContentScale.FillBounds, colorFilter = highlight)
             if (selected == ExerciseMuscleRegion.LEGS) {
                 Image(painterResource(R.drawable.exercise_region_calves), contentDescription = null,

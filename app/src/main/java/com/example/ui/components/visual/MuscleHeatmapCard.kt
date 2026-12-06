@@ -327,7 +327,7 @@ fun AnatomicalMuscleHeatmapCard(
                     contentAlignment = Alignment.Center
                 ) {
                     val nativeLoads = remember(muscleLoads, lang, selectedMuscleId) {
-                        muscleLoads.groupBy { com.repforge.app.ui.progress.NativeProgressQuery.muscleGroup(it.id) }
+                        muscleLoads.groupBy { anatomyMuscleKey(it.id) }
                             .map { (region, items) ->
                                 val shown = items.firstOrNull { it.id == selectedMuscleId } ?: items.maxBy { it.ratio }
                                 com.repforge.app.ui.progress.MuscleLoadUiModel(region, shown.localizedName(lang),
@@ -338,7 +338,7 @@ fun AnatomicalMuscleHeatmapCard(
                         loads = nativeLoads,
                         language = lang.code.lowercase(),
                         modifier = Modifier.fillMaxSize(),
-                        highlight = com.repforge.app.ui.progress.NativeProgressQuery.muscleGroup(selectedMuscleId),
+                        highlight = anatomyMuscleKey(selectedMuscleId),
                         loadColor = ::studioMuscleLoadColor
                     )
                 }
@@ -574,6 +574,10 @@ fun AnatomicalMuscleHeatmapCard(
     }
 
 }
+
+private fun anatomyMuscleKey(id: String): String =
+    if (id.equals("calves", ignoreCase = true)) "calves"
+    else com.repforge.app.ui.progress.NativeProgressQuery.muscleGroup(id)
 
 internal fun studioMuscleLoadColor(ratio: Float): Color = when {
     ratio >= 0.7f -> Color(0xFFE25555)

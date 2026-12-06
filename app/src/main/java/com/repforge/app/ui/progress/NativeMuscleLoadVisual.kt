@@ -1,7 +1,5 @@
 package com.repforge.app.ui.progress
 
-import com.example.ui.components.muscleMaskTint
-
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -22,12 +20,16 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.example.ui.components.FullAnatomyAspectRatio
+import com.example.ui.components.OriginalAnatomyHeightFraction
+import com.example.ui.components.muscleMaskTint
 import com.repforge.app.R
 import com.repforge.app.ui.components.TrainPilotSectionSurface
 import com.repforge.app.ui.text.nativeResources
@@ -44,7 +46,7 @@ internal fun muscleLoadColor(ratio: Float, colors: TrainPilotExtendedColors): Co
 }
 
 private val anatomyResources = mapOf(
-    "base" to R.drawable.progress_anatomy_main,
+    "base" to R.drawable.exercise_anatomy_full,
     "arms" to R.drawable.progress_muscle_arms_main,
     "back" to R.drawable.progress_muscle_back_main,
     "chest" to R.drawable.progress_muscle_chest_main,
@@ -87,8 +89,9 @@ private fun AnatomyPaint(loads: List<MuscleLoadUiModel>, language: String, modif
     val context = LocalContext.current
     val colors = LocalTrainPilotColors.current
     val strings = remember(context, language) { nativeResources(context, language) }
-    BoxWithConstraints(modifier.aspectRatio(1.5f)) {
-        val target = with(LocalDensity.current) { maxWidth.roundToPx() }.coerceIn(1, 768)
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+        val imageWidth = minOf(maxWidth, maxHeight * FullAnatomyAspectRatio)
+        val target = with(LocalDensity.current) { imageWidth.roundToPx() }.coerceIn(1, 768)
         val images by produceState<Map<String, ImageBitmap>?>(null, context.resources, target) {
             value = withContext(Dispatchers.IO) {
                 anatomyResources.mapValues { (_, resource) ->
@@ -101,20 +104,33 @@ private fun AnatomyPaint(loads: List<MuscleLoadUiModel>, language: String, modif
                 }.mapNotNull { (key, bitmap) -> bitmap?.let { key to it } }.toMap()
             }
         }
-        val base = images?.get("base")
-        if (base == null) Text(strings.getString(if (images == null) R.string.native_visual_anatomy_loading else R.string.native_progress_error),
-            Modifier.align(Alignment.Center).testTag("progress_anatomy_loading"),
-            color = colors.muted, style = MaterialTheme.typography.bodySmall)
-        else {
-            val gray = remember { ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) }
-            Image(base, null, Modifier.fillMaxSize().testTag("progress_anatomy_loaded"),
-                contentScale = ContentScale.Fit, colorFilter = gray)
-            for (load in loads) if (load.setsCount > 0 && load.loadPercentage.isFinite()) {
-                images?.get(load.muscleKey)?.let { bitmap ->
-                    Image(bitmap, null, Modifier.fillMaxSize().testTag("progress_anatomy_layer_${load.muscleKey}"), contentScale = ContentScale.Fit,
-                        alpha = if (highlight != null && highlight != "all" && highlight != load.muscleKey) 0.55f else 1f,
-                        colorFilter = muscleMaskTint(loadColor?.invoke(load.loadPercentage)
-                            ?: muscleLoadColor(load.loadPercentage, colors)))
+        Box(Modifier.aspectRatio(FullAnatomyAspectRatio)) {
+            val base = images?.get("base")
+            if (base == null) {
+                Text(strings.getString(if (images == null) R.string.native_visual_anatomy_loading else R.string.native_progress_error),
+                    Modifier.align(Alignment.Center).testTag("progress_anatomy_loading"),
+                    color = colors.muted, style = MaterialTheme.typography.bodySmall)
+            } else {
+                val gray = remember { ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }) }
+                Image(base, null, Modifier.matchParentSize().testTag("progress_anatomy_loaded"),
+                    contentScale = ContentScale.FillBounds, colorFilter = gray)
+                for (load in loads) if (load.setsCount > 0 && load.loadPercentage.isFinite()) {
+                    val alpha = if (highlight == null || highlight == "all" || highlight == load.muscleKey) 1f else 0.55f
+                    val color = loadColor?.invoke(load.loadPercentage) ?: muscleLoadColor(load.loadPercentage, colors)
+                    val layerTag = "progress_anatomy_layer_${load.muscleKey}"
+                    if (load.muscleKey == "calves") {
+                        Image(painterResource(R.drawable.exercise_region_calves), null,
+                            Modifier.matchParentSize().testTag(layerTag), contentScale = ContentScale.FillBounds,
+                            alpha = alpha, colorFilter = remember(color) { ColorFilter.tint(color.copy(alpha = 0.75f)) })
+                    } else {
+                        images?.get(load.muscleKey)?.let { bitmap ->
+                            // The old masks occupy the top 1024 rows of the 1440-row atlas.
+                            Image(bitmap, null, Modifier.align(Alignment.TopCenter).fillMaxWidth()
+                                .fillMaxHeight(OriginalAnatomyHeightFraction).testTag(layerTag),
+                                contentScale = ContentScale.FillBounds, alpha = alpha,
+                                colorFilter = remember(color) { muscleMaskTint(color) })
+                        }
+                    }
                 }
             }
         }
