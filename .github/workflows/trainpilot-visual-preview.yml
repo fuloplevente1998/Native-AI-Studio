@@ -65,39 +65,30 @@ jobs:
           gradle-version: '9.9.3'
           cache-read-only: false
 
-      - name: Prepare preview output and ephemeral debug key
+      - name: Fetch verified Android JVM runtime
+        run: python3 scripts/prefetch_robolectric_sdk.py
+
+      - name: Run anatomy regressions
         shell: bash
         run: |
-          mkdir -p visual-preview
-          git rev-parse HEAD > visual-preview/source-sha.txt
-          if [[ ! -f debug.keystore ]]; then
-            keytool -genkeypair -keystore debug.keystore -storetype JKS -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          fi
-
-      - name: Compile debug APK and instrumentation APK
-        run: gradle :app:assembleDebug :app:assembleDebugAndroidTest -PtrainpilotExerciseVideoPreviewApk="$EXERCISE_VIDEO_TEST_APK" --stacktrace
-
-      - name: Boot emulator and capture real Android screenshots
-        run: bash scripts/run_visual_preview.sh
-
-      - name: Verify the exercise video test APK
-        if: inputs.exercise_video_test_apk
-        run: bash scripts/stage_exercise_video_test_apk.sh
-
-      - name: Upload exercise video test APK
-        if: inputs.exercise_video_test_apk
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: trainpilot-exercise-video-test-${{ github.sha }}
-          path: exercise-video-test-apk/
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Upload visual evidence (including diagnostics on failure)
-        if: always()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: trainpilot-visual-preview-${{ github.run_id }}-${{ github.run_attempt }}
-          path: visual-preview/
-          if-no-files-found: warn
-          retention-days: 7
+          set +e
+          gradle --no-daemon :app:testDebugUnitTest --tests com.example.StudioProgressUiRegressionTest --tests com.example.UiUx219RegressionTest 2>&1 | tee "$RUNNER_TEMP/anatomy-test.log"
+          gradle_status=${PIPESTATUS[0]}
+          python3 - <<'REPORT'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          files = sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          for file in files:
+              root = ElementTree.parse(file).getroot()
+              for case in root.findall('testcase'):
+                  failure = case.find('failure')
+                  if failure is None:
+                      continue
+                  message = failure.get('message', '')
+                  frames = [line.strip() for line in (failure.text or '').splitlines() if 'RegressionTest.kt:' in line]
+                  message = ' '.join((message + ' ' + ' '.join(frames[:2])).split())[:1200]
+                  print(f'::error title={case.get("name")}::{message}')
+          if not files:
+              print('::error::No JUnit XML was produced. Check Gradle compilation.')
+          REPORT
+          exit "$gradle_status"
