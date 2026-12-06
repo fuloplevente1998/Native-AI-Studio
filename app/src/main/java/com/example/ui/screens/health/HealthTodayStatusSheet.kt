@@ -102,14 +102,13 @@ internal fun StudioTodayStatusDetailSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
-                // Asynchronous charts and expandable pulse details need a stable scroll viewport.
-                .then(if (activeKey in setOf("steps", "sleep", "calories", "pulse"))
-                    Modifier.height(maxDetailHeight) else Modifier.heightIn(max = maxDetailHeight))
+                .then(if (activeKey == "pulse") Modifier.height(maxDetailHeight)
+                    else Modifier.heightIn(max = maxDetailHeight))
                 .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
                 .testTag("health_today_tile_expanded_card")
         ) {
             Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()).padding(12.dp),
+                modifier = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 val openHealthJournal: () -> Unit = {
@@ -239,13 +238,13 @@ internal fun StudioTodayStatusDetailSheet(
                         } else if (uiState.sleepHasStages) {
                             uiState.sleepStagesSummaryHu
                         } else {
-                            tr(uiState.language, "Alvásfázisok: a szolgáltató nem adott át fázisbontást (csak teljes időtartam: ${uiState.sleepDurationLabel}). Nem generálunk fiktív fázisokat.",
-                                "Sleep stages: the provider did not supply stage breakdown (total duration only: ${uiState.sleepDurationLabel}). Fabricated stages are not generated.",
-                                "Schlafphasen: der Dienst hat keine Phasenaufteilung geliefert (nur Gesamtdauer: ${uiState.sleepDurationLabel}). Keine fiktiven Phasen.",
-                                "Faze somn: furnizorul nu a transmis detalii de fază (doar durata totală: ${uiState.sleepDurationLabel}).")
+                            tr(uiState.language, "A szolgáltató az alvás hosszát adta át. A fázisokhoz nincs adat.",
+                                "The provider supplied the duration only. Sleep stage data is unavailable.",
+                                "Der Dienst hat nur die Schlafdauer geliefert. Schlafphasendaten fehlen.",
+                                "Furnizorul a transmis doar durata somnului. Fazele somnului nu sunt disponibile.")
                         }
                         listOf(
-                            tr(uiState.language, "Alvás részletek • ${uiState.sleepDurationLabel} (${uiState.sleepHoursDecimal})", "Sleep Details • ${uiState.sleepDurationLabel} (${uiState.sleepHoursDecimal})", "Schlaf Details • ${uiState.sleepDurationLabel} (${uiState.sleepHoursDecimal})", "Detalii somn • ${uiState.sleepDurationLabel} (${uiState.sleepHoursDecimal})"),
+                            tr(uiState.language, "Alvás részletek • ${uiState.sleepDurationLabel}", "Sleep Details • ${uiState.sleepDurationLabel}", "Schlaf Details • ${uiState.sleepDurationLabel}", "Detalii somn • ${uiState.sleepDurationLabel}"),
                             stageInfo,
                             tr(uiState.language, "Teljes egészségnapló", "Full health journal", "Gesamtes Gesundheitstagebuch", "Jurnalul de sănătate complet")
                         ) to openHealthJournal
@@ -253,16 +252,16 @@ internal fun StudioTodayStatusDetailSheet(
                 }
 
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("health_today_tile_detail_header"),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.Top
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = titleStr[0],
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = palette.primary,
-                        modifier = Modifier.weight(1f).padding(top = 12.dp)
+                        modifier = Modifier.weight(1f)
                     )
                     if (palette.isLiquidGlass) {
                         com.example.ui.components.TrainPilotRedCloseButton(onClick = onDismiss, testTag = "health_today_tile_close")
@@ -273,266 +272,296 @@ internal fun StudioTodayStatusDetailSheet(
                         Icon(Icons.Default.Close, contentDescription = strings.closeAction, tint = palette.danger)
                     }
                 }
-                if (activeKey == "recovery") CompactRecoveryReadiness(uiState)
-                if (activeKey != "pulse" && activeKey != "recovery") Text(
-                    text = titleStr[1],
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textPrimary
-                )
-                if (activeKey == "pulse") {
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = palette.glassTile(palette.background.copy(alpha = 0.55f)),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .trainPilotAnimatedExpansion()
-                            .trainPilotBorder(
-                                width = 1.dp,
-                                color = if (uiState.expandedHealthPulseTrend) palette.primary.copy(alpha = 0.55f) else palette.cardBorder,
-                                shape = RoundedCornerShape(20.dp)
+                Column(
+                    Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (activeKey == "recovery") CompactRecoveryReadiness(uiState)
+                    if (activeKey == "calories" && currentDaily && uiState.dailyHealthAvailableFields.any {
+                            it == "activeCalories" || it == "totalCalories"
+                        }) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            EnergyDetailValue(
+                                tr(uiState.language, "Aktív energia", "Active energy", "Aktive Energie", "Energie activă"),
+                                activeEnergy, Modifier.weight(1f)
                             )
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .healthDetailsToggle(uiState.expandedHealthPulseTrend, uiState.language, RoundedCornerShape(14.dp)) {
-                                        onTogglePulseTrend()
-                                    }
-                                    .testTag("health_pulse_trend_header"),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Surface(
-                                    shape = CircleShape,
-                                    color = palette.glassStateTile(Color(0xFFEF4444), Color(0xFFEF4444).copy(alpha = 0.16f)),
-                                    modifier = Modifier.size(40.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            imageVector = Icons.Default.Favorite,
-                                            contentDescription = null,
-                                            tint = Color(0xFFEF4444),
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                }
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = tr(uiState.language, "24 órás pulzustrend", "24h Heart Rate Trend", "24-Stunden-Pulstrend", "Tendință puls 24h"),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = palette.textPrimary
-                                    )
-                                    val restLbl = if (uiState.restingHrBpm > 0) "${uiState.restingHrBpm} bpm" else "—"
-                                    val peakLbl = if (uiState.maxHrBpm > 0) "${uiState.maxHrBpm} bpm" else "—"
-                                    Text(
-                                        text = tr(uiState.language, "Nyugalmi: $restLbl • Csúcs: $peakLbl", "Resting: $restLbl • Peak: $peakLbl", "Ruhe: $restLbl • Spitze: $peakLbl", "Repaus: $restLbl • Vârf: $peakLbl"),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.textSecondary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                Icon(
-                                    imageVector = if (uiState.expandedHealthPulseTrend) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                                    contentDescription = null,
-                                    tint = palette.primary
+                            EnergyDetailValue(
+                                tr(uiState.language, "Teljes napi energia", "Total daily energy", "Tagesgesamtenergie", "Energie zilnică totală"),
+                                totalEnergy, Modifier.weight(1f)
+                            )
+                        }
+                    } else if (activeKey != "pulse" && activeKey != "recovery") Text(
+                        text = titleStr[1],
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textPrimary
+                    )
+                    if (activeKey == "pulse") {
+                        Surface(
+                            shape = RoundedCornerShape(20.dp),
+                            color = palette.glassTile(palette.background.copy(alpha = 0.55f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .trainPilotAnimatedExpansion()
+                                .trainPilotBorder(
+                                    width = 1.dp,
+                                    color = if (uiState.expandedHealthPulseTrend) palette.primary.copy(alpha = 0.55f) else palette.cardBorder,
+                                    shape = RoundedCornerShape(20.dp)
                                 )
-                            }
-
-                            Spacer(modifier = Modifier.height(10.dp))
-
-                            var selectedPulse by remember(uiState.dailyPulseHistory) {
-                                androidx.compose.runtime.mutableIntStateOf(uiState.dailyPulseHistory.lastIndex)
-                            }
-                            // Full-width dark sparkline box with red wave curve (Screenshot 9)
-                            Surface(
-                                shape = RoundedCornerShape(14.dp),
-                                color = palette.glassTile(palette.surfaceCard.copy(alpha = 0.7f)),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(54.dp)
-                                    .trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
-                                    .trainPilotClickable(RoundedCornerShape(14.dp)) { onTogglePulseTrend() }
-                            ) {
-                                if (uiState.dailyPulseHistory.size < 2) {
-                                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text(
-                                            if (uiState.dailyPulseHistory.isEmpty()) {
-                                                tr(uiState.language, "Nincs lekért pulzus-idősor", "No heart rate time series fetched", "Keine Puls-Zeitreihe geladen", "Fără serie temporală de puls")
-                                            } else {
-                                                tr(uiState.language, "Egy időbélyeges pulzusmérés érhető el", "One timestamped heart rate reading available", "Eine Pulsmessung mit Zeitstempel verfügbar", "O măsurătoare de puls disponibilă")
-                                            },
-                                            color = palette.textSecondary, style = MaterialTheme.typography.bodySmall
-                                        )
-                                    }
-                                } else {
-                                    val readings = uiState.dailyPulseHistory
-                                    // 2785: tap → nearest reading highlighted; time + bpm in the info line below.
-                                    val fractions = remember(readings) { pulseTimeFractions(readings) }
-                                    val pulseLine = Color(0xFFEF4444)
-                                    val pulseDotCenter = palette.surfaceCard
-                                    val selectedLabel = readings.getOrNull(selectedPulse)?.let {
-                                        "${pulseClockLabel(it.timeIso)} · ${it.bpm} bpm"
-                                    }
-                                    Canvas(Modifier.fillMaxSize().padding(horizontal = 9.dp, vertical = 7.dp)
-                                        .testTag("health_pulse_real_trend")
-                                        .trainPilotChartTap(fractions, { x, w -> com.example.ui.components.chartNearestByFraction(x, w, fractions) },
-                                            selectedLabel = selectedLabel) { selectedPulse = it }) {
-                                        val first = java.time.Instant.parse(readings.first().timeIso).toEpochMilli()
-                                        val last = java.time.Instant.parse(readings.last().timeIso).toEpochMilli()
-                                        val delta = (last - first).coerceAtLeast(1L).toFloat()
-                                        val lowest = readings.minOf { it.bpm }.toFloat()
-                                        val spread = (readings.maxOf { it.bpm } - readings.minOf { it.bpm })
-                                            .toFloat().coerceAtLeast(1f)
-                                        val line = Path()
-                                        var prev: Offset? = null
-                                        readings.forEach { sample ->
-                                            val time = java.time.Instant.parse(sample.timeIso).toEpochMilli()
-                                            val x = ((time - first) / delta).coerceIn(0f, 1f) * size.width
-                                            val y = size.height - (sample.bpm - lowest) / spread * size.height
-                                            // 2784: curved 24 h line.
-                                            val p = prev
-                                            if (p == null) line.moveTo(x, y) else { val mx = (p.x + x) / 2f; line.cubicTo(mx, p.y, mx, y, x, y) }
-                                            prev = Offset(x, y)
-                                        }
-                                        drawPath(line, color = pulseLine,
-                                            style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
-                                        readings.getOrNull(selectedPulse)?.let { sample ->
-                                            val x = (fractions.getOrElse(selectedPulse) { 1f }) * size.width
-                                            val y = size.height - (sample.bpm - lowest) / spread * size.height
-                                            drawLine(palette.primary.copy(alpha = 0.55f), Offset(x, 0f), Offset(x, size.height), strokeWidth = 1.5.dp.toPx())
-                                            drawCircle(palette.primary, radius = 5.dp.toPx(), center = Offset(x, y))
-                                            drawCircle(pulseDotCenter, radius = 2.dp.toPx(), center = Offset(x, y))
-                                        }
-                                    }
-                                }
-                            }
-                            uiState.dailyPulseHistory.getOrNull(selectedPulse)?.takeIf { uiState.dailyPulseHistory.size >= 2 }?.let { sample ->
-                                Spacer(modifier = Modifier.height(4.dp))
-                                com.example.ui.components.TrainPilotChartInfoLine("${pulseClockLabel(sample.timeIso)} · ${sample.bpm} bpm",
-                                    Modifier.testTag("health_pulse_chart_info"))
-                            }
-
-                            if (uiState.expandedHealthPulseTrend) {
-                                Spacer(modifier = Modifier.height(12.dp))
-                                HorizontalDivider(color = palette.cardBorder)
-                                Spacer(modifier = Modifier.height(12.dp))
-
-                                Surface(
-                                    shape = RoundedCornerShape(16.dp),
-                                    color = palette.glassTile(palette.surfaceCard),
-                                    modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(16.dp))
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Row(
+                                    modifier = Modifier
                                         .fillMaxWidth()
-                                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+                                        .heightIn(min = 48.dp)
+                                        .healthDetailsToggle(uiState.expandedHealthPulseTrend, uiState.language, RoundedCornerShape(14.dp)) {
+                                            onTogglePulseTrend()
+                                        }
+                                        .testTag("health_pulse_trend_header"),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
-                                    Column(
-                                        modifier = Modifier.padding(14.dp),
-                                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = palette.glassStateTile(Color(0xFFEF4444), Color(0xFFEF4444).copy(alpha = 0.16f)),
+                                        modifier = Modifier.size(40.dp)
                                     ) {
+                                        Box(contentAlignment = Alignment.Center) {
+                                            Icon(
+                                                imageVector = Icons.Default.Favorite,
+                                                contentDescription = null,
+                                                tint = Color(0xFFEF4444),
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                        }
+                                    }
+                                    Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = tr(uiState.language, "Mai pulzus", "Today's Heart Rate", "Heutiger Puls", "Pulsul de azi"),
+                                            text = tr(uiState.language, "24 órás pulzustrend", "24h Heart Rate Trend", "24-Stunden-Pulstrend", "Tendință puls 24h"),
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = palette.textPrimary
                                         )
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            PulseInnerBox(
-                                                label = tr(uiState.language, "Átlagpulzus", "Avg HR", "Ø Puls", "Puls mediu"),
-                                                value = if (uiState.currentHrBpm > 0) "${uiState.currentHrBpm} bpm" else "—",
-                                                modifier = Modifier.weight(1f)
-                                            )
-                                            PulseInnerBox(
-                                                label = strings.restingHrTitle,
-                                                value = if (uiState.restingHrBpm > 0) "${uiState.restingHrBpm} bpm" else "—",
-                                                modifier = Modifier.weight(1f)
-                                            )
-                                        }
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            PulseInnerBox(
-                                                label = tr(uiState.language, "Max. pulzus", "Max HR", "Max. Puls", "Puls max."),
-                                                value = if (uiState.maxHrBpm > 0) "${uiState.maxHrBpm} bpm" else "—",
-                                                modifier = Modifier.weight(1f)
-                                            )
-                                            PulseInnerBox(
-                                                label = tr(uiState.language, "Min. pulzus", "Min HR", "Min. Puls", "Puls min."),
-                                                value = if (uiState.minHrBpm > 0) "${uiState.minHrBpm} bpm" else "—",
-                                                modifier = Modifier.weight(1f)
-                                            )
-                                        }
+                                        val restLbl = if (uiState.restingHrBpm > 0) "${uiState.restingHrBpm} bpm" else "—"
+                                        val peakLbl = if (uiState.maxHrBpm > 0) "${uiState.maxHrBpm} bpm" else "—"
+                                        Text(
+                                            text = tr(uiState.language, "Nyugalmi: $restLbl • Csúcs: $peakLbl", "Resting: $restLbl • Peak: $peakLbl", "Ruhe: $restLbl • Spitze: $peakLbl", "Repaus: $restLbl • Vârf: $peakLbl"),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = palette.textSecondary,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
                                     }
-                                }
-
-                                Spacer(modifier = Modifier.height(10.dp))
-
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .trainPilotClickable(RoundedCornerShape(12.dp)) { onDismiss(); onNavigateToSubScreen(SubScreen.COACH_DETAIL) }
-                                        .padding(vertical = 4.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(
-                                        text = tr(uiState.language, "Regenerációs előzmények", "Recovery History", "Erholungsverlauf", "Istoric recuperare"),
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = palette.textPrimary
-                                    )
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                        imageVector = if (uiState.expandedHealthPulseTrend) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                                         contentDescription = null,
                                         tint = palette.primary
                                     )
                                 }
+
+                                Spacer(modifier = Modifier.height(10.dp))
+
+                                var selectedPulse by remember(uiState.dailyPulseHistory) {
+                                    androidx.compose.runtime.mutableIntStateOf(uiState.dailyPulseHistory.lastIndex)
+                                }
+                                // Full-width dark sparkline box with red wave curve (Screenshot 9)
+                                Surface(
+                                    shape = RoundedCornerShape(14.dp),
+                                    color = palette.glassTile(palette.surfaceCard.copy(alpha = 0.7f)),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(54.dp)
+                                        .trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
+                                        .trainPilotClickable(RoundedCornerShape(14.dp)) { onTogglePulseTrend() }
+                                ) {
+                                    if (uiState.dailyPulseHistory.size < 2) {
+                                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                            Text(
+                                                if (uiState.dailyPulseHistory.isEmpty()) {
+                                                    tr(uiState.language, "Nincs lekért pulzus-idősor", "No heart rate time series fetched", "Keine Puls-Zeitreihe geladen", "Fără serie temporală de puls")
+                                                } else {
+                                                    tr(uiState.language, "Egy időbélyeges pulzusmérés érhető el", "One timestamped heart rate reading available", "Eine Pulsmessung mit Zeitstempel verfügbar", "O măsurătoare de puls disponibilă")
+                                                },
+                                                color = palette.textSecondary, style = MaterialTheme.typography.bodySmall
+                                            )
+                                        }
+                                    } else {
+                                        val readings = uiState.dailyPulseHistory
+                                        // 2785: tap → nearest reading highlighted; time + bpm in the info line below.
+                                        val fractions = remember(readings) { pulseTimeFractions(readings) }
+                                        val pulseLine = Color(0xFFEF4444)
+                                        val pulseDotCenter = palette.surfaceCard
+                                        val selectedLabel = readings.getOrNull(selectedPulse)?.let {
+                                            "${pulseClockLabel(it.timeIso)} · ${it.bpm} bpm"
+                                        }
+                                        Canvas(Modifier.fillMaxSize().padding(horizontal = 9.dp, vertical = 7.dp)
+                                            .testTag("health_pulse_real_trend")
+                                            .trainPilotChartTap(fractions, { x, w -> com.example.ui.components.chartNearestByFraction(x, w, fractions) },
+                                                selectedLabel = selectedLabel) { selectedPulse = it }) {
+                                            val first = java.time.Instant.parse(readings.first().timeIso).toEpochMilli()
+                                            val last = java.time.Instant.parse(readings.last().timeIso).toEpochMilli()
+                                            val delta = (last - first).coerceAtLeast(1L).toFloat()
+                                            val lowest = readings.minOf { it.bpm }.toFloat()
+                                            val spread = (readings.maxOf { it.bpm } - readings.minOf { it.bpm })
+                                                .toFloat().coerceAtLeast(1f)
+                                            val line = Path()
+                                            var prev: Offset? = null
+                                            readings.forEach { sample ->
+                                                val time = java.time.Instant.parse(sample.timeIso).toEpochMilli()
+                                                val x = ((time - first) / delta).coerceIn(0f, 1f) * size.width
+                                                val y = size.height - (sample.bpm - lowest) / spread * size.height
+                                                // 2784: curved 24 h line.
+                                                val p = prev
+                                                if (p == null) line.moveTo(x, y) else { val mx = (p.x + x) / 2f; line.cubicTo(mx, p.y, mx, y, x, y) }
+                                                prev = Offset(x, y)
+                                            }
+                                            drawPath(line, color = pulseLine,
+                                                style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
+                                            readings.getOrNull(selectedPulse)?.let { sample ->
+                                                val x = (fractions.getOrElse(selectedPulse) { 1f }) * size.width
+                                                val y = size.height - (sample.bpm - lowest) / spread * size.height
+                                                drawLine(palette.primary.copy(alpha = 0.55f), Offset(x, 0f), Offset(x, size.height), strokeWidth = 1.5.dp.toPx())
+                                                drawCircle(palette.primary, radius = 5.dp.toPx(), center = Offset(x, y))
+                                                drawCircle(pulseDotCenter, radius = 2.dp.toPx(), center = Offset(x, y))
+                                            }
+                                        }
+                                    }
+                                }
+                                uiState.dailyPulseHistory.getOrNull(selectedPulse)?.takeIf { uiState.dailyPulseHistory.size >= 2 }?.let { sample ->
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    com.example.ui.components.TrainPilotChartInfoLine("${pulseClockLabel(sample.timeIso)} · ${sample.bpm} bpm",
+                                        Modifier.testTag("health_pulse_chart_info"))
+                                }
+
+                                if (uiState.expandedHealthPulseTrend) {
+                                    Spacer(modifier = Modifier.height(12.dp))
+                                    HorizontalDivider(color = palette.cardBorder)
+                                    Spacer(modifier = Modifier.height(12.dp))
+
+                                    Surface(
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = palette.glassTile(palette.surfaceCard),
+                                        modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(16.dp))
+                                            .fillMaxWidth()
+                                            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(14.dp),
+                                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                                        ) {
+                                            Text(
+                                                text = tr(uiState.language, "Mai pulzus", "Today's Heart Rate", "Heutiger Puls", "Pulsul de azi"),
+                                                style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.Bold,
+                                                color = palette.textPrimary
+                                            )
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                PulseInnerBox(
+                                                    label = tr(uiState.language, "Átlagpulzus", "Avg HR", "Ø Puls", "Puls mediu"),
+                                                    value = if (uiState.currentHrBpm > 0) "${uiState.currentHrBpm} bpm" else "—",
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                                PulseInnerBox(
+                                                    label = strings.restingHrTitle,
+                                                    value = if (uiState.restingHrBpm > 0) "${uiState.restingHrBpm} bpm" else "—",
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                            }
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                PulseInnerBox(
+                                                    label = tr(uiState.language, "Max. pulzus", "Max HR", "Max. Puls", "Puls max."),
+                                                    value = if (uiState.maxHrBpm > 0) "${uiState.maxHrBpm} bpm" else "—",
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                                PulseInnerBox(
+                                                    label = tr(uiState.language, "Min. pulzus", "Min HR", "Min. Puls", "Puls min."),
+                                                    value = if (uiState.minHrBpm > 0) "${uiState.minHrBpm} bpm" else "—",
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                            }
+                                        }
+                                    }
+
+                                    Spacer(modifier = Modifier.height(10.dp))
+
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .trainPilotClickable(RoundedCornerShape(12.dp)) { onDismiss(); onNavigateToSubScreen(SubScreen.COACH_DETAIL) }
+                                            .padding(vertical = 4.dp),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = tr(uiState.language, "Regenerációs előzmények", "Recovery History", "Erholungsverlauf", "Istoric recuperare"),
+                                            style = MaterialTheme.typography.titleSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = palette.textPrimary
+                                        )
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                            contentDescription = null,
+                                            tint = palette.primary
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
-                }
-                // 2788: the sheet is about TODAY; the 7-day steps/workout history lives only in Weekly goals.
-                TodayTileSheetExtras(activeKey, uiState, today, onOpenWeekly = {
-                    onDismiss()
-                    onOpenWeekly()
-                })
-                if (activeKey != "pulse") Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.16f)),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
-                        .trainPilotClickable(RoundedCornerShape(10.dp)) { onDismiss(); onActionClick() }
-                        .testTag("health_expanded_action_button")
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                    // 2788: the sheet is about TODAY; the 7-day steps/workout history lives only in Weekly goals.
+                    TodayTileSheetExtras(activeKey, uiState, today, onOpenWeekly = {
+                        onDismiss()
+                        onOpenWeekly()
+                    })
+                    if (activeKey != "pulse") Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.16f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
+                            .trainPilotClickable(RoundedCornerShape(10.dp)) { onDismiss(); onActionClick() }
+                            .testTag("health_expanded_action_button")
                     ) {
-                        Text(
-                            text = titleStr[2],
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = palette.primary,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                            contentDescription = null,
-                            tint = palette.primary,
-                            modifier = Modifier.size(16.dp)
-                        )
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = titleStr[2],
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = palette.primary,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = palette.primary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
                     }
                 }
             }
+        }
+    }
+}
+
+
+@Composable
+private fun EnergyDetailValue(label: String, value: String, modifier: Modifier) {
+    val palette = LocalTrainPilotPalette.current
+    Surface(modifier = modifier, shape = RoundedCornerShape(12.dp), color = palette.glassTile(palette.surfaceCard)) {
+        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(label, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
+            Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
         }
     }
 }

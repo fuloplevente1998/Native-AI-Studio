@@ -70,6 +70,7 @@ internal fun HealthRecordDayDetails(day: LocalDate, provider: String, source: St
         groupHealthRecordRows(page.rows.filterNot { it.type in setOf("ActiveCaloriesBurnedRecord", "TotalCaloriesBurnedRecord") }).forEach { group -> key(group.first().channel, group.first().id) {
             HealthRecordCompactRow(group, language)
         } }
+        if (hideWhenEmpty && cursors.size == 1 && page.next == null) return
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             TextButton(onClick = { cursors = cursors.dropLast(1); cached = null; error = false }, enabled = cursors.size > 1,
                 modifier = Modifier.weight(1f).testTag("journal_records_previous_$day")) { Text(text.getString(R.string.health_records_newer)) }
