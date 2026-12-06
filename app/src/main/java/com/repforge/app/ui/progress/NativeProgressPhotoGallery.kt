@@ -16,10 +16,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,9 +26,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -42,9 +45,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -68,6 +73,7 @@ import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Canonical DB photo ID + its real owning workout, not a guessed file timestamp. */
@@ -386,11 +392,18 @@ internal fun NativeProgressPhotoGallery(
         }
     }
     }
-    val selected = state.progressPhotos.firstOrNull { it.galleryKey == state.selectedPhotoKey }
-    if (selected != null) {
+    val orderedPhotos = remember(state.progressPhotos, vertical) {
+        if (vertical) state.progressPhotos.sortedByDescending { it.workoutStartedEpochMs } else state.progressPhotos
+    }
+    val startIndex = orderedPhotos.indexOfFirst { it.galleryKey == state.selectedPhotoKey }
+    if (startIndex >= 0) {
         Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             val palette = LocalTrainPilotPalette.current
             val frameShape = RoundedCornerShape(28.dp)
+            val pager = rememberPagerState(initialPage = startIndex) { orderedPhotos.size }
+            val scope = rememberCoroutineScope()
+            val index = pager.currentPage.coerceIn(0, orderedPhotos.lastIndex)
+            val selected = orderedPhotos[index]
             Column(
                 Modifier.fillMaxSize()
                     .background(palette.photoViewerBackground(colors.bg))
@@ -420,7 +433,7 @@ internal fun NativeProgressPhotoGallery(
                         } else {
                             Text(
                                 "${strings.getString(R.string.native_progress_photo_workout)}: " +
-                                    listOf(selected.programName, selected.dayName, selected.originDevice)
+                                    listOf(selected.programName, selected.dayName)
                                         .filter { it.isNotBlank() }.joinToString(" · "),
                                 color = colors.muted
                             )
@@ -440,10 +453,54 @@ internal fun NativeProgressPhotoGallery(
                         }
                     }
                 }
-                PrivateProgressPhoto(selected.id, 1600, state.language,
-                    Modifier.fillMaxWidth().weight(1f).testTag("progress_photo_detail"), roundedDetail = true)
-                Spacer(Modifier.height(4.dp))
+                Box(Modifier.fillMaxWidth().weight(1f).testTag("progress_photo_detail")) {
+                    HorizontalPager(state = pager, modifier = Modifier.fillMaxSize().testTag("progress_photo_pager"),
+                        key = { orderedPhotos[it].galleryKey }) { page ->
+                        PrivateProgressPhoto(orderedPhotos[page].id, 1600, state.language,
+                            Modifier.fillMaxSize(), roundedDetail = true)
+                    }
+                    if (orderedPhotos.size > 1) {
+                        val previous = when (state.language) {
+                            "hu" -> "Előző fénykép"
+                            "de" -> "Vorheriges Foto"
+                            "ro" -> "Fotografia anterioară"
+                            else -> "Previous photo"
+                        }
+                        val next = when (state.language) {
+                            "hu" -> "Következő fénykép"
+                            "de" -> "Nächstes Foto"
+                            "ro" -> "Fotografia următoare"
+                            else -> "Next photo"
+                        }
+                        PhotoPageArrow(previous = true, label = previous, enabled = index > 0,
+                            modifier = Modifier.align(Alignment.CenterStart)) {
+                            scope.launch { pager.animateScrollToPage((index - 1).coerceAtLeast(0)) }
+                        }
+                        PhotoPageArrow(previous = false, label = next, enabled = index < orderedPhotos.lastIndex,
+                            modifier = Modifier.align(Alignment.CenterEnd)) {
+                            scope.launch { pager.animateScrollToPage((index + 1).coerceAtMost(orderedPhotos.lastIndex)) }
+                        }
+                    }
+                }
+                Text("${index + 1} / ${orderedPhotos.size}",
+                    color = colors.text, modifier = Modifier.align(Alignment.CenterHorizontally)
+                        .background(colors.card2, CircleShape).padding(horizontal = 12.dp, vertical = 5.dp)
+                        .testTag("progress_photo_count"))
+
             }
+        }
+    }
+}
+
+
+@Composable
+private fun PhotoPageArrow(previous: Boolean, label: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    TrainPilotIconButton(onClick, modifier.size(48.dp)
+        .testTag(if (previous) "progress_photo_previous" else "progress_photo_next"), enabled = enabled) {
+        Box(Modifier.size(42.dp).background(Color.Black.copy(alpha = if (enabled) .76f else .50f), CircleShape),
+            contentAlignment = Alignment.Center) {
+            Icon(if (previous) Icons.AutoMirrored.Filled.KeyboardArrowLeft else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                label, tint = Color.White.copy(alpha = if (enabled) 1f else .55f), modifier = Modifier.size(24.dp))
         }
     }
 }
