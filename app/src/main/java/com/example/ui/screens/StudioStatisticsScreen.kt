@@ -198,14 +198,14 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                         // 2784: explicit line height + a gap, so a two-line name never covers the subtitle.
                                         Text(recordTitle,
                                             color = palette.textPrimary, style = MaterialTheme.typography.titleMedium.copy(lineHeight = 22.sp),
-                                            maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                            maxLines = 3, overflow = TextOverflow.Ellipsis)
                                         Text(savedRecordLabel(record, number, lang), color = palette.textSecondary,
                                             style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 2.dp))
                                     }
                                     if (trendKind != ExerciseTrendKind.NONE) {
                                         val mini = remember(trend) { trend.takeLast(8) }
                                         if (mini.size >= 2) Column(horizontalAlignment = Alignment.End,
-                                            modifier = Modifier.padding(end = 4.dp).testTag("statistics_record_mini_${record.exerciseId}")) {
+                                            modifier = Modifier.width(82.dp).padding(end = 4.dp).testTag("statistics_record_mini_${record.exerciseId}")) {
                                             ExerciseSparkline(mini, palette.primary)
                                             val change = exerciseTrendChange(mini, trendKind, lang.name.lowercase()).orEmpty()
                                             Text(change, style = MaterialTheme.typography.labelSmall,

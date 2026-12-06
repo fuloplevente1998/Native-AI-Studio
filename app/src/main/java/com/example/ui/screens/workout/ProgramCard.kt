@@ -109,7 +109,7 @@ internal fun ProgramCardContent(
                     text = remember(program, language) { programCardShortSubtitle(program, language) },
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("${tagPrefix}program_subtitle_${program.id}")
                 )
@@ -130,8 +130,8 @@ internal fun ProgramCardContent(
                         Surface(
                             shape = RoundedCornerShape(12.dp),
                             color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.primary,
-                            modifier = Modifier.liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Selection,
-                                accent = palette.primary, live = false)
+                            modifier = Modifier.liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Button,
+                                live = false)
                                 .testTag("${tagPrefix}program_activate_visual_${program.id}")
                         ) {
                             Text(

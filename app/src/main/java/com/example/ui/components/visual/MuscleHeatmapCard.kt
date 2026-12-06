@@ -374,9 +374,9 @@ fun AnatomicalMuscleHeatmapCard(
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSel) palette.primary else palette.textPrimary,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.width(64.dp)
+                                modifier = Modifier.width(74.dp)
                             )
                             Box(
                                 modifier = Modifier
