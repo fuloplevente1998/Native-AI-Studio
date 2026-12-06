@@ -102,7 +102,9 @@ class RoundedPressFeedbackRegressionTest {
             val view = LocalView.current
             SideEffect { host = view }
             Box(Modifier.size(100.dp).background(Color.White)) {
-                com.example.ui.components.TrainPilotDeleteIcon({ clicks++ }, true, "compact_delete", true)
+                com.example.ui.components.TrainPilotDeleteIcon(
+                    onClick = { clicks++ }, enabled = true, tag = "compact_delete", description = "Remove set"
+                )
             }
         } }
         fun pixels() = compose.runOnIdle {
