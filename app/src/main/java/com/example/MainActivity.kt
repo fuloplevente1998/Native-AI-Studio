@@ -866,10 +866,13 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onOpenWatchSync = { viewModel.navigateToSubScreen(SubScreen.WATCH_AND_SYNC) },
                             onOpenHealthTab = { viewModel.openHealthAndExpand(connect = true) },
                             deleteActions = {
-                                com.example.ui.components.StudioLoggedWorkoutEditActions(uiState.selectedLogWorkoutId,
-                                    uiState.language.name.lowercase(), onSaved = { viewModel.onLoggedWorkoutSaved(context) })
-                                com.example.ui.components.StudioLoggedWorkoutDeleteActions(
-                                    uiState.selectedLogWorkoutId, viewModel::onLoggedWorkoutDeleted)
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                    com.example.ui.components.StudioLoggedWorkoutEditActions(uiState.selectedLogWorkoutId,
+                                        uiState.language.name.lowercase(), onSaved = { viewModel.onLoggedWorkoutSaved(context) },
+                                        modifier = Modifier.weight(1f))
+                                    com.example.ui.components.StudioLoggedWorkoutDeleteActions(
+                                        uiState.selectedLogWorkoutId, viewModel::onLoggedWorkoutDeleted, compactMenu = true)
+                                }
                             },
                             workoutHealth = workoutHealth
                         )

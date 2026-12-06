@@ -32,20 +32,49 @@ internal object StudioCalendarPlanning {
         }.toList()
     }
 
-    fun plan(state: TrainPilotUiState): TrainPilotUiState {
+    data class ReplanPreview(
+        val replaced: List<CalendarDayEvent>,
+        val upcoming: List<CalendarDayEvent>
+    )
+
+    fun preview(state: TrainPilotUiState, newStartDate: String, firstDay: String, programId: String): ReplanPreview {
+        val previewState = state.copy(
+            planningStartDate = newStartDate,
+            planningFirstDayHu = firstDay,
+            programs = state.programs.map { program -> program.copy(isActive = program.id == programId) }
+        )
+        val plan = build(previewState)
+        val month = YearMonth.parse(state.calendarYearMonth)
+        val replaced = plan.replacedEvents.sortedWith(compareBy({ eventDate(it, month) }, { it.timeLabel }))
+            .map { event -> event.copy(dateIso = eventDate(event, month).toString()) }
+        return ReplanPreview(replaced, plan.newEvents)
+    }
+
+    private data class Plan(
+        val start: LocalDate,
+        val retainedEvents: List<CalendarDayEvent>,
+        val newEvents: List<CalendarDayEvent>,
+        val replacedEvents: List<CalendarDayEvent>
+    )
+
+    private fun eventDate(event: CalendarDayEvent, month: YearMonth): LocalDate =
+        runCatching { LocalDate.parse(event.dateIso) }
+            .getOrDefault(month.atDay(event.dayOfMonth.coerceIn(1, month.lengthOfMonth())))
+
+    private fun build(state: TrainPilotUiState): Plan {
         val month = YearMonth.parse(state.calendarYearMonth)
         val start = startDate(state.planningStartDate,
             month.atDay(state.selectedCalendarDay.coerceIn(1, month.lengthOfMonth())))
         val end = start.plusWeeks(state.planningWeeksCount.coerceIn(1, 12).toLong())
-        fun date(event: CalendarDayEvent): LocalDate = runCatching { LocalDate.parse(event.dateIso) }
-            .getOrDefault(month.atDay(event.dayOfMonth.coerceIn(1, month.lengthOfMonth())))
-        val retained = state.calendarEvents.filter { event ->
-            event.status != CalendarEventStatus.PLANNED || date(event) < start || date(event) >= end
-        }.map { event ->
-            // Freeze legacy day-only rows in their original month before moving the viewport.
-            if (event.dateIso.isBlank()) event.copy(dateIso = date(event).toString()) else event
+        val (replaced, kept) = state.calendarEvents.partition { event ->
+            val day = eventDate(event, month)
+            event.status == CalendarEventStatus.PLANNED && day >= start && day < end
         }
-        val completedDates = retained.filter { it.status == CalendarEventStatus.COMPLETED }.map(::date).toSet()
+        val retained = kept.map { event ->
+            // Freeze legacy day-only rows in their original month before moving the viewport.
+            if (event.dateIso.isBlank()) event.copy(dateIso = eventDate(event, month).toString()) else event
+        }
+        val completedDates = retained.filter { it.status == CalendarEventStatus.COMPLETED }.map { eventDate(it, month) }.toSet()
         val program = state.programs.firstOrNull { it.isActive }
         val days = program?.days.orEmpty()
         var index = if (state.planningFirstDayHu.contains("B", true) && days.size > 1) 1 else 0
@@ -55,7 +84,7 @@ internal object StudioCalendarPlanning {
                 val dayId = selected?.id?.removePrefix("${program?.id}:").orEmpty()
                 val split = selected?.dayCode?.substringBefore(' ') ?: if (index % 2 == 0) "A" else "B"
                 CalendarDayEvent(
-                    id = "ev_plan_${UUID.randomUUID()}", dayOfMonth = date.dayOfMonth,
+                    id = "", dayOfMonth = date.dayOfMonth,
                     dateIso = date.toString(), timeLabel = state.planningTime,
                     titleHu = "${program?.localizedName(state.language) ?: "TrainPilot"} • ${selected?.localizedDayCode(state.language) ?: "$split nap"}",
                     exerciseCount = selected?.exercises?.size ?: 0, durationMinutes = state.planningDurationMin,
@@ -63,9 +92,17 @@ internal object StudioCalendarPlanning {
                     programId = program?.id.orEmpty(), dayId = dayId
                 ).also { index++ }
             }
+        return Plan(start, retained, planned, replaced)
+    }
+
+    fun plan(state: TrainPilotUiState): TrainPilotUiState {
+        val (start, retained, newEvents) = build(state)
+        val month = YearMonth.parse(state.calendarYearMonth)
+        val planned = newEvents.map { event -> event.copy(id = "ev_plan_${UUID.randomUUID()}") }
+        val ordered = (retained + planned).sortedWith(compareBy({ eventDate(it, month) }, { it.timeLabel }))
         return state.copy(
             calendarUndoStack = (state.calendarUndoStack + listOf(state.calendarEvents)).takeLast(12),
-            calendarEvents = (retained + planned).sortedWith(compareBy({ date(it) }, { it.timeLabel })),
+            calendarEvents = ordered,
             calendarYearMonth = YearMonth.from(start).toString(), selectedCalendarDay = start.dayOfMonth,
             statusBannerMessage = when (state.language) {
                 AppLanguage.HU -> "Edzések megtervezve (${planned.size})"

@@ -11,6 +11,8 @@ import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.glassTile
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -26,7 +28,7 @@ import com.repforge.app.ui.text.nativeResources
 @Composable
 internal fun ExerciseFeedbackControl(effort: String?, note: String, language: String,
     onEffort: (String?) -> Unit, onNote: (String) -> Unit, title: String = "",
-    enabled: Boolean = true, effortLocked: Boolean = false, initiallyExpanded: Boolean = false, tag: String) {
+    enabled: Boolean = true, effortLocked: Boolean = false, initiallyExpanded: Boolean = false, tag: String, useGlassTile: Boolean = false) {
     val text = nativeResources(LocalContext.current, language)
     val labels = listOf(R.string.journal_effort_easy, R.string.journal_effort_light,
         R.string.journal_effort_good, R.string.journal_effort_challenging,
@@ -34,7 +36,9 @@ internal fun ExerciseFeedbackControl(effort: String?, note: String, language: St
     var expanded by rememberSaveable(tag) { mutableStateOf(initiallyExpanded) }
     val selected = StudioWorkoutFeedback.efforts.indexOf(if (effort == "good") "right" else effort)
     val colors = LocalTrainPilotColors.current
-    Surface(Modifier.fillMaxWidth().trainPilotAnimatedExpansion().testTag(tag), color = colors.card,
+    val palette = LocalTrainPilotPalette.current
+    Surface(Modifier.fillMaxWidth().trainPilotAnimatedExpansion().testTag(tag),
+        color = if (useGlassTile) palette.glassTile(colors.card) else colors.card,
         shape = RoundedCornerShape(12.dp), border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.control(colors.line))) {
         Column(Modifier.padding(horizontal = 8.dp, vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

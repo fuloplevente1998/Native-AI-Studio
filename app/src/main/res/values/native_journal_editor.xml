@@ -22,4 +22,9 @@
     <string name="journal_edit_stale">Az edzés időpontja módosult. A megőrzött egészségmérések az eredeti mérési időszakhoz tartoznak.</string>
     <string name="journal_feedback_edit">Edzésvisszajelzés szerkesztése</string>
     <string name="journal_feedback_locked">A visszajelzést már alkalmaztad egy programra, ezért nem módosítható.</string>
+    <string name="journal_edit_timing">Edzés időpontja</string>
+    <string name="journal_edit_workout_feedback">Edzés visszajelzése</string>
+    <string name="journal_edit_exercise_feedback">Gyakorlat visszajelzése</string>
+    <string name="journal_edit_remove_exercise">Gyakorlat eltávolítása</string>
+    <string name="journal_edit_remove_set">Sorozat eltávolítása</string>
 </resources>

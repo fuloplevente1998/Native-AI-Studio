@@ -256,7 +256,7 @@ fun HomeScreen(
                                         // Left Dumbbell Icon in warm dark gold container
                                         Surface(
                                             shape = RoundedCornerShape(12.dp),
-                                            color = palette.tintedSurface(0.14f),
+                                            color = if (palette.isLiquidGlass) palette.glassTile(palette.surface) else palette.tintedSurface(0.14f),
                                             modifier = Modifier
                                                 .size(40.dp)
                                                 .trainPilotBorder(

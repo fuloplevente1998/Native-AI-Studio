@@ -1,7 +1,14 @@
-# TrainPilot – aktuális átadás (2026-12-05)
+# TrainPilot – aktuális átadás (2026-12-06)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
+
+## Liquid felületfinomítások
+
+- Fejlesztési ág: `develop/liquid-design-refinements`. A 21 látványterv alapján a módosítások képernyőcsoportonként követhetők.
+- A fotónapló lapozható. A Napló és a Programok egy videóforrás-választót használ. Az Egészség ablakainak fejléce rögzített.
+- A naptár előnézete az alkalmazott tervezési szabályból számolja az első edzéseket. A naplózott edzések megmaradnak.
+- A készülékes ellenőrzés témái a kis kijelzős Liquid nézet, a fotógesztus és a tényleges videólejátszás.
 
 ## 1.6.1 / 2836 – kompakt gyakorlatválasztó
 

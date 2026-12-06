@@ -139,14 +139,14 @@ internal fun StudioBodyFitnessTiles(state: TrainPilotUiState, layout: PageLayout
                     if (key == "vo2") "" else "%"
             } ?: "—"
             val timestamp = reading?.let {
-                Instant.ofEpochMilli(it.atMs).atZone(zone).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+                Instant.ofEpochMilli(it.atMs).atZone(zone).format(DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.SHORT).withLocale(Locale.forLanguageTag(state.language.code)))
             }
             val shape = RoundedCornerShape(12.dp)
             Surface(
                 shape = shape,
                 // 2811/G4: inner tile of the "Test és fittség" panel = translucent tile + Tile rim (no own lens).
                 color = palette.glassTile(palette.surfaceCard),
-                modifier = modifier.trainPilotGlassRim(palette, shape, com.example.ui.theme.GlassMaterialRole.Tile).heightIn(min = 70.dp)
+                modifier = modifier.trainPilotGlassRim(palette, shape, com.example.ui.theme.GlassMaterialRole.Tile).heightIn(min = 90.dp)
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)
                     .trainPilotClickable(shape) { onSelect(key, reading) }
                     .testTag("health_body_fitness_$key")
@@ -165,7 +165,7 @@ internal fun StudioBodyFitnessTiles(state: TrainPilotUiState, layout: PageLayout
                     Text(formatted, style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold, color = palette.textPrimary, maxLines = 1)
                     Text(
-                        if (timestamp != null) "$providerLabel · $timestamp"
+                        if (timestamp != null) "$providerLabel\n$timestamp"
                         else if (permissionMissing) tr(
                             "Engedély szükséges", "Permission required",
                             "Berechtigung erforderlich", "Permisiune necesară")

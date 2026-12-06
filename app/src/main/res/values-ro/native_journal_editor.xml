@@ -22,4 +22,9 @@
     <string name="journal_edit_stale">Orele antrenamentului s-au modificat. Măsurătorile de sănătate păstrate se referă la intervalul inițial de înregistrare.</string>
     <string name="journal_feedback_edit">Editează evaluarea antrenamentului</string>
     <string name="journal_feedback_locked">Această evaluare a fost deja aplicată unui program și nu poate fi modificată.</string>
+    <string name="journal_edit_timing">Ora antrenamentului</string>
+    <string name="journal_edit_workout_feedback">Feedback pentru antrenament</string>
+    <string name="journal_edit_exercise_feedback">Feedback pentru exercițiu</string>
+    <string name="journal_edit_remove_exercise">Elimină exercițiul</string>
+    <string name="journal_edit_remove_set">Elimină seria</string>
 </resources>

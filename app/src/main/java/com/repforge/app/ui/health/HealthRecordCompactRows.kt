@@ -59,8 +59,10 @@ internal fun healthRecordCompactValue(row: HealthRecordRow, language: String, st
     val unit = (data.opt("unit") as? String).orEmpty().let { if (it == "steps") stepsUnit else it }
     if (row.type == "BloodPressureRecord") return "${healthRecordNumber(NativeHealthRecords.number(data, "systolic"), language)} / " +
         "${healthRecordNumber(NativeHealthRecords.number(data, "diastolic"), language)} $unit".trim()
-    if (row.type == "SleepSessionRecord" && data.has("durationMinutes")) {
-        NativeHealthRecords.number(data, "durationMinutes")?.let { return formatSleepDurationHero(it, language.lowercase(Locale.ROOT)) }
+    if (row.type == "SleepSessionRecord") {
+        val duration = NativeHealthRecords.number(data, "durationMinutes")
+            ?: NativeHealthRecords.number(data, "value").takeIf { unit == "min" }
+        if (duration != null) return formatSleepDurationHero(duration, language.lowercase(Locale.ROOT))
     }
     NativeHealthRecords.number(data, "value")?.let { return "${healthRecordNumber(it, language)} $unit".trim() }
     val count = data.optJSONArray("stages")?.length() ?: data.optJSONArray("samples")?.length() ?: 0

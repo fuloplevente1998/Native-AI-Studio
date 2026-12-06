@@ -155,7 +155,7 @@ class FullHeightJournalEditorRegressionTest {
         compose.runOnIdle { assertEquals(1, cancelled); assertEquals(0, saved) }
     }
 
-    @Test fun compactRemoveSetUsesSharedRedXAndPreservesDeletionGuardsAcrossThemes() {
+    @Test fun compactRemoveSetUsesTrashAndPreservesDeletionGuardsAcrossThemes() {
         var state by mutableStateOf(fixture())
         var liquid by mutableStateOf(true)
         compose.setContent {
@@ -171,8 +171,9 @@ class FullHeightJournalEditorRegressionTest {
         button.assertIsEnabled()
         val visual = compose.onNodeWithTag("journal_editor_remove_set_0_0_visual", useUnmergedTree = true)
         val liquidBounds = visual.getUnclippedBoundsInRoot()
-        assertEquals(48.dp, liquidBounds.right - liquidBounds.left)
-        assertEquals(28.dp, liquidBounds.bottom - liquidBounds.top)
+        assertEquals(41.dp, liquidBounds.right - liquidBounds.left)
+        assertEquals(41.dp, liquidBounds.bottom - liquidBounds.top)
+        button.assertContentDescriptionEquals("Sorozat eltávolítása")
         assertEquals(48.dp, button.getUnclippedBoundsInRoot().let { it.bottom - it.top })
         button.performClick()
         compose.runOnIdle {
@@ -182,8 +183,9 @@ class FullHeightJournalEditorRegressionTest {
         }
         list.performScrollToNode(hasTestTag("journal_editor_remove_set_0_0"))
         val classicBounds = visual.getUnclippedBoundsInRoot()
-        assertEquals(38.dp, classicBounds.right - classicBounds.left)
-        assertEquals(38.dp, classicBounds.bottom - classicBounds.top)
+        assertEquals(41.dp, classicBounds.right - classicBounds.left)
+        assertEquals(41.dp, classicBounds.bottom - classicBounds.top)
+        assertEquals(48.dp, button.getUnclippedBoundsInRoot().let { it.bottom - it.top })
         compose.runOnIdle { state = state.copy(saving = true) }
         button.assertIsNotEnabled()
         compose.runOnIdle { assertEquals(9, state.draft.exercises.single().sets.size) }

@@ -123,7 +123,12 @@ fun CalendarPlannerScreen(
         com.example.model.AppLanguage.DE -> listOf("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
         com.example.model.AppLanguage.RO -> listOf("Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie")
     }
-    val monthHeaderText = "${displayedYearMonth.year}. ${huMonthNames[displayedYearMonth.monthValue - 1]}"
+    val monthHeaderText = if (state.language == AppLanguage.HU) {
+        "${displayedYearMonth.year}. ${huMonthNames[displayedYearMonth.monthValue - 1]}"
+    } else {
+        displayedYearMonth.format(java.time.format.DateTimeFormatter.ofPattern("LLLL yyyy",
+            java.util.Locale.forLanguageTag(state.language.code)))
+    }
     var openedDay by androidx.compose.runtime.saveable.rememberSaveable(state.calendarYearMonth) { mutableStateOf<Int?>(null) }
     val selectedDay = openedDay ?: state.selectedCalendarDay
     val dayEvents = state.calendarEvents.filter { it.dayOfMonth == selectedDay && it.dateIso.startsWith(displayedYearMonth.toString()) }
@@ -610,7 +615,7 @@ fun CalendarPlannerScreen(
                                                     completedEv != null -> {
                                                         Icon(
                                                             imageVector = Icons.Default.Check,
-                                                            contentDescription = "Teljesítve",
+                                                            contentDescription = trW(state.language, "Teljesítve", "Completed", "Abgeschlossen", "Finalizat"),
                                                             tint = palette.primary,
                                                             modifier = Modifier.size(14.dp)
                                                         )
@@ -1036,37 +1041,9 @@ fun CalendarPlannerScreen(
                         color = palette.textPrimary
                     )
 
-                    // Shifted sessions preview list with dividers matching Screenshot 8
-                    val startD = selectedNewStartDate
-                        .split(".")
-                        .mapNotNull { it.trim().toIntOrNull() }
-                        .lastOrNull() ?: today.dayOfMonth
-                    val previewItems = listOf(
-                        localizeFirstDayLabel("Alap B") to "${displayedYearMonth.year}. ${displayedYearMonth.monthValue.toString().padStart(2, '0')}. ${(startD - 2).coerceAtLeast(1).toString().padStart(2, '0')}. ${state.planningTime} → $selectedNewStartDate ${state.planningTime}",
-                        localizeFirstDayLabel("Alap A") to "$selectedNewStartDate ${state.planningTime} → ${displayedYearMonth.year}. ${displayedYearMonth.monthValue.toString().padStart(2, '0')}. ${(startD + 2).coerceAtMost(31).toString().padStart(2, '0')}. ${state.planningTime}",
-                        localizeFirstDayLabel("Alap B") to "${displayedYearMonth.year}. ${displayedYearMonth.monthValue.toString().padStart(2, '0')}. ${(startD + 2).coerceAtMost(31).toString().padStart(2, '0')}. ${state.planningTime} → ${displayedYearMonth.year}. ${displayedYearMonth.monthValue.toString().padStart(2, '0')}. ${(startD + 4).coerceAtMost(31).toString().padStart(2, '0')}. ${state.planningTime}"
+                    CalendarReplanPreview(
+                        state, selectedNewStartDate, selectedFirstDay, selectedProgObj?.id
                     )
-                    previewItems.forEach { (splitTitle, shiftText) ->
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = splitTitle,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                color = palette.textPrimary
-                            )
-                            Text(
-                                text = shiftText,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = palette.textSecondary
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            HorizontalDivider(color = palette.cardBorder)
-                        }
-                    }
 
                     Spacer(modifier = Modifier.height(6.dp))
                     TrainPilotGlassPrimaryButton(

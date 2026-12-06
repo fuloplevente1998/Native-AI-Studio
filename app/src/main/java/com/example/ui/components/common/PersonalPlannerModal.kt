@@ -69,7 +69,7 @@ private fun Modifier.plannerGlassField(palette: TrainPilotPalette): Modifier =
 
 @Composable
 private fun Modifier.plannerGlassSection(palette: TrainPilotPalette): Modifier =
-    if (palette.isLiquidGlass) liquidDropMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Panel, live = false) else this
+    if (palette.isLiquidGlass) liquidDropMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Tile, live = false) else this
 
 @Composable
 fun PersonalPlannerModalDialog(

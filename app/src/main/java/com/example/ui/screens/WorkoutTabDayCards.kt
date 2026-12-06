@@ -2,6 +2,7 @@ package com.example.ui.screens
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassTile
+import com.repforge.app.ui.theme.TrainPilotTextButton
 import com.example.ui.components.PageLayoutState
 import com.example.ui.components.PageLayoutBlock
 import com.example.ui.components.PageLayoutHorizontalRow
@@ -207,19 +208,29 @@ internal fun WorkoutTabDayCards(
                             }
                             // Buttons line up at the bottom of equal-height cards.
                             Spacer(Modifier.weight(1f))
-                            TrainPilotGlassPrimaryButton(
-                                onClick = { onStartWorkoutDay(index) },
-                                shape = RoundedCornerShape(12.dp),
-                                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = if (primary) palette.primary else palette.surfaceElevated,
-                                    contentColor = if (primary) palette.onPrimary else palette.textPrimary),
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workout_tab_day_start_$index")
-                            ) {
+                            val start: @Composable () -> Unit = {
                                 Icon(Icons.Default.PlayArrow, null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(2.dp))
                                 Text(strings.startAction, style = MaterialTheme.typography.labelLarge, maxLines = 1,
                                     overflow = TextOverflow.Ellipsis)
+                            }
+                            val startModifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .testTag("workout_tab_day_start_$index")
+                            val startPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp)
+                            if (palette.isLiquidGlass && !primary) {
+                                TrainPilotTextButton(onClick = { onStartWorkoutDay(index) }, modifier = startModifier,
+                                    colors = ButtonDefaults.textButtonColors(contentColor = palette.textPrimary),
+                                    contentPadding = startPadding) { start() }
+                            } else {
+                                TrainPilotGlassPrimaryButton(
+                                    onClick = { onStartWorkoutDay(index) },
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = startPadding,
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (primary) palette.primary else palette.surfaceElevated,
+                                        contentColor = if (primary) palette.onPrimary else palette.textPrimary),
+                                    modifier = startModifier
+                                ) { start() }
                             }
                         }
                     }

@@ -22,4 +22,9 @@
     <string name="journal_edit_stale">The workout time window changed. Preserved health measurements refer to the original recording window.</string>
     <string name="journal_feedback_edit">Edit workout feedback</string>
     <string name="journal_feedback_locked">This feedback has already been applied to a program and cannot be changed.</string>
+    <string name="journal_edit_timing">Workout timing</string>
+    <string name="journal_edit_workout_feedback">Workout feedback</string>
+    <string name="journal_edit_exercise_feedback">Exercise feedback</string>
+    <string name="journal_edit_remove_exercise">Remove exercise</string>
+    <string name="journal_edit_remove_set">Remove set</string>
 </resources>

@@ -82,33 +82,33 @@ class Collector2788RegressionTest {
         info.assertTextContains("teljes: nincs adat", substring = true)
     }
 
-    @Test fun todaySheetsOnlyReserveAViewportForChartsAndAsynchronousDetails() {
+    @Test fun todaySheetsWrapShortDetailsAndPinThePulseHeader() {
         compose.setContent { TrainPilotTheme {
             HealthTabScreen(TrainPilotUiState(), hu, {}, {}, {}, { _, _ -> }, {}, {}, {}, {})
         } }
-        var firstHeight: androidx.compose.ui.unit.Dp? = null
-        listOf("sleep", "calories", "pulse", "steps", "workout", "recovery").forEach { key ->
-            val tile = compose.onNodeWithTag("health_today_$key")
-            tile.performClick()
+        var pulseHeight = 0.dp
+        listOf("pulse", "sleep", "calories", "steps", "workout", "recovery").forEach { key ->
+            compose.onNodeWithTag("health_today_$key").performClick()
             val sheet = compose.onNodeWithTag("health_today_tile_sheet")
             sheet.assertExists()
             val card = compose.onNodeWithTag("health_today_tile_expanded_card").getUnclippedBoundsInRoot()
             val height = card.bottom - card.top
-            if (key in setOf("sleep", "calories", "pulse", "steps")) {
-                assertTrue("$key should reserve a viewport even without data", height > 450.dp)
-                firstHeight?.let { assertTrue("$key must use the stable viewport", kotlin.math.abs((height - it).value) <= 1f) }
-                firstHeight = height
+            val header = compose.onNodeWithTag("health_today_tile_detail_header")
+            val close = compose.onNodeWithTag("health_today_tile_close")
+            header.assertIsDisplayed()
+            close.assertIsDisplayed()
+            if (key == "pulse") {
+                assertTrue("Pulse needs a stable viewport for its expandable details", height > 450.dp)
+                pulseHeight = height
             } else {
-                assertTrue("$key should wrap compact content", height < requireNotNull(firstHeight))
+                assertTrue("$key should wrap the current short content", height < pulseHeight)
             }
-            compose.onNodeWithTag("health_today_tile_close").performClick()
+            close.performClick()
             sheet.assertDoesNotExist()
         }
-        compose.onNodeWithTag("health_today_sleep").performClick()
-        compose.onNodeWithTag("health_today_tile_sheet").assertExists()
     }
 
-    @Test fun todayCaloriesLoadingDoesNotChangeTheSheetViewport() {
+    @Test fun todayCaloriesLoadingKeepsTheHeaderVisibleWhenTheChartArrives() {
         var state by mutableStateOf(TrainPilotUiState())
         compose.setContent { TrainPilotTheme {
             HealthTabScreen(state, hu, {}, {}, {}, { _, _ -> }, {}, {}, {}, {})
@@ -120,7 +120,9 @@ class Collector2788RegressionTest {
         compose.runOnIdle { state = state.copy(weeklyHealthDays = listOf(kcalDay(0, 177, 2180))) }
         compose.onNodeWithTag("health_today_tile_week_info_calories", useUnmergedTree = true).assertTextContains("ebből aktív 177", substring = true)
         val after = card.getUnclippedBoundsInRoot()
-        assertTrue(kotlin.math.abs(((after.bottom - after.top) - (before.bottom - before.top)).value) <= 1f)
+        assertTrue(after.bottom - after.top >= before.bottom - before.top)
+        compose.onNodeWithTag("health_today_tile_detail_header").assertIsDisplayed()
+        compose.onNodeWithTag("health_today_tile_close").assertIsDisplayed()
     }
 
     @Test fun todayTileHandsOffToTheJournalAndExpandsTheMatchingDayOnReopening() {
@@ -183,7 +185,10 @@ class Collector2788RegressionTest {
             ), hu, {}, {}, {}, { _, _ -> }, {}, {}, {}, {})
         } }
         compose.onNodeWithTag("health_today_calories").performClick()
-        compose.onNodeWithText("Teljes napi energia (nyugalmival): 2180 kcal", substring = true).assertExists()
+        val detail = hasAnyAncestor(hasTestTag("health_today_tile_expanded_card"))
+        listOf("Aktív energia", "177 kcal", "Teljes napi energia", "2180 kcal").forEach { label ->
+            compose.onNode(hasText(label) and detail).assertIsDisplayed()
+        }
         compose.onNodeWithText(origin, substring = true).assertDoesNotExist()
         compose.onNodeWithTag("health_today_tile_close").performClick()
         compose.onNodeWithTag("health_today_steps").performClick()

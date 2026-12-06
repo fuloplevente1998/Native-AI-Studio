@@ -47,6 +47,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -64,7 +65,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.model.StudioCalendarPlanning
+import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.theme.LocalTrainPilotPalette
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 internal val calendarDayShape = RoundedCornerShape(10.dp)
 internal val calendarDayColumnGap = 4.dp
@@ -324,6 +331,64 @@ internal fun CalendarReplanSurface(content: @Composable () -> Unit) {
             CompositionLocalProvider(LocalGlassOverlay provides palette.isLiquidGlass) {
                 panel(palette.glassOverlayFill(palette.surfaceCard))
             }
+        }
+    }
+}
+
+
+@Composable
+internal fun CalendarReplanPreview(
+    state: TrainPilotUiState,
+    selectedNewStartDate: String,
+    selectedFirstDay: String,
+    programId: String?
+) {
+    val palette = LocalTrainPilotPalette.current
+    val preview = remember(state.calendarEvents, state.programs, state.calendarYearMonth,
+        state.selectedCalendarDay, state.planningCadenceHu, state.planningTime, state.planningWeeksCount,
+        state.planningDurationMin, state.language, programId, selectedFirstDay, selectedNewStartDate) {
+        programId?.let { StudioCalendarPlanning.preview(state, selectedNewStartDate, selectedFirstDay, it) }
+    } ?: return
+    val dateFormat = remember(state.language) {
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+            .withLocale(Locale.forLanguageTag(state.language.code))
+    }
+    if (preview.replaced.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            trW(state.language, "Az első lecserélt időpontok", "First slots being replaced",
+                "Erste ersetzte Termine", "Primele intervale înlocuite"),
+            style = MaterialTheme.typography.labelLarge, color = palette.textSecondary
+        )
+        preview.replaced.take(3).forEach { event ->
+            Text(
+                "${event.titleHu} · ${LocalDate.parse(event.dateIso).format(dateFormat)} · ${event.timeLabel}",
+                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
+                modifier = Modifier.testTag("calendar_replan_previous_${event.id}")
+            )
+        }
+    }
+    if (preview.upcoming.isNotEmpty()) Text(
+        trW(state.language, "Az első tervezett edzések", "First planned workouts",
+            "Erste geplante Trainings", "Primele antrenamente planificate"),
+        style = MaterialTheme.typography.labelLarge, color = palette.textSecondary
+    )
+    preview.upcoming.take(3).forEach { event ->
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                .testTag("calendar_replan_preview_${event.dateIso}"),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = event.titleHu.substringAfterLast(" • "),
+                style = MaterialTheme.typography.bodyMedium,
+                color = palette.textPrimary
+            )
+            Text(
+                text = "${LocalDate.parse(event.dateIso).format(dateFormat)} · ${event.timeLabel}",
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = palette.primary
+            )
+            HorizontalDivider(color = palette.cardBorder)
         }
     }
 }

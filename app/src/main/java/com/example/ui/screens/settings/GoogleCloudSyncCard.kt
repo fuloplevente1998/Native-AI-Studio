@@ -225,11 +225,15 @@ fun StudioGoogleCloudSyncCard(
                 ) {
                     Icon(if (connected) Icons.Default.CloudDone else Icons.Default.CloudSync, null, tint = palette.primary, modifier = Modifier.size(22.dp))
                 }
-                Text(
-                    text = if (compact) "Google Drive" else tr(lang, "Google Cloud Szinkron", "Google Cloud Sync", "Google Cloud-Synchronisierung", "Sincronizare Google Cloud"),
-                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
-                )
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = if (compact) "Google Drive" else tr(lang, "Google Cloud szinkron", "Google Cloud Sync", "Google Cloud-Sync", "Sincronizare Google Cloud"),
+                        style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                        color = palette.textPrimary, maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis
+                    )
+                    if (!compact) Text(statusLabel(headerStatus), style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
                 StatusDot(headerStatus, Modifier.testTag("settings_google_status_${headerStatus.name.lowercase()}"))
                 Icon(if (cloudExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null, tint = palette.primary)
             }

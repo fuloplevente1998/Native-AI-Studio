@@ -100,7 +100,9 @@ class FirstRunPlannerRegressionTest {
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
         compose.onNodeWithTag("onboarding_step_3_done").assertExists()
         compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("first_run_permissions_skip"))
-        compose.onNodeWithTag("first_run_permissions_skip").performClick()
+        val skip = hasTestTag("first_run_permissions_skip") and isEnabled()
+        await { compose.onAllNodes(skip).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(skip).performClick()
         awaitTag("gated_home")
         assertFalse(runBlocking { store.current().onboardingPermissionsPending })
     }

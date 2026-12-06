@@ -250,12 +250,6 @@ internal fun StudioCoachReadinessCard(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
-                        text = tr(uiState.language, "Végső Coach készenlét", "Final Coach readiness", "Finale Coach-Bereitschaft", "Pregătirea finală Coach"),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = palette.primary
-                    )
-                    Text(
                         text = com.example.ui.components.studioCoachReadinessText(readiness, uiState.language),
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary
