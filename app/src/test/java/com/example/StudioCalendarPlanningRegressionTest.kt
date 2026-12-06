@@ -47,4 +47,20 @@ class StudioCalendarPlanningRegressionTest {
         assertEquals("2026-11-05",result.calendarEvents.single { it.id=="old" }.dateIso)
     }
 
+    @Test fun replanPreviewMatchesNewSessionsWhenMonthChangesAndAWorkoutAlreadyExists() {
+        val completed = CalendarDayEvent(id = "saved", dayOfMonth = 1, dateIso = "2027-01-01",
+            timeLabel = "10:00", titleHu = "Saved", exerciseCount = 1, durationMinutes = 30,
+            status = CalendarEventStatus.COMPLETED)
+        val state = TrainPilotUiState(calendarYearMonth = "2026-12", calendarEvents = listOf(completed),
+            planningCadenceHu = "Heti 3 nap", planningWeeksCount = 2)
+        val start = "2026. 12. 30."
+        val preview = StudioCalendarPlanning.preview(state, start, "Alap B", "")
+        val applied = StudioCalendarPlanning.plan(state.copy(planningStartDate = start, planningFirstDayHu = "Alap B",
+            programs = state.programs.map { it.copy(isActive = false) }))
+        val generated = applied.calendarEvents.filter { it.status == CalendarEventStatus.PLANNED }
+        assertEquals(generated.map { it.copy(id = "") }, preview)
+        assertEquals(listOf("2026-12-30", "2027-01-04", "2027-01-06"), preview.take(3).map { it.dateIso })
+        assertTrue(completed in applied.calendarEvents)
+    }
+
 }
