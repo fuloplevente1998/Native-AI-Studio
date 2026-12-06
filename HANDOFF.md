@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## Teljes alakos izomterhelés
+
+- `fix/full-body-anatomy-everywhere` újrahasználja a könyvtár teljes alakos atlaszát a Fejlődés, a naplózott edzés és a gyakorlatrészletek közös terhelési ábráján, a nagyított nézetben is.
+- A korábbi maszkok az atlasz felső részéhez illeszkednek. A külön rögzített vádliadat saját maszkot kap. A kijelölés, nagyítás és a gyakorlatsorok megnyitása a meglévő műveleteket használja.
+
 ## 1.6.0 / 2834 – izomtérkép és YouTube
 
 - A [#499](https://github.com/fuloplevente1998/Native-AI-Studio/pull/499) és [#498](https://github.com/fuloplevente1998/Native-AI-Studio/pull/498) közös integrációja. Telefon `283400`, Wear `283402`, a megjelenített verzió `1.6.0`.

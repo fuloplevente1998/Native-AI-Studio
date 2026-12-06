@@ -194,9 +194,27 @@ class StudioProgressUiRegressionTest {
             compose.onAllNodesWithTag("progress_anatomy_layer_chest", useUnmergedTree = true).fetchSemanticsNodes().size == 1
         }
         compose.onNodeWithTag("muscle_heatmap_period_pill").assertDoesNotExist()
-        compose.runOnIdle { loads = listOf(MuscleLoadItem("legs", "Láb", "3 sorozat", 100, 1f, "Nagyobb", emptyList(), "", setsCount = 3)) }
+        val base = compose.onNodeWithTag("progress_anatomy_loaded", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val chest = compose.onNodeWithTag("progress_anatomy_layer_chest", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertEquals(1536f / 1440f, (base.right - base.left).value / (base.bottom - base.top).value, 0.02f)
+        assertEquals(base.top, chest.top)
+        assertEquals((base.bottom - base.top).value * 1024f / 1440f, (chest.bottom - chest.top).value, 1f)
+        compose.runOnIdle { loads = listOf(MuscleLoadItem("calves", "Vádli", "3 sorozat", 100, 1f, "Nagyobb",
+            listOf("Vádliemelés" to "3 sorozat"), "", setsCount = 3)) }
         compose.onNodeWithTag("progress_anatomy_layer_chest", useUnmergedTree = true).assertDoesNotExist()
-        compose.onNodeWithTag("progress_anatomy_layer_legs", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("progress_anatomy_layer_legs", useUnmergedTree = true).assertDoesNotExist()
+        val calves = compose.onNodeWithTag("progress_anatomy_layer_calves", useUnmergedTree = true)
+        assertEquals(base, calves.getUnclippedBoundsInRoot())
+        compose.onNodeWithTag("muscle_chip_calves").performClick().assertIsSelected()
+        compose.onNodeWithText("• Vádliemelés", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("progress_anatomy").performClick()
+        compose.waitUntil(30_000) {
+            shadowOf(Looper.getMainLooper()).idle()
+            compose.onAllNodes(hasTestTag("progress_anatomy_layer_calves") and
+                hasAnyAncestor(hasTestTag("progress_anatomy_dialog")), useUnmergedTree = true).fetchSemanticsNodes().size == 1
+        }
+        compose.onNodeWithTag("progress_anatomy_close").performClick()
+        compose.onNodeWithTag("muscle_chip_calves").assertIsSelected()
     }
     @Test fun tappingMuscleBarsReplacesTheSelectionAndItsExerciseBreakdown() {
         val loads = listOf(

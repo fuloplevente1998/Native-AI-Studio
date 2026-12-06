@@ -15,6 +15,9 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 
+internal const val FullAnatomyAspectRatio = 1536f / 1440f
+internal const val OriginalAnatomyHeightFraction = 1024f / 1440f
+
 /** Grayscale muscle bitmaps encode highlight opacity in their intensity, not in alpha. */
 internal fun muscleMaskTint(color: Color) = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
     0f, 0f, 0f, 0f, color.red * 255f,
