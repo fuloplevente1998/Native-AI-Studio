@@ -39,6 +39,7 @@ import com.example.ui.theme.glassControlFill
 import com.example.ui.theme.LocalGlassOverlay
 import com.example.ui.theme.overlayRoleFill
 import com.example.ui.theme.overlayRoleRim
+import com.example.ui.theme.glassOverlayRolePaint
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.liquidDropMaterial
@@ -68,7 +69,8 @@ fun TrainPilotFilterChip(
     @Suppress("UNUSED_PARAMETER") colors: SelectableChipColors? = null,
     @Suppress("UNUSED_PARAMETER") border: BorderStroke? = null,
     @Suppress("UNUSED_PARAMETER") interactionSource: MutableInteractionSource? = null,
-    liveGlass: Boolean = true
+    liveGlass: Boolean = true,
+    prominentSelection: Boolean = false
 ) {
     val p = LocalTrainPilotPalette.current
     val shape = if (p.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(14.dp)
@@ -80,16 +82,20 @@ fun TrainPilotFilterChip(
     }
     // Use bounded translucent control paint even during active measurement.
     val glassChip = enabled && p.isLiquidGlass
+    val markedSelection = glassChip && selected && prominentSelection
     val overlay = glassChip && LocalGlassOverlay.current
     val role = if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Button
     Surface(
         shape = shape,
         color = when {
+            markedSelection -> glassOverlayRolePaint(p, GlassMaterialRole.Selection)
             glassChip -> Color.Transparent
             selected -> selection.surface
             else -> p.surfaceCard
         },
-        border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, if (selected) selection.border else p.cardBorder)),
+        border = com.repforge.app.ui.theme.trainPilotFrameStroke(
+            BorderStroke(if (markedSelection) 2.dp else 1.dp, if (selected) selection.border else p.cardBorder)
+        ),
         modifier = modifier.heightIn(min = if (p.isLiquidGlass) 48.dp else 40.dp)
             .semantics { this.selected = selected }
             .trainPilotClickable(shape, enabled = enabled, stretchOnDrag = true) { onClick() }

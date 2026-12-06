@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -87,6 +88,8 @@ import com.example.ui.components.SubScreenTopBar
 import com.example.ui.components.TrainPilotFilterChip
 import com.example.localization.LocalTrainPilotStrings
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.liquidDropMaterial
+import com.example.ui.theme.readablePrimaryLabel
 import com.example.ui.viewmodel.TrainPilotUiState
 
 @Composable
@@ -204,7 +207,7 @@ fun ExerciseLibraryScreen(
                                         modifier = Modifier.size(20.dp))
                                 },
                                 modifier = Modifier.size(48.dp).testTag("studio_library_favorites_only"),
-                                liveGlass = false
+                                liveGlass = false, prominentSelection = true
                             )
                             TrainPilotFilterChip(
                                 selected = ownOnly, onClick = { ownOnly = !ownOnly },
@@ -214,7 +217,7 @@ fun ExerciseLibraryScreen(
                                         modifier = Modifier.size(20.dp))
                                 },
                                 modifier = Modifier.size(48.dp).testTag("exercise_library_custom_only"),
-                                liveGlass = false
+                                liveGlass = false, prominentSelection = true
                             )
                             if (embedded) AddLibraryExerciseButton(addLabel, onOpenAddCustomExercise)
                         }
@@ -249,7 +252,7 @@ fun ExerciseLibraryScreen(
                                 },
                                 leadingIcon = { Icon(Icons.Default.AccessibilityNew, null, modifier = Modifier.size(18.dp)) },
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("exercise_muscle_toggle"),
-                                liveGlass = false
+                                liveGlass = false, prominentSelection = true
                             )
                             if (availableEquipment.isNotEmpty()) {
                                 ExerciseEquipmentPicker(state.language, availableEquipment, selectedEquipment,
@@ -527,16 +530,21 @@ internal fun ExerciseLibraryAction(
 @Composable
 private fun AddLibraryExerciseButton(label: String, onClick: () -> Unit) {
     val palette = LocalTrainPilotPalette.current
-    Button(
-        onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = palette.glassControlFill(palette.primary, GlassMaterialRole.Selection),
-            contentColor = if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary
-        ),
-        contentPadding = PaddingValues(0.dp),
-        modifier = Modifier.size(48.dp).testTag("exercise_library_add_custom_button")
-    ) {
-        Icon(Icons.Default.Add, label, modifier = Modifier.size(22.dp))
+    val glass = palette.isLiquidGlass
+    val shape = if (glass) RoundedCornerShape(50) else RoundedCornerShape(11.dp)
+    Box(Modifier.size(48.dp).trainPilotClickable(shape, onClick = onClick)
+        .testTag("exercise_library_add_custom_button"), contentAlignment = Alignment.Center) {
+        Surface(
+            shape = shape,
+            color = if (glass) Color.Transparent else palette.primary,
+            modifier = Modifier.width(if (glass) 48.dp else 38.dp).height(if (glass) 28.dp else 38.dp)
+                .liquidDropMaterial(palette, shape, GlassMaterialRole.Button, live = false)
+                .testTag("exercise_library_add_custom_button_visual")
+        ) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.Add, label, tint = if (glass) palette.textPrimary else palette.readablePrimaryLabel(),
+                    modifier = Modifier.size(18.dp))
+            }
+        }
     }
 }

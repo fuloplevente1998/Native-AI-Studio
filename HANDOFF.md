@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## Gyakorlatválasztó és Új gyakorlat – Liquid felületek
+
+- `fix/exercise-controls-liquid`: a plusz és a bezárás látható mérete egyezik, a plusz érintési területe 48 dp. A kiválasztott izom és szűrő erősebb Liquid kitöltést és körvonalat kapott.
+- Az Új gyakorlat lap panelje, választói és jelölősorai a közös, takarékos Liquid anyagot használják. A kategória, felszerelés, időalapú mód és mentés működését regresszió fedi.
+
 ## 1.6.1 / 2836 – kompakt gyakorlatválasztó
 
 - A jóváhagyott B elrendezés a Gyakorlatkönyvtárban és a Gyors edzés Ismétléses és Időzített fülén. A Gyors edzés mindhárom módja a fejlécben marad, keskeny nézetben az ikon a felirat fölé kerül.

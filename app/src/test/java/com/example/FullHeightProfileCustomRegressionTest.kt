@@ -114,6 +114,28 @@ class FullHeightProfileCustomRegressionTest {
         compose.runOnIdle { assertEquals(true, linked) }
     }
 
+    @Test fun liquidCustomExerciseSavesSelectedCategoryEquipmentAndTimedState() {
+        var saved: Triple<ExerciseCategory, String, Boolean>? = null
+        compose.setContent {
+            TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(33)) {
+                AddCustomExerciseModalDialog(onDismiss = {}, onSaveCustomExercise = { _, category, equipment, _, _, timed, _ ->
+                    saved = Triple(category, equipment, timed)
+                })
+            }
+        }
+        assertFullHeightAndPinnedFooter()
+        compose.onNodeWithTag("custom_exercise_category").performClick()
+        compose.onNodeWithTag("custom_exercise_category_0").assertIsSelected()
+        compose.onNodeWithTag("custom_exercise_category_1").performClick()
+        compose.onNodeWithTag("custom_exercise_equipment").performClick()
+        compose.onNodeWithTag("custom_exercise_equipment_0").assertIsSelected()
+        compose.onNodeWithTag("custom_exercise_equipment_1").performClick()
+        compose.onNodeWithTag("custom_exercise_timed").performScrollTo().assertIsOff().performClick()
+        compose.onNodeWithTag("custom_exercise_timed").assertIsOn()
+        compose.onNodeWithTag("custom_exercise_save_button").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(Triple(ExerciseCategory.CHEST, "Kézi súlyzó (Dumbbell)", true), saved) }
+    }
+
     @Test fun customExercisePassesEmptyNameToExistingSaveHandler() {
         var savedName: String? = null
         compose.setContent { TrainPilotTheme {
