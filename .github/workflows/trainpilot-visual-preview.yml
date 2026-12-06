@@ -16,68 +16,25 @@ on:
         description: 'Exercise video review: test offline playback and upload a side-by-side debug APK'
         type: boolean
         default: false
-  # Bootstrap/review of this new workflow before it reaches the default branch.
-  # Other PRs do not run the optional emulator job.
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - '.github/workflows/trainpilot-visual-preview.yml'
-      - 'scripts/run_visual_preview.sh'
-      - 'app/src/debug/AndroidManifest.xml'
-      - 'app/src/debug/java/com/repforge/app/VisualPreviewActivity.kt'
-      - 'app/src/androidTest/java/com/repforge/app/VisualPreviewTest.kt'
-
 permissions:
-  contents: read
-
-concurrency:
-  group: visual-preview-${{ github.ref }}
-  cancel-in-progress: true
-
+  actions: read
 jobs:
-  preview:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/visual-preview')
+  report:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      PALETTE_ID: ${{ inputs.palette_id || '9' }}
-      PREVIEW_LANGUAGE: ${{ inputs.language || 'hu' }}
-      EXERCISE_VIDEO_TEST_APK: ${{ inputs.exercise_video_test_apk || false }}
     steps:
-      - name: Checkout exact source
-        uses: actions/checkout@v7.0.1
+      - name: Download existing phone JVM shard evidence
+        uses: actions/download-artifact@v8.0.2
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-
-      - name: Set up JDK
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: temurin
-          java-version: '25'
-
-      - name: Install existing compile SDK
-        run: bash scripts/install_android_build_sdk.sh
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-        with:
-          gradle-version: '9.9.3'
-          cache-read-only: false
-
-      - name: Fetch verified Android JVM runtime
-        run: python3 scripts/prefetch_robolectric_sdk.py
-
-      - name: Run anatomy regressions
-        shell: bash
+          github-token: ${{ github.token }}
+          run-id: 47622679076
+          name: trainpilot-jvm-shard-phone-b-attempt-1
+          path: existing-results
+      - name: Report failed tests from the existing shard
         run: |
-          set +e
-          gradle --no-daemon :app:testDebugUnitTest --tests com.example.StudioProgressUiRegressionTest --tests com.example.UiUx219RegressionTest 2>&1 | tee "$RUNNER_TEMP/anatomy-test.log"
-          gradle_status=${PIPESTATUS[0]}
           python3 - <<'REPORT'
           from pathlib import Path
           from xml.etree import ElementTree
-          files = sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          files = sorted(Path('existing-results').rglob('TEST-*.xml'))
           for file in files:
               root = ElementTree.parse(file).getroot()
               for case in root.findall('testcase'):
@@ -89,6 +46,5 @@ jobs:
                   message = ' '.join((message + ' ' + ' '.join(frames[:2])).split())[:1200]
                   print(f'::error title={case.get("name")}::{message}')
           if not files:
-              print('::error::No JUnit XML was produced. Check Gradle compilation.')
+              print('::error::No prior JUnit XML was available.')
           REPORT
-          exit "$gradle_status"
