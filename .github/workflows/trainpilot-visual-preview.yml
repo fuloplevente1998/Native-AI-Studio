@@ -26,7 +26,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/${{ github.repository }}/actions/jobs/146299572282/logs > ci-job.log
+          gh run view 47718228776 --repo ${{ github.repository }} --job 146299572282 --log-failed > ci-job.log 2> gh-error.log || {
+            python3 -c 'import re; from pathlib import Path; print("::error title=Log retrieval::" + re.sub(r"https?://[^\s]+", "[URL]", Path("gh-error.log").read_text())[:550].replace(chr(10), " "))'
+            exit 1
+          }
           python3 - <<'REPORT'
           from pathlib import Path
           for line in Path('ci-job.log').read_text(errors='replace').splitlines():
