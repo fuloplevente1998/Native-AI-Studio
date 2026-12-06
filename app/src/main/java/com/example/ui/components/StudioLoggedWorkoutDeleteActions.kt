@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -12,6 +13,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.LocalTrainPilotPalette
+import com.repforge.app.ui.theme.TrainPilotActionAppearance
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.repforge.app.ui.journal.JournalViewModel
@@ -86,14 +89,23 @@ internal fun JournalDeleteMenu(onDelete: () -> Unit, enabled: Boolean, tag: Stri
         com.example.model.AppLanguage.DE -> "Weitere Aktionen"
         com.example.model.AppLanguage.RO -> "Mai multe acțiuni"
     }
+    val palette = LocalTrainPilotPalette.current
+    val negative = TrainPilotActionAppearance.negativeForeground.copy(alpha = if (enabled) 1f else .38f)
     var expanded by remember { mutableStateOf(false) }
     Box {
-        TrainPilotIconButton(onClick = { expanded = true }, modifier = Modifier.size(48.dp).testTag("${tag}_menu"),
-            enabled = enabled) { Icon(Icons.Default.MoreVert, more) }
-        TrainPilotDropdownMenu(expanded, onDismissRequest = { expanded = false }) {
-            TrainPilotMenuItem(text = { Text(delete) }, onClick = { expanded = false; onDelete() },
+        TrainPilotIconButton(
+            onClick = { expanded = true },
+            modifier = Modifier.size(48.dp).testTag("${tag}_menu"),
+            enabled = enabled
+        ) {
+            Icon(Icons.Default.MoreVert, more, tint = palette.textPrimary.copy(alpha = if (enabled) 1f else .38f),
+                modifier = Modifier.size(22.dp))
+        }
+        TrainPilotDropdownMenu(expanded, onDismissRequest = { expanded = false },
+            border = if (palette.isLiquidGlass) BorderStroke(1.dp, palette.cardBorder.copy(alpha = .30f)) else null) {
+            TrainPilotMenuItem(text = { Text(delete, color = negative) }, onClick = { expanded = false; onDelete() },
                 modifier = Modifier.testTag(tag), enabled = enabled,
-                leadingIcon = { Icon(Icons.Default.Delete, null, tint = com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground) })
+                leadingIcon = { Icon(Icons.Default.Delete, null, Modifier.size(18.dp), tint = negative) })
         }
     }
 }

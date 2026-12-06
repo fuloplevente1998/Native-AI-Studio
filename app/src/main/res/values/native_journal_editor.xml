@@ -13,6 +13,7 @@
     <string name="journal_edit_rir">Tartalék ismétlés (RIR, elhagyható)</string>
     <string name="journal_edit_done">Teljesítve</string>
     <string name="journal_edit_remove">Eltávolítás</string>
+    <string name="journal_edit_set_number">%1$d. sorozat</string>
     <string name="journal_edit_add_set">Sorozat hozzáadása</string>
     <string name="journal_edit_add_exercise">Gyakorlat hozzáadása</string>
     <string name="journal_edit_save">Módosítások mentése</string>

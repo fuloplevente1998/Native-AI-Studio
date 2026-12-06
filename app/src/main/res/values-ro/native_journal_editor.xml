@@ -13,6 +13,7 @@
     <string name="journal_edit_rir">Repetări în rezervă (RIR, opțional)</string>
     <string name="journal_edit_done">Finalizat</string>
     <string name="journal_edit_remove">Elimină</string>
+    <string name="journal_edit_set_number">Seria %1$d</string>
     <string name="journal_edit_add_set">Adaugă serie</string>
     <string name="journal_edit_add_exercise">Adaugă exercițiu</string>
     <string name="journal_edit_save">Salvează modificările</string>

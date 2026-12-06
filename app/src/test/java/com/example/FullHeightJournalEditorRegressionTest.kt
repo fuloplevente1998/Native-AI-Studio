@@ -170,9 +170,14 @@ class FullHeightJournalEditorRegressionTest {
         val button = compose.onNodeWithTag("journal_editor_remove_set_0_0")
         button.assertIsEnabled()
         val visual = compose.onNodeWithTag("journal_editor_remove_set_0_0_visual", useUnmergedTree = true)
+        val title = compose.onNodeWithTag("journal_editor_set_title_0_0").getUnclippedBoundsInRoot()
+        val completed = compose.onNodeWithTag("journal_editor_done_0_0").assertIsOn().getUnclippedBoundsInRoot()
+        assertTrue("Completion must sit between the set label and the trailing remove action",
+            title.right <= completed.left && completed.right <= button.getUnclippedBoundsInRoot().left)
+        assertTrue("Completion must retain a 48 dp target", completed.bottom - completed.top >= 48.dp)
         val liquidBounds = visual.getUnclippedBoundsInRoot()
-        assertEquals(41.dp, liquidBounds.right - liquidBounds.left)
-        assertEquals(41.dp, liquidBounds.bottom - liquidBounds.top)
+        assertEquals(30.dp, liquidBounds.right - liquidBounds.left)
+        assertEquals(30.dp, liquidBounds.bottom - liquidBounds.top)
         button.assertContentDescriptionEquals("Sorozat eltávolítása")
         assertEquals(48.dp, button.getUnclippedBoundsInRoot().let { it.bottom - it.top })
         button.performClick()
@@ -183,8 +188,8 @@ class FullHeightJournalEditorRegressionTest {
         }
         list.performScrollToNode(hasTestTag("journal_editor_remove_set_0_0"))
         val classicBounds = visual.getUnclippedBoundsInRoot()
-        assertEquals(41.dp, classicBounds.right - classicBounds.left)
-        assertEquals(41.dp, classicBounds.bottom - classicBounds.top)
+        assertEquals(30.dp, classicBounds.right - classicBounds.left)
+        assertEquals(30.dp, classicBounds.bottom - classicBounds.top)
         assertEquals(48.dp, button.getUnclippedBoundsInRoot().let { it.bottom - it.top })
         compose.runOnIdle { state = state.copy(saving = true) }
         button.assertIsNotEnabled()
