@@ -326,7 +326,7 @@ internal fun ProgramEditorContent(
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
-                        SmallExerciseVideoButton(exerciseName = ex.localizedName(state.language), exerciseId = ex.id)
+                        SmallExerciseVideoButton(exerciseName = ex.localizedName(state.language), exerciseId = ex.id, chooseSource = true)
                         Spacer(modifier = Modifier.width(4.dp))
                         Box(
                             contentAlignment = Alignment.Center,

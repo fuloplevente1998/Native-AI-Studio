@@ -564,6 +564,7 @@ class JournalWorkoutHealthRegressionTest {
                 TrainPilotStrings.forLanguage(AppLanguage.HU), {}, { opened++ }, {}, {}, {},
                 onDeletedWorkout = { id -> deleted = id; rows = rows.filterNot { it.id == id } })
         } }
+        compose.onNodeWithTag("journal_list_delete_${first.workout.id}_menu").performClick()
         compose.onNodeWithTag("journal_list_delete_${first.workout.id}").performClick()
         compose.waitUntil(10_000) {
             shadowOf(Looper.getMainLooper()).idle()
@@ -572,6 +573,7 @@ class JournalWorkoutHealthRegressionTest {
         assertEquals(0, opened)
         compose.onNodeWithTag("journal_cancel_delete").performClick()
         assertNotNull(awaitNative { db.workoutHistoryDao().getWorkoutWithDetailsById(first.workout.id) })
+        compose.onNodeWithTag("journal_list_delete_${first.workout.id}_menu").performClick()
         compose.onNodeWithTag("journal_list_delete_${first.workout.id}").performClick()
         compose.waitUntil(10_000) {
             shadowOf(Looper.getMainLooper()).idle()
@@ -592,6 +594,7 @@ class JournalWorkoutHealthRegressionTest {
             com.example.ui.screens.LogTabScreen(TrainPilotUiState(loggedWorkouts = listOf(entry)),
                 TrainPilotStrings.forLanguage(AppLanguage.HU), {}, {}, {}, {}, {})
         } }
+        compose.onNodeWithTag("journal_list_delete_missing-row_menu").performClick()
         compose.onNodeWithTag("journal_list_delete_missing-row").performClick()
         compose.waitUntil(10_000) {
             shadowOf(Looper.getMainLooper()).idle()

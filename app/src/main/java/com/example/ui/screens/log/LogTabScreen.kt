@@ -438,10 +438,10 @@ fun LogTabScreen(
                             Text(
                                 text = trL(
                                     uiState.language,
-                                    "$currentFilterLabel • ${filteredLogs.size} rögzített edzés",
-                                    "$currentFilterLabel • ${filteredLogs.size} logged workouts",
-                                    "$currentFilterLabel • ${filteredLogs.size} protokollierte Trainings",
-                                    "$currentFilterLabel • ${filteredLogs.size} antrenamente înregistrate"
+                                    "${filteredLogs.size} rögzített edzés",
+                                    "${filteredLogs.size} logged workouts",
+                                    "${filteredLogs.size} protokollierte Trainings",
+                                    "${filteredLogs.size} antrenamente înregistrate"
                                 ),
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Bold,
@@ -702,8 +702,8 @@ internal fun LogWorkoutCard(
                 }
             }
             // The whole row opens details on a separate screen; a trailing arrow is redundant.
-            com.example.ui.components.TrainPilotDeleteIcon(
-                onDelete, deleteEnabled, "journal_list_delete_${entry.id}", compactVisual = true
+            com.example.ui.components.JournalDeleteMenu(
+                onDelete, deleteEnabled, "journal_list_delete_${entry.id}"
             )
         }
     }

@@ -25,6 +25,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -61,6 +62,7 @@ fun SmallExerciseVideoButton(
     compactIconOnly: Boolean = false,
     exerciseId: String? = null,
     reservedWidth: Dp = 96.dp,
+    chooseSource: Boolean = false,
 ) {
     val openVideo = LocalOpenExerciseVideo.current
     val label = LocalTrainPilotStrings.current.videoLabel
@@ -68,6 +70,27 @@ fun SmallExerciseVideoButton(
     if (openYouTube == null) {
         ExerciseVideoPill(exerciseName, label, compactIconOnly, modifier = modifier) {
             openVideo(exerciseName, exerciseId)
+        }
+    } else if (chooseSource) {
+        var expanded by remember(exerciseName, exerciseId) { mutableStateOf(false) }
+        val offlineLabel = when (LocalTrainPilotStrings.current.language) {
+            com.example.model.AppLanguage.HU -> "Offline klip"
+            com.example.model.AppLanguage.DE -> "Offline-Clip"
+            com.example.model.AppLanguage.RO -> "Clip offline"
+            else -> "Offline clip"
+        }
+        Box(modifier) {
+            ExerciseVideoPill(exerciseName, label) { expanded = true }
+            TrainPilotDropdownMenu(expanded, onDismissRequest = { expanded = false }) {
+                TrainPilotMenuItem(text = { Text(offlineLabel) }, onClick = {
+                    expanded = false
+                    openVideo(exerciseName, exerciseId)
+                }, modifier = Modifier.testTag("exercise_source_offline"))
+                TrainPilotMenuItem(text = { Text("YouTube") }, onClick = {
+                    expanded = false
+                    openYouTube()
+                }, modifier = Modifier.testTag("exercise_source_youtube"))
+            }
         }
     } else {
         val pairMinWidth = (152.dp + reservedWidth) * LocalDensity.current.fontScale.coerceAtLeast(1f)

@@ -55,10 +55,11 @@ class StudioCompactJournalUiRegressionTest {
         } }
         val row = compose.onNodeWithTag("log_card_run").getUnclippedBoundsInRoot()
         val map = compose.onNodeWithTag("journal_route_map_run").getUnclippedBoundsInRoot()
-        val delete = compose.onNodeWithTag("journal_list_delete_run").getUnclippedBoundsInRoot()
-        assertTrue("Map must precede trailing delete", map.right <= delete.left)
-        assertTrue("Delete must be rightmost", delete.right <= row.right && row.right - delete.right < 14.dp)
+        val delete = compose.onNodeWithTag("journal_list_delete_run_menu").getUnclippedBoundsInRoot()
+        assertTrue("Map must precede trailing actions", map.right <= delete.left)
+        assertTrue("More actions must be rightmost", delete.right <= row.right && row.right - delete.right < 14.dp)
         compose.onNodeWithTag("journal_route_map_run").performClick()
+        compose.onNodeWithTag("journal_list_delete_run_menu").performClick()
         compose.onNodeWithTag("journal_list_delete_run").performClick()
         assertEquals(1, mapCalls)
         assertEquals(1, deleteCalls)
@@ -87,6 +88,7 @@ class StudioCompactJournalUiRegressionTest {
         compose.onNodeWithText("Hosszú, elhagyandó gyakorlatlista").assertDoesNotExist()
         row.performClick()
         compose.runOnIdle { assertEquals(1, detailCalls) }
+        compose.onNodeWithTag("journal_list_delete_w1_menu").performClick()
         compose.onNodeWithTag("journal_list_delete_w1").performClick()
         compose.runOnIdle { assertEquals(1, deleteCalls) }
     }

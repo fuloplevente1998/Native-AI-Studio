@@ -14,7 +14,7 @@ import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 
 @Composable
 internal fun StudioLoggedWorkoutEditActions(workoutId: String, language: String, onSaved: () -> Unit,
-    model: JournalViewModel = viewModel(key = "studio-workout-health")) {
+    model: JournalViewModel = viewModel(key = "studio-workout-health"), modifier: Modifier = Modifier) {
     val state by model.uiState.collectAsStateWithLifecycle()
     val editor by model.editor.collectAsStateWithLifecycle()
     val label = when (language.lowercase()) {
@@ -25,7 +25,7 @@ internal fun StudioLoggedWorkoutEditActions(workoutId: String, language: String,
     }
     TrainPilotOutlinedButton(onClick = model::openEditor,
         enabled = !state.deleting && state.detail?.workout?.id == workoutId && editor == null,
-        modifier = Modifier.fillMaxWidth().testTag("studio_journal_edit")) { Text(label) }
+        modifier = modifier.fillMaxWidth().testTag("studio_journal_edit")) { Text(label) }
     editor?.takeIf { it.opened.detail.workout.id == workoutId }?.let {
         StudioNativeEditorTheme { JournalEditorDialog(it, language, model::editDraft, { draft -> model.saveEditor(draft, onSaved) }, model::cancelEditor) }
     }

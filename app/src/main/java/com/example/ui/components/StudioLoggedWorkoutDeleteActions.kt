@@ -3,6 +3,9 @@ package com.example.ui.components
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
 import androidx.compose.runtime.*
@@ -15,10 +18,11 @@ import com.repforge.app.ui.journal.JournalViewModel
 
 @Composable
 internal fun StudioLoggedWorkoutDeleteActions(workoutId: String, onDeleted: (String) -> Unit,
-    model: JournalViewModel = viewModel(key = "studio-workout-health")) {
+    model: JournalViewModel = viewModel(key = "studio-workout-health"), compactMenu: Boolean = false) {
     val state by model.uiState.collectAsStateWithLifecycle()
-    TrainPilotDeleteButton(onClick = model::requestDeleteWorkout,
-        enabled = !state.deleting && state.detail?.workout?.id == workoutId && state.selectedWorkoutId == workoutId,
+    val enabled = !state.deleting && state.detail?.workout?.id == workoutId && state.selectedWorkoutId == workoutId
+    if (compactMenu) JournalDeleteMenu(model::requestDeleteWorkout, enabled, "journal_delete_workout")
+    else TrainPilotDeleteButton(onClick = model::requestDeleteWorkout, enabled = enabled,
         modifier = Modifier.fillMaxWidth().testTag("journal_delete_workout"))
     StudioWorkoutDeleteConfirmation(workoutId, onDeleted, model)
 }
@@ -64,4 +68,32 @@ internal fun StudioWorkoutDeleteConfirmation(workoutId: String?, onDeleted: (Str
         dismissButton = { TextButton(enabled = !state.deleting, onClick = model::cancelDeleteWorkout,
             modifier = Modifier.testTag("journal_cancel_delete")) { Text(word("Mégse", "Cancel", "Abbrechen", "Anulează")) } }
     )
+}
+
+
+@Composable
+internal fun JournalDeleteMenu(onDelete: () -> Unit, enabled: Boolean, tag: String) {
+    val strings = com.example.localization.LocalTrainPilotStrings.current
+    val delete = when (strings.language) {
+        com.example.model.AppLanguage.HU -> "Edzés törlése"
+        com.example.model.AppLanguage.EN -> "Delete workout"
+        com.example.model.AppLanguage.DE -> "Training löschen"
+        com.example.model.AppLanguage.RO -> "Șterge antrenamentul"
+    }
+    val more = when (strings.language) {
+        com.example.model.AppLanguage.HU -> "További műveletek"
+        com.example.model.AppLanguage.EN -> "More actions"
+        com.example.model.AppLanguage.DE -> "Weitere Aktionen"
+        com.example.model.AppLanguage.RO -> "Mai multe acțiuni"
+    }
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        TrainPilotIconButton(onClick = { expanded = true }, modifier = Modifier.size(48.dp).testTag("${tag}_menu"),
+            enabled = enabled) { Icon(Icons.Default.MoreVert, more) }
+        TrainPilotDropdownMenu(expanded, onDismissRequest = { expanded = false }) {
+            TrainPilotMenuItem(text = { Text(delete) }, onClick = { expanded = false; onDelete() },
+                modifier = Modifier.testTag(tag), enabled = enabled,
+                leadingIcon = { Icon(Icons.Default.Delete, null, tint = com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground) })
+        }
+    }
 }
