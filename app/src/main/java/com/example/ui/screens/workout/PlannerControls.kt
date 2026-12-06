@@ -344,24 +344,35 @@ internal fun CalendarReplanPreview(
     programId: String?
 ) {
     val palette = LocalTrainPilotPalette.current
-    val previewItems = remember(state.calendarEvents, state.programs, state.calendarYearMonth,
+    val preview = remember(state.calendarEvents, state.programs, state.calendarYearMonth,
         state.selectedCalendarDay, state.planningCadenceHu, state.planningTime, state.planningWeeksCount,
         state.planningDurationMin, state.language, programId, selectedFirstDay, selectedNewStartDate) {
-        programId?.let { id ->
-            StudioCalendarPlanning.preview(state, selectedNewStartDate, selectedFirstDay, id)
-                .take(3)
-        }.orEmpty()
-    }
+        programId?.let { StudioCalendarPlanning.preview(state, selectedNewStartDate, selectedFirstDay, it) }
+    } ?: return
     val dateFormat = remember(state.language) {
         DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
             .withLocale(Locale.forLanguageTag(state.language.code))
     }
-    if (previewItems.isNotEmpty()) Text(
+    if (preview.replaced.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            trW(state.language, "Az első lecserélt időpontok", "First slots being replaced",
+                "Erste ersetzte Termine", "Primele intervale înlocuite"),
+            style = MaterialTheme.typography.labelLarge, color = palette.textSecondary
+        )
+        preview.replaced.take(3).forEach { event ->
+            Text(
+                "${event.titleHu} · ${LocalDate.parse(event.dateIso).format(dateFormat)} · ${event.timeLabel}",
+                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
+                modifier = Modifier.testTag("calendar_replan_previous_${event.id}")
+            )
+        }
+    }
+    if (preview.upcoming.isNotEmpty()) Text(
         trW(state.language, "Az első tervezett edzések", "First planned workouts",
             "Erste geplante Trainings", "Primele antrenamente planificate"),
         style = MaterialTheme.typography.labelLarge, color = palette.textSecondary
     )
-    previewItems.forEach { event ->
+    preview.upcoming.take(3).forEach { event ->
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                 .testTag("calendar_replan_preview_${event.dateIso}"),

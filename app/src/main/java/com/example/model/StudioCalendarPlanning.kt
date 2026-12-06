@@ -32,19 +32,29 @@ internal object StudioCalendarPlanning {
         }.toList()
     }
 
-    fun preview(state: TrainPilotUiState, newStartDate: String, firstDay: String, programId: String): List<CalendarDayEvent> {
+    data class ReplanPreview(
+        val replaced: List<CalendarDayEvent>,
+        val upcoming: List<CalendarDayEvent>
+    )
+
+    fun preview(state: TrainPilotUiState, newStartDate: String, firstDay: String, programId: String): ReplanPreview {
         val previewState = state.copy(
             planningStartDate = newStartDate,
             planningFirstDayHu = firstDay,
             programs = state.programs.map { program -> program.copy(isActive = program.id == programId) }
         )
-        return build(previewState).newEvents
+        val plan = build(previewState)
+        val month = YearMonth.parse(state.calendarYearMonth)
+        val replaced = plan.replacedEvents.sortedWith(compareBy({ eventDate(it, month) }, { it.timeLabel }))
+            .map { event -> event.copy(dateIso = eventDate(event, month).toString()) }
+        return ReplanPreview(replaced, plan.newEvents)
     }
 
     private data class Plan(
         val start: LocalDate,
         val retainedEvents: List<CalendarDayEvent>,
-        val newEvents: List<CalendarDayEvent>
+        val newEvents: List<CalendarDayEvent>,
+        val replacedEvents: List<CalendarDayEvent>
     )
 
     private fun eventDate(event: CalendarDayEvent, month: YearMonth): LocalDate =
@@ -56,9 +66,11 @@ internal object StudioCalendarPlanning {
         val start = startDate(state.planningStartDate,
             month.atDay(state.selectedCalendarDay.coerceIn(1, month.lengthOfMonth())))
         val end = start.plusWeeks(state.planningWeeksCount.coerceIn(1, 12).toLong())
-        val retained = state.calendarEvents.filter { event ->
-            event.status != CalendarEventStatus.PLANNED || eventDate(event, month) < start || eventDate(event, month) >= end
-        }.map { event ->
+        val (replaced, kept) = state.calendarEvents.partition { event ->
+            val day = eventDate(event, month)
+            event.status == CalendarEventStatus.PLANNED && day >= start && day < end
+        }
+        val retained = kept.map { event ->
             // Freeze legacy day-only rows in their original month before moving the viewport.
             if (event.dateIso.isBlank()) event.copy(dateIso = eventDate(event, month).toString()) else event
         }
@@ -80,7 +92,7 @@ internal object StudioCalendarPlanning {
                     programId = program?.id.orEmpty(), dayId = dayId
                 ).also { index++ }
             }
-        return Plan(start, retained, planned)
+        return Plan(start, retained, planned, replaced)
     }
 
     fun plan(state: TrainPilotUiState): TrainPilotUiState {
