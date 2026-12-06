@@ -9,6 +9,7 @@ import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassTile
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,7 +30,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -69,44 +74,41 @@ fun QuickWorkoutHubSheet(
                 qw(language, "Kültéri", "Outdoor", "Outdoor", "Exterior")
             )
             val segShape = RoundedCornerShape(14.dp)
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("quick_workout_header"),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (palette.isLiquidGlass) {
-                LiquidSegmentedTabs(tabs, tab, onSelectTab, "quick_workout_track",
-                    modifier = Modifier.weight(1f),
-                    itemTag = { "quick_tab_$it" }, weights = tabs.map { trainPilotLabelWeight(it, tabs) }) { i, label, selected ->
-                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                        WorkoutModeArt(modes[i], Modifier.width(35.dp), height = 28.dp, selected = selected)
-                        TrainPilotFitText(label, textAlign = TextAlign.Center, modifier = Modifier.testTag("quick_tab_label_$i"))
-                    }
-                }
-            } else Surface(shape = segShape, color = palette.glassCardFill(palette.surfaceCard),
-                modifier = Modifier.weight(1f)
-                    .trainPilotGlassMaterial(palette, segShape)
-                    .trainPilotBorder(1.dp, palette.cardBorder, segShape)) {
-                Row(Modifier.padding(3.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                    tabs.forEachIndexed { i, label ->
-                        val selected = i == tab
-                        val shape = RoundedCornerShape(11.dp)
-                        Surface(shape = shape, color = if (selected) palette.glassStateTile(palette.primary, palette.primary, strong = true) else palette.glassTile(palette.surfaceCard),
-                            // 2784: longer labels get more room; the whole word always shows (font steps down if needed).
-                            modifier = Modifier.weight(trainPilotLabelWeight(label, tabs)).heightIn(min = 48.dp)
-                                .trainPilotClickable(shape) { onSelectTab(i) }.testTag("quick_tab_$i")) {
-                            Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                WorkoutModeArt(modes[i], Modifier.width(35.dp), height = 28.dp, selected = selected)
-                                TrainPilotFitText(label, style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (selected && !palette.isLiquidGlass) palette.onPrimary else palette.textPrimary,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.testTag("quick_tab_label_$i"))
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
+                .testTag("quick_workout_header")) {
+                val inline = maxWidth >= 344.dp && LocalDensity.current.fontScale <= 1.2f
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (palette.isLiquidGlass) {
+                        LiquidSegmentedTabs(tabs, tab, onSelectTab, "quick_workout_track",
+                            modifier = Modifier.weight(1f), itemTag = { "quick_tab_$it" },
+                            weights = tabs.map { trainPilotLabelWeight(it, tabs) }) { i, label, selected ->
+                            QuickWorkoutTabLabel(modes[i], i, label, selected, inline)
+                        }
+                    } else Surface(shape = segShape, color = palette.glassCardFill(palette.surfaceCard),
+                        modifier = Modifier.weight(1f).trainPilotGlassMaterial(palette, segShape)
+                            .trainPilotBorder(1.dp, palette.cardBorder, segShape)) {
+                        Row(Modifier.padding(2.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                            tabs.forEachIndexed { i, label ->
+                                val selected = i == tab
+                                val shape = RoundedCornerShape(11.dp)
+                                Surface(
+                                    shape = shape,
+                                    color = if (selected) palette.glassStateTile(palette.primary, palette.primary, strong = true)
+                                        else palette.glassTile(palette.surfaceCard),
+                                    modifier = Modifier.weight(trainPilotLabelWeight(label, tabs)).heightIn(min = 48.dp)
+                                        .semantics { this.selected = selected }
+                                        .trainPilotClickable(shape) { onSelectTab(i) }.testTag("quick_tab_$i")
+                                ) {
+                                    Box(Modifier.padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                                        QuickWorkoutTabLabel(modes[i], i, label, selected, inline,
+                                            if (selected) palette.onPrimary else palette.textPrimary)
+                                    }
+                                }
                             }
                         }
                     }
+                    TrainPilotRedCloseButton(onClick = onDismiss, modifier = Modifier.testTag("quick_workout_close"))
                 }
-            }
-                TrainPilotRedCloseButton(onClick = onDismiss, modifier = Modifier.testTag("quick_workout_close"))
             }
             Box(Modifier.fillMaxWidth().weight(1f).testTag("quick_workout_body")) {
                 when (tab) {
@@ -115,6 +117,34 @@ fun QuickWorkoutHubSheet(
                     else -> QuickOutdoorTab(language, onStartOutdoor)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun QuickWorkoutTabLabel(
+    mode: QuickWorkoutMode,
+    index: Int,
+    label: String,
+    selected: Boolean,
+    inline: Boolean,
+    color: Color = Color.Unspecified
+) {
+    val text: @Composable (Modifier) -> Unit = { modifier ->
+        TrainPilotFitText(label, style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = color, textAlign = TextAlign.Center, modifier = modifier.testTag("quick_tab_label_$index"))
+    }
+    if (inline) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            WorkoutModeArt(mode, Modifier.width(21.dp), height = 21.dp, selected = selected)
+            text(Modifier.weight(1f))
+        }
+    } else {
+        Column(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            WorkoutModeArt(mode, Modifier.width(21.dp), height = 21.dp, selected = selected)
+            text(Modifier)
         }
     }
 }

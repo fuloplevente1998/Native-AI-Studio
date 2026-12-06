@@ -13,6 +13,7 @@ internal enum class ExerciseMuscleRegion(
     CHEST(ExerciseCategory.CHEST, "Mell", "Chest", "Brust", "Piept", catalogKey = "chest"),
     BACK(ExerciseCategory.BACK, "Hát", "Back", "Rücken", "Spate", catalogKey = "back"),
     SHOULDERS(ExerciseCategory.SHOULDERS, "Váll", "Shoulders", "Schultern", "Umeri", catalogKey = "shoulders"),
+    ARMS(ExerciseCategory.ARMS, "Kar", "Arms", "Arme", "Brațe", catalogKey = "arms"),
     BICEPS(ExerciseCategory.ARMS, "Bicepsz", "Biceps", "Bizeps", "Biceps", catalogKey = "biceps"),
     TRICEPS(ExerciseCategory.ARMS, "Tricepsz", "Triceps", "Trizeps", "Triceps", catalogKey = "triceps"),
     FOREARMS(ExerciseCategory.ARMS, "Alkar", "Forearms", "Unterarme", "Antebrațe", catalogKey = "forearms"),
@@ -55,12 +56,15 @@ internal enum class ExerciseMuscleRegion(
     }
 
     fun matches(exercise: ExerciseItem): Boolean {
+        if (this == ARMS) return exercise.category == category
         if (catalogKey == null) return !exercise.isCustom && exercise.category == category && exercise.id in exerciseIds
         if (exercise.catalogMuscleKeys.isNotEmpty()) return exercise.catalogMuscleKeys.any { canonicalMuscleKey(it) == catalogKey }
         return catalogKey in categoryMuscleKeys && exercise.category == category
     }
 
     companion object {
+        fun forCategory(category: ExerciseCategory): ExerciseMuscleRegion? = entries.firstOrNull { it.category == category }
+
         private val categoryMuscleKeys = setOf("chest", "back", "shoulders", "core", "legs")
 
         fun catalogLabel(key: String, language: AppLanguage): String =

@@ -16,9 +16,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -58,16 +60,18 @@ internal fun ExerciseEquipmentPicker(
     language: AppLanguage,
     options: List<ExerciseEquipmentFilter>,
     selected: ExerciseEquipmentFilter?,
+    modifier: Modifier = Modifier,
     onSelect: (ExerciseEquipmentFilter?) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
     val selection = palette.selectionColors()
     var expanded by remember { mutableStateOf(false) }
-    Box {
+    Box(modifier) {
         TrainPilotFilterChip(
             selected = selected != null, onClick = { expanded = true },
             label = { Text(selected?.label(language) ?: trW(language, "Felszerelés", "Equipment", "Ausrüstung", "Echipament")) },
-            modifier = Modifier.testTag("exercise_equipment_filter"), liveGlass = false
+            leadingIcon = { Icon(Icons.Default.FitnessCenter, null, modifier = Modifier.size(18.dp)) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("exercise_equipment_filter"), liveGlass = false
         )
         TrainPilotDropdownMenu(
             expanded, onDismissRequest = { expanded = false },
@@ -181,7 +185,7 @@ private val muscleOptions = listOf(null) + ExerciseMuscleRegion.entries.groupBy 
 private val ExerciseMuscleRegion.grayscaleMask: Boolean
     get() = when (this) {
         ExerciseMuscleRegion.CHEST, ExerciseMuscleRegion.BACK, ExerciseMuscleRegion.SHOULDERS,
-        ExerciseMuscleRegion.LEGS, ExerciseMuscleRegion.CORE -> true
+        ExerciseMuscleRegion.LEGS, ExerciseMuscleRegion.CORE, ExerciseMuscleRegion.ARMS -> true
         else -> false
     }
 
@@ -190,6 +194,7 @@ private val ExerciseMuscleRegion.layer: Int
         ExerciseMuscleRegion.CHEST -> R.drawable.progress_muscle_chest_main
         ExerciseMuscleRegion.BACK -> R.drawable.progress_muscle_back_main
         ExerciseMuscleRegion.SHOULDERS -> R.drawable.progress_muscle_shoulders_main
+        ExerciseMuscleRegion.ARMS -> R.drawable.progress_muscle_arms_main
         ExerciseMuscleRegion.LEGS -> R.drawable.progress_muscle_legs_main
         ExerciseMuscleRegion.CORE -> R.drawable.progress_muscle_core_main
         ExerciseMuscleRegion.BICEPS -> R.drawable.exercise_region_biceps

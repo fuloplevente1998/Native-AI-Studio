@@ -3,6 +3,12 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## 1.6.1 / 2836 – kompakt gyakorlatválasztó
+
+- A jóváhagyott B elrendezés a Gyakorlatkönyvtárban és a Gyors edzés Ismétléses és Időzített fülén. A Gyors edzés mindhárom módja a fejlécben marad, keskeny nézetben az ikon a felirat fölé kerül.
+- Az izomszűrés az Izomtérképben érhető el, a Kar és az Összes izom is itt választható. Az aktív izom a gomb feliratában jelenik meg. A csillag a kedvenceket, a személyikon a saját gyakorlatokat szűri, a plusz új gyakorlatot indít.
+- Telefon `283600`, Wear `283602`. [Kiadási szöveg négy nyelven](docs/play-release-notes/1.6.1.md). A teljes regresszió a megszokott GitHub Actions folyamatban fut.
+
 ## 1.6.0 / 2835 – teljes alakos izomterhelés
 
 - A [#501](https://github.com/fuloplevente1998/Native-AI-Studio/pull/501) új belső kódja telefonon `283500`, Wearen `283502`. A megjelenített verzió `1.6.0`.

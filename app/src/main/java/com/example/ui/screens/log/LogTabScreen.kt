@@ -534,7 +534,8 @@ fun LogTabScreen(
 internal fun CompactJournalSearchField(
     value: String,
     onValueChange: (String) -> Unit,
-    placeholder: String
+    placeholder: String,
+    modifier: Modifier = Modifier
 ) {
     val palette = LocalTrainPilotPalette.current
     val shape = RoundedCornerShape(14.dp)
@@ -546,7 +547,7 @@ internal fun CompactJournalSearchField(
         ))
     }
     Row(
-        modifier = Modifier.fillMaxWidth().height(48.dp)
+        modifier = modifier.fillMaxWidth().height(48.dp)
             .clip(shape)
             .background(palette.glassTintedTile(palette.surfaceCard))
             .then(if (palette.isLiquidGlass) Modifier.border(1.dp, edge, shape)
@@ -574,8 +575,8 @@ internal fun CompactJournalSearchField(
             decorationBox = { innerTextField ->
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterStart) {
                     if (value.isEmpty()) {
-                        Text(placeholder, color = palette.textMuted,
-                            style = MaterialTheme.typography.bodyMedium)
+                        Text(placeholder, color = palette.textMuted, style = MaterialTheme.typography.bodyMedium,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     innerTextField()
                 }

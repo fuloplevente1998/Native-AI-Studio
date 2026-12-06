@@ -43,7 +43,7 @@ nagy fájlok sorai frissülnek.
 | Kezdőlap | `ex/ui/screens/HomeScreen.kt` |
 | Mai állapot csempék és lenyíló lap | `ex/ui/screens/StudioTodayStatusGrid.kt`, `ex/ui/screens/health/HealthTodayStatusSheet.kt`, `ex/ui/screens/health/HealthTodayTileExtras.kt`, `ex/ui/screens/health/HealthTiles.kt` |
 | Heti célok | `ex/ui/components/WeeklyGoals.kt`, `ex/ui/screens/health/HealthWeightAndGoals.kt` (`HealthWeeklyGoalsPanel`) |
-| Gyors edzés lap | `ex/ui/components/QuickWorkoutHubSheet.kt` |
+| Gyors edzés lap | `ex/ui/components/QuickWorkoutHubSheet.kt`; a fejléc és a beágyazott választó regressziója: `Post2757PresentationRegressionTest.kt` |
 | Coach tanács kártya | `ex/ui/components/HomeCoachAdviceCard.kt`, `rf/ui/coach/*` |
 
 ## Edzés fül, programok, naptár, könyvtár
@@ -52,7 +52,7 @@ nagy fájlok sorai frissülnek.
 | Edzés fül, módcsempék, napkártyák | `ex/ui/screens/workout/WorkoutTabScreen.kt`, `ex/ui/screens/WorkoutTabDayCards.kt` |
 | Programlista, programkártya, szerkesztő | `ex/ui/screens/workout/ProgramsListScreen.kt`, `ex/ui/screens/workout/ProgramCard.kt`, `ex/ui/screens/workout/ProgramEditorScreen.kt`; mentés `rf/StudioProgramSave.kt`, `rf/NativeProgramEditor.kt` |
 | Naptár tervező | `ex/ui/screens/workout/CalendarPlannerScreen.kt`, `ex/ui/screens/workout/PlannerControls.kt`; logika `ex/model/StudioCalendarPlanning.kt`, `rf/ui/calendar/*` |
-| Gyakorlatkönyvtár, részletek, saját gyakorlat | `ex/ui/screens/workout/ExerciseLibraryScreen.kt`, `ExerciseMusclePicker.kt`, `ex/model/ExerciseMuscleRegion.kt`, `ex/ui/screens/workout/ExerciseDetailScreen.kt`, `ex/ui/screens/workout/AddCustomExerciseDialog.kt`; `trW` a `ex/ui/screens/workout/WorkoutScreenText.kt` |
+| Gyakorlatkönyvtár és Gyors edzés közös szűrősora, gyakorlatrészletek | `ex/ui/screens/workout/ExerciseLibraryScreen.kt`, `ExerciseMusclePicker.kt`, `ex/model/ExerciseMuscleRegion.kt`, `ex/ui/screens/workout/ExerciseDetailScreen.kt`, `ex/ui/screens/workout/AddCustomExerciseDialog.kt`; `trW` a `ex/ui/screens/workout/WorkoutScreenText.kt` |
 | Izomtérkép, élő kijelölés, segédizmok, felszerelés | `ExerciseLibraryScreen.kt`, `ExerciseMusclePicker.kt`, `drawable-nodpi/exercise_anatomy_full.webp`, `drawable/exercise_region_calves.xml`, közös intenzitásmaszk: `ex/ui/components/visual/AnatomicalFigure.kt`; normál és Liquid regresszió: `app/src/test/java/com/example/ExerciseLibraryCompactRegressionTest.kt` |
 | Személyes tervező (első profil) | `ex/ui/components/StudioPersonalPlannerDialog.kt`, `ex/ui/components/common/PersonalPlannerModal.kt` |
 
