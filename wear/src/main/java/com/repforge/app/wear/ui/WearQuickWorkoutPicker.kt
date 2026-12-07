@@ -24,14 +24,15 @@ internal fun QuickWorkoutPicker(
     var page by rememberSaveable { mutableIntStateOf(0) }
     val adding = active?.quickWorkout == true
     val catalog = home?.quickExercises.orEmpty()
+    val alreadyInWorkout = active?.queuedOrRecordedExerciseIds.orEmpty()
     val matches =
-        remember(catalog, query, active?.exercises) {
+        remember(catalog, query, adding, alreadyInWorkout) {
             val needle = query.trim()
             catalog.filter { item ->
                 (needle.isBlank() ||
                     item.name.contains(needle, ignoreCase = true) ||
                     item.id.contains(needle, ignoreCase = true)) &&
-                    (!adding || active?.exercises?.none { it.id == item.id } == true)
+                    (!adding || item.id !in alreadyInWorkout)
             }
         }
     val pageCount = ((matches.size + 11) / 12).coerceAtLeast(1)

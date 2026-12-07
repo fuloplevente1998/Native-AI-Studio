@@ -13,6 +13,7 @@ Felhasználói próba, 2026. december 7. A pontos telepített build és az órat
 - Google engedélyezés és hibaüzenetek. [GoogleSyncRepository.kt](../app/src/main/java/com/repforge/app/GoogleSyncRepository.kt) · [NativeGoogleAuthorizationPolicy.kt](../app/src/main/java/com/repforge/app/NativeGoogleAuthorizationPolicy.kt)
 - Wear kezdőképernyő műveletei. [WearHomeDashboard.kt](../wear/src/main/java/com/repforge/app/wear/WearHomeDashboard.kt) · [WearHomeDashboardState.kt](../wear/src/main/java/com/repforge/app/wear/WearHomeDashboardState.kt)
 - A telefonos méréskérés és az órás visszaigazolás. [VmWatchMeasurement.kt](../app/src/main/java/com/example/ui/viewmodel/VmWatchMeasurement.kt) · [StudioWorkoutHandoverBar.kt](../app/src/main/java/com/example/ui/components/StudioWorkoutHandoverBar.kt)
+- A Beállításokból indított átadás a megnyitott panel látható ablakát ellenőrzi. [VmWatch.kt](../app/src/main/java/com/example/ui/viewmodel/VmWatch.kt) · [WearSyncRepository.kt](../app/src/main/java/com/repforge/app/WearSyncRepository.kt)
 
 ## Aktív edzés gyakorlatlistája
 

@@ -1061,7 +1061,7 @@ object WearSyncRepository {
      * Opens the watch app remotely to start sensor measurement for the active phone workout.
      */
     suspend fun startWatchMeasurementRemotely(activity: Activity, workoutId: String, requestOwnership: Boolean = false,
-        expectedNode: String? = null, stillRequested: () -> Boolean = { true }): Result<Boolean> =
+        expectedNode: String? = null, foregroundView: android.view.View? = null, stillRequested: () -> Boolean = { true }): Result<Boolean> =
         withContext(Dispatchers.Main) {
             val requestedAt = SystemClock.elapsedRealtime()
             try {
@@ -1076,7 +1076,10 @@ object WearSyncRepository {
                 }
                 fun currentFrame(): JSONObject {
                     NativePrivacyControls.requireEnabled(activity, NativePrivacyControls.TRAINPILOT_WEAR)
-                    check(SystemClock.elapsedRealtime() - requestedAt <= 15_000L && activity.hasWindowFocus() &&
+                    // A Settings sheet owns window focus while the parent Activity is visible.
+                    val focused = foregroundView?.let { it.isAttachedToWindow && it.isShown && it.hasWindowFocus() }
+                        ?: activity.hasWindowFocus()
+                    check(SystemClock.elapsedRealtime() - requestedAt <= 15_000L && !activity.isFinishing && !activity.isDestroyed && focused &&
                         stillRequested()) { "The watch start request is no longer visible or has expired." }
                     return checkNotNull(ActiveWorkoutStore.current(activity)?.takeIf {
                         wearRemoteStartAllowed(it, workoutId, requestOwnership)

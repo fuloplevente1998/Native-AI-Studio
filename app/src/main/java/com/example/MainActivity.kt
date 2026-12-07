@@ -935,6 +935,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     }
 
                     SubScreen.WATCH_AND_SYNC -> {
+                        val watchSettingsView = androidx.compose.ui.platform.LocalView.current
                         LaunchedEffect(uiState.trainPilotWearEnabled) {
                             if (uiState.trainPilotWearEnabled) viewModel.requestWatchDeviceInfo()
                         }
@@ -944,7 +945,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onBack = { viewModel.navigateBack() },
                             onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
                             onRefreshWatchInfo = viewModel::requestWatchDeviceInfo,
-                            onToggleControlMode = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+                            onToggleControlMode = { viewModel.toggleWatchControlMode(context as? android.app.Activity, watchSettingsView) },
                             onRequestPermission = requestPlatformPermission,
                             onShowBanner = { viewModel.showBannerMessage(it) }
                         )

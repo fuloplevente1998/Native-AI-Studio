@@ -14,10 +14,11 @@ import java.time.format.DateTimeFormatter
 import com.repforge.app.PhoneOwnership193
 
 // Watch, Settings, Backup & Permissions Actions (P0-04: real Wear OS node & ACK check)
-fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? = null) {
+fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? = null, foregroundView: android.view.View? = null) {
     val ctx = nativeContext ?: return
     val scope = nativeScope ?: return
     if (_uiState.value.watchControlPending || _uiState.value.isSavingWorkout) return
+    val originatingScreen = _uiState.value.currentSubScreen
     scope.launch(Dispatchers.Main.immediate) {
         val active = ActiveWorkoutStore.current(ctx)?.takeIf { it.optBoolean("active") }
         if (active == null) { showBannerMessage("Nincs átadható aktív edzés."); return@launch }
@@ -58,7 +59,8 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
                 com.repforge.app.StudioWorkoutBridge.pauseForHandover(ctx, id)
                 kotlinx.coroutines.withTimeout(15_000) {
                     WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = true,
-                        expectedNode = nodes.single().id).getOrThrow()
+                        expectedNode = nodes.single().id, foregroundView = foregroundView,
+                        stillRequested = { foregroundView == null || _uiState.value.currentSubScreen == originatingScreen }).getOrThrow()
                 }
                 // Remote activity launch is a request, not an ownership receipt.
                 awaitOwner("watch")
