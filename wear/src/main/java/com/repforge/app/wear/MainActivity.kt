@@ -67,6 +67,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
     private var lastRemoteRefreshAt=0L
     private fun releaseRemoteStart() {
         remoteStartFinished=true;uiHandler.removeCallbacks(remoteStartTimeout)
+        WearWorkoutHandoff.clear(this)
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);setTurnScreenOn(false)
     }
     private val remoteStartTimeout=Runnable {
@@ -74,10 +75,13 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         val current=workout.value
         if(activityResumed && remoteMeasurementRequested) {
             val pending=remoteMeasurementStart ?: return@Runnable
-            val message=if(!pending.matches(current?.workoutId,current?.revision ?: 0L))
-                "Az edzés még nem érkezett meg. Ellenőrizd a telefon és az óra kapcsolatát."
-            else "A mérés indulása még nem igazolt. Nyisd meg az Órás mérések oldalt."
-            WearLiveHealth.publish(this,pending.workoutId,"startTimeout",message)
+            val message = when {
+                !pending.matches(current?.workoutId, current?.revision ?: 0L) ->
+                    "Az edzés még nem érkezett meg. Ellenőrizd a telefon és az óra kapcsolatát."
+                remoteOwnershipRequested -> "Az edzés átadása még nincs visszaigazolva. Ellenőrizd a telefon állapotát."
+                else -> "A mérés indulása még nem igazolt. Nyisd meg az Órás mérések oldalt."
+            }
+            if (!remoteOwnershipRequested) WearLiveHealth.publish(this, pending.workoutId, "startTimeout", message)
             Toast.makeText(this,message,Toast.LENGTH_LONG).show()
         }
     }
@@ -92,13 +96,19 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
             WearCommandOutbox.flush(this@MainActivity)
             refreshSaveSync()
             if(workout.value==null && WearHealthStore.active(this@MainActivity).isNotBlank())WearHealthService.stop(this@MainActivity)
-            if(remoteMeasurementRequested && !remoteWorkoutAccepted && !remoteStartFinished && remoteMeasurementStart?.matches(workout.value?.workoutId,workout.value?.revision ?: 0L)!=true && android.os.SystemClock.elapsedRealtime()-lastRemoteRefreshAt>=2000L) {
-                lastRemoteRefreshAt=android.os.SystemClock.elapsedRealtime()
-                val cached=WorkoutSnapshotStore.load(this@MainActivity)
-                if(remoteMeasurementStart?.matches(cached?.workoutId,cached?.revision ?: 0L)==true) {
-                    workout.value=cached;restoreRestFromSnapshot(cached);startHealthIfEnabled()
-                } else remoteMeasurementStart?.let { WearWorkoutHandoff.request(this@MainActivity,it) }
-                refreshFromDataLayer()
+            if (remoteMeasurementRequested && !remoteWorkoutAccepted && !remoteStartFinished &&
+                android.os.SystemClock.elapsedRealtime() - lastRemoteRefreshAt >= 2000L) {
+                lastRemoteRefreshAt = android.os.SystemClock.elapsedRealtime()
+                val pending = remoteMeasurementStart
+                val cached = WorkoutSnapshotStore.load(this@MainActivity)
+                if (pending?.matches(cached?.workoutId, cached?.revision ?: 0L) == true) {
+                    workout.value = cached
+                    restoreRestFromSnapshot(cached)
+                    startHealthIfEnabled()
+                } else if (pending != null) {
+                    requestRemoteWorkout(pending)
+                    refreshFromDataLayer()
+                }
             }
             val currentWorkout=workout.value
             if(currentWorkout!=null && !currentWorkout.workoutPaused && WearHealthStore.enabled(this@MainActivity) && healthAllowed()) {
@@ -219,7 +229,9 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         measuring.value=WearHealthStore.enabled(this);gpsEnabled.value=WearHealthStore.gps(this)
         val route=current?.takeIf { it.ownershipProtocol193==1 }?.let { WearGps193.status(this,it.workoutId) }
         if(gpsRoute193.value?.toString()!=route?.toString())gpsRoute193.value=route
-        if(remoteMeasurementRequested && !remoteStartFinished && remoteMeasurementStart?.matches(workout.value?.workoutId,workout.value?.revision ?: 0L)==true && health.value?.optString("state") in listOf("active","paused","ended","error"))releaseRemoteStart()
+        if (remoteMeasurementRequested && !remoteOwnershipRequested && !remoteStartFinished &&
+            remoteMeasurementStart?.matches(workout.value?.workoutId, workout.value?.revision ?: 0L) == true &&
+            health.value?.optString("state") in listOf("active", "paused", "ended", "error")) releaseRemoteStart()
     }
     private fun refreshHomeIndicators(force: Boolean=false) {
         val now=android.os.SystemClock.elapsedRealtime()
@@ -273,14 +285,17 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         if (remoteOwnershipRequested) {
             if (wearRemoteOwnershipMayRequest(remoteOwnershipRequested && !remoteStartFinished, remoteOwnershipSent, activityResumed,
                     remoteMeasurementStart, current)) {
+                val pending = remoteMeasurementStart
                 remoteOwnershipSent = true
-                WearOwnership193.request(this)
+                WearOwnership193.request(this,
+                    stillRequested = { activityResumed && !remoteStartFinished && remoteMeasurementStart === pending },
+                    onResult = { sent -> if (remoteMeasurementStart === pending) remoteOwnershipSent = sent })
             }
             // Handoff is separate from starting sensors: wait for a committed owner and explicit Continue.
             if (current.timerOwner != "watch" || WearOwnership193.pending(current)) return
             releaseRemoteStart()
         }
-        if(current.workoutPaused)return
+        if(current.workoutPaused || (remoteMeasurementRequested && remoteStartFinished && !remoteWorkoutAccepted && !remoteOwnershipRequested))return
         // 2809: a restored phone-owned copy waits for the phone's current state (refreshFromDataLayer re-runs this).
         if(!wearMayAutoRecord2809(current,WorkoutSnapshotStore.phoneStateApplied,remoteMeasurementRequested||userHealthRequest2809))return
         if(!wearMeasurementMayStart(remoteMeasurementRequested,remoteWorkoutAccepted,remoteMeasurementStart,current.workoutId,current.revision))return
@@ -364,6 +379,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         remoteOwnershipRequested=remoteMeasurementStart!=null && uri?.getQueryParameter("ownership")=="watch"
         remoteOwnershipSent=false
         remoteStartNoticeShown=false;remoteStartFinished=false;remoteWorkoutAccepted=false;lastRemoteRefreshAt=0L;uiHandler.removeCallbacks(remoteStartTimeout)
+        WearWorkoutHandoff.clear(this)
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setTurnScreenOn(remoteMeasurementRequested && remoteMeasurementStart!=null)
         if(remoteMeasurementRequested && remoteMeasurementStart!=null){
@@ -371,11 +387,17 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             uiHandler.postDelayed(remoteStartTimeout,15000)
             WearLiveHealth.publish(this,remoteMeasurementStart!!.workoutId,"waitingWorkout")
-            WearWorkoutHandoff.request(this,remoteMeasurementStart!!)
+            requestRemoteWorkout(remoteMeasurementStart!!)
         }
         routeRequest.value=if(remoteMeasurementRequested)"workout" else intent.getStringExtra("destination")?.takeIf { it in listOf("home","workout","summary","menu","calendar","gpsRoute193") }
         if(remoteMeasurementRequested && remoteMeasurementStart==null)Toast.makeText(this,"Érvénytelen edzésindítás. Nyisd meg az aktuális edzést.",Toast.LENGTH_LONG).show()
     }
+    private fun requestRemoteWorkout(start: WearMeasurementStart) {
+        WearWorkoutHandoff.request(this, start) {
+            remoteMeasurementStart === start && !remoteStartFinished
+        }
+    }
+
     private fun openOnPhone() {
         try {
             val task=RemoteActivityHelper(this,mainExecutor).startRemoteActivity(Intent(Intent.ACTION_VIEW).setData(Uri.parse("trainpilot://wear/open")).addCategory(Intent.CATEGORY_BROWSABLE),null)
@@ -510,6 +532,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
     override fun onDestroy() {
         gpsRequest193=null;uiHandler.removeCallbacks(gpsTimeout193)
         uiHandler.removeCallbacks(remoteStartTimeout)
+        WearWorkoutHandoff.clear(this)
         restTimer?.cancel()
         super.onDestroy()
     }

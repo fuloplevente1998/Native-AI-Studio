@@ -16,6 +16,9 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeout
 import org.json.JSONObject
 
+private fun TrainPilotViewModel.watchMeasurementChecking() =
+    tr("Órás mérés ellenőrzése…", "Checking watch recording…", "Uhrmessung wird geprüft…", "Se verifică măsurarea ceasului…")
+
 /** Only an unpaused phone-owned workout can request recording. */
 internal fun watchMeasurementEligible(frame: JSONObject?, workoutId: String): Boolean =
     frame != null && workoutId.isNotBlank() && frame.optBoolean("active") &&
@@ -34,8 +37,7 @@ internal fun TrainPilotViewModel.queueWatchMeasurementStart(frame: JSONObject) {
     if (!watchMeasurementEligible(frame, id)) return
     if (pendingWatchMeasurementStart.value?.frame(ctx, frame) != null) return
     val admission = PhoneMeasurementReconnect351.admit(ctx, frame) ?: return
-    _uiState.update { it.copy(watchMeasurementStatusId = id, watchMeasurementStatus =
-        tr("Órás mérés ellenőrzése…", "Checking watch recording…", "Uhrmessung wird geprüft…", "Se verifică măsurarea ceasului…")) }
+    _uiState.update { it.copy(watchMeasurementStatusId = id, watchMeasurementStatus = watchMeasurementChecking()) }
     PhoneMeasurementReconnect351.arm(admission)
     pendingWatchMeasurementStart.value = admission
 }
@@ -44,6 +46,7 @@ internal fun TrainPilotViewModel.queueWatchMeasurementStart(frame: JSONObject) {
 internal suspend fun TrainPilotViewModel.launchPendingWatchMeasurement(activity: Activity?, admission: PhoneMeasurementReconnect351.Admission) {
     val ctx = nativeContext ?: return
     val id = admission.workoutId
+    val checking = watchMeasurementChecking()
     fun activeFrame(): JSONObject? = if (pendingWatchMeasurementStart.value === admission)
         admission.frame(ctx, ActiveWorkoutStore.current(ctx)) else null
     fun eligible() = activeFrame() != null
@@ -81,7 +84,8 @@ internal suspend fun TrainPilotViewModel.launchPendingWatchMeasurement(activity:
         // Target the verified companion; message delivery is not a measurement acknowledgement.
         try {
             // Wear matches the request with an admitted snapshot, which may need refreshing after restart.
-            WearSyncRepository.publishActiveWorkoutSnapshot(ctx, frame)
+            WearSyncRepository.publishBeforeWatchStart(ctx, frame)
+            if (!eligible()) return
             withTimeout(3000) { Wearable.getMessageClient(ctx).sendMessage(node,
                 WearMeasurementRequest351.PATH,request.encode()).await() }
         } catch (_: TimeoutCancellationException) {
@@ -122,6 +126,12 @@ internal suspend fun TrainPilotViewModel.launchPendingWatchMeasurement(activity:
     } catch (_: Exception) {
         manual()
     } finally {
-        pendingWatchMeasurementStart.compareAndSet(admission, null)
+        if (pendingWatchMeasurementStart.compareAndSet(admission, null)) {
+            _uiState.update { state ->
+                if (state.watchMeasurementStatusId == id && state.watchMeasurementStatus == checking)
+                    state.copy(watchMeasurementStatusId = "", watchMeasurementStatus = null)
+                else state
+            }
+        }
     }
 }

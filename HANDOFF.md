@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## Készülékes Google és Wear javítások
+
+- A [#506](https://github.com/fuloplevente1998/Native-AI-Studio/pull/506) javítja az ismétlődő Telefon műveletet, a megnyitás előtti edzésközzétételt, az órás visszaigazolás kezelését és az átmeneti Google-engedélyhibát. [Hibapontok](docs/FIXES_2836.md)
+- Fizikai ellenőrzéshez a telefon és az óra párosított buildje kell. Külön próba az első Google-engedélyezés, a telefon vezérlésével és az órás méréssel futó edzés, valamint a Beállításokból és az Edzés oldalról indított tulajdonosváltás.
+
 ## Liquid Arany, Napló, Edzés és Naptár
 
 - A [#505](https://github.com/fuloplevente1998/Native-AI-Studio/pull/505) csomagban az Arany téma réz–málna színeket kapott. A mentett témakulcs azonos. A Wear paletta az új színekhez igazodik.

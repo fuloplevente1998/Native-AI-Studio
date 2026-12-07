@@ -57,7 +57,8 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
                 checkNotNull(activity) { "Az óra indításához látható telefonos felület szükséges." }
                 com.repforge.app.StudioWorkoutBridge.pauseForHandover(ctx, id)
                 kotlinx.coroutines.withTimeout(15_000) {
-                    WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = true).getOrThrow()
+                    WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = true,
+                        expectedNode = nodes.single().id).getOrThrow()
                 }
                 // Remote activity launch is a request, not an ownership receipt.
                 awaitOwner("watch")
@@ -78,7 +79,9 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
         } catch (error: Exception) {
             if (error is kotlinx.coroutines.CancellationException && error !is kotlinx.coroutines.TimeoutCancellationException) throw error
             runCatching { PhoneOwnership193.journal(ctx).recover() }
-            showBannerMessage(error.message ?: "Nem érkezett igazolt tulajdonosi ACK.")
+            showBannerMessage(if (error is kotlinx.coroutines.TimeoutCancellationException)
+                "Az edzés átadása nem kapott visszaigazolást. Ellenőrizd a telefon és az óra kapcsolatát."
+                else error.message ?: "Nem érkezett visszaigazolás az edzésátadásra.")
         } finally {
             watchHandoffBusy = false
             val current = ActiveWorkoutStore.current(ctx)

@@ -177,29 +177,37 @@ class GoogleSyncRepository internal constructor(
             if (action != GoogleSyncAction.CONNECT)
                 NativeGoogleAccountPolicy.requireConnected(prefs().getString("sub", "").orEmpty(), email)
             val operation = maintenance?.kind?.key ?: action.key
+            val builder = AuthorizationRequest.builder().setRequestedScopes(scopesForOperation(operation) +
+                if (maintenance?.kind == NativeGoogleMaintenance.Kind.REVOKE)
+                    scopesForOperation("drive") + scopesForOperation("calendar") else emptyList())
+            if (email.isNotBlank()) builder.setAccount(Account(email, "com.google"))
+            val request = builder.build()
+            suspend fun checkAuthorization() = withContext(Dispatchers.Main) {
+                dataTicket.requireCurrent(appContext)
+                (if (activity != null) Identity.getAuthorizationClient(activity) else Identity.getAuthorizationClient(appContext))
+                    .authorize(request).await()
+            }
             val result = try {
-                val authorization = withContext(Dispatchers.Main) {
-                    val builder = AuthorizationRequest.builder().setRequestedScopes(scopesForOperation(operation) +
-                        if (maintenance?.kind == NativeGoogleMaintenance.Kind.REVOKE)
-                            scopesForOperation("drive") + scopesForOperation("calendar") else emptyList())
-                    if (email.isNotBlank()) builder.setAccount(Account(email, "com.google"))
-                    (if (activity != null) Identity.getAuthorizationClient(activity) else Identity.getAuthorizationClient(appContext))
-                        .authorize(builder.build()).await()
-                }
+                val authorization = if (resolve == null) checkAuthorization()
+                    else retryGoogleAuthorizationCheck { checkAuthorization() }
                 if (authorization.hasResolution()) {
-                    // 2805: unattended sync never opens consent UI; the card asks for reconnecting instead.
+                    // An unattended operation never opens consent UI.
                     if (resolve == null) throw IOException(strings.getString(R.string.native_google_auth_failed))
                     val pending = authorization.pendingIntent ?: throw IOException(strings.getString(R.string.native_google_launch_failed))
                     _uiState.update { it.copy(stageMessage = strings.getString(R.string.native_google_waiting)) }
                     val response = resolve(pending)
                     currentCoroutineContext().ensureActive()
-                    parseGoogleConsentResult(response, strings) { data ->
-                        Identity.getAuthorizationClient(appContext).getAuthorizationResultFromIntent(data)
-                    }
+                    readCompletedGoogleConsent(response, strings,
+                        parse = { Identity.getAuthorizationClient(appContext).getAuthorizationResultFromIntent(it) },
+                        recheck = {
+                            _uiState.update { it.copy(stageMessage = strings.getString(R.string.native_google_authorizing)) }
+                            checkAuthorization().takeUnless { it.hasResolution() }
+                        })
                 } else authorization
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: ApiException) {
+                android.util.Log.w("TrainPilotGoogle", "Authorization status ${error.statusCode}")
                 throw IOException(strings.getString(googleAuthorizationErrorMessage(error.statusCode)))
             } catch (_: RuntimeException) {
                 throw IOException(strings.getString(R.string.native_google_auth_failed))

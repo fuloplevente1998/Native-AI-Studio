@@ -150,9 +150,13 @@ internal fun WearHomeDashboard(
                 .width(diameter * .72f).height(bodyHeight).testTag("wear-fixed-body"),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            HomeFitText("$connection $phoneCaption ↗", Modifier.fillMaxWidth().height(lineHeight)
-                .clickable(role = Role.Button, onClick = onOpenPhone)
-                .semantics { contentDescription = WearMenu216.text("phone") }.testTag("wear-home-phone-line"),
+            val hasPrimaryPhoneAction = model.action == HomeAction.PHONE
+            HomeFitText("$connection $phoneCaption${if (hasPrimaryPhoneAction) "" else " ↗"}",
+                Modifier.fillMaxWidth().height(lineHeight)
+                    .then(if (hasPrimaryPhoneAction) Modifier else Modifier
+                        .clickable(role = Role.Button, onClick = onOpenPhone)
+                        .semantics { contentDescription = WearMenu216.text("phone") })
+                    .testTag("wear-home-phone-line"),
                 if (tiny) 8f else 10f, if (phoneConnected == true) theme.secondaryColor else HomeMuted)
             HomeFitText(clock, Modifier.fillMaxWidth().weight(1f).testTag("wear-home-clock"),
                 if (tiny) 24f else if (compact) 30f else 38f, HomeWhite, weight = FontWeight.Bold, mono = true)
@@ -182,7 +186,9 @@ internal fun WearHomeDashboard(
             // 2808: the pre-#368 home kept "Törlés" for a started workout; the phone stays on the top line.
             if (model.active) HomeQuickButton(R.drawable.ic_tp_delete, wearText("Törlés"), wearText("Megkezdett edzés törlése"),
                 theme, false, onDiscard, danger = true, enabled = !workoutLocked)
-            else HomeQuickButton(R.drawable.ic_tp_phone, phoneCaption, WearMenu216.text("phone"), theme, false, onOpenPhone)
+            else if (model.showSidePhoneAction)
+                HomeQuickButton(R.drawable.ic_tp_phone, phoneCaption, WearMenu216.text("phone"), theme, false, onOpenPhone)
+            else Spacer(Modifier.size(side))
             HomeQuickButton(
                 if (model.action == HomeAction.PHONE) R.drawable.ic_tp_phone else R.drawable.ic_tp_workout,
                 wearText(model.actionLabel), primaryDescription, theme, true, onPrimary, size = primarySize,

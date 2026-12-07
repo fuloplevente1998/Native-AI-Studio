@@ -10,6 +10,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Status
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
@@ -58,6 +59,52 @@ class NativeGoogleAuthorizationRegressionTest {
         }
         assertEquals(strings.getString(R.string.native_google_consent_incomplete), incomplete.message)
         assertSame(data, parseGoogleConsentResult(ActivityResult(Activity.RESULT_OK, data), strings) { it })
+    }
+
+    @Test fun temporaryAuthorizationChecksRetryOnceAndConfigurationErrorsDoNotRetry() = runBlocking {
+        var calls = 0
+        val initial = ApiException(Status(CommonStatusCodes.INTERNAL_ERROR))
+        val recovered = retryGoogleAuthorizationCheck {
+            if (++calls == 1) throw initial
+            "authorized"
+        }
+        assertEquals("authorized", recovered)
+        assertEquals(2, calls)
+        calls = 0
+        try {
+            retryGoogleAuthorizationCheck { calls++; throw initial }
+            error("Expected the second temporary error")
+        } catch (error: ApiException) {
+            assertSame(initial, error)
+            assertEquals(2, calls)
+        }
+        calls = 0
+        val configuration = ApiException(Status(CommonStatusCodes.DEVELOPER_ERROR))
+        try {
+            retryGoogleAuthorizationCheck { calls++; throw configuration }
+            error("Expected the configuration error")
+        } catch (error: ApiException) {
+            assertSame(configuration, error)
+            assertEquals(1, calls)
+        }
+    }
+
+    @Test fun onlySuccessfulConsentCanRecoverSilentlyFromATemporaryResultError() = runBlocking {
+        val response = Intent("test-consent-result")
+        val temporary = ApiException(Status(CommonStatusCodes.INTERNAL_ERROR))
+        var rechecks = 0
+        val result = readCompletedGoogleConsent(ActivityResult(Activity.RESULT_OK, response), strings,
+            parse = { throw temporary }, recheck = { rechecks++; response })
+        assertSame(response, result)
+        assertEquals(1, rechecks)
+        try {
+            readCompletedGoogleConsent(ActivityResult(Activity.RESULT_CANCELED, response), strings,
+                parse = { throw temporary }, recheck = { rechecks++; response })
+            error("Expected canceled consent to stay incomplete")
+        } catch (error: ApiException) {
+            assertSame(temporary, error)
+            assertEquals(1, rechecks)
+        }
     }
 
     @Test fun driveAndCalendarRequireTheirOwnGrantedScopes() {

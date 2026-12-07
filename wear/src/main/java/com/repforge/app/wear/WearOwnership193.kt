@@ -45,22 +45,49 @@ internal object WearOwnership193 {
         return cached!!
     }
     fun pending(workout: WearWorkout)=workout.handoff193?.let { JSONObject(it).optString("state")!="committed" }==true
-    fun request(context: Context) {
-        val current=WorkoutSnapshotStore.load(context) ?: return
-        if(current.timerOwner!="phone"||current.ownershipProtocol193!=1)return
-        if((WearCommandOutbox.state(context,current.workoutId)?.pending ?: 0)>0) {
-            Toast.makeText(context,WearOwnershipText193.text("pendingCommands"),Toast.LENGTH_LONG).show();return
+    fun request(context: Context, stillRequested: () -> Boolean = { true }, onResult: ((Boolean) -> Unit)? = null) {
+        val current = WorkoutSnapshotStore.load(context)
+        fun report(sent: Boolean, label: String) {
+            if (onResult != null) onResult(sent)
+            else Toast.makeText(context, WearOwnershipText193.text(label), Toast.LENGTH_LONG).show()
+        }
+        if (current == null || current.timerOwner != "phone" || current.ownershipProtocol193 != 1) {
+            onResult?.invoke(false)
+            return
+        }
+        if ((WearCommandOutbox.state(context, current.workoutId)?.pending ?: 0) > 0) {
+            report(false, "pendingCommands")
+            return
         }
         Wearable.getNodeClient(context).localNode.addOnSuccessListener { local ->
             Wearable.getNodeClient(context).connectedNodes.addOnSuccessListener peersReady@{ peers ->
-                if(peers.size!=1){Toast.makeText(context,WearOwnershipText193.text("connected"),Toast.LENGTH_LONG).show();return@peersReady}
+                if (!stillRequested()) {
+                    onResult?.invoke(false)
+                    return@peersReady
+                }
+                val peer = peers.singleOrNull()
+                if (peer == null) {
+                    report(false, "connected")
+                    return@peersReady
+                }
+                val latest = WorkoutSnapshotStore.load(context)
+                if (latest == null || latest.workoutId != current.workoutId || latest.ownerEpoch193 != current.ownerEpoch193 ||
+                    latest.timerOwner != "phone" || pending(latest) ||
+                    (WearCommandOutbox.state(context, current.workoutId)?.pending ?: 0) > 0) {
+                    report(false, "failed")
+                    return@peersReady
+                }
                 try {
-                    journal(context).request(local.id,peers.single().id,System.currentTimeMillis());recover(context)
-                    Toast.makeText(context,WearOwnershipText193.text("requestSent"),Toast.LENGTH_LONG).show()
-                }catch(_:Exception){Toast.makeText(context,WearOwnershipText193.text("failed"),Toast.LENGTH_LONG).show()}
-            }.addOnFailureListener { Toast.makeText(context,WearOwnershipText193.text("connected"),Toast.LENGTH_LONG).show() }
-        }.addOnFailureListener { Toast.makeText(context,WearOwnershipText193.text("connected"),Toast.LENGTH_LONG).show() }
+                    journal(context).request(local.id, peer.id, System.currentTimeMillis())
+                    recover(context)
+                    report(true, "requestSent")
+                } catch (_: Exception) {
+                    report(false, "failed")
+                }
+            }.addOnFailureListener { report(false, "connected") }
+        }.addOnFailureListener { report(false, "connected") }
     }
+
     fun recover(context: Context) {
         if(android.os.Looper.myLooper()!=android.os.Looper.getMainLooper()) {
             android.os.Handler(android.os.Looper.getMainLooper()).post { recover(context.applicationContext) };return

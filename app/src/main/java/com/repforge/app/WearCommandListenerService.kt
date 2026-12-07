@@ -7,7 +7,6 @@ import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.MessageEvent
-import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
 import com.repforge.shared.OwnershipTransport193
@@ -118,25 +117,20 @@ class WearCommandListenerService : WearableListenerService() {
     }
 
     override fun onMessageReceived(event: MessageEvent) {
-        if (WearWorkoutHandoff.REQUEST != event.path || event.data.size > 4096) return
+        if (WearWorkoutHandoff.REQUEST != event.path || event.data.size > 4096 ||
+            !NativePrivacyControls.enabled(this, NativePrivacyControls.TRAINPILOT_WEAR)) return
         try {
             val request = JSONObject(String(event.data, StandardCharsets.UTF_8))
             val snapshot = WearWorkoutHandoff.response(
-                ActiveWorkoutStore.current(this),
-                request,
-                System.currentTimeMillis()
+                ActiveWorkoutStore.current(this), request, System.currentTimeMillis()
             ) ?: return
-            Wearable.getMessageClient(this).sendMessage(
-                event.sourceNodeId,
-                WearWorkoutHandoff.REPLY,
-                snapshot.toString().toByteArray(StandardCharsets.UTF_8)
-            )
-            val map = PutDataMapRequest.create(WearSyncRepository.ACTIVE_WORKOUT_PATH)
-            map.dataMap.putString("snapshot", snapshot.toString())
-            map.dataMap.putBoolean("active", true)
-            map.dataMap.putLong("revision", snapshot.optLong("revision"))
-            map.dataMap.putLong("refreshedAt", System.currentTimeMillis())
-            Wearable.getDataClient(this).putDataItem(map.asPutDataRequest().setUrgent())
+            // A large snapshot can exceed the direct-message limit. Try the urgent DataItem first,
+            // then use the small direct reply as a second route while the watch is waiting.
+            runCatching { WearSyncRepository.publishActiveWorkoutSnapshot(this, snapshot) }
+            val payload = snapshot.toString().toByteArray(StandardCharsets.UTF_8)
+            if (payload.size <= 100_000) {
+                Wearable.getMessageClient(this).sendMessage(event.sourceNodeId, WearWorkoutHandoff.REPLY, payload)
+            }
         } catch (_: Exception) {
         }
     }
