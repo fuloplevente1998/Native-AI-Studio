@@ -14,7 +14,7 @@ A TrainPilottal megtervezheted az edzéseidet, naplózhatod a sorozatokat és k�
 • Erő-, időzített és kétoldali gyakorlatok: súly, ismétlés, RIR, pihenőidő-számláló
 • Gyors edzés egy lapon: Erő, Időzített, Kültéri fül, több mint 140 gyakorlat kereséssel, kategóriákkal, kedvencekkel, videóval
 • Edzés közben: Előző · Befejezés · Következő; befejezés mentéssel vagy elvetéssel
-• Kültéri edzés GPS-útvonallal és térképpel (futás, séta, kerékpár, túra), kézi távmegadással
+• Kültéri edzés GPS-útvonallal és térképpel (futás, séta, kerékpár, túra): a felhasználó által indított vagy külön bekapcsolt mérés ismételt, pontos GPS-mintákból méri a távot; kézi távmegadás is van
 
 **Programok és tervezés**
 • Beépített és saját programok, kártyán belüli szerkesztés, sorrend húzással
@@ -46,7 +46,7 @@ TrainPilot helps you plan workouts, log your sets and track progress. Use the ph
 • Strength, timed and bilateral exercises: weight, reps, RIR, rest timer
 • Quick workout in one sheet: Strength, Timed, Outdoor tabs; 140+ exercises with search, categories, favorites and video
 • During a workout: Previous · Finish · Next; finish by saving or discarding
-• Outdoor workouts with GPS route and map (run, walk, cycle, hike) and manual distance
+• Outdoor workouts with GPS route and map (run, walk, cycle, hike): user-started or separately enabled tracking measures distance from repeated, precise GPS samples; manual distance is also available
 
 **Programs and planning**
 • Built-in and custom programs, inline editing, drag to reorder
@@ -70,6 +70,22 @@ TrainPilot helps you plan workouts, log your sets and track progress. Use the ph
 **Your data stays yours**
 • Back up and restore with JSON/ZIP files or Google Drive.
 • GPS routes and photos stay in private storage. Health data is included in backups with your explicit consent.
+
+## GPS location use – Play listing copy (HU, EN, DE, RO)
+
+Use the matching language text in the store description and location-permission explanation. It describes phone GPS started by the user and Wear OS GPS started by the user or enabled for an outdoor activity. The screen may turn off while an active location foreground service continues with its notification; tracking does not begin independently in the background.
+
+### HU
+A GPS-mérés a kültéri edzés útvonalának és távolságának rögzítésére szolgál. Telefonon te indítod; órán külön indíthatod, vagy az adott mozgáshoz korábban bekapcsolt automatikus mérés indul az általad elindított edzéssel. Ehhez ismételt, pontos GPS-minták szükségesek; a hozzávetőleges vagy egyszeri helyadat nem elég az útvonal és a táv kiszámításához. A mérés látható előtérszolgáltatással a képernyő kikapcsolása után is folytatódhat, de önállóan nem indul el a háttérben.
+
+### EN
+GPS tracking records the route and distance of an outdoor workout. You start it on the phone; on Wear OS you can start it separately or enable automatic GPS for an outdoor activity so it starts with a workout you start. Repeated, precise GPS samples are needed to calculate a route and distance; approximate location or a single fix is not enough. An active location foreground service can continue with its notification while the screen is off, but tracking does not start independently in the background.
+
+### DE
+Die GPS-Messung zeichnet Route und Distanz eines Outdoor-Trainings auf. Auf dem Telefon startest du sie selbst; auf Wear OS kannst du sie separat starten oder GPS für eine Outdoor-Aktivität aktivieren, damit es mit einem von dir gestarteten Training beginnt. Für Route und Distanz sind wiederholte, genaue GPS-Messungen erforderlich; ein ungefährer Standort oder eine einzelne Messung reicht nicht aus. Ein aktiver Standort-Vordergrunddienst kann mit sichtbarer Benachrichtigung bei ausgeschaltetem Bildschirm weiterlaufen, startet aber nicht selbstständig im Hintergrund.
+
+### RO
+Măsurarea GPS înregistrează traseul și distanța unui antrenament în aer liber. O pornești pe telefon; pe Wear OS o poți porni separat sau poți activa GPS-ul automat pentru o activitate în aer liber, astfel încât să înceapă odată cu un antrenament pornit de tine. Pentru calcularea traseului și a distanței sunt necesare eșantioane GPS precise și repetate; locația aproximativă sau o singură poziție nu sunt suficiente. Un serviciu de localizare activ în prim-plan poate continua cu notificare când ecranul este stins, dar urmărirea nu pornește singură în fundal.
 
 ## Újdonságok – 1.5.5
 
