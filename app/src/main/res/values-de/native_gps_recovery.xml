@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="native_gps_recovery_title">GPS-Zugriff wiederherstellen</string>
+    <string name="native_gps_recovery_title">GPS-Standortzugriff</string>
     <string name="native_gps_recovery_ready">Genauer Standortzugriff und das GPS des Telefons sind verfügbar. Die Messung startet erst nach erneutem Versuch.</string>
-    <string name="native_gps_recovery_denied">Die GPS-Distanzmessung benötigt den genauen Standort. Erlaube ihn bei der nächsten Systemabfrage.</string>
-    <string name="native_gps_recovery_approximate">Nur ungefährer Standort ist erlaubt. Aktiviere in den App-Einstellungen für TrainPilot „Genauen Standort verwenden“.</string>
+    <string name="native_gps_recovery_denied">TrainPilot misst Route und Distanz eines von dir gestarteten Outdoor-Trainings mit wiederholten, genauen GPS-Messungen. Ein ungefährer Standort oder eine einzelne Messung reicht nicht aus.</string>
+    <string name="native_gps_recovery_approximate">Ein ungefährer Standort reicht nicht aus, um Route und Distanz zu messen. Ein von dir gestartetes Outdoor-GPS-Training benötigt wiederholte, genaue Standortmessungen. Aktiviere in den App-Einstellungen für TrainPilot „Genauen Standort verwenden“.</string>
     <string name="native_gps_recovery_permanent">Die Standortberechtigung kann hier nicht erneut angefordert werden. Öffne die App-Berechtigungen und aktiviere den genauen Standort.</string>
     <string name="native_gps_recovery_location_off">Der GPS-Standortdienst des Telefons ist ausgeschaltet. Aktiviere ihn in den Systemeinstellungen. Die App-Berechtigung allein reicht nicht.</string>
     <string name="native_gps_recovery_location_settings">Standorteinstellungen des Telefons</string>

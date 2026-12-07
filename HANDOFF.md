@@ -1,7 +1,14 @@
-# TrainPilot – aktuális átadás (2026-12-07)
+# TrainPilot – aktuális átadás (2026-12-08)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
+
+## #493 – helytájékoztatás és 1.6.3 kiadási forrás (PR #508)
+
+- A PR telefonon `1.6.3` / `283800`, Wear OS-en `1.6.3` / `283802` verziópárt állít be; a `2838` kiadási előtag és a `00`/`02` páros suffix megmarad.
+- A négy nyelvű telefonos és Wear „Újdonságok” a felhasználó által közölt `1.6.1` / `283600` / `283602` Console-kiindulótól lefedi a mainen igazolt #503–#506 felhasználói változásokat, a #507 összegzést és a #508 GPS-tájékoztatást. A blokkok határa 500 karakter.
+- [PR #508](https://github.com/fuloplevente1998/Native-AI-Studio/pull/508) régi CI futása `7a6afff` SHA-n egy `FirstRunPlannerRegressionTest` Compose timeout miatt bukott; az aktuális verziómódosítás utáni CI szükséges. Ha ugyanaz az izolált timeout ismétlődik, csak az érintett job futtatható újra.
+- Sikeres friss PR-ellenőrzések és tartalmi validálás után a PR mainre kerülhet a felhasználó engedélyével; utána a main pipeline készíti az egyesített, aláírt párost. A régi 47939582243 aláírási futást ne indítsd újra. A Play Console élő állapota nincs ellenőrizve, ott nem történt publikálás.
 
 ## Készülékes Google és Wear javítások
 

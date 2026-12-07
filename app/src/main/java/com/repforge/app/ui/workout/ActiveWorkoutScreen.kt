@@ -191,6 +191,39 @@ fun ActiveWorkoutScreen(
             }
         }
     }
+    fun requestLocationPermission(target: NativeWorkoutTarget) {
+        if (!NativeGpsPermissionRecovery.mayStart(context, ActiveWorkoutStore.current(context), target, state.isFinishing)) {
+            gpsRecovery = null
+            viewModel.showStatus(strings.getString(R.string.native_gps_recovery_stale))
+            return
+        }
+        if (gpsPermissionRequestInFlight) return
+        when (val blocker = NativeGpsPermissionRecovery.read(context, activity, requestedGpsPermission)) {
+            NativeGpsPermissionBlocker.READY -> {
+                gpsRecovery = null
+                viewModel.toggleGpsTracking(target)
+            }
+            NativeGpsPermissionBlocker.DENIED -> {
+                if (activity == null) {
+                    gpsRecovery = null
+                    viewModel.showStatus(strings.getString(R.string.native_gps_recovery_request_unavailable))
+                    return
+                }
+                pendingGpsPermissionJson = NativeGpsPermissionRecovery.encodePending(target)
+                gpsPermissionRequestInFlight = true
+                requestedGpsPermission = true
+                try {
+                    locationPermissionLauncher.launch(arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+                } catch (_: RuntimeException) {
+                    pendingGpsPermissionJson = ""
+                    gpsPermissionRequestInFlight = false
+                    viewModel.showStatus(strings.getString(R.string.native_gps_recovery_request_unavailable))
+                }
+            }
+            else -> gpsRecovery = NativeGpsRecoveryPrompt(target, blocker)
+        }
+    }
     fun requestGps(target: NativeWorkoutTarget, measurementId: String?) {
         if (measurementId != null) { viewModel.toggleGpsTracking(target, measurementId); return }
         if (!NativeGpsPermissionRecovery.mayStart(context, ActiveWorkoutStore.current(context), target, state.isFinishing)) {
@@ -204,26 +237,7 @@ fun ActiveWorkoutScreen(
             gpsRecovery = null
             viewModel.toggleGpsTracking(target)
         } else {
-            // Do not open the app AlertDialog *over* the Android permission sheet.
-            // The launcher result will show the recovery explanation only if the
-            // user actually dismisses/denies system permission. No GPS start here.
-            gpsRecovery = if (blocker == NativeGpsPermissionBlocker.DENIED && activity != null)
-                null else NativeGpsRecoveryPrompt(target, blocker)
-            if (blocker == NativeGpsPermissionBlocker.DENIED && activity != null) {
-                pendingGpsPermissionJson = NativeGpsPermissionRecovery.encodePending(target)
-                gpsPermissionRequestInFlight = true
-                requestedGpsPermission = true
-                try {
-                    locationPermissionLauncher.launch(arrayOf(
-                        Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-                } catch (_: RuntimeException) {
-                    pendingGpsPermissionJson = ""
-                    gpsPermissionRequestInFlight = false
-                    viewModel.showStatus(strings.getString(R.string.native_gps_recovery_request_unavailable))
-                }
-            } else if (blocker == NativeGpsPermissionBlocker.DENIED) {
-                viewModel.showStatus(strings.getString(R.string.native_gps_recovery_request_unavailable))
-            }
+            gpsRecovery = NativeGpsRecoveryPrompt(target, blocker)
         }
     }
 
@@ -254,7 +268,13 @@ fun ActiveWorkoutScreen(
         NativeGpsPermissionRecoveryDialog(
             blocker = recovery.blocker,
             language = language,
-            onRetry = { requestGps(recovery.target, null) },
+            onRetry = {
+                if (recovery.blocker == NativeGpsPermissionBlocker.DENIED) {
+                    requestLocationPermission(recovery.target)
+                } else {
+                    requestGps(recovery.target, null)
+                }
+            },
             onSettings = {
                 NativeGpsPermissionRecovery.settingsIntent(context, recovery.blocker)?.let { intent ->
                     try {
