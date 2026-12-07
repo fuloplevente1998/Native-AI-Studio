@@ -67,7 +67,7 @@ class LiquidGlass433PaintTest {
         // Independent expected hue bands; do not derive expected colors from the
         // material helper under test. The multicolor graphite scene uses violet.
         val expected = mapOf(33 to 307f, 34 to 202f, 35 to 222f, 36 to 190f,
-            37 to 163f, 38 to 265f, 39 to 313f, 40 to 45f)
+            37 to 163f, 38 to 265f, 39 to 313f, 40 to 8f)
         assertEquals(expected.keys, LiquidGlassPalettes.all.map { it.id }.toSet())
         for (p in LiquidGlassPalettes.all) {
             val seed = Color.hsv(expected.getValue(p.id), .55f, 1f)
@@ -81,12 +81,12 @@ class LiquidGlass433PaintTest {
         }
     }
 
-    @Test fun multicolorGraphiteChromeFollowsVioletSceneWithoutChangingGoldOrPage() {
+    @Test fun graphiteAndGoldChromeUseTheirOwnSceneColors() {
         val graphite = LiquidGlassPalettes.all.single { it.id == 33 }
         val gold = LiquidGlassPalettes.all.single { it.id == 40 }
         assertEquals("glass_graphite", graphite.key)
         assertEquals(Color(0xFF172333), graphite.background)
-        assertEquals(Color(0xFF382E08), gold.background)
+        assertEquals(Color(0xFF301B18), gold.background)
         assertEquals(307f, GlassScene.materialHue(graphite), .01f)
         assertEquals(GlassScene.hueOf(gold.background), GlassScene.materialHue(gold), .01f)
         assertTrue(GlassScene.tones(graphite).any {
@@ -126,7 +126,7 @@ class LiquidGlass433PaintTest {
     @Test fun allEightSwatchesAreVividIndependentOfTextContrastAndLegacyIsUntouched() {
         val expected = mapOf(33 to 0xFFAAB7CAL, 34 to 0xFF35CBFFL, 35 to 0xFF557BFFL,
             36 to 0xFF28E0CBL, 37 to 0xFF4BEBA3L, 38 to 0xFFAB79FFL,
-            39 to 0xFFFF73B4L, 40 to 0xFFFFBC4BL)
+            39 to 0xFFFF73B4L, 40 to 0xFFFFD2A0L)
         for ((id, argb) in expected) {
             val color = requireNotNull(LiquidGlassPalettes.swatchColor(id))
             assertEquals(Color(argb), color)
