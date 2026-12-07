@@ -21,10 +21,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -37,7 +39,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -48,6 +49,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -232,9 +234,11 @@ fun WorkoutSummaryScreen(
     val isOutdoor = uiState.activeWorkoutSubScreen == SubScreen.ACTIVE_OUTDOOR_GPS || persistedOutdoorDistKm > 0f || uiState.outdoorDistanceKm > 0f
     val effectiveOutdoorDistanceKm = maxOf(uiState.outdoorDistanceKm, persistedOutdoorDistKm)
 
+    var photosExpanded by remember(uiState.activeWorkoutId) { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize()) {
     com.example.ui.components.TrainPilotScrollableListBox(
         lazyListState = summaryListState,
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.weight(1f).fillMaxWidth()
     ) {
         LazyColumn(
             state = summaryListState,
@@ -332,14 +336,18 @@ fun WorkoutSummaryScreen(
         }
 
 
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                SummaryStatTile(tr(lang, "Időtartam", "Duration", "Dauer", "Durată"), durationLabel, Modifier.weight(1f))
-                SummaryStatTile(volumeOrDistHeader, volumeOrDistLabel, Modifier.weight(1f))
-                SummaryStatTile(primaryEnergy?.first ?: tr(lang, "Edzés összes kcal", "Workout total kcal", "Training gesamt kcal", "Total kcal antrenament"), caloriesLabel, Modifier.weight(1f))
+        item(key = "summary_stats") {
+            val shape = RoundedCornerShape(16.dp)
+            Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
+                modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).trainPilotGlassRim(palette, shape)
+                    .testTag("workout_summary_stats")) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = 10.dp)) {
+                    SummaryStatTile(tr(lang, "Időtartam", "Duration", "Dauer", "Durată"), durationLabel, Modifier.weight(1f))
+                    VerticalDivider(Modifier.fillMaxHeight(), color = palette.cardBorder)
+                    SummaryStatTile(volumeOrDistHeader, volumeOrDistLabel, Modifier.weight(1f))
+                    VerticalDivider(Modifier.fillMaxHeight(), color = palette.cardBorder)
+                    SummaryStatTile(tr(lang, "Energia", "Energy", "Energie", "Energie"), caloriesLabel, Modifier.weight(1f))
+                }
             }
         }
         if (energyRows.isNotEmpty()) item(key = "summary_energy_sources") {
@@ -358,25 +366,31 @@ fun WorkoutSummaryScreen(
         }
 
         if (uiState.activeWorkoutExercises.isNotEmpty()) item(key = "exercise_feedback_heading") {
-            TrainPilotOutlinedButton(onClick = { exerciseFeedbackExpanded = !exerciseFeedbackExpanded },
-                modifier = Modifier.fillMaxWidth().testTag("summary_exercise_feedback_toggle")) {
-                Text(tr(lang, "Gyakorlatok visszajelzései", "Exercise feedback", "Übungsfeedback", "Feedback exerciții") +
-                    " (${uiState.activeWorkoutExercises.size})", modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                Icon(if (exerciseFeedbackExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
-            }
-        }
-        if (exerciseFeedbackExpanded) uiState.activeWorkoutExercises.forEach { exercise ->
-            item(key = "exercise_feedback_${exercise.id}") {
-                val same = uiState.exerciseFeedbackWorkoutId == uiState.activeWorkoutId
-                com.example.ui.components.StudioExerciseFeedbackReview(
-                    effort = if (same) com.repforge.app.StudioWorkoutFeedback.efforts.getOrNull(
-                        uiState.exerciseFeedbackChoices[exercise.id] ?: -1) else null,
-                    note = if (same) uiState.exerciseFeedbackNotes[exercise.id].orEmpty() else "",
-                    language = uiState.language.name.lowercase(), title = exercise.localizedName(lang),
-                    enabled = !uiState.isSavingWorkout,
-                    onEffort = { onExerciseEffort(exercise.id, com.repforge.app.StudioWorkoutFeedback.efforts.indexOf(it)) },
-                    onNote = { onExerciseNote(exercise.id, it) }, tag = "summary_feedback_${exercise.id}")
+            val shape = RoundedCornerShape(16.dp)
+            Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
+                modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).trainPilotGlassRim(palette, shape)) {
+                Column(Modifier.padding(horizontal = 10.dp)) {
+                    com.repforge.app.ui.theme.TrainPilotTextButton(onClick = { exerciseFeedbackExpanded = !exerciseFeedbackExpanded },
+                        modifier = Modifier.fillMaxWidth().testTag("summary_exercise_feedback_toggle")) {
+                        Text(tr(lang, "Gyakorlatok visszajelzései", "Exercise feedback", "Übungsfeedback", "Feedback exerciții") +
+                            " (${uiState.activeWorkoutExercises.size})", modifier = Modifier.weight(1f),
+                            color = palette.textPrimary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                        Icon(if (exerciseFeedbackExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null)
+                    }
+                    if (exerciseFeedbackExpanded) uiState.activeWorkoutExercises.forEach { exercise ->
+                        androidx.compose.runtime.key(exercise.id) {
+                            androidx.compose.material3.HorizontalDivider(color = palette.cardBorder.copy(alpha = 0.6f))
+                            val same = uiState.exerciseFeedbackWorkoutId == uiState.activeWorkoutId
+                            com.example.ui.components.StudioExerciseFeedbackReview(
+                                effort = if (same) com.repforge.app.StudioWorkoutFeedback.efforts.getOrNull(
+                                    uiState.exerciseFeedbackChoices[exercise.id] ?: -1) else null,
+                                note = if (same) uiState.exerciseFeedbackNotes[exercise.id].orEmpty() else "",
+                                language = lang.code, title = exercise.localizedName(lang), enabled = !uiState.isSavingWorkout,
+                                onEffort = { onExerciseEffort(exercise.id, com.repforge.app.StudioWorkoutFeedback.efforts.indexOf(it)) },
+                                onNote = { onExerciseNote(exercise.id, it) }, tag = "summary_feedback_${exercise.id}")
+                        }
+                    }
+                }
             }
         }
 
@@ -391,8 +405,18 @@ fun WorkoutSummaryScreen(
                 onNote = onUpdateNote, tag = "workout_overall_${uiState.activeWorkoutId}")
         }
 
-        // Dedicated Workout Photos Card ("Edzésfotók")
-        item {
+        item(key = "summary_photos_toggle") {
+            TrainPilotOutlinedButton(onClick = { photosExpanded = !photosExpanded },
+                modifier = Modifier.fillMaxWidth().testTag("summary_photos_toggle")) {
+                Text(tr(lang, "Edzésfotók", "Workout photos", "Trainingsfotos", "Fotografii de antrenament"),
+                    modifier = Modifier.weight(1f), color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
+                if (attachedPhotos.isNotEmpty()) {
+                    Text(attachedPhotos.size.toString(), modifier = Modifier.padding(end = 8.dp), color = palette.textSecondary)
+                }
+                Icon(Icons.Default.CameraAlt, null, tint = palette.textSecondary)
+            }
+        }
+        if (photosExpanded) item(key = "summary_photos") {
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = palette.glassTile(palette.surfaceCard),
@@ -405,44 +429,6 @@ fun WorkoutSummaryScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CameraAlt,
-                                contentDescription = null,
-                                tint = palette.primary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Text(
-                                text = tr(lang, "Edzésfotók", "Workout Photos", "Trainingsfotos", "Fotografii de antrenament"),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = palette.textPrimary
-                            )
-                        }
-                        if (attachedPhotos.isNotEmpty()) {
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = palette.glassTile(palette.surfaceElevated, elevated = true)
-                            ) {
-                                Text(
-                                    text = "${attachedPhotos.size}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = palette.primary,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-                        }
-                    }
-
                     // Category chips: Edzés előtt / Edzés után / Egyéb
                     Text(
                         text = tr(lang, "Kategória kiválasztása", "Select category", "Kategorie wählen", "Selectează categoria"),
@@ -684,22 +670,7 @@ fun WorkoutSummaryScreen(
             }
         }
 
-        // Action buttons: Mentés, Szüneteltetés és kilépés, Edzés elvetése
-        item {
-            com.repforge.app.ui.theme.TrainPilotSaveButton(
-                onClick = onSaveWorkout,
-                enabled = !uiState.isSavingWorkout && !photoBusy,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-                    .testTag("save_workout_summary_button")
-            ) {
-                Icon(imageVector = Icons.Default.Check, contentDescription = null)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(strings.saveAction, fontWeight = FontWeight.Bold)
-            }
-            Spacer(modifier = Modifier.height(8.dp))
+        item(key = "summary_exit_actions") {
             TrainPilotOutlinedButton(
                 onClick = onPauseAndExit,
                 shape = RoundedCornerShape(14.dp),
@@ -726,6 +697,15 @@ fun WorkoutSummaryScreen(
         }
     }
 }
+    com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
+        onClick = onSaveWorkout, enabled = !uiState.isSavingWorkout && !photoBusy,
+        shape = RoundedCornerShape(14.dp), liveMaterial = false,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 8.dp)
+            .heightIn(min = 50.dp).testTag("save_workout_summary_button")) {
+        Text(tr(lang, "Mentés a naplóba", "Save to journal", "Im Protokoll speichern", "Salvează în jurnal"),
+            fontWeight = FontWeight.Bold)
+    }
+    }
 }
 
 @Composable
@@ -735,15 +715,8 @@ internal fun SummaryStatTile(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalTrainPilotPalette.current
-    Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = palette.glassTile(palette.surfaceCard),
-        modifier = modifier.trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp)).trainPilotGlassRim(palette, RoundedCornerShape(16.dp))
-    ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Text(label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
-        }
+    Column(modifier.padding(horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
     }
 }

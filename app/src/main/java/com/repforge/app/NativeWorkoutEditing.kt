@@ -70,7 +70,8 @@ internal object NativeWorkoutEditing {
         return saved
     }
 
-    fun commitEdit(context: Context, edit: JSONObject, clockEdit: Boolean = false, gpsEdit: Boolean = false): JSONObject {
+    fun commitEdit(context: Context, edit: JSONObject, clockEdit: Boolean = false, gpsEdit: Boolean = false,
+        removedRecordedSet: NativeWorkoutTarget? = null): JSONObject {
         val store = PhoneWorkoutExecution.store(context)
         check(!store.restoreBlocked() && !store.commandsSuspended()) { "A natív edzésvezérlés átmenetileg foglalt." }
         val frame = store.snapshot() ?: error("Nincs előkészített natív edzés.")
@@ -125,12 +126,19 @@ internal object NativeWorkoutEditing {
                     .filter { it.optString("id") == exercise.optString("id") }.flatMap { e ->
                         val rows = e.getJSONArray("sets")
                         (0 until rows.length()).map { rows.getJSONObject(it) }.filter { it.optString("setId") == id }
-                    }.singleOrNull() ?: error("A rögzített sorozat nem távolítható el.")
+                    }.singleOrNull()
+                if (target == null) {
+                    check(removedRecordedSet != null && removedRecordedSet.setId == id && removedRecordedSet.exerciseId == exercise.optString("id")) {
+                        "A rögzített sorozat nem távolítható el."
+                    }
+                    completedChanged = true
+                    continue
+                }
                 if (!target.optBoolean("done")) target.remove("actualRir")
                 if (PhoneWorkoutExecutionStore.recordedBase(target).toString() != base.toString()) completedChanged = true
             }
         }
-        if (completedChanged) store.amend(incoming, frame.getLong("executionRevision"), bases)
+        if (completedChanged) store.amend(incoming, frame.getLong("executionRevision"), bases, removedRecordedSet)
         else store.prepare(incoming, frame.getLong("executionRevision"))
         // If publication fails the edited native frame remains durable. A later
         // projection restores it, instead of replacing it with stale UI fields.
@@ -215,11 +223,51 @@ internal object NativeWorkoutEditing {
         check(!target.resolve(frame).set.optBoolean("done")) { "A rögzített sorozat nem nullázható." }
         val clock = frame.optJSONObject(NativeSetStopwatch.FIELD)
         if (clock != null) {
-            check(clock.optString("setId") == target.setId && clock.optString("exerciseId") == target.exerciseId) { "Másik sorozat mérése van előkészítve." }
+            val matches = clock.optString("setId") == target.setId && clock.optString("exerciseId") == target.exerciseId
+            if (!matches && clock.optBoolean("recorded")) return frame
+            check(matches) { "Másik sorozat mérése van előkészítve." }
             NativeSetStopwatch.pause(frame)
             frame.remove(NativeSetStopwatch.FIELD)
         }
         return commitEdit(context, frame, clockEdit = true)
+    }
+
+    fun correctTimedDuration(context: Context, target: NativeWorkoutTarget, seconds: Int): JSONObject {
+        require(seconds in 1..86_400)
+        val frame = project(context)
+        val resolved = target.resolve(frame)
+        check(NativeSetStopwatch.timed(resolved.exercise) && !NativeSetStopwatch.bilateral(resolved.exercise) &&
+            resolved.set.optBoolean("done")) { "A rögzített időalapú sorozat már nem szerkeszthető." }
+        resolved.set.put("reps", seconds.toString())
+        val oldClock = frame.optJSONObject(NativeSetStopwatch.FIELD)
+        val clearClock = oldClock != null && oldClock.optString("setId") == target.setId && oldClock.optBoolean("recorded")
+        if (clearClock) {
+            NativeSetStopwatch.sealPause(frame)
+            frame.remove(NativeSetStopwatch.FIELD)
+        }
+        return commitEdit(context, frame, clockEdit = clearClock)
+    }
+
+    fun removeTimedSet(context: Context, target: NativeWorkoutTarget): JSONObject {
+        val frame = project(context)
+        val resolved = target.resolve(frame)
+        check(NativeSetStopwatch.timed(resolved.exercise)) { "Ez a sorozat nem időalapú." }
+        val rows = resolved.exercise.getJSONArray("sets")
+        check(rows.length() > 1) { "Legalább egy sorozatnak meg kell maradnia." }
+        val clock = frame.optJSONObject(NativeSetStopwatch.FIELD)?.takeIf { it.optString("setId") == target.setId }
+        if (clock != null) {
+            check(clock.optBoolean("recorded") || (!NativeSetStopwatch.running(clock) && NativeSetStopwatch.elapsed(clock) == 0L)) {
+                "Előbb fejezd be vagy nullázd a sorozat stopperét."
+            }
+            NativeSetStopwatch.sealPause(frame)
+            frame.remove(NativeSetStopwatch.FIELD)
+        }
+        rows.remove((0 until rows.length()).single { rows.getJSONObject(it).getString("setId") == target.setId })
+        for (index in 0 until rows.length()) {
+            rows.getJSONObject(index).put("set", index + 1).put("setNumber", index + 1)
+        }
+        return commitEdit(context, frame, clockEdit = clock != null,
+            removedRecordedSet = target.takeIf { resolved.set.optBoolean("done") })
     }
 
     fun startGps(context: Context, target: NativeWorkoutTarget): JSONObject {

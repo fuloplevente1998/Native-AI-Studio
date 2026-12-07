@@ -29,7 +29,7 @@ class WearDataListenerService : WearableListenerService() {
             return
         }
         if(event.path!=WearWorkoutHandoff.REPLY || event.data.size>100000)return
-        if(WearWorkoutHandoff.accept(this,event.data.toString(Charsets.UTF_8)))WearSurfaces.refresh(this)
+        if(WearWorkoutHandoff.accept(this,event.sourceNodeId,event.data.toString(Charsets.UTF_8)))WearSurfaces.refresh(this)
     }
     override fun onDataChanged(dataEvents: DataEventBuffer) {
         for (event in dataEvents) {

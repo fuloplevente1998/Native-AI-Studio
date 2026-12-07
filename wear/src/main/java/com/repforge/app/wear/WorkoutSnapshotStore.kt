@@ -1,6 +1,7 @@
 package com.repforge.app.wear
 
 import android.content.Context
+import com.repforge.shared.WorkoutExerciseQueue
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -61,6 +62,7 @@ data class WearWorkout(
     val timerCheckpoint193: String? = null,
     val resumeIntent193: String? = null,
     val controlIntent367: String? = null,
+    val removedExerciseRows: List<String> = emptyList(),
 ) {
     fun elapsedSeconds(now: Long = System.currentTimeMillis()): Int = try {
         val duration=activeIntervals?.sumOf { (if(it.end>0)it.end else now).minus(it.start).coerceAtLeast(0) }
@@ -68,7 +70,15 @@ data class WearWorkout(
         (duration/1000L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
     } catch (_: Exception) { 0 }
 
-    val completedSets: Int get() = exercises.sumOf { ex -> ex.sets.count { it.done } }
+    val completedSets: Int = exercises.sumOf { ex -> ex.sets.count { it.done } } +
+        removedExerciseRows.sumOf { raw ->
+            val rows = JSONObject(raw).getJSONArray("sets")
+            (0 until rows.length()).count { rows.getJSONObject(it).optBoolean("done") }
+        }
+    val queuedOrRecordedExerciseIds: Set<String> =
+        exercises.mapTo(mutableSetOf()) { it.id }.apply {
+            removedExerciseRows.forEach { add(JSONObject(it).getString("id")) }
+        }
     val exerciseComplete: Boolean get() = exercise?.sets?.let { it.isNotEmpty() && it.all { set -> set.done } } ?: false
     val exercise: WearExercise?
         get() = exercises.getOrNull(currentExercise.coerceIn(0, (exercises.size - 1).coerceAtLeast(0)))
@@ -248,8 +258,9 @@ object WorkoutSnapshotStore {
             val root = JSONObject(raw)
             if (!root.optBoolean("active", true)) return null
             val source = root.optJSONArray("exercises") ?: return null
+            val activeCount = WorkoutExerciseQueue.activeCount(source)
             val exercises = buildList {
-                for (i in 0 until source.length()) {
+                for (i in 0 until activeCount) {
                     val exercise = source.optJSONObject(i) ?: continue
                     val setArray = exercise.optJSONArray("sets")
                     val sets = buildList {
@@ -324,7 +335,8 @@ object WorkoutSnapshotStore {
                 handoff193 = root.optJSONObject("handoff193")?.toString(),
                 timerCheckpoint193 = root.optJSONObject("timerCheckpoint193")?.toString(),
                 resumeIntent193 = root.optJSONObject("resumeIntent193")?.toString(),
-                controlIntent367 = root.optJSONObject("controlIntent367")?.toString()
+                controlIntent367 = root.optJSONObject("controlIntent367")?.toString(),
+                removedExerciseRows = (activeCount until source.length()).map { source.getJSONObject(it).toString() }
             )
         } catch (_: Exception) { null }
     }
@@ -392,6 +404,7 @@ object WorkoutSnapshotStore {
                     .apply { exercise.actualRir?.takeIf { it in 0..10 }?.let { put("actualRir",it) } }
             )
         }
+        workout.removedExerciseRows.forEach { exercises.put(JSONObject(it)) }
         return root.put("exercises", exercises)
     }
 }

@@ -2,6 +2,9 @@ package com.repforge.app.wear
 
 import org.junit.Assert.*
 import org.junit.Test
+import com.repforge.shared.WorkoutExerciseQueue
+import org.json.JSONArray
+import org.json.JSONObject
 
 class WearWorkoutTest {
     private fun sample() = WearWorkout(1L, "p", "Otthoni A/B", "A", "", "2026-10-07T08:00:00Z", "id", 0, 90, 0,
@@ -21,6 +24,17 @@ class WearWorkoutTest {
         assertEquals(sided, parsed); assertEquals(17L, parsed.localSequence)
     }
     @Test fun inactiveSnapshotIsNotAnActiveWorkout() { assertNull(WorkoutSnapshotStore.parse("{\"active\":false,\"revision\":8}")) }
+    @Test fun aReplacedExerciseStaysInTheSavedSnapshotAndOutOfTheActiveQueue() {
+        val raw = WorkoutSnapshotStore.encode(sample())
+        val removed = JSONObject().put("id", "press").put(WorkoutExerciseQueue.REMOVED, true)
+            .put("sets", JSONArray().put(JSONObject().put("setId", "original").put("done", true).put("reps", "12")))
+        raw.getJSONArray("exercises").put(removed)
+        val watch = WorkoutSnapshotStore.parse(raw.toString())!!
+        assertEquals(listOf("plank"), watch.exercises.map { it.id })
+        assertEquals(2, watch.completedSets)
+        assertEquals(setOf("plank", "press"), watch.queuedOrRecordedExerciseIds)
+        assertEquals(removed.toString(), WorkoutSnapshotStore.encode(watch).getJSONArray("exercises").getJSONObject(1).toString())
+    }
     @Test fun durationCannotBeNegative() { assertEquals(0, sample().elapsedSeconds(0L)); assertEquals(60, sample().elapsedSeconds(java.time.Instant.parse("2026-10-07T08:01:00Z").toEpochMilli())) }
     @Test fun stopwatchPauseResumeDoesNotCountPausedTime() {
         val started = WearStopwatch("set").toggle(1000)

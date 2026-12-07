@@ -98,7 +98,6 @@ fun ActiveBilateralWorkoutScreen(
     onUpdateBilateralSetExact: (Int, Int, Int, Int?) -> Unit = { _, _, _, _ -> },
     onToggleSetCompleted: (Int) -> Unit = {},
     onAddSet: () -> Unit = {},
-    onDeleteSet: (Int) -> Unit = {},
     onAdjustRestTimer: (Int) -> Unit = {},
     onToggleRestRunning: () -> Unit = {},
     onSkipRest: () -> Unit = {},
@@ -147,6 +146,18 @@ fun ActiveBilateralWorkoutScreen(
 
     // Modal dialog for manual bilateral set editing
     var editingBilateralSet by remember { mutableStateOf<com.example.model.ExerciseSetItem?>(null) }
+    var deletingBilateralSet by remember(native.workoutId, native.generation, nativeExercise?.exerciseId) {
+        mutableStateOf<com.example.model.ExerciseSetItem?>(null)
+    }
+    deletingBilateralSet?.let { row ->
+        ConfirmTimedSetDeletion(lang, row.setNumber,
+            uiState.phoneControlsWorkout && !native.isPaused && !native.isTransferPending && !native.isFinishing,
+            onDismiss = { deletingBilateralSet = null }) {
+            nativeExercise?.let { nativeModel.deleteTimedSet(com.repforge.app.NativeWorkoutTarget(native.workoutId,
+                native.generation, it.exerciseId, row.id)) }
+            deletingBilateralSet = null
+        }
+    }
     var restTimerLargeMode by remember(com.repforge.app.StudioRestTimer.visible(uiState)) { mutableStateOf(false) }
     // 2808/9: same scroll sizing as the strength screen (user scroll only; ticking never opens large).
     val bilateralListState = rememberLazyListState()
@@ -225,7 +236,7 @@ fun ActiveBilateralWorkoutScreen(
                     if (uiState.activeSets.size > 1) {
                         com.repforge.app.ui.theme.TrainPilotNegativeButton(
                             onClick = {
-                                onDeleteSet(setToEdit.setNumber)
+                                deletingBilateralSet = setToEdit
                                 editingBilateralSet = null
                             }
                         ) {

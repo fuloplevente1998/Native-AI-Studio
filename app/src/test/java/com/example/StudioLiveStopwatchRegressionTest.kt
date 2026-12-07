@@ -184,6 +184,39 @@ class StudioLiveStopwatchRegressionTest {
             assertEquals("6", target.resolve(recorded).set.getString("reps"))
             assertFalse(NativeSetStopwatch.running(recorded.getJSONObject(NativeSetStopwatch.FIELD)))
             assertEquals(6L, NativeMeasuredTime.summary(recorded).workMs / 1000L)
+
+            val plannedCount = target.resolve(frame).exercise.getJSONArray("sets").length()
+            assertEquals(plannedCount, target.resolve(recorded).exercise.getJSONArray("sets").length())
+            compose.onNodeWithTag("active_timed_content").performScrollToKey("timed_sets")
+            compose.onNodeWithTag("timed_set_add").performScrollTo().performClick()
+            await { target.resolve(PhoneWorkoutExecution.store(context).snapshot()!!).exercise.getJSONArray("sets").length() == plannedCount + 1 }
+            val afterAdd = PhoneWorkoutExecution.store(context).snapshot()!!
+            val nextId = target.resolve(afterAdd).exercise.getJSONArray("sets").getJSONObject(1).getString("setId")
+            compose.runOnIdle { measurement.resetSetStopwatch(target.copy(setId = nextId)) }
+            assertNull(measurement.uiState.value.statusMessage)
+            assertTrue(target.resolve(PhoneWorkoutExecution.store(context).snapshot()!!).set.getBoolean("done"))
+
+            fun tapSetAction(tag: String) {
+                compose.onNodeWithTag("active_timed_content").performScrollToNode(hasTestTag(tag))
+                compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertIsEnabled()
+                    .performSemanticsAction(SemanticsActions.OnClick)
+            }
+            tapSetAction("timed_set_edit_1")
+            compose.onNodeWithTag("timed_set_duration", useUnmergedTree = true).performTextReplacement("9")
+            compose.onNodeWithTag("timed_set_save").performClick()
+            val edited = PhoneWorkoutExecution.store(context).snapshot()!!
+            assertEquals("9", target.resolve(edited).set.getString("reps"))
+            assertEquals(6L, NativeMeasuredTime.summary(edited).workMs / 1000L)
+
+            tapSetAction("timed_set_delete_1")
+            assertTrue(target.resolve(PhoneWorkoutExecution.store(context).snapshot()!!).set.getBoolean("done"))
+            compose.onNodeWithTag("timed_set_confirm_delete").performClick()
+            val afterDelete = PhoneWorkoutExecution.store(context).snapshot()!!
+            val remaining = target.copy(setId = nextId).resolve(afterDelete).exercise.getJSONArray("sets")
+            assertEquals(plannedCount, remaining.length())
+            assertEquals(nextId, remaining.getJSONObject(0).getString("setId"))
+            assertEquals(1, remaining.getJSONObject(0).getInt("set"))
+            assertTrue(runCatching { target.resolve(afterDelete) }.isFailure)
         } finally { controller.destroy() }
     }
 

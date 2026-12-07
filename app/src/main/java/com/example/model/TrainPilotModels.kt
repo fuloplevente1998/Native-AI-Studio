@@ -64,7 +64,7 @@ enum class ExerciseCategory(val labelHu: String, val labelEn: String, val labelD
     BACK("Hát", "Back", "Rücken", "Spate"),
     SHOULDERS("Váll", "Shoulders", "Schultern", "Umeri"),
     ARMS("Kar", "Arms", "Arme", "Brațe"),
-    CORE("Core", "Core", "Core", "Core");
+    CORE("Törzs", "Core", "Rumpf", "Trunchi");
 
     fun localized(lang: AppLanguage): String = when (lang) {
         AppLanguage.HU -> labelHu
@@ -286,7 +286,11 @@ fun translateEquipmentLabel(rawHu: String, loadType: String = "", lang: AppLangu
 }
 
 fun translateSingleMuscleLabel(tokenHu: String, lang: AppLanguage): String {
-    if (lang == AppLanguage.HU) return tokenHu
+    if (lang == AppLanguage.HU) return when (tokenHu.trim().lowercase()) {
+        "core" -> ExerciseCategory.CORE.labelHu
+        "abs", "abdominals" -> "Has"
+        else -> tokenHu
+    }
     return when (tokenHu.trim().lowercase()) {
         "mell", "mellkas", "chest", "push" -> when (lang) {
             AppLanguage.EN -> "Chest"
@@ -369,7 +373,14 @@ fun translateSingleMuscleLabel(tokenHu: String, lang: AppLanguage): String {
             AppLanguage.RO -> "Gambe"
             AppLanguage.HU -> tokenHu
         }
-        "törzs / has", "törzs", "has", "hasizom", "core", "abs" -> when (lang) {
+        "törzs", "core" -> ExerciseCategory.CORE.localized(lang)
+        "has", "hasizom", "abs", "abdominals" -> when (lang) {
+            AppLanguage.EN -> "Abs"
+            AppLanguage.DE -> "Bauch"
+            AppLanguage.RO -> "Abdomen"
+            AppLanguage.HU -> tokenHu
+        }
+        "törzs / has" -> when (lang) {
             AppLanguage.EN -> "Core / Abs"
             AppLanguage.DE -> "Rumpf / Bauch"
             AppLanguage.RO -> "Trunchi / Abdomen"
@@ -397,8 +408,14 @@ fun translateSingleMuscleLabel(tokenHu: String, lang: AppLanguage): String {
     }
 }
 
+private val untranslatedCoreMuscle = Regex("\\b(core|abs|abdominals)\\b", RegexOption.IGNORE_CASE)
+
 fun translateMuscleListLabel(rawHu: String, lang: AppLanguage): String {
-    if (lang == AppLanguage.HU || rawHu.isBlank()) return rawHu
+    if (rawHu.isBlank()) return rawHu
+    if (lang == AppLanguage.HU) return rawHu.replace(untranslatedCoreMuscle) {
+        translateSingleMuscleLabel(it.value, lang)
+    }
+    if (rawHu.trim().equals("Törzs / Has", ignoreCase = true)) return translateSingleMuscleLabel(rawHu, lang)
     return rawHu.split(Regex("[,/]")).map { it.trim() }
         .map { it.trim() }
         .filter { it.isNotEmpty() }

@@ -767,13 +767,28 @@ object WearSyncRepository {
     }
 
     fun publishActiveWorkoutSnapshot(context: Context, snapshot: JSONObject) {
+        putActiveWorkoutSnapshot(context, snapshot)
+    }
+
+    private fun putActiveWorkoutSnapshot(context: Context, snapshot: JSONObject): com.google.android.gms.tasks.Task<com.google.android.gms.wearable.DataItem> {
         WearPendingCommandRecovery.schedule(context)
         val mapRequest = PutDataMapRequest.create(ACTIVE_WORKOUT_PATH)
         mapRequest.dataMap.putBoolean("active", snapshot.optBoolean("active", true))
         mapRequest.dataMap.putLong("revision", snapshot.optLong("revision", 0L))
         mapRequest.dataMap.putString("snapshot", snapshot.toString())
         mapRequest.dataMap.putLong("refreshedAt", System.currentTimeMillis())
-        Wearable.getDataClient(context).putDataItem(mapRequest.asPutDataRequest().setUrgent())
+        return Wearable.getDataClient(context).putDataItem(mapRequest.asPutDataRequest().setUrgent())
+    }
+
+    /** Give the urgent snapshot a head start. The peer can still pull it if publication is delayed. */
+    internal suspend fun publishBeforeWatchStart(context: Context, snapshot: JSONObject) {
+        try {
+            kotlinx.coroutines.withTimeoutOrNull(3_000L) { putActiveWorkoutSnapshot(context, snapshot).await() }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // Foreground handoff can request the canonical snapshot directly from the phone.
+        }
     }
 
     internal suspend fun watchExerciseForStart(db: TrainPilotDatabase,
@@ -1046,49 +1061,45 @@ object WearSyncRepository {
      * Opens the watch app remotely to start sensor measurement for the active phone workout.
      */
     suspend fun startWatchMeasurementRemotely(activity: Activity, workoutId: String, requestOwnership: Boolean = false,
-        expectedNode: String? = null, stillRequested: () -> Boolean = { true }): Result<Boolean> =
+        expectedNode: String? = null, foregroundView: android.view.View? = null, stillRequested: () -> Boolean = { true }): Result<Boolean> =
         withContext(Dispatchers.Main) {
             val requestedAt = SystemClock.elapsedRealtime()
             try {
                 NativePrivacyControls.requireEnabled(activity, NativePrivacyControls.TRAINPILOT_WEAR)
                 val nodes = Wearable.getNodeClient(activity).connectedNodes.await()
-                NativePrivacyControls.requireEnabled(activity, NativePrivacyControls.TRAINPILOT_WEAR)
-                val current = ActiveWorkoutStore.current(activity)
-                if (SystemClock.elapsedRealtime() - requestedAt > 15_000L) {
-                    return@withContext Result.failure(IllegalStateException("The watch start request expired."))
+                check(nodes.size == 1) {
+                    if (nodes.isEmpty()) "No watch is connected." else "More than one watch is connected."
                 }
-                if (!activity.hasWindowFocus()) {
-                    return@withContext Result.failure(IllegalStateException("The phone workout must be visible to open the watch."))
+                val node = nodes.single()
+                check((expectedNode == null || node.id == expectedNode) && NativeWearCompanion.reachable(activity, node.id)) {
+                    "The verified watch connection changed."
                 }
-                if (!stillRequested() || current == null || workoutId.isEmpty() || !current.optBoolean("active", false) ||
-                    workoutId != current.optString("workoutId")
-                ) {
-                    return@withContext Result.failure(IllegalStateException("The requested workout is no longer active."))
+                fun currentFrame(): JSONObject {
+                    NativePrivacyControls.requireEnabled(activity, NativePrivacyControls.TRAINPILOT_WEAR)
+                    // A Settings sheet owns window focus while the parent Activity is visible.
+                    val focused = foregroundView?.let { it.isAttachedToWindow && it.isShown && it.hasWindowFocus() }
+                        ?: activity.hasWindowFocus()
+                    check(SystemClock.elapsedRealtime() - requestedAt <= 15_000L && !activity.isFinishing && !activity.isDestroyed && focused &&
+                        stillRequested()) { "The watch start request is no longer visible or has expired." }
+                    return checkNotNull(ActiveWorkoutStore.current(activity)?.takeIf {
+                        wearRemoteStartAllowed(it, workoutId, requestOwnership)
+                    }) { "The phone no longer controls the requested workout." }
                 }
-                if (!requestOwnership && (current.optBoolean("workoutPaused") ||
-                        current.optString("timerOwner", "phone") != "phone" ||
-                        com.repforge.shared.WorkoutOwnership193.pending(current))) {
-                    return@withContext Result.failure(IllegalStateException("The phone no longer controls an unpaused workout."))
-                }
-                if (nodes.size != 1) {
-                    return@withContext Result.failure(
-                        IllegalStateException(if (nodes.isEmpty()) "No watch is connected." else "More than one watch is connected.")
-                    )
-                }
-                if (expectedNode != null && nodes.single().id != expectedNode) {
-                    return@withContext Result.failure(IllegalStateException("The verified watch connection changed."))
-                }
+                val published = currentFrame()
+                publishBeforeWatchStart(activity, published)
+                val latest = currentFrame()
+                check(sameWearRemoteStartScope(published, latest)) { "The requested workout changed before the watch opened." }
                 val uri = Uri.Builder()
                     .scheme("trainpilot")
                     .authority("wear")
                     .path("/start-measurement")
                     .appendQueryParameter("workoutId", workoutId)
-                    .appendQueryParameter("revision", current.optLong("revision", 0L).toString())
+                    .appendQueryParameter("revision", published.optLong("revision").toString())
                     .apply { if (requestOwnership) appendQueryParameter("ownership", "watch") }
                     .build()
                 val intent = Intent(Intent.ACTION_VIEW).setData(uri).addCategory(Intent.CATEGORY_BROWSABLE)
                 val task = RemoteActivityHelper(activity, ContextCompat.getMainExecutor(activity))
-                    .startRemoteActivity(intent, nodes[0].id)
+                    .startRemoteActivity(intent, node.id)
                 kotlinx.coroutines.suspendCancellableCoroutine { cont ->
                     task.addListener(
                         {
@@ -1102,6 +1113,8 @@ object WearSyncRepository {
                         ContextCompat.getMainExecutor(activity)
                     )
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (e: Exception) {
                 Result.failure(e)
             }

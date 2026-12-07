@@ -575,9 +575,11 @@ fun AnatomicalMuscleHeatmapCard(
 
 }
 
-private fun anatomyMuscleKey(id: String): String =
-    if (id.equals("calves", ignoreCase = true)) "calves"
-    else com.repforge.app.ui.progress.NativeProgressQuery.muscleGroup(id)
+private fun anatomyMuscleKey(id: String): String = when (id.lowercase()) {
+    "calves" -> "calves"
+    "abs" -> "abs"
+    else -> com.repforge.app.ui.progress.NativeProgressQuery.muscleGroup(id)
+}
 
 internal fun studioMuscleLoadColor(ratio: Float): Color = when {
     ratio >= 0.7f -> Color(0xFFE25555)

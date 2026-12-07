@@ -79,6 +79,20 @@ internal object WearLiveHealthStore {
     }
 }
 
+internal fun wearRemoteStartAllowed(snapshot: JSONObject, workoutId: String, handover: Boolean): Boolean =
+    workoutId.isNotBlank() && snapshot.optString("workoutId") == workoutId &&
+        snapshot.optBoolean("active") && snapshot.optLong("revision") > 0L &&
+        !snapshot.optBoolean("finalizationPending") && !snapshot.optBoolean("discardPending") &&
+        snapshot.optString("timerOwner", "phone") == "phone" &&
+        !com.repforge.shared.WorkoutOwnership193.pending(snapshot) &&
+        snapshot.optBoolean("workoutPaused") == handover
+
+internal fun sameWearRemoteStartScope(published: JSONObject, latest: JSONObject): Boolean =
+    published.optString("workoutId") == latest.optString("workoutId") &&
+        published.optLong("generation") == latest.optLong("generation") &&
+        published.optLong("ownerEpoch193") == latest.optLong("ownerEpoch193") &&
+        latest.optLong("revision") >= published.optLong("revision")
+
 /** A bounded request can only refresh the workout already published by this phone. */
 internal object WearWorkoutHandoff {
     const val REQUEST: String = WearDataLayerPaths.WORKOUT_REQUEST_PATH
@@ -86,7 +100,8 @@ internal object WearWorkoutHandoff {
 
     @JvmStatic
     fun response(current: JSONObject?, request: JSONObject?, now: Long): JSONObject? {
-        if (current == null || request == null || !current.optBoolean("active")) return null
+        if (current == null || request == null || !current.optBoolean("active") ||
+            current.optBoolean("finalizationPending") || current.optBoolean("discardPending")) return null
         val id = request.optString("workoutId")
         val revision = request.optLong("minimumRevision")
         val sentAt = request.optLong("sentAt")

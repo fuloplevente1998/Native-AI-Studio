@@ -14,6 +14,7 @@ import com.repforge.app.ui.theme.trainPilotClickable
 import com.repforge.app.ui.theme.trainPilotCombinedClickable
 
 import com.repforge.app.ui.theme.TrainPilotCardSpacing
+import com.repforge.app.ui.theme.TrainPilotNegativeButton
 
 import com.repforge.app.ui.theme.trainPilotBorder
 
@@ -86,6 +87,7 @@ import com.example.model.ExerciseEquipmentFilter
 import com.example.ui.components.LocalOpenExerciseVideo
 import com.example.ui.components.SubScreenTopBar
 import com.example.ui.components.TrainPilotFilterChip
+import com.example.ui.components.TrainPilotAlertDialog
 import com.example.localization.LocalTrainPilotStrings
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.liquidDropMaterial
@@ -111,11 +113,37 @@ fun ExerciseLibraryScreen(
     embedded: Boolean = false,
     /** Timed tab of the Quick workout sheet: only time-based exercises. */
     timedOnly: Boolean = false,
-    onDeleteCustomExercise: ((String) -> Unit)? = null
+    onDeleteCustomExercise: ((String) -> Unit)? = null,
+    onRemoveActiveExercise: (() -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
     val startLabel = if (state.exerciseSwapMode) trW(state.language, "Csere", "Swap", "Tauschen", "Schimbă") else strings.startAction
+    val canRemove = state.exerciseSwapMode && state.activeWorkoutExercises.size > 1 && onRemoveActiveExercise != null
+    val removeLabel = trW(state.language, "Eltávolítás az edzésből", "Remove from workout", "Aus dem Training entfernen", "Elimină din antrenament")
+    val selectedActive = state.activeWorkoutExercises.getOrNull(state.activeExerciseIndex)
+    var confirmRemove by remember(state.activeWorkoutId, selectedActive?.id) { mutableStateOf(false) }
+    if (confirmRemove && canRemove && selectedActive != null) {
+        val name = selectedActive.localizedName(state.language)
+        TrainPilotAlertDialog(
+            onDismissRequest = { confirmRemove = false },
+            title = { Text(removeLabel) },
+            text = { Text(trW(state.language,
+                "„$name” kikerül a futó edzésből. A rögzített sorozatai bekerülnek a naplóba.",
+                "“$name” will be removed from the current workout. Recorded sets will be saved in the journal.",
+                "„$name“ wird aus dem laufenden Training entfernt. Erfasste Sätze werden im Protokoll gespeichert.",
+                "„$name” va fi eliminat din antrenamentul curent. Seriile înregistrate vor fi salvate în jurnal.")) },
+            confirmButton = {
+                TrainPilotNegativeButton(onClick = { confirmRemove = false; onRemoveActiveExercise?.invoke() },
+                    modifier = Modifier.testTag("exercise_library_confirm_remove_active")) { Text(removeLabel) }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { confirmRemove = false }) {
+                    Text(trW(state.language, "Mégse", "Cancel", "Abbrechen", "Anulează"))
+                }
+            }
+        )
+    }
     val pool = remember(state.exercises, timedOnly) { quickWorkoutExercisePool(state.exercises, timedOnly) }
     val queueIds = remember(state.quickWorkoutQueue) { state.quickWorkoutQueue.mapTo(hashSetOf()) { it.id } }
     var ownOnly by rememberSaveable { mutableStateOf(false) }
@@ -192,7 +220,17 @@ fun ExerciseLibraryScreen(
                                 title = if (state.exerciseSwapMode) strings.exercisePickerTitle else strings.exerciseLibraryTitle,
                                 onBack = onBack,
                                 onOpenSettings = onOpenSettings,
-                                rightExtraContent = { AddLibraryExerciseButton(addLabel, onOpenAddCustomExercise) }
+                                rightExtraContent = {
+                                    if (state.exerciseSwapMode) {
+                                        if (canRemove) {
+                                            Box(Modifier.size(48.dp)
+                                                .trainPilotClickable(RoundedCornerShape(12.dp)) { confirmRemove = true }
+                                                .testTag("exercise_library_remove_active"), contentAlignment = Alignment.Center) {
+                                                Icon(Icons.Default.DeleteOutline, removeLabel, tint = palette.danger)
+                                            }
+                                        }
+                                    } else AddLibraryExerciseButton(addLabel, onOpenAddCustomExercise)
+                                }
                             )
                         }
 
@@ -272,7 +310,7 @@ fun ExerciseLibraryScreen(
                 }
             },
             bottom = {
-        if (state.quickWorkoutQueue.isNotEmpty()) {
+        if (!state.exerciseSwapMode && state.quickWorkoutQueue.isNotEmpty()) {
             Surface(
                 shape = RoundedCornerShape(14.dp),
                 color = if (palette.isLiquidGlass) Color.Transparent else palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.14f)),
@@ -340,9 +378,10 @@ fun ExerciseLibraryScreen(
                 val favorite = ex.id in state.favoriteExerciseIds
                 val name = ex.localizedName(state.language)
                 val metadata = remember(ex, state.language) {
-                    val primary = ex.catalogMuscleKeys.firstOrNull()?.let { ExerciseMuscleRegion.catalogLabel(it, state.language) }
-                        ?: ex.localizedPrimaryMuscles(state.language)
-                    listOf(ex.category.localized(state.language), primary, ex.localizedEquipment(state.language))
+                    val category = ex.category.takeUnless { it == ExerciseCategory.CORE }?.localized(state.language).orEmpty()
+                    val primary = ex.catalogMuscleKeys.firstOrNull()?.takeUnless { ex.category == ExerciseCategory.CORE }
+                        ?.let { ExerciseMuscleRegion.catalogLabel(it, state.language) } ?: ex.localizedPrimaryMuscles(state.language)
+                    listOf(category, primary, ex.localizedEquipment(state.language))
                         .map(String::trim).filter(String::isNotBlank).distinctBy { it.lowercase(java.util.Locale.ROOT) }
                         .joinToString(" • ")
                 }
@@ -459,7 +498,7 @@ fun ExerciseLibraryScreen(
                                         )
                                         val queueLabel = if (inQueue) trW(state.language, "Visszavonás az összeállításból", "Remove from workout selection", "Aus Trainingsauswahl entfernen", "Elimină din selecția antrenamentului")
                                             else trW(state.language, "Hozzáadás az edzéshez", "Add to workout", "Zum Training hinzufügen", "Adaugă la antrenament")
-                                        TrainPilotMenuItem(
+                                        if (!state.exerciseSwapMode) TrainPilotMenuItem(
                                             text = { Text(queueLabel, color = palette.textPrimary) },
                                             leadingIcon = { Icon(if (inQueue) Icons.Default.Check else Icons.Default.Add, contentDescription = null,
                                                 tint = if (inQueue) Color(0xFFE53935) else palette.primary) },

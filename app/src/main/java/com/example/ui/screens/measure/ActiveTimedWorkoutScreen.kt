@@ -154,8 +154,33 @@ fun ActiveTimedWorkoutScreen(
     val currentSec = if (native.stopwatchSetId == nativeSet?.setId) native.stopwatchSeconds.toInt() else 0
     val isRunning = native.stopwatchSetId == nativeSet?.setId && native.stopwatchRunning
     var targetSec by remember(currentExercise?.id) { mutableIntStateOf(defaultTargetSec) }
-    val currentSetIndex = nativeSet?.setNumber ?: ((nativeExercise?.sets?.size ?: 0) + 1)
-    val completedSets = nativeExercise?.sets?.filter { it.isCompleted }?.map { it.reps.toIntOrNull() ?: 0 }.orEmpty()
+    val timedSets = nativeExercise?.sets.orEmpty()
+    val canEditTimedSets = uiState.phoneControlsWorkout && native.timerOwner == "phone" &&
+        !native.isPaused && !native.isFinishing && !native.isTransferPending && !intervalActive
+    var editingTimedSet by remember(native.workoutId, native.generation, nativeExercise?.exerciseId) { mutableStateOf<String?>(null) }
+    var deletingTimedSet by remember(native.workoutId, native.generation, nativeExercise?.exerciseId) { mutableStateOf<String?>(null) }
+    fun timedSetTarget(id: String) = nativeExercise?.let {
+        com.repforge.app.NativeWorkoutTarget(native.workoutId, native.generation, it.exerciseId, id)
+    }
+    timedSets.firstOrNull { it.setId == editingTimedSet }?.let { row ->
+        TimedSetDurationEditor(uiState.language, row, canEditTimedSets, { editingTimedSet = null }) { seconds ->
+            timedSetTarget(row.setId)?.let { nativeModel.correctTimedSet(it, seconds) }
+            editingTimedSet = null
+        }
+    }
+    timedSets.firstOrNull { it.setId == deletingTimedSet }?.let { row ->
+        ConfirmTimedSetDeletion(uiState.language, row.setNumber, canEditTimedSets && timedSets.size > 1,
+            { deletingTimedSet = null }) {
+            timedSetTarget(row.setId)?.let(nativeModel::deleteTimedSet)
+            deletingTimedSet = null
+        }
+    }
+    val currentSetIndex = nativeSet?.setNumber
+    val waitingMessage = if (timedSets.isNotEmpty()) tr(uiState.language,
+        "Minden sorozat rögzítve.", "All sets recorded.", "Alle Sätze erfasst.", "Toate seriile sunt înregistrate.")
+    else tr(uiState.language, "Nincs mérhető sorozat az aktuális gyakorlatban.",
+        "No measurable set in the current exercise.", "Kein messbarer Satz in der aktuellen Übung.",
+        "Nu există o serie măsurabilă în exercițiul curent.")
 
     val timedExerciseOptions = remember(uiState.exercises) {
         val fromDb = uiState.exercises.filter {
@@ -185,9 +210,7 @@ fun ActiveTimedWorkoutScreen(
             if (!liveChrome) Column(Modifier.fillMaxWidth()) {
                 uiState.statusBannerMessage?.let { Text(it, color = palette.danger) }
         native.statusMessage?.let { Text(it, color = palette.danger) }
-        if (target == null) Text(tr(uiState.language, "Nincs mérhető sorozat az aktuális natív gyakorlatban.",
-            "No measurable set in the current native exercise.", "Kein messbarer Satz in der aktuellen nativen Übung.",
-            "Nu există o serie măsurabilă în exercițiul nativ curent."), color = palette.textSecondary)
+        if (target == null) Text(waitingMessage, color = palette.textSecondary)
             }
         },
         bottom = {
@@ -225,7 +248,7 @@ fun ActiveTimedWorkoutScreen(
         }
     ) { scrollModifier, topInset, bottomInset ->
         LazyColumn(
-            modifier = scrollModifier,
+            modifier = scrollModifier.testTag("active_timed_content"),
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
                  top = 16.dp + topInset, bottom = 16.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
@@ -234,9 +257,7 @@ fun ActiveTimedWorkoutScreen(
                 Column(Modifier.fillMaxWidth()) {
                     uiState.statusBannerMessage?.let { Text(it, color = palette.danger) }
         native.statusMessage?.let { Text(it, color = palette.danger) }
-        if (target == null) Text(tr(uiState.language, "Nincs mérhető sorozat az aktuális natív gyakorlatban.",
-            "No measurable set in the current native exercise.", "Kein messbarer Satz in der aktuellen nativen Übung.",
-            "Nu există o serie măsurabilă în exercițiul nativ curent."), color = palette.textSecondary)
+        if (target == null) Text(waitingMessage, color = palette.textSecondary)
                 }
             }
             item {
@@ -245,7 +266,7 @@ fun ActiveTimedWorkoutScreen(
                     com.example.ui.components.StudioActiveWorkoutTop(uiState, workoutExercises, currentIdx,
                         onBack, onOpenSettings, onSwitchExercise)
                     com.example.ui.components.StudioActiveExerciseTitleRow(uiState.language, exerciseNameHu,
-                        tr(uiState.language,
+                        if (currentSetIndex == null) waitingMessage else tr(uiState.language,
                             "Stopper • $currentSetIndex. sorozat • célidő $targetSec mp",
                             "Stopwatch • set $currentSetIndex • target $targetSec s",
                             "Stoppuhr • Satz $currentSetIndex • Ziel $targetSec Sek.",
@@ -501,49 +522,11 @@ fun ActiveTimedWorkoutScreen(
             }
         }
 
-        // Completed sets list
-        if (!intervalActive) item {
-            val lang = uiState.language
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .liquidDropMaterial(palette, RoundedCornerShape(18.dp), GlassMaterialRole.Panel, live = false)
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
-            ) {
-                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = tr(lang, "Eddigi sorozatok:", "Sets so far:", "Bisherige Sätze:", "Serii până acum:"),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = palette.primary
-                    )
-                    completedSets.forEachIndexed { index, duration ->
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(tr(lang, "${index + 1}. sorozat", "Set #${index + 1}", "${index + 1}. Satz", "Seria #${index + 1}"), color = palette.textSecondary)
-                            Text(
-                                text = String.format("%02d:%02d ✓", duration / 60, duration % 60),
-                                color = palette.success,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(
-                            text = tr(lang, "$currentSetIndex. sorozat (Aktuális)", "Set #$currentSetIndex (Current)", "$currentSetIndex. Satz (Aktuell)", "Seria #$currentSetIndex (Curentă)"),
-                            color = palette.primary,
-                            fontWeight = FontWeight.Bold
-                        )
-                        StudioTimerReadout(
-                            seconds = currentSec,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = palette.primary,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
+        if (!intervalActive && nativeExercise != null) item(key = "timed_sets") {
+            TimedWorkoutSetsPanel(uiState.language, timedSets, nativeSet?.setId, currentSec,
+                editable = canEditTimedSets,
+                onAdd = { timedSets.firstOrNull()?.let { timedSetTarget(it.setId) }?.let(nativeModel::addSetToExercise) },
+                onEdit = { editingTimedSet = it }, onDelete = { deletingTimedSet = it })
         }
 
             item(key = "active_exercise_feedback") { exerciseFeedback() }

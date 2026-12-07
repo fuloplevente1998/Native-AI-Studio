@@ -702,7 +702,8 @@ internal class PhoneWorkoutExecutionStore(context: Context) :
     /** Explicit phone edits use a CAS and a matching base; ordinary snapshots still cannot undo recordings. */
     @Synchronized
     @Throws(JSONException::class)
-    fun amend(input: JSONObject, expectedRevision: Long, bases: JSONObject): JSONObject {
+    fun amend(input: JSONObject, expectedRevision: Long, bases: JSONObject,
+        removedRecordedSet: NativeWorkoutTarget? = null): JSONObject {
         val incoming = JSONObject(input.toString())
         PhoneWorkoutRecording.validateFrame(incoming)
         PhoneWorkoutPlans.validateConfig(incoming)
@@ -731,7 +732,11 @@ internal class PhoneWorkoutExecutionStore(context: Context) :
                     val target = JSONObject()
                         .put("exerciseId", exercise.getString("id"))
                         .put("setId", set.getString("setId"))
-                    findSet(incoming, target) ?: throw IllegalStateException("amendmentTargetRemoved")
+                    val removed = removedRecordedSet?.let {
+                        it.workoutId == old.getString("workoutId") && it.generation == old.getLong("generation") &&
+                            it.exerciseId == exercise.getString("id") && it.setId == set.getString("setId")
+                    } == true
+                    if ((findSet(incoming, target) == null) != removed) throw IllegalStateException("amendmentTargetRemoved")
                     val base = bases.optJSONObject(set.getString("setId"))
                     if (base == null || base.toString() != recordedBase(set).toString()) {
                         throw IllegalStateException("amendmentConflict")

@@ -14,10 +14,11 @@ import java.time.format.DateTimeFormatter
 import com.repforge.app.PhoneOwnership193
 
 // Watch, Settings, Backup & Permissions Actions (P0-04: real Wear OS node & ACK check)
-fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? = null) {
+fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? = null, foregroundView: android.view.View? = null) {
     val ctx = nativeContext ?: return
     val scope = nativeScope ?: return
     if (_uiState.value.watchControlPending || _uiState.value.isSavingWorkout) return
+    val originatingScreen = _uiState.value.currentSubScreen
     scope.launch(Dispatchers.Main.immediate) {
         val active = ActiveWorkoutStore.current(ctx)?.takeIf { it.optBoolean("active") }
         if (active == null) { showBannerMessage("Nincs átadható aktív edzés."); return@launch }
@@ -57,7 +58,9 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
                 checkNotNull(activity) { "Az óra indításához látható telefonos felület szükséges." }
                 com.repforge.app.StudioWorkoutBridge.pauseForHandover(ctx, id)
                 kotlinx.coroutines.withTimeout(15_000) {
-                    WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = true).getOrThrow()
+                    WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = true,
+                        expectedNode = nodes.single().id, foregroundView = foregroundView,
+                        stillRequested = { foregroundView == null || _uiState.value.currentSubScreen == originatingScreen }).getOrThrow()
                 }
                 // Remote activity launch is a request, not an ownership receipt.
                 awaitOwner("watch")
@@ -78,7 +81,9 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
         } catch (error: Exception) {
             if (error is kotlinx.coroutines.CancellationException && error !is kotlinx.coroutines.TimeoutCancellationException) throw error
             runCatching { PhoneOwnership193.journal(ctx).recover() }
-            showBannerMessage(error.message ?: "Nem érkezett igazolt tulajdonosi ACK.")
+            showBannerMessage(if (error is kotlinx.coroutines.TimeoutCancellationException)
+                "Az edzés átadása nem kapott visszaigazolást. Ellenőrizd a telefon és az óra kapcsolatát."
+                else error.message ?: "Nem érkezett visszaigazolás az edzésátadásra.")
         } finally {
             watchHandoffBusy = false
             val current = ActiveWorkoutStore.current(ctx)

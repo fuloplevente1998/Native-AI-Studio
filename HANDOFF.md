@@ -3,6 +3,16 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
+## Készülékes Google és Wear javítások
+
+- A csomag verziója 1.6.2, telefonon `283700`, Wear OS-en `283702`. [Négy nyelvű Play leírás](docs/play-release-notes/1.6.2.md)
+- A [#506](https://github.com/fuloplevente1998/Native-AI-Studio/pull/506) javítja az ismétlődő Telefon műveletet, a megnyitás előtti edzésközzétételt, az órás visszaigazolás kezelését és az átmeneti Google-engedélyhibát. [Hibapontok](docs/FIXES_2836.md)
+- A futó edzésben a gyakorlat cseréje megtartja a listahelyet, az eltávolítás a gyakorlatválasztóban érhető el. A korábbi sorozatok a tartós edzésadatban és a naplóban követhetők.
+- Az izomtérkép külön Has szűrőt ad a Törzs csoport mellett. A gyakorlatlista, a részletes izomtérkép és az edzés feliratai a konkrét célizmot követik.
+- A stopperes szerkesztő a natív sorozatlistát mutatja. A plusz új sorozatot hoz létre, a rögzített idő módosítható, az eltávolítás megerősítést kér. A lenyitott intervallumbeállítás az app közös vezérlőit használja.
+- Az edzésösszegzés közös statisztikasávot, kompakt visszajelzéssorokat és rögzített naplómentést kapott. A gyakorlatválaszok külön panelen menthetők. [Jóváhagyott mockup](https://github.com/fuloplevente1998/Native-AI-Studio/issues/507)
+- Fizikai ellenőrzéshez a telefon és az óra párosított buildje kell. Külön próba az első Google-engedélyezés, a telefon vezérlésével és az órás méréssel futó edzés, valamint a Beállításokból és az Edzés oldalról indított tulajdonosváltás.
+
 ## Liquid Arany, Napló, Edzés és Naptár
 
 - A [#505](https://github.com/fuloplevente1998/Native-AI-Studio/pull/505) csomagban az Arany téma réz–málna színeket kapott. A mentett témakulcs azonos. A Wear paletta az új színekhez igazodik.

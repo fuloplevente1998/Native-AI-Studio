@@ -28,13 +28,14 @@ import com.repforge.app.ui.theme.NativeThemeTokens
 internal fun WorkoutFeedbackPopup(
     exerciseName: String, effort: String?, note: String, language: String,
     enabled: Boolean, onEffort: (String?) -> Unit, onNote: (String) -> Unit, tag: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    summaryEditor: Boolean = false
 ) {
     val p = LocalTrainPilotPalette.current
     val selected = if (effort == "good") "right" else effort
     Column(modifier.fillMaxWidth().testTag(tag),
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(exerciseName, color = p.primary, style = MaterialTheme.typography.titleMedium,
+        if (exerciseName.isNotBlank()) Text(exerciseName, color = p.primary, style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold)
         Text(feedbackText(language, "Milyen volt a gyakorlat?", "How was the exercise?", "Wie war die Übung?", "Cum a fost exercițiul?"),
             color = p.textPrimary, style = MaterialTheme.typography.bodyMedium)
@@ -59,7 +60,7 @@ internal fun WorkoutFeedbackPopup(
                                     .testTag("${tag}_$key")) {
                                 Row(Modifier.padding(horizontal = 5.dp, vertical = 8.dp),
                                     horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                                    Text(feedbackChoiceLabel(key, language), color = paint.text,
+                                    Text(if (summaryEditor) feedbackSummaryLabel(key, language) else feedbackChoiceLabel(key, language), color = paint.text,
                                         style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
                                         textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
                                     if (chosen) Icon(Icons.Default.Check, contentDescription = null,
@@ -92,6 +93,11 @@ internal fun WorkoutFeedbackPopup(
             textStyle = MaterialTheme.typography.bodyMedium)
     }
 }
+
+internal fun feedbackSummaryLabel(effort: String?, language: String): String =
+    feedbackChoiceLabel(effort, language).let {
+        if (effort == "good" || effort in StudioWorkoutFeedback.efforts) it.substringAfter(' ') else it
+    }
 
 @Composable
 internal fun WorkoutFeedbackAction(text: String, primary: Boolean, enabled: Boolean,

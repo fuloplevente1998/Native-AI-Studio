@@ -102,6 +102,13 @@ class StudioActiveFeedbackRegressionTest {
         compose.onNodeWithTag("review_press_editor_hard").assertIsSelected()
         compose.onNodeWithTag("review_press_editor_pain").performClick()
         compose.onNodeWithTag("review_press_editor_pain").assertIsSelected()
+        compose.runOnIdle { assertEquals(0, edits); assertEquals("hard", effort.value) }
+        compose.onNodeWithTag("review_press_cancel").performScrollTo().performClick()
+        compose.onNodeWithTag("review_press_answer").assertTextContains("Túl nehéz", substring = true)
+        compose.onNodeWithTag("review_press_edit").performClick()
+        compose.onNodeWithTag("review_press_editor_hard").assertIsSelected()
+        compose.onNodeWithTag("review_press_editor_pain").performClick()
+        compose.onNodeWithTag("review_press_save").performScrollTo().performClick()
         compose.onNodeWithTag("review_press_answer").assertTextContains("Fájdalom", substring = true)
         compose.runOnIdle { assertEquals(1, edits); assertEquals("pain", effort.value) }
     }

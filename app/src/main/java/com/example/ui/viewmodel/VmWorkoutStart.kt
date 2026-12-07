@@ -137,7 +137,8 @@ internal suspend fun TrainPilotViewModel.presentCanonicalWorkout(requested: JSON
         return false
     }
     val ids = frame.getJSONArray("exercises")
-    val exercises = (0 until ids.length()).map { index ->
+    val indices = 0 until com.repforge.shared.WorkoutExerciseQueue.activeCount(ids)
+    val exercises = indices.map { index ->
         val raw = ids.getJSONObject(index)
         com.example.ui.components.withNativeStrengthUnits(
             mapExerciseEntity(requireNotNull(library[raw.getString("id")])),
@@ -146,7 +147,7 @@ internal suspend fun TrainPilotViewModel.presentCanonicalWorkout(requested: JSON
                 isTimed = com.repforge.app.NativeSetStopwatch.timed(raw),
                 isBilateral = com.repforge.app.NativeSetStopwatch.bilateral(raw))
     }
-    val sets = (0 until ids.length()).associate { index ->
+    val sets = indices.associate { index ->
         val raw = ids.getJSONObject(index)
         val rows = raw.getJSONArray("sets")
         raw.getString("id") to (0 until rows.length()).map { rowIndex ->
@@ -330,22 +331,15 @@ fun TrainPilotViewModel.selectOutdoorActivityType(activityName: String) {
 }
 
 fun TrainPilotViewModel.addExerciseToWorkoutQueue(exercise: ExerciseItem) {
+    if (exerciseSelection != null) return
     _uiState.update { state ->
         val updatedQueue = if (state.quickWorkoutQueue.any { it.id == exercise.id }) {
             state.quickWorkoutQueue
         } else {
             state.quickWorkoutQueue + exercise
         }
-        val updatedActive = if (state.activeWorkoutExercises.any { it.id == exercise.id }) {
-            state.activeWorkoutExercises
-        } else {
-            state.activeWorkoutExercises + exercise
-        }
-        val updatedSetsMap = state.activeSetsByExerciseId + (exercise.id to buildDefaultSetsForExercise(exercise))
         state.copy(
             quickWorkoutQueue = updatedQueue,
-            activeWorkoutExercises = updatedActive,
-            activeSetsByExerciseId = updatedSetsMap,
             statusBannerMessage = "„${exercise.nameHu}” hozzáadva az edzéshez (${updatedQueue.size} gyakorlat kiválasztva)"
         )
     }

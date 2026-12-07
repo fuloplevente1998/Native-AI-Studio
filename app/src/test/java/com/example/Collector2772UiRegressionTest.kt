@@ -111,17 +111,26 @@ class Collector2772UiRegressionTest {
 
     @Test fun libraryButtonReadsSwapWhileReplacingTheActiveExercise() {
         val ex = com.example.model.ExerciseItem("one", "Első gyakorlat")
-        var state by mutableStateOf(com.example.ui.viewmodel.TrainPilotUiState(exercises = listOf(ex)))
+        val second = com.example.model.ExerciseItem("two", "Második gyakorlat")
+        var state by mutableStateOf(com.example.ui.viewmodel.TrainPilotUiState(exercises = listOf(ex, second),
+            activeWorkoutExercises = listOf(ex, second)))
         var started: com.example.model.ExerciseItem? = null
+        var removed = 0
         compose.setContent { TrainPilotTheme {
-            com.example.ui.screens.ExerciseLibraryScreen(state, {}, {}, {}, {}, {}, onStartExerciseNow = { started = it })
+            com.example.ui.screens.ExerciseLibraryScreen(state, {}, {}, {}, {}, {},
+                onStartExerciseNow = { started = it }, onRemoveActiveExercise = { removed++ })
         } }
         val before = compose.onNodeWithTag("exercise_library_start_now_one").fetchSemanticsNode()
             .config[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription].joinToString()
         assertFalse(before, before.contains("Csere"))
+        compose.onNodeWithTag("exercise_library_remove_active").assertDoesNotExist()
         compose.runOnIdle { state = state.copy(exerciseSwapMode = true) }
         compose.onNodeWithTag("exercise_library_start_now_one").assertContentDescriptionContains("Csere", substring = true).performClick()
         compose.runOnIdle { assertEquals(ex, started) }
+        compose.onNodeWithTag("exercise_library_remove_active").performClick()
+        compose.runOnIdle { assertEquals(0, removed) }
+        compose.onNodeWithTag("exercise_library_confirm_remove_active").performClick()
+        compose.runOnIdle { assertEquals(1, removed) }
     }
 
     @Test fun workoutTabHighlightsTheRealNextDayAndShowsItsDate() {

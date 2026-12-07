@@ -32,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Remove
 import com.repforge.app.ui.theme.TrainPilotButton as Button
 import androidx.compose.material3.ButtonDefaults
@@ -50,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.model.ExerciseCategory
 import com.example.model.ExerciseItem
+import com.example.model.ExerciseMuscleRegion
 import com.example.ui.components.AnatomicalMuscleHeatmapCard
 import com.example.ui.components.LocalOpenExerciseVideo
 import com.example.ui.components.SmallExerciseVideoButton
@@ -180,7 +182,7 @@ fun ExerciseDetailScreen(
                 ExerciseCategory.BACK -> "back"
                 ExerciseCategory.SHOULDERS -> "shoulders"
                 ExerciseCategory.ARMS -> "arms"
-                ExerciseCategory.CORE -> "core"
+                ExerciseCategory.CORE -> if (ExerciseMuscleRegion.ABS.matches(exercise)) "abs" else "core"
                 ExerciseCategory.ALL -> "legs"
             }
             val secondaryLower = exercise.secondaryMusclesHu.lowercase()
@@ -202,7 +204,8 @@ fun ExerciseDetailScreen(
                     "shoulders" to "Váll",
                     "legs" to "Láb",
                     "arms" to "Kar",
-                    "core" to "Törzs"
+                    "core" to "Törzs",
+                    "abs" to "Has"
                 ).map { (id, labelHu) ->
                     when {
                         id == mappedMuscleId -> com.example.ui.components.MuscleLoadItem(
@@ -290,7 +293,7 @@ fun ExerciseDetailScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                TrainPilotOutlinedButton(
+                if (!state.exerciseSwapMode) TrainPilotOutlinedButton(
                     onClick = { onAddExerciseToWorkout(exercise) },
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier
@@ -313,9 +316,10 @@ fun ExerciseDetailScreen(
                         .heightIn(min = 50.dp)
                         .testTag("exercise_detail_start_now_button")
                 ) {
-                    Icon(imageVector = Icons.Default.PlayArrow, contentDescription = null)
+                    Icon(imageVector = if (state.exerciseSwapMode) Icons.Default.SwapHoriz else Icons.Default.PlayArrow, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(trW(state.language, "Edzés indítása ezzel", "Start workout with this", "Training damit starten", "Începe antrenamentul cu acesta"), fontWeight = FontWeight.Bold)
+                    Text(if (state.exerciseSwapMode) trW(state.language, "Csere", "Swap", "Tauschen", "Schimbă")
+                        else trW(state.language, "Edzés indítása ezzel", "Start workout with this", "Training damit starten", "Începe antrenamentul cu acesta"), fontWeight = FontWeight.Bold)
                 }
             }
         }

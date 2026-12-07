@@ -3,40 +3,63 @@ package com.repforge.app
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
+import com.repforge.shared.WorkoutExerciseQueue
 
 /** AI Studio presentation adapter to the existing native execution/editing APIs. Main thread only. */
 internal object StudioWorkoutBridge {
     /** A library choice edits its original native session, never starts a replacement session. */
-    fun switchExercise(context: android.content.Context, target: NativeWorkoutTarget, replacement: JSONObject): JSONObject {
+    fun switchExercise(context: android.content.Context, target: NativeWorkoutTarget, replacement: JSONObject): JSONObject =
+        editExerciseQueue(context, target, replacement)
+
+    fun removeExercise(context: android.content.Context, target: NativeWorkoutTarget): JSONObject =
+        editExerciseQueue(context, target, replacement = null)
+
+    private fun editExerciseQueue(context: android.content.Context, target: NativeWorkoutTarget, replacement: JSONObject?): JSONObject {
         val frame = NativeWorkoutEditing.project(context)
         val original = target.resolve(frame)
         check(original.exerciseIndex == frame.optInt("currentExercise")) { "Az aktuális gyakorlat megváltozott." }
         check(!NativeGpsMeasurement.busy(frame)) { "Előbb fejezd be a GPS-mérést." }
         val exercises = frame.getJSONArray("exercises")
-        val existing = (0 until exercises.length()).firstOrNull {
-            exercises.getJSONObject(it).optString("id") == replacement.getString("id")
+        val activeCount = WorkoutExerciseQueue.activeCount(exercises)
+        val index = original.exerciseIndex
+        check(index in 0 until activeCount) { "A gyakorlat már kikerült az edzésből." }
+        check(replacement != null || activeCount > 1) { "Az utolsó gyakorlatot cserélheted, vagy befejezheted az edzést." }
+        val replacementIndex = replacement?.let { row ->
+            (0 until exercises.length()).firstOrNull { exercises.getJSONObject(it).getString("id") == row.getString("id") }
         }
-        if (existing != null) {
-            val exercise = exercises.getJSONObject(existing)
-            return NativeWorkoutEditing.selectExercise(context, NativeWorkoutTarget(target.workoutId, target.generation,
-                exercise.getString("id"), exercise.getJSONArray("sets").getJSONObject(0).getString("setId")))
-        }
+        if (replacementIndex == index) return frame
+
         NativeSetStopwatch.sealPause(frame)
         NativeSetStopwatch.pause(frame, trackPause = false)
         val clock = frame.optJSONObject(NativeSetStopwatch.FIELD)
-        val rows = original.exercise.getJSONArray("sets")
-        val hasRecordedValues = (0 until rows.length()).any { index ->
-            val set = rows.getJSONObject(index)
-            set.optBoolean("done") || set.optLong("leftSeconds") > 0 || set.optLong("rightSeconds") > 0 ||
-                set.optBoolean("leftRecorded") || set.optBoolean("rightRecorded") || set.optDouble("distanceMeters") > 0
+        val next = when {
+            replacementIndex != null && replacementIndex < activeCount ->
+                exercises.put(index, exercises.getJSONObject(replacementIndex)).put(replacementIndex, original.exercise)
+            else -> {
+                val active = mutableListOf<JSONObject>()
+                val removed = mutableListOf<JSONObject>()
+                for (i in 0 until exercises.length()) {
+                    if (i == index || i == replacementIndex) continue
+                    (if (i < activeCount) active else removed).add(exercises.getJSONObject(i))
+                }
+                if (replacement != null) {
+                    val nextExercise = replacementIndex?.let(exercises::getJSONObject) ?: replacement
+                    nextExercise.remove(WorkoutExerciseQueue.REMOVED)
+                    active.add(index, nextExercise)
+                }
+                val sets = original.exercise.getJSONArray("sets")
+                val recorded = (0 until sets.length()).any { WorkoutExerciseQueue.recorded(sets.getJSONObject(it)) }
+                val exerciseClock = clock?.takeIf { it.optString("exerciseId") == target.exerciseId }
+                if (recorded || (exerciseClock != null && NativeSetStopwatch.elapsed(exerciseClock) > 0)) {
+                    removed += original.exercise.put(WorkoutExerciseQueue.REMOVED, true)
+                } else if (exerciseClock != null) {
+                    frame.remove(NativeSetStopwatch.FIELD)
+                }
+                JSONArray(active + removed)
+            }
         }
-        // Keep a partially measured exercise addressable under its original IDs. A new
-        // exercise gets fresh native sets and cannot inherit its stopwatch or side values.
-        val keepOriginal = hasRecordedValues || (clock?.optString("exerciseId") == target.exerciseId && NativeSetStopwatch.elapsed(clock) > 0)
-        val index = if (keepOriginal) exercises.length() else original.exerciseIndex
-        if (!keepOriginal && clock?.optString("exerciseId") == target.exerciseId) frame.remove(NativeSetStopwatch.FIELD)
-        exercises.put(index, JSONObject(replacement.toString()))
-        frame.put("currentExercise", index).put("selectionRevision", frame.optLong("selectionRevision") + 1L)
+        frame.put("exercises", next).put("currentExercise", index.coerceAtMost(WorkoutExerciseQueue.activeCount(next) - 1))
+            .put("selectionRevision", frame.optLong("selectionRevision") + 1L)
         return NativeWorkoutEditing.commitEdit(context, frame, clockEdit = true)
     }
 
@@ -89,6 +112,9 @@ internal object StudioWorkoutBridge {
                     sets.put(j, merged)
                 }
             }
+        }
+        for (index in WorkoutExerciseQueue.activeCount(originalExercises) until originalExercises.length()) {
+            exercises.put(originalExercises.getJSONObject(index))
         }
         for (key in listOf("studioGpsKey", "studioIndoor", "restEndAt")) if (candidate.has(key)) edit.put(key, candidate.get(key))
         val nextExerciseIndex = candidate.getInt("currentExercise")

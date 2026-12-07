@@ -27,7 +27,9 @@ internal data class WearHomeDashboardState(
     val total: Int,
     val source: String,
     val active: Boolean,
-)
+) {
+    val showSidePhoneAction: Boolean get() = !active && action != HomeAction.PHONE
+}
 
 internal fun wearHomeDashboardState(
     home: WatchHomeSnapshot?,

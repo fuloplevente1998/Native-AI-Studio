@@ -46,6 +46,17 @@ class WearHomeDashboardStateTest {
             .put("totalCalories", 7)
             .put("steps", 65)
 
+    @Test fun phoneFallbackUsesOnlyThePrimaryPhoneAction() {
+        val missing = state(source = null)
+        val waiting = state(source = home.copy(hasDraft = true))
+        assertEquals(HomeAction.PHONE, missing.action)
+        assertFalse(missing.showSidePhoneAction)
+        assertEquals(HomeAction.PHONE, waiting.action)
+        assertFalse(waiting.showSidePhoneAction)
+        assertEquals(HomeAction.START, state(source = home).action)
+        assertTrue(state(source = home).showSidePhoneAction)
+    }
+
     @Test
     fun idleNeverBorrowsPreviousWorkoutsAndOnlyOffersRealPreparedDays() {
         val value = state(health = metrics(workout.workoutId))

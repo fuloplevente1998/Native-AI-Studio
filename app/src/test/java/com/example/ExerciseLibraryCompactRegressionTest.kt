@@ -35,6 +35,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.*
 import java.io.File
 import com.example.ui.viewmodel.addExerciseToWorkoutQueue
+import com.example.ui.viewmodel.mapExerciseEntity
 import com.example.ui.viewmodel.removeExerciseFromWorkoutQueue
 import com.example.ui.viewmodel.selectLanguage
 
@@ -44,6 +45,33 @@ import com.example.ui.viewmodel.selectLanguage
 @LooperMode(LooperMode.Mode.PAUSED)
 class ExerciseLibraryCompactRegressionTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test fun abdominalSelectionShowsBundledCrunchAndKeepsTheBroaderCoreFilter() {
+        val model = TrainPilotViewModel()
+        val catalog = com.repforge.app.data.db.TrainPilotDatabase.defaultExercises()
+            .filter { it.id in setOf("crunch", "plank") }.map { model.mapExerciseEntity(it) }
+        assertEquals(2, catalog.size)
+        assertEquals("Has", catalog.single { it.id == "crunch" }.localizedPrimaryMuscles(AppLanguage.HU))
+        assertEquals("Törzs", catalog.single { it.id == "plank" }.localizedPrimaryMuscles(AppLanguage.HU))
+        compose.setContent {
+            TrainPilotTheme {
+                ExerciseLibraryScreen(TrainPilotUiState(language = AppLanguage.HU, exercises = catalog),
+                    onBack = {}, onOpenSettings = {}, onSearchQueryChange = {}, onSelectCategory = {}, onSelectExercise = {})
+            }
+        }
+        compose.onNodeWithTag("exercise_muscle_toggle").performClick()
+        compose.onNodeWithTag("exercise_muscle_ABS").performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithContentDescription("Has").assertIsDisplayed()
+        compose.onNodeWithTag("exercise_muscle_close").performClick()
+        compose.onNodeWithTag("exercise_muscle_toggle").assertTextEquals("Izomtérkép · Has")
+        compose.onNodeWithTag("exercise_library_row_crunch").assertIsDisplayed()
+        compose.onNodeWithTag("exercise_library_row_plank").assertDoesNotExist()
+        compose.onNodeWithTag("exercise_muscle_toggle").performClick()
+        compose.onNodeWithTag("exercise_muscle_CORE").performScrollTo().performClick().assertIsSelected()
+        compose.onNodeWithTag("exercise_muscle_close").performClick()
+        compose.onNodeWithTag("exercise_library_row_crunch").assertIsDisplayed()
+        compose.onNodeWithTag("exercise_library_row_plank").assertIsDisplayed()
+    }
 
     @Test
     @Config(qualifiers = "w393dp-h760dp-mdpi")

@@ -173,6 +173,7 @@ import com.example.ui.viewmodel.refreshPrivatePhotoCount
 import com.example.ui.viewmodel.reloadHealthJournal
 import com.example.ui.viewmodel.removeEditorExercise
 import com.example.ui.viewmodel.removeExerciseFromWorkoutQueue
+import com.example.ui.viewmodel.removeCurrentExerciseFromWorkout
 import com.example.ui.viewmodel.renameEditorProgram
 import com.example.ui.viewmodel.renameProgram
 import com.example.ui.viewmodel.requestCalendarClear
@@ -673,7 +674,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onStartQueuedWorkout = { viewModel.startQueuedWorkout() },
                             onToggleFavoritesOnly = viewModel::toggleFavoriteExercisesOnly,
                             onToggleFavorite = viewModel::toggleExerciseFavorite,
-                            onDeleteCustomExercise = viewModel::deleteStudioCustomExercise
+                            onDeleteCustomExercise = viewModel::deleteStudioCustomExercise,
+                            onRemoveActiveExercise = viewModel::removeCurrentExerciseFromWorkout
                         )
                     }
 
@@ -788,7 +790,6 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             },
                             onToggleSetCompleted = { setNum -> viewModel.toggleSetCompleted(setNum) },
                             onAddSet = { viewModel.addSet() },
-                            onDeleteSet = { setNum -> viewModel.deleteSet(setNum) },
                             onAdjustRestTimer = { delta -> viewModel.adjustRestTimer(delta) },
                             onToggleRestRunning = { viewModel.toggleRestTimerRunning() },
                             onSkipRest = { viewModel.skipRestTimer() },
@@ -933,6 +934,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     }
 
                     SubScreen.WATCH_AND_SYNC -> {
+                        val watchSettingsView = androidx.compose.ui.platform.LocalView.current
                         LaunchedEffect(uiState.trainPilotWearEnabled) {
                             if (uiState.trainPilotWearEnabled) viewModel.requestWatchDeviceInfo()
                         }
@@ -942,7 +944,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onBack = { viewModel.navigateBack() },
                             onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
                             onRefreshWatchInfo = viewModel::requestWatchDeviceInfo,
-                            onToggleControlMode = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+                            onToggleControlMode = { viewModel.toggleWatchControlMode(context as? android.app.Activity, watchSettingsView) },
                             onRequestPermission = requestPlatformPermission,
                             onShowBanner = { viewModel.showBannerMessage(it) }
                         )

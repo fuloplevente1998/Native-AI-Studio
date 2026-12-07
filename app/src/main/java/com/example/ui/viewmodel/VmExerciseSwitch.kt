@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.repforge.app.NativeWorkoutSession
 import com.example.ui.viewmodel.TrainPilotViewModel.ExerciseSelection
+import com.repforge.shared.WorkoutExerciseQueue
 
 internal fun TrainPilotViewModel.currentExerciseSelection(): ExerciseSelection {
     val ctx = requireNotNull(nativeContext)
@@ -33,10 +34,16 @@ fun TrainPilotViewModel.openActiveExerciseLibrary() {
 fun TrainPilotViewModel.selectLibraryExercise(exercise: ExerciseItem) {
     val selection = exerciseSelection
     if (selection != null) {
-        exerciseSelection = null
         switchCurrentActiveExercise(exercise, selection, resume = true)
     } else if (exercise.isTimed || exercise.isBilateral) startQuickTimedWithExercise(exercise)
     else startQuickStrengthWithExercise(exercise)
+}
+
+fun TrainPilotViewModel.removeCurrentExerciseFromWorkout() {
+    val selection = exerciseSelection ?: return
+    editCurrentExercise(selection, resume = true) { context, target ->
+        com.repforge.app.StudioWorkoutBridge.removeExercise(context, target)
+    }
 }
 
 fun TrainPilotViewModel.switchCurrentActiveExercise(exercise: ExerciseItem) {
@@ -65,22 +72,34 @@ fun TrainPilotViewModel.switchCurrentActiveExercise(exercise: ExerciseItem) {
 }
 
 internal fun TrainPilotViewModel.switchCurrentActiveExercise(exercise: ExerciseItem, selection: ExerciseSelection, resume: Boolean = false) {
+    val db = nativeDatabase ?: return
+    editCurrentExercise(selection, resume) { ctx, target ->
+        val replacement = withContext(Dispatchers.IO) {
+            val source = requireNotNull(db.exerciseLibraryDao().getExerciseById(exercise.id)) { "A gyakorlat már nem található." }
+            NativeWorkoutSession.buildExercise(db, source, requireNotNull(nativeSettingsStore).current())
+        }
+        selection.data.requireCurrent(ctx)
+        if (resume) check(exerciseSelection === selection) { "A gyakorlatválasztó már bezárult." }
+        com.repforge.app.StudioWorkoutBridge.switchExercise(ctx, target, replacement)
+    }
+}
+
+private fun TrainPilotViewModel.editCurrentExercise(
+    selection: ExerciseSelection, resume: Boolean,
+    edit: suspend (android.content.Context, com.repforge.app.NativeWorkoutTarget) -> org.json.JSONObject
+) {
     if (exerciseSelectionJob?.isActive == true) return
     val ctx = nativeContext ?: return
-    val db = nativeDatabase ?: return
     val scope = nativeScope ?: return
     exerciseSelectionJob = scope.launch(Dispatchers.Main.immediate) {
         try {
             selection.data.requireCurrent(ctx)
-            val replacement = withContext(Dispatchers.IO) {
-                val source = requireNotNull(db.exerciseLibraryDao().getExerciseById(exercise.id)) { "A gyakorlat már nem található." }
-                com.repforge.app.NativeWorkoutSession.buildExercise(db, source, requireNotNull(nativeSettingsStore).current())
-            }
-            selection.data.requireCurrent(ctx)
-            var saved = com.repforge.app.StudioWorkoutBridge.switchExercise(ctx, selection.target, replacement)
-            // The library's explicit Start action resumes this exact edited session.
-            if (resume && saved.optBoolean("workoutPaused")) saved = com.repforge.app.StudioWorkoutBridge.pause(ctx, false)
-            presentCanonicalWorkout(saved)
+            var saved = edit(ctx, selection.target)
+            if (resume) {
+                if (saved.optBoolean("workoutPaused")) saved = com.repforge.app.StudioWorkoutBridge.pause(ctx, false)
+                presentCanonicalWorkout(saved) { exerciseSelection === selection }
+                if (exerciseSelection === selection) exerciseSelection = null
+            } else presentCanonicalWorkout(saved)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (error: Exception) { _uiState.update { it.copy(statusBannerMessage = error.message ?: "A gyakorlat nem cserélhető.") } }
     }
@@ -103,7 +122,7 @@ internal fun TrainPilotViewModel.stepActiveExercise(offset: Int) {
         val currentIndex = frame.getInt("currentExercise")
         check(currentIndex in 0 until rows.length()) { "Az aktuális gyakorlat nem található." }
         val targetIndex = currentIndex + offset
-        if (targetIndex !in 0 until rows.length()) {
+        if (targetIndex !in 0 until WorkoutExerciseQueue.activeCount(rows)) {
             // The common navigation path pauses the native measurement before showing its summary.
             if (offset > 0) navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) else navigateBack()
             return

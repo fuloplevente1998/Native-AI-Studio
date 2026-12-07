@@ -7,6 +7,7 @@
     <string name="native_google_consent_missing_result">The Google consent screen returned without a result. Please try again.</string>
     <string name="native_google_auth_network">Google authorization failed because of a network error. Check your connection and try again.</string>
     <string name="native_google_auth_configuration">Google did not accept the app’s sign-in configuration. Contact app support.</string>
+    <string name="native_google_auth_temporary">Google authorization temporarily stalled. Please try again.</string>
     <string name="native_google_auth_failed">Google could not verify the authorization. Please try again.</string>
     <string name="native_google_missing_scopes">Google did not grant all required permissions. No sync started.</string>
     <string name="native_google_no_token">Google did not grant access. Please request access again.</string>
