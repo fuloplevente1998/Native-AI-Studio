@@ -68,7 +68,7 @@ nagy fájlok sorai frissülnek.
 | Intervallum | `ex/ui/screens/measure/IntervalSettingsScreen.kt`, `rf/IntervalTimerService.kt` |
 | Edzésidő és pihenő az Android értesítési sávban | `rf/IntervalTimerService.kt` (meglévő foreground szolgáltatás), `rf/WorkoutNotificationClock.kt` (állapot és natív időpontok), `rf/StudioWorkoutSessionPresentation.kt` |
 | Átméretezhető Android-főképernyőwidget: edzésidő, pihenő, mentett paletta és Edzés megnyitása | `rf/WorkoutHomeWidget.kt`, `rf/WorkoutWidgetState.kt`, `rf/IntervalTimerService.kt`, `rf/MainActivity.kt`, `app/src/main/res/layout/workout_home_widget.xml`, `workout_home_widget_tall.xml`, `drawable/workout_widget_{icon,action}.xml`; teszt `app/src/test/java/com/example/WorkoutHomeWidgetTest.kt` |
-| GPS műszerfal, útvonal és telefonos engedélykérés előtti tájékoztatás | `ex/ui/screens/OutdoorGpsDashboard.kt`, `ex/ui/screens/measure/ActiveOutdoorGpsScreen.kt`, `ex/ui/screens/workout/ActiveWorkoutScreen.kt`, `ui/workout/NativeGpsPermissionRecovery.kt`, `rf/DistanceTrackingService.kt`, `rf/GpsRouteStore.kt`, `PrivacyPolicyAndActivity.kt`, `app/src/main/res/values{,-en,-de,-ro}/native_gps_recovery.xml`; regressziók: `app/src/test/java/com/example/ProgramExerciseQuickGpsAuditRegressionTest.kt`, `PlatformAccessRegressionTest.kt` |
+| GPS műszerfal, útvonal és telefonos engedélykérés előtti tájékoztatás | `ex/ui/screens/OutdoorGpsDashboard.kt`, `ex/ui/screens/measure/ActiveOutdoorGpsScreen.kt`, `ex/ui/screens/workout/ActiveWorkoutScreen.kt`, `ui/workout/NativeGpsPermissionRecovery.kt`, `rf/DistanceTrackingService.kt`, `rf/GpsRouteStore.kt`, `PrivacyPolicyAndActivity.kt`, `app/src/main/res/values{,-en,-de,-ro}/native_gps_recovery.xml`; regressziók: `app/src/test/java/com/repforge/app/ui/workout/NativeGpsDisclosureRegressionTest.kt`, `app/src/test/java/com/example/ProgramExerciseQuickGpsAuditRegressionTest.kt`, `PlatformAccessRegressionTest.kt` |
 | Edzésösszegzés és utólagos visszajelzés | `ex/ui/screens/measure/WorkoutSummaryScreen.kt`, `ex/ui/components/ExerciseFeedbackChips.kt`, `WorkoutFeedbackPopup.kt`; [jóváhagyott mockup](design/workout-summary-feedback/mockup.png) |
 | Motor, időzítő-tulajdonos, mentés/lezárás | `rf/PhoneWorkoutEngine.kt`, `rf/PhoneWorkoutExecutionStore.kt`, `rf/TrainPilotWorkoutFinalization.kt`, `rf/ActiveWorkoutStore.kt` |
 
@@ -183,3 +183,11 @@ régi natív képernyő; mielőtt módosítod, `rg` -vel nézd meg, hívja-e val
 
 - Telefonos route- és komponensleltár: [LIQUID_FINAL_AUDIT.md](LIQUID_FINAL_AUDIT.md). Scene, cache és készülékes mérés: [LIQUID_PERFORMANCE_AUDIT.md](LIQUID_PERFORMANCE_AUDIT.md).
 - A `com/example/ui/components/OperationFeedback.kt` az eredmény típusához tartozó ikont, folyamatjelzőt, palettaszínt és élő feliratot adja. Az eredmény tulajdonosa az adott szinkron, mentés, visszaállítás vagy szerkesztő.
+
+## Play kiadás és helyengedély
+
+| Funkció | Fájl |
+|---|---|
+| Telefon/Wear Play-verziópár és belső kód | `app/build.gradle.kts`, `wear/build.gradle.kts` |
+| Play-adatlap, négy nyelvű 1.6.3-as „Újdonságok” és GPS-szöveg | `docs/PLAY_LISTING.md`, `docs/play-release-notes/1.6.3.md` |
+| Hely-, Health Connect- és előtérszolgáltatás-nyilatkozat forrása; Console kézi ellenőrzőlista | `docs/PLAY_HEALTH_DECLARATIONS_2026-11-13.md` |
