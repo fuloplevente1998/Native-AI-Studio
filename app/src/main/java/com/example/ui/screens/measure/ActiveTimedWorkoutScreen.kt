@@ -228,7 +228,7 @@ fun ActiveTimedWorkoutScreen(
         }
     ) { scrollModifier, topInset, bottomInset ->
         LazyColumn(
-            modifier = scrollModifier,
+            modifier = scrollModifier.testTag("active_timed_content"),
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
                  top = 16.dp + topInset, bottom = 16.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)

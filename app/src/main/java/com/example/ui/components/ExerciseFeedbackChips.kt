@@ -5,14 +5,20 @@ import com.example.ui.theme.glassTile
 import com.example.ui.components.trainPilotAnimatedExpansion
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -93,21 +99,54 @@ internal fun StudioExerciseFeedbackReview(effort: String?, note: String, languag
     title: String, enabled: Boolean, onEffort: (String?) -> Unit, onNote: (String) -> Unit, tag: String) {
     var editing by rememberSaveable(tag) { mutableStateOf(false) }
     val palette = LocalTrainPilotPalette.current
-    Surface(Modifier.fillMaxWidth().trainPilotAnimatedExpansion().testTag(tag), color = palette.glassTile(palette.surfaceCard),
-        shape = RoundedCornerShape(14.dp), border = com.repforge.app.ui.theme.trainPilotFrameStroke(com.repforge.app.ui.theme.TrainPilotFrames.control(
-            if (effort == "pain") com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeOutline.copy(alpha = 0.45f) else palette.cardBorder))) {
-        Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, color = palette.textPrimary, style = MaterialTheme.typography.labelLarge)
-            Text(feedbackChoiceLabel(effort, language), color = if (effort == "pain") palette.danger else palette.primary,
-                modifier = Modifier.testTag("${tag}_answer"), style = MaterialTheme.typography.bodyMedium)
-            if (note.isNotBlank() && !editing) Text(note, color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
-            TextButton(onClick = { editing = !editing }, enabled = enabled, modifier = Modifier.testTag("${tag}_edit")) {
-                Text(if (editing) feedbackText(language, "Kész", "Done", "Fertig", "Gata")
-                    else if (effort != null || note.isNotBlank()) feedbackText(language, "Módosítás", "Edit", "Bearbeiten", "Modifică")
-                    else feedbackText(language, "Pótlás", "Add feedback", "Ergänzen", "Completează"))
+    val empty = effort == null && note.isBlank()
+    val paint = effort?.let { workoutFeedbackPaint(palette, if (it == "good") "right" else it, true) }
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 4.dp).testTag(tag),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, modifier = Modifier.weight(1f), color = palette.textPrimary, style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold)
+        Surface(shape = RoundedCornerShape(8.dp), color = paint?.fill ?: palette.surfaceElevated) {
+            Text(feedbackSummaryLabel(effort, language), color = paint?.text ?: palette.textSecondary,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp).testTag("${tag}_answer"),
+                style = MaterialTheme.typography.labelSmall)
+        }
+        TrainPilotIconButton(onClick = { editing = true }, enabled = enabled, modifier = Modifier.testTag("${tag}_edit")) {
+            Icon(if (empty) Icons.Default.Add else Icons.Default.Edit,
+                if (empty) feedbackText(language, "Visszajelzés pótlása", "Add feedback", "Feedback ergänzen", "Adaugă feedback")
+                else feedbackText(language, "Visszajelzés módosítása", "Edit feedback", "Feedback bearbeiten", "Modifică feedbackul"),
+                tint = palette.textPrimary, modifier = Modifier.size(19.dp))
+        }
+    }
+    if (editing) {
+        var draftEffort by rememberSaveable(tag, effort) { mutableStateOf(effort) }
+        var draftNote by rememberSaveable(tag, note) { mutableStateOf(note) }
+        val cancel = feedbackText(language, "Mégse", "Cancel", "Abbrechen", "Anulează")
+        val save = feedbackText(language, "Mentés", "Save", "Speichern", "Salvează")
+        TrainPilotScreenSheet(onDismiss = { editing = false }, testTag = "${tag}_sheet") {
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 14.dp, end = 14.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(feedbackText(language, "Gyakorlat visszajelzése", "Exercise feedback", "Übungsfeedback", "Feedback exercițiu"),
+                            color = palette.textPrimary, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(title, color = palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                    }
+                    TrainPilotRedCloseButton(onClick = { editing = false }, testTag = "${tag}_close",
+                        closeDescription = feedbackText(language, "Bezárás", "Close", "Schließen", "Închide"))
+                }
+                WorkoutFeedbackPopup("", draftEffort, draftNote, language, enabled, { draftEffort = it }, { draftNote = it },
+                    tag = "${tag}_editor", summaryEditor = true)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    WorkoutFeedbackAction(cancel, primary = false, enabled = true, modifier = Modifier.weight(1f).testTag("${tag}_cancel")) {
+                        editing = false
+                    }
+                    WorkoutFeedbackAction(save, primary = true, enabled = enabled, modifier = Modifier.weight(1f).testTag("${tag}_save")) {
+                        if (draftEffort != effort) onEffort(draftEffort)
+                        if (draftNote != note) onNote(draftNote)
+                        editing = false
+                    }
+                }
             }
-            if (editing) ExerciseFeedbackChips(effort, note, language, onEffort, onNote,
-                enabled = enabled, tag = "${tag}_editor")
         }
     }
 }

@@ -187,6 +187,7 @@ class StudioLiveStopwatchRegressionTest {
 
             val plannedCount = target.resolve(frame).exercise.getJSONArray("sets").length()
             assertEquals(plannedCount, target.resolve(recorded).exercise.getJSONArray("sets").length())
+            compose.onNodeWithTag("active_timed_content").performScrollToKey("timed_sets")
             compose.onNodeWithTag("timed_set_add").performScrollTo().performClick()
             await { target.resolve(PhoneWorkoutExecution.store(context).snapshot()!!).exercise.getJSONArray("sets").length() == plannedCount + 1 }
             val afterAdd = PhoneWorkoutExecution.store(context).snapshot()!!

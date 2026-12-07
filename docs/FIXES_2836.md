@@ -29,3 +29,8 @@ Felhasználói próba, 2026. december 7. A pontos telepített build és az órat
 - A stopper az előre tervezett sorozatokat az elejétől mutatja. Rögzítés után a következő sorozatra áll. Az új sorozat külön művelettel adható hozzá.
 - A rögzített egyoldali idő módosítható. Egyoldali és kétoldali sorozat eltávolítása megerősítést kér. A bevitt idő a sorozat adatait módosítja, a stopperrel mért tényleges munkaidő külön marad.
 - A lenyitott intervallumbeállítások a közös jelölőnégyzetet és az app indítási, mentési, leállítási gombjait használják.
+
+## Edzésösszegzés és utólagos visszajelzés
+
+- Egy közös sávban szerepel az idő, a volumen vagy távolság és az energia. Az energiaforrás és a mérés minősége látható, az edzés mentése a képernyő alján elérhető.
+- A gyakorlatonkénti visszajelzések kompakt sorokban látszanak. A külön panelen szerkeszthető választ és jegyzetet a Mentés rögzíti. Az Edzésfotók külön nyitható. [Jóváhagyott mockup](https://github.com/fuloplevente1998/Native-AI-Studio/issues/507)

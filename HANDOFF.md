@@ -9,6 +9,7 @@ A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó]
 - A futó edzésben a gyakorlat cseréje megtartja a listahelyet, az eltávolítás a gyakorlatválasztóban érhető el. A korábbi sorozatok a tartós edzésadatban és a naplóban követhetők.
 - Az izomtérkép külön Has szűrőt ad a Törzs csoport mellett. A gyakorlatlista, a részletes izomtérkép és az edzés feliratai a konkrét célizmot követik.
 - A stopperes szerkesztő a natív sorozatlistát mutatja. A plusz új sorozatot hoz létre, a rögzített idő módosítható, az eltávolítás megerősítést kér. A lenyitott intervallumbeállítás az app közös vezérlőit használja.
+- Az edzésösszegzés közös statisztikasávot, kompakt visszajelzéssorokat és rögzített naplómentést kapott. A gyakorlatválaszok külön panelen menthetők. [Jóváhagyott mockup](https://github.com/fuloplevente1998/Native-AI-Studio/issues/507)
 - Fizikai ellenőrzéshez a telefon és az óra párosított buildje kell. Külön próba az első Google-engedélyezés, a telefon vezérlésével és az órás méréssel futó edzés, valamint a Beállításokból és az Edzés oldalról indított tulajdonosváltás.
 
 ## Liquid Arany, Napló, Edzés és Naptár
