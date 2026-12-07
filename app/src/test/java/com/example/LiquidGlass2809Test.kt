@@ -107,12 +107,8 @@ class LiquidGlass2809Test {
             val tones = GlassScene.tones(seed)
             val hues = tones.map { GlassScene.hueOf(it) }
             if (seed.key == "glass_amber") {
-                val brandHue = GlassScene.hueOf(legacy.single { it.id == 9 }.primary)
-                assertEquals(brandHue, hues.first(), .5f)
-                // User requested a multicolor Gold scene; retain brand gold and
-                // two warm sources, but allow a distinct rose counter-light.
-                assertTrue(hues.count { abs(it - brandHue) <= 30f } >= 3)
-                assertTrue(hues.any { it in 305f..335f })
+                assertEquals(Color(0xFF301B18), seed.background)
+                assertEquals(listOf(Color(0xFF80521E), Color(0xFF6D351D), Color(0xFF822F47), Color(0xFFAB176D)), tones)
             } else {
                 assertTrue("${seed.key} hues spread", hues.max() - hues.min() > 90f)
             }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -36,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
@@ -117,10 +119,7 @@ internal fun workoutDayDateLine(startIso: String, now: ZonedDateTime, language: 
     }
 }
 
-/**
- * 2779: all days of the active program as equal-height cards. Up to three sit side by side;
- * four or more scroll sideways with three visible, starting at the next day.
- */
+/** Liquid shows the next day first; the horizontal editor retains stored day ordering. */
 @Composable
 internal fun WorkoutTabDayCards(
     program: TrainingProgramModel,
@@ -132,20 +131,42 @@ internal fun WorkoutTabDayCards(
     layout: PageLayoutState? = null
 ) {
     val palette = LocalTrainPilotPalette.current
-    val strings = LocalTrainPilotStrings.current
     val now = remember { ZonedDateTime.now() }
     val starts = remember(program, events, target) { workoutDayNextStarts(program, events, target, now) }
     val days = program.days
     if (days.isEmpty()) return
     val ownTarget = target?.takeIf { it.programId == program.id }
-    val nextIndex = days.indexOfFirst { ownTarget != null && sameDay(program.id, it.id, ownTarget.dayId) }.let { if (it < 0) 0 else it }
+    val nextIndex = days.indexOfFirst { ownTarget != null && sameDay(program.id, it.id, ownTarget.dayId) }
+        .takeIf { it >= 0 } ?: starts.minByOrNull { it.value }?.key ?: 0
     val dayTiles = days.map { PageLayoutBlock(it.id, it.localizedDayCode(language)) }
     val group = "program_days:${program.id}"
     val orderedDays = layout?.childOrder(group, dayTiles.map { it.id }) ?: dayTiles.map { it.id }
+    val list = palette.isLiquidGlass && layout?.draft == null
+    val root = Modifier.fillMaxWidth().testTag("workout_tab_day_cards")
+    val card: @Composable (String, Modifier) -> Unit = { id, modifier ->
+        val index = days.indexOfFirst { it.id == id }
+        WorkoutDayCard(
+            program, index, language, starts[index]?.let { workoutDayDateLine(it, now, language) },
+            primary = index == nextIndex, compact = list && index != nextIndex, horizontal = !list,
+            modifier = modifier, onOpen = { onOpenProgramEditor(program.id, index) },
+            onStart = { onStartWorkoutDay(index) }
+        )
+    }
+
+    if (list) {
+        Column(root, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val nextId = days[nextIndex].id
+            (listOf(nextId) + orderedDays.filterNot { it == nextId }).forEach { dayId ->
+                key(dayId) { card(dayId, Modifier.fillMaxWidth()) }
+            }
+        }
+        return
+    }
+
     val upcomingPosition = orderedDays.indexOf(days[nextIndex].id).coerceAtLeast(0)
     val scrolls = days.size > 3
     val gap = 8.dp
-    BoxWithConstraints(Modifier.fillMaxWidth().testTag("workout_tab_day_cards")) {
+    BoxWithConstraints(root) {
         val columns = days.size.coerceIn(1, 3)
         val cardWidth = (maxWidth - gap * (columns - 1)) / columns
         val scroll = rememberScrollState()
@@ -157,84 +178,7 @@ internal fun WorkoutTabDayCards(
             PageLayoutHorizontalRow(layout, group, dayTiles, gap,
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)
                     .then(if (scrolls) Modifier.horizontalScroll(scroll) else Modifier),
-                cardWidth = cardWidth
-            ) { dayId, modifier ->
-                    val index = days.indexOfFirst { it.id == dayId }
-                    val day = days[index]
-                    val primary = index == nextIndex
-                    val shape = RoundedCornerShape(18.dp)
-                    Surface(
-                        shape = shape,
-                        color = palette.glassCardFill(palette.surface),
-                        modifier = modifier.fillMaxHeight()
-                            .trainPilotGlassMaterial(palette, shape)
-                            .trainPilotBorder(if (primary) 1.5.dp else 1.dp, if (primary) palette.primary else palette.cardBorder, shape)
-                            .trainPilotClickable(shape) { onOpenProgramEditor(program.id, index) }
-                            .testTag("workout_tab_day_card_$index")
-                    ) {
-                        Column(Modifier.fillMaxHeight().padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Text(day.localizedDayCode(language), style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold, color = if (primary) palette.primary else palette.textPrimary,
-                                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                                ProgramTypeEmblemIcon(programTitle = "${program.nameHu} ${day.titleHu}", isHighlighted = primary, size = 28.dp)
-                            }
-                            com.example.ui.components.secondaryWorkoutDayTitle(day.localizedDayCode(language), day.localizedTitle(language))?.let {
-                                Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
-                                    color = palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                            Surface(shape = RoundedCornerShape(8.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
-                                Text(programEquipmentSummary(day.exercises.ifEmpty { days.flatMap { it.exercises } },
-                                    program.tagsHu.firstOrNull().orEmpty(), language),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), color = palette.primary,
-                                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
-                            }
-                            Text(trW(language, "${day.exercises.size} gyak. • ~${day.durationMinutes} p",
-                                "${day.exercises.size} ex. • ~${day.durationMinutes} min",
-                                "${day.exercises.size} Üb. • ~${day.durationMinutes} Min",
-                                "${day.exercises.size} ex. • ~${day.durationMinutes} min"),
-                                style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            starts[index]?.let { workoutDayDateLine(it, now, language) }?.let { (text, timing) ->
-                                Text(text, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold,
-                                    color = when (timing) {
-                                        HomePlanTiming.TODAY_UPCOMING -> palette.success
-                                        HomePlanTiming.TODAY_PASSED -> palette.warning
-                                        else -> palette.textSecondary
-                                    },
-                                    maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.testTag("workout_tab_day_date_$index"))
-                            }
-                            // Buttons line up at the bottom of equal-height cards.
-                            Spacer(Modifier.weight(1f))
-                            val start: @Composable () -> Unit = {
-                                Icon(Icons.Default.PlayArrow, null, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(2.dp))
-                                Text(strings.startAction, style = MaterialTheme.typography.labelLarge, maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis)
-                            }
-                            val startModifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                .testTag("workout_tab_day_start_$index")
-                            val startPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp)
-                            if (palette.isLiquidGlass && !primary) {
-                                TrainPilotTextButton(onClick = { onStartWorkoutDay(index) }, modifier = startModifier,
-                                    colors = ButtonDefaults.textButtonColors(contentColor = palette.textPrimary),
-                                    contentPadding = startPadding) { start() }
-                            } else {
-                                TrainPilotGlassPrimaryButton(
-                                    onClick = { onStartWorkoutDay(index) },
-                                    shape = RoundedCornerShape(12.dp),
-                                    contentPadding = startPadding,
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (primary) palette.primary else palette.surfaceElevated,
-                                        contentColor = if (primary) palette.onPrimary else palette.textPrimary),
-                                    modifier = startModifier
-                                ) { start() }
-                            }
-                        }
-                    }
-            }
+                cardWidth = cardWidth, tileContent = card)
             if (scrolls) {
                 val first by remember(stepPx) { derivedStateOf { (scroll.value / stepPx).roundToInt() } }
                 Row(Modifier.fillMaxWidth().testTag("workout_tab_day_dots"), horizontalArrangement = Arrangement.Center) {
@@ -243,6 +187,106 @@ internal fun WorkoutTabDayCards(
                             .background(if (i in first until first + 3) palette.primary else palette.cardBorder, CircleShape))
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WorkoutDayCard(
+    program: TrainingProgramModel,
+    index: Int,
+    language: AppLanguage,
+    dateLine: Pair<String, HomePlanTiming>?,
+    primary: Boolean,
+    compact: Boolean,
+    horizontal: Boolean,
+    modifier: Modifier,
+    onOpen: () -> Unit,
+    onStart: () -> Unit
+) {
+    val palette = LocalTrainPilotPalette.current
+    val strings = LocalTrainPilotStrings.current
+    val day = program.days[index]
+    val shape = RoundedCornerShape(18.dp)
+    val title = day.localizedDayCode(language)
+    val summary: @Composable (Modifier) -> Unit = { summaryModifier ->
+        Column(summaryModifier, verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 5.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                    color = if (primary) palette.primary else palette.textPrimary,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                if (!compact) ProgramTypeEmblemIcon(programTitle = "${program.nameHu} ${day.titleHu}", isHighlighted = primary, size = 28.dp)
+            }
+            com.example.ui.components.secondaryWorkoutDayTitle(title, day.localizedTitle(language))?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
+                    color = palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            if (!compact) Surface(shape = RoundedCornerShape(8.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
+                Text(programEquipmentSummary(day.exercises.ifEmpty { program.days.flatMap { it.exercises } },
+                    program.tagsHu.firstOrNull().orEmpty(), language),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), color = palette.primary,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+            }
+            Text(trW(language, "${day.exercises.size} gyak. • ~${day.durationMinutes} p",
+                "${day.exercises.size} ex. • ~${day.durationMinutes} min",
+                "${day.exercises.size} Üb. • ~${day.durationMinutes} Min",
+                "${day.exercises.size} ex. • ~${day.durationMinutes} min"),
+                style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            dateLine?.let { (text, timing) ->
+                Text(text, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold,
+                    color = when (timing) {
+                        HomePlanTiming.TODAY_UPCOMING -> palette.success
+                        HomePlanTiming.TODAY_PASSED -> palette.warning
+                        else -> palette.textSecondary
+                    },
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("workout_tab_day_date_$index"))
+            }
+        }
+    }
+    val startContent: @Composable () -> Unit = {
+        Icon(Icons.Default.PlayArrow, null, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(2.dp))
+        Text(strings.startAction, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+    val startTag = Modifier.heightIn(min = 48.dp).testTag("workout_tab_day_start_$index")
+    val startPadding = PaddingValues(horizontal = 6.dp)
+    val start: @Composable (Modifier) -> Unit = { size ->
+        if (palette.isLiquidGlass && !primary) {
+            TrainPilotTextButton(onClick = onStart, modifier = size.then(startTag),
+                colors = ButtonDefaults.textButtonColors(contentColor = palette.textPrimary),
+                contentPadding = startPadding) { startContent() }
+        } else {
+            TrainPilotGlassPrimaryButton(onClick = onStart, shape = RoundedCornerShape(12.dp),
+                contentPadding = startPadding,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (primary) palette.primary else palette.surfaceElevated,
+                    contentColor = if (primary) palette.onPrimary else palette.textPrimary
+                ), modifier = size.then(startTag)) { startContent() }
+        }
+    }
+    val equalHeight = if (horizontal) Modifier.fillMaxHeight() else Modifier
+    Surface(
+        shape = shape,
+        color = palette.glassCardFill(palette.surface),
+        modifier = modifier.then(equalHeight).trainPilotGlassMaterial(palette, shape)
+            .trainPilotBorder(if (primary) 1.5.dp else 1.dp, if (primary) palette.primary else palette.cardBorder, shape)
+            .trainPilotClickable(shape, onClick = onOpen).testTag("workout_tab_day_card_$index")
+    ) {
+        if (compact) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                summary(Modifier.weight(1f))
+                start(Modifier)
+            }
+        } else {
+            Column(equalHeight.padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                summary(Modifier.fillMaxWidth())
+                if (horizontal) Spacer(Modifier.weight(1f))
+                start(Modifier.fillMaxWidth())
             }
         }
     }

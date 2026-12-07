@@ -59,7 +59,6 @@ internal object GlassScene {
     private const val WRAP_SECONDS = 36_000f
     // Four light sources, in anchor order. Distinct combinations give the glass presets their
     // own backdrop without changing stored theme IDs, accent colors or the user photo path.
-    private val goldHue = hueOf(Color(TRAIN_PILOT_GOLD))
     private val paletteHues = mapOf(
         33 to listOf(44f, 215f, 307f, 165f),  // Graphite: amber / cobalt / violet / teal
         34 to listOf(258f, 195f, 322f, 168f), // Aurora: violet / ice-cyan / pink / aurora green
@@ -67,8 +66,7 @@ internal object GlassScene {
         36 to listOf(205f, 165f, 184f, 275f), // Turquoise: ocean / mint / cyan / violet
         37 to listOf(159f, 130f, 173f, 46f),  // Emerald: emerald / green / teal / gold
         38 to listOf(265f, 245f, 310f, 183f), // Amethyst: violet / indigo / magenta / cyan
-        39 to listOf(350f, 326f, 300f, 215f), // Rose: coral / pink / magenta / cobalt
-        40 to listOf(goldHue, 26f, 43f, 318f) // Gold: brand gold / copper / amber / rose
+        39 to listOf(350f, 326f, 300f, 215f) // Rose: coral / pink / magenta / cobalt
     )
     // The multicolor Graphite preset retained its original blue page base when
     // the living scene was replaced. Its solid chrome must instead follow the
@@ -76,6 +74,11 @@ internal object GlassScene {
     // Other presets already have a compatible material seed (including Gold).
     fun materialHue(palette: TrainPilotPalette): Float =
         if (palette.id == 33) paletteHues.getValue(33)[2] else hueOf(palette.background)
+
+    // Mockup scene colors in anchor order. Both rendering paths use the same guarded sources.
+    private val copperAndRaspberryTones = listOf(
+        Color(0xFF80521E), Color(0xFF6D351D), Color(0xFF822F47), Color(0xFFAB176D)
+    )
 
     private val hueOffsets = floatArrayOf(0f, 48f, -56f, 150f)
     private val periods = floatArrayOf(53f, 67f, 59f, 79f)
@@ -129,6 +132,7 @@ internal object GlassScene {
 
     /** Vivid hue rotations of the theme accent (the shader guards their luminance after mixing). */
     fun tones(palette: TrainPilotPalette): List<Color> {
+        if (palette.key == "glass_amber") return copperAndRaspberryTones
         val hues = paletteHues[palette.id] ?: hueOffsets.map { hueOf(palette.primary) + it }
         return hues.map { Color.hsv(((it % 360f) + 360f) % 360f, .96f, 1f) }
     }

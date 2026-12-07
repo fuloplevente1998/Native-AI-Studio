@@ -22,7 +22,7 @@ internal object LiquidGlassPalettes {
         Tone("emerald", "Smaragd", "Emerald", "Smaragd", "Smarald", 0xFF4BEBA3, 0xFF12392E),
         Tone("amethyst", "Ametiszt", "Amethyst", "Amethyst", "Ametist", 0xFFAB79FF, 0xFF35234F),
         Tone("rose", "Rózsaszín", "Rose", "Rosé", "Roz", 0xFFFF73B4, 0xFF41253B),
-        Tone("amber", "Arany", "Gold", "Gold", "Auriu", 0xFFFFBC4B, 0xFF382E08)
+        Tone("amber", "Arany", "Gold", "Gold", "Auriu", 0xFFFFD2A0, 0xFF301B18)
     )
     // Swatches are decorative samples, not foreground text. Keep the vivid seed
     // instead of the contrast-lifted primary (which can look nearly white).
@@ -39,8 +39,9 @@ internal object LiquidGlassPalettes {
             category = PaletteCategory.LIQUID_GLASS, background = bg, surface = surface,
             surfaceElevated = lerp(surface, Color.White, .06f), primary = accent,
             onPrimary = NativeThemeTokens.onFill(accent), secondary = accent,
-            textPrimary = Color.White, textSecondary = Color(0xFFE0E8F1),
-            cardBorder = Color(0xFFB4C6D9), isDark = true
+            textPrimary = if (t.key == "amber") Color(0xFFFFEBDA) else Color.White,
+            textSecondary = Color(if (t.key == "amber") 0xFFDFC9B8 else 0xFFE0E8F1),
+            cardBorder = Color(if (t.key == "amber") 0xFFF6D5BD else 0xFFB4C6D9), isDark = true
         )
         base.withGlassClarity(DEFAULT_GLASS_CLARITY)
     }

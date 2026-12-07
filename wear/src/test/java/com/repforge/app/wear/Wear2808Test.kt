@@ -167,7 +167,7 @@ class Wear2808Test {
             "glass_graphite" to Color(0xFFAAB7CA), "glass_ice" to Color(0xFF35CBFF),
             "glass_sapphire" to Color(0xFF8BA7FF), "glass_turquoise" to Color(0xFF48E3D0),
             "glass_emerald" to Color(0xFF5EF1AC), "glass_amethyst" to Color(0xFFC69AFF),
-            "glass_rose" to Color(0xFFFFA0CC), "glass_amber" to Color(0xFFFFD17B)
+            "glass_rose" to Color(0xFFFFA0CC), "glass_amber" to Color(0xFFFFD2A0)
         )
         for ((key, accent) in expected) {
             val raw = palette("contrast", "#172333", "#ffffff", "#e0e8f1", "#ffffff") {

@@ -1,12 +1,14 @@
-# TrainPilot – aktuális átadás (2026-12-06)
+# TrainPilot – aktuális átadás (2026-12-07)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó](docs/archive/HANDOFF_2026-12-05_PRE_1.6.0.md).
 
-## Napló – készülékes visszajelzés
+## Liquid Arany, Napló, Edzés és Naptár
 
-- A [#505](https://github.com/fuloplevente1998/Native-AI-Studio/pull/505) változtatásai a `fix/journal-liquid-mockup` ágon vannak. A Napló menüikonja témaszínű, a szerkesztő törlőikonja kisebb, a Teljesítve állapot a sor jobb oldalán van.
-- A készülékes ellenőrzéshez a Napló listája, a műveletmenü és egy szerkesztett sorozat képe segít összevetni a keretet és az áttetszőséget a látványtervvel.
+- A [#505](https://github.com/fuloplevente1998/Native-AI-Studio/pull/505) csomagban az Arany téma réz–málna színeket kapott. A mentett témakulcs azonos. A Wear paletta az új színekhez igazodik.
+- A Napló menüikonja témaszínű, a szerkesztő törlőikonja kisebb, a Teljesítve állapot a sor jobb oldalán van.
+- Liquid nézetben a következő edzés felül jelenik meg, a további napok kompakt sorokban indíthatók. A havi naptár az utolsó hétig ér, a tervezősáv közvetlenül utána jön.
+- A fizikai készülékes ellenőrzés témái a paletta, a naplósorok kontrasztja és a rövidebb hónapok elrendezése.
 
 ## Liquid felületfinomítások a main ágon
 
