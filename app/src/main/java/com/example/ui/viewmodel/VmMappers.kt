@@ -30,7 +30,8 @@ internal fun TrainPilotViewModel.translateMuscleTokenHu(token: String): String {
         "hamstrings", "combhajlító" -> "Combhajlító"
         "glutes", "far", "farizom" -> "Farizom"
         "calves", "vádli" -> "Vádli"
-        "core", "abs", "has", "törzs" -> "Törzs / Has"
+        "core", "törzs" -> "Törzs"
+        "abs", "abdominals", "has", "hasizom" -> "Has"
         "cardio", "kardió" -> "Kardió"
         "full", "full_body", "teljes test" -> "Teljes test"
         else -> token.trim().replaceFirstChar { it.uppercase() }
@@ -79,7 +80,7 @@ internal fun TrainPilotViewModel.mapExerciseEntity(entity: com.repforge.app.data
         "shoulders", "váll" -> ExerciseCategory.SHOULDERS
         "arms", "biceps", "triceps", "bicepsz", "tricepsz", "kar" -> ExerciseCategory.ARMS
         "legs", "quads", "hamstrings", "calves", "glutes", "comb", "láb", "far", "cardio" -> ExerciseCategory.LEGS
-        "core", "abs", "has", "törzs" -> ExerciseCategory.CORE
+        "core", "abs", "abdominals", "has", "hasizom", "törzs" -> ExerciseCategory.CORE
         else -> ExerciseCategory.CHEST
     }
 

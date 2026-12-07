@@ -4,6 +4,8 @@ import com.example.ui.components.TrainPilotModalBottomSheet
 import com.example.ui.components.trainPilotAnimatedExpansion
 import com.repforge.app.ui.theme.trainPilotClickable
 import com.example.ui.components.WorkoutControlAppearance
+import com.example.ui.components.TrainPilotCheckbox
+import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import androidx.compose.foundation.layout.heightIn
 
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
@@ -895,11 +897,12 @@ internal fun IntervalOptions(
     var advance by remember(identity, state.intervalAutoAdvance) { mutableStateOf(state.intervalAutoAdvance) }
     var global by remember(identity) { mutableStateOf(false) }
     val singleTimed = exercise.isTimed && !exercise.isBilateral
-    val editable = state.timerOwner == "phone" && !state.isFinishing && !state.intervalSaving
+    val editable = state.timerOwner == "phone" && !state.isTransferPending && !state.isFinishing && !state.intervalSaving
     val saved = work == state.intervalWork.toString() && rest == state.intervalRest.toString() && rounds == state.intervalRounds.toString() &&
         sound == state.intervalSound && vibration == state.intervalVibration && advance == state.intervalAutoAdvance
-    Column(Modifier.fillMaxWidth().trainPilotAnimatedExpansion().padding(bottom = 8.dp)) {
-        TextButton(onClick = onToggleExpanded, modifier = Modifier.fillMaxWidth().testTag("interval_options")) {
+    Column(Modifier.fillMaxWidth().trainPilotAnimatedExpansion().padding(bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        TrainPilotOutlinedButton(onClick = onToggleExpanded, modifier = Modifier.fillMaxWidth().testTag("interval_options")) {
             Text(text.getString(com.repforge.app.R.string.interval_title) +
                 (if (active) " · ${measuredTime(state.timerRemainingSec.toLong())}" else "") + (if (expanded) " ▴" else " ▾"), color = colors.accentText)
         }
@@ -914,23 +917,23 @@ internal fun IntervalOptions(
                     modifier = Modifier.weight(1f), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), enabled = editable)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = sound, onCheckedChange = { sound = it }, enabled = editable)
+                TrainPilotCheckbox(checked = sound, onCheckedChange = { sound = it }, enabled = editable)
                 Text(text.getString(com.repforge.app.R.string.interval_sound), color = colors.text, modifier = Modifier.weight(1f))
-                Checkbox(checked = vibration, onCheckedChange = { vibration = it }, enabled = editable)
+                TrainPilotCheckbox(checked = vibration, onCheckedChange = { vibration = it }, enabled = editable)
                 Text(text.getString(com.repforge.app.R.string.interval_vibration), color = colors.text, modifier = Modifier.weight(1f))
             }
             if (singleTimed) Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = advance, onCheckedChange = { advance = it }, enabled = editable,
+                TrainPilotCheckbox(checked = advance, onCheckedChange = { advance = it }, enabled = editable,
                     modifier = Modifier.testTag("interval_auto_advance"))
                 Text(text.getString(com.repforge.app.R.string.interval_auto_advance), color = colors.text)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = global, onCheckedChange = { global = it }, enabled = editable,
+                TrainPilotCheckbox(checked = global, onCheckedChange = { global = it }, enabled = editable,
                     modifier = Modifier.testTag("interval_global"))
                 Text(text.getString(com.repforge.app.R.string.interval_global), color = colors.text)
             }
             com.repforge.app.ui.theme.TrainPilotSaveButton(onClick = { onSave(work, rest, rounds, sound, vibration, advance, global) },
-                enabled = editable && (!saved || global), modifier = Modifier.testTag("interval_save")) {
+                enabled = editable && (!saved || global), modifier = Modifier.fillMaxWidth().testTag("interval_save")) {
                 Text(text.getString(com.repforge.app.R.string.interval_save), color = androidx.compose.material3.LocalContentColor.current)
             }
             if (active) {
@@ -938,14 +941,14 @@ internal fun IntervalOptions(
                 if (state.timerPhase == "rest") TextButton(onClick = onSkip, enabled = editable && state.timerRunning && !state.isPaused) {
                     Text(text.getString(com.repforge.app.R.string.interval_skip_rest), color = colors.accentText)
                 }
-                Button(onClick = onStop, enabled = editable, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                com.repforge.app.ui.theme.TrainPilotNegativeButton(onClick = onStop, enabled = editable, modifier = Modifier.fillMaxWidth()) {
                     Text(text.getString(com.repforge.app.R.string.interval_stop))
                 }
             } else if (singleTimed && exercise.sets.any { !it.isCompleted }) {
                 Text(text.getString(if (advance) com.repforge.app.R.string.interval_auto_note else com.repforge.app.R.string.interval_manual_note),
                     color = colors.muted, fontSize = 12.sp)
-                Button(onClick = onStart, enabled = editable && saved && !state.isPaused && !state.stopwatchRunning && !state.isGpsActive,
-                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("interval_start")) {
+                TrainPilotGlassPrimaryButton(onClick = onStart, enabled = editable && saved && !state.isPaused && !state.stopwatchRunning && !state.isGpsActive,
+                    modifier = Modifier.fillMaxWidth().testTag("interval_start")) {
                     Text(text.getString(com.repforge.app.R.string.interval_start))
                 }
             }

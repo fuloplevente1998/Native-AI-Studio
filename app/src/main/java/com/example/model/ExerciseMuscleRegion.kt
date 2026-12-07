@@ -18,6 +18,7 @@ internal enum class ExerciseMuscleRegion(
     TRICEPS(ExerciseCategory.ARMS, "Tricepsz", "Triceps", "Trizeps", "Triceps", catalogKey = "triceps"),
     FOREARMS(ExerciseCategory.ARMS, "Alkar", "Forearms", "Unterarme", "Antebrațe", catalogKey = "forearms"),
     CORE(ExerciseCategory.CORE, "Törzs", "Core", "Rumpf", "Trunchi", catalogKey = "core"),
+    ABS(ExerciseCategory.CORE, "Has", "Abs", "Bauch", "Abdomen", catalogKey = "abs"),
     LEGS(ExerciseCategory.LEGS, "Láb", "Legs", "Beine", "Picioare", catalogKey = "legs"),
     CALVES(ExerciseCategory.LEGS, "Vádli", "Calves", "Waden", "Gambe",
         "calf-raise", "leg-press-calf", "standing-calf-raise", "seated-calf-raise"),
@@ -58,7 +59,12 @@ internal enum class ExerciseMuscleRegion(
     fun matches(exercise: ExerciseItem): Boolean {
         if (this == ARMS) return exercise.category == category
         if (catalogKey == null) return !exercise.isCustom && exercise.category == category && exercise.id in exerciseIds
-        if (exercise.catalogMuscleKeys.isNotEmpty()) return exercise.catalogMuscleKeys.any { canonicalMuscleKey(it) == catalogKey }
+        if ((this == ABS || this == CORE) &&
+            exercise.primaryMusclesHu.split(',', '/').any { canonicalMuscleKey(it) == "abs" }) return true
+        if (exercise.catalogMuscleKeys.isNotEmpty()) return exercise.catalogMuscleKeys.any {
+            val key = canonicalMuscleKey(it)
+            key == catalogKey || (this == CORE && key == "abs")
+        }
         return catalogKey in categoryMuscleKeys && exercise.category == category
     }
 
@@ -73,16 +79,17 @@ internal enum class ExerciseMuscleRegion(
     }
 }
 
-private fun canonicalMuscleKey(key: String): String = when (key) {
+private fun canonicalMuscleKey(key: String): String = when (val normalized = key.trim().lowercase()) {
     "mell", "mellkas", "push" -> "chest"
     "hát", "pull", "lats" -> "back"
     "váll", "delts" -> "shoulders"
     "bicepsz" -> "biceps"
     "tricepsz" -> "triceps"
     "alkar" -> "forearms"
-    "has", "törzs", "abs" -> "core"
+    "törzs" -> "core"
+    "has", "hasizom", "hasizmok", "oldalsó hasizom", "abdominals", "rectus abdominis", "obliques" -> "abs"
     "láb", "comb", "quads", "hamstrings", "glutes", "calves", "farizom", "vádli" -> "legs"
-    else -> key
+    else -> normalized
 }
 
 internal enum class ExerciseEquipmentFilter(

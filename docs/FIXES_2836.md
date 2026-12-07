@@ -19,3 +19,13 @@ Felhasználói próba, 2026. december 7. A pontos telepített build és az órat
 
 - **Csere.** A rögzített sorozattal rendelkező gyakorlat cseréje megnövelte az aktív lista elemszámát. Az új gyakorlat a korábbi helyén jelenik meg. A korábbi gyakorlat felvett sorozatai az eredeti gyakorlatnál kerülnek a naplóba.
 - **Eltávolítás.** A futó edzés gyakorlatválasztójában a kuka gombbal kérhető, megerősítéssel. A már rögzített sorozatok megőrződnek. Az utolsó gyakorlat cserélhető, az edzés pedig a szokásos művelettel befejezhető.
+
+## Izomtérkép és megnevezések
+
+- Az izomtérkép külön **Has** szűrőt és hasi kiemelést kapott. A **Törzs** továbbra is a tágabb csoport. A magyar gyakorlatlista és az edzés képernyője a gyakorlat konkrét célizmát jeleníti meg, például a Hasprésnél a **Has** megnevezést.
+
+## Stopper és intervallumok
+
+- A stopper az előre tervezett sorozatokat az elejétől mutatja. Rögzítés után a következő sorozatra áll. Az új sorozat külön művelettel adható hozzá.
+- A rögzített egyoldali idő módosítható. Egyoldali és kétoldali sorozat eltávolítása megerősítést kér. A bevitt idő a sorozat adatait módosítja, a stopperrel mért tényleges munkaidő külön marad.
+- A lenyitott intervallumbeállítások a közös jelölőnégyzetet és az app indítási, mentési, leállítási gombjait használják.

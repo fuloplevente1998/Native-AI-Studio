@@ -796,9 +796,7 @@ class TrainPilotViewModel : ViewModel() {
                         if (watchProjection && (rawExercises.length() == 0 ||
                             (0 until rawExercises.length()).any { rawExercises.optJSONObject(it)?.optString("id").isNullOrBlank() } ||
                             frame.optInt("currentExercise", -1) !in activeRows)) return@update state
-                        val queueChanged = frame.optInt("nativeEditorProjection") == 1 &&
-                            activeRows.map { rawExercises.optJSONObject(it)?.optString("id") } != state.activeWorkoutExercises.map { it.id }
-                        val projectQueue = adopting || watchProjection || queueChanged
+                        val projectQueue = adopting || watchProjection
                         val projectedExercises = if (projectQueue) activeRows.map { index ->
                             val raw = rawExercises.getJSONObject(index)
                             val id = raw.getString("id")

@@ -201,6 +201,7 @@ private val ExerciseMuscleRegion.layer: Int
         ExerciseMuscleRegion.ARMS -> R.drawable.progress_muscle_arms_main
         ExerciseMuscleRegion.LEGS -> R.drawable.progress_muscle_legs_main
         ExerciseMuscleRegion.CORE -> R.drawable.progress_muscle_core_main
+        ExerciseMuscleRegion.ABS -> R.drawable.exercise_region_abs
         ExerciseMuscleRegion.BICEPS -> R.drawable.exercise_region_biceps
         ExerciseMuscleRegion.TRICEPS -> R.drawable.exercise_region_triceps
         ExerciseMuscleRegion.FOREARMS -> R.drawable.exercise_region_forearms

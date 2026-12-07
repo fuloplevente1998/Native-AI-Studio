@@ -790,7 +790,6 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             },
                             onToggleSetCompleted = { setNum -> viewModel.toggleSetCompleted(setNum) },
                             onAddSet = { viewModel.addSet() },
-                            onDeleteSet = { setNum -> viewModel.deleteSet(setNum) },
                             onAdjustRestTimer = { delta -> viewModel.adjustRestTimer(delta) },
                             onToggleRestRunning = { viewModel.toggleRestTimerRunning() },
                             onSkipRest = { viewModel.skipRestTimer() },

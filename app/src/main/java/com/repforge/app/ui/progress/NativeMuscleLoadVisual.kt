@@ -122,6 +122,11 @@ private fun AnatomyPaint(loads: List<MuscleLoadUiModel>, language: String, modif
                         Image(painterResource(R.drawable.exercise_region_calves), null,
                             Modifier.matchParentSize().testTag(layerTag), contentScale = ContentScale.FillBounds,
                             alpha = alpha, colorFilter = remember(color) { ColorFilter.tint(color.copy(alpha = 0.75f)) })
+                    } else if (load.muscleKey == "abs") {
+                        Image(painterResource(R.drawable.exercise_region_abs), null,
+                            Modifier.align(Alignment.TopCenter).fillMaxWidth().fillMaxHeight(OriginalAnatomyHeightFraction).testTag(layerTag),
+                            contentScale = ContentScale.FillBounds,
+                            alpha = alpha, colorFilter = remember(color) { ColorFilter.tint(color.copy(alpha = 0.75f)) })
                     } else {
                         images?.get(load.muscleKey)?.let { bitmap ->
                             // The old masks occupy the top 1024 rows of the 1440-row atlas.

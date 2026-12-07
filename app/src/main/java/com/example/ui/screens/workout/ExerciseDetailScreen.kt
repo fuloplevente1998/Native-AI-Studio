@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.model.ExerciseCategory
 import com.example.model.ExerciseItem
+import com.example.model.ExerciseMuscleRegion
 import com.example.ui.components.AnatomicalMuscleHeatmapCard
 import com.example.ui.components.LocalOpenExerciseVideo
 import com.example.ui.components.SmallExerciseVideoButton
@@ -181,7 +182,7 @@ fun ExerciseDetailScreen(
                 ExerciseCategory.BACK -> "back"
                 ExerciseCategory.SHOULDERS -> "shoulders"
                 ExerciseCategory.ARMS -> "arms"
-                ExerciseCategory.CORE -> "core"
+                ExerciseCategory.CORE -> if (ExerciseMuscleRegion.ABS.matches(exercise)) "abs" else "core"
                 ExerciseCategory.ALL -> "legs"
             }
             val secondaryLower = exercise.secondaryMusclesHu.lowercase()
@@ -203,7 +204,8 @@ fun ExerciseDetailScreen(
                     "shoulders" to "Váll",
                     "legs" to "Láb",
                     "arms" to "Kar",
-                    "core" to "Törzs"
+                    "core" to "Törzs",
+                    "abs" to "Has"
                 ).map { (id, labelHu) ->
                     when {
                         id == mappedMuscleId -> com.example.ui.components.MuscleLoadItem(

@@ -378,9 +378,10 @@ fun ExerciseLibraryScreen(
                 val favorite = ex.id in state.favoriteExerciseIds
                 val name = ex.localizedName(state.language)
                 val metadata = remember(ex, state.language) {
-                    val primary = ex.catalogMuscleKeys.firstOrNull()?.let { ExerciseMuscleRegion.catalogLabel(it, state.language) }
-                        ?: ex.localizedPrimaryMuscles(state.language)
-                    listOf(ex.category.localized(state.language), primary, ex.localizedEquipment(state.language))
+                    val category = ex.category.takeUnless { it == ExerciseCategory.CORE }?.localized(state.language).orEmpty()
+                    val primary = ex.catalogMuscleKeys.firstOrNull()?.takeUnless { ex.category == ExerciseCategory.CORE }
+                        ?.let { ExerciseMuscleRegion.catalogLabel(it, state.language) } ?: ex.localizedPrimaryMuscles(state.language)
+                    listOf(category, primary, ex.localizedEquipment(state.language))
                         .map(String::trim).filter(String::isNotBlank).distinctBy { it.lowercase(java.util.Locale.ROOT) }
                         .joinToString(" • ")
                 }

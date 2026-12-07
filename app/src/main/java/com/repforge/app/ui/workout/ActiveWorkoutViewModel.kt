@@ -54,6 +54,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
@@ -501,6 +502,7 @@ class ActiveWorkoutViewModel(application: Application) : AndroidViewModel(applic
                 val saved = NativeWorkoutEditing.startStopwatch(context, target, side)
                 parseSnapshotToUi(saved)
                 refreshStopwatchUi()
+                _uiState.update { it.copy(statusMessage = null) }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (error: Exception) { showStatus(error.message ?: "A stopper nem indítható.") }
         }
@@ -588,6 +590,7 @@ class ActiveWorkoutViewModel(application: Application) : AndroidViewModel(applic
             val saved = NativeWorkoutEditing.stopStopwatch(context, target)
             parseSnapshotToUi(saved)
             refreshStopwatchUi()
+            _uiState.update { it.copy(statusMessage = null) }
         } catch (error: Exception) { showStatus(error.message ?: "A mért sorozat nem rögzíthető.") }
     }
 
@@ -620,6 +623,7 @@ class ActiveWorkoutViewModel(application: Application) : AndroidViewModel(applic
             val saved = NativeWorkoutEditing.resetStopwatch(context, target)
             parseSnapshotToUi(saved)
             refreshStopwatchUi()
+            _uiState.update { it.copy(statusMessage = null) }
             runCatching { WearSyncRepository.publishActiveWorkoutSnapshot(context, saved) }
         } catch (error: Exception) { _uiState.value = _uiState.value.copy(statusMessage = error.message) }
     }
@@ -767,6 +771,25 @@ class ActiveWorkoutViewModel(application: Application) : AndroidViewModel(applic
             saveAndPublish(current)
         } catch (error: Exception) {
             _uiState.value = _uiState.value.copy(statusMessage = error.message)
+        }
+    }
+
+    fun correctTimedSet(target: NativeWorkoutTarget, seconds: Int) = editTimedSet {
+        NativeWorkoutEditing.correctTimedDuration(context, target, seconds)
+    }
+
+    fun deleteTimedSet(target: NativeWorkoutTarget) = editTimedSet {
+        NativeWorkoutEditing.removeTimedSet(context, target)
+    }
+
+    private fun editTimedSet(edit: () -> JSONObject) {
+        if (editableSnapshot() == null) return
+        try {
+            parseSnapshotToUi(edit())
+            refreshStopwatchUi()
+            _uiState.update { it.copy(statusMessage = null) }
+        } catch (error: Exception) {
+            showStatus(error.message ?: "A sorozat módosítása nem sikerült.")
         }
     }
 
