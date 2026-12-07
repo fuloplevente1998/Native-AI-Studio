@@ -196,14 +196,16 @@ class StudioLiveStopwatchRegressionTest {
             assertNull(measurement.uiState.value.statusMessage)
             assertTrue(target.resolve(PhoneWorkoutExecution.store(context).snapshot()!!).set.getBoolean("done"))
 
-            compose.onNodeWithTag("timed_set_edit_1").performScrollTo().performClick()
-            compose.onNodeWithTag("timed_set_duration").performTextReplacement("9")
+            compose.onNodeWithTag("active_timed_content").performScrollToKey("timed_sets")
+            compose.onNodeWithTag("timed_set_edit_1").assertIsDisplayed().assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+            compose.onNodeWithTag("timed_set_duration", useUnmergedTree = true).performTextReplacement("9")
             compose.onNodeWithTag("timed_set_save").performClick()
             val edited = PhoneWorkoutExecution.store(context).snapshot()!!
             assertEquals("9", target.resolve(edited).set.getString("reps"))
             assertEquals(6L, NativeMeasuredTime.summary(edited).workMs / 1000L)
 
-            compose.onNodeWithTag("timed_set_delete_1").performScrollTo().performClick()
+            compose.onNodeWithTag("active_timed_content").performScrollToKey("timed_sets")
+            compose.onNodeWithTag("timed_set_delete_1").assertIsDisplayed().assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
             assertTrue(target.resolve(PhoneWorkoutExecution.store(context).snapshot()!!).set.getBoolean("done"))
             compose.onNodeWithTag("timed_set_confirm_delete").performClick()
             val afterDelete = PhoneWorkoutExecution.store(context).snapshot()!!

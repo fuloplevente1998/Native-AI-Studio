@@ -155,6 +155,26 @@ fun ActiveTimedWorkoutScreen(
     val isRunning = native.stopwatchSetId == nativeSet?.setId && native.stopwatchRunning
     var targetSec by remember(currentExercise?.id) { mutableIntStateOf(defaultTargetSec) }
     val timedSets = nativeExercise?.sets.orEmpty()
+    val canEditTimedSets = uiState.phoneControlsWorkout && native.timerOwner == "phone" &&
+        !native.isPaused && !native.isFinishing && !native.isTransferPending && !intervalActive
+    var editingTimedSet by remember(native.workoutId, native.generation, nativeExercise?.exerciseId) { mutableStateOf<String?>(null) }
+    var deletingTimedSet by remember(native.workoutId, native.generation, nativeExercise?.exerciseId) { mutableStateOf<String?>(null) }
+    fun timedSetTarget(id: String) = nativeExercise?.let {
+        com.repforge.app.NativeWorkoutTarget(native.workoutId, native.generation, it.exerciseId, id)
+    }
+    timedSets.firstOrNull { it.setId == editingTimedSet }?.let { row ->
+        TimedSetDurationEditor(uiState.language, row, canEditTimedSets, { editingTimedSet = null }) { seconds ->
+            timedSetTarget(row.setId)?.let { nativeModel.correctTimedSet(it, seconds) }
+            editingTimedSet = null
+        }
+    }
+    timedSets.firstOrNull { it.setId == deletingTimedSet }?.let { row ->
+        ConfirmTimedSetDeletion(uiState.language, row.setNumber, canEditTimedSets && timedSets.size > 1,
+            { deletingTimedSet = null }) {
+            timedSetTarget(row.setId)?.let(nativeModel::deleteTimedSet)
+            deletingTimedSet = null
+        }
+    }
     val currentSetIndex = nativeSet?.setNumber
     val waitingMessage = if (timedSets.isNotEmpty()) tr(uiState.language,
         "Minden sorozat rögzítve.", "All sets recorded.", "Alle Sätze erfasst.", "Toate seriile sunt înregistrate.")
@@ -503,14 +523,10 @@ fun ActiveTimedWorkoutScreen(
         }
 
         if (!intervalActive && nativeExercise != null) item(key = "timed_sets") {
-            fun targetFor(id: String) = com.repforge.app.NativeWorkoutTarget(native.workoutId, native.generation,
-                nativeExercise.exerciseId, id)
             TimedWorkoutSetsPanel(uiState.language, timedSets, nativeSet?.setId, currentSec,
-                editable = uiState.phoneControlsWorkout && native.timerOwner == "phone" &&
-                    !native.isPaused && !native.isFinishing && !native.isTransferPending,
-                onAdd = { timedSets.firstOrNull()?.let { nativeModel.addSetToExercise(targetFor(it.setId)) } },
-                onEdit = { id, seconds -> nativeModel.correctTimedSet(targetFor(id), seconds) },
-                onDelete = { nativeModel.deleteTimedSet(targetFor(it)) })
+                editable = canEditTimedSets,
+                onAdd = { timedSets.firstOrNull()?.let { timedSetTarget(it.setId) }?.let(nativeModel::addSetToExercise) },
+                onEdit = { editingTimedSet = it }, onDelete = { deletingTimedSet = it })
         }
 
             item(key = "active_exercise_feedback") { exerciseFeedback() }

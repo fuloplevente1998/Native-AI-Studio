@@ -43,40 +43,12 @@ import com.repforge.app.ui.workout.ActiveSetUiModel
 @Composable
 internal fun TimedWorkoutSetsPanel(
     language: AppLanguage, sets: List<ActiveSetUiModel>, currentId: String?, currentSeconds: Int,
-    editable: Boolean, onAdd: () -> Unit, onEdit: (String, Int) -> Unit, onDelete: (String) -> Unit
+    editable: Boolean, onAdd: () -> Unit, onEdit: (String) -> Unit, onDelete: (String) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
     val shape = RoundedCornerShape(18.dp)
-    var editing by remember { mutableStateOf<String?>(null) }
-    var deleting by remember { mutableStateOf<String?>(null) }
     val editLabel = tr(language, "Idő módosítása", "Edit duration", "Zeit ändern", "Modifică durata")
     val deleteLabel = tr(language, "Sorozat törlése", "Delete set", "Satz löschen", "Șterge seria")
-    val cancel = tr(language, "Mégse", "Cancel", "Abbrechen", "Anulează")
-    sets.firstOrNull { it.setId == editing }?.let { row ->
-        var duration by remember(row.setId) { mutableStateOf(row.reps) }
-        val seconds = duration.toIntOrNull()?.takeIf { it in 1..86_400 }
-        TrainPilotAlertDialog(onDismissRequest = { editing = null }, workoutEditor = true,
-            title = { Text(editLabel) },
-            text = {
-                TrainPilotTextField(value = duration, onValueChange = { duration = it.filter(Char::isDigit).take(5) },
-                    label = { Text(tr(language, "Idő (mp)", "Duration (s)", "Zeit (Sek.)", "Durată (sec)")) },
-                    singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth().testTag("timed_set_duration"))
-            },
-            confirmButton = {
-                TrainPilotSaveButton(onClick = { seconds?.let { onEdit(row.setId, it) }; editing = null },
-                    enabled = editable && seconds != null, modifier = Modifier.testTag("timed_set_save")) {
-                    Text(tr(language, "Mentés", "Save", "Speichern", "Salvează"))
-                }
-            },
-            dismissButton = { TrainPilotTextButton(onClick = { editing = null }) { Text(cancel) } })
-    }
-    sets.firstOrNull { it.setId == deleting }?.let { row ->
-        ConfirmTimedSetDeletion(language, row.setNumber, editable && sets.size > 1, { deleting = null }) {
-            onDelete(row.setId)
-            deleting = null
-        }
-    }
 
     Surface(shape = shape, color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard,
         modifier = Modifier.fillMaxWidth().liquidDropMaterial(palette, shape, GlassMaterialRole.Panel, live = false)
@@ -94,11 +66,11 @@ internal fun TimedWorkoutSetsPanel(
                     if (seconds == null) Text("—", color = palette.textSecondary)
                     else StudioTimerReadout(seconds, style = MaterialTheme.typography.bodyMedium,
                         color = if (row.isCompleted) palette.success else palette.primary)
-                    if (row.isCompleted) IconButton(onClick = { editing = row.setId }, enabled = editable,
+                    if (row.isCompleted) IconButton(onClick = { onEdit(row.setId) }, enabled = editable,
                         modifier = Modifier.testTag("timed_set_edit_${row.setNumber}")) {
                         Icon(Icons.Default.Edit, editLabel)
                     }
-                    if (sets.size > 1) IconButton(onClick = { deleting = row.setId }, enabled = editable,
+                    if (sets.size > 1) IconButton(onClick = { onDelete(row.setId) }, enabled = editable,
                         modifier = Modifier.testTag("timed_set_delete_${row.setNumber}")) {
                         Icon(Icons.Default.DeleteOutline, deleteLabel, tint = palette.danger)
                     }
@@ -110,6 +82,28 @@ internal fun TimedWorkoutSetsPanel(
             }
         }
     }
+}
+
+@Composable
+internal fun TimedSetDurationEditor(language: AppLanguage, row: ActiveSetUiModel, enabled: Boolean,
+    onDismiss: () -> Unit, onSave: (Int) -> Unit) {
+    var duration by remember(row.setId) { mutableStateOf(row.reps) }
+    val seconds = duration.toIntOrNull()?.takeIf { it in 1..86_400 }
+    TrainPilotAlertDialog(onDismissRequest = onDismiss, workoutEditor = true,
+        title = { Text(tr(language, "Idő módosítása", "Edit duration", "Zeit ändern", "Modifică durata")) },
+        text = {
+            TrainPilotTextField(value = duration, onValueChange = { duration = it.filter(Char::isDigit).take(5) },
+                label = { Text(tr(language, "Idő (mp)", "Duration (s)", "Zeit (Sek.)", "Durată (sec)")) },
+                singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth().testTag("timed_set_duration"))
+        },
+        confirmButton = {
+            TrainPilotSaveButton(onClick = { seconds?.let(onSave) },
+                enabled = enabled && seconds != null, modifier = Modifier.testTag("timed_set_save")) {
+                Text(tr(language, "Mentés", "Save", "Speichern", "Salvează"))
+            }
+        },
+        dismissButton = { TrainPilotTextButton(onClick = onDismiss) { Text(tr(language, "Mégse", "Cancel", "Abbrechen", "Anulează")) } })
 }
 
 @Composable
