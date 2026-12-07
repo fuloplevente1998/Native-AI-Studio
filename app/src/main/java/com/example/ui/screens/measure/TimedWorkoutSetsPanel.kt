@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -65,7 +66,8 @@ internal fun TimedWorkoutSetsPanel(
                     val seconds = if (current) currentSeconds else row.reps.toIntOrNull()?.takeIf { row.isCompleted }
                     if (seconds == null) Text("—", color = palette.textSecondary)
                     else StudioTimerReadout(seconds, style = MaterialTheme.typography.bodyMedium,
-                        color = if (row.isCompleted) palette.success else palette.primary)
+                        color = if (row.isCompleted) palette.success else palette.primary,
+                        modifier = Modifier.widthIn(max = 86.dp))
                     if (row.isCompleted) IconButton(onClick = { onEdit(row.setId) }, enabled = editable,
                         modifier = Modifier.testTag("timed_set_edit_${row.setNumber}")) {
                         Icon(Icons.Default.Edit, editLabel)

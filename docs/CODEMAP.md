@@ -69,7 +69,7 @@ nagy fájlok sorai frissülnek.
 | Edzésidő és pihenő az Android értesítési sávban | `rf/IntervalTimerService.kt` (meglévő foreground szolgáltatás), `rf/WorkoutNotificationClock.kt` (állapot és natív időpontok), `rf/StudioWorkoutSessionPresentation.kt` |
 | Átméretezhető Android-főképernyőwidget: edzésidő, pihenő, mentett paletta és Edzés megnyitása | `rf/WorkoutHomeWidget.kt`, `rf/WorkoutWidgetState.kt`, `rf/IntervalTimerService.kt`, `rf/MainActivity.kt`, `app/src/main/res/layout/workout_home_widget.xml`, `workout_home_widget_tall.xml`, `drawable/workout_widget_{icon,action}.xml`; teszt `app/src/test/java/com/example/WorkoutHomeWidgetTest.kt` |
 | GPS műszerfal, útvonal | `ex/ui/screens/OutdoorGpsDashboard.kt`, `rf/DistanceTrackingService.kt`, `rf/GpsRouteStore.kt` |
-| Edzésösszegzés | `ex/ui/screens/measure/WorkoutSummaryScreen.kt` |
+| Edzésösszegzés és utólagos visszajelzés | `ex/ui/screens/measure/WorkoutSummaryScreen.kt`, `ex/ui/components/ExerciseFeedbackChips.kt`, `WorkoutFeedbackPopup.kt`; [jóváhagyott mockup](design/workout-summary-feedback/mockup.png) |
 | Motor, időzítő-tulajdonos, mentés/lezárás | `rf/PhoneWorkoutEngine.kt`, `rf/PhoneWorkoutExecutionStore.kt`, `rf/TrainPilotWorkoutFinalization.kt`, `rf/ActiveWorkoutStore.kt` |
 
 ## Napló, fejlődés, statisztika
@@ -115,6 +115,7 @@ nagy fájlok sorai frissülnek.
 |---|---|
 | #351 automatikus órás mérés: telefonos indítási kérés, élő mérési ACK, előtéri fallback | `ex/ui/viewmodel/VmWatchMeasurement.kt`, `ex/ui/components/StudioWorkoutHandoverBar.kt`, `rf/WearSyncStoresAndHandoff.kt`, `wear/.../WearHealthService.kt`, `WearBackgroundMeasurement.kt`, `WearBackgroundSensorAccess.kt`, shared `WearMeasurementRequest351.kt` |
 | Futó edzés: csere, eltávolítás, rögzített sorozatok megtartása a naplóhoz | `ex/ui/viewmodel/VmExerciseSwitch.kt`, `ex/ui/screens/workout/ExerciseLibraryScreen.kt`, `rf/StudioWorkoutBridge.kt`, `rf/TrainPilotWorkoutFinalization.kt`, shared `WorkoutExerciseQueue.kt`, `wear/.../WorkoutSnapshotStore.kt` |
+| Stopperes sorozat hozzáadása, javítása, megerősített törlése | `ex/ui/screens/measure/TimedWorkoutSetsPanel.kt`, `ActiveTimedWorkoutScreen.kt`, `ActiveBilateralWorkoutScreen.kt`, `rf/NativeWorkoutEditing.kt`, `PhoneWorkoutExecutionStore.kt`; regresszió: `StudioLiveStopwatchRegressionTest` |
 | Telefon oldali szinkron, távoli mérésindítás | `rf/WearSyncRepository.kt`, `rf/WearSyncStoresAndHandoff.kt`, `rf/WearCommandListenerService.kt` |
 | Közös szerződések (ownership/epoch/ACK, GPS csomag) | `shared/.../com/repforge/shared/*` |
 | Készülékes edzésátadás, mérés és Google-engedélyezés | `ex/ui/viewmodel/VmWatch.kt`, `VmWatchMeasurement.kt`, `rf/WearSyncRepository.kt`, `rf/WearSyncStoresAndHandoff.kt`, Wear `WearWorkoutHandoff.kt`, `WearOwnership193.kt`, `WearHomeDashboardState.kt`, `rf/NativeGoogleAuthorizationPolicy.kt`, `rf/GoogleSyncRepository.kt`. Tesztek `WatchMeasurementStart351Test.kt`, `WearWorkoutHandoffTest.kt`, `WearHomeDashboardStateTest.kt`, `NativeGoogleAuthorizationRegressionTest.kt`. |

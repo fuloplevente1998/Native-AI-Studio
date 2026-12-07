@@ -5,6 +5,7 @@ A korábbi kiadások és nyitott készülékes ellenőrzések: [előző átadó]
 
 ## Készülékes Google és Wear javítások
 
+- A csomag verziója 1.6.2, telefonon `283700`, Wear OS-en `283702`. [Négy nyelvű Play leírás](docs/play-release-notes/1.6.2.md)
 - A [#506](https://github.com/fuloplevente1998/Native-AI-Studio/pull/506) javítja az ismétlődő Telefon műveletet, a megnyitás előtti edzésközzétételt, az órás visszaigazolás kezelését és az átmeneti Google-engedélyhibát. [Hibapontok](docs/FIXES_2836.md)
 - A futó edzésben a gyakorlat cseréje megtartja a listahelyet, az eltávolítás a gyakorlatválasztóban érhető el. A korábbi sorozatok a tartós edzésadatban és a naplóban követhetők.
 - Az izomtérkép külön Has szűrőt ad a Törzs csoport mellett. A gyakorlatlista, a részletes izomtérkép és az edzés feliratai a konkrét célizmot követik.
