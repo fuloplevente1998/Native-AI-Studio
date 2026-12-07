@@ -173,6 +173,7 @@ import com.example.ui.viewmodel.refreshPrivatePhotoCount
 import com.example.ui.viewmodel.reloadHealthJournal
 import com.example.ui.viewmodel.removeEditorExercise
 import com.example.ui.viewmodel.removeExerciseFromWorkoutQueue
+import com.example.ui.viewmodel.removeCurrentExerciseFromWorkout
 import com.example.ui.viewmodel.renameEditorProgram
 import com.example.ui.viewmodel.renameProgram
 import com.example.ui.viewmodel.requestCalendarClear
@@ -673,7 +674,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onStartQueuedWorkout = { viewModel.startQueuedWorkout() },
                             onToggleFavoritesOnly = viewModel::toggleFavoriteExercisesOnly,
                             onToggleFavorite = viewModel::toggleExerciseFavorite,
-                            onDeleteCustomExercise = viewModel::deleteStudioCustomExercise
+                            onDeleteCustomExercise = viewModel::deleteStudioCustomExercise,
+                            onRemoveActiveExercise = viewModel::removeCurrentExerciseFromWorkout
                         )
                     }
 

@@ -13,3 +13,8 @@ Felhasználói próba, 2026. december 7. A pontos telepített build és az órat
 - Google engedélyezés és hibaüzenetek. [GoogleSyncRepository.kt](../app/src/main/java/com/repforge/app/GoogleSyncRepository.kt) · [NativeGoogleAuthorizationPolicy.kt](../app/src/main/java/com/repforge/app/NativeGoogleAuthorizationPolicy.kt)
 - Wear kezdőképernyő műveletei. [WearHomeDashboard.kt](../wear/src/main/java/com/repforge/app/wear/WearHomeDashboard.kt) · [WearHomeDashboardState.kt](../wear/src/main/java/com/repforge/app/wear/WearHomeDashboardState.kt)
 - A telefonos méréskérés és az órás visszaigazolás. [VmWatchMeasurement.kt](../app/src/main/java/com/example/ui/viewmodel/VmWatchMeasurement.kt) · [StudioWorkoutHandoverBar.kt](../app/src/main/java/com/example/ui/components/StudioWorkoutHandoverBar.kt)
+
+## Aktív edzés gyakorlatlistája
+
+- **Csere.** A rögzített sorozattal rendelkező gyakorlat cseréje megnövelte az aktív lista elemszámát. Az új gyakorlat a korábbi helyén jelenik meg. A korábbi gyakorlat felvett sorozatai az eredeti gyakorlatnál kerülnek a naplóba.
+- **Eltávolítás.** A futó edzés gyakorlatválasztójában a kuka gombbal kérhető, megerősítéssel. A már rögzített sorozatok megőrződnek. Az utolsó gyakorlat cserélhető, az edzés pedig a szokásos művelettel befejezhető.

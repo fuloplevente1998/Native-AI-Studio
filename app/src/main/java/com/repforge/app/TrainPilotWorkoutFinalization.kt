@@ -254,6 +254,26 @@ internal class TrainPilotWorkoutFinalization(
         if (ownsDraft && frame?.optInt("nativeEditorProjection") != 1) DistanceTrackingService.stop(context)
         val history = JSONObject(draft.toString())
         history.remove("finalizationPending")
+        val rows = history.optJSONArray("exercises") ?: JSONArray()
+        val activeCount = com.repforge.shared.WorkoutExerciseQueue.activeCount(rows)
+        if (activeCount < rows.length()) {
+            val savedRows = JSONArray()
+            for (index in 0 until rows.length()) {
+                val row = rows.getJSONObject(index)
+                if (index >= activeCount) {
+                    val sets = row.getJSONArray("sets")
+                    val recorded = JSONArray()
+                    for (setIndex in 0 until sets.length()) {
+                        val set = sets.getJSONObject(setIndex)
+                        if (com.repforge.shared.WorkoutExerciseQueue.recorded(set)) recorded.put(set)
+                    }
+                    if (recorded.length() == 0) continue
+                    row.put("sets", recorded).remove(com.repforge.shared.WorkoutExerciseQueue.REMOVED)
+                }
+                savedRows.put(row)
+            }
+            history.put("exercises", savedRows)
+        }
         history.put("active", false)
         return history
     }

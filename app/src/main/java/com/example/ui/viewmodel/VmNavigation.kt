@@ -16,6 +16,7 @@ fun TrainPilotViewModel.selectTab(tab: MainTab) {
     _uiState.update { it.copy(pendingIntervalStart = null) }
     libraryAddsToProgramDay = false
     if (!pauseWhenLeavingMeasurement()) return
+    exerciseSelection = null
     _uiState.update { state ->
         if (state.currentTab == tab && state.currentSubScreen == SubScreen.NONE) {
             state

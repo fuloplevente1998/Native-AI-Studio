@@ -323,7 +323,7 @@ class ActiveWorkoutViewModel(application: Application) : AndroidViewModel(applic
         val exercisesList = ArrayList<ActiveExerciseUiModel>()
         val exArray = snapshot.optJSONArray("exercises") ?: JSONArray()
 
-        for (i in 0 until exArray.length()) {
+        for (i in 0 until com.repforge.shared.WorkoutExerciseQueue.activeCount(exArray)) {
             val exObj = exArray.optJSONObject(i) ?: continue
             val repUnit = exObj.optString("repUnit", "ism.")
             val exId = exObj.optString("id", "ex-$i")

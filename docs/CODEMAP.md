@@ -114,6 +114,7 @@ nagy fájlok sorai frissülnek.
 | Funkció | Fájl |
 |---|---|
 | #351 automatikus órás mérés: telefonos indítási kérés, élő mérési ACK, előtéri fallback | `ex/ui/viewmodel/VmWatchMeasurement.kt`, `ex/ui/components/StudioWorkoutHandoverBar.kt`, `rf/WearSyncStoresAndHandoff.kt`, `wear/.../WearHealthService.kt`, `WearBackgroundMeasurement.kt`, `WearBackgroundSensorAccess.kt`, shared `WearMeasurementRequest351.kt` |
+| Futó edzés: csere, eltávolítás, rögzített sorozatok megtartása a naplóhoz | `ex/ui/viewmodel/VmExerciseSwitch.kt`, `ex/ui/screens/workout/ExerciseLibraryScreen.kt`, `rf/StudioWorkoutBridge.kt`, `rf/TrainPilotWorkoutFinalization.kt`, shared `WorkoutExerciseQueue.kt`, `wear/.../WorkoutSnapshotStore.kt` |
 | Telefon oldali szinkron, távoli mérésindítás | `rf/WearSyncRepository.kt`, `rf/WearSyncStoresAndHandoff.kt`, `rf/WearCommandListenerService.kt` |
 | Közös szerződések (ownership/epoch/ACK, GPS csomag) | `shared/.../com/repforge/shared/*` |
 | Készülékes edzésátadás, mérés és Google-engedélyezés | `ex/ui/viewmodel/VmWatch.kt`, `VmWatchMeasurement.kt`, `rf/WearSyncRepository.kt`, `rf/WearSyncStoresAndHandoff.kt`, Wear `WearWorkoutHandoff.kt`, `WearOwnership193.kt`, `WearHomeDashboardState.kt`, `rf/NativeGoogleAuthorizationPolicy.kt`, `rf/GoogleSyncRepository.kt`. Tesztek `WatchMeasurementStart351Test.kt`, `WearWorkoutHandoffTest.kt`, `WearHomeDashboardStateTest.kt`, `NativeGoogleAuthorizationRegressionTest.kt`. |

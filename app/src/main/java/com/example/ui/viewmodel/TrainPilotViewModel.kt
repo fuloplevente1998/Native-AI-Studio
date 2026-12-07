@@ -791,11 +791,15 @@ class TrainPilotViewModel : ViewModel() {
                             frame.optString("timerOwner") != "watch" || frame.optBoolean("finalizationPending") ||
                             frame.optBoolean("discardPending") || com.repforge.shared.WorkoutOwnership193.pending(frame))) return@update state
                         val rawExercises = frame.optJSONArray("exercises") ?: JSONArray()
+                        val activeRows = 0 until com.repforge.shared.WorkoutExerciseQueue.activeCount(rawExercises)
                         val watchProjection = frame.optString("timerOwner") == "watch"
                         if (watchProjection && (rawExercises.length() == 0 ||
                             (0 until rawExercises.length()).any { rawExercises.optJSONObject(it)?.optString("id").isNullOrBlank() } ||
-                            frame.optInt("currentExercise", -1) !in 0 until rawExercises.length())) return@update state
-                        val projectedExercises = if (adopting || watchProjection) (0 until rawExercises.length()).map { index ->
+                            frame.optInt("currentExercise", -1) !in activeRows)) return@update state
+                        val queueChanged = frame.optInt("nativeEditorProjection") == 1 &&
+                            activeRows.map { rawExercises.optJSONObject(it)?.optString("id") } != state.activeWorkoutExercises.map { it.id }
+                        val projectQueue = adopting || watchProjection || queueChanged
+                        val projectedExercises = if (projectQueue) activeRows.map { index ->
                             val raw = rawExercises.getJSONObject(index)
                             val id = raw.getString("id")
                             val catalog = state.exercises.firstOrNull { it.id == id }
@@ -806,7 +810,7 @@ class TrainPilotViewModel : ViewModel() {
                                 isTimed = com.repforge.app.NativeSetStopwatch.timed(raw),
                                 isBilateral = com.repforge.app.NativeSetStopwatch.bilateral(raw))
                         } else state.activeWorkoutExercises
-                        if ((adopting || watchProjection) && (projectedExercises.isEmpty() || projectedExercises.map { it.id }.distinct().size != projectedExercises.size)) return@update state
+                        if (projectQueue && (projectedExercises.isEmpty() || projectedExercises.map { it.id }.distinct().size != projectedExercises.size)) return@update state
                         val nativeSets = mutableMapOf<String, List<ExerciseSetItem>>()
                         val exercises = frame.optJSONArray("exercises") ?: JSONArray()
                         for (index in 0 until exercises.length()) {
@@ -1229,7 +1233,7 @@ class TrainPilotViewModel : ViewModel() {
                         val exArr = restoredActiveSnap.optJSONArray("exercises")
                         if (exArr != null && exArr.length() > 0) {
                             val list = mutableListOf<ExerciseItem>()
-                            for (i in 0 until exArr.length()) {
+                            for (i in 0 until com.repforge.shared.WorkoutExerciseQueue.activeCount(exArr)) {
                                 val exObj = exArr.optJSONObject(i) ?: continue
                                 val exId = exObj.optString("id").ifBlank { exObj.optString("exerciseId") }
                                 val catalogEx = exercisesMap[exId] ?: ExerciseItem(

@@ -42,6 +42,7 @@ import com.example.ui.viewmodel.openExerciseDetail
 import com.example.ui.viewmodel.openProgramEditor
 import com.example.ui.viewmodel.recordBilateralSideStop
 import com.example.ui.viewmodel.returnToActiveWorkout
+import com.example.ui.viewmodel.removeCurrentExerciseFromWorkout
 import com.example.ui.viewmodel.saveEditorProgram
 import com.example.ui.viewmodel.selectLibraryExercise
 import com.example.ui.viewmodel.selectPalette
@@ -520,6 +521,41 @@ class StudioSessionMeasurementRegressionTest {
         val reloaded = this.model()
         assertEquals(SubScreen.ACTIVE_BILATERAL, reloaded.uiState.value.activeWorkoutSubScreen)
         assertEquals(target(ActiveWorkoutStore.current(context)!!).exerciseId, reloaded.uiState.value.selectedExerciseId)
+    }
+
+    @Test fun replacingAndRemovingAnExerciseKeepTheQueueAndRecordedSetsConsistent() {
+        val vm = model()
+        val (original, retained, replacement) = vm.uiState.value.exercises.filter { !it.isTimed && !it.isBilateral }.take(3)
+        vm.startWorkoutWithExercises(listOf(original, retained))
+        await { vm.uiState.value.isWorkoutSessionActive }
+        vm.toggleSetCompleted(1)
+        await { vm.uiState.value.activeSets.first().completed }
+        val initial = ActiveWorkoutStore.current(context)!!
+        val setId = target(initial).setId
+
+        vm.openActiveExerciseLibrary()
+        vm.selectLibraryExercise(replacement)
+        await { vm.uiState.value.currentSubScreen == SubScreen.ACTIVE_STRENGTH && !vm.uiState.value.exerciseSwapMode }
+        assertEquals(listOf(replacement.id, retained.id), vm.uiState.value.activeWorkoutExercises.map { it.id })
+        assertEquals(0, vm.uiState.value.activeExerciseIndex)
+        val swapped = ActiveWorkoutStore.current(context)!!
+        assertEquals(initial.getString("workoutId"), swapped.getString("workoutId"))
+        assertEquals(initial.getLong("generation"), swapped.getLong("generation"))
+        assertTrue(target(initial).resolve(swapped).set.getBoolean("done"))
+        assertEquals(listOf(replacement.id, retained.id), model().uiState.value.activeWorkoutExercises.map { it.id })
+
+        vm.openActiveExerciseLibrary()
+        vm.removeCurrentExerciseFromWorkout()
+        await { vm.uiState.value.currentSubScreen == SubScreen.ACTIVE_STRENGTH && !vm.uiState.value.exerciseSwapMode }
+        assertEquals(listOf(retained.id), vm.uiState.value.activeWorkoutExercises.map { it.id })
+        val current = ActiveWorkoutStore.current(context)!!
+        val saved = native { TrainPilotWorkoutFinalization(context, db).finishWorkout(current) }
+        val history = saved.history.getJSONArray("exercises")
+        assertEquals(listOf(retained.id, original.id), (0 until history.length()).map { history.getJSONObject(it).getString("id") })
+        val recorded = history.getJSONObject(1).getJSONArray("sets")
+        assertEquals(1, recorded.length())
+        assertEquals(setId, recorded.getJSONObject(0).getString("setId"))
+        assertTrue(recorded.getJSONObject(0).getBoolean("done"))
     }
 
     @Test fun partiallyRecordedSideSurvivesSwapAndItsLateCallbacksCannotTargetTheNewExercise() {

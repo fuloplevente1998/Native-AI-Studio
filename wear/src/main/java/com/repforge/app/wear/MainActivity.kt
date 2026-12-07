@@ -673,7 +673,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         if (current.controlIntent367 != null || current.workoutPaused) return
         val source = home.value ?: return
         if (!current.quickWorkout || current.exercises.size >= 20 ||
-            current.exercises.any { it.id == exercise.id } ||
+            exercise.id in current.queuedOrRecordedExerciseIds ||
             source.quickExercises.none { it.id == exercise.id }) return
         if(current.automation?.enabled==true&&current.automation.owner=="watch")
             current=WearAutomaticController.command(this,"disable",current.workoutId) ?: return
