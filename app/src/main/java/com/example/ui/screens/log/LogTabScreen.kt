@@ -632,28 +632,23 @@ internal fun LogWorkoutCard(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(1.dp)
             ) {
-                val lang = com.example.localization.LocalTrainPilotStrings.current.language
-                Text(entry.localWorkoutDateTimeLabel(),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(remember(entry, lang, programs, exercises) { entry.localizedTitle(lang, programs, exercises) },
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = palette.textPrimary,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
+                val duration = "${entry.durationMinutes} ${trL(lang, "perc", "min", "Min.", "min")}"
+                val summary = when {
+                    external -> duration
+                    entry.isOutdoorRun -> "$duration · ${entry.distanceKm} km · ${entry.paceLabel}"
+                    else -> "$duration · ${entry.totalSets} ${trL(lang, "sorozat", "sets", "Sätze", "serii")} · ${entry.totalVolumeKg} kg"
+                }
                 Text(
-                    text = if (entry.originDevice == "external") {
-                        // #359: the source is shown only in the workout's Forrás tab, never in this line.
-                        "${entry.durationMinutes} ${trL(lang, "perc", "min", "Min.", "min")}"
-                    } else if (entry.isOutdoorRun) {
-                        "${entry.durationMinutes} ${trL(lang, "perc", "min", "Min.", "min")} · ${entry.distanceKm} km · ${entry.paceLabel}"
-                    } else {
-                        "${entry.durationMinutes} ${trL(lang, "perc", "min", "Min.", "min")} · ${entry.totalSets} ${trL(lang, "sorozat", "sets", "Sätze", "serii")} · ${entry.totalVolumeKg} kg"
-                    },
+                    text = listOf(entry.localWorkoutDateTimeLabel(), summary).filter { it.isNotBlank() }.joinToString(" · "),
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary,
-                    maxLines = 2
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("journal_list_summary_${entry.id}")
                 )
             }
             // A route action belongs to the card content, before the trailing destructive action.

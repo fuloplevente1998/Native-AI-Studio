@@ -41,8 +41,9 @@ class Collector2779UiRegressionTest {
     private fun event(day: Char, date: LocalDate, status: CalendarEventStatus = CalendarEventStatus.PLANNED) =
         CalendarDayEvent("e$day$date", date.dayOfMonth, "10:00", "x", 6, 60, status, dateIso = date.toString(), programId = "p", dayId = "$day")
 
-    private fun show(state: TrainPilotUiState, starts: MutableList<Int> = mutableListOf(), edits: MutableList<Int> = mutableListOf()) {
-        compose.setContent { TrainPilotTheme {
+    private fun show(state: TrainPilotUiState, starts: MutableList<Int> = mutableListOf(), edits: MutableList<Int> = mutableListOf(),
+        palette: com.example.ui.theme.TrainPilotPalette = com.example.ui.theme.TrainPilotPalettes.allPalettes.first()) {
+        compose.setContent { TrainPilotTheme(palette) {
             WorkoutTabScreen(state = state, onOpenSettings = {}, onOpenQuickWorkout = {}, onOpenExerciseLibrary = {},
                 onOpenOutdoorWorkout = {}, onOpenProgramsList = {}, onOpenProgramEditor = { _, i -> edits += i },
                 onStartWorkoutDay = { starts += it }, onOpenCalendar = {}, onOpenCoach = {}, onOpenProgressionModal = {})
@@ -66,6 +67,23 @@ class Collector2779UiRegressionTest {
         compose.onNodeWithTag("workout_tab_day_start_2").performClick()
         compose.onNodeWithTag("workout_tab_day_card_1").performClick()
         compose.runOnIdle { assertEquals(listOf(2), starts); assertEquals(listOf(1), edits) }
+    }
+
+    @Test fun liquidShowsTheNextDayAboveTheOtherDaysAndRetainsTheirActions() {
+        val today = LocalDate.now()
+        val starts = mutableListOf<Int>()
+        val edits = mutableListOf<Int>()
+        show(TrainPilotUiState(programs = listOf(program(3)),
+            calendarEvents = listOf(event('a', today.plusDays(2)), event('b', today.plusDays(1)))),
+            starts, edits, com.example.ui.theme.TrainPilotPalettes.getById(40))
+        val main = compose.onNodeWithTag("workout_tab_day_card_1").getUnclippedBoundsInRoot()
+        val other = compose.onNodeWithTag("workout_tab_day_card_0").getUnclippedBoundsInRoot()
+        assertEquals(main.right - main.left, other.right - other.left)
+        assertTrue(main.bottom <= other.top)
+        assertTrue(main.bottom - main.top > other.bottom - other.top)
+        compose.onNodeWithTag("workout_tab_day_start_0").performScrollTo().performClick()
+        compose.onNodeWithTag("workout_tab_day_card_2").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf(0), starts); assertEquals(listOf(2), edits) }
     }
 
     @Test fun nextStartsUseTheTargetForItsDayAndNeverInventADate() {
@@ -149,10 +167,13 @@ class Collector2779UiRegressionTest {
                 com.example.ui.screens.LogTabScreen(TrainPilotUiState(loggedWorkouts = rows),
                     com.example.localization.TrainPilotStrings.forLanguage(AppLanguage.HU), {}, {}, {}, {}, {})
             } }
-            compose.onNodeWithText("2026-11-29 20:40").assertExists()
-            compose.onNodeWithText("2026-07-12 01:30").assertExists()
-            compose.onNodeWithText("2026-01-12 08:15").assertExists()
-            compose.onNodeWithText("2026-11-29 19:40").assertDoesNotExist()
+            val winter = compose.onNodeWithTag("journal_list_summary_winter", useUnmergedTree = true)
+            winter.assertTextContains("2026-11-29 20:40 · ", substring = true)
+            compose.onNodeWithText("2026-11-29 19:40", substring = true).assertDoesNotExist()
+            compose.onNodeWithTag("journal_list_summary_summer", useUnmergedTree = true)
+                .assertTextContains("2026-07-12 01:30 · ", substring = true)
+            compose.onNodeWithTag("journal_list_summary_legacy", useUnmergedTree = true)
+                .assertTextContains("2026-01-12 08:15 · ", substring = true)
         } finally { TimeZone.setDefault(previousZone) }
     }
 

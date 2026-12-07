@@ -9,6 +9,12 @@ import com.example.ui.components.trainPilotSheetTopPadding
 import com.example.ui.components.trainPilotSheetTopSafeArea
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
+import androidx.compose.foundation.border
+import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.glassStateTile
+import androidx.compose.ui.graphics.Color
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.toggleable
@@ -161,7 +167,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                         com.example.ui.components.TrainPilotDeleteIcon(
                                             onClick = { onChange(draft.copy(exercises = draft.exercises.filterIndexed { i, _ -> i != e })) },
                                             enabled = !state.saving && draft.exercises.size > 1,
-                                            compactVisual = true, tag = "journal_editor_remove_exercise_$e",
+                                            tag = "journal_editor_remove_exercise_$e",
                                             description = text.getString(R.string.journal_edit_remove_exercise))
                                 }
                                 com.example.ui.components.ExerciseFeedbackControl(
@@ -178,19 +184,22 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                 item {
                                     JournalEditorPanel(modifier = Modifier.testTag("journal_editor_set_${e}_$s")) {
                                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                            Text("${s + 1}.", style = MaterialTheme.typography.labelLarge,
-                                                color = colors.accentText, modifier = Modifier.padding(horizontal = 8.dp))
-                                            Row(Modifier.weight(1f).heightIn(min = 48.dp)
-                                                .toggleable(set.done, enabled = !state.saving, role = Role.Checkbox,
-                                                    onValueChange = { editSet(e, s, set.copy(done = it)) })
-                                                .testTag("journal_editor_done_${e}_$s"), verticalAlignment = Alignment.CenterVertically) {
-                                                Checkbox(set.done, onCheckedChange = null, enabled = !state.saving)
-                                                Text(text.getString(R.string.journal_edit_done), style = MaterialTheme.typography.labelMedium)
-                                            }
+                                            Text(
+                                                text.getString(R.string.journal_edit_set_number, s + 1),
+                                                modifier = Modifier.weight(1f).testTag("journal_editor_set_title_${e}_$s"),
+                                                style = MaterialTheme.typography.labelLarge,
+                                                color = colors.accentText
+                                            )
+                                            JournalSetCompletionChip(
+                                                completed = set.done, enabled = !state.saving,
+                                                label = text.getString(R.string.journal_edit_done),
+                                                tag = "journal_editor_done_${e}_$s",
+                                                onChange = { editSet(e, s, set.copy(done = it)) }
+                                            )
                                             com.example.ui.components.TrainPilotDeleteIcon(
                                                 onClick = { replaceExercise(e, exercise.copy(sets = exercise.sets.filterIndexed { i, _ -> i != s })) },
                                                 enabled = !state.saving && exercise.sets.size > 1,
-                                                compactVisual = true, tag = "journal_editor_remove_set_${e}_$s",
+                                                tag = "journal_editor_remove_set_${e}_$s",
                                                 description = text.getString(R.string.journal_edit_remove_set))
                                         }
                                         fun shortLabel(hu: String, en: String, de: String, ro: String) = when (language) { "en" -> en; "de" -> de; "ro" -> ro; else -> hu }
@@ -325,4 +334,35 @@ internal fun journalEditorFieldColors(): TextFieldColors {
         focusedBorderColor = colors.selectedBorder, unfocusedBorderColor = colors.line.copy(alpha = 0.4f),
         focusedLabelColor = colors.accentText, unfocusedLabelColor = colors.muted,
         cursorColor = colors.accent)
+}
+
+
+@Composable
+private fun JournalSetCompletionChip(
+    completed: Boolean, enabled: Boolean, label: String, tag: String, onChange: (Boolean) -> Unit
+) {
+    val palette = LocalTrainPilotPalette.current
+    val shape = RoundedCornerShape(8.dp)
+    val color = (if (completed) palette.textPrimary else palette.textSecondary)
+        .copy(alpha = if (enabled) 1f else .56f)
+    Box(
+        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp, max = 156.dp)
+            .toggleable(completed, enabled = enabled, role = Role.Checkbox, onValueChange = onChange)
+            .testTag(tag),
+        contentAlignment = Alignment.CenterEnd
+    ) {
+        Row(
+            Modifier.background(
+                if (completed) palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .16f))
+                else Color.Transparent, shape
+            ).border(1.dp, if (completed) palette.primary.copy(alpha = .62f) else palette.cardBorder.copy(alpha = .5f), shape)
+                .padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(if (completed) Icons.Default.Check else Icons.Default.CheckBoxOutlineBlank,
+                contentDescription = null, tint = color, modifier = Modifier.size(15.dp))
+            Text(label, color = color, style = MaterialTheme.typography.labelMedium)
+        }
+    }
 }

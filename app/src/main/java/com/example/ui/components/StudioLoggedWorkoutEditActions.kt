@@ -18,10 +18,10 @@ internal fun StudioLoggedWorkoutEditActions(workoutId: String, language: String,
     val state by model.uiState.collectAsStateWithLifecycle()
     val editor by model.editor.collectAsStateWithLifecycle()
     val label = when (language.lowercase()) {
-        "en" -> "Edit workout and feedback"
-        "de" -> "Training und Feedback bearbeiten"
-        "ro" -> "Editează antrenamentul și feedbackul"
-        else -> "Edzés és visszajelzés szerkesztése"
+        "en" -> "Edit"
+        "de" -> "Bearbeiten"
+        "ro" -> "Editează"
+        else -> "Szerkesztés"
     }
     TrainPilotOutlinedButton(onClick = model::openEditor,
         enabled = !state.deleting && state.detail?.workout?.id == workoutId && editor == null,

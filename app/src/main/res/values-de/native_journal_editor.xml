@@ -13,6 +13,7 @@
     <string name="journal_edit_rir">Wiederholungen in Reserve (RIR, optional)</string>
     <string name="journal_edit_done">Abgeschlossen</string>
     <string name="journal_edit_remove">Entfernen</string>
+    <string name="journal_edit_set_number">Satz %1$d</string>
     <string name="journal_edit_add_set">Satz hinzufügen</string>
     <string name="journal_edit_add_exercise">Übung hinzufügen</string>
     <string name="journal_edit_save">Änderungen speichern</string>

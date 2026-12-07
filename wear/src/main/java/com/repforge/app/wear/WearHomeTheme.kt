@@ -185,7 +185,7 @@ private val wearLiquidStyles = mapOf(
     "glass_emerald" to WearLiquidStyle("#5EF1AC", "#F6D878", "#142D24", "#294639"),
     "glass_amethyst" to WearLiquidStyle("#C69AFF", "#77DDE8", "#2A203D", "#413351"),
     "glass_rose" to WearLiquidStyle("#FFA0CC", "#9BBEFF", "#34202E", "#4D3547"),
-    "glass_amber" to WearLiquidStyle("#FFD17B", "#FFAD78", "#302719", "#493C26"),
+    "glass_amber" to WearLiquidStyle("#FFD2A0", "#F5A0BE", "#301B18", "#493032"),
 )
 
 internal const val WEAR_TEXT_CONTRAST = 4.5f

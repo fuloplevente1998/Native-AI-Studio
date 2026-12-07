@@ -13,6 +13,7 @@
     <string name="journal_edit_rir">Reps in reserve (RIR, optional)</string>
     <string name="journal_edit_done">Completed</string>
     <string name="journal_edit_remove">Remove</string>
+    <string name="journal_edit_set_number">Set %1$d</string>
     <string name="journal_edit_add_set">Add set</string>
     <string name="journal_edit_add_exercise">Add exercise</string>
     <string name="journal_edit_save">Save changes</string>

@@ -255,4 +255,19 @@ class CalendarCompactViewportRegressionTest {
         assertEquals("Month panel height must not jump", five.bottom - five.top, six.bottom - six.top)
         assertEquals("Planner stays pinned in place", plannerBefore.top, plannerAfter.top)
     }
+    @Test fun liquidMonthEndsAfterItsLastWeekAndKeepsPlannerControlsReachable() {
+        state = state.copy(calendarYearMonth = "2026-02")
+        render(palette = TrainPilotPalettes.getById(40))
+        val month = compose.onNodeWithTag("calendar_month_panel")
+        val five = month.getUnclippedBoundsInRoot()
+        val planner = compose.onNodeWithTag("calendar_planning_block")
+        assertEquals(8.dp, planner.getUnclippedBoundsInRoot().top - five.bottom)
+        compose.onNodeWithTag("calendar_next_month").performClick()
+        val six = month.getUnclippedBoundsInRoot()
+        assertTrue(six.bottom - six.top >= five.bottom - five.top + 40.dp)
+        assertEquals(8.dp, planner.getUnclippedBoundsInRoot().top - six.bottom)
+        compose.onNodeWithTag("calendar_plan_action").performScrollTo().performClick()
+        assertEquals(1, plans)
+    }
+
 }

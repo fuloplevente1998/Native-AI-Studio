@@ -410,15 +410,14 @@ fun CalendarPlannerScreen(
     }
 
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-        // Always 6 week rows (empty trailing row for shorter months): month changes never resize the page.
-        val calendarWeeks = 6
-        // Reserve space for the complete three-row planner, its actions and month header.
-        // Compact day grid; planner action buttons retain 48 dp. Large fonts use the taller
-        // cells and the existing page scroll rather than truncating the bottom controls.
+        val daysInMonth = displayedYearMonth.lengthOfMonth()
+        val firstDayOffset = displayedYearMonth.atDay(1).dayOfWeek.value - 1
+        val calendarWeeks = if (palette.isLiquidGlass) (firstDayOffset + daysInMonth + 6) / 7 else 6
+        // Keep the tap targets equally sized across month changes.
         val largeFont = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f
-        val calendarCellHeight = ((maxHeight - 410.dp) / calendarWeeks.toFloat()).coerceIn(
+        val calendarCellHeight = ((maxHeight - 410.dp) / 6f).coerceIn(
             if (largeFont) 48.dp else 40.dp, if (largeFont) 52.dp else 44.dp)
-        val calendarPageHeight = maxHeight
+        val plannerGroup = if (palette.isLiquidGlass) Modifier else Modifier.heightIn(min = maxHeight - 8.dp)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
                 .padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 4.dp)
@@ -426,8 +425,8 @@ fun CalendarPlannerScreen(
             verticalArrangement = Arrangement.spacedBy(3.dp)
         ) {
           Column(
-            Modifier.fillMaxWidth().heightIn(min = calendarPageHeight - 8.dp).testTag("calendar_pinned_layout"),
-            verticalArrangement = Arrangement.SpaceBetween
+            Modifier.fillMaxWidth().then(plannerGroup).testTag("calendar_pinned_layout"),
+            verticalArrangement = if (palette.isLiquidGlass) Arrangement.spacedBy(8.dp) else Arrangement.SpaceBetween
           ) {
             // 1. EXACT SCREENSHOT 7 CALENDAR CARD
             Surface(
@@ -555,13 +554,8 @@ fun CalendarPlannerScreen(
                         }
                     }
 
-                    // Dynamic month grid with rounded dark cells matching Screenshot 7
-                    val daysInMonth = displayedYearMonth.lengthOfMonth()
-                    val firstDayOffset = displayedYearMonth.atDay(1).dayOfWeek.value - 1 // Monday=0 .. Sunday=6
-                    val totalCells = calendarWeeks * 7
-
                     Column(verticalArrangement = Arrangement.spacedBy(calendarDayRowGap)) {
-                        for (weekIdx in 0 until (totalCells / 7)) {
+                        repeat(calendarWeeks) { weekIdx ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(calendarDayColumnGap)
@@ -639,13 +633,13 @@ fun CalendarPlannerScreen(
                     }
                 }
             }
-            // 3. Calendar planning pinned to the bottom (stays below the month on short windows).
+            // The planner follows the month panel and scrolls with it on short windows.
             Surface(
                 shape = RoundedCornerShape(22.dp),
                 color = palette.glassCardFill(palette.surfaceCard),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 4.dp)
+                    .padding(top = if (palette.isLiquidGlass) 0.dp else 4.dp)
                     .testTag("calendar_planning_block")
                     .trainPilotGlassMaterial(palette, RoundedCornerShape(22.dp))
                     .trainPilotBorder(TrainPilotFrames.panelWidth, palette.cardBorder, RoundedCornerShape(22.dp))
