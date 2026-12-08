@@ -362,7 +362,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
             val url = if (exercise?.isCustom == true) null
                 else com.example.ui.components.resolveExerciseYouTubeLink(exercise, id)?.externalUrl
             if (url == null) null
-            else ({ com.example.ui.components.openExternalExerciseVideoUrl(this@MainActivity, url); Unit })
+            else ({ com.example.ui.components.openExternalExerciseVideoUrl(context, url); Unit })
         }
     ) {
         if (showLiveHealth) com.example.ui.components.StudioLiveWorkoutHealthDialog(
