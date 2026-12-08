@@ -10,8 +10,16 @@ internal object WearDiagnostics510 {
     @Volatile var lastHandoff: String = ""
         private set
 
+    /** Number of snapshot refusals in this process (a save without a new one is an installed state). */
+    @Volatile var refusals: Long = 0L
+        private set
+
+    /** #510: an installed phone snapshot makes an earlier refusal reason stale; other reasons stay. */
+    @Synchronized fun snapshotInstalled() { if (lastHandoff.startsWith("snapshotRefused")) lastHandoff = "snapshotOk" }
+
     fun log(event: String, vararg reasons: String) {
         val line = (listOf(event) + reasons).joinToString(" ")
+        if (event == "snapshotRefused") refusals++
         // A successful request is no failure reason: it never hides an earlier snapshot refusal.
         if (event.startsWith("handoff")) {
             if (!(reasons.firstOrNull() == "sent" && lastHandoff.startsWith("snapshotRefused")))

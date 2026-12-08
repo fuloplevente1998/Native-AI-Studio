@@ -60,7 +60,9 @@ class WearStuckMirror510Test {
             assertEquals("new-phone", installed?.workoutId)
             assertEquals("new-phone", WorkoutSnapshotStore.load(context)?.workoutId)
             assertTrue(WearClosureStore.isClosed(context, "old-mirror"))
-            assertTrue(WearClosureStore.closedWhy(context, "old-mirror").startsWith("mirrorSuperseded "))
+            // The #516 path has its own reason code; the log line follows the durable tombstone.
+            assertTrue(WearClosureStore.closedWhy(context, "old-mirror").startsWith("mirrorStartedLater "))
+            assertTrue(ShadowLog.getLogsForTag("TrainPilot510").any { it.msg == "mirrorReplaced startedLater" })
             // A late replay of the old mirror never comes back.
             assertEquals("new-phone", WorkoutSnapshotStore.save(context,
                 WorkoutSnapshotStore.encode(workout("old-mirror", 11, epoch = epoch)).toString())?.workoutId)
@@ -151,5 +153,93 @@ class WearStuckMirror510Test {
         WearBackgroundMeasurement.snapshot(context, "phone-node", JSONObject().put("active", false)
             .put("workoutId", "diag-request").put("revision", 13).toString())
         assertNull(WorkoutSnapshotStore.load(context))
+    }
+
+    // Tükör-kidobás szűkítése: a #516 csere utáni régi/lezárt/inaktív állapot nem dobhatja ki az új tükröt.
+
+    private fun active(id: String, revision: Long, started: String) =
+        WorkoutSnapshotStore.encode(workout(id, revision, started)).toString()
+
+    private fun terminal(id: String, revision: Long, syncedAt: Long?) = JSONObject().put("schema", 1).put("active", false)
+        .put("workoutId", id).put("revision", revision).put("ownerEpoch193", 0)
+        .apply { if (syncedAt != null) put("syncedAt", syncedAt) }.toString()
+
+    private fun assertNewKept(id: String = "new-phone") {
+        assertEquals(id, WorkoutSnapshotStore.load(context)?.workoutId)
+        assertFalse(WearClosureStore.isClosed(context, id))
+    }
+
+    @Test fun replayOfTheReplacedMirrorWithAHigherRevisionNeverDropsTheNewWorkout() {
+        // Device report: N installed through #516 (lower phone revision), then the old mirror came again.
+        WorkoutSnapshotStore.saveWorkout(context, workout("old-mirror", 30))
+        assertEquals("new-phone", WorkoutSnapshotStore.save(context, newPhoneWorkout())?.workoutId)
+        assertEquals("new-phone", WorkoutSnapshotStore.save(context, active("old-mirror", 40, oldStart))?.workoutId)
+        assertEquals("new-phone", WorkoutSnapshotStore.save(context, terminal("old-mirror", 41, System.currentTimeMillis()))?.workoutId)
+        assertNewKept()
+        // The phone's next state of N still updates it.
+        assertEquals(13L, WorkoutSnapshotStore.save(context, newPhoneWorkout(revision = 13))?.revision)
+    }
+
+    @Test fun olderClosedOrInactiveOtherStatesKeepTheNewerMirror() {
+        val newMs = java.time.Instant.parse(newStart).toEpochMilli()
+        val cases = listOf<() -> String>(
+            { active("old-replay", 40, oldStart) },
+            { WearClosureStore.rememberClosed193(context, "old-replay", "phoneDiscard"); active("old-replay", 40, "2026-12-08T10:00:00Z") },
+            { terminal("old-replay", 40, newMs - 60_000L) },
+            { WearClosureStore.rememberClosed193(context, "old-replay", "phoneDiscard"); terminal("old-replay", 40, newMs + 60_000L) })
+        for (incoming in cases) {
+            clear()
+            WorkoutSnapshotStore.saveWorkout(context, workout("new-phone", 12, newStart))
+            assertEquals("new-phone", WorkoutSnapshotStore.save(context, incoming())?.workoutId)
+            assertNewKept()
+        }
+        // An older inactive state of another workout only tombstones its own ID.
+        clear()
+        WorkoutSnapshotStore.saveWorkout(context, workout("new-phone", 12, newStart))
+        WorkoutSnapshotStore.save(context, terminal("old-replay", 40, newMs - 60_000L))
+        assertNewKept()
+        assertTrue(WearClosureStore.closedWhy(context, "old-replay").startsWith("inactiveSnapshot "))
+    }
+
+    @Test fun phoneThatMovedOnToALaterWorkoutStillSupersedesTheMirror() {
+        WorkoutSnapshotStore.saveWorkout(context, workout("old-mirror", 10))
+        assertEquals("new-phone", WorkoutSnapshotStore.save(context, newPhoneWorkout(revision = 20))?.workoutId)
+        assertTrue(WearClosureStore.closedWhy(context, "old-mirror").startsWith("mirrorSuperseded "))
+        assertTrue(ShadowLog.getLogsForTag("TrainPilot510").any { it.msg == "mirrorReplaced superseded" })
+        // Afterwards neither the replaced ID nor another, older-started workout takes the place back.
+        assertEquals("new-phone", WorkoutSnapshotStore.save(context, active("old-mirror", 30, oldStart))?.workoutId)
+        assertEquals("new-phone", WorkoutSnapshotStore.save(context, active("third", 31, "2026-12-08T08:30:00Z"))?.workoutId)
+        assertNewKept()
+        assertFalse(WearClosureStore.isClosed(context, "third"))
+    }
+
+    @Test fun missingOrOffsetStartedKeepsTheExisting2809Rule() {
+        val cases = listOf(
+            "" to active("new-phone", 20, oldStart),
+            "2026-12-08T10:00:00+01:00" to active("new-phone", 20, oldStart),
+            newStart to JSONObject(active("new-phone", 20, newStart)).apply { remove("started") }.toString(),
+            newStart to active("new-phone", 20, "2026-12-08T08:00:00+01:00"),
+            newStart to terminal("new-phone", 20, null))
+        for ((mirrorStart, incoming) in cases) {
+            clear()
+            WorkoutSnapshotStore.saveWorkout(context, workout("old-mirror", 10, mirrorStart))
+            WorkoutSnapshotStore.save(context, incoming)
+            assertTrue(WearClosureStore.isClosed(context, "old-mirror"))
+            assertTrue(WearClosureStore.closedWhy(context, "old-mirror").startsWith("mirrorSuperseded "))
+            assertNotEquals("old-mirror", WorkoutSnapshotStore.load(context)?.workoutId)
+        }
+    }
+
+    @Test fun installedSnapshotClearsAStaleRefusalReason() {
+        WearDiagnostics510.log("snapshotRefused", "closed", "mirrorSuperseded")
+        WorkoutSnapshotStore.save(context, newPhoneWorkout())
+        assertEquals("snapshotOk", WearDiagnostics510.lastHandoff)
+        // A refused snapshot keeps its own, current reason.
+        WorkoutSnapshotStore.save(context, active("old-replay", 40, oldStart))
+        assertEquals("snapshotRefused olderWorkout", WearDiagnostics510.lastHandoff)
+        // A request failure is not a snapshot refusal and stays.
+        WearDiagnostics510.log("handoffRequest", "noPeer")
+        WorkoutSnapshotStore.save(context, newPhoneWorkout(revision = 13))
+        assertEquals("Request noPeer", WearDiagnostics510.lastHandoff)
     }
 }

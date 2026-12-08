@@ -23,7 +23,23 @@ internal object WearPhoneClosure2809 {
         current.workoutId.isNotBlank() && incoming.optString("workoutId") != current.workoutId &&
             current.timerOwner == "phone" && current.automation?.owner != "watch" &&
             current.revision > 0L && incoming.optLong("revision", 0L) > current.revision &&
-            !WearOwnership193.pending(current) && current.controlIntent367 == null && current.resumeIntent193 == null
+            !WearOwnership193.pending(current) && current.controlIntent367 == null && current.resumeIntent193 == null &&
+            !incomingProvablyOlder510(current, incoming)
+
+    /**
+     * #510 (device report: a new phone workout was tombstoned as `mirrorSuperseded`): a state that
+     * provably belongs to the time before this mirror started never supersedes it, whatever its
+     * revision (a reset phone counter makes old replays look newer). Active: its own `started`
+     * precedes the mirror's. Inactive (a terminal has no `started`): the phone saved it (`syncedAt`,
+     * phone clock) before the mirror started. A missing or unparsable instant proves nothing and
+     * keeps the 2809 rule unchanged; the caller separately ignores closed (tombstoned) IDs.
+     */
+    fun incomingProvablyOlder510(current: WearWorkout, incoming: JSONObject): Boolean {
+        val mirrorStart = instant510(current.started) ?: return false
+        if (!incoming.optBoolean("active", true)) return incoming.optLong("syncedAt", 0L) in 1L until mirrorStart
+        val incomingStart = instant510(incoming.optString("started")) ?: return false
+        return incomingStart < mirrorStart
+    }
 
     /**
      * #510: a phone-owned mirror left behind (for example after a pause, app close and discard) is
@@ -49,8 +65,9 @@ internal object WearPhoneClosure2809 {
         return newStart > oldStart && syncedAt >= newStart
     }
 
+    /** Only the phone's own UTC form (`Instant.toString()`, ends in Z); offsets prove nothing on every runtime. */
     private fun instant510(value: String): Long? =
-        runCatching { java.time.Instant.parse(value).toEpochMilli() }.getOrNull()
+        if (!value.endsWith("Z")) null else runCatching { java.time.Instant.parse(value).toEpochMilli() }.getOrNull()
 
     /** The explicit, confirmed phone discard of exactly this workout (the phone tombstoned it). */
     fun phoneDiscard(current: WearWorkout?, terminal: JSONObject): Boolean =

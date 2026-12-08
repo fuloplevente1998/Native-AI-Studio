@@ -39,6 +39,17 @@ Megállapodás: verziót csak a felhasználó jelzésére emelünk (Play előtt)
 
 Gyanú (nem bizonyított): az óra egy régi, félbemaradt telefon-tulajdonú tükröt tart, és a telefon új edzését nem telepíti, mert annak revíziója nem nagyobb (pl. nullázódott telefonos számláló vagy az óra összefésülésével megemelt tükör-revízió), így a `mirrorSuperseded` nem lép életbe.
 
-- Öngyógyítás: telefon-tulajdonú tükör (nincs órás automatika, függő átadás, controlIntent/resumeIntent, kimenő parancs) helyére települ a telefon explicit aktív, telefon-tulajdonú, epoch nélküli új edzése más azonosítóval, ha bizonyíthatóan később indult: `started` újabb a tükörénél, és a telefonos `syncedAt` nem korábbi az új `started`-nél. A régi ID tombstone-t kap (`mirrorSuperseded`), napló `mirrorReplaced startedLater`. Lezárt új ID, inaktív pillanatkép, órás/függő/intent/outbox állapot esetén nincs csere.
+- Öngyógyítás: telefon-tulajdonú tükör (nincs órás automatika, függő átadás, controlIntent/resumeIntent, kimenő parancs) helyére települ a telefon explicit aktív, telefon-tulajdonú, epoch nélküli új edzése más azonosítóval, ha bizonyíthatóan később indult: `started` újabb a tükörénél, és a telefonos `syncedAt` nem korábbi az új `started`-nél. A régi ID tombstone-t kap (`mirrorStartedLater`), napló `mirrorReplaced startedLater` (a tartós tombstone után). Lezárt új ID, inaktív pillanatkép, órás/függő/intent/outbox állapot esetén nincs csere.
 - Naplózás: a néma elutasítások okkódot kapnak (`snapshotRefused invalidJson|inactiveFenced|closureNotAccepted|unparsable|localDraftWins|mirrorTombstoneFailed|mirrorDropFailed`), a háttérbeli méréskérés kilépései (`request noSource|expired|closed|noSnapshot|noOrigin|originMismatch …|notPhoneOwned|paused|handoffPending|duplicate|disabled`). A sikeres `handoffRequest sent` nem írja felül a korábbi elutasítás okát az óra hibaüzenetében.
 - Teszt: `WearStuckMirror510Test`. CI és készülékteszt függ.
+
+## Tükör-kidobás szűkítése (1.6.7 marad)
+
+Eszközpróba (1.6.7 + #516): az új telefonos edzés nem települ, az óra `workoutMissing` + `snapshotRefused closed mirrorSuperseded …`. Valószínű ok (kódból levezetve, készüléknapló nélkül nem bizonyított): a #516 a kisebb revíziójú új edzést (N) telepítette és a régi tükröt lezárta, majd a régi, nagyobb revíziójú állapot újra megérkezett, és a 2809-es `mirrorSuperseded` csak az ID-eltérést és a nagyobb revíziót nézte, ezért N-t dobta el és zárta le.
+
+- A tükör nem dobható ki, ha a bejövő ID már lezárt (a saját inaktív jelölése előtt vizsgálva), vagy a bejövő bizonyíthatóan régebbi: aktívnál a `started` korábbi a tükörénél; inaktívnál (nincs `started`) a telefonos `syncedAt` korábbi a tükör `started`-jénél. Hiányzó vagy nem `Z` végű időpont semmit nem bizonyít: a 2809-es szabály változatlan.
+- Bizonyíthatóan korábban indult, más azonosítójú aktív állapot a tükröt nem írja felül: `snapshotRefused olderWorkout`.
+- Inaktív, más azonosítójú állapot továbbra is a saját ID-jét zárja le (`inactiveSnapshot`); a tükröt csak a 2809-es esetben (nem lezárt ID, nagyobb revízió, nem bizonyíthatóan régebbi) dobja ki – ez a fantom edzés elleni védelem, megmarad.
+- Okkód: #516-os út `mirrorStartedLater`, régi út `mirrorSuperseded`; a `mirrorReplaced startedLater|superseded` napló a sikeres tombstone után.
+- Óraüzenet: sikeres pillanatkép-telepítés után az elavult `snapshotRefused …` helyén `snapshotOk` áll; a kérés-hibák (`Request …`) maradnak.
+- Teszt: `WearStuckMirror510Test` (régi tükör visszajátszása, régebbi/lezárt/inaktív állapot, pozitív 2809 eset, hiányzó/offsetes `started`, `snapshotOk`). CI és készülékteszt függ.
