@@ -12,8 +12,11 @@ internal object WearDiagnostics510 {
 
     fun log(event: String, vararg reasons: String) {
         val line = (listOf(event) + reasons).joinToString(" ")
-        if (event.startsWith("handoff")) lastHandoff = line.removePrefix("handoff").trim()
-        else if (event == "snapshotRefused") lastHandoff = line
+        // A successful request is no failure reason: it never hides an earlier snapshot refusal.
+        if (event.startsWith("handoff")) {
+            if (!(reasons.firstOrNull() == "sent" && lastHandoff.startsWith("snapshotRefused")))
+                lastHandoff = line.removePrefix("handoff").trim()
+        } else if (event == "snapshotRefused") lastHandoff = line
         runCatching { android.util.Log.i(TAG, line) }
     }
 }

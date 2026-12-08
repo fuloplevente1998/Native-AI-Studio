@@ -25,6 +25,33 @@ internal object WearPhoneClosure2809 {
             current.revision > 0L && incoming.optLong("revision", 0L) > current.revision &&
             !WearOwnership193.pending(current) && current.controlIntent367 == null && current.resumeIntent193 == null
 
+    /**
+     * #510: a phone-owned mirror left behind (for example after a pause, app close and discard) is
+     * replaced by an explicit, active, phone-owned new workout that provably started later, even
+     * when the phone's revision is not higher (a reset phone counter or a mirror revision raised by
+     * the watch's own merges). The newer-signal is the workout's `started` instant: the phone writes
+     * it once at start (phone `NativeWorkoutSession`) and never rewrites it; `syncedAt`
+     * (phone clock, written on every phone save) must not precede it. No epoch/transfer, intent,
+     * pending handoff or watch automation on either side; the caller checks the durable outbox and
+     * the tombstone of the new ID.
+     */
+    fun mirrorStartedBefore510(current: WearWorkout, incoming: JSONObject): Boolean {
+        val incomingId = incoming.optString("workoutId")
+        if (current.workoutId.isBlank() || incomingId.isBlank() || incomingId == current.workoutId) return false
+        if (current.timerOwner != "phone" || current.automation?.owner == "watch" || current.revision <= 0L ||
+            WearOwnership193.pending(current) || current.controlIntent367 != null || current.resumeIntent193 != null) return false
+        if (!incoming.has("active") || !incoming.optBoolean("active", false) || incoming.optString("timerOwner") != "phone" ||
+            incoming.optJSONObject("automation")?.optString("owner") == "watch" || incoming.optLong("ownerEpoch193") != 0L ||
+            incoming.has("handoff193") || incoming.has("resumeIntent193") || incoming.has("controlIntent367")) return false
+        val oldStart = instant510(current.started) ?: return false
+        val newStart = instant510(incoming.optString("started")) ?: return false
+        val syncedAt = incoming.optLong("syncedAt")
+        return newStart > oldStart && syncedAt >= newStart
+    }
+
+    private fun instant510(value: String): Long? =
+        runCatching { java.time.Instant.parse(value).toEpochMilli() }.getOrNull()
+
     /** The explicit, confirmed phone discard of exactly this workout (the phone tombstoned it). */
     fun phoneDiscard(current: WearWorkout?, terminal: JSONObject): Boolean =
         current != null && WorkoutOwnership193.phoneDiscardTargets(terminal, current.workoutId)

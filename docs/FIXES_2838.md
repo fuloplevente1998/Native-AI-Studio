@@ -34,3 +34,11 @@ Az 1.6.5 eszközpróbán a telefonról indított edzésnél az óra üzenete a k
 Az 1.6.6 eszközpróbán a telefonról indított edzésnél az óra `workoutMissing / snapshotRefused closed`, a telefon `(óra kérése: answered)` üzenetet mutatott: a telefon válaszolt, az óra a friss edzés azonosítóját már lezártnak tekintette (tombstone). Az 1.6.7 minden lezárás-jelölésnél eltárolja az okát (`inactiveSnapshot`, `mirrorSuperseded`, `phoneClosureAccepted`, `phoneDiscard`, `cleared`) és idejét, és az óra üzenete kiírja (`closed <ok> <mp>s <noCurrent|sameAsCurrent|otherCurrent>`). Javítás még nincs: a fantom edzések elleni tombstone-szabályt nem lazítjuk az ok ismerete nélkül.
 
 Megállapodás: verziót csak a felhasználó jelzésére emelünk (Play előtt); eszközpróbához a következő körökben a verzió marad 1.6.7.
+
+## Beragadás javítás (1.6.7 marad)
+
+Gyanú (nem bizonyított): az óra egy régi, félbemaradt telefon-tulajdonú tükröt tart, és a telefon új edzését nem telepíti, mert annak revíziója nem nagyobb (pl. nullázódott telefonos számláló vagy az óra összefésülésével megemelt tükör-revízió), így a `mirrorSuperseded` nem lép életbe.
+
+- Öngyógyítás: telefon-tulajdonú tükör (nincs órás automatika, függő átadás, controlIntent/resumeIntent, kimenő parancs) helyére települ a telefon explicit aktív, telefon-tulajdonú, epoch nélküli új edzése más azonosítóval, ha bizonyíthatóan később indult: `started` újabb a tükörénél, és a telefonos `syncedAt` nem korábbi az új `started`-nél. A régi ID tombstone-t kap (`mirrorSuperseded`), napló `mirrorReplaced startedLater`. Lezárt új ID, inaktív pillanatkép, órás/függő/intent/outbox állapot esetén nincs csere.
+- Naplózás: a néma elutasítások okkódot kapnak (`snapshotRefused invalidJson|inactiveFenced|closureNotAccepted|unparsable|localDraftWins|mirrorTombstoneFailed|mirrorDropFailed`), a háttérbeli méréskérés kilépései (`request noSource|expired|closed|noSnapshot|noOrigin|originMismatch …|notPhoneOwned|paused|handoffPending|duplicate|disabled`). A sikeres `handoffRequest sent` nem írja felül a korábbi elutasítás okát az óra hibaüzenetében.
+- Teszt: `WearStuckMirror510Test`. CI és készülékteszt függ.

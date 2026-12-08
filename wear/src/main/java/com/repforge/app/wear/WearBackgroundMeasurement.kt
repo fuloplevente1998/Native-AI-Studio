@@ -12,10 +12,19 @@ internal object WearBackgroundMeasurement {
     private var origin: Origin?=null
     private var lastAttempt: Pending?=null
     private var lastRecoverableRetryAt=0L
+    private var lastWait: Pair<Pending,String>?=null
+
+    /** #510: reason code of a silent exit, once per pending request and reason (drain runs per snapshot). */
+    private fun skip(entry: Pending?,reason: String) {
+        if(entry!=null && lastWait?.first===entry && lastWait?.second==reason)return
+        lastWait=entry?.let { it to reason }
+        WearDiagnostics510.log("request",reason)
+    }
 
     fun receive(context: Context,source: String,request: WearMeasurementRequest351) {
-        if(source.isBlank() || !request.fresh(System.currentTimeMillis()) ||
-            WearClosureStore.isClosed(context,request.workoutId))return
+        if(source.isBlank()) { skip(null,"noSource");return }
+        if(!request.fresh(System.currentTimeMillis())) { skip(null,"expired");return }
+        if(WearClosureStore.isClosed(context,request.workoutId)) { skip(null,"closed");return }
         pending=Pending(source,request)
         drain(context)
     }
@@ -43,15 +52,28 @@ internal object WearBackgroundMeasurement {
         val entry=pending ?: return
         val request=entry.request
         val now=System.currentTimeMillis()
-        if(!request.fresh(now) || WearClosureStore.isClosed(context,request.workoutId)) { pending=null;return }
-        val workout=WorkoutSnapshotStore.load(context) ?: return
+        if(!request.fresh(now) || WearClosureStore.isClosed(context,request.workoutId)) {
+            skip(entry,if(request.fresh(now))"closed" else "expired");pending=null;return
+        }
+        val workout=WorkoutSnapshotStore.load(context) ?: run { skip(entry,"noSnapshot");return }
         val id=workout.workoutId
-        val sender=origin ?: return
+        val sender=origin ?: run { skip(entry,"noOrigin");return }
         if(sender.source!=entry.source || sender.id!=id || sender.epoch!=workout.ownerEpoch193 ||
             sender.revision<request.revision ||
-            !request.matches(id,workout.revision,workout.ownerEpoch193,now))return
+            !request.matches(id,workout.revision,workout.ownerEpoch193,now)) {
+            skip(entry,"originMismatch "+when {
+                sender.source!=entry.source -> "otherSender"
+                sender.id!=id -> "otherWorkout"
+                sender.epoch!=workout.ownerEpoch193 -> "epoch"
+                sender.revision<request.revision -> "olderSnapshot"
+                else -> "requestMismatch"
+            })
+            return
+        }
         pending=null
-        if(workout.timerOwner!="phone" || workout.workoutPaused || WearOwnership193.pending(workout))return
+        if(workout.timerOwner!="phone" || workout.workoutPaused || WearOwnership193.pending(workout)) {
+            skip(entry,if(workout.timerOwner!="phone")"notPhoneOwned" else if(workout.workoutPaused)"paused" else "handoffPending");return
+        }
         when(wearActiveRecordingAction(WearHealthStore.active(context),WearHealthService.liveRecording,id)) {
             WearActiveRecordingAction.SKIP -> { WearDiagnostics510.log("request","otherRecording");return }
             WearActiveRecordingAction.REFRESH -> { WearHealthService.refreshConfirmation(context);return }
@@ -73,10 +95,11 @@ internal object WearBackgroundMeasurement {
         }
         val previous=lastAttempt
         if(previous?.source==entry.source && previous.request.workoutId==id &&
-            previous.request.epoch==request.epoch && previous.request.fresh(now))return
+            previous.request.epoch==request.epoch && previous.request.fresh(now)) { skip(entry,"duplicate");return }
         lastAttempt=entry
         fun foreground() { WearDiagnostics510.log("request","foregroundRequired");WearLiveHealth.publish(context,id,"foregroundRequired","Az órás méréshez nyisd meg a TrainPilotot.") }
         if(!WearHealthStore.enabled(context)) {
+            skip(entry,"disabled")
             WearLiveHealth.publish(context,id,"disabled","Órás mérés kikapcsolva.")
             return
         }
