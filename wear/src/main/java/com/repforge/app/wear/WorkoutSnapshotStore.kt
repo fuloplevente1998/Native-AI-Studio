@@ -180,7 +180,11 @@ object WorkoutSnapshotStore {
         }
         // #510: an active other workout that provably started before this one is a replay (for example
         // after a reset phone counter), not the phone's current state: it never overwrites the newer one.
+        // Only for a plain phone-owned mirror: a watch-owned or unfinished state (its `started` may come from
+        // the watch clock) is never judged by clock comparison.
         if (current != null && root.optBoolean("active", true) && root.optString("workoutId") != current.workoutId &&
+            current.timerOwner == "phone" && current.automation?.owner != "watch" &&
+            !WearOwnership193.pending(current) && current.controlIntent367 == null && current.resumeIntent193 == null &&
             WearPhoneClosure2809.incomingProvablyOlder510(current, root)) { WearDiagnostics510.log("snapshotRefused","olderWorkout");return current }
         val revision = root.optLong("revision", 0L)
         if (revision < (current?.revision ?: 0L)) { WearDiagnostics510.log("snapshotRefused","olderRevision");return current }

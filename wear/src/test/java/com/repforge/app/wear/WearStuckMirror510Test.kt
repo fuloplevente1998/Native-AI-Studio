@@ -242,4 +242,10 @@ class WearStuckMirror510Test {
         WorkoutSnapshotStore.save(context, newPhoneWorkout(revision = 13))
         assertEquals("Request noPeer", WearDiagnostics510.lastHandoff)
     }
+
+    @Test fun watchOwnedMirrorIsNeverJudgedByClockComparisonOfAnotherWorkout() {
+        WorkoutSnapshotStore.saveWorkout(context, workout("watch-started", 9, started = newStart, owner = "watch"))
+        WorkoutSnapshotStore.save(context, active("phone-other", 40, oldStart))
+        assertTrue(ShadowLog.getLogsForTag("TrainPilot510").none { it.msg.contains("olderWorkout") })
+    }
 }
