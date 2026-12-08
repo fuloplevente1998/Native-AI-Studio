@@ -114,6 +114,8 @@ internal fun WorkoutPager(
     onRestAdjust367: ((WearRestTarget367, Int) -> Unit)? = null,
     onPauseWorkout367: ((WearPauseTarget367) -> Unit)? = null,
     onPhoneControl: (() -> Unit)? = null,
+    handoverEnabled: Boolean = false,
+    onHandover: ((WearHandoverAction) -> Unit)? = null,
 ) {
     val pager = rememberPagerState(initialPage = initialPage, pageCount = { 3 })
     LaunchedEffect(Unit) { onReturnPageConsumed() }
@@ -259,6 +261,7 @@ internal fun WorkoutPager(
             }
         }
         if (controls && pager.currentPage == 0) {
+            val handover = wearHandoverAction(workout)
             WearWorkoutControlOverlay(
                 workout = workout,
                 timerPause = timerPause,
@@ -270,6 +273,9 @@ internal fun WorkoutPager(
                 onDiscard = { controls = false; onDiscard() },
                 onMore = { controls = false; scope.launch { pager.scrollToPage(1) } },
                 onDismiss = { controls = false },
+                handover = handover,
+                handoverEnabled = handoverEnabled,
+                onHandover = onHandover?.let { handle -> { handle(handover) } },
             )
         }
     }

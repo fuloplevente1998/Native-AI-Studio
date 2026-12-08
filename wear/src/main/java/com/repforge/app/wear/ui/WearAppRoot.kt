@@ -114,6 +114,21 @@ internal fun TrainPilotWearApp(
         val active=workout.value ?: return
         if(WearTouchLock189.set(context,active,true)) { returnWorkoutPage=0;route="workout";touchLocked=true }
     }
+    // watch-handover-buttons: a gombok csak a meglévő belépési pontokat hívják (WearOwnership193.request
+    // az onRequestOwnership193-on át, ill. a telefonos megnyitás); a visszajelzés a tartós állapotot követi.
+    val handoverAction = wearHandoverAction(workout.value)
+    val handoverEnabled = wearHandoverEnabled(handoverAction, phoneConnected?.value, onRequestOwnership193 != null)
+    val onHandover: (WearHandoverAction) -> Unit = { action ->
+        wearHandoverDispatch(action, onRequestOwnership193, onOpenPhone)?.let { route = it }
+    }
+    var handoverSeen by remember { mutableStateOf<WearHandoverAction?>(null) }
+    LaunchedEffect(route, handoverAction) {
+        if (route == WEAR_HANDOVER_ROUTE) {
+            val exit = wearHandoverExitRoute(handoverSeen, handoverAction)
+            handoverSeen = if (exit == null) handoverAction else null
+            if (exit != null) route = exit
+        } else handoverSeen = null
+    }
     BackHandler(enabled=touchLocked) { /* System Home/Power remain available; Back cannot open a hidden app action. */ }
     fun openMeasurement(item: MiniJournalWorkout, origin: String) {
         miniJournalId = item.workoutId
@@ -231,6 +246,8 @@ internal fun TrainPilotWearApp(
                     route == "save-sync" -> SaveSyncScreen(saveSync?.value,
                         onRetry = { saveSync?.value?.let { onRetrySync?.invoke(it.workoutId) } },
                         onBack = { route=syncBackRoute })
+                    route == WEAR_HANDOVER_ROUTE && active != null ->
+                        WearHandoverPendingScreen(handoverAction, onBack = { route = "home" })
                     route == "ownership193" && active?.ownershipProtocol193==1 ->
                         OwnershipScreen193(active,phoneConnected?.value,onRequestOwnership193,onRetryOwnership193,
                             onResumeWorkout,onOpenPhone,onBack={route="menu"},onGps={route="gpsRoute193"})
@@ -405,6 +422,8 @@ internal fun TrainPilotWearApp(
                             onRestAdjust367 = onRestAdjust367,
                             onPauseWorkout367 = onPauseWorkout367,
                             onPhoneControl = onOpenPhone,
+                            handoverEnabled = handoverEnabled,
+                            onHandover = onHandover,
                         )
                     else ->
                         WearHomeDashboard(
@@ -435,6 +454,9 @@ internal fun TrainPilotWearApp(
                             onOpenPhone = onOpenPhone,
                             dailyHealth = daily.data,
                             dailyPulse = daily.pulse,
+                            handover = handoverAction,
+                            handoverEnabled = handoverEnabled,
+                            onHandover = { onHandover(handoverAction) },
                         )
                 }
             }
