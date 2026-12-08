@@ -13,6 +13,7 @@ internal object WearDiagnostics510 {
     fun log(event: String, vararg reasons: String) {
         val line = (listOf(event) + reasons).joinToString(" ")
         if (event.startsWith("handoff")) lastHandoff = line.removePrefix("handoff").trim()
+        else if (event == "snapshotRefused") lastHandoff = line
         runCatching { android.util.Log.i(TAG, line) }
     }
 }

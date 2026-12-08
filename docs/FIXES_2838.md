@@ -24,3 +24,7 @@ Az 1.6.4 eszközpróbán az átadás továbbra sem működött: az órán „Az 
 - Telefon: `(óra kérése: <ok>)` vagy `(az órától nem érkezett kérés)`; okok: `watchSyncDisabled`, `phoneRevisionOlder`, `expiredOrClockBehind`, `clockAhead`, `otherWorkout`, `workoutNotActive`, `closing`, `answered`.
 - Óra: `(kód: <ok>)`; okok: `noPeer`, `multiplePeers`, `otherNode`, `expired`, `storeRefused`, `sent`, `nincs kérés`.
 - Gyanú (nem bizonyított): óra–telefon órakülönbség >15 s a kérés időbélyegén.
+
+## 1.6.6 (2841) · olvasható átadási kód az órán
+
+Az 1.6.5 eszközpróbán a telefonról indított edzésnél az óra üzenete a kerek kijelzőn levágódott, a kód nem látszott. Az óráról indított, telefonra átvett és visszaadott edzés működik. Az óra üzenete most rövid: `Az edzés nem érkezett meg` + új sorban `<ok> / <utolsó átadási vagy elutasítási ok>`. Az első rész megmondja, hogy az óra tárolt edzése más azonosítójú (`workoutMissing`) vagy azonos azonosítójú, de régebbi revíziójú (`olderRevision`); a második a pillanatkép elutasításának oka (`snapshotRefused …`) vagy az átadási kérés kimenete (`handoff…`).
