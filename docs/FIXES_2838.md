@@ -28,3 +28,9 @@ Az 1.6.4 eszközpróbán az átadás továbbra sem működött: az órán „Az 
 ## 1.6.6 (2841) · olvasható átadási kód az órán
 
 Az 1.6.5 eszközpróbán a telefonról indított edzésnél az óra üzenete a kerek kijelzőn levágódott, a kód nem látszott. Az óráról indított, telefonra átvett és visszaadott edzés működik. Az óra üzenete most rövid: `Az edzés nem érkezett meg` + új sorban `<ok> / <utolsó átadási vagy elutasítási ok>`. Az első rész megmondja, hogy az óra tárolt edzése más azonosítójú (`workoutMissing`) vagy azonos azonosítójú, de régebbi revíziójú (`olderRevision`); a második a pillanatkép elutasításának oka (`snapshotRefused …`) vagy az átadási kérés kimenete (`handoff…`).
+
+## 1.6.7 (2842) · a lezárt jelölés eredete
+
+Az 1.6.6 eszközpróbán a telefonról indított edzésnél az óra `workoutMissing / snapshotRefused closed`, a telefon `(óra kérése: answered)` üzenetet mutatott: a telefon válaszolt, az óra a friss edzés azonosítóját már lezártnak tekintette (tombstone). Az 1.6.7 minden lezárás-jelölésnél eltárolja az okát (`inactiveSnapshot`, `mirrorSuperseded`, `phoneClosureAccepted`, `phoneDiscard`, `cleared`) és idejét, és az óra üzenete kiírja (`closed <ok> <mp>s <noCurrent|sameAsCurrent|otherCurrent>`). Javítás még nincs: a fantom edzések elleni tombstone-szabályt nem lazítjuk az ok ismerete nélkül.
+
+Megállapodás: verziót csak a felhasználó jelzésére emelünk (Play előtt); eszközpróbához a következő körökben a verzió marad 1.6.7.
