@@ -16,3 +16,11 @@ Forrás: [#510](https://github.com/fuloplevente1998/Native-AI-Studio/issues/510)
 - Kezdőlap: [WearHomeDashboard.kt](../wear/src/main/java/com/repforge/app/wear/WearHomeDashboard.kt) · [WearHomeDashboardState.kt](../wear/src/main/java/com/repforge/app/wear/WearHomeDashboardState.kt) · teszt `WearHomeDashboardStateTest`.
 - Edzés közbeni lapozás: [WearWorkoutControlOverlay.kt](../wear/src/main/java/com/repforge/app/wear/ui/WearWorkoutControlOverlay.kt) · [WearWorkoutScreens.kt](../wear/src/main/java/com/repforge/app/wear/ui/WearWorkoutScreens.kt) · teszt `WearWorkoutGestureTest`.
 - Méréskérés és visszaigazolás: [VmWatchMeasurement.kt](../app/src/main/java/com/example/ui/viewmodel/VmWatchMeasurement.kt) · [PhoneMeasurementReconnect351.kt](../app/src/main/java/com/repforge/app/PhoneMeasurementReconnect351.kt) · [WearHealthService.kt](../wear/src/main/java/com/repforge/app/wear/WearHealthService.kt) · [WearMeasurementRequest351.kt](../shared/src/main/java/com/repforge/shared/WearMeasurementRequest351.kt).
+
+## 1.6.5 (2840) · átadás-nyomkövetés
+
+Az 1.6.4 eszközpróbán az átadás továbbra sem működött: az órán „Az edzés még nem érkezett meg”, a telefonon „Az edzés átadása nem kapott visszaigazolást”, elutasítási ok nélkül. A hibaüzenetek mostantól okkódot is mutatnak, hogy a következő próbából kiderüljön, hol akad el.
+
+- Telefon: `(óra kérése: <ok>)` vagy `(az órától nem érkezett kérés)`; okok: `watchSyncDisabled`, `phoneRevisionOlder`, `expiredOrClockBehind`, `clockAhead`, `otherWorkout`, `workoutNotActive`, `closing`, `answered`.
+- Óra: `(kód: <ok>)`; okok: `noPeer`, `multiplePeers`, `otherNode`, `expired`, `storeRefused`, `sent`, `nincs kérés`.
+- Gyanú (nem bizonyított): óra–telefon órakülönbség >15 s a kérés időbélyegén.
