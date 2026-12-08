@@ -121,8 +121,17 @@ object WorkoutSnapshotStore {
         private set
 
     @Synchronized
-    fun save(context: Context, raw: String?): WearWorkout? =
-        saveEvaluated(context, raw).also { if (!raw.isNullOrBlank()) phoneStateApplied = true }
+    fun save(context: Context, raw: String?): WearWorkout? {
+        val refusals = WearDiagnostics510.refusals
+        return saveEvaluated(context, raw).also { saved ->
+            if (raw.isNullOrBlank()) return@also
+            phoneStateApplied = true
+            // #510: an installed active snapshot (no refusal on the way) clears an earlier refusal reason.
+            val incoming = runCatching { JSONObject(raw) }.getOrNull() ?: return@also
+            if (saved != null && WearDiagnostics510.refusals == refusals && incoming.optBoolean("active", true) &&
+                saved.workoutId == incoming.optString("workoutId")) WearDiagnostics510.snapshotInstalled()
+        }
+    }
 
     private fun saveEvaluated(context: Context, raw: String?): WearWorkout? {
         val current = load(context)
@@ -133,20 +142,25 @@ object WorkoutSnapshotStore {
         // 2809: a phone closure of a workout this watch does not hold is remembered, so a later
         // replay of an older active snapshot of it can never install it again.
         val closedId = root.optString("workoutId")
+        // #510: judged before this snapshot's own inactive tombstone below (that one is not a replay).
+        val incomingClosed510 = current != null && closedId.isNotBlank() && WearClosureStore.isClosed(context, closedId)
         if (!root.optBoolean("active", true) && closedId.isNotBlank() && closedId != current?.workoutId)
             runCatching { WearClosureStore.rememberClosed193(context, closedId, "inactiveSnapshot") }
         // 2809: a phone-owned mirror the phone has already moved past is tombstoned and dropped,
         // then the incoming state is judged against an empty watch (it never stays stuck).
         // #510: also a left-behind phone mirror the phone provably replaced with a later-started
         // workout, when the new workout will actually install (not closed, parsable, no outbox).
-        val startedLater510 = current != null && !WearPhoneClosure2809.mirrorSuperseded(current, root) &&
+        // #510: an already closed (tombstoned) incoming ID or a provably older state never drops the mirror.
+        val superseded = current != null && !incomingClosed510 && WearPhoneClosure2809.mirrorSuperseded(current, root)
+        val startedLater510 = current != null && !superseded && !incomingClosed510 &&
             WearPhoneClosure2809.mirrorStartedBefore510(current, root) && !pendingCommands510(context, current.workoutId) &&
-            !WearClosureStore.isClosed(context, root.optString("workoutId")) && parse(raw) != null
-        if (current != null && (startedLater510 || WearPhoneClosure2809.mirrorSuperseded(current, root))) {
-            if (startedLater510) WearDiagnostics510.log("mirrorReplaced", "startedLater")
-            if (runCatching { WearClosureStore.rememberClosed193(context, current.workoutId, "mirrorSuperseded") }.isFailure) {
+            parse(raw) != null
+        if (current != null && (startedLater510 || superseded)) {
+            val why = if (startedLater510) "mirrorStartedLater" else "mirrorSuperseded"
+            if (runCatching { WearClosureStore.rememberClosed193(context, current.workoutId, why) }.isFailure) {
                 WearDiagnostics510.log("snapshotRefused","mirrorTombstoneFailed");return current
             }
+            WearDiagnostics510.log("mirrorReplaced", if (startedLater510) "startedLater" else "superseded")
             if (!context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(SNAPSHOT).commit()) {
                 WearDiagnostics510.log("snapshotRefused","mirrorDropFailed");return current
             }
@@ -164,6 +178,14 @@ object WorkoutSnapshotStore {
             WearDiagnostics510.log("snapshotRefused","staleOwnership",if(current.workoutId==root.optString("workoutId"))"sameWorkout" else "otherWorkout",current.timerOwner)
             return current
         }
+        // #510: an active other workout that provably started before this one is a replay (for example
+        // after a reset phone counter), not the phone's current state: it never overwrites the newer one.
+        // Only for a plain phone-owned mirror: a watch-owned or unfinished state (its `started` may come from
+        // the watch clock) is never judged by clock comparison.
+        if (current != null && root.optBoolean("active", true) && root.optString("workoutId") != current.workoutId &&
+            current.timerOwner == "phone" && current.automation?.owner != "watch" &&
+            !WearOwnership193.pending(current) && current.controlIntent367 == null && current.resumeIntent193 == null &&
+            WearPhoneClosure2809.incomingProvablyOlder510(current, root)) { WearDiagnostics510.log("snapshotRefused","olderWorkout");return current }
         val revision = root.optLong("revision", 0L)
         if (revision < (current?.revision ?: 0L)) { WearDiagnostics510.log("snapshotRefused","olderRevision");return current }
         if (!root.optBoolean("active", true)) {
