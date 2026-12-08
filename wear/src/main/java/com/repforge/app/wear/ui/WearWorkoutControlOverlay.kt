@@ -98,6 +98,9 @@ internal fun WearWorkoutControlOverlay(
     onDiscard: () -> Unit,
     onMore: () -> Unit,
     onDismiss: () -> Unit,
+    handover: WearHandoverAction = WearHandoverAction.NONE,
+    handoverEnabled: Boolean = false,
+    onHandover: (() -> Unit)? = null,
 ) {
     val theme = LocalWearHomeTheme.current
     val dismiss by rememberUpdatedState(onDismiss)
@@ -107,7 +110,7 @@ internal fun WearWorkoutControlOverlay(
         if (!pressed) { delay(3000L); dismiss() }
     }
     val blocked = WearUndo188.blocked(workout) || WearOwnership193.pending(workout)
-    Box(
+    BoxWithConstraints(
         Modifier.fillMaxSize().background(theme.backgroundColor.copy(alpha = .96f))
             .pointerInput(Unit) {
                 awaitPointerEventScope {
@@ -121,6 +124,7 @@ internal fun WearWorkoutControlOverlay(
             .clickable(onClick = onDismiss).testTag("wear-workout-controls-overlay"),
         contentAlignment = Alignment.Center,
     ) {
+        val rowWidth = minOf(maxWidth, maxHeight) * .78f
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -150,7 +154,22 @@ internal fun WearWorkoutControlOverlay(
                 RoundControl("›", enabled = !blocked && workout.currentExercise < workout.exercises.lastIndex,
                     caption = wearText("Következő"), description = wearText("Következő gyakorlat"), onClick = onNext)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            // watch-handover-buttons (jóváhagyott mockup C): egy sorban két fél szélességű gomb – átadás/átvétel
+            // a meglévő ownership belépési ponttal és „Vége” a meglévő befejezési előnézettel (onFinish, változatlan
+            // feltétellel). Az elvetés és az edzésmenü az 1. oldalon (lapozással) és a Menüben marad.
+            // Régi (nem #193) edzésnél nincs átadási gomb: a korábbi Befejezés/Elvetés/Menü sor változatlan.
+            if (handover != WearHandoverAction.NONE && onHandover != null) Row(
+                Modifier.width(rowWidth).padding(top = 6.dp).testTag("wear-overlay-handover-row"),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                WearHandoverPill(
+                    WearOwnershipText193.text(wearHandoverLabelKey(handover, overlay = true)),
+                    WearOwnershipText193.text(wearHandoverDescriptionKey(handover)),
+                    WearHandoverTone.SECONDARY, Modifier.weight(1f), enabled = handoverEnabled,
+                    onClick = { onHandover(); onDismiss() })
+                WearHandoverPill(WearOwnershipText193.text("end"), WearOwnershipText193.text("finishDescription"),
+                    WearHandoverTone.DANGER, Modifier.weight(1f), enabled = workout.completedSets > 0 && !blocked,
+                    onClick = onFinish)
+            } else Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 RoundControl("■", Gold, enabled = workout.completedSets > 0 && !blocked, caption = wearText("Befejezés"),
                     description = wearText("Edzés befejezése"), onClick = onFinish)
                 RoundControl("×", Danger, enabled = !blocked, caption = wearText("Elvetés"),
