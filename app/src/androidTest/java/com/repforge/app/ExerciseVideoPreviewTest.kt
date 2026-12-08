@@ -100,67 +100,23 @@ class ExerciseVideoPreviewTest {
         }
     }
 
-    @Test fun youtubeOpensInTheSameDialogAndRemainsReachableFromANarrowRow() {
+    @Test fun playerOffersOnlyTheBundledVideoAndOneExternalYouTubeButton() {
         val exercise = ExerciseItem(id = "arnold-press", nameHu = "Arnold-nyomás")
         val palette = TrainPilotPalettes.allPalettes.single { it.id == 9 }
-        var narrow by mutableStateOf(false)
         compose.setContent {
             TrainPilotTheme(palette) {
-                var youtubeFirst by remember { mutableStateOf<Boolean?>(null) }
-                CompositionLocalProvider(
-                    LocalTrainPilotStrings provides TrainPilotStrings.forLanguage(AppLanguage.HU),
-                    LocalOpenExerciseVideo provides { _, _ -> youtubeFirst = false },
-                    LocalExerciseYouTubeAction provides { _, id ->
-                        if (id == exercise.id) ({ youtubeFirst = true }) else null
-                    },
-                ) {
-                    Box(Modifier.width(if (narrow) 160.dp else 320.dp)) {
-                        SmallExerciseVideoButton(exercise.nameHu, exerciseId = exercise.id)
-                    }
-                    youtubeFirst?.let {
-                        ExerciseVideoModal(exercise.nameHu, exercise.id, listOf(exercise), youtube = it) {
-                            youtubeFirst = null
-                        }
-                    }
+                var open by remember { mutableStateOf(true) }
+                CompositionLocalProvider(LocalTrainPilotStrings provides TrainPilotStrings.forLanguage(AppLanguage.HU)) {
+                    if (open) ExerciseVideoModal(exercise.nameHu, exercise.id, listOf(exercise)) { open = false }
                 }
             }
         }
-        val youtubeButton = compose.onNodeWithTag("exercise_youtube_btn_${exercise.nameHu.hashCode()}")
-        val offline = compose.onNodeWithTag("exercise_video_rounded")
-        val embed = compose.onNodeWithTag("exercise_video_youtube_embedded")
-        val close = compose.onNodeWithTag("exercise_video_close")
-        youtubeButton.performClick()
-        embed.assertIsDisplayed()
-        offline.assertDoesNotExist()
-        val settings = InstrumentationRegistry.getInstrumentation().targetContext.contentResolver
-        if (Settings.Global.getInt(settings, Settings.Global.AIRPLANE_MODE_ON, 0) == 1) {
-            compose.waitUntil(22_000) {
-                compose.onAllNodesWithTag("exercise_video_youtube_error").fetchSemanticsNodes().isNotEmpty()
-            }
-            compose.onNodeWithTag("exercise_video_youtube_retry").assertIsEnabled()
-            compose.onNodeWithTag("exercise_video_youtube_external").assertIsEnabled()
-            compose.onNodeWithTag("exercise_video_youtube_browser").performScrollTo().performClick()
-            compose.onNodeWithTag("exercise_video_youtube_browser_page").assertIsDisplayed()
-            embed.assertDoesNotExist()
-            compose.waitUntil(22_000) {
-                compose.onAllNodesWithTag("exercise_video_youtube_error").fetchSemanticsNodes().isNotEmpty()
-            }
-            compose.onNodeWithTag("exercise_video_youtube_browser").assertDoesNotExist()
-            compose.onNodeWithTag("exercise_video_source_youtube").assertIsNotEnabled()
-        }
-        compose.onNodeWithTag("exercise_video_source_offline").performClick()
-        offline.assertIsDisplayed()
-        embed.assertDoesNotExist()
-        close.performClick()
-
-        compose.runOnIdle { narrow = true }
-        youtubeButton.assertDoesNotExist()
-        compose.onNodeWithTag("exercise_video_btn_${exercise.nameHu.hashCode()}").performClick()
-        offline.assertIsDisplayed()
-        compose.onNodeWithTag("exercise_video_source_youtube").performClick()
-        embed.assertIsDisplayed()
-        close.performClick()
-        embed.assertDoesNotExist()
+        compose.onNodeWithTag("exercise_video_rounded").assertIsDisplayed()
+        compose.onNodeWithTag("exercise_video_open_youtube").assertIsDisplayed().assertIsEnabled()
+        compose.onNodeWithTag("exercise_video_source_youtube").assertDoesNotExist()
+        compose.onNodeWithTag("exercise_video_youtube_embedded").assertDoesNotExist()
+        compose.onNodeWithTag("exercise_video_close").performClick()
+        compose.onNodeWithTag("exercise_video_dialog").assertDoesNotExist()
     }
 
     private fun capture(name: String) {

@@ -40,7 +40,6 @@ internal fun ExerciseVideoModal(
     title: String,
     exerciseId: String?,
     exercises: List<ExerciseItem>,
-    youtube: Boolean = false,
     onDismiss: () -> Unit,
 ) {
     val language = LocalTrainPilotStrings.current.language
@@ -51,7 +50,7 @@ internal fun ExerciseVideoModal(
     }
     val youtubeLink = remember(exercise, exerciseId) { resolveExerciseYouTubeLink(exercise, exerciseId) }
     if (media != null) {
-        OfflineExerciseVideoDialog(displayTitle, media, youtubeLink, youtube, onDismiss)
+        OfflineExerciseVideoDialog(displayTitle, media, youtubeLink, onDismiss)
     } else {
         ExerciseYouTubeVideoModalDialog(
             exerciseTitle = displayTitle,

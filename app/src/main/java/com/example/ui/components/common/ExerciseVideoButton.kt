@@ -130,8 +130,8 @@ private fun ExerciseVideoPill(
     ) {
         Surface(
             shape = RoundedCornerShape(8.dp),
-            color = Color(0xFFE53935).copy(alpha = if (pressed) 0.24f else 0.16f),
-            modifier = Modifier.clip(RoundedCornerShape(8.dp)).then(if (palette.isLiquidGlass) Modifier.trainPilotPressIndication(RoundedCornerShape(8.dp), interaction) else Modifier.indication(interaction, ripple())).border(1.dp, Color(0xFFE53935).copy(alpha = 0.55f), RoundedCornerShape(8.dp))
+            color = if (youtube) Color.Transparent else Color(0xFFE53935).copy(alpha = if (pressed) 0.85f else 1f),
+            modifier = Modifier.clip(RoundedCornerShape(8.dp)).then(if (palette.isLiquidGlass) Modifier.trainPilotPressIndication(RoundedCornerShape(8.dp), interaction) else Modifier.indication(interaction, ripple())).border(1.dp, Color(0xFFE53935).copy(alpha = if (youtube) 0.45f else 0f), RoundedCornerShape(8.dp))
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = if (compactIconOnly) 8.dp else 10.dp, vertical = 6.dp),
@@ -142,7 +142,7 @@ private fun ExerciseVideoPill(
                     modifier = Modifier
                         .size(14.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFFE53935)),
+                        .background(if (youtube) Color(0xFFE53935) else Color.White),
                     contentAlignment = Alignment.Center
                 ) {
                     Canvas(modifier = Modifier.size(7.dp)) {
@@ -152,7 +152,7 @@ private fun ExerciseVideoPill(
                             lineTo(size.width * 0.22f, size.height * 0.85f)
                             close()
                         }
-                        drawPath(path = path, color = Color.White)
+                        drawPath(path = path, color = if (youtube) Color.White else Color(0xFFE53935))
                     }
                 }
                 if (!compactIconOnly) {
@@ -160,9 +160,9 @@ private fun ExerciseVideoPill(
                         text = label,
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            fontSize = 10.sp
+                            fontSize = if (youtube) 9.sp else 11.sp
                         ),
-                        color = palette.textPrimary
+                        color = if (youtube) palette.textPrimary.copy(alpha = .75f) else Color.White
                     )
                 }
             }

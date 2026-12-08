@@ -425,7 +425,6 @@ data class TrainPilotUiState(
     val savedRecordsError: Boolean = false,
     val videoModalExerciseTitle: String? = null,
     val videoModalExerciseId: String? = null,
-    val videoModalYouTube: Boolean = false,
     val realMuscleLoads: List<com.example.ui.components.MuscleLoadItem> = emptyList(),
     val muscleLoadPeriodDays: Int = 90,
     val logWorkoutMuscleLoads: List<com.example.ui.components.MuscleLoadItem> = emptyList(),
