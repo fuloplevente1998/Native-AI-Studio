@@ -75,14 +75,15 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         val current=workout.value
         if(activityResumed && remoteMeasurementRequested) {
             val pending=remoteMeasurementStart ?: return@Runnable
-            WearDiagnostics510.log("remoteStartTimeout",when {
+            val why = when {
                 !pending.matches(current?.workoutId, current?.revision ?: 0L) -> if(current?.workoutId==pending.workoutId)"olderRevision" else "workoutMissing"
                 remoteOwnershipRequested -> "ownershipUnconfirmed"
-                else -> "recordingUnconfirmed" })
+                else -> "recordingUnconfirmed" }
+            WearDiagnostics510.log("remoteStartTimeout",why)
+            // Rövid, kerek kijelzőn is olvasható üzenet: elöl az ok kódja (azonosító- vagy revízióeltérés), majd az utolsó átadási/elutasítási ok.
+            val code = "$why / ${WearDiagnostics510.lastHandoff.ifBlank { "nincs kérés" }}"
             val message = when {
-                !pending.matches(current?.workoutId, current?.revision ?: 0L) ->
-                    "Az edzés még nem érkezett meg. Ellenőrizd a telefon és az óra kapcsolatát." +
-                        " (kód: ${WearDiagnostics510.lastHandoff.ifBlank { "nincs kérés" }})"
+                !pending.matches(current?.workoutId, current?.revision ?: 0L) -> "Az edzés nem érkezett meg\n$code"
                 remoteOwnershipRequested -> "Az edzés átadása még nincs visszaigazolva. Ellenőrizd a telefon állapotát."
                 else -> "A mérés indulása még nem igazolt. Nyisd meg az Órás mérések oldalt."
             }
