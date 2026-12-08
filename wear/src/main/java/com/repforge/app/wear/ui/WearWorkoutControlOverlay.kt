@@ -19,6 +19,9 @@ import androidx.compose.ui.unit.dp
 internal fun wearWorkoutGesturePage(page: Int, dx: Float, threshold: Float): Int? = when {
     page == 0 && dx >= threshold -> 1
     page == 1 && dx <= -threshold -> 0
+    // #367 (2026-12-08): a mérések/napló oldal (2) is lapozható; ugyanaz a konvenció: jobbra = előre, balra = vissza.
+    page == 1 && dx >= threshold -> 2
+    page == 2 && dx <= -threshold -> 1
     else -> null
 }
 
@@ -36,7 +39,7 @@ internal fun wearWorkoutGesture(
 ): Modifier {
     val tap = rememberUpdatedState(onTap)
     val navigate = rememberUpdatedState(onPage)
-    if (!enabled || page !in 0..1) return Modifier
+    if (!enabled || page !in 0..2) return Modifier
     return Modifier.pointerInput(page) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = true)

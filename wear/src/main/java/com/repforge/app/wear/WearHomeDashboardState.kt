@@ -29,6 +29,8 @@ internal data class WearHomeDashboardState(
     val active: Boolean,
 ) {
     val showSidePhoneAction: Boolean get() = !active && action != HomeAction.PHONE
+    /** A felső „● Telefon” sor csak akkor gomb, ha nincs sem elsődleges, sem oldalsó Telefon gomb (futó edzés). */
+    val topPhoneLineIsButton: Boolean get() = action != HomeAction.PHONE && !showSidePhoneAction
 }
 
 internal fun wearHomeDashboardState(
