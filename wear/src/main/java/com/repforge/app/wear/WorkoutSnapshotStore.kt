@@ -127,7 +127,7 @@ object WorkoutSnapshotStore {
     private fun saveEvaluated(context: Context, raw: String?): WearWorkout? {
         val current = load(context)
         if (raw.isNullOrBlank()) return current
-        val root = try { JSONObject(raw) } catch (_: Exception) { return current }
+        val root = try { JSONObject(raw) } catch (_: Exception) { WearDiagnostics510.log("snapshotRefused","invalidJson");return current }
         // 2809: the explicit phone discard of this exact workout wins over owner/epoch fences.
         if (WearPhoneClosure2809.phoneDiscard(current, root)) return applyPhoneDiscard2809(context, current!!)
         // 2809: a phone closure of a workout this watch does not hold is remembered, so a later
@@ -137,16 +137,28 @@ object WorkoutSnapshotStore {
             runCatching { WearClosureStore.rememberClosed193(context, closedId, "inactiveSnapshot") }
         // 2809: a phone-owned mirror the phone has already moved past is tombstoned and dropped,
         // then the incoming state is judged against an empty watch (it never stays stuck).
-        if (current != null && WearPhoneClosure2809.mirrorSuperseded(current, root)) {
-            if (runCatching { WearClosureStore.rememberClosed193(context, current.workoutId, "mirrorSuperseded") }.isFailure) return current
-            if (!context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(SNAPSHOT).commit()) return current
+        // #510: also a left-behind phone mirror the phone provably replaced with a later-started
+        // workout, when the new workout will actually install (not closed, parsable, no outbox).
+        val startedLater510 = current != null && !WearPhoneClosure2809.mirrorSuperseded(current, root) &&
+            WearPhoneClosure2809.mirrorStartedBefore510(current, root) && !pendingCommands510(context, current.workoutId) &&
+            !WearClosureStore.isClosed(context, root.optString("workoutId")) && parse(raw) != null
+        if (current != null && (startedLater510 || WearPhoneClosure2809.mirrorSuperseded(current, root))) {
+            if (startedLater510) WearDiagnostics510.log("mirrorReplaced", "startedLater")
+            if (runCatching { WearClosureStore.rememberClosed193(context, current.workoutId, "mirrorSuperseded") }.isFailure) {
+                WearDiagnostics510.log("snapshotRefused","mirrorTombstoneFailed");return current
+            }
+            if (!context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(SNAPSHOT).commit()) {
+                WearDiagnostics510.log("snapshotRefused","mirrorDropFailed");return current
+            }
             runCatching { WearStopwatchStore.clear(context) }
             return saveEvaluated(context, raw)
         }
         if(current==null&&root.optLong("ownerEpoch193")>0) { WearDiagnostics510.log("snapshotRefused","noLocalEpoch");return null } // Recovery must use this watch's durable consent journal.
         if(current!=null&&root.optLong("ownerEpoch193")>current.ownerEpoch193) { WearDiagnostics510.log("snapshotRefused","epochAhead");return current } // Only the acknowledged transfer installs a new epoch.
         if(current!=null&&current.ownerEpoch193>0&&!root.optBoolean("active",true)&&
-            (root.optString("workoutId")!=current.workoutId||root.optLong("ownerEpoch193")<current.ownerEpoch193))return current
+            (root.optString("workoutId")!=current.workoutId||root.optLong("ownerEpoch193")<current.ownerEpoch193)) {
+            WearDiagnostics510.log("snapshotRefused","inactiveFenced",if(root.optString("workoutId")!=current.workoutId)"otherWorkout" else "olderEpoch");return current
+        }
         val fenced193=current?.let { it.ownershipProtocol193==1||it.ownerEpoch193>0||it.handoff193!=null }==true||root.optInt("ownershipProtocol193")==1
         if(current!=null&&fenced193&&root.optBoolean("active",true)&&com.repforge.shared.WorkoutOwnership193.stale(encode(current),root)) {
             WearDiagnostics510.log("snapshotRefused","staleOwnership",if(current.workoutId==root.optString("workoutId"))"sameWorkout" else "otherWorkout",current.timerOwner)
@@ -155,7 +167,10 @@ object WorkoutSnapshotStore {
         val revision = root.optLong("revision", 0L)
         if (revision < (current?.revision ?: 0L)) { WearDiagnostics510.log("snapshotRefused","olderRevision");return current }
         if (!root.optBoolean("active", true)) {
-            if (current == null || !acceptsPhoneWorkoutClosure(current, root)) return current
+            if (current == null) return null
+            if (!acceptsPhoneWorkoutClosure(current, root)) {
+                WearDiagnostics510.log("snapshotRefused","closureNotAccepted",if(root.optString("workoutId")==current.workoutId)"sameWorkout" else "otherWorkout");return current
+            }
             WearClosureStore.rememberClosed193(context, current.workoutId, "phoneClosureAccepted")
             clear(context)
             return null
@@ -164,10 +179,10 @@ object WorkoutSnapshotStore {
         // replace it with a phone mirror before its durable outbox entry exists.
         if (current?.controlIntent367 != null && root.optString("workoutId") == current.workoutId &&
             root.optLong("ownerEpoch193") == current.ownerEpoch193) { WearDiagnostics510.log("snapshotRefused","controlIntent");return current }
-        var parsed = mergeWorkoutPause(current,parse(raw)?.copy(controlIntent367 = null) ?: return current,android.os.SystemClock.elapsedRealtime(),System.currentTimeMillis())
+        var parsed = mergeWorkoutPause(current,parse(raw)?.copy(controlIntent367 = null) ?: run { WearDiagnostics510.log("snapshotRefused","unparsable");return current },android.os.SystemClock.elapsedRealtime(),System.currentTimeMillis())
         if(current?.workoutId==parsed.workoutId)parsed=parsed.copy(lastRecord188=parsed.lastRecord188 ?: current.lastRecord188,undo188=current.undo188)
         if (WearClosureStore.isClosed(context, parsed.workoutId)) { WearDiagnostics510.log("snapshotRefused","closed",WearClosureStore.closedWhy(context, parsed.workoutId),if(current==null)"noCurrent" else if(current.workoutId==parsed.workoutId)"sameAsCurrent" else "otherCurrent");return current }
-        if (current?.revision == 0L && current.localSequence > 0L && parsed.workoutId != current.workoutId) return current
+        if (current?.revision == 0L && current.localSequence > 0L && parsed.workoutId != current.workoutId) { WearDiagnostics510.log("snapshotRefused","localDraftWins");return current }
         if (current?.workoutId == parsed.workoutId && parsed.localSequence < current.localSequence) {
             // Receipt of a newer phone revision confirms the same workout's handoff,
             // even while local edits wait for acknowledgement. Keep those edits; do
@@ -182,6 +197,12 @@ object WorkoutSnapshotStore {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(SNAPSHOT, encode(parsed).toString()).commit()
         return load(context)
     }
+
+    /** #510: any durable, not yet acknowledged watch command of this workout (unreadable = pending). */
+    private fun pendingCommands510(context: Context, workoutId: String): Boolean = try {
+        val rows = JSONArray(context.getSharedPreferences("trainpilot_wear_outbox", Context.MODE_PRIVATE).getString("pending", "[]"))
+        (0 until rows.length()).any { rows.optJSONObject(it)?.optString("workoutId") == workoutId }
+    } catch (_: Exception) { true }
 
     /**
      * 2809: the phone has already tombstoned this workout. Tombstone it here first, queue the
