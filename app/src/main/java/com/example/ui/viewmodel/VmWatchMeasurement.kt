@@ -96,7 +96,8 @@ internal suspend fun TrainPilotViewModel.launchPendingWatchMeasurement(activity:
         for (attempt in 0 until 20) {
             if (!eligible()) return
             val state = reply(node)
-            if (state in setOf("active", "paused", "disabled", "permissionRequired", "error", "ended")) {
+            // #510: a still-fresh "paused" receipt from before the resume is not a resumed recorder.
+            if (PhoneMeasurementReconnect351.confirmsRunningRequest(state)) {
                 status(null); return
             }
             if (state == "foregroundRequired") break
@@ -113,7 +114,7 @@ internal suspend fun TrainPilotViewModel.launchPendingWatchMeasurement(activity:
         }
         repeat(60) {
             if (!eligible()) return
-            if (reply(node) in setOf("active", "paused", "disabled", "permissionRequired", "error", "ended")) {
+            if (PhoneMeasurementReconnect351.confirmsRunningRequest(reply(node))) {
                 status(null); return
             }
             delay(250)

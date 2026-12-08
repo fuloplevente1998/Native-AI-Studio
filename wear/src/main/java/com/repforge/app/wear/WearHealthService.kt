@@ -23,7 +23,8 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         override fun onReceive(context: Context?, intent: Intent?) {
             when(intent?.action) {
                 SYNC_PAUSE -> syncWorkoutPause()
-                REFRESH_CONFIRMATION -> checkSensorHealth(force=true)
+                // #510: a repeated phone request also re-applies a missed resume before confirming.
+                REFRESH_CONFIRMATION -> { syncWorkoutPause();checkSensorHealth(force=true) }
                 STOP -> end()
             }
         }
@@ -38,6 +39,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
     private var pauseRetries=0
     private fun pauseFailed(error: Exception) {
         pauseInFlight=false
+        WearDiagnostics510.log("pauseSyncFailed",error.javaClass.simpleName)
         val message=error.cause?.message ?: error.message.orEmpty()
         if(WearHealthFutures.isRecoverableHealthError(message)&&pauseRetries<3) {
             pauseRetries++
@@ -130,6 +132,8 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         val closePrevious=oldId.isNotBlank() && oldId!=id
         val recoveringExisting=oldId.isNotBlank()
         summary=WearHealthStore.begin(this,if(closePrevious)oldId else id)
+        liveRecording=summary!!.optString("workoutId")
+        WearDiagnostics510.log("serviceStart",if(backgroundStart)"background" else "visible",if(recoveringExisting)"recovering" else "new")
         if(summary!!.optString("state") in listOf("ended","error")) { stopSelf();return START_NOT_STICKY }
         appliedPause=summary!!.optBoolean("workoutPauseApplied201",summary!!.optString("state")=="paused")
         val session=WearRecordingLifecycle(summary!!).also { lifecycle=it }
@@ -337,13 +341,16 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         } catch(error: Exception) { fail("A mérés lezárása nem sikerült: ${error.message}") }
     }
     override fun onDestroy() {
-        destroyed=true;afterRegistration=null;try { unregisterReceiver(stopReceiver) }catch(_:Exception){};watchdog?.let { handler.removeCallbacks(it) }
+        destroyed=true;afterRegistration=null;liveRecording=""
+        try { unregisterReceiver(stopReceiver) }catch(_:Exception){};watchdog?.let { handler.removeCallbacks(it) }
         sensorWatchdog?.let { handler.removeCallbacks(it) };sensorWatchdog=null
         handler.removeCallbacks(reconnectRunnable)
         if(registered)try { client.clearUpdateCallbackAsync(this) }catch(_:Exception){}
         super.onDestroy()
     }
     companion object {
+        /** #510: the recording this process actually runs; empty after process death, unlike the stored flag. */
+        @Volatile internal var liveRecording: String = ""
         const val SYNC_PAUSE="com.repforge.app.wear.SYNC_WORKOUT_PAUSE"
         fun syncPause(context: Context) {
             val workout=WorkoutSnapshotStore.load(context) ?: return

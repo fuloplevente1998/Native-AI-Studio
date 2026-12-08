@@ -1,0 +1,81 @@
+package com.example
+
+import com.repforge.app.PhoneMeasurementReconnect351
+import com.repforge.app.PhoneMeasurementReconnect351.Indicator
+import com.repforge.app.WatchHandover510
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** #510: the phone's watch-recording indicator and start ACK follow real data and the resumed frame. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk=[34])
+class WatchMeasurementResume510Test {
+    private fun receipt(state: String, lastSampleAt: Long? = null, updatedAt: Long = 100_000L) =
+        JSONObject().put("workoutId","w").put("sourceNode351","watch").put("ownerEpoch351",3)
+            .put("updatedAt",updatedAt).put("state",state)
+            .put("summary",JSONObject().put("source","wear_health_services").apply {
+                lastSampleAt?.let { put("lastSampleAt",it).put("heartRate",120.0) }
+            })
+
+    @Test fun activeRecorderWithoutMeasuredValuesIsNotShownAsActive() {
+        // Issue 4: Health Services "active" while no sample arrives must not read as a data stream.
+        assertEquals(Indicator.AWAITING_DATA, PhoneMeasurementReconnect351.indicator(receipt("active"), false, 0L, 100_000L))
+        assertEquals(Indicator.AWAITING_DATA, PhoneMeasurementReconnect351.indicator(
+            receipt("active", lastSampleAt = 100_000L - PhoneMeasurementReconnect351.LIVE_DATA_MS - 1), false, 0L, 100_000L))
+        assertEquals(Indicator.ACTIVE_DATA, PhoneMeasurementReconnect351.indicator(
+            receipt("active", lastSampleAt = 95_000L), false, 0L, 100_000L))
+        // A missing value is not zero and a receipt without a summary is no evidence.
+        assertFalse(PhoneMeasurementReconnect351.liveData(JSONObject().put("state","active").put("updatedAt",100_000L)))
+        assertFalse(PhoneMeasurementReconnect351.liveData(null))
+    }
+
+    @Test fun pausedReceiptAfterPhoneResumeBecomesVisibleFailure() {
+        // Issue 3: the phone resumed at 100 s; the watch still reports its pre-resume "paused" state.
+        val paused = receipt("paused", lastSampleAt = 90_000L)
+        assertEquals(Indicator.PAUSED, PhoneMeasurementReconnect351.indicator(paused, true, 100_000L, 101_000L))
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 100_000L, 105_000L))
+        assertEquals(Indicator.NOT_RESUMED, PhoneMeasurementReconnect351.indicator(paused, false, 100_000L,
+            100_000L + PhoneMeasurementReconnect351.RESUME_GRACE_MS + 1))
+        assertEquals(Indicator.OTHER, PhoneMeasurementReconnect351.indicator(receipt("foregroundRequired"), false, 100_000L, 101_000L))
+    }
+
+    @Test fun missingOrFutureResumeTimeIsNeverReportedAsFailedResume() {
+        val paused = receipt("paused", lastSampleAt = 90_000L)
+        // pauseRevision 0 (not set) or a watch clock ahead of the phone must not show a false failure.
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 0L, 200_000L))
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 300_000L, 100_000L))
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 100_000L, 95_000L))
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 100_000L,
+            100_000L + PhoneMeasurementReconnect351.RESUME_GRACE_MS))
+    }
+
+    @Test fun onlyKnownLocalRefusalTextsReachTheUser() {
+        assertTrue(WatchHandover510.known("Állítsd le a sorozat stopperét az átadás előtt."))
+        assertFalse(WatchHandover510.known(""))
+        assertFalse(WatchHandover510.known("staleWorkoutPause"))
+        assertFalse(WatchHandover510.known("No value for id"))
+        assertFalse(WatchHandover510.known("java.io.IOException: disk failure"))
+        assertFalse(WatchHandover510.known("x ".repeat(150)))
+    }
+
+    @Test fun startRequestForRunningWorkoutIsNotAcknowledgedByPausedOrPendingState() {
+        // A fresh-but-old "paused" receipt previously ended the request loop as if recording resumed.
+        assertFalse(PhoneMeasurementReconnect351.confirmsRunningRequest("paused"))
+        assertFalse(PhoneMeasurementReconnect351.confirmsRunningRequest("starting"))
+        assertFalse(PhoneMeasurementReconnect351.confirmsRunningRequest("foregroundRequired"))
+        assertFalse(PhoneMeasurementReconnect351.confirmsRunningRequest(null))
+        for (state in listOf("active","disabled","permissionRequired","error","ended"))
+            assertTrue(state, PhoneMeasurementReconnect351.confirmsRunningRequest(state))
+    }
+
+    @Test fun handoverTimeoutExplainsOnlyItsOwnAttemptsRefusal() {
+        val refusal = WatchHandover510.Refusal("Pause the set stopwatch before transfer", 50_000L)
+        assertEquals(refusal.message, WatchHandover510.refusalSince(refusal, 40_000L, 60_000L))
+        assertNull(WatchHandover510.refusalSince(refusal, 51_000L, 60_000L))
+        assertNull(WatchHandover510.refusalSince(null, 0L, 60_000L))
+    }
+}

@@ -55,6 +55,11 @@ class WearHomeDashboardStateTest {
         assertFalse(waiting.showSidePhoneAction)
         assertEquals(HomeAction.START, state(source = home).action)
         assertTrue(state(source = home).showSidePhoneAction)
+        // 2026-12-08: ha az oldalsó Telefon gomb látszik, a felső sor nem lehet második gomb.
+        assertFalse(state(source = home).topPhoneLineIsButton)
+        assertFalse(missing.topPhoneLineIsButton)
+        // Futó edzésnél nincs oldalsó Telefon gomb: a felső sor marad az egyetlen belépő.
+        assertTrue(state(workout).topPhoneLineIsButton)
     }
 
     @Test

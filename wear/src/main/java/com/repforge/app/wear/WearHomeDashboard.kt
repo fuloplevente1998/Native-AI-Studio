@@ -150,10 +150,12 @@ internal fun WearHomeDashboard(
                 .width(diameter * .72f).height(bodyHeight).testTag("wear-fixed-body"),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val hasPrimaryPhoneAction = model.action == HomeAction.PHONE
-            HomeFitText("$connection $phoneCaption${if (hasPrimaryPhoneAction) "" else " ↗"}",
+            // #367 (2026-12-08): ha a bal oldali fő gombsorban már van Telefon gomb, a felső sor csak kapcsolatállapot,
+            // nem második gomb. Futó edzésnél (nincs oldalsó Telefon gomb) a felső sor marad az egyetlen belépő.
+            val topPhoneLineIsButton = model.topPhoneLineIsButton
+            HomeFitText("$connection $phoneCaption${if (topPhoneLineIsButton) " ↗" else ""}",
                 Modifier.fillMaxWidth().height(lineHeight)
-                    .then(if (hasPrimaryPhoneAction) Modifier else Modifier
+                    .then(if (!topPhoneLineIsButton) Modifier else Modifier
                         .clickable(role = Role.Button, onClick = onOpenPhone)
                         .semantics { contentDescription = WearMenu216.text("phone") })
                     .testTag("wear-home-phone-line"),

@@ -19,6 +19,9 @@ import androidx.compose.ui.unit.dp
 internal fun wearWorkoutGesturePage(page: Int, dx: Float, threshold: Float): Int? = when {
     page == 0 && dx >= threshold -> 1
     page == 1 && dx <= -threshold -> 0
+    // #367 (2026-12-08): a mérések/napló oldal (2) is lapozható; ugyanaz a konvenció: jobbra = előre, balra = vissza.
+    page == 1 && dx >= threshold -> 2
+    page == 2 && dx <= -threshold -> 1
     else -> null
 }
 
@@ -36,7 +39,7 @@ internal fun wearWorkoutGesture(
 ): Modifier {
     val tap = rememberUpdatedState(onTap)
     val navigate = rememberUpdatedState(onPage)
-    if (!enabled || page !in 0..1) return Modifier
+    if (!enabled || page !in 0..2) return Modifier
     return Modifier.pointerInput(page) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = true)
@@ -46,6 +49,7 @@ internal fun wearWorkoutGesture(
             var dx = 0f
             var dy = 0f
             var swiping = false
+            var decided = 0
             val tracker = VelocityTracker()
             tracker.addPosition(down.uptimeMillis, down.position)
             do {
@@ -62,11 +66,13 @@ internal fun wearWorkoutGesture(
                         !wearSwipeMayStart(down.position.x, widthPx, dx, WEAR_SWIPE_BACK_EDGE_DP * pixels, WEAR_SWIPE_RIM_DP * pixels))
                         return@awaitEachGesture
                     swiping = true
+                    decided = if (dx > 0f) 1 else -1 // a szélvédő erre az irányra döntött; visszahúzás nem fordíthatja át
                 }
                 if (swiping) change.consume()
                 if (!change.pressed) {
                     if (swiping) {
-                        if (wearSwipeCommits(dx / pixels, dy / pixels, tracker.calculateVelocity().x / pixels))
+                        if ((dx > 0f) == (decided > 0) && dx != 0f &&
+                            wearSwipeCommits(dx / pixels, dy / pixels, tracker.calculateVelocity().x / pixels))
                             wearWorkoutGesturePage(page, dx, WEAR_SWIPE_FLING_MIN_DP * pixels)?.let { navigate.value(it) }
                     } else if (page == 0 && kotlin.math.abs(dx) <= slop && kotlin.math.abs(dy) <= slop &&
                         change.uptimeMillis - down.uptimeMillis <= WEAR_TAP_MAX_MS) {

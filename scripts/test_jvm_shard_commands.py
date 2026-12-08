@@ -46,7 +46,7 @@ class SharedShardCommandsTest(unittest.TestCase):
     def test_phone_targeted_filters_retained(self):
         args = self.invoke("phone-a", targeted=True)
         self.assertEqual(args[0], ":app:testDebugUnitTest")
-        self.assertEqual(args[1::2], ["--tests"] * 10)
+        self.assertEqual(args[1::2], ["--tests"] * 13)
         self.assertEqual(args[2::2], [
             "com.example.ActiveWorkoutDockNavigationRegressionTest",
             "com.example.StudioProgress*",
@@ -58,6 +58,9 @@ class SharedShardCommandsTest(unittest.TestCase):
             "com.example.PhoneReturnInstallationRegressionTest",
             "com.example.HealthProviderSelectionRegressionTest",
             "com.example.HealthSyncAdmissionRegressionTest",
+            "com.example.WatchMeasurement*",
+            "com.example.WatchPhantomWorkout2809RegressionTest",
+            "com.example.SourceSizeGuardTest",
         ])
 
     def test_closure_filters_retained(self):

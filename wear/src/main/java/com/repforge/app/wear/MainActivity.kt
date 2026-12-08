@@ -75,6 +75,10 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         val current=workout.value
         if(activityResumed && remoteMeasurementRequested) {
             val pending=remoteMeasurementStart ?: return@Runnable
+            WearDiagnostics510.log("remoteStartTimeout",when {
+                !pending.matches(current?.workoutId, current?.revision ?: 0L) -> if(current?.workoutId==pending.workoutId)"olderRevision" else "workoutMissing"
+                remoteOwnershipRequested -> "ownershipUnconfirmed"
+                else -> "recordingUnconfirmed" })
             val message = when {
                 !pending.matches(current?.workoutId, current?.revision ?: 0L) ->
                     "Az edzés még nem érkezett meg. Ellenőrizd a telefon és az óra kapcsolatát."
