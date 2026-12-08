@@ -68,6 +68,9 @@ internal fun WearHomeDashboard(
     onOpenPhone: () -> Unit,
     dailyHealth: WearDailyHealth = WearDailyHealth(),
     dailyPulse: WearDailyPulse? = null,
+    handover: WearHandoverAction = WearHandoverAction.NONE,
+    handoverEnabled: Boolean = false,
+    onHandover: () -> Unit = {},
 ) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(active?.workoutId) {
@@ -145,9 +148,13 @@ internal fun WearHomeDashboard(
                     arcs.stepsStart + arcs.sweep - sweep, sweep, false, topLeft, arcSize, style = stroke)
             }
         }
+        // watch-handover-buttons: futó #193 edzésnél a gombsor helyén az átvétel/átadás gomb áll; a folytatás
+        // a Menü „Edzés folytatása” sorára marad (a számlap érintése nem folytat: véletlen érintés ellen), a törlés a Menüben.
+        val handoverRow = model.active && handover != WearHandoverAction.NONE
         Column(
             Modifier.align(Alignment.TopCenter).offset(y = bodyTop)
-                .width(diameter * .72f).height(bodyHeight).testTag("wear-fixed-body"),
+                .width(diameter * .72f).height(bodyHeight)
+                .testTag("wear-fixed-body"),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // #367 (2026-12-08): ha a bal oldali fő gombsorban már van Telefon gomb, a felső sor csak kapcsolatállapot,
@@ -179,7 +186,19 @@ internal fun WearHomeDashboard(
                     weight = FontWeight.SemiBold)
             }
         }
-        Row(
+        if (handoverRow) Row(
+            Modifier.align(Alignment.TopCenter).offset(y = actionsTop).width(actionsWidth)
+                .height(primarySize).testTag("wear-handover-actions"),
+            horizontalArrangement = Arrangement.spacedBy(gap + 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            WearHandoverPill(
+                WearOwnershipText193.text(wearHandoverLabelKey(handover)),
+                WearOwnershipText193.text(wearHandoverDescriptionKey(handover)),
+                WearHandoverTone.ACCENT, Modifier.weight(1f), enabled = handoverEnabled, onClick = onHandover,
+            )
+            HomeQuickButton(R.drawable.ic_tp_settings, "", WearMenu216.text("settings"), theme, false, onSettings, size = 40.dp)
+        } else Row(
             Modifier.align(Alignment.TopCenter).offset(y = actionsTop).width(actionsWidth)
                 .height(primarySize).testTag("wear-fixed-actions"),
             horizontalArrangement = Arrangement.spacedBy(gap),
@@ -262,7 +281,8 @@ private fun HomeQuickButton(
                 if (danger) Color(0xFFEFBCC3) else theme.textColor
             ),
         )
-        HomeFitText(caption, Modifier.width(size - 4.dp).height(13.dp), if (primary) 10f else 8.5f, theme.textColor, weight = FontWeight.SemiBold)
+        if (caption.isNotEmpty())
+            HomeFitText(caption, Modifier.width(size - 4.dp).height(13.dp), if (primary) 10f else 8.5f, theme.textColor, weight = FontWeight.SemiBold)
     }
 }
 
