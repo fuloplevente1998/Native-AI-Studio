@@ -134,11 +134,11 @@ object WorkoutSnapshotStore {
         // replay of an older active snapshot of it can never install it again.
         val closedId = root.optString("workoutId")
         if (!root.optBoolean("active", true) && closedId.isNotBlank() && closedId != current?.workoutId)
-            runCatching { WearClosureStore.rememberClosed193(context, closedId) }
+            runCatching { WearClosureStore.rememberClosed193(context, closedId, "inactiveSnapshot") }
         // 2809: a phone-owned mirror the phone has already moved past is tombstoned and dropped,
         // then the incoming state is judged against an empty watch (it never stays stuck).
         if (current != null && WearPhoneClosure2809.mirrorSuperseded(current, root)) {
-            if (runCatching { WearClosureStore.rememberClosed193(context, current.workoutId) }.isFailure) return current
+            if (runCatching { WearClosureStore.rememberClosed193(context, current.workoutId, "mirrorSuperseded") }.isFailure) return current
             if (!context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(SNAPSHOT).commit()) return current
             runCatching { WearStopwatchStore.clear(context) }
             return saveEvaluated(context, raw)
@@ -156,7 +156,7 @@ object WorkoutSnapshotStore {
         if (revision < (current?.revision ?: 0L)) { WearDiagnostics510.log("snapshotRefused","olderRevision");return current }
         if (!root.optBoolean("active", true)) {
             if (current == null || !acceptsPhoneWorkoutClosure(current, root)) return current
-            WearClosureStore.rememberClosed193(context, current.workoutId)
+            WearClosureStore.rememberClosed193(context, current.workoutId, "phoneClosureAccepted")
             clear(context)
             return null
         }
@@ -166,7 +166,7 @@ object WorkoutSnapshotStore {
             root.optLong("ownerEpoch193") == current.ownerEpoch193) { WearDiagnostics510.log("snapshotRefused","controlIntent");return current }
         var parsed = mergeWorkoutPause(current,parse(raw)?.copy(controlIntent367 = null) ?: return current,android.os.SystemClock.elapsedRealtime(),System.currentTimeMillis())
         if(current?.workoutId==parsed.workoutId)parsed=parsed.copy(lastRecord188=parsed.lastRecord188 ?: current.lastRecord188,undo188=current.undo188)
-        if (WearClosureStore.isClosed(context, parsed.workoutId)) { WearDiagnostics510.log("snapshotRefused","closed");return current }
+        if (WearClosureStore.isClosed(context, parsed.workoutId)) { WearDiagnostics510.log("snapshotRefused","closed",WearClosureStore.closedWhy(context, parsed.workoutId),if(current==null)"noCurrent" else if(current.workoutId==parsed.workoutId)"sameAsCurrent" else "otherCurrent");return current }
         if (current?.revision == 0L && current.localSequence > 0L && parsed.workoutId != current.workoutId) return current
         if (current?.workoutId == parsed.workoutId && parsed.localSequence < current.localSequence) {
             // Receipt of a newer phone revision confirms the same workout's handoff,
@@ -189,7 +189,7 @@ object WorkoutSnapshotStore {
      * stop through the callers' existing "no snapshot" checks.
      */
     private fun applyPhoneDiscard2809(context: Context, current: WearWorkout): WearWorkout? {
-        if (runCatching { WearClosureStore.rememberClosed193(context, current.workoutId) }.isFailure) return current
+        if (runCatching { WearClosureStore.rememberClosed193(context, current.workoutId, "phoneDiscard") }.isFailure) return current
         if (current.ownershipProtocol193 == 1) runCatching { WearGps193.discard(context, current) }
         runCatching { WearCommandOutbox.enqueue(context, WearPhoneClosure2809.acknowledgement(current,
             java.util.UUID.randomUUID().toString(), System.currentTimeMillis())) }
@@ -201,7 +201,7 @@ object WorkoutSnapshotStore {
     @Synchronized
     fun clear(context: Context) {
         load(context)?.takeIf { it.ownershipProtocol193==1||it.ownerEpoch193>0||it.handoff193!=null }?.let {
-            WearClosureStore.rememberClosed193(context,it.workoutId)
+            WearClosureStore.rememberClosed193(context,it.workoutId,"cleared")
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(SNAPSHOT).apply()
     }

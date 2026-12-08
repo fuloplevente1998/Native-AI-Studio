@@ -86,12 +86,24 @@ object WearClosureStore {
         val closed = JSONArray(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("closed", "[]"))
         return (0 until closed.length()).any { closed.optString(it) == workoutId }
     }
-    @Synchronized fun rememberClosed193(context: Context,workoutId: String) {
+    /** [reason] csak diagnosztika (#510): honnan jött a lezárás jelölése; kód, azonosító nélkül. */
+    @Synchronized fun rememberClosed193(context: Context,workoutId: String,reason: String="unknown") {
         val prefs=context.getSharedPreferences(PREFS,Context.MODE_PRIVATE)
         val closed=JSONArray(prefs.getString("closed","[]"))
         if((0 until closed.length()).none { closed.optString(it)==workoutId })closed.put(workoutId)
         while(closed.length()>128)closed.remove(0)
-        if(!prefs.edit().putString("closed",closed.toString()).commit())error("Workout closure could not be saved")
+        val why=JSONObject(prefs.getString("closedWhy","{}"))
+        why.put(workoutId,"$reason@${System.currentTimeMillis()}")
+        while(why.length()>64)why.keys().next().let { why.remove(it) }
+        if(!prefs.edit().putString("closed",closed.toString()).putString("closedWhy",why.toString()).commit())error("Workout closure could not be saved")
+    }
+
+    /** #510: "<ok> <másodperc>s" a lezárás jelöléséről (üres, ha nem ismert). */
+    @Synchronized fun closedWhy(context: Context,workoutId: String): String {
+        val raw=runCatching { JSONObject(context.getSharedPreferences(PREFS,Context.MODE_PRIVATE).getString("closedWhy","{}")).optString(workoutId) }.getOrDefault("")
+        if(raw.isBlank())return "unknownOrigin"
+        val at=raw.substringAfterLast('@').toLongOrNull() ?: return raw.substringBefore('@')
+        return raw.substringBefore('@')+" "+((System.currentTimeMillis()-at)/1000L)+"s"
     }
 
     @Synchronized
