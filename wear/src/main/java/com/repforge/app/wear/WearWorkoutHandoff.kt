@@ -17,16 +17,18 @@ internal object WearWorkoutHandoff {
 
     fun request(context: Context, start: WearMeasurementStart, stillRequested: () -> Boolean) {
         Wearable.getNodeClient(context).connectedNodes.addOnSuccessListener { nodes ->
-            val phone = nodes.singleOrNull() ?: return@addOnSuccessListener
-            if (!stillRequested()) return@addOnSuccessListener
+            val phone = nodes.singleOrNull()
+            if (phone == null) { WearDiagnostics510.log("handoffRequest", if (nodes.isEmpty()) "noPeer" else "multiplePeers"); return@addOnSuccessListener }
+            if (!stillRequested()) { WearDiagnostics510.log("handoffRequest", "notStillRequested"); return@addOnSuccessListener }
             val now = System.currentTimeMillis()
             val saved = context.getSharedPreferences(PREFS, 0).edit()
                 .putString("workoutId", start.workoutId).putLong("minimumRevision", start.minimumRevision)
                 .putString("phoneNode", phone.id).putLong("expiresAt", now + 15_000L).commit()
-            if (!saved) return@addOnSuccessListener
+            if (!saved) { WearDiagnostics510.log("handoffRequest", "prefsCommitFailed"); return@addOnSuccessListener }
             val payload = JSONObject().put("workoutId", start.workoutId).put("minimumRevision", start.minimumRevision)
                 .put("sentAt", now).toString().toByteArray(Charsets.UTF_8)
             Wearable.getMessageClient(context).sendMessage(phone.id, REQUEST, payload)
+            WearDiagnostics510.log("handoffRequest", "sent")
         }
     }
 
@@ -39,9 +41,19 @@ internal object WearWorkoutHandoff {
         val start = WearMeasurementStart.parse(prefs.getString("workoutId", null),
             prefs.getLong("minimumRevision", 0).toString()) ?: return false
         val data = try { JSONObject(raw) } catch (_: Exception) { return false }
-        if (!wearHandoffReplyMatches(start, prefs.getLong("expiresAt", 0), System.currentTimeMillis(), data,
-                prefs.getString("phoneNode", "").orEmpty(), source)) return false
+        val expiresAt = prefs.getLong("expiresAt", 0)
+        val phoneNode = prefs.getString("phoneNode", "").orEmpty()
+        if (!wearHandoffReplyMatches(start, expiresAt, System.currentTimeMillis(), data, phoneNode, source)) {
+            WearDiagnostics510.log("handoffReply", "ignored", when {
+                phoneNode.isBlank() || phoneNode != source -> "otherNode"
+                expiresAt < System.currentTimeMillis() -> "expired"
+                !data.optBoolean("active") -> "inactive"
+                else -> "revisionOrIdMismatch"
+            })
+            return false
+        }
         val workout = WorkoutSnapshotStore.save(context, raw)
+        if (!start.matches(workout?.workoutId, workout?.revision ?: 0L)) WearDiagnostics510.log("handoffReply", "storeRefused")
         WearHealthService.syncPause(context)
         return start.matches(workout?.workoutId, workout?.revision ?: 0L)
     }
