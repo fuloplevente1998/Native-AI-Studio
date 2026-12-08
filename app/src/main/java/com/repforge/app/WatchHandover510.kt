@@ -24,6 +24,7 @@ internal object WatchHandover510 {
     internal fun known(message: String): Boolean =
         message.isNotBlank() && message.length <= 200 && message.any { it.isWhitespace() } &&
             !message.contains("Exception") && !message.contains("JSON", ignoreCase = true) &&
+            !message.startsWith("No value for") && !message.startsWith("Value ") && !message.startsWith("Index ") &&
             !Regex("[a-z]+[A-Z][A-Za-z]+").containsMatchIn(message)
 
     fun log(event: String, vararg reasons: String) {
