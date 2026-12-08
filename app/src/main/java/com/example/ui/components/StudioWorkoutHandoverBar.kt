@@ -69,14 +69,30 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val lastReport = com.repforge.app.PhoneMeasurementReconnect351.matchingReceipt(
         liveHealth, state.activeWorkoutId, ownerEpoch, expectedNode)
     val measurementStatus = when {
-        measurement != null && state.watchConnected -> when (measurement.optString("state")) {
-            "active" -> word("Órás mérés aktív", "Watch recording active", "Uhrmessung aktiv", "Măsurare ceas activă")
-            "paused" -> word("Órás mérés szünetel", "Watch recording paused", "Uhrmessung pausiert", "Măsurare ceas în pauză")
+        measurement != null && state.watchConnected -> when (com.repforge.app.PhoneMeasurementReconnect351.indicator(measurement,
+            currentSnapshot?.optBoolean("workoutPaused") == true, currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow)) {
+            // #510: "active" only with measured values; the recorder state alone is shown as waiting.
+            com.repforge.app.PhoneMeasurementReconnect351.Indicator.ACTIVE_DATA ->
+                word("Órás mérés aktív", "Watch recording active", "Uhrmessung aktiv", "Măsurare ceas activă")
+            com.repforge.app.PhoneMeasurementReconnect351.Indicator.AWAITING_DATA ->
+                word("Órás mérés aktív · adatra vár", "Watch recording active · waiting for data",
+                    "Uhrmessung aktiv · wartet auf Daten", "Măsurare ceas activă · se așteaptă date")
+            com.repforge.app.PhoneMeasurementReconnect351.Indicator.PAUSED ->
+                word("Órás mérés szünetel", "Watch recording paused", "Uhrmessung pausiert", "Măsurare ceas în pauză")
+            com.repforge.app.PhoneMeasurementReconnect351.Indicator.RESUMING ->
+                word("Órás mérés: folyamatban…", "Watch recording: pending…", "Uhrmessung: läuft an…", "Măsurare ceas: în curs…")
+            com.repforge.app.PhoneMeasurementReconnect351.Indicator.NOT_RESUMED ->
+                word("Órás mérés nem folytatódott. Nyisd meg a TrainPilotot az órán.",
+                    "Watch recording did not resume. Open TrainPilot on the watch.",
+                    "Uhrmessung nicht fortgesetzt. TrainPilot auf der Uhr öffnen.",
+                    "Măsurarea ceasului nu a continuat. Deschide TrainPilot pe ceas.")
+            com.repforge.app.PhoneMeasurementReconnect351.Indicator.OTHER -> when (measurement.optString("state")) {
             "starting", "reconnecting", "ending" -> word("Órás mérés: folyamatban…", "Watch recording: pending…", "Uhrmessung: läuft an…", "Măsurare ceas: în curs…")
             "foregroundRequired" -> word("Nyisd meg a TrainPilotot az órán", "Open TrainPilot on the watch", "TrainPilot auf der Uhr öffnen", "Deschide TrainPilot pe ceas")
             "ended" -> word("Órás mérés befejezve", "Watch recording ended", "Uhrmessung beendet", "Măsurare ceas încheiată")
             "disabled", "permissionRequired", "error" -> measurement.optString("message").ifBlank { word("Órás mérés nem aktív", "Watch recording inactive", "Uhrmessung inaktiv", "Măsurare ceas inactivă") }
             else -> null
+            }
         }
         measurement != null && !state.watchConnected -> word("Órás mérés: nincs élő kapcsolat", "Watch recording: disconnected", "Uhrmessung: keine Verbindung", "Măsurare ceas: deconectat")
         else -> null

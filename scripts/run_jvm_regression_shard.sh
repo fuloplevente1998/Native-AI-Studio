@@ -28,7 +28,10 @@ if [[ "$SUITE" == phone-* ]]; then
       --tests 'com.example.LegacyRestoreEvidenceRegressionTest' \
       --tests 'com.example.PhoneReturnInstallationRegressionTest' \
       --tests 'com.example.HealthProviderSelectionRegressionTest' \
-      --tests 'com.example.HealthSyncAdmissionRegressionTest'
+      --tests 'com.example.HealthSyncAdmissionRegressionTest' \
+      --tests 'com.example.WatchMeasurement*' \
+      --tests 'com.example.WatchPhantomWorkout2809RegressionTest' \
+      --tests 'com.example.SourceSizeGuardTest'
   else
     gradle "${common[@]}" "-PtrainpilotPhoneTestShard=${SUITE#phone-}" :app:testDebugUnitTest
   fi

@@ -28,6 +28,7 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
             return@launch
         }
         watchHandoffBusy = true
+        val attemptStartedAt = System.currentTimeMillis()
         suspend fun awaitOwner(owner: String) {
             kotlinx.coroutines.withTimeout(32_000) {
                 while (!com.repforge.app.NativeWatchHandoffReceipt.confirmed(
@@ -81,8 +82,12 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
         } catch (error: Exception) {
             if (error is kotlinx.coroutines.CancellationException && error !is kotlinx.coroutines.TimeoutCancellationException) throw error
             runCatching { PhoneOwnership193.journal(ctx).recover() }
+            // #510: a background refusal of the watch's takeover request explains the timeout.
+            val refusal = com.repforge.app.WatchHandover510.refusalSince(attemptStartedAt)
+            com.repforge.app.WatchHandover510.log("handoverFailed", error.javaClass.simpleName, if (refusal != null) "refused" else "noReason")
             showBannerMessage(if (error is kotlinx.coroutines.TimeoutCancellationException)
-                "Az edzés átadása nem kapott visszaigazolást. Ellenőrizd a telefon és az óra kapcsolatát."
+                refusal?.let { "Az edzés átadása nem sikerült: $it" }
+                    ?: "Az edzés átadása nem kapott visszaigazolást. Ellenőrizd a telefon és az óra kapcsolatát."
                 else error.message ?: "Nem érkezett visszaigazolás az edzésátadásra.")
         } finally {
             watchHandoffBusy = false

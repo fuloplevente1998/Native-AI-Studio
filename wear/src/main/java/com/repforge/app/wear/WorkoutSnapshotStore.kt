@@ -143,14 +143,17 @@ object WorkoutSnapshotStore {
             runCatching { WearStopwatchStore.clear(context) }
             return saveEvaluated(context, raw)
         }
-        if(current==null&&root.optLong("ownerEpoch193")>0)return null // Recovery must use this watch's durable consent journal.
-        if(current!=null&&root.optLong("ownerEpoch193")>current.ownerEpoch193)return current // Only the acknowledged transfer installs a new epoch.
+        if(current==null&&root.optLong("ownerEpoch193")>0) { WearDiagnostics510.log("snapshotRefused","noLocalEpoch");return null } // Recovery must use this watch's durable consent journal.
+        if(current!=null&&root.optLong("ownerEpoch193")>current.ownerEpoch193) { WearDiagnostics510.log("snapshotRefused","epochAhead");return current } // Only the acknowledged transfer installs a new epoch.
         if(current!=null&&current.ownerEpoch193>0&&!root.optBoolean("active",true)&&
             (root.optString("workoutId")!=current.workoutId||root.optLong("ownerEpoch193")<current.ownerEpoch193))return current
         val fenced193=current?.let { it.ownershipProtocol193==1||it.ownerEpoch193>0||it.handoff193!=null }==true||root.optInt("ownershipProtocol193")==1
-        if(current!=null&&fenced193&&root.optBoolean("active",true)&&com.repforge.shared.WorkoutOwnership193.stale(encode(current),root))return current
+        if(current!=null&&fenced193&&root.optBoolean("active",true)&&com.repforge.shared.WorkoutOwnership193.stale(encode(current),root)) {
+            WearDiagnostics510.log("snapshotRefused","staleOwnership",if(current.workoutId==root.optString("workoutId"))"sameWorkout" else "otherWorkout",current.timerOwner)
+            return current
+        }
         val revision = root.optLong("revision", 0L)
-        if (revision < (current?.revision ?: 0L)) return current
+        if (revision < (current?.revision ?: 0L)) { WearDiagnostics510.log("snapshotRefused","olderRevision");return current }
         if (!root.optBoolean("active", true)) {
             if (current == null || !acceptsPhoneWorkoutClosure(current, root)) return current
             WearClosureStore.rememberClosed193(context, current.workoutId)
@@ -160,10 +163,10 @@ object WorkoutSnapshotStore {
         // A local control intent is persisted atomically with the owner's mutation. Do not
         // replace it with a phone mirror before its durable outbox entry exists.
         if (current?.controlIntent367 != null && root.optString("workoutId") == current.workoutId &&
-            root.optLong("ownerEpoch193") == current.ownerEpoch193) return current
+            root.optLong("ownerEpoch193") == current.ownerEpoch193) { WearDiagnostics510.log("snapshotRefused","controlIntent");return current }
         var parsed = mergeWorkoutPause(current,parse(raw)?.copy(controlIntent367 = null) ?: return current,android.os.SystemClock.elapsedRealtime(),System.currentTimeMillis())
         if(current?.workoutId==parsed.workoutId)parsed=parsed.copy(lastRecord188=parsed.lastRecord188 ?: current.lastRecord188,undo188=current.undo188)
-        if (WearClosureStore.isClosed(context, parsed.workoutId)) return current
+        if (WearClosureStore.isClosed(context, parsed.workoutId)) { WearDiagnostics510.log("snapshotRefused","closed");return current }
         if (current?.revision == 0L && current.localSequence > 0L && parsed.workoutId != current.workoutId) return current
         if (current?.workoutId == parsed.workoutId && parsed.localSequence < current.localSequence) {
             // Receipt of a newer phone revision confirms the same workout's handoff,

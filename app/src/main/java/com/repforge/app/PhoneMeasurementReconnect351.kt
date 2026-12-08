@@ -86,4 +86,39 @@ internal object PhoneMeasurementReconnect351 {
     /** A cached receipt with an expired timestamp is not live evidence. */
     fun freshReceipt(health: JSONObject?, id: String, epoch: Long, node: String?, now: Long): JSONObject? =
         matchingReceipt(health, id, epoch, node)?.takeIf { now - it.optLong("updatedAt") in -5000L..45000L }
+
+    /** #510: what a fresh receipt honestly proves about the current phone frame. */
+    enum class Indicator { ACTIVE_DATA, AWAITING_DATA, PAUSED, RESUMING, NOT_RESUMED, OTHER }
+
+    const val LIVE_DATA_MS: Long = 30_000L
+    const val RESUME_GRACE_MS: Long = 15_000L
+
+    /**
+     * #510: a recorder state of "active" is not a data stream. Only a measured heart-rate sample
+     * on the same watch clock as the receipt (no phone/watch skew) proves that values arrive.
+     */
+    fun liveData(receipt: JSONObject?): Boolean {
+        val summary = receipt?.optJSONObject("summary") ?: return false
+        val sample = summary.optLong("lastSampleAt")
+        return sample > 0L && receipt.optLong("updatedAt") - sample in -5000L..LIVE_DATA_MS
+    }
+
+    /**
+     * #510: after the phone resumed its workout, an old "paused" receipt is not a resumed recorder.
+     * [resumedAt] is the frame's pause revision (the phone's resume time).
+     */
+    fun indicator(receipt: JSONObject, framePaused: Boolean, resumedAt: Long, now: Long): Indicator =
+        when (receipt.optString("state")) {
+            "active" -> if (liveData(receipt)) Indicator.ACTIVE_DATA else Indicator.AWAITING_DATA
+            "paused" -> when {
+                framePaused -> Indicator.PAUSED
+                now - resumedAt in -5000L..RESUME_GRACE_MS -> Indicator.RESUMING
+                else -> Indicator.NOT_RESUMED
+            }
+            else -> Indicator.OTHER
+        }
+
+    /** #510: a running workout's start request is answered only by a state that matches it. */
+    fun confirmsRunningRequest(state: String?): Boolean =
+        state in setOf("active", "disabled", "permissionRequired", "error", "ended")
 }

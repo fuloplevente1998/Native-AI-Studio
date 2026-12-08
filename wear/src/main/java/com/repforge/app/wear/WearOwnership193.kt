@@ -48,10 +48,12 @@ internal object WearOwnership193 {
     fun request(context: Context, stillRequested: () -> Boolean = { true }, onResult: ((Boolean) -> Unit)? = null) {
         val current = WorkoutSnapshotStore.load(context)
         fun report(sent: Boolean, label: String) {
+            WearDiagnostics510.log("ownershipRequest",label)
             if (onResult != null) onResult(sent)
             else Toast.makeText(context, WearOwnershipText193.text(label), Toast.LENGTH_LONG).show()
         }
         if (current == null || current.timerOwner != "phone" || current.ownershipProtocol193 != 1) {
+            WearDiagnostics510.log("ownershipRequest",if(current==null)"noWorkout" else if(current.timerOwner!="phone")"notPhoneOwned" else "legacyProtocol")
             onResult?.invoke(false)
             return
         }

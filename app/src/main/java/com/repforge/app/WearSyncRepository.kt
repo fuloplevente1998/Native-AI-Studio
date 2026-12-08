@@ -103,9 +103,11 @@ object WearSyncRepository {
                     "phone" != current.optString("timerOwner", "phone") ||
                     current.optString("workoutId") != request.optString("workoutId")
                 ) {
+                    WatchHandover510.log("autoPrepareSkipped", "workoutMismatch")
                     return@post
                 }
                 if (DistanceTrackingService.snapshot(appContext).optBoolean("active")) {
+                    WatchHandover510.refused(IllegalStateException("Aktív GPS-mérés közben nem adható át a vezérlés. Előbb fejezd be a GPS-mérést."))
                     return@post
                 }
                 // Ensure workout is paused before preparing the offer
@@ -129,7 +131,9 @@ object WearSyncRepository {
                 }
                 val frozen = PhoneWorkoutExecution.store(appContext).snapshot() ?: ActiveWorkoutStore.current(appContext) ?: return@post
                 PhoneOwnership193.prepare(appContext, frozen, request.getString("id"), localNodeId)
-            } catch (_: Exception) {
+            } catch (error: Exception) {
+                // #510: the refusal stays durable-state-neutral but is no longer invisible.
+                WatchHandover510.refused(error)
             }
         }
     }

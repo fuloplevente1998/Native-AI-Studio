@@ -11,6 +11,7 @@ internal object WearBackgroundMeasurement {
     private var pending: Pending?=null
     private var origin: Origin?=null
     private var lastAttempt: Pending?=null
+    private var lastRecoverableRetryAt=0L
 
     fun receive(context: Context,source: String,request: WearMeasurementRequest351) {
         if(source.isBlank() || !request.fresh(System.currentTimeMillis()) ||
@@ -51,12 +52,22 @@ internal object WearBackgroundMeasurement {
             !request.matches(id,workout.revision,workout.ownerEpoch193,now))return
         pending=null
         if(workout.timerOwner!="phone" || workout.workoutPaused || WearOwnership193.pending(workout))return
-        val active=WearHealthStore.active(context)
-        if(active.isNotBlank()) {
-            if(active==id)WearHealthService.refreshConfirmation(context)
-            return
+        when(wearActiveRecordingAction(WearHealthStore.active(context),WearHealthService.liveRecording,id)) {
+            WearActiveRecordingAction.SKIP -> { WearDiagnostics510.log("request","otherRecording");return }
+            WearActiveRecordingAction.REFRESH -> { WearHealthService.refreshConfirmation(context);return }
+            WearActiveRecordingAction.RECOVER -> WearDiagnostics510.log("request","recoverDeadRecorder")
+            WearActiveRecordingAction.NONE -> Unit
         }
-        val saved = WearHealthStore.load(context, id)
+        var saved = WearHealthStore.load(context, id)
+        // #510: a recoverable sensor/service failure (e.g. a failed resume after the phone's pause) is
+        // retried for this phone request exactly like the visible app's auto-retry; measured totals stay.
+        val elapsed = android.os.SystemClock.elapsedRealtime()
+        if (saved?.optString("state") == "error" && wearShouldAutoRetryRecording(saved, elapsed, lastRecoverableRetryAt)) {
+            lastRecoverableRetryAt = elapsed
+            WearDiagnostics510.log("request","retryRecoverableError")
+            WearHealthStore.retry(context, id)
+            saved = WearHealthStore.load(context, id)
+        }
         val state = saved?.optString("state").orEmpty()
         if (saved != null && state in setOf("ended", "error", "ending")) {
             // Confirm the recorder's actual state without restarting it or refreshing the saved measurements.
@@ -67,7 +78,7 @@ internal object WearBackgroundMeasurement {
         if(previous?.source==entry.source && previous.request.workoutId==id &&
             previous.request.epoch==request.epoch && previous.request.fresh(now))return
         lastAttempt=entry
-        fun foreground()=WearLiveHealth.publish(context,id,"foregroundRequired","Az órás méréshez nyisd meg a TrainPilotot.")
+        fun foreground() { WearDiagnostics510.log("request","foregroundRequired");WearLiveHealth.publish(context,id,"foregroundRequired","Az órás méréshez nyisd meg a TrainPilotot.") }
         if(!WearHealthStore.enabled(context)) {
             WearLiveHealth.publish(context,id,"disabled","Órás mérés kikapcsolva.")
             return
