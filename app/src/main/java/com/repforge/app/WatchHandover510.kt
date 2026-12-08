@@ -38,5 +38,22 @@ internal object WatchHandover510 {
     internal fun refusalSince(value: Refusal?, startedAt: Long, now: Long): String? =
         value?.takeIf { it.at >= startedAt && it.at <= now + 5_000L }?.message
 
-    fun clear() { last = null }
+    /** What the phone did with the watch's last snapshot request (reason code only, never a payload). */
+    data class RequestTrace(val outcome: String, val at: Long)
+
+    @Volatile private var lastRequest: RequestTrace? = null
+
+    fun requestSeen(outcome: String, now: Long = System.currentTimeMillis()) {
+        lastRequest = RequestTrace(outcome, now)
+        log("watchRequest", outcome)
+    }
+
+    /** Null = no request from the watch reached the phone during the caller's attempt. */
+    fun requestTraceSince(startedAt: Long, now: Long = System.currentTimeMillis()): String? =
+        requestTraceSince(lastRequest, startedAt, now)
+
+    internal fun requestTraceSince(value: RequestTrace?, startedAt: Long, now: Long): String? =
+        value?.takeIf { it.at >= startedAt && it.at <= now + 5_000L }?.outcome
+
+    fun clear() { last = null; lastRequest = null }
 }

@@ -6,8 +6,14 @@ package com.repforge.app.wear
  */
 internal object WearDiagnostics510 {
     private const val TAG = "TrainPilot510"
+    /** Az utolsó átadási kérés/válasz okkódja (a felhasználói hibaüzenetben látszik, adat nélkül). */
+    @Volatile var lastHandoff: String = ""
+        private set
+
     fun log(event: String, vararg reasons: String) {
-        runCatching { android.util.Log.i(TAG, (listOf(event) + reasons).joinToString(" ")) }
+        val line = (listOf(event) + reasons).joinToString(" ")
+        if (event.startsWith("handoff")) lastHandoff = line.removePrefix("handoff").trim()
+        runCatching { android.util.Log.i(TAG, line) }
     }
 }
 

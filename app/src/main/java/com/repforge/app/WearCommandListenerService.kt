@@ -117,13 +117,19 @@ class WearCommandListenerService : WearableListenerService() {
     }
 
     override fun onMessageReceived(event: MessageEvent) {
-        if (WearWorkoutHandoff.REQUEST != event.path || event.data.size > 4096 ||
-            !NativePrivacyControls.enabled(this, NativePrivacyControls.TRAINPILOT_WEAR)) return
+        if (WearWorkoutHandoff.REQUEST != event.path) return
+        if (event.data.size > 4096) { WatchHandover510.requestSeen("tooLarge"); return }
+        if (!NativePrivacyControls.enabled(this, NativePrivacyControls.TRAINPILOT_WEAR)) {
+            WatchHandover510.requestSeen("watchSyncDisabled"); return
+        }
         try {
             val request = JSONObject(String(event.data, StandardCharsets.UTF_8))
-            val snapshot = WearWorkoutHandoff.response(
-                ActiveWorkoutStore.current(this), request, System.currentTimeMillis()
-            ) ?: return
+            val current = ActiveWorkoutStore.current(this)
+            val now = System.currentTimeMillis()
+            val why = WearWorkoutHandoff.rejection(current, request, now)
+            if (why != null) { WatchHandover510.requestSeen("rejected $why"); return }
+            val snapshot = checkNotNull(current)
+            WatchHandover510.requestSeen("answered")
             // A large snapshot can exceed the direct-message limit. Try the urgent DataItem first,
             // then use the small direct reply as a second route while the watch is waiting.
             runCatching { WearSyncRepository.publishActiveWorkoutSnapshot(this, snapshot) }

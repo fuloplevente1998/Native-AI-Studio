@@ -86,8 +86,11 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
             val refusal = com.repforge.app.WatchHandover510.refusalSince(attemptStartedAt)
             com.repforge.app.WatchHandover510.log("handoverFailed", error.javaClass.simpleName, if (refusal != null) "refused" else "noReason")
             showBannerMessage(if (error is kotlinx.coroutines.TimeoutCancellationException)
-                refusal?.let { "Az edzés átadása nem sikerült: $it" }
-                    ?: "Az edzés átadása nem kapott visszaigazolást. Ellenőrizd a telefon és az óra kapcsolatát."
+                (refusal?.let { "Az edzés átadása nem sikerült: $it" }
+                    ?: "Az edzés átadása nem kapott visszaigazolást. Ellenőrizd a telefon és az óra kapcsolatát.") +
+                    // #510: a telefon oldali diagnosztika; kód, nem adat.
+                    (com.repforge.app.WatchHandover510.requestTraceSince(attemptStartedAt)
+                        ?.let { " (óra kérése: $it)" } ?: " (az órától nem érkezett kérés)")
                 else error.message ?: "Nem érkezett visszaigazolás az edzésátadásra.")
         } finally {
             watchHandoffBusy = false
