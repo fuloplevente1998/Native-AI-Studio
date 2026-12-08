@@ -5,8 +5,13 @@ import com.repforge.app.WearWorkoutHandoff
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /** #510: a telefon megmondja, miért nem válaszol az óra pillanatkép-kérésére (csak okkódok). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk=[34])
 class WatchHandoverTrace510Test {
     private fun workout(revision: Long = 5L) = JSONObject().put("active", true).put("workoutId", "w1").put("revision", revision)
     private fun request(sentAt: Long = 100_000L, min: Long = 3L, id: String = "w1") =
