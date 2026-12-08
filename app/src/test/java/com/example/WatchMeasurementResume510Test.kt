@@ -43,6 +43,25 @@ class WatchMeasurementResume510Test {
         assertEquals(Indicator.OTHER, PhoneMeasurementReconnect351.indicator(receipt("foregroundRequired"), false, 100_000L, 101_000L))
     }
 
+    @Test fun missingOrFutureResumeTimeIsNeverReportedAsFailedResume() {
+        val paused = receipt("paused", lastSampleAt = 90_000L)
+        // pauseRevision 0 (not set) or a watch clock ahead of the phone must not show a false failure.
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 0L, 200_000L))
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 300_000L, 100_000L))
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 100_000L, 95_000L))
+        assertEquals(Indicator.RESUMING, PhoneMeasurementReconnect351.indicator(paused, false, 100_000L,
+            100_000L + PhoneMeasurementReconnect351.RESUME_GRACE_MS))
+    }
+
+    @Test fun onlyKnownLocalRefusalTextsReachTheUser() {
+        assertTrue(WatchHandover510.known("Állítsd le a sorozat stopperét az átadás előtt."))
+        assertFalse(WatchHandover510.known(""))
+        assertFalse(WatchHandover510.known("staleWorkoutPause"))
+        assertFalse(WatchHandover510.known("No value for id"))
+        assertFalse(WatchHandover510.known("java.io.IOException: disk failure"))
+        assertFalse(WatchHandover510.known("x ".repeat(150)))
+    }
+
     @Test fun startRequestForRunningWorkoutIsNotAcknowledgedByPausedOrPendingState() {
         // A fresh-but-old "paused" receipt previously ended the request loop as if recording resumed.
         assertFalse(PhoneMeasurementReconnect351.confirmsRunningRequest("paused"))

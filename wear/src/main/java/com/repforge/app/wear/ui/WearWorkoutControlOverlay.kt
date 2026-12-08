@@ -49,6 +49,7 @@ internal fun wearWorkoutGesture(
             var dx = 0f
             var dy = 0f
             var swiping = false
+            var decided = 0
             val tracker = VelocityTracker()
             tracker.addPosition(down.uptimeMillis, down.position)
             do {
@@ -65,11 +66,13 @@ internal fun wearWorkoutGesture(
                         !wearSwipeMayStart(down.position.x, widthPx, dx, WEAR_SWIPE_BACK_EDGE_DP * pixels, WEAR_SWIPE_RIM_DP * pixels))
                         return@awaitEachGesture
                     swiping = true
+                    decided = if (dx > 0f) 1 else -1 // a szélvédő erre az irányra döntött; visszahúzás nem fordíthatja át
                 }
                 if (swiping) change.consume()
                 if (!change.pressed) {
                     if (swiping) {
-                        if (wearSwipeCommits(dx / pixels, dy / pixels, tracker.calculateVelocity().x / pixels))
+                        if ((dx > 0f) == (decided > 0) && dx != 0f &&
+                            wearSwipeCommits(dx / pixels, dy / pixels, tracker.calculateVelocity().x / pixels))
                             wearWorkoutGesturePage(page, dx, WEAR_SWIPE_FLING_MIN_DP * pixels)?.let { navigate.value(it) }
                     } else if (page == 0 && kotlin.math.abs(dx) <= slop && kotlin.math.abs(dy) <= slop &&
                         change.uptimeMillis - down.uptimeMillis <= WEAR_TAP_MAX_MS) {

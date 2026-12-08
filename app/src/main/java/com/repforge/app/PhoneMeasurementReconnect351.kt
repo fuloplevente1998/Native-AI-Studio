@@ -112,7 +112,9 @@ internal object PhoneMeasurementReconnect351 {
             "active" -> if (liveData(receipt)) Indicator.ACTIVE_DATA else Indicator.AWAITING_DATA
             "paused" -> when {
                 framePaused -> Indicator.PAUSED
-                now - resumedAt in -5000L..RESUME_GRACE_MS -> Indicator.RESUMING
+                // Hiányzó (0) vagy a telefon órájához képest jövőbeli visszavétel nem bizonyíték arra, hogy a mérés nem folytatódott.
+                resumedAt <= 0L || now - resumedAt < -5000L -> Indicator.RESUMING
+                now - resumedAt <= RESUME_GRACE_MS -> Indicator.RESUMING
                 else -> Indicator.NOT_RESUMED
             }
             else -> Indicator.OTHER

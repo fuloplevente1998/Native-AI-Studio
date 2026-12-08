@@ -14,11 +14,17 @@ internal object WatchHandover510 {
     @Volatile private var last: Refusal? = null
 
     fun refused(error: Throwable, now: Long = System.currentTimeMillis()) {
-        val message = error.message?.takeIf { it.isNotBlank() && it.length <= 200 }
-            ?: "Az óra átvételi kérése nem teljesíthető."
+        // Csak ismert, helyi okszöveg kerül a felhasználó elé; belső tokent, JSON- vagy rendszerhiba-szöveget nem.
+        val message = error.message?.takeIf { known(it) } ?: "Az óra átvételi kérése nem teljesíthető."
         last = Refusal(message, now)
         runCatching { android.util.Log.i(TAG, "autoPrepareRefused ${error.javaClass.simpleName}") }
     }
+
+    /** A telefon saját, magyar nyelvű elutasítási szövegei: nem tartalmaznak tokent (kisbetűs azonosító) vagy kivételnevet. */
+    internal fun known(message: String): Boolean =
+        message.isNotBlank() && message.length <= 200 && message.any { it.isWhitespace() } &&
+            !message.contains("Exception") && !message.contains("JSON", ignoreCase = true) &&
+            !Regex("[a-z]+[A-Z][A-Za-z]+").containsMatchIn(message)
 
     fun log(event: String, vararg reasons: String) {
         runCatching { android.util.Log.i(TAG, (listOf(event) + reasons).joinToString(" ")) }

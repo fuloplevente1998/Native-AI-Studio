@@ -58,18 +58,15 @@ internal object WearBackgroundMeasurement {
             WearActiveRecordingAction.RECOVER -> WearDiagnostics510.log("request","recoverDeadRecorder")
             WearActiveRecordingAction.NONE -> Unit
         }
-        var saved = WearHealthStore.load(context, id)
+        val saved = WearHealthStore.load(context, id)
         // #510: a recoverable sensor/service failure (e.g. a failed resume after the phone's pause) is
         // retried for this phone request exactly like the visible app's auto-retry; measured totals stay.
+        // The retry itself runs only right before the service start (after the enabled/permission gates),
+        // so a refused start never leaves the stored state at "starting".
         val elapsed = android.os.SystemClock.elapsedRealtime()
-        if (saved?.optString("state") == "error" && wearShouldAutoRetryRecording(saved, elapsed, lastRecoverableRetryAt)) {
-            lastRecoverableRetryAt = elapsed
-            WearDiagnostics510.log("request","retryRecoverableError")
-            WearHealthStore.retry(context, id)
-            saved = WearHealthStore.load(context, id)
-        }
+        val retryWanted = saved?.optString("state") == "error" && wearShouldAutoRetryRecording(saved, elapsed, lastRecoverableRetryAt)
         val state = saved?.optString("state").orEmpty()
-        if (saved != null && state in setOf("ended", "error", "ending")) {
+        if (saved != null && state in setOf("ended", "error", "ending") && !retryWanted) {
             // Confirm the recorder's actual state without restarting it or refreshing the saved measurements.
             runCatching { WearLiveHealth.publish(context, id, state, saved.optString("message"), saved) }
             return
@@ -87,6 +84,11 @@ internal object WearBackgroundMeasurement {
         if(!WearBackgroundSensorAccess.allowed(context) || config.exerciseType!="strength" ||
             config.gps || WearHealthStore.providerRequiresLocation(context)) {
             foreground();return
+        }
+        if (retryWanted) {
+            lastRecoverableRetryAt = elapsed
+            WearDiagnostics510.log("request","retryRecoverableError")
+            WearHealthStore.retry(context, id)
         }
         try {
             WearHealthService.start(context,workout,background=true)
