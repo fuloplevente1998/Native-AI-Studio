@@ -99,24 +99,27 @@ internal object WearWorkoutHandoff {
     const val REPLY: String = WearDataLayerPaths.WORKOUT_REPLY_PATH
 
     @JvmStatic
-    fun response(current: JSONObject?, request: JSONObject?, now: Long): JSONObject? {
-        if (current == null || request == null || !current.optBoolean("active") ||
-            current.optBoolean("finalizationPending") || current.optBoolean("discardPending")) return null
+    fun response(current: JSONObject?, request: JSONObject?, now: Long): JSONObject? =
+        if (rejection(current, request, now) == null) current else null
+
+    /** #510: why the phone ignores a watch snapshot request (null = it answers). Reason codes only. */
+    @JvmStatic
+    fun rejection(current: JSONObject?, request: JSONObject?, now: Long): String? {
+        if (current == null) return "noPhoneWorkout"
+        if (request == null) return "badRequest"
+        if (!current.optBoolean("active")) return "workoutNotActive"
+        if (current.optBoolean("finalizationPending") || current.optBoolean("discardPending")) return "closing"
         val id = request.optString("workoutId")
         val revision = request.optLong("minimumRevision")
         val sentAt = request.optLong("sentAt")
-        if (id.isEmpty() ||
-            id.length > 512 ||
-            id != current.optString("workoutId") ||
-            revision < 1L ||
-            current.optLong("revision") < revision ||
-            sentAt <= 0L ||
-            now - sentAt > 15_000L ||
-            sentAt - now > 15_000L
-        ) {
-            return null
+        return when {
+            id.isEmpty() || id.length > 512 || revision < 1L || sentAt <= 0L -> "badRequest"
+            id != current.optString("workoutId") -> "otherWorkout"
+            current.optLong("revision") < revision -> "phoneRevisionOlder"
+            now - sentAt > 15_000L -> "expiredOrClockBehind"
+            sentAt - now > 15_000L -> "clockAhead"
+            else -> null
         }
-        return current
     }
 }
 
