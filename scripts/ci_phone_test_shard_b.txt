@@ -1,5 +1,7 @@
 # Full phone JVM shard B; shard A is the complement (including future tests).
 # Balanced from green run 46073859097 attempt 2, actual XML class timings.
+# 2026-12-08: a FirstRunPlanner, NativeFirstLaunchGate és JournalWorkoutHealth Compose-osztályok a phone-a komplementerbe kerültek:
+# a phone-b 227 Compose-tesztje futtatói terhelés alatt ismételten ComposeTimeoutException-nel bukott (a 172 a phone-a-n).
 # If a listed class is renamed/deleted, update this file in the same commit.
 com.example.ActiveWorkoutDockNavigationRegressionTest
 com.example.ActiveWorkoutLiveBarRegressionTest
@@ -30,7 +32,6 @@ com.example.CustomThemeStore350Test
 com.example.DetailedMetricsRegressionTest
 com.example.EditedProgramSaveRegressionTest
 com.example.ExerciseLibraryCompactRegressionTest
-com.example.FirstRunPlannerRegressionTest
 com.example.FullHeightProfileCustomRegressionTest
 com.example.GlassBackdropStore2809Test
 com.example.GlassScrollChrome2813Test
@@ -45,14 +46,12 @@ com.example.HourlyStepsRegressionTest
 com.example.InterruptedBackupRecoveryRegressionTest
 com.example.IntervalRestOverrides367Test
 com.example.JournalPhotoAttachmentRegressionTest
-com.example.JournalWorkoutHealthRegressionTest
 com.example.LegacyRestoreEvidenceRegressionTest
 com.example.LiquidGlass433PaintTest
 com.example.LiquidGlassNav373Test
 com.example.LiquidGlassOverlay2812Test
 com.example.MapStyleResourceRegressionTest
 com.example.MapsConfigurationRegressionTest
-com.example.NativeFirstLaunchGateRegressionTest
 com.example.NativeWatchControl367Test
 com.example.NativeWatchSnapshotAdmissionTest
 com.example.NavigationOriginRegressionTest
