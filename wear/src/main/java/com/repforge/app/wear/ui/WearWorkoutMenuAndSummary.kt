@@ -33,6 +33,7 @@ internal fun WorkoutMenu(
     onHealth: (() -> Unit)? = null,
     onPauseWorkout: (() -> Unit)? = null,
     onPhoneControl: (() -> Unit)? = null,
+    handover: WearWorkoutHandoverUi? = null,
 ) {
     val automaticToggle=LocalAutomaticToggle.current
     val automaticCommand=LocalAutomaticCommand.current
@@ -43,7 +44,13 @@ internal fun WorkoutMenu(
         centerItem { Pill(WearMenu216.text("back"), tone = Secondary, onClick = onBack) }
         if (onHealth != null) centerItem { Pill(WearMenu216.text("metrics"), tone = Card, onClick = onHealth) }
         if (onPauseWorkout != null) centerItem { Pill(wearV2Text("pauseWorkout"), onClick = onPauseWorkout) }
-        else if (onPhoneControl != null) centerItem { Pill(wearV2Text("phoneControl"), tone = Secondary, onClick = onPhoneControl) }
+        // mockup 4: a #193 edzésnél a „Vezérlés telefonon” helyett ugyanaz az Átvétel/Átadás, mint az edzésképernyőn.
+        if (handover != null) centerItem {
+            Pill(WearOwnershipText193.text(wearHandoverLabelKey(handover.action)),
+                tone = if (handover.action == WearHandoverAction.TAKE_OVER) Gold else Secondary,
+                enabled = handover.enabled, onClick = handover.onClick)
+        }
+        else if (onPauseWorkout == null && onPhoneControl != null) centerItem { Pill(wearV2Text("phoneControl"), tone = Secondary, onClick = onPhoneControl) }
         centerItem { Pill(WearMenu216.text("discard"), tone = Danger, enabled = !WearUndo188.blocked(workout) && !WearOwnership193.pending(workout), onClick = onDiscard) }
         touchLock?.let { lock -> centerItem { Pill(WearTouchCopy189.language(java.util.Locale.getDefault().language).lock,tone=Secondary,onClick=lock) } }
         if(undo!=null&&WearUndo188.available(workout))centerItem {

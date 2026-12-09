@@ -111,8 +111,10 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
                     if(info.exerciseTrackedStatus!=ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS) {
                         fail("A mérés megszakadt a háttérben.")
                     } else {
-                        if(data.optString("heartRateAvailability")!="acquiring") {
-                            data.put("heartRateAvailability","acquiring")
+                        // Repeated start requests (force) must not hide a live heart rate: only a stalled sensor is "acquiring".
+                        val availability=wearAvailabilityAfterOwnershipCheck(data.optString("heartRateAvailability"),lastUpdateReceivedAt,SystemClock.elapsedRealtime())
+                        if(data.optString("heartRateAvailability")!=availability) {
+                            data.put("heartRateAvailability",availability)
                         }
                         persist() // A successful Health Services ownership query renews the live receipt.
                     }
