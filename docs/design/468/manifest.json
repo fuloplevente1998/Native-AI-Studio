@@ -313,16 +313,16 @@
       "equipment": "2 kézisúlyzó",
       "sha256": "14f45dad41d7eab59c9b22c9a6c4da63a4ec8cce01a26ac58ccbb8826bae4879",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/hammer-curl/clip.mp4",
-          "sha256": "2d1a4fc56bb0c6791e8a48492d197873db1507946177f506d970001793be1a36",
-          "bytes": 29601
+          "sha256": "ffef0c6ad2c02506037a76503221443d1ec131acf20867b54b049f989b782b2d",
+          "bytes": 75963
         },
         "poster": {
           "asset": "exercise-videos/hammer-curl/poster.webp",
-          "sha256": "2b573ab08fefecebcd000f3ededb82fa58164e709c667a36650fe2463b4381be",
-          "bytes": 4986
+          "sha256": "fdd86017a3320639dbd2e93ce449f529e98ba4ec5e79cf78bba197a1160a7f69",
+          "bytes": 9742
         }
       }
     },
@@ -529,16 +529,16 @@
       "equipment": "testsúly",
       "sha256": "e4ce75f888263fecf01e7a4b71e7af3823d2f08415ec4107e1ed8e4f68921ce8",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 73,
         "clip": {
           "asset": "exercise-videos/glute-bridge/clip.mp4",
-          "sha256": "c141a88df6dc8d299d07b8100faf8a6875dd895a952a3ce73356c63450ac9f81",
-          "bytes": 38282
+          "sha256": "096b6f053b414b8cfea2db00490b5ef9efef36273b0996c454946600cb778652",
+          "bytes": 49879
         },
         "poster": {
           "asset": "exercise-videos/glute-bridge/poster.webp",
-          "sha256": "7995a6f62bb3a50e16765b2bce93ffdb4b30e7425ba1ca00203ddfaf944e541e",
-          "bytes": 6770
+          "sha256": "e2c10d7087d90ff4b4e9cda3d00b048daa38e4572044ace944ed9fca1072165a",
+          "bytes": 9566
         }
       }
     },
@@ -1334,16 +1334,16 @@
       "equipment": "húzódzkodórúd",
       "sha256": "5daf09ad2b924908a47df0ad562ce4ea91a5abf6f724d3a2fa4039e3dfe29fec",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 93,
         "clip": {
           "asset": "exercise-videos/hanging-knee-raise/clip.mp4",
-          "sha256": "f2efb941826bd536dbba95741153382b0bbbf1bd05f0322db0ca17aa395f9983",
-          "bytes": 39367
+          "sha256": "a0384ed4f483986efd7feb1616100fd51418ac55ddc6355675ce6ca33fc13d21",
+          "bytes": 73910
         },
         "poster": {
           "asset": "exercise-videos/hanging-knee-raise/poster.webp",
-          "sha256": "a8f274e5d4686e628d3657541d6ccdc90ebcb6a6a7ca7f744abbf4fa863c221d",
-          "bytes": 6356
+          "sha256": "05e24b19004194ac84de6cc81bc67221f207cbadcd6bd5b4ce7354fa4c0f5ac9",
+          "bytes": 7840
         }
       }
     },
@@ -1885,16 +1885,16 @@
       "equipment": "hack guggoló gép",
       "sha256": "2af2ed579038936b801fdfc3df97d46d04ffdddd8a39fd641a039e68042a6211",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 78,
         "clip": {
           "asset": "exercise-videos/hack-squat/clip.mp4",
-          "sha256": "20838c9e77996ea48a6844ba5e2954fee67fd54510833273d36971a71a5f8926",
-          "bytes": 47660
+          "sha256": "b680d2150fd5a31db9f25372f8e6422d3d7bf3ce8fab320230f6ed5f36557e69",
+          "bytes": 98717
         },
         "poster": {
           "asset": "exercise-videos/hack-squat/poster.webp",
-          "sha256": "1c38b8422e3c8d6c8810fbb20f8b7b3d9d4a3ba4e3931b9e94cab4f45a38af38",
-          "bytes": 9402
+          "sha256": "07c5c530477e160593a61f0f5e2bbd963925a4191ce341719dca333e10039b74",
+          "bytes": 17378
         }
       }
     },
@@ -2018,16 +2018,16 @@
       "equipment": "Túracipő",
       "sha256": "6f19a333255667a4e660d5644ad81a906306f76402168fe88374ea7e431c0c7a",
       "offlineVideo": {
-        "frames": 48,
+        "frames": 78,
         "clip": {
           "asset": "exercise-videos/hiking/clip.mp4",
-          "sha256": "6164573485e533882e9a72a050dfa6cca38ceb9e14368304eea04bafece44287",
-          "bytes": 36054
+          "sha256": "33d2e1b343788a51fbe2cdac7a4c4d6563aa01d2fd4b010aaa0b1ff925e05293",
+          "bytes": 181657
         },
         "poster": {
           "asset": "exercise-videos/hiking/poster.webp",
-          "sha256": "897a163c64bf49da2ec478f328f986757a367bbbbd0889e5555652aff7ac5eb9",
-          "bytes": 5320
+          "sha256": "b8805a1ae3117f79dc55c45b328558b61f1921068355b14bcae722289f8029ee",
+          "bytes": 25236
         }
       }
     },
@@ -2538,16 +2538,16 @@
       "equipment": "csípőtávolító gép",
       "sha256": "9225c86807d5ae9e82ac7d4dc44cef5f0ec4eeb4ff64a8104303e63ca8cb5da8",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 53,
         "clip": {
           "asset": "exercise-videos/hip-abduction-machine/clip.mp4",
-          "sha256": "4eb444207d76ef02d41e09decbcd38ebf1279d6e6eaa241d2af10632161e3215",
-          "bytes": 35906
+          "sha256": "be367c6881ed3247717bb6b8fb355c1555d78e14ef3a7bdebc11abf3df725369",
+          "bytes": 85659
         },
         "poster": {
           "asset": "exercise-videos/hip-abduction-machine/poster.webp",
-          "sha256": "a1ec43d389f7793d436f37a4725cfd182ba8aacaf98eeb3959dc2d51dbfff34d",
-          "bytes": 7128
+          "sha256": "612b99e067fb5ea1e8c630fa4b7e0f9338f5102038a10a87e496c32ad54b3ef3",
+          "bytes": 13158
         }
       }
     },
@@ -2557,16 +2557,16 @@
       "equipment": "csípőközelítő gép",
       "sha256": "06f0b140b7da5aebe6512ca7a01d22f886a3079b6b21d6ca7a3805a44dd9a754",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 76,
         "clip": {
           "asset": "exercise-videos/hip-adduction-machine/clip.mp4",
-          "sha256": "2c9afb16c11ede487d46ec5ddf215a06905c93702dd9a3ac5f5ecfcc9a4961d3",
-          "bytes": 46481
+          "sha256": "f884fbf94c3378e9e84b20a444017f52885eb9c16899a81d288350bc233e4f28",
+          "bytes": 78810
         },
         "poster": {
           "asset": "exercise-videos/hip-adduction-machine/poster.webp",
-          "sha256": "434042a5bdf83c716ced2e8ef28ee184b9273aa2b8b1488897b48c92cf3f3156",
-          "bytes": 7698
+          "sha256": "8092db63131a2ae24d367c9de80544f789307741e360626ad7575e27afa6b404",
+          "bytes": 17682
         }
       }
     },
@@ -2633,16 +2633,16 @@
       "equipment": "2 kézisúlyzó",
       "sha256": "56dc24fa96844e02fe3f34f3f6b9aa1e9c260e7232f60ffabe717fb576c0e76c",
       "offlineVideo": {
-        "frames": 48,
+        "frames": 68,
         "clip": {
           "asset": "exercise-videos/farmer-carry/clip.mp4",
-          "sha256": "f7b5fc8729ea459d1659ab68b9556de3d5259479cc219e4a915f4f01c4943b2e",
-          "bytes": 24750
+          "sha256": "68e42507d1f665b847a29b7c812806b7e23b4bcff30dcc1491f4783c38388c4e",
+          "bytes": 77198
         },
         "poster": {
           "asset": "exercise-videos/farmer-carry/poster.webp",
-          "sha256": "6abbdd748a04d7b2b51e9f27e04fff720adfe1f030027885a4bfbc7b2abb2d01",
-          "bytes": 5058
+          "sha256": "6254b444a01cd63bbf80bcf199fa4ac39447c793b31472a4e3b556447a1978fa",
+          "bytes": 8058
         }
       }
     },
