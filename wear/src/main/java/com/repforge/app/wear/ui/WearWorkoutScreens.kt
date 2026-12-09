@@ -148,6 +148,11 @@ internal fun WorkoutPager(
         onTap = { controls = true },
         onPage = { page -> scope.launch { pager.scrollToPage(page) } },
     )
+    val handoverUi = onHandover?.let { handle ->
+        wearHandoverAction(workout).takeIf { it != WearHandoverAction.NONE }
+            ?.let { action -> WearWorkoutHandoverUi(action, handoverEnabled) { handle(action) } }
+    }
+    CompositionLocalProvider(LocalWorkoutHandover provides handoverUi) {
     Box(Modifier.fillMaxSize().then(gesture)) {
         HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), userScrollEnabled = false) { page ->
             Box(
@@ -237,6 +242,7 @@ internal fun WorkoutPager(
                         onHealth = { scope.launch { pager.scrollToPage(2) } },
                         onPauseWorkout = pauseAction,
                         onPhoneControl = phoneControl,
+                        handover = handoverUi,
                     )
             }
         }
@@ -279,6 +285,7 @@ internal fun WorkoutPager(
             )
         }
     }
+    }
 }
 
 @Composable
@@ -308,7 +315,10 @@ internal fun WorkoutPanel(
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val bodyHeight = wearWorkoutPageLayout(maxWidth.value, maxHeight.value).bodyHeight
-        val showPrevious = wearShowPreviousRow(bodyHeight, LocalDensity.current.fontScale)
+        val fontScale = LocalDensity.current.fontScale
+        // mockup 4: the handover chip sits under the heading only where the value row still fits.
+        val handover = LocalWorkoutHandover.current?.takeIf { wearHandoverChipFits(bodyHeight, fontScale) }
+        val showPrevious = wearShowPreviousRowWithChip(bodyHeight, fontScale, handover != null)
         // 367 (3.1/3.3/3.4): every workout screen has the same fixed bottom action and heart-rate row.
         FixedRoundPanel(
             workout.exercise?.name.orEmpty(),
@@ -322,7 +332,7 @@ internal fun WorkoutPanel(
             captionBand = 0f,
             pinned = { WearPinnedPulse(workout, health) },
             footer = footer,
-        ) { compact ->
+        ) { compact -> CompositionLocalProvider(LocalWorkoutHandover provides handover) {
             if(workout.ownershipProtocol193==1&&WearGps193.distance(workout.exercise))LocalGpsShortcut216.current?.let { shortcut ->
                 val code=shortcut.state.takeIf {it in listOf("idle","acquiring","recording","paused","stopped","permission","locationOff","storage","unavailable","interrupted","deleted")} ?: "idle"
                 Text((if(shortcut.restSeconds>0)WearMenu216.text("rest")+" "+formatSeconds(shortcut.restSeconds)+"\n" else "")+"GPS: "+WearGpsText193.text(code),color=Gold,fontSize=10.sp,textAlign=TextAlign.Center,
@@ -330,7 +340,7 @@ internal fun WorkoutPanel(
                         .testTag("wear-gps-shortcut216").padding(4.dp))
             }
             content(compact, showPrevious)
-        }
+        } }
     }
 }
 
@@ -384,6 +394,7 @@ internal fun SetHeading(workout: WearWorkout, restRemaining: Int, detail: String
             WearLockIcon189(Muted,Modifier.size(14.dp))
         }
     }
+    WearWorkoutHandoverChip()
 }
 
 @Composable

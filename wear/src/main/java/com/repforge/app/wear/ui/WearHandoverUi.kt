@@ -34,7 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
 
-internal enum class WearHandoverTone { ACCENT, SECONDARY, DANGER }
+/** OUTLINE: halvány, körvonalas gomb (óra vezérel → „📱 Átadás”), hogy ne vonja el a figyelmet. */
+internal enum class WearHandoverTone { ACCENT, SECONDARY, DANGER, OUTLINE }
 
 /** 40 dp magas, 12 dp sarkú gomb (a telefonos gombforma), az óra témájának kontrasztőrzött színeivel. */
 @Composable
@@ -53,16 +54,20 @@ internal fun WearHandoverPill(
         WearHandoverTone.ACCENT -> theme.accentColor
         WearHandoverTone.SECONDARY -> theme.elevatedColor
         WearHandoverTone.DANGER -> Danger
+        WearHandoverTone.OUTLINE -> Color.Transparent
     }
     val border = when (tone) {
         WearHandoverTone.ACCENT -> theme.accentColor
         WearHandoverTone.SECONDARY -> theme.outlineColor
         WearHandoverTone.DANGER -> Color(0xFFEF6670)
+        WearHandoverTone.OUTLINE -> theme.accentColor
     }
     val content = when (tone) {
         WearHandoverTone.ACCENT -> theme.onAccentColor
         WearHandoverTone.SECONDARY -> theme.textColor
         WearHandoverTone.DANGER -> DangerText
+        // a szöveg a téma kontrasztőrzött szövegszíne a háttéren (nem a kiemelőszín)
+        WearHandoverTone.OUTLINE -> theme.textColor
     }
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()

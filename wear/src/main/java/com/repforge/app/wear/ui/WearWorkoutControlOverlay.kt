@@ -133,13 +133,22 @@ internal fun WearWorkoutControlOverlay(
             // 367 (3.2): every glyph carries its caption, so pause/resume, finish (opens the save
             // preview) and discard (asks for confirmation) cannot be mistaken for each other.
             val resumeAuto = workoutPause == null && timerPause != null && workout.automation?.paused == true
+            val hasHandover = onHandover != null
+            // mockup 4: the former "↗ Telefon" middle slot is the handover action; an existing pause keeps priority.
+            val middle = wearOverlayMiddle(workoutPause != null || timerPause != null, handover, hasHandover, onPhoneControl != null)
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 RoundControl("‹", enabled = !blocked && workout.currentExercise > 0, caption = wearText("Előző"),
                     description = wearText("Előző gyakorlat"), onClick = onPrevious)
-                RoundControl(if (workoutPause == null && timerPause == null && onPhoneControl != null) "↗" else if (resumeAuto) "▶" else "Ⅱ",
+                if (middle == WearOverlayMiddle.HANDOVER && onHandover != null)
+                    RoundControl(wearOverlayHandoverGlyph(handover),
+                        if (handover == WearHandoverAction.TAKE_OVER) Gold else Secondary,
+                        enabled = handoverEnabled, caption = wearOverlayHandoverCaption(handover),
+                        description = WearOwnershipText193.text(wearHandoverDescriptionKey(handover)),
+                        onClick = { onHandover(); onDismiss() })
+                else RoundControl(if (middle == WearOverlayMiddle.PHONE) "↗" else if (resumeAuto) "▶" else "Ⅱ",
                     enabled = !blocked && (workoutPause != null || timerPause != null || onPhoneControl != null),
                     caption = when {
-                        workoutPause == null && timerPause == null && onPhoneControl != null -> wearText("Telefon")
+                        middle == WearOverlayMiddle.PHONE -> wearText("Telefon")
                         resumeAuto -> wearText("Folytatás")
                         else -> wearText("Szünet")
                     },
@@ -154,21 +163,22 @@ internal fun WearWorkoutControlOverlay(
                 RoundControl("›", enabled = !blocked && workout.currentExercise < workout.exercises.lastIndex,
                     caption = wearText("Következő"), description = wearText("Következő gyakorlat"), onClick = onNext)
             }
-            // watch-handover-buttons (jóváhagyott mockup C): egy sorban két fél szélességű gomb – átadás/átvétel
-            // a meglévő ownership belépési ponttal és „Vége” a meglévő befejezési előnézettel (onFinish, változatlan
-            // feltétellel). Az elvetés és az edzésmenü az 1. oldalon (lapozással) és a Menüben marad.
-            // Régi (nem #193) edzésnél nincs átadási gomb: a korábbi Befejezés/Elvetés/Menü sor változatlan.
+            // #193 workout: "Vége" (existing finish preview, unchanged condition). The handover pill stays in this row
+            // only when the middle slot is taken by pause, so the action is never shown twice (no clipped "Telefo…").
+            // Discard and the workout menu remain on page 1 and in the menu. Legacy (non-#193) workouts keep the old row.
             if (handover != WearHandoverAction.NONE && onHandover != null) Row(
                 Modifier.width(rowWidth).padding(top = 6.dp).testTag("wear-overlay-handover-row"),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                WearHandoverPill(
-                    WearOwnershipText193.text(wearHandoverLabelKey(handover, overlay = true)),
-                    WearOwnershipText193.text(wearHandoverDescriptionKey(handover)),
-                    WearHandoverTone.SECONDARY, Modifier.weight(1f), enabled = handoverEnabled,
-                    onClick = { onHandover(); onDismiss() })
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
+                if (wearOverlayHandoverInBottomRow(middle, handover, hasHandover))
+                    WearHandoverPill(
+                        WearOwnershipText193.text(wearHandoverLabelKey(handover)),
+                        WearOwnershipText193.text(wearHandoverDescriptionKey(handover)),
+                        wearHandoverChipTone(handover), Modifier.weight(1f), enabled = handoverEnabled,
+                        onClick = { onHandover(); onDismiss() })
                 WearHandoverPill(WearOwnershipText193.text("end"), WearOwnershipText193.text("finishDescription"),
-                    WearHandoverTone.DANGER, Modifier.weight(1f), enabled = workout.completedSets > 0 && !blocked,
-                    onClick = onFinish)
+                    WearHandoverTone.DANGER,
+                    if (middle == WearOverlayMiddle.HANDOVER) Modifier.fillMaxWidth(.72f) else Modifier.weight(1f),
+                    enabled = workout.completedSets > 0 && !blocked, onClick = onFinish)
             } else Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 RoundControl("■", Gold, enabled = workout.completedSets > 0 && !blocked, caption = wearText("Befejezés"),
                     description = wearText("Edzés befejezése"), onClick = onFinish)
