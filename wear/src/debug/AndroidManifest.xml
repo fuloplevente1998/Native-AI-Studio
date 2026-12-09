@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Visual preview host, debug APK only (never in release/optimized). No external entry point. -->
+        <activity
+            android:name="com.repforge.app.wear.WearVisualPreviewActivity"
+            android:exported="false"
+            android:theme="@style/TrainPilotWearTheme" />
+    </application>
+</manifest>

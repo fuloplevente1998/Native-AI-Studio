@@ -16,6 +16,8 @@ android {
         targetSdk = 36
         versionCode = 284202 // Play scheme: release 2842, Wear suffix 02
         versionName = "1.6.7"
+        // Debug-only visual preview instrumentation (trainpilot-wear-visual-preview.yml); no release effect.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
         create("phoneDebug") { initWith(phoneAndroid.signingConfigs.getByName("debugConfig")) }
@@ -65,4 +67,8 @@ dependencies {
     testImplementation(libs.androidx.core)
     testImplementation(libs.robolectric)
     testImplementation("org.json:json:20240303")
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.runner)
+    androidTestImplementation(libs.androidx.core)
 }

@@ -1,0 +1,114 @@
+name: TrainPilot Wear visual preview (emulator)
+# Optional visual evidence of the round watch UI only. Never replaces the main regression/signing gate.
+on:
+  workflow_dispatch:
+    inputs:
+      capture_mode:
+        description: 'auto = Wear emulator, Robolectric fallback if it fails; emulator = emulator only; jvm = Robolectric only'
+        type: choice
+        options: [auto, emulator, jvm]
+        default: auto
+  # Bootstrap/review of this new workflow before it reaches the default branch.
+  # Other PRs do not run the optional emulator job.
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/trainpilot-wear-visual-preview.yml'
+      - 'scripts/run_wear_visual_preview.sh'
+      - 'wear/build.gradle.kts'
+      - 'wear/src/debug/**'
+      - 'wear/src/androidTest/**'
+      - 'wear/src/testDebug/**'
+      - 'wear/src/main/java/com/repforge/app/wear/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wear-visual-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/wear-visual-preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      CAPTURE_MODE: ${{ inputs.capture_mode || 'auto' }}
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install existing compile SDK
+        run: bash scripts/install_android_build_sdk.sh
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+        with:
+          gradle-version: '9.9.3'
+          cache-read-only: false
+
+      - name: Prepare preview output and ephemeral debug key
+        shell: bash
+        run: |
+          mkdir -p wear-visual-preview
+          git rev-parse HEAD > wear-visual-preview/source-sha.txt
+          echo "$CAPTURE_MODE" > wear-visual-preview/capture-mode.txt
+          if [[ ! -f debug.keystore ]]; then
+            keytool -genkeypair -keystore debug.keystore -storetype JKS -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Compile Wear debug APK and instrumentation APK
+        if: env.CAPTURE_MODE != 'jvm'
+        run: gradle :wear:assembleDebug :wear:assembleDebugAndroidTest --stacktrace
+
+      # Primary: real Wear OS emulator pixels (round 454 px panel at 176/192/216 dp).
+      - name: Boot Wear emulator and capture real screenshots
+        id: emulator
+        if: env.CAPTURE_MODE != 'jvm'
+        continue-on-error: ${{ (inputs.capture_mode || 'auto') == 'auto' }}
+        run: bash scripts/run_wear_visual_preview.sh
+
+      # Fallback: Robolectric native-graphics render of the same debug-only states (not emulator pixels).
+      - name: Robolectric fallback screenshots
+        if: env.CAPTURE_MODE == 'jvm' || steps.emulator.outcome == 'failure'
+        shell: bash
+        run: |
+          gradle :wear:testDebugUnitTest --tests com.repforge.app.wear.WearVisualPreviewJvmTest --stacktrace
+          mkdir -p wear-visual-preview/jvm
+          cp -R wear/build/wear-visual-preview-jvm/. wear-visual-preview/jvm/
+          cp wear/build/test-results/testDebugUnitTest/TEST-com.repforge.app.wear.WearVisualPreviewJvmTest.xml wear-visual-preview/jvm/
+
+      - name: Record which source produced the images
+        if: always()
+        shell: bash
+        run: |
+          emulator_pngs=$(find wear-visual-preview/emulator -name '*.png' 2>/dev/null | wc -l)
+          jvm_pngs=$(find wear-visual-preview/jvm -name '*.png' 2>/dev/null | wc -l)
+          {
+            echo "emulator_outcome=${{ steps.emulator.outcome }}"
+            echo "emulator_pngs=$emulator_pngs"
+            echo "jvm_pngs=$jvm_pngs"
+            if (( emulator_pngs > 0 )); then echo "primary=emulator"; elif (( jvm_pngs > 0 )); then echo "primary=jvm-fallback"; else echo "primary=none"; fi
+          } | tee wear-visual-preview/source.txt
+          echo "### Wear visual preview" >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' wear-visual-preview/source.txt >> "$GITHUB_STEP_SUMMARY"
+          (( emulator_pngs > 0 || jvm_pngs > 0 ))
+
+      - name: Upload visual evidence (including diagnostics on failure)
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: trainpilot-wear-visual-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: wear-visual-preview/
+          if-no-files-found: warn
+          retention-days: 7
