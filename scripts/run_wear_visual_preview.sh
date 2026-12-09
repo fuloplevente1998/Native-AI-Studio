@@ -95,6 +95,48 @@ for setting in window_animation_scale transition_animation_scale animator_durati
 done
 adb shell wm size 454x454
 
+# First-boot Wear SysUI: the emulator image starts unprovisioned/unpaired and SysUI keeps a
+# "TrayInitializationOverlay" focused (run 48259173421: the instrumented test never got window focus).
+# Mark setup as done (emulator-only, no user data) and let SysUI settle before any test.
+mkdir -p "$out/diagnostics"
+adb shell settings put global device_provisioned 1 || true
+adb shell settings put secure user_setup_complete 1 || true
+adb shell settings put secure tv_user_setup_complete 1 >/dev/null 2>&1 || true
+adb shell settings put global setup_wizard_has_run 1 || true
+adb shell am broadcast -a com.google.android.clockwork.action.TEST_MODE >/dev/null 2>&1 || true
+adb shell pm disable-user --user 0 com.google.android.wearable.setupwizard >/dev/null 2>&1 || true
+current_focus() { adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -m1 -E '^ *mCurrentFocus=' | sed 's/^ *//' || true; }
+# Wait (and nudge) until focus leaves the overlay; a neutral system activity (Settings) is the probe.
+# Never fatal: the test still has a pixel-verified path for an invisible overlay.
+settle_focus() {
+    local label=$1 log="$out/diagnostics/focus-settle-$1.txt" n=0 focus deadline=$((SECONDS + 150))
+    adb shell am start -W -a android.settings.SETTINGS >/dev/null 2>&1 || true
+    while :; do
+        focus=$(current_focus)
+        echo "t=$SECONDS n=$n $focus" >>"$log"
+        if [[ -n "$focus" && "$focus" != *TrayInitializationOverlay* && "$focus" != *"mCurrentFocus=null"* ]]; then
+            echo "settled: $focus" | tee -a "$log"; break
+        fi
+        if (( n % 5 == 0 && n <= 25 )); then
+            adb exec-out screencap -p >"$out/diagnostics/settle-$label-$n.png" 2>/dev/null || true
+        fi
+        if (( SECONDS >= deadline )); then echo "not settled (overlay kept focus): $focus" | tee -a "$log"; break; fi
+        case $((n % 5)) in
+            1) adb shell input tap 227 227 || true ;;
+            2) adb shell input swipe 227 400 227 60 250 || true ;;
+            3) adb shell input keyevent KEYCODE_BACK || true ;;
+            4) adb shell input keyevent KEYCODE_WAKEUP || true
+               adb shell am start -W -a android.settings.SETTINGS >/dev/null 2>&1 || true ;;
+        esac
+        n=$((n + 1))
+        sleep 3
+    done
+    adb shell dumpsys window windows 2>/dev/null | tr -d '\r' | grep -E 'Window #|mCurrentFocus|mFocusedApp|isVisible|mHasSurface' \
+        >"$out/diagnostics/windows-$label.txt" || true
+    adb shell input keyevent KEYCODE_BACK || true
+}
+settle_focus boot
+
 apk=wear/build/outputs/apk/debug/wear-debug.apk
 test_apk=wear/build/outputs/apk/androidTest/debug/wear-debug-androidTest.apk
 test -s "$apk" && test -s "$test_apk"
@@ -102,13 +144,15 @@ adb install -t "$apk"
 adb install -t "$test_apk"
 package=com.TrainPilot.com
 states=(a-home-idle b-home-phone-controls c-home-watch-controls d-workout-watch e-workout-phone
-    e2-workout-phone-awaiting f-overlay-watch g-overlay-phone h-handover-requesting i-workout-paused)
+    e2-workout-phone-awaiting f-overlay-watch g-overlay-phone h-handover-requesting i-workout-paused j-workout-no-signal)
 # Same 454x454 px panel, three logical round sizes: density = 454 * 160 / dp.
 declare -A densities=([176]=413 [192]=378 [216]=336)
 for size in 176 192 216; do
     adb shell wm density "${densities[$size]}"
     sleep 3
     adb shell input keyevent KEYCODE_WAKEUP
+    # A density change restarts SysUI windows; the overlay can come back.
+    settle_focus "$size"
     # Only the preview's own output directory; no stale image from an earlier size can be pulled.
     adb shell run-as "$package" rm -rf files/wear-visual-preview
     adb logcat -c || true
@@ -122,6 +166,7 @@ for size in 176 192 216; do
     adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -E 'wearvisual|mResumedActivity|topResumedActivity|mFocusedApp' \
         >"$out/diagnostics/activities-$size.txt" || true
     adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -E 'mCurrentFocus|mFocusedApp' >"$out/diagnostics/window-focus-$size.txt" || true
+    adb exec-out screencap -p >"$out/diagnostics/after-$size.png" 2>/dev/null || true
     grep -Eq '^OK \(1 test\)' "$out/instrumentation-$size.txt"
     grep -q '^INSTRUMENTATION_CODE: -1' "$out/instrumentation-$size.txt"
     adb exec-out run-as "$package" cat "files/wear-visual-preview/meta-$size.json" >"$out/meta-$size.json"
@@ -142,7 +187,7 @@ python3 - <<'PY'
 import hashlib, json, os, pathlib, struct
 root = pathlib.Path("wear-visual-preview/emulator")
 images = []
-for path in sorted(root.glob("*/*.png")):
+for path in sorted([*root.glob("raw/*.png"), *root.glob("round/*.png")]):
     raw = path.read_bytes()
     if len(raw) < 33 or raw[:8] != b"\x89PNG\r\n\x1a\n" or raw[12:16] != b"IHDR":
         raise SystemExit(f"Invalid PNG: {path}")

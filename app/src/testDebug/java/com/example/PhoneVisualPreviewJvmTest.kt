@@ -1,0 +1,149 @@
+package com.example
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import com.example.localization.TrainPilotStrings
+import com.example.model.AppLanguage
+import com.example.model.ExerciseItem
+import com.example.model.ExerciseSetItem
+import com.example.model.ProgramDayModel
+import com.example.model.TrainingProgramModel
+import com.example.ui.components.ActiveWorkoutLiveBar
+import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.measure.ActiveStrengthWorkoutScreen
+import com.example.ui.screens.workout.ExerciseDetailScreen
+import com.example.ui.theme.TrainPilotTheme
+import com.example.ui.viewmodel.TrainPilotUiState
+import com.example.ui.viewmodel.TrainPilotViewModel
+import com.example.ui.viewmodel.mapExerciseEntity
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.LooperMode
+import java.io.File
+
+/**
+ * Phone visual preview (trainpilot-phone-visual-preview.yml): renders key phone screens with the real
+ * composables through Robolectric native graphics and writes PNGs to build/phone-visual-preview-jvm/.
+ * Debug unit tests only; DEMO fixtures in memory (bundled catalog + an invented demo program), no stores,
+ * no user data, no measurements (no heart-rate/kcal values are passed). Not emulator pixels.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w393dp-h852dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@LooperMode(LooperMode.Mode.PAUSED)
+class PhoneVisualPreviewJvmTest {
+    @get:Rule val compose = createComposeRule()
+    private val strings = TrainPilotStrings.forLanguage(AppLanguage.HU)
+    private val outDir = File("build/phone-visual-preview-jvm").apply { mkdirs() }
+
+    private fun catalog(): List<ExerciseItem> {
+        val model = TrainPilotViewModel()
+        val ids = listOf("goblet-squat", "db-floor-press", "one-arm-row")
+        val byId = com.repforge.app.data.db.TrainPilotDatabase.defaultExercises()
+            .filter { it.id in ids }.associate { it.id to model.mapExerciseEntity(it) }
+        return ids.map { id -> byId[id] ?: ExerciseItem(id, id) }
+    }
+
+    private fun demoState(): TrainPilotUiState {
+        val exercises = catalog()
+        val program = TrainingProgramModel("demo-ab", "Demó A/B", "Demo A/B", "", "", emptyList(), false, true, listOf(
+            ProgramDayModel("demo-ab:a", "A nap", "A", "A", 45, exercises),
+            ProgramDayModel("demo-ab:b", "B nap", "B", "B", 45, exercises.reversed())))
+        return TrainPilotUiState(language = AppLanguage.HU, programs = listOf(program), exercises = exercises,
+            selectedExerciseId = exercises.first().id)
+    }
+
+    /** Running demo workout: 2nd set of the first exercise is current, the first is done. */
+    private fun workout(phoneControls: Boolean): TrainPilotUiState {
+        val base = demoState()
+        return base.copy(activeWorkoutExercises = base.exercises, activeWorkoutId = "visual-preview-demo",
+            activeWorkoutGeneration = 1L, isWorkoutSessionActive = true, phoneControlsWorkout = phoneControls,
+            workoutStartedEpochMs = System.currentTimeMillis() - 14 * 60_000L,
+            activeSets = listOf(ExerciseSetItem(1, 12.5f, 12, 2, true, id = "demo-1"),
+                ExerciseSetItem(2, 12.5f, 12, 2, false, id = "demo-2"),
+                ExerciseSetItem(3, 12.5f, 12, 2, false, id = "demo-3")))
+    }
+
+    private fun capture(name: String, content: @Composable () -> Unit) {
+        compose.setContent { TrainPilotTheme { content() } }
+        compose.waitForIdle()
+        val node = compose.onRoot().fetchSemanticsNode()
+        val file = File(outDir, "$name.png")
+        compose.runOnIdle {
+            val view = (node.root as ViewRootForTest).view
+            assertTrue("$name not laid out", view.width > 0 && view.height > 0)
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(bitmap))
+                val colors = HashSet<Int>()
+                for (y in 0 until bitmap.height step 16) for (x in 0 until bitmap.width step 16) colors += bitmap.getPixel(x, y)
+                assertTrue("$name rendered a blank frame", colors.size > 8)
+                file.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+            } finally { bitmap.recycle() }
+        }
+        assertTrue("$name.png missing", file.length() > 0)
+    }
+
+    @Composable
+    private fun HomeWithLiveBar(state: TrainPilotUiState) {
+        // Same placement as MainActivity: the live bar floats at the bottom over the page.
+        Box(Modifier.fillMaxSize()) {
+            HomeScreen(state, strings, {}, {}, {}, {}, {}, {}, {})
+            ActiveWorkoutLiveBar(state, onContinue = {}, onFinish = {}, onDiscard = {}, onTakeBack = {},
+                modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
+        }
+    }
+
+    @Composable
+    private fun ActiveWorkout(state: TrainPilotUiState) {
+        ActiveStrengthWorkoutScreen(state, strings, onBack = {}, onOpenSettings = {}, onSelectMeasurementMode = {},
+            onToggleSetCompleted = {}, onAdjustSetValues = { _, _, _, _ -> }, onUndoLastSet = {}, onAdjustRestTimer = {},
+            onToggleRestRunning = {}, onSkipRest = {}, onOpenExerciseDetail = {}, onTakeBackWorkout = {})
+    }
+
+    @Test fun p1HomeIdle() = capture("p1-home-idle") { HomeScreen(demoState(), strings, {}, {}, {}, {}, {}, {}, {}) }
+
+    @Test fun p2HomeLiveBarWatchOwned() = capture("p2-home-livebar-watch-owned") { HomeWithLiveBar(workout(phoneControls = false)) }
+
+    @Test fun p3HomeLiveBarPhoneOwned() = capture("p3-home-livebar-phone-owned") { HomeWithLiveBar(workout(phoneControls = true)) }
+
+    @Test fun p4ActiveWorkoutWatchOwned() = capture("p4-active-workout-watch-owned") { ActiveWorkout(workout(phoneControls = false)) }
+
+    @Test fun p5ActiveWorkoutPhoneOwned() = capture("p5-active-workout-phone-owned") { ActiveWorkout(workout(phoneControls = true)) }
+
+    @Test fun p6ExerciseDetailWithStill() {
+        val state = demoState()
+        compose.setContent { TrainPilotTheme {
+            ExerciseDetailScreen(state, onBack = {}, onOpenSettings = {}, onAddExerciseToWorkout = {}, onStartDemoWithExercise = {})
+        } }
+        // The bundled movement still (assets) loads on Dispatchers.IO; wait for its caption, then capture.
+        runCatching { compose.waitUntil(8_000) { compose.onAllNodesWithText("Mozdulatminta").fetchSemanticsNodes().isNotEmpty() } }
+        val node = compose.onRoot().fetchSemanticsNode()
+        val file = File(outDir, "p6-exercise-detail-still.png")
+        compose.runOnIdle {
+            val view = (node.root as ViewRootForTest).view
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(bitmap))
+                file.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+            } finally { bitmap.recycle() }
+        }
+        assertTrue("p6 png missing", file.length() > 0)
+    }
+}

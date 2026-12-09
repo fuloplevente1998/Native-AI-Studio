@@ -37,6 +37,8 @@ class WearVisualPreviewActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val stateId = requireNotNull(intent.getStringExtra(EXTRA_STATE)) { "Missing wear preview state" }
         require(stateId in WEAR_VISUAL_PREVIEW_STATES) { "Unknown wear preview state: $stateId" }
+        // Process-wide pulse anchor: reset so every fresh state shows the real "Mérés indul…" start window.
+        WearPulseWaitClock.clear()
         val previewContext = WearVisualPreviewContext(this)
         setContent {
             WearVisualPreviewScreen(stateId, previewContext)
@@ -67,8 +69,8 @@ internal fun WearVisualPreviewScreen(stateId: String, previewContext: WearVisual
                     onComplete = {}, onPrevious = {}, onNext = {}, onSelectExercise = {}, onSkipRest = {},
                     onFinish = {}, onDiscard = {}, onResumeWorkout = {}, onRetry = {}, onDismissClosure = {},
                     onOpenPhone = {}, onRefreshJournal = {},
-                    // No measurement payload: the UI must show its "missing" state, never 0.
-                    health = remember { mutableStateOf<org.json.JSONObject?>(null) },
+                    // No heart-rate sample: the UI must show its start/"no signal" state, never 0.
+                    health = remember { mutableStateOf(fixture.health) },
                     measuring = remember { mutableStateOf(false) },
                     gpsEnabled = remember { mutableStateOf(false) },
                     requestedRoute = remember { mutableStateOf<String?>(null) }, onRouteConsumed = {},

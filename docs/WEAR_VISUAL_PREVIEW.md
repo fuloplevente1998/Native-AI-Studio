@@ -33,6 +33,14 @@ Kép csak akkor mentődik, ha az Activity RESUMED, fókuszban van, a kért álla
 `mCurrentFocus` a képkészítés előtt és után is a preview ablak; óralap vagy más ablak esetén a teszt hibával bukik.
 Diagnosztika méretenként: `emulator/diagnostics/` (teljes és szűrt logcat, `dumpsys activity`/`window` fókusz).
 
+**SysUI overlay (2. futás, 19be94c3):** az API 34 Wear emulátor első boot után a `TrayInitializationOverlay` ablakot
+tartja fókuszban, ezért a teszt sosem kapott fókuszt. Javítás: a script beállítja a `device_provisioned`/`user_setup_complete`
+jelzőket, letiltja a setupwizardot (csak emulátor), és méretenként `settle_focus` (Settings-próba, koppintás/söprés/BACK,
+max. 150 s; napló `diagnostics/focus-settle-*.txt`, képek `settle-*.png`, ablaklista `windows-*.txt`). Ha az overlay mégis
+fókuszban marad, a teszt csak akkor fogad el képet, ha az emulátor-képernyőkép ≥97%-ban megegyezik a preview ablak saját
+felületével (`PixelCopy`, ±24/csatorna) – azaz semmi nem takarja; `meta-<dp>.json` `verification` mezője:
+`window-focus` vagy `pixel-verified:<arány>`.
+
 1. futás (PR #521, 97bd6e62) tanulsága: egyetlen Activity + `show()` + STARTED-on tartott kompozíció mellett csak
 az első állapot látszott, a többi az óralapot mutatta; ezért váltottunk állapotonkénti friss indításra és fókuszkapura.
 
@@ -41,13 +49,35 @@ az első állapot látszott, a többi az óralapot mutatta; ezért váltottunk �
 | `a-home-idle` | kezdőlap, nincs edzés |
 | `b-home-phone-controls` | kezdőlap, futó edzés, telefon vezérel → „⌚ Átvétel” |
 | `c-home-watch-controls` | kezdőlap, futó edzés, óra vezérel → „📱 Átadás” |
-| `d-workout-watch` | edzésképernyő (sorozat), óra vezérel |
-| `e-workout-phone` | edzésképernyő, telefon vezérel (átadás utáni véglegesített állapot) |
+| `d-workout-watch` | edzésképernyő (sorozat), óra vezérel → „📱 Átadás” pill (ha elfér), pulzus „♥ Mérés indul…” |
+| `e-workout-phone` | edzésképernyő, telefon vezérel (átadás utáni véglegesített állapot) → „⌚ Átvétel” pill, „♥ Mérés indul…” |
 | `e2-workout-phone-awaiting` | edzésképernyő, telefonos automata vár (`awaitingPhone`) → alsó „… Telefon” |
 | `f-overlay-watch` | vezérlő-overlay, óra vezérel |
 | `g-overlay-phone` | vezérlő-overlay, telefon vezérel |
 | `h-handover-requesting` | „Átvétel kérése…” (függő `handoff193`, cél: óra) |
 | `i-workout-paused` | szünetelő edzés (óra vezérel) |
+| `j-workout-no-signal` | edzésképernyő, érzékelő `unavailable` (csak állapotjelző, érték nincs) → „♥ – nincs jel” |
+
+A „Mérés indul…” állapot valódi: minta nélkül az első ~7 mp-ben látszik; a `WearPulseWaitClock` horgonyát az Activity
+állapotonként nullázza, így minden állapot friss indulásként renderel.
+
+## Telefon vizuális előnézet (JVM)
+
+Workflow **TrainPilot phone visual preview (JVM)** (`.github/workflows/trainpilot-phone-visual-preview.yml`,
+`workflow_dispatch` + PR a `ci/wear-visual-preview` ágról). `app/src/testDebug/.../PhoneVisualPreviewJvmTest.kt` a valódi
+composable-öket rendereli Robolectric natív grafikával (393×852 dp, xhdpi), DEMO adattal (beépített katalógus + demó
+program; nincs tár, felhasználói adat vagy mérés). Nem emulátorpixel; emulátoros telefon-job nincs (a meglévő
+`trainpilot-visual-preview.yml` a widgetekhez). Artifact `trainpilot-phone-visual-preview-<run>-<attempt>`: `jvm/*.png`,
+`manifest.json` (SHA, méret, sha256), nyers JUnit XML. A teszt a fő JVM-regresszióban is fut (nincs skip).
+
+| Kód | Képernyő |
+|---|---|
+| `p1-home-idle` | kezdőlap, nincs edzés |
+| `p2-home-livebar-watch-owned` | kezdőlap + élő sáv, óra vezérel → letiltott Befejezés, „Visszavétel” |
+| `p3-home-livebar-phone-owned` | kezdőlap + élő sáv, telefon vezérel → Folytatás/Befejezés |
+| `p4-active-workout-watch-owned` | súlyzós edzésképernyő, óra vezérel → „Edzés visszavétele” |
+| `p5-active-workout-phone-owned` | súlyzós edzésképernyő, telefon vezérel |
+| `p6-exercise-detail-still` | gyakorlat részletei (Goblet guggolás) a beépített mozdulat-állóképpel (koppintásra videó) |
 
 ## Elemzés (i): hol látszik csak „Telefon” az edzésfelületen
 

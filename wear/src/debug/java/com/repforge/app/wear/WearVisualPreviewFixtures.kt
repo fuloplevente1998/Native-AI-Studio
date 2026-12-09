@@ -14,8 +14,9 @@ import org.json.JSONObject
 /**
  * Debug-only wear visual preview (CI screenshots). Fixed DEMO workout states, held only in this
  * process' memory: nothing here is saved to a store, published to the phone or logged. There is no
- * health/sensor payload at all, so every heart-rate row shows the real "missing" rendering ("–"),
- * never 0 or an invented number.
+ * heart-rate sample at all: workout pages show the real "♥ Mérés indul…" start state (the wait clock is
+ * reset per Activity), and `j-workout-no-signal` carries only an availability flag ("unavailable"), so it
+ * shows "♥ – nincs jel". Never 0 or an invented number.
  */
 val WEAR_VISUAL_PREVIEW_STATES: List<String> = listOf(
     "a-home-idle",
@@ -28,12 +29,15 @@ val WEAR_VISUAL_PREVIEW_STATES: List<String> = listOf(
     "g-overlay-phone",
     "h-handover-requesting",
     "i-workout-paused",
+    "j-workout-no-signal",
 )
 
 internal data class WearVisualPreviewFixture(
     val route: String,
     val workout: WearWorkout?,
     val overlay: Boolean = false,
+    /** Health status only (no bpm/kcal value): drives the pulse line's "no signal" state. */
+    val health: JSONObject? = null,
 )
 
 internal object WearVisualPreviewFixtures {
@@ -90,6 +94,8 @@ internal object WearVisualPreviewFixtures {
             handoff193 = JSONObject().put("state", "requested").put("source", "phone").put("target", "watch")
                 .put("epoch", 4).toString()))
         "i-workout-paused" -> WearVisualPreviewFixture("workout", watchOwned(home, now).copy(workoutPaused = true))
+        "j-workout-no-signal" -> WearVisualPreviewFixture("workout", watchOwned(home, now),
+            health = JSONObject().put("workoutId", WORKOUT_ID).put("state", "active").put("heartRateAvailability", "unavailable"))
         else -> throw IllegalArgumentException("Unknown wear preview state: $id")
     }
 }
