@@ -66,6 +66,8 @@ class HandoverBannerOnceTest {
         assertFalse("transfer pending", workoutNeedsPhoneResume(acknowledged.copy(watchControlPending = true), paused = true))
         assertFalse("saving", workoutNeedsPhoneResume(acknowledged.copy(isSavingWorkout = true), paused = true))
         assertFalse("no workout", workoutNeedsPhoneResume(acknowledged.copy(isWorkoutSessionActive = false), paused = true))
+        assertFalse("GPS screen has its own control", workoutNeedsPhoneResume(
+            acknowledged.copy(currentSubScreen = com.example.model.SubScreen.ACTIVE_OUTDOOR_GPS), paused = true))
     }
 
     /** FIXES_handover_resume B: Continue on the workout screen resumes the durable frame and the bar follows at once. */

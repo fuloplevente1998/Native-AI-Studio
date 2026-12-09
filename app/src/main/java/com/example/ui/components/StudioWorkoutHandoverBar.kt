@@ -52,7 +52,9 @@ internal fun workoutBannerIsError(state: TrainPilotUiState): Boolean = when (sta
  * returned it, #193 explicit Continue) offers the explicit Continue here; nothing resumes on its own.
  */
 internal fun workoutNeedsPhoneResume(state: TrainPilotUiState, paused: Boolean): Boolean =
-    paused && state.isWorkoutSessionActive && state.phoneControlsWorkout && !state.watchControlPending && !state.isSavingWorkout
+    paused && state.isWorkoutSessionActive && state.phoneControlsWorkout && !state.watchControlPending && !state.isSavingWorkout &&
+        // The outdoor GPS screen keeps its own pause/continue control.
+        state.currentSubScreen != SubScreen.ACTIVE_OUTDOOR_GPS
 
 /** Compact presentation only. The native ownership, ACK and command guards remain unchanged. */
 @Composable
