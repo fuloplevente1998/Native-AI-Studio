@@ -743,6 +743,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onPreviousExercise = { viewModel.previousActiveExercise() },
                             onNextExercise = nextWithFeedback,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
+                            onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
                             exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
                                 onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
@@ -763,6 +764,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onPreviousExercise = { viewModel.previousActiveExercise() },
                             onNextExercise = nextWithFeedback,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
+                            onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
                             exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
                                 onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
@@ -797,6 +799,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onPreviousExercise = { viewModel.previousActiveExercise() },
                             onNextExercise = nextWithFeedback,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
+                            onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
                             exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
                                 onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
@@ -1287,7 +1290,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     onContinue = { viewModel.returnToActiveWorkout() },
                     onFinish = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY, MainTab.WORKOUT) },
                     onDiscard = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
-                    modifier = Modifier.widthIn(max = contentMaxWidth)
+                    modifier = Modifier.widthIn(max = contentMaxWidth),
+                    onTakeBack = { viewModel.toggleWatchControlMode(context as? android.app.Activity) }
                 )
             }
 

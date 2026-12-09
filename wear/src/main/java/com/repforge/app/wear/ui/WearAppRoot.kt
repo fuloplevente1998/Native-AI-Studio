@@ -118,16 +118,26 @@ internal fun TrainPilotWearApp(
     // az onRequestOwnership193-on át, ill. a telefonos megnyitás); a visszajelzés a tartós állapotot követi.
     val handoverAction = wearHandoverAction(workout.value)
     val handoverEnabled = wearHandoverEnabled(handoverAction, phoneConnected?.value, onRequestOwnership193 != null)
+    // Átvétel → folytatás egy lépésben: a gomb megnyomásakor rögzített edzés; nem mentett (folyamathalál után nincs
+    // automatikus folytatás), a képernyő elhagyásakor törlődik.
+    var handoverResumeToken by remember { mutableStateOf<String?>(null) }
     val onHandover: (WearHandoverAction) -> Unit = { action ->
-        wearHandoverDispatch(action, onRequestOwnership193, onOpenPhone)?.let { route = it }
+        val token = wearHandoverResumeToken(action, workout.value)
+        wearHandoverDispatch(action, onRequestOwnership193, onOpenPhone)?.let { handoverResumeToken = token; route = it }
     }
     var handoverSeen by remember { mutableStateOf<WearHandoverAction?>(null) }
     LaunchedEffect(route, handoverAction) {
         if (route == WEAR_HANDOVER_ROUTE) {
             val exit = wearHandoverExitRoute(handoverSeen, handoverAction)
+            if (exit != null) {
+                // Egyszer: a token a hívás előtt törlődik; a meglévő „Folytatás az órán” belépési pont fut.
+                val resume = wearHandoverAutoResume(handoverResumeToken, handoverSeen, handoverAction, workout.value)
+                handoverResumeToken = null
+                if (resume) onResumeWorkout()
+            }
             handoverSeen = if (exit == null) handoverAction else null
             if (exit != null) route = exit
-        } else handoverSeen = null
+        } else { handoverSeen = null; handoverResumeToken = null }
     }
     BackHandler(enabled=touchLocked) { /* System Home/Power remain available; Back cannot open a hidden app action. */ }
     fun openMeasurement(item: MiniJournalWorkout, origin: String) {
@@ -247,7 +257,7 @@ internal fun TrainPilotWearApp(
                         onRetry = { saveSync?.value?.let { onRetrySync?.invoke(it.workoutId) } },
                         onBack = { route=syncBackRoute })
                     route == WEAR_HANDOVER_ROUTE && active != null ->
-                        WearHandoverPendingScreen(handoverAction, onBack = { route = "home" })
+                        WearHandoverPendingScreen(handoverAction, onBack = { handoverResumeToken = null; route = "home" })
                     route == "ownership193" && active?.ownershipProtocol193==1 ->
                         OwnershipScreen193(active,phoneConnected?.value,onRequestOwnership193,onRetryOwnership193,
                             onResumeWorkout,onOpenPhone,onBack={route="menu"},onGps={route="gpsRoute193"})
