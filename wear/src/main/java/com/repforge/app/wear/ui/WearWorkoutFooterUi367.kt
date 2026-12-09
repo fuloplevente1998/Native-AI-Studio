@@ -57,7 +57,7 @@ internal fun WearPrimaryFooter(
     }
 }
 
-/** Fixed heart-rate row above the action: never covered, "–" when nothing real is measured. */
+/** Fixed heart-rate row above the action: never covered; starting / value / "– nincs jel", never 0. */
 @Composable
 internal fun WearPinnedPulse(workout: WearWorkout, health: JSONObject?) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -65,11 +65,16 @@ internal fun WearPinnedPulse(workout: WearWorkout, health: JSONObject?) {
         while (true) { now = System.currentTimeMillis(); delay(1000L) }
     }
     val pulse = wearWorkoutPulse(health, workout.workoutId, now)
+    // mockup 4: "Mérés indul…" for the first ~7 s without a sample, then "– nincs jel"; never 0. The anchor lives
+    // per workout outside the composition, so recomposition or returning to this screen does not restart it.
+    val waitingSince = WearPulseWaitClock.observe(workout.workoutId, pulse.bpm != null,
+        wearPulseRestarting(health, workout.workoutId), now)
+    val line = wearPulseLine(pulse, health, workout.workoutId, waitingSince, now)
     val fontScale = LocalDensity.current.fontScale
     val scale = fontScale.coerceAtMost(1.1f) / fontScale
     Text(
-        "♥ " + (pulse.bpm?.let { "$it bpm" } ?: "–"),
-        color = if (pulse.live) LocalWearHomeTheme.current.secondaryColor else Muted,
+        wearPulseLineText(line, pulse.bpm),
+        color = if (line == WearPulseLine.VALUE && pulse.live) LocalWearHomeTheme.current.secondaryColor else Muted,
         fontSize = (11.5f * scale).sp, lineHeight = (13f * scale).sp, fontWeight = FontWeight.SemiBold,
         // Visible: a descender or the larger heart glyph must never be clipped by the fixed 14 dp row.
         maxLines = 1, overflow = TextOverflow.Visible, modifier = Modifier.testTag("wear-live-pulse"),

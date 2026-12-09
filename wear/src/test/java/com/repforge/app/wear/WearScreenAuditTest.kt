@@ -143,6 +143,17 @@ class WearScreenAuditTest {
             WearWorkoutControlOverlay(workout = timed, timerPause = null, workoutPause = {}, onPrevious = {}, onNext = {},
                 onFinish = {}, onDiscard = {}, onMore = {}, onDismiss = {})
         }
+        // mockup 4: phone-owned overlay (middle slot "⌚ Átvétel", only "Vége" below) and watch-owned with pause
+        shoot("$suffix-overlay-handover-phone", round) {
+            WearWorkoutControlOverlay(workout = strength.copy(ownershipProtocol193 = 1, timerOwner = "phone"), timerPause = null,
+                onPhoneControl = {}, onPrevious = {}, onNext = {}, onFinish = {}, onDiscard = {}, onMore = {}, onDismiss = {},
+                handover = WearHandoverAction.TAKE_OVER, handoverEnabled = true, onHandover = {})
+        }
+        shoot("$suffix-overlay-handover-watch", round) {
+            WearWorkoutControlOverlay(workout = strength.copy(ownershipProtocol193 = 1, timerOwner = "watch"), timerPause = null,
+                workoutPause = {}, onPrevious = {}, onNext = {}, onFinish = {}, onDiscard = {}, onMore = {}, onDismiss = {},
+                handover = WearHandoverAction.GIVE_TO_PHONE, handoverEnabled = true, onHandover = {})
+        }
         shoot("$suffix-summary", round) { app("summary", closure = WearClosure("c", "w1", "finishWorkout", "done", "", 3120, 3, 8)) }
         val written = File("build/test-results/wear-screens").listFiles()?.count { it.name.startsWith(suffix) } ?: 0
         assertTrue("screens written: $written", written >= routes.size + workoutRoutes.size)
