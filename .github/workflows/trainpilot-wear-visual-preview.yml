@@ -91,18 +91,24 @@ jobs:
       - name: Record which source produced the images
         if: always()
         shell: bash
+        env:
+          EMULATOR_OUTCOME: ${{ steps.emulator.outcome || 'not-run' }}
+        # GitHub runs bash with -eo pipefail: a missing directory made `find | wc -l` fail the step before.
         run: |
-          emulator_pngs=$(find wear-visual-preview/emulator -name '*.png' 2>/dev/null | wc -l)
-          jvm_pngs=$(find wear-visual-preview/jvm -name '*.png' 2>/dev/null | wc -l)
+          count_pngs() { if [[ -d "$1" ]]; then find "$1" -type f -name '*.png' | wc -l; else echo 0; fi; }
+          emulator_pngs=$(count_pngs wear-visual-preview/emulator)
+          jvm_pngs=$(count_pngs wear-visual-preview/jvm)
+          # Images count as evidence only from a source whose own step succeeded (the test rejects watch-face captures).
+          if [[ "$EMULATOR_OUTCOME" != success ]]; then emulator_pngs=0; fi
           {
-            echo "emulator_outcome=${{ steps.emulator.outcome }}"
+            echo "emulator_outcome=$EMULATOR_OUTCOME"
             echo "emulator_pngs=$emulator_pngs"
             echo "jvm_pngs=$jvm_pngs"
             if (( emulator_pngs > 0 )); then echo "primary=emulator"; elif (( jvm_pngs > 0 )); then echo "primary=jvm-fallback"; else echo "primary=none"; fi
           } | tee wear-visual-preview/source.txt
           echo "### Wear visual preview" >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/- /' wear-visual-preview/source.txt >> "$GITHUB_STEP_SUMMARY"
-          (( emulator_pngs > 0 || jvm_pngs > 0 ))
+          if (( emulator_pngs == 0 && jvm_pngs == 0 )); then echo "No accepted screenshots" >&2; exit 1; fi
 
       - name: Upload visual evidence (including diagnostics on failure)
         if: always()

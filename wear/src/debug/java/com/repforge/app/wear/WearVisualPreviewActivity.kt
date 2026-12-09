@@ -1,65 +1,59 @@
 package com.repforge.app.wear
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.key
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.LifecycleRegistry
-import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.wear.compose.material3.MaterialTheme
 
 /**
  * Debug-only host for wear visual previews (emulator screenshots and the Robolectric fallback).
- * It renders the real [TrainPilotWearApp] with [WearVisualPreviewFixtures]; every callback is a no-op.
+ * One Activity instance renders exactly one state, given in the launch Intent ([EXTRA_STATE]); the
+ * test starts a fresh instance per state, so no state depends on the previous one. It renders the real
+ * [TrainPilotWearApp] with [WearVisualPreviewFixtures]; every callback is a no-op.
  *
- * The composition's lifecycle stops at STARTED (never RESUMED), so the real daily-health code does not
- * register or clear Health Services listeners, and [WearVisualPreviewContext] keeps preferences in memory.
+ * Normal Activity lifecycle (RESUMED, focused window). Side effects are blocked by the composition's
+ * [WearVisualPreviewContext]: preferences live in memory and service binding/starting is refused, so the
+ * real daily-health code cannot register or clear Health Services listeners from the preview.
  */
 class WearVisualPreviewActivity : ComponentActivity() {
-    private val previewLifecycle = object : LifecycleOwner {
-        val registry = LifecycleRegistry(this)
-        override val lifecycle: Lifecycle get() = registry
-    }
-    private val state = mutableStateOf<String?>(null)
+    /** The state whose content has been composed and applied at least once (read on the main thread). */
+    @Volatile var renderedState: String? = null
+        private set
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        previewLifecycle.registry.currentState = Lifecycle.State.STARTED
-        val previewContext = WearVisualPreviewContext(this)
-        val view = ComposeView(this)
-        view.setViewTreeLifecycleOwner(previewLifecycle)
-        view.setContent { state.value?.let { WearVisualPreviewScreen(it, previewContext) } }
-        setContentView(view)
-    }
-
-    /** Shows one of [WEAR_VISUAL_PREVIEW_STATES]; call on the main thread. */
-    fun show(stateId: String) {
+        val stateId = requireNotNull(intent.getStringExtra(EXTRA_STATE)) { "Missing wear preview state" }
         require(stateId in WEAR_VISUAL_PREVIEW_STATES) { "Unknown wear preview state: $stateId" }
-        state.value = stateId
+        val previewContext = WearVisualPreviewContext(this)
+        setContent {
+            WearVisualPreviewScreen(stateId, previewContext)
+            SideEffect { renderedState = stateId }
+        }
     }
 
-    override fun onDestroy() {
-        previewLifecycle.registry.currentState = Lifecycle.State.DESTROYED
-        super.onDestroy()
+    companion object {
+        const val EXTRA_STATE = "wearVisualPreviewState"
+        fun intent(context: Context, stateId: String): Intent =
+            Intent(context, WearVisualPreviewActivity::class.java).putExtra(EXTRA_STATE, stateId)
     }
 }
 
 @Composable
 internal fun WearVisualPreviewScreen(stateId: String, previewContext: WearVisualPreviewContext) {
-    // key: a new state never inherits the previous state's saveable route or overlay timers.
-    key(stateId) {
+    run {
         val home = remember { WearVisualPreviewFixtures.home() }
         val fixture = remember { WearVisualPreviewFixtures.state(stateId, home) }
         CompositionLocalProvider(LocalContext provides previewContext) {

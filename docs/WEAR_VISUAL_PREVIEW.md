@@ -14,7 +14,8 @@ aláíró változatlan. A `wear/build.gradle.kts` csak `testInstrumentationRunne
 - Eredmény: artifact `trainpilot-wear-visual-preview-<run>-<attempt>` (7 nap):
   `emulator/raw/<dp>-<állapot>.png` (nyers 454×454 emulátorpixel), `emulator/round/…` (kerek maszkkal, ahogy az órán látszik),
   `emulator/manifest.json` (SHA, API, ujjlenyomat, system image, méret/dpi/`isScreenRound`, PNG sha256),
-  ill. tartaléknál `jvm/<dp>/<állapot>.png`. `source.txt` mondja meg, melyik a forrás (`primary=emulator|jvm-fallback`).
+  ill. tartaléknál `jvm/<dp>/<állapot>.png`. `source.txt` mondja meg, melyik a forrás (`primary=emulator|jvm-fallback`);
+  emulátorképet csak sikeres emulátoros lépés után számol.
 
 **Elsődleges:** Wear OS emulátor (`system-images;android-34;android-wear;x86_64`, ha nincs: android-33, majd android-30 x86),
 `wearos_large_round` profil, 454×454 px panel; a három logikai méret `wm density`-vel: 176 dp = 413 dpi, 192 dp = 378 dpi,
@@ -25,8 +26,15 @@ qualifier) – nem emulátorpixel. `auto` módban csak akkor fut, ha az emuláto
 
 A valódi `TrainPilotWearApp` renderel (`WearVisualPreviewActivity`), a fixture csak a processz memóriájában él
 (`WearVisualPreviewFixtures`): nincs tárba írás, telefonra küldés, naplózás. Health payload nincs, ezért a
-pulzussor a valódi hiányzó állapotot mutatja („♥ –”), sosem 0-t. A preferenciák memóriában (`WearVisualPreviewContext`),
-a kompozíció életciklusa STARTED (nem RESUMED), így a napi egészség kód Health Services hívást sem indít.
+pulzussor a valódi hiányzó állapotot mutatja („♥ –”), sosem 0-t. A `WearVisualPreviewContext` a preferenciákat
+memóriában tartja, a szolgáltatás-kötést/-indítást elutasítja, így a napi egészség kód nem éri el a Health Servicest.
+Állapotonként friss Activity indul (Intent extra `wearVisualPreviewState`), normál RESUMED életciklussal.
+Kép csak akkor mentődik, ha az Activity RESUMED, fókuszban van, a kért állapotot kirajzolta, és a `dumpsys window`
+`mCurrentFocus` a képkészítés előtt és után is a preview ablak; óralap vagy más ablak esetén a teszt hibával bukik.
+Diagnosztika méretenként: `emulator/diagnostics/` (teljes és szűrt logcat, `dumpsys activity`/`window` fókusz).
+
+1. futás (PR #521, 97bd6e62) tanulsága: egyetlen Activity + `show()` + STARTED-on tartott kompozíció mellett csak
+az első állapot látszott, a többi az óralapot mutatta; ezért váltottunk állapotonkénti friss indításra és fókuszkapura.
 
 | Kód | Állapot |
 |---|---|

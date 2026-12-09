@@ -7,6 +7,8 @@ import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.os.Looper
+import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -35,10 +37,13 @@ class WearVisualPreviewJvmTest {
             Locale.setDefault(Locale.forLanguageTag("hu"))
             val dir = File("build/wear-visual-preview-jvm/$size").apply { mkdirs() }
             for (state in WEAR_VISUAL_PREVIEW_STATES) {
-                val controller = Robolectric.buildActivity(WearVisualPreviewActivity::class.java).setup()
+                val intent = WearVisualPreviewActivity.intent(ApplicationProvider.getApplicationContext(), state)
+                val controller = Robolectric.buildActivity(WearVisualPreviewActivity::class.java, intent).setup()
                 val activity = controller.get()
-                activity.show(state)
                 repeat(6) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(250)) }
+                // Same gate as the emulator test: a fresh, resumed instance that composed exactly this state.
+                assertEquals("not resumed: $state", Lifecycle.State.RESUMED, activity.lifecycle.currentState)
+                assertEquals("state not composed", state, activity.renderedState)
                 val view = activity.window.decorView
                 assertTrue("preview not laid out: $state", view.width > 0 && view.height > 0)
                 val raw = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)

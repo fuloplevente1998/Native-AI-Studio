@@ -1,8 +1,13 @@
 package com.repforge.app.wear
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
+import android.content.ServiceConnection
 import android.content.SharedPreferences
+import androidx.annotation.RequiresApi
+import java.util.concurrent.Executor
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -91,11 +96,22 @@ internal object WearVisualPreviewFixtures {
 
 /**
  * The preview composition sees this context: SharedPreferences live in memory only, so the real UI
- * code (touch lock, feedback, daily health toggles) can neither read nor change the app's stores.
+ * code (touch lock, feedback, daily health toggles) can neither read nor change the app's stores, and
+ * binding or starting services is refused, so no Health Services client (passive listener register/clear)
+ * or recording service can be reached from the preview. getApplicationContext() stays this wrapper.
  */
 internal class WearVisualPreviewContext(base: Context) : ContextWrapper(base) {
     private val stores = HashMap<String, SharedPreferences>()
     override fun getApplicationContext(): Context = this
+    override fun bindService(service: Intent, conn: ServiceConnection, flags: Int): Boolean = false
+    override fun bindService(service: Intent, flags: Int, executor: Executor, conn: ServiceConnection): Boolean = false
+    @RequiresApi(34) override fun bindService(service: Intent, conn: ServiceConnection, flags: Context.BindServiceFlags): Boolean = false
+    @RequiresApi(34) override fun bindService(service: Intent, flags: Context.BindServiceFlags, executor: Executor, conn: ServiceConnection): Boolean = false
+    override fun bindIsolatedService(service: Intent, flags: Int, instanceName: String, executor: Executor, conn: ServiceConnection): Boolean = false
+    @RequiresApi(34) override fun bindIsolatedService(service: Intent, flags: Context.BindServiceFlags, instanceName: String, executor: Executor,
+                                     conn: ServiceConnection): Boolean = false
+    override fun startService(service: Intent?): ComponentName? = null
+    override fun startForegroundService(service: Intent?): ComponentName? = null
     override fun getSharedPreferences(name: String?, mode: Int): SharedPreferences =
         synchronized(stores) { stores.getOrPut(name.orEmpty()) { MemoryPreferences() } }
     override fun deleteSharedPreferences(name: String?): Boolean = synchronized(stores) { stores.remove(name.orEmpty()) != null }

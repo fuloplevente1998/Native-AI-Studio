@@ -109,8 +109,19 @@ for size in 176 192 216; do
     adb shell wm density "${densities[$size]}"
     sleep 3
     adb shell input keyevent KEYCODE_WAKEUP
+    # Only the preview's own output directory; no stale image from an earlier size can be pulled.
+    adb shell run-as "$package" rm -rf files/wear-visual-preview
+    adb logcat -c || true
     adb shell am instrument -w -r -e class com.repforge.app.wear.WearVisualPreviewTest -e sizeDp "$size" \
         "$package.test/androidx.test.runner.AndroidJUnitRunner" | tr -d '\r' | tee "$out/instrumentation-$size.txt"
+    # Diagnostics first, so a failed run still shows why (crash, finish, focus, watch face).
+    mkdir -p "$out/diagnostics"
+    timeout 20 adb logcat -d -v threadtime >"$out/diagnostics/logcat-$size-full.txt" 2>&1 || true
+    grep -E ' F |FATAL|AndroidRuntime|TrainPilot|WearVisualPreview|ActivityTaskManager|ActivityManager: (Force|Kill|Process)' \
+        "$out/diagnostics/logcat-$size-full.txt" >"$out/diagnostics/logcat-$size-filtered.txt" || true
+    adb shell dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -i -E 'wearvisual|mResumedActivity|topResumedActivity|mFocusedApp' \
+        >"$out/diagnostics/activities-$size.txt" || true
+    adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -E 'mCurrentFocus|mFocusedApp' >"$out/diagnostics/window-focus-$size.txt" || true
     grep -Eq '^OK \(1 test\)' "$out/instrumentation-$size.txt"
     grep -q '^INSTRUMENTATION_CODE: -1' "$out/instrumentation-$size.txt"
     adb exec-out run-as "$package" cat "files/wear-visual-preview/meta-$size.json" >"$out/meta-$size.json"

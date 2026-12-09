@@ -6,7 +6,10 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.util.Log
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -17,9 +20,11 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /**
- * Wear visual preview on a real Wear OS emulator (trainpilot-wear-visual-preview.yml). Takes real
- * emulator screenshots of the debug-only [WearVisualPreviewActivity]; writes only to this app's
- * private files/wear-visual-preview directory, which the CI script pulls with run-as.
+ * Wear visual preview on a real Wear OS emulator (trainpilot-wear-visual-preview.yml). For every state
+ * a fresh, debug-only [WearVisualPreviewActivity] is launched; a screenshot is saved only when that
+ * Activity is RESUMED, focused, has composed the requested state and owns the focused window before and
+ * after the capture. A watch face or any other window fails the test instead of becoming evidence.
+ * Writes only to this app's private files/wear-visual-preview directory (pulled by the CI script).
  */
 @RunWith(AndroidJUnit4::class)
 class WearVisualPreviewTest {
@@ -46,6 +51,27 @@ class WearVisualPreviewTest {
         return out
     }
 
+    private fun shell(command: String): String {
+        val pfd = instrumentation.uiAutomation.executeShellCommand(command)
+        return ParcelFileDescriptor.AutoCloseInputStream(pfd).bufferedReader().use { it.readText() }
+    }
+
+    /** The focused window line from dumpsys, e.g. "mCurrentFocus=Window{… com.TrainPilot.com/…WearVisualPreviewActivity}". */
+    private fun focusedWindow(): String =
+        shell("dumpsys window").lineSequence().map { it.trim() }
+            .firstOrNull { it.startsWith("mCurrentFocus=") } ?: "mCurrentFocus=<missing>"
+
+    private fun ownsFocus(focus: String) =
+        focus.contains(context.packageName + "/") && focus.contains("WearVisualPreviewActivity")
+
+    private fun waitUntil(timeoutMs: Long, what: String, condition: () -> Boolean) {
+        val deadline = SystemClock.uptimeMillis() + timeoutMs
+        while (!condition()) {
+            check(SystemClock.uptimeMillis() < deadline) { "Timed out waiting for $what" }
+            SystemClock.sleep(100)
+        }
+    }
+
     @Test
     fun wearScreenshots() {
         val size = InstrumentationRegistry.getArguments().getString("sizeDp") ?: "device"
@@ -53,17 +79,29 @@ class WearVisualPreviewTest {
         val root = File(context.filesDir, "wear-visual-preview")
         val metrics = context.resources.displayMetrics
         val shots = JSONArray()
-        ActivityScenario.launch(WearVisualPreviewActivity::class.java).use { scenario ->
-            for (state in WEAR_VISUAL_PREVIEW_STATES) {
-                scenario.onActivity { it.show(state) }
+        for (state in WEAR_VISUAL_PREVIEW_STATES) {
+            ActivityScenario.launch<WearVisualPreviewActivity>(WearVisualPreviewActivity.intent(context, state)).use { scenario ->
+                check(scenario.state == Lifecycle.State.RESUMED) { "$state: activity is ${scenario.state}, not RESUMED" }
+                waitUntil(5_000, "$state composed and focused") {
+                    var ready = false
+                    scenario.onActivity { ready = it.renderedState == state && it.hasWindowFocus() && it.window.decorView.isLaidOut }
+                    ready
+                }
                 instrumentation.waitForIdleSync()
                 SystemClock.sleep(900) // page/overlay transitions are at most 180 ms; spinner keeps running
+                val before = focusedWindow()
+                check(ownsFocus(before)) { "$state: preview is not the focused window ($before)" }
                 val full = checkNotNull(instrumentation.uiAutomation.takeScreenshot()) { "Emulator screenshot failed: $state" }
                 try {
+                    val after = focusedWindow()
+                    check(ownsFocus(after)) { "$state: focus changed during capture ($after)" }
+                    check(scenario.state == Lifecycle.State.RESUMED) { "$state: activity left RESUMED during capture" }
                     save(full, File(root, "raw/$size-$state.png"))
                     val round = roundMask(full)
                     try { save(round, File(root, "round/$size-$state.png")) } finally { round.recycle() }
-                    shots.put(JSONObject().put("state", state).put("width", full.width).put("height", full.height))
+                    shots.put(JSONObject().put("state", state).put("width", full.width).put("height", full.height)
+                        .put("focus", after))
+                    Log.i("TrainPilotWearPreview", "captured $size $state")
                 } finally { full.recycle() }
             }
         }
