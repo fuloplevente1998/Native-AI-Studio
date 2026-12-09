@@ -80,6 +80,28 @@ fun TrainPilotViewModel.openLogWorkoutPhotos() {
         _uiState.update { it.copy(privatePhotoWorkoutId = id) }
 }
 
+/**
+ * FIXES_handover_resume B: the explicit Continue on the workout screen itself. After a watch→phone return the
+ * workout is installed paused (#193: explicit Continue) while the user stays on the measurement screen, which had
+ * no resume control; only leaving and Continue elsewhere resumed it and re-requested the watch measurement.
+ */
+fun TrainPilotViewModel.resumeActiveWorkoutInPlace() {
+    val requested = _uiState.value
+    if (!requested.isWorkoutSessionActive || !requested.phoneControlsWorkout || requested.watchControlPending ||
+        requested.isSavingWorkout) return
+    if (!pauseActiveWorkout(false)) return
+    requestMeasurementAfterResume(requested)
+}
+
+/** Same workout and generation as the Continue the user pressed; never a newer or older session. */
+private fun TrainPilotViewModel.requestMeasurementAfterResume(requested: TrainPilotUiState) {
+    val context = nativeContext ?: return
+    ActiveWorkoutStore.current(context)?.takeIf {
+        requested.isWorkoutSessionActive && it.optString("workoutId") == requested.activeWorkoutId &&
+            it.optLong("generation") == requested.activeWorkoutGeneration
+    }?.let { queueWatchMeasurementStart(it) }
+}
+
 fun TrainPilotViewModel.returnToActiveWorkout() {
     val requested = _uiState.value
     if (!pauseActiveWorkout(false)) return
@@ -94,11 +116,7 @@ fun TrainPilotViewModel.returnToActiveWorkout() {
             backStack = updatedStack
         )
     }
-    val context = nativeContext ?: return
-    ActiveWorkoutStore.current(context)?.takeIf {
-        requested.isWorkoutSessionActive && it.optString("workoutId") == requested.activeWorkoutId &&
-            it.optLong("generation") == requested.activeWorkoutGeneration
-    }?.let { queueWatchMeasurementStart(it) }
+    requestMeasurementAfterResume(requested)
 }
 
 fun TrainPilotViewModel.stopActiveWorkoutSession(expectedWorkoutId: String? = null, expectedGeneration: Long? = null) {

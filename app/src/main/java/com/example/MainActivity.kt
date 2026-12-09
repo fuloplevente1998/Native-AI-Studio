@@ -179,6 +179,7 @@ import com.example.ui.viewmodel.renameProgram
 import com.example.ui.viewmodel.requestCalendarClear
 import com.example.ui.viewmodel.requestWatchDeviceInfo
 import com.example.ui.viewmodel.returnToActiveWorkout
+import com.example.ui.viewmodel.resumeActiveWorkoutInPlace
 import com.example.ui.viewmodel.saveAndStartIntervals
 import com.example.ui.viewmodel.saveEditorProgram
 import com.example.ui.viewmodel.saveNewBodyWeight
@@ -504,7 +505,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     // #347: decided by the screen under an open sheet (e.g. the exercise library during a
                     // swap), so the workout bar stays in place instead of disappearing and jumping back.
                     if (com.example.ui.components.isActiveMeasurementScreen(uiState.sheetHostState().currentSubScreen)) {
-                        com.example.ui.components.StudioWorkoutHandoverBar(uiState, strings) {
+                        com.example.ui.components.StudioWorkoutHandoverBar(uiState, strings,
+                            onResume = { viewModel.resumeActiveWorkoutInPlace() }) {
                             viewModel.toggleWatchControlMode(context as? android.app.Activity)
                         }
                     }

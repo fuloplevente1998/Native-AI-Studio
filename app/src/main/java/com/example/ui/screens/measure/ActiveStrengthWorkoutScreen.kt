@@ -2,7 +2,6 @@ package com.example.ui.screens
 
 import com.example.ui.theme.trainPilotScreenBackdrop
 import com.example.ui.theme.GlassScrollChrome
-import com.example.ui.theme.LocalGlassChromeUnderlap
 import com.example.ui.theme.paletteGradientChrome
 
 import com.example.ui.theme.glassCardFill
@@ -129,14 +128,10 @@ fun ActiveStrengthWorkoutScreen(
 
     StudioRestCountdown(uiState, onAdjustRestTimer)
 
-    val liveChrome = LocalGlassChromeUnderlap.current
     GlassScrollChrome(
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_strength_screen"),
-        top = {
-            if (!liveChrome) Column(Modifier.fillMaxWidth()) {
-                uiState.statusBannerMessage?.let { Text(it, color = palette.danger) }
-            }
-        },
+        // FIXES_handover_resume A: the status banner is shown once, in the sticky handover bar above the screen.
+        top = {},
         bottom = {
         // Fixed Sticky Bottom Dock:
         // 1) Sticky Rest Timer above Previous/Next (Compact flat mode by default; transitions to Large mode when scrolling down or swiping/tapping)
@@ -196,11 +191,6 @@ fun ActiveStrengthWorkoutScreen(
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = 8.dp + topInset, bottom = 16.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
-            if (liveChrome && (uiState.statusBannerMessage != null)) item(key = "measurement_status") {
-                Column(Modifier.fillMaxWidth()) {
-                    uiState.statusBannerMessage?.let { Text(it, color = palette.danger) }
-                }
-            }
             // 2775: shared header (title, day badge + Coach, exercise strip) and exercise title row.
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

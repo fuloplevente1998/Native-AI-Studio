@@ -274,7 +274,6 @@ fun ActiveBilateralWorkoutScreen(
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_bilateral_screen"),
         top = {
             if (!liveChrome) Column(Modifier.fillMaxWidth()) {
-                uiState.statusBannerMessage?.let { Text(it, color = palette.danger) }
         native.statusMessage?.let { Text(it, color = palette.danger) }
         if (target == null) Text(tr(uiState.language, "Nincs mérhető sorozat az aktuális natív gyakorlatban.",
             "No measurable set in the current native exercise.", "Kein messbarer Satz in der aktuellen nativen Übung.",
@@ -330,9 +329,8 @@ fun ActiveBilateralWorkoutScreen(
                  top = 16.dp + topInset, bottom = 16.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
-            if (liveChrome && (uiState.statusBannerMessage != null || native.statusMessage != null || target == null)) item(key = "measurement_status") {
+            if (liveChrome && (native.statusMessage != null || target == null)) item(key = "measurement_status") {
                 Column(Modifier.fillMaxWidth()) {
-                    uiState.statusBannerMessage?.let { Text(it, color = palette.danger) }
         native.statusMessage?.let { Text(it, color = palette.danger) }
         if (target == null) Text(tr(uiState.language, "Nincs mérhető sorozat az aktuális natív gyakorlatban.",
             "No measurable set in the current native exercise.", "Kein messbarer Satz in der aktuellen nativen Übung.",
