@@ -13,6 +13,9 @@ import com.example.model.watchinfo.WatchInfoStatus
 import java.time.format.DateTimeFormatter
 import com.repforge.app.PhoneOwnership193
 
+internal const val HANDOVER_ACK_MESSAGE =
+    "Az edzésvezérlés átadása visszaigazolva; az edzés szünetel, explicit Folytatás szükséges."
+
 // Watch, Settings, Backup & Permissions Actions (P0-04: real Wear OS node & ACK check)
 fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? = null, foregroundView: android.view.View? = null) {
     val ctx = nativeContext ?: return
@@ -37,11 +40,13 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
                 }
             }
         }
-        _uiState.update { it.copy(watchControlPending = true, statusBannerMessage = "Óra kapcsolat és tulajdonosi ACK ellenőrzése…") }
+        _uiState.update { it.copy(watchControlPending = true).withOperationBanner("Óra kapcsolat és tulajdonosi ACK ellenőrzése…",
+            com.example.ui.components.OperationFeedbackKind.RUNNING) }
         try {
             if (com.repforge.app.NativePhoneReturnInstallation.requiresInstallation(active)) {
                 com.repforge.app.NativePhoneReturnInstallation.complete(ctx)
-                showBannerMessage("A telefon visszavette az edzést. Az edzés szünetel; folytatható vagy menthető.")
+                reportOperation("A telefon visszavette az edzést. Az edzés szünetel; folytatható vagy menthető.",
+                    com.example.ui.components.OperationFeedbackKind.SUCCESS)
                 return@launch
             }
             val nodes = kotlinx.coroutines.withTimeout(5_000) {
@@ -78,7 +83,9 @@ fun TrainPilotViewModel.toggleWatchControlMode(activity: android.app.Activity? =
             check(current.optString("workoutId") == id && !com.repforge.shared.WorkoutOwnership193.pending(current))
             _uiState.update { it.copy(watchConnected = true, watchName = nodes.single().displayName,
                 phoneControlsWorkout = current.optString("timerOwner", "phone") == "phone",
-                lastWatchSyncLabel = "Tulajdonosi ACK igazolva", statusBannerMessage = "Az edzésvezérlés átadása visszaigazolva; az edzés szünetel, explicit Folytatás szükséges.") }
+                lastWatchSyncLabel = "Tulajdonosi ACK igazolva").withOperationBanner(HANDOVER_ACK_MESSAGE,
+                // FIXES_handover_resume A: a confirmation, not an error.
+                com.example.ui.components.OperationFeedbackKind.SUCCESS) }
         } catch (error: Exception) {
             if (error is kotlinx.coroutines.CancellationException && error !is kotlinx.coroutines.TimeoutCancellationException) throw error
             runCatching { PhoneOwnership193.journal(ctx).recover() }

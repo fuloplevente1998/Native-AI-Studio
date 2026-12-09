@@ -41,6 +41,12 @@ import java.time.Instant
 internal fun isActiveMeasurementScreen(screen: SubScreen): Boolean = screen in setOf(
     SubScreen.ACTIVE_STRENGTH, SubScreen.ACTIVE_TIMED, SubScreen.ACTIVE_BILATERAL, SubScreen.ACTIVE_OUTDOOR_GPS)
 
+/** Unclassified banners keep the former red workout-screen colour; only explicit non-failure kinds are calm. */
+internal fun workoutBannerIsError(state: TrainPilotUiState): Boolean = when (state.currentOperationBanner?.kind) {
+    OperationFeedbackKind.SUCCESS, OperationFeedbackKind.INFORMATION, OperationFeedbackKind.RUNNING -> false
+    else -> state.statusBannerMessage?.isNotBlank() == true
+}
+
 /** Compact presentation only. The native ownership, ACK and command guards remain unchanged. */
 @Composable
 internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: LocalizedStrings, onToggle: () -> Unit) {
@@ -223,9 +229,11 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                     }
                 }
             }
+            // FIXES_handover_resume A: the only place the banner shows on a workout screen; errors stay red,
+            // confirmations (e.g. the acknowledged handover) are informational.
             banner?.let {
-                Text(it, color = palette.textPrimary, style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.testTag("workout_inline_status"))
+                Text(it, color = if (workoutBannerIsError(state)) palette.danger else palette.textPrimary,
+                    style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("workout_inline_status"))
             }
         }
     }

@@ -210,7 +210,6 @@ fun ActiveTimedWorkoutScreen(
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_timed_screen"),
         top = {
             if (!liveChrome) Column(Modifier.fillMaxWidth()) {
-                uiState.statusBannerMessage?.let { Text(it, color = palette.danger) }
         native.statusMessage?.let { Text(it, color = palette.danger) }
         if (target == null) Text(waitingMessage, color = palette.textSecondary)
             }
@@ -256,9 +255,8 @@ fun ActiveTimedWorkoutScreen(
                  top = 16.dp + topInset, bottom = 16.dp + bottomInset),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
-            if (liveChrome && (uiState.statusBannerMessage != null || native.statusMessage != null || target == null)) item(key = "measurement_status") {
+            if (liveChrome && (native.statusMessage != null || target == null)) item(key = "measurement_status") {
                 Column(Modifier.fillMaxWidth()) {
-                    uiState.statusBannerMessage?.let { Text(it, color = palette.danger) }
         native.statusMessage?.let { Text(it, color = palette.danger) }
         if (target == null) Text(waitingMessage, color = palette.textSecondary)
                 }
