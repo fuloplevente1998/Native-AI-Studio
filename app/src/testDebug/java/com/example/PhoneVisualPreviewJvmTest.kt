@@ -20,9 +20,9 @@ import com.example.model.ExerciseSetItem
 import com.example.model.ProgramDayModel
 import com.example.model.TrainingProgramModel
 import com.example.ui.components.ActiveWorkoutLiveBar
+import com.example.ui.screens.ActiveStrengthWorkoutScreen
+import com.example.ui.screens.ExerciseDetailScreen
 import com.example.ui.screens.HomeScreen
-import com.example.ui.screens.measure.ActiveStrengthWorkoutScreen
-import com.example.ui.screens.workout.ExerciseDetailScreen
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.viewmodel.TrainPilotViewModel
