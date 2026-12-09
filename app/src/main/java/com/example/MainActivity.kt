@@ -359,9 +359,10 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         },
         com.example.ui.components.LocalExerciseYouTubeAction provides { title, id ->
             val exercise = uiState.exercises.findExerciseForVideo(title, id)
-            if (exercise?.isCustom == true ||
-                com.example.ui.components.resolveExerciseYouTubeLink(exercise, id) == null) null
-            else ({ viewModel.openExerciseVideoModal(title, id, youtube = true) })
+            val url = if (exercise?.isCustom == true) null
+                else com.example.ui.components.resolveExerciseYouTubeLink(exercise, id)?.externalUrl
+            if (url == null) null
+            else ({ com.example.ui.components.openExternalExerciseVideoUrl(context, url); Unit })
         }
     ) {
         if (showLiveHealth) com.example.ui.components.StudioLiveWorkoutHealthDialog(
@@ -369,7 +370,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         ) { showLiveHealth = false }
 
         uiState.videoModalExerciseTitle?.let { exTitle ->
-            ExerciseVideoModal(exTitle, uiState.videoModalExerciseId, uiState.exercises, uiState.videoModalYouTube,
+            ExerciseVideoModal(exTitle, uiState.videoModalExerciseId, uiState.exercises,
                 onDismiss = viewModel::closeExerciseVideoModal)
         }
 

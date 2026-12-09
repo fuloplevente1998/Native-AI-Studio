@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.model.AppLanguage
 import com.example.model.ExerciseItem
@@ -68,6 +70,8 @@ internal fun ExerciseDetailMetadata(exercise: ExerciseItem, language: AppLanguag
 
     val caption = trW(language, "Mozdulatminta", "Movement reference", "Bewegungsbeispiel", "Exemplu de mișcare")
     val palette = LocalTrainPilotPalette.current
+    val openVideo = com.example.ui.components.LocalOpenExerciseVideo.current
+    val photoInteraction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     BoxWithConstraints(Modifier.padding(14.dp)) {
         val stacked = maxWidth < 270.dp || LocalDensity.current.fontScale >= 1.4f
         val photoSize = if (maxWidth < 340.dp) 96.dp else 120.dp
@@ -77,6 +81,7 @@ internal fun ExerciseDetailMetadata(exercise: ExerciseItem, language: AppLanguag
                 contentDescription = exercise.localizedName(language),
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(photoSize).clip(RoundedCornerShape(10.dp))
+                    .clickable(interactionSource = photoInteraction, indication = null, role = Role.Button) { openVideo(exercise.localizedName(language), exercise.id) }
                     .testTag("exercise_detail_movement_photo")
             )
         }
