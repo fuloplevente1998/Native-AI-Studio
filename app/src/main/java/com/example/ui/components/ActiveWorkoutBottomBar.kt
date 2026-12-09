@@ -74,7 +74,7 @@ fun ActiveWorkoutBottomBar(
 ) {
     val palette = LocalTrainPilotPalette.current
     var showFinish by rememberSaveable { mutableStateOf(false) }
-    if (onTakeBack != null) TrainPilotGlassPrimaryButton(
+    if (onTakeBack != null) com.repforge.app.ui.theme.TrainPilotButton(
         onClick = onTakeBack, shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_take_back_btn")
