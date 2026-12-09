@@ -3,23 +3,23 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
-## Állapot: 1.6.7 (telefon `284200`, Wear `284202`), main `6e769dac`
+## Állapot: 1.6.9 előkészítve (telefon `284400`, Wear `284402`), draft PR, nincs mergelve
 
-- Play Console: a felhasználó szerint feltöltve (előző kiadás: `283800` / 1.6.3). [Play szöveg négy nyelven](docs/play-release-notes/1.6.7.md), telefon és Wear külön.
-- GitHub Release: `v1.6.7-2842-6e769dacc7b8` (aláírási run 48299581413, signer SHA-1 `cd2da9ea…895193c`, package `com.TrainPilot.com` változatlan). A release workflow a `docs/play-release-notes/<verzió>.md` fájlt várja; hiányában bukik.
-- Nyers JUnit XML az aláírt buildnél: 1512 teszt, 0 hiba.
-
-## Ebben a körben mergelve
-
-- #468 saját AI-gyakorlatvideók (75 klip; koppintás a képre → lejátszó; „Videó” elsődleges, „YouTube” másodlagos). [Hibapontok](docs/FIXES_468_AI_VIDEOS.md)
-- #519/#520 Wear Átvétel/Átadás gombok, telefonon „Visszavétel”, átvétel után az óra azonnal folytat. Fizikailag igazolva.
-- #522 óra edzésnézet: Átvétel/Átadás pill, overlay középső gomb, „♥ Mérés indul…” (kb. 7 mp), „– nincs jel”; a `WearHealthService` már nem írja vissza az „acquiring” állapotot friss érték mellé. [Hibapontok](docs/FIXES_watch_workout_handover_hr.md)
-- #523 „Telefonra vár” alsó gomb felirata: „Vár”.
-- #521 képernyőkép-eszközök: óra (valódi emulátor, 176/192/216 dp) és telefon (Robolectric). [Leírás](docs/WEAR_VISUAL_PREVIEW.md)
+- Alap: main `171e163d` (1.6.8: #526 Folytatás a kártyán, #527 AI-videók 2. kör, 39 klip).
+- Ebben az ágban: AI-videók 3. kör, 4 klip (prisoner-squat, single-leg-squat, leg-extension, leg-curl).
+  [Hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md); single-leg-squat és leg-curl ismert kisebb hibával, jóváhagyva.
+- 1.6.8 óta összesen 43 gyakorlat kapott új AI-videót (39 + 4). [Play szöveg](docs/play-release-notes/1.6.9.md),
+  telefon és Wear külön, négy nyelven; a formátum a `scripts/publish_github_release.py` szerint ellenőrizve.
+- Wear 1.6.9: páros kiadás, új órafunkció nincs.
+- Play Console-on az utolsó ismert feltöltés: 1.6.7 (`284200`). Az 1.6.8 Play-feltöltése nem igazolt.
 
 ## Nyitott / következő
 
-- Fizikai ellenőrzés órán: az edzésnézeti pill 30 dp-s érintési célja elég-e (a 48 dp-s szabály nem teljesül); ≈192 dp-s kijelzőn a pill nem fér ki, ott a menü/overlay a belépési pont; mikor jön az első pulzusérték.
-- Az AI-videókból 75 / 140 kész. Hibás, nem csomagolt: bird-dog, close-grip-bench, db-shrug, hanging-leg-raise, hollow-hold (régi klip marad). Új zip: klip + poszter + manifest, ugyanúgy; videót magamtól nem gyártok.
-- Instabil first-run `ComposeTimeout` tesztek (`FirstRunPlannerRegressionTest`, `NativeFirstLaunchGateRegressionTest`) szinte minden PR-on elbuknak; gyökérok-vizsgálat külön ágon, a felhasználó még nem döntött.
+- CI zöld → merge main → aláírt APK+AAB (`build_aab=true`) csak kifejezett engedéllyel; 4 fájl ellenőrzése
+  (verzió, signer, hash, nyers XML tesztszám).
+- További AI-videó csomagok függőben (lásd a Muse átadókat); régi klip marad, ahol az új nem elfogadott.
+  Új zip: klip + poszter + manifest, ugyanazzal a módszerrel; videót magamtól nem gyártok.
+- Fizikai ellenőrzés órán: az edzésnézeti pill 30 dp-s érintési célja elég-e; ≈192 dp-s kijelzőn a pill nem fér ki.
+- Instabil first-run `ComposeTimeout` tesztek (`FirstRunPlannerRegressionTest`, `NativeFirstLaunchGateRegressionTest`)
+  szinte minden PR-on elbuknak; gyökérok-vizsgálat külön ágon, a felhasználó még nem döntött.
 - Szabály: merge, build, Play csak kifejezett engedéllyel; kódolás jóváhagyott mockup után, egy közös CI-körrel.

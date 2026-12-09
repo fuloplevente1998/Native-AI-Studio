@@ -434,16 +434,16 @@
       "equipment": "lábhajlító gép",
       "sha256": "0de7420d9bd17f721913cbaedba0ab17daf1be81f38b57f1998349d608d92203",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 50,
         "clip": {
           "asset": "exercise-videos/leg-curl/clip.mp4",
-          "sha256": "242304c63560b95e0bb78f2834462b176aa8e87a11405f958da0b2fd3346b877",
-          "bytes": 41913
+          "sha256": "74bafa691690bfb92c07b1ae8e4f8b841f9829c82217b9f25c9fa19cb270d8b3",
+          "bytes": 58729
         },
         "poster": {
           "asset": "exercise-videos/leg-curl/poster.webp",
-          "sha256": "d946c57d57c48fa8ebe39e2527947e052ab49458b3fa1795f7587548096ce4cf",
-          "bytes": 8226
+          "sha256": "aa049a1cc4071af5cbe80cbd774500b35f322e712bedcdfbde9992071445bfb8",
+          "bytes": 14276
         }
       }
     },
@@ -738,16 +738,16 @@
       "equipment": "lábnyújtó gép",
       "sha256": "863fcd743dbd6519bcd9e892f8a2b0f33825c7d8c34f854a8827825f53e333c7",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 51,
         "clip": {
           "asset": "exercise-videos/leg-extension/clip.mp4",
-          "sha256": "f282047abcf6c93c565e661f737257b196868a23c210bdac5cc8f0d86b154a02",
-          "bytes": 51239
+          "sha256": "9bcd28de3d0c84ba1e5b6d78d10c8bf7a8566ca229d9de7f524164f8ced3b6a1",
+          "bytes": 60100
         },
         "poster": {
           "asset": "exercise-videos/leg-extension/poster.webp",
-          "sha256": "e53052a9dd792b1322a9ac29df6bef1f7bd87552a2529370803824867dfc6b80",
-          "bytes": 9306
+          "sha256": "1dbfd148ebd4fab97e0b591e727cde60117d0a206d77718eece2d90f67a362a1",
+          "bytes": 15458
         }
       }
     },
@@ -890,16 +890,16 @@
       "equipment": "testsúly",
       "sha256": "2b2abcf6bf329ebb8895578eddd7cd54d3eb7b5fcc942539210526505a628928",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 67,
         "clip": {
           "asset": "exercise-videos/prisoner-squat/clip.mp4",
-          "sha256": "d8d86255e1370482918f10f645b527ffa75ad8f585ea4294cfbcf876d31f8f38",
-          "bytes": 41922
+          "sha256": "3adb67deff7ce8804d7580252750b3673c445dedf231b400fde53f0a71dfbf6e",
+          "bytes": 63599
         },
         "poster": {
           "asset": "exercise-videos/prisoner-squat/poster.webp",
-          "sha256": "de0e54489420e68fae0532b071143f873cbc10f21663910ffe5250449e8fa41b",
-          "bytes": 4914
+          "sha256": "07dd40050c48b77aa2e62530c4d0471320bfe4591df20ec8deeff76fb81ccd07",
+          "bytes": 7226
         }
       }
     },
@@ -909,16 +909,16 @@
       "equipment": "testsúly + opcionális stabil támasz",
       "sha256": "3a172fa83bc90ee21e3335982942bd1ebdfec9a3b60335b134933e12493ed966",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/single-leg-squat/clip.mp4",
-          "sha256": "8350835dd06f5cc8e83db9b1ff3f598d80b3b54e705d7c44b8d842402c2f38a8",
-          "bytes": 42819
+          "sha256": "86ecf25dec8fcb588dad3f5287ed74d8feb514aad54e684b5a3155c3d0e0f0e8",
+          "bytes": 66895
         },
         "poster": {
           "asset": "exercise-videos/single-leg-squat/poster.webp",
-          "sha256": "9fc36b81a11574cfe0d5f3b92890b19d6d9a6a50c6bb095dd38606e4b953d14f",
-          "bytes": 4804
+          "sha256": "f292f4a29a5088a0a3edeca720150af918f66944f74d5e89240f95f4e0211835",
+          "bytes": 7812
         }
       }
     },
