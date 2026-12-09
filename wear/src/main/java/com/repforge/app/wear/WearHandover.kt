@@ -52,12 +52,39 @@ internal fun wearHandoverDispatch(
 /** A visszajelző képernyő elhagyása kizárólag a tartós ownership állapot változásából következik. */
 internal fun wearHandoverExitRoute(previous: WearHandoverAction?, current: WearHandoverAction): String? = when {
     current == WearHandoverAction.NONE -> "home"
-    current == WearHandoverAction.GIVE_TO_PHONE -> "workout" // az óra átvette: szünetel, innen folytatható
+    // az óra átvette: edzésképernyő; a saját átvételi kérésnél egyszer automatikusan folytat (wearHandoverAutoResume)
+    current == WearHandoverAction.GIVE_TO_PHONE -> "workout"
     // a függő kérés elutasítva/lejárt: nincs mit mutatni, a spinner nem maradhat
     (previous == WearHandoverAction.PENDING_TO_PHONE || previous == WearHandoverAction.PENDING_TO_WATCH) &&
         current == WearHandoverAction.TAKE_OVER -> "home"
     else -> null
 }
+
+/**
+ * Átvétel → folytatás egy lépésben (készülékteszt, FIXES #7). A gomb megnyomásakor rögzített edzésazonosító:
+ * csak a saját átvételi kérés (TAKE_OVER) vagy a már függő, órára irányuló kérés (PENDING_TO_WATCH) indíthat
+ * automatikus folytatást; minden más esetben null.
+ */
+internal fun wearHandoverResumeToken(action: WearHandoverAction, workout: WearWorkout?): String? =
+    if (workout != null && (action == WearHandoverAction.TAKE_OVER || action == WearHandoverAction.PENDING_TO_WATCH))
+        workout.workoutId else null
+
+/**
+ * Igaz, ha a „Folytatás az órán” meglévő belépési pontja (onResumeWorkout → WearOwnership193.resume) egyszer
+ * lefuthat: a rögzített kérés ugyanarra az edzésre tartósan véglegesült (az óra a tulajdonos, nincs függő
+ * handoff193 és vezérlési szándék), az edzés szünetel. Telefonos visszavétel, edzés vége vagy más edzés: hamis.
+ * A hívó a tokent a hívás előtt törli (idempotens); új szinkronszabály nincs.
+ */
+internal fun wearHandoverAutoResume(
+    token: String?,
+    previous: WearHandoverAction?,
+    current: WearHandoverAction,
+    workout: WearWorkout?,
+): Boolean = token != null && workout != null && workout.workoutId == token &&
+    current == WearHandoverAction.GIVE_TO_PHONE && wearHandoverExitRoute(previous, current) == "workout" &&
+    (previous == null || previous == WearHandoverAction.TAKE_OVER || previous == WearHandoverAction.PENDING_TO_WATCH) &&
+    workout.ownershipProtocol193 == 1 && workout.timerOwner == "watch" && workout.workoutPaused &&
+    !WearOwnership193.pending(workout) && workout.controlIntent367 == null
 
 internal fun wearHandoverLabelKey(action: WearHandoverAction, overlay: Boolean = false): String = when (action) {
     WearHandoverAction.TAKE_OVER -> "takeOver"

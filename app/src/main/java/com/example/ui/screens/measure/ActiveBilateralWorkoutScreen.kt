@@ -108,7 +108,9 @@ fun ActiveBilateralWorkoutScreen(
     onOpenExerciseDetail: (String) -> Unit = {},
     exerciseFeedback: @Composable () -> Unit = {},
     onFinishWorkout: () -> Unit = { onSelectMeasurementMode(SubScreen.WORKOUT_SUMMARY) },
-    onDiscardWorkout: () -> Unit = {}
+    onDiscardWorkout: () -> Unit = {},
+    /** Existing take-back entry point (toggleWatchControlMode); offered only while the watch owns the workout. */
+    onTakeBackWorkout: () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
 
@@ -313,7 +315,8 @@ fun ActiveBilateralWorkoutScreen(
                     onPrevious = onPreviousExercise,
                     onNext = onNextExercise,
                     onFinish = onFinishWorkout,
-                    onDiscard = onDiscardWorkout
+                    onDiscard = onDiscardWorkout,
+                    onTakeBack = onTakeBackWorkout.takeIf { com.example.ui.components.workoutNeedsPhoneTakeBack(uiState) }
                 )
             }
         }

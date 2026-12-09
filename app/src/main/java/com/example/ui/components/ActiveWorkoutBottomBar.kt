@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.model.AppLanguage
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.viewmodel.TrainPilotUiState
 import com.repforge.app.ui.theme.TrainPilotActionAppearance
 import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
@@ -37,6 +38,18 @@ import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 private fun bb(lang: AppLanguage, hu: String, en: String, de: String, ro: String) = when (lang) {
     AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
 }
+
+/**
+ * Watch handover flow (FIXES_watch_handover_buttons #6): the watch owns the workout (or a phone return still awaits
+ * installation) and no transfer is pending. Phone Continue/Finish/Pause stay visibly disabled and the only offered
+ * action is the existing take-back entry point (`toggleWatchControlMode`, the same as the handover bar). No chaining:
+ * after the ACK the workout is paused and needs an explicit Continue (#193 rule), so nothing runs automatically.
+ */
+internal fun workoutNeedsPhoneTakeBack(state: TrainPilotUiState): Boolean =
+    state.isWorkoutSessionActive && !state.phoneControlsWorkout && !state.watchControlPending && !state.isSavingWorkout
+
+internal fun workoutTakeBackLabel(lang: AppLanguage): String =
+    bb(lang, "Edzés visszavétele", "Take back workout", "Training zurückholen", "Preia antrenamentul")
 
 /**
  * Active workout bottom bar (2772, option B): ‹ Previous · ⏹ Finish · Next ›.
@@ -55,10 +68,17 @@ fun ActiveWorkoutBottomBar(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onFinish: () -> Unit,
-    onDiscard: () -> Unit
+    onDiscard: () -> Unit,
+    /** Non-null only while [workoutNeedsPhoneTakeBack]: shows the explicit take-back above the disabled row. */
+    onTakeBack: (() -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
     var showFinish by rememberSaveable { mutableStateOf(false) }
+    if (onTakeBack != null) com.repforge.app.ui.theme.TrainPilotButton(
+        onClick = onTakeBack, shape = RoundedCornerShape(16.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_take_back_btn")
+    ) { Text(workoutTakeBackLabel(language), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         TrainPilotOutlinedButton(
             onClick = onPrevious, enabled = enabled,

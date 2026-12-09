@@ -86,7 +86,9 @@ fun ActiveStrengthWorkoutScreen(
     onOpenExerciseLibrary: () -> Unit = {},
     exerciseFeedback: @Composable () -> Unit = {},
     onFinishWorkout: () -> Unit = { onSelectMeasurementMode(SubScreen.WORKOUT_SUMMARY) },
-    onDiscardWorkout: () -> Unit = {}
+    onDiscardWorkout: () -> Unit = {},
+    /** Existing take-back entry point (toggleWatchControlMode); offered only while the watch owns the workout. */
+    onTakeBackWorkout: () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
     val restMin = uiState.restTimerRemainingSec / 60
@@ -180,7 +182,8 @@ fun ActiveStrengthWorkoutScreen(
                     onPrevious = onPreviousExercise,
                     onNext = onNextExercise,
                     onFinish = onFinishWorkout,
-                    onDiscard = onDiscardWorkout
+                    onDiscard = onDiscardWorkout,
+                    onTakeBack = onTakeBackWorkout.takeIf { com.example.ui.components.workoutNeedsPhoneTakeBack(uiState) }
                 )
             }
         }

@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -66,13 +67,18 @@ fun ActiveWorkoutLiveBar(
     onContinue: () -> Unit,
     onFinish: () -> Unit,
     onDiscard: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Existing take-back entry point (toggleWatchControlMode); shown instead of Continue while the watch owns it. */
+    onTakeBack: () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
     val lang = state.language
     val (elapsed, paused) = rememberWorkoutElapsed(state)
     var showFinish by rememberSaveable { mutableStateOf(false) }
-    val enabled = !state.isSavingWorkout && !state.watchControlPending
+    // Watch-owned: Finish is visibly disabled (the phone cannot save a workout it does not own) and the explicit
+    // take-back replaces Continue, so no button stays active-looking but silent.
+    val takeBack = workoutNeedsPhoneTakeBack(state)
+    val enabled = !state.isSavingWorkout && !state.watchControlPending && state.phoneControlsWorkout
     val day = state.activeWorkoutExercises.takeIf { it.isNotEmpty() }
         ?.let { "${state.activeExerciseIndex + 1}/${it.size}" }.orEmpty()
     val shape = RoundedCornerShape(16.dp)
@@ -102,6 +108,7 @@ fun ActiveWorkoutLiveBar(
             }
             val small = RoundedCornerShape(12.dp)
             Surface(shape = small, color = palette.glassTile(palette.surfaceCard), modifier = Modifier.heightIn(min = if (palette.isLiquidGlass) 48.dp else 44.dp)
+                .alpha(if (enabled) 1f else 0.45f)
                 .trainPilotGlassRim(palette, small, GlassMaterialRole.Button)
                 .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), small)
                 .trainPilotClickable(small, enabled = enabled) { showFinish = true }.testTag("live_bar_finish")) {
@@ -116,9 +123,11 @@ fun ActiveWorkoutLiveBar(
             }
             Surface(shape = small, color = palette.glassTile(palette.primary, elevated = true), modifier = Modifier.heightIn(min = if (palette.isLiquidGlass) 48.dp else 44.dp)
                 .trainPilotGlassRim(palette, small, GlassMaterialRole.Button)
-                .trainPilotClickable(small) { onContinue() }.testTag("live_bar_continue")) {
+                .trainPilotClickable(small) { if (takeBack) onTakeBack() else onContinue() }
+                .testTag(if (takeBack) "live_bar_take_back" else "live_bar_continue")) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)) {
-                    Text(lb(lang, "Folytatás ▶", "Continue ▶", "Weiter ▶", "Continuă ▶"),
+                    Text(if (takeBack) lb(lang, "Visszavétel", "Take back", "Zurückholen", "Preia")
+                        else lb(lang, "Folytatás ▶", "Continue ▶", "Weiter ▶", "Continuă ▶"),
                         color = if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary,
                         fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge, maxLines = 1)
                 }
