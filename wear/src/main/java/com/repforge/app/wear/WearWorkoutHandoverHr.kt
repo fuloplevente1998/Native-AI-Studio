@@ -18,7 +18,7 @@ internal fun wearHandoverChipTone(action: WearHandoverAction): WearHandoverTone 
     else -> WearHandoverTone.SECONDARY
 }
 
-/** Látható pill magassága; a Compose a 48 dp-nél kisebb célt érintéskor 48 dp-re bővíti. */
+/** Látható pill magassága (30 dp); az érintési cél ennyi, NEM bővül 48 dp-re – fizikai órán ellenőrzendő. */
 internal const val WEAR_HANDOVER_CHIP_DP = 30f
 
 /** Fejléc (16) + rés (3) + gomb (30) + rés (3) + súly/ismétlés sor (48): ennyi kell, hogy az érték ne csússzon ki. */
