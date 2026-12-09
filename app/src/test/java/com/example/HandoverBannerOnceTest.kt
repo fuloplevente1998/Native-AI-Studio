@@ -16,8 +16,19 @@ import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.HANDOVER_ACK_MESSAGE
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.viewmodel.withOperationBanner
+import androidx.test.core.app.ApplicationProvider
+import com.example.ui.components.workoutNeedsPhoneResume
+import com.repforge.app.ActiveWorkoutStore
+import com.repforge.app.NativeWorkoutSession
+import com.repforge.app.PhoneWorkoutExecution
+import com.repforge.app.PhoneWorkoutExecutionStore
+import com.repforge.app.StudioWorkoutBridge
+import com.repforge.app.data.store.TrainPilotUserSettings
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -42,6 +53,43 @@ class HandoverBannerOnceTest {
     private val acknowledged = TrainPilotUiState(exercises = exercises, activeWorkoutExercises = exercises,
         activeWorkoutId = "workout", isWorkoutSessionActive = true, selectedExerciseId = exercises[0].id,
         phoneControlsWorkout = true).withOperationBanner(HANDOVER_ACK_MESSAGE, OperationFeedbackKind.SUCCESS)
+
+    @Before fun isolateNativeConnection() {
+        val field = PhoneWorkoutExecution::class.java.getDeclaredField("store").apply { isAccessible = true }
+        (field.get(null) as? PhoneWorkoutExecutionStore)?.close(); field.set(null, null)
+    }
+
+    @Test fun pausedPhoneWorkoutOffersContinueOnlyWhenThePhoneMayResume() {
+        assertTrue(workoutNeedsPhoneResume(acknowledged, paused = true))
+        assertFalse("running", workoutNeedsPhoneResume(acknowledged, paused = false))
+        assertFalse("watch owns it", workoutNeedsPhoneResume(acknowledged.copy(phoneControlsWorkout = false), paused = true))
+        assertFalse("transfer pending", workoutNeedsPhoneResume(acknowledged.copy(watchControlPending = true), paused = true))
+        assertFalse("saving", workoutNeedsPhoneResume(acknowledged.copy(isSavingWorkout = true), paused = true))
+        assertFalse("no workout", workoutNeedsPhoneResume(acknowledged.copy(isWorkoutSessionActive = false), paused = true))
+    }
+
+    /** FIXES_handover_resume B: Continue on the workout screen resumes the durable frame and the bar follows at once. */
+    @Test fun continueInTheHandoverBarResumesTheCollectedWorkoutAtOnce() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        NativeWorkoutSession.installPrepared(context, NativeWorkoutSession.quickCandidate(JSONObject("""
+            {"id":"press","name":"Press","repUnit":"ism.","measurementType":"reps","loadType":"weight",
+             "sets":[{"setId":"one","set":1,"reps":10,"weight":15,"done":false}]}
+        """), TrainPilotUserSettings()))
+        val frame = StudioWorkoutBridge.pause(context, true)
+        val state = acknowledged.copy(activeWorkoutId = frame.getString("workoutId"),
+            activeWorkoutGeneration = frame.getLong("generation"))
+        var resumes = 0
+        compose.setContent { TrainPilotTheme {
+            StudioWorkoutHandoverBar(state, strings, onResume = { resumes++; StudioWorkoutBridge.pause(context, false) }) {}
+        } }
+        compose.onNodeWithText("Szünet", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("workout_resume_action").assertIsEnabled().performClick()
+        compose.waitForIdle()
+        assertEquals(1, resumes)
+        assertFalse(ActiveWorkoutStore.snapshotFlow.value!!.optBoolean("workoutPaused"))
+        compose.onNodeWithTag("workout_resume_action").assertDoesNotExist()
+        compose.onNodeWithText("Szünet", useUnmergedTree = true).assertDoesNotExist()
+    }
 
     @Test fun acknowledgedHandoverIsAConfirmationButFailuresStayErrors() {
         assertFalse(workoutBannerIsError(acknowledged))

@@ -47,9 +47,17 @@ internal fun workoutBannerIsError(state: TrainPilotUiState): Boolean = when (sta
     else -> state.statusBannerMessage?.isNotBlank() == true
 }
 
+/**
+ * FIXES_handover_resume B: a phone-owned paused workout on the measurement screen (e.g. right after the watch
+ * returned it, #193 explicit Continue) offers the explicit Continue here; nothing resumes on its own.
+ */
+internal fun workoutNeedsPhoneResume(state: TrainPilotUiState, paused: Boolean): Boolean =
+    paused && state.isWorkoutSessionActive && state.phoneControlsWorkout && !state.watchControlPending && !state.isSavingWorkout
+
 /** Compact presentation only. The native ownership, ACK and command guards remain unchanged. */
 @Composable
-internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: LocalizedStrings, onToggle: () -> Unit) {
+internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: LocalizedStrings, onResume: () -> Unit = {},
+    onToggle: () -> Unit) {
     val palette = LocalTrainPilotPalette.current
     val banner = state.statusBannerMessage?.takeIf { it.isNotBlank() }
     if (!state.isWorkoutSessionActive && banner == null) return
@@ -158,7 +166,12 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                         if (!state.showConnectedWatch && !state.phoneControlsWorkout && !state.watchControlPending)
                             Text(word("Óravezérlés nem elérhető", "Watch control unavailable", "Uhrsteuerung nicht verfügbar", "Control ceas indisponibil"),
                                 color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
-                        if (paused) Text(pauseLabel, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
+                        if (workoutNeedsPhoneResume(state, paused)) com.repforge.app.ui.theme.TrainPilotButton(
+                            onClick = onResume, shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("workout_resume_action")
+                        ) { Text(word("Folytatás ▶", "Continue ▶", "Weiter ▶", "Continuă ▶"), fontWeight = FontWeight.Bold, maxLines = 1) }
+                        else if (paused) Text(pauseLabel, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
                     }
                 }
                 val fontScale = LocalDensity.current.fontScale
