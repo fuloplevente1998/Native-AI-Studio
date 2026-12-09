@@ -99,6 +99,7 @@ private val wearTranslations = mapOf(
     "Megszakadt" to listOf("Interrupted", "Unterbrochen", "Întrerupt"),
     "SZOM" to listOf("SAT", "SA", "SÂM"),
     "Telefon" to listOf("Phone", "Telefon", "Telefon"),
+    "Vár" to listOf("Waiting", "Warten", "Așteptare"),
     "Menü" to listOf("Menu", "Menü", "Meniu"),
     "HÉT" to listOf("MON", "MO", "LUN"),
     "KEDD" to listOf("TUE", "DI", "MAR"),

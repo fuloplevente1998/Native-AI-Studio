@@ -15,3 +15,5 @@ függő átadásnál a meglévő `WearHandoverPendingScreen` és a folytatási t
 | 7 | Teszt | `WearWorkoutHandoverHrTest` (gomb ↔ állapot és tónus, meglévő dispatch, elférés, overlay középső hely/duplikáció, nyelvi kulcsok, indul→érték→nincs jel, nem 0, újrakomponálás, újraindulás, érzékelő-ellenőrzés); `WearScreenAuditTest` +2 overlay képernyő (telefon/óra tulajdon) | CI-re vár |
 
 Nem ellenőrzött: fizikai óra (érintési cél, kis kijelzős elhelyezés, a Health Services tényleges első mintaideje).
+
+| 7 | Edzés alsó sor, „Telefonra vár” | A letiltott „… Telefon” felirat helyett „… Vár” (hu/en/de/ro); az Átvétel pill a fejlécben van, a hely és a „Kész” helye változatlan | kódolva (CI) |
