@@ -161,16 +161,16 @@
       "equipment": "testsúly",
       "sha256": "c3de0429d4fe9674d0ddb06958d8504c48bd02512e8c4220a02c7996e57347be",
       "offlineVideo": {
-        "frames": 48,
+        "frames": 67,
         "clip": {
           "asset": "exercise-videos/pushup/clip.mp4",
-          "sha256": "913fedafa4af0e82a89b8cb77194f1555213b7dbdbcd0f789db4d82985f59a02",
-          "bytes": 62846
+          "sha256": "9cb805d5aefc33443f4d7776020aa2f078d62688766d449af0a59040e8df6d6d",
+          "bytes": 88059
         },
         "poster": {
           "asset": "exercise-videos/pushup/poster.webp",
-          "sha256": "3faffbc619540c3cedb570b62335b49b83bfcdd28a3591fcaf1521d56f2fb4f2",
-          "bytes": 11032
+          "sha256": "cf2b9881f2daa152c4a5b193f3c8bdf59450aeac195d80b6e33514b7ff9346be",
+          "bytes": 10142
         }
       }
     },
@@ -1315,16 +1315,16 @@
       "equipment": "testsúly",
       "sha256": "4c7755099d33b45954fe81ec5fcdb740b915dc5207289929f30e5cfe6c32e18d",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 94,
         "clip": {
           "asset": "exercise-videos/pseudo-planche-pushup/clip.mp4",
-          "sha256": "212bde9a65cb262ff1ed7ce837c28699f0dca2a807f2558e4c7df402628d989d",
-          "bytes": 59679
+          "sha256": "7bf97c8398bc90474ee2cbc82a4b853ae34bbcd949bdf5b0740fb1787ce5e267",
+          "bytes": 96155
         },
         "poster": {
           "asset": "exercise-videos/pseudo-planche-pushup/poster.webp",
-          "sha256": "83902b20abac25d66d15c93092913db7a6ec6d4a4618a6fd1c9abc8750880e4a",
-          "bytes": 7372
+          "sha256": "3ce8f4bbfa1afc3611dc634671540bc3f83d03843f94258cf0c421f980269a9d",
+          "bytes": 8418
         }
       }
     },

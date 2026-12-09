@@ -8,7 +8,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Alap: main `171e163d` (1.6.8: #526 Folytatás a kártyán, #527 AI-videók 2. kör, 39 klip).
 - Ebben az ágban: AI-videók 3. kör, 4 klip (prisoner-squat, single-leg-squat, leg-extension, leg-curl).
   [Hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md); single-leg-squat és leg-curl ismert kisebb hibával, jóváhagyva.
-- 1.6.8 óta összesen 43 gyakorlat kapott új AI-videót (39 + 4). [Play szöveg](docs/play-release-notes/1.6.9.md),
+- 1.6.8 óta összesen 44 gyakorlat kapott új AI-videót (39 + 5); a pushup javított klip (csere). [Play szöveg](docs/play-release-notes/1.6.9.md),
   telefon és Wear külön, négy nyelven; a formátum a `scripts/publish_github_release.py` szerint ellenőrizve.
 - Wear 1.6.9: páros kiadás, új órafunkció nincs.
 - Play Console-on az utolsó ismert feltöltés: 1.6.7 (`284200`). Az 1.6.8 Play-feltöltése nem igazolt.
