@@ -69,11 +69,12 @@ class WatchOwnedPhoneControlsTest {
 
     @Test fun bottomBarShowsExplicitTakeBackNextToDisabledControls() {
         var takeBack = 0; var finish = 0; var next = 0
-        compose.setContent { TrainPilotTheme {
+        // The real screens stack the bar in a Column; the test root would overlay its siblings.
+        compose.setContent { TrainPilotTheme { androidx.compose.foundation.layout.Column {
             ActiveWorkoutBottomBar(AppLanguage.HU, enabled = false, hasNext = true, completedSets = 1, totalSets = 3,
                 elapsedLabel = "", tagPrefix = "active", onPrevious = {}, onNext = { next++ },
                 onFinish = { finish++ }, onDiscard = {}, onTakeBack = { takeBack++ })
-        } }
+        } } }
         compose.onNodeWithTag("active_finish_menu_btn").assertIsNotEnabled()
         compose.onNodeWithTag("active_next_exercise_btn").assertIsNotEnabled()
         compose.onNodeWithTag("active_take_back_btn").assertTextEquals("Edzés visszavétele").performClick()
