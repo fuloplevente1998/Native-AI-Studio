@@ -1,0 +1,93 @@
+name: TrainPilot phone visual preview (JVM)
+# Optional visual evidence of key phone screens (Robolectric native graphics, real composables, DEMO fixtures).
+# Never replaces the main regression/signing gate. Not emulator pixels; the widget emulator preview is
+# trainpilot-visual-preview.yml.
+on:
+  workflow_dispatch:
+  # Bootstrap/review of this new workflow before it reaches the default branch.
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/trainpilot-phone-visual-preview.yml'
+      - 'app/src/testDebug/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phone-visual-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/wear-visual-preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install existing compile SDK
+        run: bash scripts/install_android_build_sdk.sh
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+        with:
+          gradle-version: '9.9.3'
+          cache-read-only: false
+
+      - name: Ephemeral debug key
+        shell: bash
+        run: |
+          if [[ ! -f debug.keystore ]]; then
+            keytool -genkeypair -keystore debug.keystore -storetype JKS -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Render phone screens (Robolectric)
+        run: gradle :app:testDebugUnitTest --tests com.example.PhoneVisualPreviewJvmTest --stacktrace
+
+      - name: Collect PNGs and manifest
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p phone-visual-preview
+          git rev-parse HEAD > phone-visual-preview/source-sha.txt
+          mkdir -p phone-visual-preview/jvm
+          if [[ -d app/build/phone-visual-preview-jvm ]]; then cp -R app/build/phone-visual-preview-jvm/. phone-visual-preview/jvm/; fi
+          cp app/build/test-results/testDebugUnitTest/TEST-com.example.PhoneVisualPreviewJvmTest.xml phone-visual-preview/ 2>/dev/null || true
+          python3 - <<'PY'
+          import hashlib, json, pathlib, struct
+          root = pathlib.Path("phone-visual-preview")
+          images = []
+          for path in sorted(root.glob("jvm/*.png")):
+              raw = path.read_bytes()
+              if raw[:8] != b"\x89PNG\r\n\x1a\n":
+                  raise SystemExit(f"Invalid PNG: {path}")
+              w, h = struct.unpack(">II", raw[16:24])
+              images.append(dict(file=str(path.relative_to(root)), width=w, height=h, sha256=hashlib.sha256(raw).hexdigest()))
+          meta = dict(source="robolectric-native-graphics (not emulator pixels)",
+                      source_sha=(root / "source-sha.txt").read_text().strip(), qualifiers="w393dp-h852dp-xhdpi",
+                      fixtures="DEMO only (bundled catalog + demo program), no user data, no measurements", images=images)
+          (root / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
+          print(f"{len(images)} PNG")
+          PY
+          echo "### Phone visual preview" >> "$GITHUB_STEP_SUMMARY"
+          ls phone-visual-preview/jvm 2>/dev/null | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload visual evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: trainpilot-phone-visual-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: phone-visual-preview/
+          if-no-files-found: warn
+          retention-days: 7
