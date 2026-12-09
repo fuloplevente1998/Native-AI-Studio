@@ -31,6 +31,7 @@ memóriában tartja, a szolgáltatás-kötést/-indítást elutasítja, így a n
 Állapotonként friss Activity indul (Intent extra `wearVisualPreviewState`), normál RESUMED életciklussal.
 Kép csak akkor mentődik, ha az Activity RESUMED, fókuszban van, a kért állapotot kirajzolta, és a `dumpsys window`
 `mCurrentFocus` a képkészítés előtt és után is a preview ablak; óralap vagy más ablak esetén a teszt hibával bukik.
+Az app nyelve per-app locale-lal `hu-HU` (`emulator/app-locale.txt`; a rendszer en-US marad).
 Diagnosztika méretenként: `emulator/diagnostics/` (teljes és szűrt logcat, `dumpsys activity`/`window` fókusz).
 
 **SysUI overlay (2. futás, 19be94c3):** az API 34 Wear emulátor első boot után a `TrayInitializationOverlay` ablakot

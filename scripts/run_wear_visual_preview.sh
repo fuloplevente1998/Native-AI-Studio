@@ -143,6 +143,9 @@ test -s "$apk" && test -s "$test_apk"
 adb install -t "$apk"
 adb install -t "$test_apk"
 package=com.TrainPilot.com
+# Hungarian UI like the user's watch: per-app locale (API 33+); the image's system locale stays en-US.
+adb shell cmd locale set-app-locales "$package" --locales hu-HU 2>&1 | tee "$out/app-locale.txt" || true
+adb shell cmd locale get-app-locales "$package" 2>&1 | tee -a "$out/app-locale.txt" || true
 states=(a-home-idle b-home-phone-controls c-home-watch-controls d-workout-watch e-workout-phone
     e2-workout-phone-awaiting f-overlay-watch g-overlay-phone h-handover-requesting i-workout-paused j-workout-no-signal)
 # Same 454x454 px panel, three logical round sizes: density = 454 * 160 / dp.
