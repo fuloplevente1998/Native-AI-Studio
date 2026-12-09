@@ -39,7 +39,7 @@ internal fun WearPrimaryFooter(
         when (state.kind) {
             WearFooterKind.WAIT_SYNC -> RoundControl("…", enabled = false, caption = wearText("Egyeztetés"),
                 description = wearText("Visszavonás egyeztetése"), onClick = {})
-            WearFooterKind.WAIT_PHONE -> RoundControl("…", enabled = false, caption = wearText("Telefon"),
+            WearFooterKind.WAIT_PHONE -> RoundControl("…", enabled = false, caption = wearText("Vár"),
                 description = wearText("Várakozás a telefonra"), onClick = {})
             WearFooterKind.RESUME_AUTO -> RoundControl("▶", caption = wearText("Folytatás"),
                 description = wearText("Automata folytatása"), onClick = onResumeAuto)
