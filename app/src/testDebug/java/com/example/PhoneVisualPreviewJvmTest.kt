@@ -2,6 +2,7 @@ package com.example
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import com.example.ui.components.ActiveWorkoutLiveBar
 import com.example.ui.screens.ActiveStrengthWorkoutScreen
 import com.example.ui.screens.ExerciseDetailScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.viewmodel.TrainPilotViewModel
@@ -81,7 +83,7 @@ class PhoneVisualPreviewJvmTest {
     }
 
     private fun capture(name: String, content: @Composable () -> Unit) {
-        compose.setContent { TrainPilotTheme { content() } }
+        compose.setContent { TrainPilotTheme { PageBackground { content() } } }
         compose.waitForIdle()
         val node = compose.onRoot().fetchSemanticsNode()
         val file = File(outDir, "$name.png")
@@ -98,6 +100,12 @@ class PhoneVisualPreviewJvmTest {
             } finally { bitmap.recycle() }
         }
         assertTrue("$name.png missing", file.length() > 0)
+    }
+
+    /** The app root paints the palette background behind every page; the bare test root is transparent. */
+    @Composable
+    private fun PageBackground(content: @Composable () -> Unit) {
+        Box(Modifier.fillMaxSize().background(LocalTrainPilotPalette.current.background)) { content() }
     }
 
     @Composable
@@ -130,10 +138,14 @@ class PhoneVisualPreviewJvmTest {
     @Test fun p6ExerciseDetailWithStill() {
         val state = demoState()
         compose.setContent { TrainPilotTheme {
-            ExerciseDetailScreen(state, onBack = {}, onOpenSettings = {}, onAddExerciseToWorkout = {}, onStartDemoWithExercise = {})
+            PageBackground {
+                ExerciseDetailScreen(state, onBack = {}, onOpenSettings = {}, onAddExerciseToWorkout = {}, onStartDemoWithExercise = {})
+            }
         } }
         // The bundled movement still (assets) loads on Dispatchers.IO; wait for its caption, then capture.
         runCatching { compose.waitUntil(8_000) { compose.onAllNodesWithText("Mozdulatminta").fetchSemanticsNodes().isNotEmpty() } }
+        // Muscle map loads asynchronously too ("Izomtérkép betöltése…"); give it the same chance.
+        runCatching { compose.waitUntil(8_000) { compose.onAllNodesWithText("Izomtérkép betöltése…").fetchSemanticsNodes().isEmpty() } }
         val node = compose.onRoot().fetchSemanticsNode()
         val file = File(outDir, "p6-exercise-detail-still.png")
         compose.runOnIdle {
