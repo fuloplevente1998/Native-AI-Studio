@@ -134,7 +134,7 @@ class WearHandoverButtonsTest {
     /** The automatic step uses the existing resume entry point once, with the token cleared first. */
     @Test fun rootCallsTheExistingResumeEntryPointOnlyFromTheHandoverExit() {
         val root = listOf("src/main/java/com/repforge/app/wear/ui/WearAppRoot.kt", "wear/src/main/java/com/repforge/app/wear/ui/WearAppRoot.kt")
-            .map(java.io.File::new).first { it.isFile }.readText()
+            .map { java.io.File(it) }.first { it.isFile }.readText()
         val block = root.substringAfter("LaunchedEffect(route, handoverAction) {").substringBefore("BackHandler(")
         assertTrue(block.contains("wearHandoverAutoResume(handoverResumeToken, handoverSeen, handoverAction, workout.value)"))
         assertTrue(block.indexOf("handoverResumeToken = null") < block.indexOf("if (resume) onResumeWorkout()"))
