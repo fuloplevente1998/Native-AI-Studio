@@ -1137,16 +1137,16 @@
       "equipment": "kétkezes rúd + pad",
       "sha256": "c18529c086ddd9762ec323a3bcbcb28d4170288982a07fd30920026e0c8bf9e4",
       "offlineVideo": {
-        "frames": 72,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/close-grip-bench/clip.mp4",
-          "sha256": "6d3fb5285496def3c91fac06034d952ae6ab1c5b07861cacd4537fed405addce",
-          "bytes": 105199
+          "sha256": "483e56820d6ee276d884293647b2fa1e3cec38f22947268d4e03e4849b5eb0e8",
+          "bytes": 80261
         },
         "poster": {
           "asset": "exercise-videos/close-grip-bench/poster.webp",
-          "sha256": "9d35b2520710f5a889e29cdce4d5e6eed1b303bb15163905fb56adeb21db6e13",
-          "bytes": 16110
+          "sha256": "ed85b8c9f83401231f711c92bf4e645ffcb5f0ba5dd66838b15032c0abc672af",
+          "bytes": 15302
         }
       }
     },
@@ -2367,16 +2367,16 @@
       "equipment": "ülő vádligép",
       "sha256": "6db12f4114391379568f7bf173abf84c268595765cbff61bde0ef87ab585fd9e",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 72,
         "clip": {
           "asset": "exercise-videos/seated-calf-raise/clip.mp4",
-          "sha256": "dbe10fc5ec1129591ffc751e323be93ce476a1de8b7267880d5d78ee2d8cdf29",
-          "bytes": 47964
+          "sha256": "dd460cb48451c46200f835ba8e9ee8387c8f1ac00a8038f76b9f20e5db3d8b57",
+          "bytes": 60454
         },
         "poster": {
           "asset": "exercise-videos/seated-calf-raise/poster.webp",
-          "sha256": "a43b32716db6504ec59d1f3f8809f3809be0dfc1ad13883e17171dc9c4f69d68",
-          "bytes": 8306
+          "sha256": "ca36bd5172b596cab9a4e57672217fd55177bad58ec12bd65b8820eec9040313",
+          "bytes": 15090
         }
       }
     },
