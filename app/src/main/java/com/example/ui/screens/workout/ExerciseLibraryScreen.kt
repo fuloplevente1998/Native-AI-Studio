@@ -459,7 +459,12 @@ fun ExerciseLibraryScreen(
                         .testTag("exercise_library_row_${ex.id}")
                 ) {
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        val inline = with(density) { (maxWidth - 48.dp - 56.dp - 144.dp - 8.dp).toPx() >= longestWord }
+                        // A kép csak akkor jelenik meg, ha nem rontja el a kompakt sort: nagy betűméretnél, vagy ha a kép miatt
+                        // a rövid cím és a gombok már nem férnének egy sorba, a kép elmarad (a hosszú, úgyis több soros címeknél marad).
+                        val inlineBare = with(density) { (maxWidth - 48.dp - 144.dp - 8.dp).toPx() >= longestWord }
+                        val inlineWithThumb = with(density) { (maxWidth - 48.dp - 56.dp - 144.dp - 8.dp).toPx() >= longestWord }
+                        val showThumb = density.fontScale < 1.3f && (inlineWithThumb || !inlineBare)
+                        val inline = if (showThumb) inlineWithThumb else inlineBare
                         val favoriteControl: @Composable () -> Unit = {
                             IconToggleButton(checked = favorite, onCheckedChange = { onToggleFavorite(ex.id) },
                                 enabled = !state.libraryMutationBusy,
@@ -565,8 +570,10 @@ fun ExerciseLibraryScreen(
                         if (inline) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 favoriteControl()
-                                ExerciseThumb(ex, 48.dp, Modifier.testTag("exercise_library_thumb_${ex.id}"))
-                                Spacer(Modifier.width(8.dp))
+                                if (showThumb) {
+                                    ExerciseThumb(ex, 48.dp, Modifier.testTag("exercise_library_thumb_${ex.id}"))
+                                    Spacer(Modifier.width(8.dp))
+                                }
                                 Box(Modifier.weight(1f).padding(end = 4.dp)) { textContent() }
                                 actions()
                             }
@@ -574,8 +581,10 @@ fun ExerciseLibraryScreen(
                             Column(Modifier.fillMaxWidth()) {
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     favoriteControl()
-                                    ExerciseThumb(ex, 48.dp, Modifier.testTag("exercise_library_thumb_${ex.id}"))
-                                    Spacer(Modifier.width(8.dp))
+                                    if (showThumb) {
+                                        ExerciseThumb(ex, 48.dp, Modifier.testTag("exercise_library_thumb_${ex.id}"))
+                                        Spacer(Modifier.width(8.dp))
+                                    }
                                     Box(Modifier.weight(1f).padding(end = 8.dp)) { textContent() }
                                 }
                                 Box(Modifier.fillMaxWidth().padding(bottom = 4.dp), contentAlignment = Alignment.CenterEnd) { actions() }

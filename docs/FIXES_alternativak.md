@@ -5,7 +5,7 @@ Jóváhagyott mockup (2026-12-10): gyakorlat nevére koppintás → új Gyakorla
 | # | Változás | Állapot |
 |---|----------|---------|
 | 1 | Csere módban a Gyakorlatválasztó tetején „Alternatívák ehhez: …" sor: ugyanaz az izom / eszköz nélkül / azonos eszköz szűrő, kártya poszterrel, névvel, eszközzel | kód kész, CI vár |
-| 2 | A gyakorlatlista sorai (könyvtár, gyors edzés, csere) 48 dp poszter-bélyeggel; saját gyakorlatnál ikon | kód kész, CI vár |
+| 2 | A gyakorlatlista sorai (könyvtár, gyors edzés, csere) 48 dp poszter-bélyeggel; saját gyakorlatnál ikon. A kép csak akkor jelenik meg, ha nem rontja el a kompakt sort: nagy betűméretnél (≥1,3), vagy ha a kép miatt a rövid cím és a gombok már nem férnének egy sorba, elmarad | kód kész, CI vár |
 | 3 | Csere megerősítés (lap): csak ebben az edzésben cserél; a program és a mentett edzések nem változnak; a már rögzített sorozatok az eredeti gyakorlatnál maradnak a naplóban | kód kész, CI vár |
 
 ## Szabályok
@@ -20,5 +20,6 @@ Jóváhagyott mockup (2026-12-10): gyakorlat nevére koppintás → új Gyakorla
 
 ## Tesztek
 - Új: `ExerciseAlternativesTest` (ajánlás-szabályok, szűrők, nincs találgatás, megerősítés előtt nincs csere, csak csere módban látszik).
-- Módosított (új, jóváhagyott elrendezés / megerősítés): `UiUx219RegressionTest` (bélyegkép a kedvenc és a név között), `Collector2772UiRegressionTest` (csere megerősítés után indul).
+- Módosított: `Collector2772UiRegressionTest` (csere megerősítés után indul), `UiUx219RegressionTest` (csak a megjegyzés: ezen a szélességen a kép nem fér el). A kompakt elrendezés tesztjei (`ExerciseLibraryCompactRegressionTest`) változatlanok és szigorúak maradnak.
+- Új: kép csak akkor van, ha elfér (`rowsShowAPosterThumbnailOnlyWhenThereIsRoom`).
 - Fizikai ellenőrzés kell: a 140 poszter görgetése lassabb telefonon is sima-e (kis felbontású, gyorsítótárazott dekódolás).

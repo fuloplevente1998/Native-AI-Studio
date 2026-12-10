@@ -2,6 +2,8 @@ package com.example
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.example.model.AlternativeFilter
@@ -77,5 +79,25 @@ class ExerciseAlternativesTest {
         val state = TrainPilotUiState(exercises = pool, activeWorkoutExercises = listOf(goblet), exerciseSwapMode = false)
         compose.setContent { TrainPilotTheme { ExerciseLibraryScreen(state, {}, {}, {}, {}, {}) } }
         compose.onNodeWithTag("exercise_alternatives").assertDoesNotExist()
+    }
+
+    @Test fun rowsShowAPosterThumbnailOnlyWhenThereIsRoom() {
+        var width by androidx.compose.runtime.mutableStateOf(420)
+        var scale by androidx.compose.runtime.mutableStateOf(1f)
+        compose.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(
+                    androidx.compose.ui.platform.LocalDensity.current.density, scale)
+            ) {
+                TrainPilotTheme {
+                    androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.width(width.dp)) {
+                        ExerciseLibraryScreen(TrainPilotUiState(exercises = pool), {}, {}, {}, {}, {})
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("exercise_library_thumb_goblet", useUnmergedTree = true).assertExists()
+        compose.runOnIdle { scale = 1.5f }
+        compose.onNodeWithTag("exercise_library_thumb_goblet", useUnmergedTree = true).assertDoesNotExist()
     }
 }
