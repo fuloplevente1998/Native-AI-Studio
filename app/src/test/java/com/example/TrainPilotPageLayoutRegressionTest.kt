@@ -255,7 +255,11 @@ class TrainPilotPageLayoutRegressionTest {
             lastBottom() < 1800.dp)
         compose.runOnIdle { withHeaderButton = false }
         compose.waitForIdle()
-        assertTrue("without the header button the in-page footer is the item pinned to the bottom",
-            compose.onNodeWithTag("page_customize_home").getUnclippedBoundsInRoot().bottom > 2300.dp && lastBottom() < 1800.dp)
+        val footerBottom = compose.onNodeWithTag("page_customize_home").getUnclippedBoundsInRoot().bottom
+        val weeklyBottom = lastBottom()
+        assertTrue("without the header button the in-page footer is pinned to the bottom (footer=$footerBottom, last tile=$weeklyBottom)",
+            footerBottom > 2300.dp)
+        assertTrue("the last tile keeps following the other tiles above the footer (footer=$footerBottom, last tile=$weeklyBottom)",
+            weeklyBottom < 1800.dp)
     }
 }
