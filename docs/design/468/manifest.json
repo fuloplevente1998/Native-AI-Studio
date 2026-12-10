@@ -9,16 +9,16 @@
       "equipment": "2 kézisúlyzó",
       "sha256": "a053afdb9ad764d9c000be6ba042f68f340a1930070c2f6fd3ea08fbe8c42006",
       "offlineVideo": {
-        "frames": 94,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/db-squat/clip.mp4",
-          "sha256": "ab34875a2397d90184d137e33f80f04083aef5d6941b8dc29b4bbb2842cf3e93",
-          "bytes": 84711
+          "sha256": "c29e67ac04510b440a44df09f86ba3d2c4b186be5fb8ddaa6dc432e72b4847d6",
+          "bytes": 88825
         },
         "poster": {
           "asset": "exercise-videos/db-squat/poster.webp",
-          "sha256": "9a6c1dc8dcd2a25acc0815314394d2a632b1f49d4c2c45f6e30590ea00fcefde",
-          "bytes": 6944
+          "sha256": "c693ccd35145d2000ea49d42aede05ccaeb28f06fa53662589e3fc7651b34392",
+          "bytes": 9732
         }
       }
     },
@@ -28,16 +28,16 @@
       "equipment": "2 kézisúlyzó",
       "sha256": "a79d9ef4a5c1b2188cff9728d919b66d7bc123e38adb0c28dec79d4806473cc9",
       "offlineVideo": {
-        "frames": 70,
+        "frames": 145,
         "clip": {
           "asset": "exercise-videos/db-floor-press/clip.mp4",
-          "sha256": "c00391f1c0114ff1e504e14d15fa130d4be02b229f37b5fb8ac911c6383be14a",
-          "bytes": 69979
+          "sha256": "36b64e5547ffe92ede3463eb0f3108d1b5745c4eca05e9b7b1f4f3faea452f7c",
+          "bytes": 164786
         },
         "poster": {
           "asset": "exercise-videos/db-floor-press/poster.webp",
-          "sha256": "e0a7125b30d01a46a0878f3517e3c4ca4fc94f67f4a96a96bf3fc0874463fe6e",
-          "bytes": 10922
+          "sha256": "fccc13865f2fb2c43814db0906118b0e4e26902221c43c56acde6963c668a7b2",
+          "bytes": 17402
         }
       }
     },
@@ -47,16 +47,16 @@
       "equipment": "1 kézisúlyzó + támasz",
       "sha256": "67ee061a9d2d6496098d0c880afd38f055804f6857e3313a786a655f67984f3d",
       "offlineVideo": {
-        "frames": 52,
+        "frames": 49,
         "clip": {
           "asset": "exercise-videos/one-arm-row/clip.mp4",
-          "sha256": "501526e411b1c76e7f9c299eb7aaa3cfbd30ced8ce5a554ca0cb1690a05490f0",
-          "bytes": 83886
+          "sha256": "1137d5e79a9d06f533ad9f9a040c4a3044182052a510ea61fed39bbc583cc2ea",
+          "bytes": 45261
         },
         "poster": {
           "asset": "exercise-videos/one-arm-row/poster.webp",
-          "sha256": "907ced1cee21f11cf4320823fafd594ca9a1c3cca63b36433a4da56bd44ba300",
-          "bytes": 14464
+          "sha256": "cd4cda3705c0a58ed29fb29ca75fe90ac58c7546ef967b5654da2b9fed0dda49",
+          "bytes": 9252
         }
       }
     },
@@ -66,16 +66,16 @@
       "equipment": "kétkezes rúd",
       "sha256": "7925b8f9da861221731faca5dec881b715be92364f19bc3e599bbe784afd0482",
       "offlineVideo": {
-        "frames": 94,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/rdl/clip.mp4",
-          "sha256": "e9e671068a584a3017c9d8527893a7c7a4f47d62f8155580329b5d5a42bd5421",
-          "bytes": 154249
+          "sha256": "b970673e780db6463f577f05dfeed5742e6829ab9261d7f464c1010da785d26c",
+          "bytes": 79567
         },
         "poster": {
           "asset": "exercise-videos/rdl/poster.webp",
-          "sha256": "713afe93cca624ef7bf466500d996dd43ea0dc851252089f0c5d334420e8ec97",
-          "bytes": 14608
+          "sha256": "3aba969efcc2f63a3dad4a12aceb07303c050569cae4913c91879c501afa4536",
+          "bytes": 8900
         }
       }
     },
@@ -104,16 +104,16 @@
       "equipment": "2 kézisúlyzó",
       "sha256": "49b733e6261e5d57af4b0f0f51ac9b7c7010717991b890766e9ea2a5f4ff53c4",
       "offlineVideo": {
-        "frames": 72,
+        "frames": 79,
         "clip": {
           "asset": "exercise-videos/reverse-lunge/clip.mp4",
-          "sha256": "f46d179d0b22e4b1b7ecda7d11e53ccb5d90aa4730d66f653bd50a9b25957e06",
-          "bytes": 85392
+          "sha256": "670aad7f4d35ccc4e3c9401c02bbc122fa6bd4174110811a36e3023267e5f5a9",
+          "bytes": 65619
         },
         "poster": {
           "asset": "exercise-videos/reverse-lunge/poster.webp",
-          "sha256": "3ce33912aaca18ace0cccf427d063141b18c1ce14acba9e909c59e14137961e9",
-          "bytes": 8784
+          "sha256": "e64091a5a775622876c48818949a8529659b148ee4f947c47b5aa2e50cddbea9",
+          "bytes": 7150
         }
       }
     },
@@ -123,16 +123,16 @@
       "equipment": "2 kézisúlyzó",
       "sha256": "d1c1121fe229e8d89753b7be976d5b562e4e4f5cbef5afd13826b58012049492",
       "offlineVideo": {
-        "frames": 57,
+        "frames": 72,
         "clip": {
           "asset": "exercise-videos/db-ohp/clip.mp4",
-          "sha256": "c5aa0ec52fe62b532640c01781a990e25e2470db963dbbe196350e77527dc2aa",
-          "bytes": 44831
+          "sha256": "c97f0762d36de337a913d9a521fcbef4dbb5c1d4245deae1864de5da7a2e23a6",
+          "bytes": 60819
         },
         "poster": {
           "asset": "exercise-videos/db-ohp/poster.webp",
-          "sha256": "20ca592e9c3737577fae1267b73e44173fb55e809bb1bb04a6a7ecf7a5d9da2e",
-          "bytes": 6458
+          "sha256": "9897e1988d810d5c3223554741ba77a12b0739bee4f888ff14fa3f40667925fe",
+          "bytes": 8170
         }
       }
     },
@@ -142,16 +142,16 @@
       "equipment": "kétkezes rúd",
       "sha256": "2f979dc30e71cff05f9db41a0fa24fe913e123969770c158aeff737217971bc0",
       "offlineVideo": {
-        "frames": 52,
+        "frames": 61,
         "clip": {
           "asset": "exercise-videos/barbell-row/clip.mp4",
-          "sha256": "b9585df875b59025502ee14a5cb0d36e61fdd7dec6e4b1737402c15cfbc8cf88",
-          "bytes": 86332
+          "sha256": "37ddb1b83dc647f005876cb5dbd1dfbf3148cce033f10dcf2654e6110f5c90c5",
+          "bytes": 96871
         },
         "poster": {
           "asset": "exercise-videos/barbell-row/poster.webp",
-          "sha256": "6e713b6cd8789d7ed24abb7af0aaff81419310a5d60a916a5b4a2af352ec8dd0",
-          "bytes": 12104
+          "sha256": "1e7a18636eb2262aac186e70f9cc5e0beb25fe9f0d807e68f9957dca6c75f544",
+          "bytes": 12036
         }
       }
     },
@@ -180,16 +180,16 @@
       "equipment": "1 kézisúlyzó",
       "sha256": "09717212bd6a5a46f6e1eba4e758592aefc2d386845cfb18cc8d701c30bed5e0",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 70,
         "clip": {
           "asset": "exercise-videos/oh-triceps/clip.mp4",
-          "sha256": "584d8cd92b19c8a591bfc256b526020e0ddceb2d745cc73e5701f4c820f4635a",
-          "bytes": 22269
+          "sha256": "d0882d248c41469e72a28e60916f8ba22f2a0175737064e0ce3840058a413999",
+          "bytes": 40001
         },
         "poster": {
           "asset": "exercise-videos/oh-triceps/poster.webp",
-          "sha256": "05d19a99ac3829f4e51579a42ccef1c9344367c9912b3e25a5d3b3eddf0f069b",
-          "bytes": 4578
+          "sha256": "171be6641241760ea74bd86a24d38e49a221286544f64c3910a50c2fd761c4a8",
+          "bytes": 6196
         }
       }
     },
@@ -218,16 +218,16 @@
       "equipment": "testsúly",
       "sha256": "bed98716858d3e9878e51cb86abe9db679ac763797ede78ffd884fe1658e5b5e",
       "offlineVideo": {
-        "frames": 48,
+        "frames": 49,
         "clip": {
           "asset": "exercise-videos/plank/clip.mp4",
-          "sha256": "7d48bd68d338a95dbf42b7be8e96bb41bc2e52f229a1ea7ed743b6991c71cdbd",
-          "bytes": 35822
+          "sha256": "9dd408efe60d3644f2e4dac989ffa36d8bb705a6795d4c4ede2225df1f897fdf",
+          "bytes": 55538
         },
         "poster": {
           "asset": "exercise-videos/plank/poster.webp",
-          "sha256": "cf0d6ce33405f32b3dc9cabd7e4386d98c0e57abba9063871c131655654f9f67",
-          "bytes": 10292
+          "sha256": "d070d2e1c6ee32e9d220331ff92b1a6a290640d585490265f29dc4b18e6eb6a1",
+          "bytes": 11154
         }
       }
     },
@@ -237,16 +237,16 @@
       "equipment": "1 kézisúlyzó",
       "sha256": "8c5f814edd4c092ee2c463f12ee60854ea05e31a054d6eebc205e85bb15239f0",
       "offlineVideo": {
-        "frames": 142,
+        "frames": 96,
         "clip": {
           "asset": "exercise-videos/goblet-squat/clip.mp4",
-          "sha256": "bd914706abd0c6def467d19efa599ebc9f023d41027f490a5962dd744aadef43",
-          "bytes": 95432
+          "sha256": "55341b6d28b0ce0e004124b5608a738470af65a634d58770104bbc6a8b1e9acb",
+          "bytes": 97134
         },
         "poster": {
           "asset": "exercise-videos/goblet-squat/poster.webp",
-          "sha256": "bdd3782a8682637c12e1727176c923481ceb121f9bbb51a4f48bc66b38df964d",
-          "bytes": 7650
+          "sha256": "1ef0dcf25c000e4d369b5d3d5233a505c00ff67ed4d7df816d0368a03226455d",
+          "bytes": 8978
         }
       }
     },
@@ -351,16 +351,16 @@
       "equipment": "lábtoló gép",
       "sha256": "01647ba7350d2e0c2c2732f3b91d0415c21349cc485ac5e0d2048fb3ceeda5b5",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 55,
         "clip": {
           "asset": "exercise-videos/leg-press/clip.mp4",
-          "sha256": "391e8ce74462c6756e3d5c58e14957ecbf82e4fbcb6cc9c8140be99f8a619dcc",
-          "bytes": 54292
+          "sha256": "291606862cb44a106765d90f7a5ce3ff925169942336fad70ab83891b2ea4c37",
+          "bytes": 71195
         },
         "poster": {
           "asset": "exercise-videos/leg-press/poster.webp",
-          "sha256": "e71cc7700bdae67dd6a4d9774055fd53a1b1bfb82e14bbb3daeb8ac7d0d02719",
-          "bytes": 12500
+          "sha256": "5a00adf80abfcd36d245c97eec4197cf7d0c680afb7257e35f59bdda1d91d640",
+          "bytes": 17064
         }
       }
     },
@@ -408,16 +408,16 @@
       "equipment": "csigás gép",
       "sha256": "46217b3bbff62bbc4579e1c472c97ca4905ed3f589aee7d019b119498e874160",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 61,
         "clip": {
           "asset": "exercise-videos/seated-cable-row/clip.mp4",
-          "sha256": "cdebbfbc4dc665feb604a8a3b1b4f3b5ed9b6412a819e0219018049000f52210",
-          "bytes": 32379
+          "sha256": "0fa92b7e77e8e21e2268c3a61760da19da4a14c10b21f8c0b1f7e4fc55412d85",
+          "bytes": 84062
         },
         "poster": {
           "asset": "exercise-videos/seated-cable-row/poster.webp",
-          "sha256": "91d3f624d4b376bb9a442f4b4d0dfd2babb0a499952dd4d35e677afde0f46351",
-          "bytes": 8044
+          "sha256": "486cebfda6119ccf80675f3d51d1a457b27d1cf032bddad3dd94f18ee28bd17b",
+          "bytes": 19184
         },
         "source": {
           "repository": "fuloplevente1998/TrainPilot-Exercise-Lab",
@@ -434,16 +434,16 @@
       "equipment": "lábhajlító gép",
       "sha256": "0de7420d9bd17f721913cbaedba0ab17daf1be81f38b57f1998349d608d92203",
       "offlineVideo": {
-        "frames": 50,
+        "frames": 49,
         "clip": {
           "asset": "exercise-videos/leg-curl/clip.mp4",
-          "sha256": "74bafa691690bfb92c07b1ae8e4f8b841f9829c82217b9f25c9fa19cb270d8b3",
-          "bytes": 58729
+          "sha256": "cf8278556c035966424db9df0074622429dc3ca170e3838e55dd14943e0345c2",
+          "bytes": 59870
         },
         "poster": {
           "asset": "exercise-videos/leg-curl/poster.webp",
-          "sha256": "aa049a1cc4071af5cbe80cbd774500b35f322e712bedcdfbde9992071445bfb8",
-          "bytes": 14276
+          "sha256": "ee22f7889e8ab261e958f35508780a6ca06ff637729b6e2a62bb695753b6f866",
+          "bytes": 14420
         }
       }
     },
@@ -453,16 +453,16 @@
       "equipment": "vállnyomó gép",
       "sha256": "ce89c80dcd923c637e72486238c71eba4ea61d4fb21384794d654cfa2842a0aa",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 76,
         "clip": {
           "asset": "exercise-videos/machine-shoulder-press/clip.mp4",
-          "sha256": "47a6cc1ceb13e8ef3488630eb70b7c8807482711edb753b36604693be99646d0",
-          "bytes": 39166
+          "sha256": "33dc23526455a57754bae6283abe126e17231f6bc386e38bd1fefe63be79d325",
+          "bytes": 105845
         },
         "poster": {
           "asset": "exercise-videos/machine-shoulder-press/poster.webp",
-          "sha256": "30a899ec732e1a2c90177474b6c4ef35af4f010699ec1b3f93dd7f6d3db2d72b",
-          "bytes": 8068
+          "sha256": "b4d95e44c14ddf4b10062f1511972d1700b86b955db4408b81e8c7b8a47cc1ce",
+          "bytes": 19154
         }
       }
     },
@@ -491,16 +491,16 @@
       "equipment": "csiga",
       "sha256": "b6b5464aa3450b464efebc44fdf45514a224f8b8cd84df8e60f984799768e1b8",
       "offlineVideo": {
-        "frames": 60,
+        "frames": 66,
         "clip": {
           "asset": "exercise-videos/cable-curl/clip.mp4",
-          "sha256": "934f340025870352bda12f33fb00d4ccb5ff560ba036bc57df351ac9e453a892",
-          "bytes": 67189
+          "sha256": "45efbeae3004a77f9566656d928c03241e8e693ba3b5cb87c882c1aeeb4fd564",
+          "bytes": 72552
         },
         "poster": {
           "asset": "exercise-videos/cable-curl/poster.webp",
-          "sha256": "b9c9c906dbda0c4530a7e029ec6293884decac65588f6b7d998a594e3012b2b4",
-          "bytes": 12744
+          "sha256": "ad0f48894f7385b503b035a2705db0eec71dde34ae64f76ae63b3716237b49ca",
+          "bytes": 12532
         }
       }
     },
@@ -510,16 +510,16 @@
       "equipment": "testsúly",
       "sha256": "52b8fc9c0fa294496cd398659897994cc766b2d31d1387f6cfba8c096bf9a516",
       "offlineVideo": {
-        "frames": 111,
+        "frames": 76,
         "clip": {
           "asset": "exercise-videos/bodyweight-squat/clip.mp4",
-          "sha256": "1188be3ba4adbfabd03f21f64153f66a3ef5b7ae02adfec1b5c8faedde61e027",
-          "bytes": 77925
+          "sha256": "e91bd3e04b28ead2dc1615a67198331ac4b66cd565f5b352b5a058d893be686c",
+          "bytes": 83211
         },
         "poster": {
           "asset": "exercise-videos/bodyweight-squat/poster.webp",
-          "sha256": "bfac2d74ade6ea0d8ac4638454f136fddd4a402020a87f680629fd57109513e8",
-          "bytes": 7124
+          "sha256": "a080e1e079875287f87081632987fdf687d2b56e453545b27d8b802fb24e5794",
+          "bytes": 9168
         }
       }
     },
@@ -548,16 +548,16 @@
       "equipment": "testsúly",
       "sha256": "b8b8510fb0b89d01279d884ec0b7d3aff50e6c6ed0d0c1b2995b9909e8ed436c",
       "offlineVideo": {
-        "frames": 120,
+        "frames": 100,
         "clip": {
           "asset": "exercise-videos/dead-bug/clip.mp4",
-          "sha256": "727105f26af24226423cd2f6ffccae582bf9cdbafd660f2a82a184f3421cb605",
-          "bytes": 57929
+          "sha256": "46656256d554532dc0290f7e611d5afd96336ae929664b41e7370104d175d457",
+          "bytes": 77900
         },
         "poster": {
           "asset": "exercise-videos/dead-bug/poster.webp",
-          "sha256": "a70eaf20a8d629d7f5d1a33a44d007132b49cc3dda452f0212408069d4e54131",
-          "bytes": 6092
+          "sha256": "2eee2490806aabc3c36bd278a5181577b86896a5b4dd99bb56ae576d88b022f5",
+          "bytes": 6376
         }
       }
     },
@@ -586,16 +586,16 @@
       "equipment": "testsúly",
       "sha256": "d8b444988891b991d8ecf1dfeb41c5aea20cda1197a7d05c3129015dd4231925",
       "offlineVideo": {
-        "frames": 96,
+        "frames": 49,
         "clip": {
           "asset": "exercise-videos/side-plank/clip.mp4",
-          "sha256": "b861b1943cc255ef21ffe7e7c1f3836087e90eba9294acf8d0fd17ddce0525e4",
-          "bytes": 15475
+          "sha256": "87488b68fe8ec9e28ce377bcb2cd45cc757c8f5d804c1becac8d77854b212333",
+          "bytes": 43988
         },
         "poster": {
           "asset": "exercise-videos/side-plank/poster.webp",
-          "sha256": "a44e72cd84b2f343840b4de612e40ff1ef63fb32e614af66a8b22b44a99d1e94",
-          "bytes": 5576
+          "sha256": "25786b239b24c10020a5f81455fbc1979cb17f267509184121f8f4577764a454",
+          "bytes": 9280
         }
       }
     },
@@ -738,16 +738,16 @@
       "equipment": "lábnyújtó gép",
       "sha256": "863fcd743dbd6519bcd9e892f8a2b0f33825c7d8c34f854a8827825f53e333c7",
       "offlineVideo": {
-        "frames": 51,
+        "frames": 97,
         "clip": {
           "asset": "exercise-videos/leg-extension/clip.mp4",
-          "sha256": "9bcd28de3d0c84ba1e5b6d78d10c8bf7a8566ca229d9de7f524164f8ced3b6a1",
-          "bytes": 60100
+          "sha256": "0541a37dbf022082567a700df2f8a6efa846ba03fb1a4593f426ee023cda83f6",
+          "bytes": 106211
         },
         "poster": {
           "asset": "exercise-videos/leg-extension/poster.webp",
-          "sha256": "1dbfd148ebd4fab97e0b591e727cde60117d0a206d77718eece2d90f67a362a1",
-          "bytes": 15458
+          "sha256": "4a0fdbe54b8d76a3424745d6aa79cd4de2f28c0c8d53654da53c02dc34d78175",
+          "bytes": 15016
         }
       }
     },
@@ -795,16 +795,16 @@
       "equipment": "testsúly",
       "sha256": "e2aca0a82b6c72565d7175047423c067f76ad1a7bfbce9d5a04e8bc0d4239837",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 76,
         "clip": {
           "asset": "exercise-videos/modified-pushup/clip.mp4",
-          "sha256": "d66a777cf543e12afa0ceca7f3a2f87b61c21c5230cae4d00119110ab1b4cb1d",
-          "bytes": 55411
+          "sha256": "01bfd9a4d7632a14f960f350af66206b9ddd8bdc9518aca2d03759be5b765bd2",
+          "bytes": 77866
         },
         "poster": {
           "asset": "exercise-videos/modified-pushup/poster.webp",
-          "sha256": "261a833989e86e924f7e6a62d1f0a2350cfb85a415bfbd7a01cf97b8657ee459",
-          "bytes": 7492
+          "sha256": "4b839b7fcc3c46645064a95dd68b2a014b477677bd4cf2a7a65874b9324e2329",
+          "bytes": 8022
         }
       }
     },
@@ -833,16 +833,16 @@
       "equipment": "testsúly",
       "sha256": "451024fda6043bdc9f9effd8432eb8793fc06c316a83f755ccabf422e9566db5",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 97,
         "clip": {
           "asset": "exercise-videos/pike-pushup/clip.mp4",
-          "sha256": "5efc2f7b4d9a1d3bbdf9f9c2ce7ad1fb37e6dc9b8957ff5437d6e8e8071f88d1",
-          "bytes": 50807
+          "sha256": "9ff666c7af50eb248b16069363a5284c9cc85b009db6d5950ce672ddd52e626f",
+          "bytes": 116467
         },
         "poster": {
           "asset": "exercise-videos/pike-pushup/poster.webp",
-          "sha256": "7c2ae89cd9a827db1049e6e0b9eb1f0387a7c535bc005ff8a655cf67ed88905e",
-          "bytes": 8084
+          "sha256": "322b4a119cb7966f102d1e62917efbc0cfd180e05aa75993acf167fd82d5235d",
+          "bytes": 12870
         }
       }
     },
@@ -852,16 +852,16 @@
       "equipment": "testsúly",
       "sha256": "993dd9542f864695303a32ce88bc9bdf881c3a69cbd8f915b0bd3bc649714653",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 61,
         "clip": {
           "asset": "exercise-videos/plyo-pushup/clip.mp4",
-          "sha256": "325af9b060b10062f57f2254a2d68f5b27497e6c9b539e14ee58b195e1421cc2",
-          "bytes": 74423
+          "sha256": "13a6a37bf105795fe4f7bf6e55c1e21c8f723d22e0ea5121b0ef5eba6723a62a",
+          "bytes": 112689
         },
         "poster": {
           "asset": "exercise-videos/plyo-pushup/poster.webp",
-          "sha256": "50a0b5a3918f8901f011fdbfede39e64083a0b24561d341d41ff315fd92ee979",
-          "bytes": 6446
+          "sha256": "8eb311dd9aa8956f7493b181955cfea349eb5d692cb41a488600a57036689a65",
+          "bytes": 9232
         }
       }
     },
@@ -871,16 +871,16 @@
       "equipment": "testsúly",
       "sha256": "d50030112c3627b5b6a895ee4ad80832b3dce5dc8225678c2041f93d88f8227c",
       "offlineVideo": {
-        "frames": 48,
+        "frames": 97,
         "clip": {
           "asset": "exercise-videos/archer-pushup/clip.mp4",
-          "sha256": "4788b947c01a02d15adeb35265db4b27243e93f10c7e67360f8b149b1eab9b7a",
-          "bytes": 56327
+          "sha256": "42a060249f695493310a8f8ceb1f494a619d07c424da3c2d3c676ec8fcd745f0",
+          "bytes": 83746
         },
         "poster": {
           "asset": "exercise-videos/archer-pushup/poster.webp",
-          "sha256": "144e737786d3003fbe4cd9b0941eb8070851ff5bba5d2da4a0bb0beb54838e6f",
-          "bytes": 8878
+          "sha256": "0364f8c602e6b79e26482be8f680072048b06e9410c9680f74133324422d1add",
+          "bytes": 6844
         }
       }
     },
@@ -931,13 +931,13 @@
         "frames": 64,
         "clip": {
           "asset": "exercise-videos/squat-jump/clip.mp4",
-          "sha256": "f9a4b6a8e09dc7a3064745e7aafd7ef970c178fe3e03f3309e6c0106f4c5750c",
-          "bytes": 110991
+          "sha256": "08eaf7f7a89ab06645cd7ae713e00aeff2e27874f57e3bd7b8358b1e46119480",
+          "bytes": 66423
         },
         "poster": {
           "asset": "exercise-videos/squat-jump/poster.webp",
-          "sha256": "43181b7d2a00e314fa5aa1eb3fc5ccce62aa992579408453a1ad2f21e1fed4aa",
-          "bytes": 6834
+          "sha256": "300f1f17336b393f48f90e50b8a111a8e89d2b632c1d06e5c45cbeae46a01b65",
+          "bytes": 5798
         }
       }
     },
@@ -947,16 +947,16 @@
       "equipment": "testsúly",
       "sha256": "66f697d1031dfaaebcc382fd128c4cfc77c572a8fc5f8df68f754b6df194f7f8",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/lunge-jump/clip.mp4",
-          "sha256": "6e97808f8b6749afb285f0cdedb8bd99664d8d9c55aae3e208da4f7d53fc3e4a",
-          "bytes": 50537
+          "sha256": "0b1a3ff6067329de8b2e71403425ad85d047d188845bdf8d0b3e72894e18b843",
+          "bytes": 70161
         },
         "poster": {
           "asset": "exercise-videos/lunge-jump/poster.webp",
-          "sha256": "4ea819ace1d5595960a1086f4f5c04f77fbc8ccaeebc2e977df82d72bc53f68a",
-          "bytes": 4490
+          "sha256": "4b8721fb3b652e14edd953f88cc1e3759ba89e9f3cd9cb1852f8e56d6d83204d",
+          "bytes": 5896
         }
       }
     },
@@ -985,16 +985,16 @@
       "equipment": "stabil fellépő/doboz",
       "sha256": "f6835387ead36e3bcb2a767985404691668ac87b03e717da0f34046e683bd693",
       "offlineVideo": {
-        "frames": 87,
+        "frames": 91,
         "clip": {
           "asset": "exercise-videos/box-jump/clip.mp4",
-          "sha256": "fc73d9784040ec4cea0d71a1ab807581ed3fa75d74d37a16b0c98d06a1634771",
-          "bytes": 97921
+          "sha256": "a733a2028c590de1eb970682630bcd9d703a60e0399e5a31671f00b76dc4020d",
+          "bytes": 136948
         },
         "poster": {
           "asset": "exercise-videos/box-jump/poster.webp",
-          "sha256": "4a6f15d66924096250dcdcfead8022b35ca1abf61b47d0ec0af01a462fea0e7d",
-          "bytes": 5668
+          "sha256": "4ab59c747af843d07d1b4410aab598d14b2ef5fa6b3802636fb1ae90e571b65e",
+          "bytes": 8560
         }
       }
     },
@@ -1023,16 +1023,16 @@
       "equipment": "1 kézisúlyzó + pad",
       "sha256": "65b3f6539556d8657d81e7456e945441b90544cafb1ea2557ec47fc20ecdbbfb",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 109,
         "clip": {
           "asset": "exercise-videos/single-arm-db-press/clip.mp4",
-          "sha256": "e04ddf9a9aaef6e4f8ef8f479f176ffee7a4b4d263b402eedd15250e8c7a5ebe",
-          "bytes": 28441
+          "sha256": "e9d6d3aa18184a8fec4e58893caf8651408eeb5dd73855542519e68e8cc5fc04",
+          "bytes": 87989
         },
         "poster": {
           "asset": "exercise-videos/single-arm-db-press/poster.webp",
-          "sha256": "615de6bb6abba39911884277e5026068cc618787e0a0bc9943ddc4d9c8b6facc",
-          "bytes": 8748
+          "sha256": "62075de6860dc99d8bd0820c0b1a060a99ddd9d5bb112f1827cdf15baf6593aa",
+          "bytes": 12808
         }
       }
     },
@@ -1042,16 +1042,16 @@
       "equipment": "1 kézisúlyzó + állítható pad",
       "sha256": "f3285e30485295bd26e5f6d3f0027822b3f9378f8b92c7da98446f68d3e90823",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 97,
         "clip": {
           "asset": "exercise-videos/single-arm-incline-press/clip.mp4",
-          "sha256": "700c61c123ac9845b1d831f94ab1b508820ab467084db36affc0e1d48191b0b2",
-          "bytes": 27121
+          "sha256": "2aadec1cdb195f7a9274f964a5b4ed12dcf12291da4153178e48a9e7acf12f85",
+          "bytes": 83996
         },
         "poster": {
           "asset": "exercise-videos/single-arm-incline-press/poster.webp",
-          "sha256": "2c8f22f44a3a9e770333134745d88f15c4c4ffb459ac2d2c6c4a17563f345396",
-          "bytes": 7812
+          "sha256": "86662824a91224357d01359e404b5ea51259878368d763d95b55ca5eb2ccb01b",
+          "bytes": 15546
         }
       }
     },
@@ -1061,16 +1061,16 @@
       "equipment": "lábtoló gép",
       "sha256": "c1c2682957a652c161c491bf6006efed77d57b7d8ba0816eab6288782bfdefd1",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 55,
         "clip": {
           "asset": "exercise-videos/single-leg-press/clip.mp4",
-          "sha256": "c92c5488d0cfbeae9718d5ff4adb4728385a60e5f37760a41c78e448ce614d31",
-          "bytes": 46426
+          "sha256": "aa69afa26abcc15650f56d006b057eb317015b8d0fd2a353240df4d54e336ef9",
+          "bytes": 70305
         },
         "poster": {
           "asset": "exercise-videos/single-leg-press/poster.webp",
-          "sha256": "f7a14d86df554385929aeefbe3187a78ef6a73b86933b4cdb2ce018034983c53",
-          "bytes": 12152
+          "sha256": "20b9598ed3b31dbf6a87ef940523b03c85486bfd3a462594c39b5baf1a51a748",
+          "bytes": 22122
         }
       }
     },
@@ -1080,16 +1080,16 @@
       "equipment": "ülő lábhajlító gép",
       "sha256": "c9d9510932736cf9b3dc3fb6680374be11947de8a7b1cd8bc264957d1e72a1dc",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 91,
         "clip": {
           "asset": "exercise-videos/seated-leg-curl/clip.mp4",
-          "sha256": "c0cc571c99a95e87b1b00debaf47630addf3cc670e8d88a3e9fad1b6c7294c24",
-          "bytes": 50992
+          "sha256": "5e6a934cd4279a920c4ffd793aba391e7017ea6628ab8126d64aa7d1aacc8221",
+          "bytes": 135490
         },
         "poster": {
           "asset": "exercise-videos/seated-leg-curl/poster.webp",
-          "sha256": "187c393ad035485e806a01a0e72d930fcc32560b578e58c9b62e753f6399398b",
-          "bytes": 8320
+          "sha256": "0c730a88b71ec1ebb4a4562ccd9f897c60afd8e406cb86a1465d05cc3201ac47",
+          "bytes": 14238
         }
       }
     },
@@ -1099,16 +1099,16 @@
       "equipment": "ülő lábhajlító gép",
       "sha256": "5fc600cc9d4d719feda3b489f19ccc57ca0ddb4940f4d2e22d9097746eb63fbf",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 139,
         "clip": {
           "asset": "exercise-videos/single-leg-seated-curl/clip.mp4",
-          "sha256": "a3288fd934e88b73a2446679b97fe4d0ac5cd2ad823315849366f748edf4c1cf",
-          "bytes": 29954
+          "sha256": "bf4a820edb4e7cec0fee591a3d79ac01cd3179ace9f3f1ce1ecadf0486172e94",
+          "bytes": 169182
         },
         "poster": {
           "asset": "exercise-videos/single-leg-seated-curl/poster.webp",
-          "sha256": "3ea301f9debc4936b8f6f3de4f056663a40e19a12aeff954cfb94e821616eef6",
-          "bytes": 7294
+          "sha256": "6f88e10860263cbb8e775e49437be3d04107bc13d10e9e093fd16d4d4830c156",
+          "bytes": 13172
         }
       }
     },
@@ -1156,16 +1156,16 @@
       "equipment": "húzódzkodórúd",
       "sha256": "318157404aaa83703b97dd84f6e3dd8433d6f1417ddaa786202882ba179b7e8a",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 85,
         "clip": {
           "asset": "exercise-videos/pullup/clip.mp4",
-          "sha256": "d7e8409c3819e0ee9b9c9fffd59d9be9259d8c12b7191969f1bfc9a863d98657",
-          "bytes": 32318
+          "sha256": "684fd822deabd679c9029f78facf52376ce65320349aee745ed284a8fc34818a",
+          "bytes": 80984
         },
         "poster": {
           "asset": "exercise-videos/pullup/poster.webp",
-          "sha256": "d50800bd338d959c49a4a8ba9f389b37aca31bc511d13cea797c1af65fbe26b8",
-          "bytes": 6174
+          "sha256": "34a0ad2bb03d1c9b400273bfd7873f06c71773544b89847e46dbeef33e1ab256",
+          "bytes": 11382
         }
       }
     },
@@ -1194,16 +1194,16 @@
       "equipment": "húzódzkodórúd",
       "sha256": "bfe0197425df74bc3ef17987c2ecce642a89358555744e6083a7d91315530df8",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 139,
         "clip": {
           "asset": "exercise-videos/negative-pullup/clip.mp4",
-          "sha256": "1785342f82950eed59348e49dcd14efc2e039628239c3bfa3e17a926fd06a9e8",
-          "bytes": 31543
+          "sha256": "32bb1648e6854d1f894647853e34d83d67d89d4df43745cd1b6c9eceaac3e78d",
+          "bytes": 124132
         },
         "poster": {
           "asset": "exercise-videos/negative-pullup/poster.webp",
-          "sha256": "0614be7a6a9ba8b712a50c913c1fbd2dd980f6a5fd47b93d8cd8d34b12ac15ab",
-          "bytes": 6146
+          "sha256": "5286f0f33711b081557573410603acab74cf743560bbdd5709d0ba2effb73f00",
+          "bytes": 12548
         }
       }
     },
@@ -1213,16 +1213,16 @@
       "equipment": "húzódzkodórúd",
       "sha256": "6a8fd0f7d38135b1723eaa761cd21aaba9b4339f6090ac2f0bbb0c2c6879183a",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 76,
         "clip": {
           "asset": "exercise-videos/scapular-pullup/clip.mp4",
-          "sha256": "359ce0c57b21bccddc7f48b040c5aaf9a69b1f3fbd7692a956d9270137ac87c3",
-          "bytes": 21796
+          "sha256": "08425c3ca1c57ea9862db5619e3112e99bb37544dc825c46fcfd657038342a15",
+          "bytes": 53906
         },
         "poster": {
           "asset": "exercise-videos/scapular-pullup/poster.webp",
-          "sha256": "120056457866293b3c67d047dcaae6481f1feedae236ca22490f36ccbd45c9d3",
-          "bytes": 6566
+          "sha256": "b328088d52df1a2af125eebb68c5f6e8705b3383afb2031453c8ccdab302e464",
+          "bytes": 9292
         }
       }
     },
@@ -1353,16 +1353,16 @@
       "equipment": "húzódzkodórúd",
       "sha256": "802b5352bb336441fad76c2c162cf023c7862d541019224d29490ef6d04bead5",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 97,
         "clip": {
           "asset": "exercise-videos/hanging-leg-raise/clip.mp4",
-          "sha256": "ce998cbef8ec45e0a23b150ea9d30960f404ec38353795c010451575424afdfc",
-          "bytes": 43432
+          "sha256": "4437ac94ca45888b9cfb8b921d228ccc22ee3a5b88d345191a50c40a017b8c5b",
+          "bytes": 97405
         },
         "poster": {
           "asset": "exercise-videos/hanging-leg-raise/poster.webp",
-          "sha256": "73377151ee0f5d320a6c9f64f43bdf77bf118adb83a86f36b3e9c59a380ee5a7",
-          "bytes": 6490
+          "sha256": "96b4a43525c0e602dd08a523e65ba20a6f6645b1d700781320975e476064f5d6",
+          "bytes": 11632
         }
       }
     },
@@ -1391,16 +1391,16 @@
       "equipment": "testsúly",
       "sha256": "04662758bff72141d547b48acef9e8393785f845ad75fa6c0cadb81e270a3d41",
       "offlineVideo": {
-        "frames": 96,
+        "frames": 48,
         "clip": {
           "asset": "exercise-videos/superman-hold/clip.mp4",
-          "sha256": "efe9e5b8be2687aaebafb5fd744183a25ef2f2a404838b41113022633b6d46de",
-          "bytes": 14654
+          "sha256": "4931ef4b6d4caec8582c89f0425ac516ae673f833c5d0217a9798c6d06f6aaff",
+          "bytes": 23226
         },
         "poster": {
           "asset": "exercise-videos/superman-hold/poster.webp",
-          "sha256": "4493a0aa5a394be0b84f5d806a0dd3842572bf513dc4d8e16399ce89e86af5ba",
-          "bytes": 5958
+          "sha256": "b0ec8f836539d05361d12b05aa1f3fbb10ffb20cc718bc137c1592ec440fd0ca",
+          "bytes": 9666
         }
       }
     },
@@ -1410,16 +1410,16 @@
       "equipment": "testsúly",
       "sha256": "c2d8ace95a9cb9362920a3fc91fd747d58df97e28e6a0287cc9c149457dd7af1",
       "offlineVideo": {
-        "frames": 48,
+        "frames": 49,
         "clip": {
           "asset": "exercise-videos/mountain-climber/clip.mp4",
-          "sha256": "0dec433dfa98d8e1e8739f1ab92f7d06b91042d4f7ca04818c26fd28ee8e39f4",
-          "bytes": 45858
+          "sha256": "c415f7feb6b2d47ec3109837ee2ce6117aee4a088b5adcbebac531bedff7d5e5",
+          "bytes": 77631
         },
         "poster": {
           "asset": "exercise-videos/mountain-climber/poster.webp",
-          "sha256": "5d270ccad01f85538fe40c6adced6fc80532f581416151d56dd6c6b074ab53ab",
-          "bytes": 7608
+          "sha256": "3b797d5253b998e5f112e7dacb67542932c5d04eab68972aadacc090b4e1e491",
+          "bytes": 8618
         }
       }
     },
@@ -1451,13 +1451,13 @@
         "frames": 49,
         "clip": {
           "asset": "exercise-videos/band-lat-pulldown/clip.mp4",
-          "sha256": "665c502849ebe9f200e0f7c955b7d4685612c65dddfd3e427251081c0eae5b4c",
-          "bytes": 73930
+          "sha256": "513562f5adb74d0cdc17543a466e9b132f065c9739c015a8e65e6ac99118c448",
+          "bytes": 68393
         },
         "poster": {
           "asset": "exercise-videos/band-lat-pulldown/poster.webp",
-          "sha256": "b8e030ae004e4bd7365193ae1b2a5b272d65c0f0872e15d30542ee2a286c371b",
-          "bytes": 13668
+          "sha256": "b643e65f9846cb3776b1e23253759caeb2780edc9b3179668a846b4f440c08ee",
+          "bytes": 15128
         }
       }
     },
@@ -1505,16 +1505,16 @@
       "equipment": "gumiszalag + stabil rögzítés",
       "sha256": "4ed7adc4c94e9454aa3139c5abad36db4d3f970fb73b3a45439ab69e23d1c126",
       "offlineVideo": {
-        "frames": 59,
+        "frames": 61,
         "clip": {
           "asset": "exercise-videos/band-face-pull/clip.mp4",
-          "sha256": "3419759e25fad6b8497057a8b22de0129457589e0ef63d92e6d2956039424c5e",
-          "bytes": 72407
+          "sha256": "e28202b5bcc08b3191f3b4314f81070ef44aca660a18a47120de7f5c865b532c",
+          "bytes": 61878
         },
         "poster": {
           "asset": "exercise-videos/band-face-pull/poster.webp",
-          "sha256": "6378edc68307c77be130aa05c84623a02a98606fab4f51f6f63685557c40d19b",
-          "bytes": 10118
+          "sha256": "6f5e7dd2e302cef2dc264dcc03c027c381049036b4b91fade0f4180627b4d158",
+          "bytes": 8602
         }
       }
     },
@@ -1657,16 +1657,16 @@
       "equipment": "kettlebell",
       "sha256": "80f5dcaf18f5265c95740f6fc2277f910b2e3fa1ff70ddaeeb169730e4a46aae",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 121,
         "clip": {
           "asset": "exercise-videos/kb-press/clip.mp4",
-          "sha256": "daba1496fe59bbbbe91b0bfa8d7e053b224d9f798035569ae967caf3fa5939ae",
-          "bytes": 18528
+          "sha256": "b5eb711d3000369afacf9a579cba818dfb4f2fcfada35e12b3d033485b451125",
+          "bytes": 80892
         },
         "poster": {
           "asset": "exercise-videos/kb-press/poster.webp",
-          "sha256": "480a0e661c588dce628912e75134ae6f172f9cab57a0da8cb8ae4e35febad220",
-          "bytes": 4834
+          "sha256": "92a14fb0d7dc0d860668e31b6e96d3bf7310d12d27b209fb0b88428af687a327",
+          "bytes": 6546
         }
       }
     },
@@ -1771,16 +1771,16 @@
       "equipment": "kétkezes rúd + pad",
       "sha256": "eaa206a70c76e8395d789a165d04e22874300f3ba0c14e7726e641e508bc1313",
       "offlineVideo": {
-        "frames": 103,
+        "frames": 72,
         "clip": {
           "asset": "exercise-videos/bench-press/clip.mp4",
-          "sha256": "c6eeeec80dcb7f1cf7380ab36b908817ed3603f7e7780e329bb6b960cd43b952",
-          "bytes": 99193
+          "sha256": "22666347fd04c815f9951da8c00cca09a06bcc3461877fecedbdfa9368bde144",
+          "bytes": 95297
         },
         "poster": {
           "asset": "exercise-videos/bench-press/poster.webp",
-          "sha256": "6ef01db1aed1b177d93cc16c63dd28c1259debddd67622218dc5e2a131966142",
-          "bytes": 12498
+          "sha256": "106eb853a16d6f9257dfb68288a5158e3a36c41dcbb53065337cc4891cf48a6c",
+          "bytes": 16662
         }
       }
     },
@@ -1847,16 +1847,16 @@
       "equipment": "pec-deck gép",
       "sha256": "fb92ad1e369c96195bb0432b846f565fc4101e7c9881663df3e798f82478016d",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 61,
         "clip": {
           "asset": "exercise-videos/pec-deck/clip.mp4",
-          "sha256": "3823ce5c184871967ca110a3413eb4eed1396c4cc400c96968ad23d4eff0f526",
-          "bytes": 44693
+          "sha256": "3df58b7e4cf016c8c72876ca1fe98f33a047018fc57277854840b7026cf255f3",
+          "bytes": 109461
         },
         "poster": {
           "asset": "exercise-videos/pec-deck/poster.webp",
-          "sha256": "3b8e1177eac5a3867f06eb9c3eb111d3f502644afc29dbaf28c2e4bfbedc0739",
-          "bytes": 7544
+          "sha256": "f75745518df9674f302e484010016cc6637277ee08eb947dc8c668ef2c3151d2",
+          "bytes": 19952
         }
       }
     },
@@ -1904,16 +1904,16 @@
       "equipment": "álló vádligép",
       "sha256": "bdae86b4d53f0bcccf60b64f0b9a32e4b7a387837d0daf4f132821eede3bd748",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 79,
         "clip": {
           "asset": "exercise-videos/standing-calf-raise/clip.mp4",
-          "sha256": "0e2916e68ef1b4bff76086f48b3fe221408e8a3a8fd51a8ef161511a57a477f7",
-          "bytes": 26001
+          "sha256": "432131f03dc4a84b8c808556fe86723a278782eeb4d7be70e84a98f3e4982464",
+          "bytes": 43901
         },
         "poster": {
           "asset": "exercise-videos/standing-calf-raise/poster.webp",
-          "sha256": "de04a037946f94d80826688b87a39bb56219a0685fd6a9be99d37c4ddf539dc6",
-          "bytes": 6114
+          "sha256": "96c96a5425d9c232efe99553d8b406e741b5949c2ec6ce6b175f775dfa04850a",
+          "bytes": 8390
         }
       }
     },
@@ -1923,16 +1923,16 @@
       "equipment": "Futócipő",
       "sha256": "c894ff3a308f9a7f0e4e9ec1c654963fc432400e1ed8594b6ce86c105a5a5819",
       "offlineVideo": {
-        "frames": 48,
+        "frames": 49,
         "clip": {
           "asset": "exercise-videos/running/clip.mp4",
-          "sha256": "b0443d0c024f20205ae83438bc2d33aafb770eff23f574fbe99a17abf733d454",
-          "bytes": 48266
+          "sha256": "462c5e2e688847d270ccdd084e99ccca57fd7d83bcd82099f9f07b272409ab1a",
+          "bytes": 76368
         },
         "poster": {
           "asset": "exercise-videos/running/poster.webp",
-          "sha256": "9aea302c88930dffc99a768f38ef6690db3cef4f94183c324483abdc0cb91a9e",
-          "bytes": 5082
+          "sha256": "bad232ef3636562a1db9bb5f4add5f1236b5ea7bcc07c1580d643300a67036c4",
+          "bytes": 5990
         }
       }
     },
@@ -2037,16 +2037,16 @@
       "equipment": "kétkezes rúd + biztonságos tartó/segítő",
       "sha256": "da8f5772d15415d6d6fc1799eb46b133a538a52d152699650fb5b97d870a7374",
       "offlineVideo": {
-        "frames": 75,
+        "frames": 94,
         "clip": {
           "asset": "exercise-videos/barbell-floor-press/clip.mp4",
-          "sha256": "8ce02431b8dad961f97cc10671bffb754ed8cdbdb789717fcb94714df982905f",
-          "bytes": 92191
+          "sha256": "70e6deae88c94642d6a2dee1ed87ad17b71bb1e3cd4211fd29322b2451106fb4",
+          "bytes": 104912
         },
         "poster": {
           "asset": "exercise-videos/barbell-floor-press/poster.webp",
-          "sha256": "ba70a7094017302c95196c7c17c3fbfe4bfdc94eba68a5ad90b8b23a310689ae",
-          "bytes": 13374
+          "sha256": "505b0f3a85431f7c7d34897267e0f41a59d2392f007933fb6bc0c95f4782b550",
+          "bytes": 12422
         }
       }
     },
@@ -2113,16 +2113,16 @@
       "equipment": "rúd/EZ-rúd + pad",
       "sha256": "bf23f1e2b8036b146a79e2b71cbf77ff24c155891be9862ee61bfd70a6832c93",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 109,
         "clip": {
           "asset": "exercise-videos/lying-barbell-triceps-extension/clip.mp4",
-          "sha256": "192001bc60ed57269bb4d7977004e2174517f36cae114797cd91054cdebd6a17",
-          "bytes": 48289
+          "sha256": "9a1f1ae8f35f289838f6150adc3e429e18d09d9ae200c14a85b4b882fcc7678e",
+          "bytes": 115764
         },
         "poster": {
           "asset": "exercise-videos/lying-barbell-triceps-extension/poster.webp",
-          "sha256": "19810e4f391ff85e4e8b3f53538fd9d379ad89386c4432ef782f51d4d11ae758",
-          "bytes": 9252
+          "sha256": "a85962cd63a3cf39fca6b1aba6f3ed560b91e0725de582250ffe1c47d1a526d7",
+          "bytes": 17588
         }
       }
     },
@@ -2132,16 +2132,16 @@
       "equipment": "kétkezes rúd",
       "sha256": "716d79f97166f5e9b2989379ef36867fce00125685932b4511de4ec1a53c7759",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/sumo-deadlift/clip.mp4",
-          "sha256": "a8382043a827b4a50041bcfef9b67f01c3fc25cdce19312dc5eedeeb582b734c",
-          "bytes": 61839
+          "sha256": "24a4180ee8d8c9153acdcd9c163c0f3dbdd860c9c3885c1d741b9e97c149578e",
+          "bytes": 75494
         },
         "poster": {
           "asset": "exercise-videos/sumo-deadlift/poster.webp",
-          "sha256": "3172f4b52c0ad8de541b2177f53de1dcf1800ecf21e27ab2a93e4419beaa4ebc",
-          "bytes": 6186
+          "sha256": "0413c62e6504624171e042f8a59534b7e23fda706d81bb6bce2b2aa1b9e329b4",
+          "bytes": 10154
         }
       }
     },
@@ -2151,16 +2151,16 @@
       "equipment": "kétkezes rúd + biztonságos állvány",
       "sha256": "eca5fffc9905f8d86a2d2243dadb768b375a8f31b7fb66ec58e5a673a5420ea3",
       "offlineVideo": {
-        "frames": 105,
+        "frames": 79,
         "clip": {
           "asset": "exercise-videos/barbell-good-morning/clip.mp4",
-          "sha256": "7495ab063e05627ff27872264b245316925bf6cd2ba0b39879a1990453ea4f3d",
-          "bytes": 118588
+          "sha256": "25665735f80164dc96c1a5f75a85e5b3881a8a34cad15af3a7c7039d592650e8",
+          "bytes": 97773
         },
         "poster": {
           "asset": "exercise-videos/barbell-good-morning/poster.webp",
-          "sha256": "6f8b4be7abb6eb28b2af6c1ceacceb75e222cb3650eca5acdc23e4fbdff93833",
-          "bytes": 14596
+          "sha256": "d0197be8de055ba2344583fc89c41a1b4fe31ad8b90824df482a5755359305eb",
+          "bytes": 14092
         }
       }
     },
@@ -2170,16 +2170,16 @@
       "equipment": "1 kézisúlyzó",
       "sha256": "2757bdaf030b59e5e86e89704993d141f10a136274e69de633c7d2b47f824c17",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 82,
         "clip": {
           "asset": "exercise-videos/single-arm-db-ohp/clip.mp4",
-          "sha256": "19c1ce46a5ffb8850fe45cd9500c577fcaedfa2755c73d45416cf2f1e84312fe",
-          "bytes": 20494
+          "sha256": "6d5835dbfe957919d7dde5dd2665fe432e2dd0a1ba107dafbbda2947465f142c",
+          "bytes": 41597
         },
         "poster": {
           "asset": "exercise-videos/single-arm-db-ohp/poster.webp",
-          "sha256": "769c49f047a836fa1a1f029389823b24479078e30bb0b9fb6324f57b82a2f67a",
-          "bytes": 4712
+          "sha256": "4b151ef4d8641afe36738ebbea320be62917bc6bddff72e06c4a880cb27a544b",
+          "bytes": 6500
         }
       }
     },
@@ -2265,16 +2265,16 @@
       "equipment": "2 kézisúlyzó",
       "sha256": "fe155e9c2544459f7ce79140c1dafe6638b49f99d7ffa06dd5d5c87c99c41558",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 73,
         "clip": {
           "asset": "exercise-videos/walking-lunge/clip.mp4",
-          "sha256": "5203d6dd30cb9a036485c77dcd64a03ac9326644f0f059d84007c41c0dcdfebc",
-          "bytes": 50182
+          "sha256": "60223e16e9b83a447bd1431df3a3aaf86946f36d3ff1770c3b2b42301d07d5df",
+          "bytes": 64050
         },
         "poster": {
           "asset": "exercise-videos/walking-lunge/poster.webp",
-          "sha256": "bd86120a17f4813b9667006c4dbc024701f3f24e8230b6e7bdb6a7be98bee0f1",
-          "bytes": 4778
+          "sha256": "4fd46d701508fbbb10a2bf25aa6ef109af2f370ccaf8fa94702c75f0a593d4e3",
+          "bytes": 7618
         }
       }
     },
@@ -2284,16 +2284,16 @@
       "equipment": "1 kézisúlyzó",
       "sha256": "b468025f24811125b3131be28d8fd0ecadb9a8e1e66a0d01a0b94bb8748069bf",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 85,
         "clip": {
           "asset": "exercise-videos/single-leg-db-rdl/clip.mp4",
-          "sha256": "5a6afa6175807f1fc346cd487e76da0e925e6b20760beeee00d3f8e2c65ea2f5",
-          "bytes": 48669
+          "sha256": "15e2a4f808c677db20fd5b44db8817d48e29e67f72c372b73f116822f0878aef",
+          "bytes": 83831
         },
         "poster": {
           "asset": "exercise-videos/single-leg-db-rdl/poster.webp",
-          "sha256": "4dddc4f452ed6b4962a8f3d592bbdaa6767cf0c08cb1ea2983249085ff5d463c",
-          "bytes": 4618
+          "sha256": "13d76791dbd40cc75c8f2b6bfb251e4294cc7a03f35ba877873c5dbc9f3a636a",
+          "bytes": 7758
         },
         "source": {
           "repository": "fuloplevente1998/TrainPilot-Exercise-Lab",
@@ -2310,16 +2310,16 @@
       "equipment": "testsúly",
       "sha256": "3aaa1e2adb4fb63a8ada546c31ddc49747a111c9835e21c8c8dede280f62862f",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 70,
         "clip": {
           "asset": "exercise-videos/single-leg-glute-bridge/clip.mp4",
-          "sha256": "4732e4fdfeac1927c6006ba5f977746d536a254b491157553b4bc5af08c54ef4",
-          "bytes": 48935
+          "sha256": "be2bee22fcfdae9fc50e2dad75264f209393075d6750dbb9e24229fd996d1c79",
+          "bytes": 67002
         },
         "poster": {
           "asset": "exercise-videos/single-leg-glute-bridge/poster.webp",
-          "sha256": "9e852c2211b94391719c0efee665aedf04c2beec6c6f125d0008c6aa6821c864",
-          "bytes": 6740
+          "sha256": "da7cbf17a2be341b03472f482fb68e71d4cbe69b51426c0c977fbcee24bdeb74",
+          "bytes": 10538
         }
       }
     },
@@ -2386,16 +2386,16 @@
       "equipment": "2 kézisúlyzó",
       "sha256": "4b91f8aa31a8ee94ab2170af1d1738aeb24fcafeb5c1271beb1331aa1782227b",
       "offlineVideo": {
-        "frames": 54,
+        "frames": 85,
         "clip": {
           "asset": "exercise-videos/arnold-press/clip.mp4",
-          "sha256": "31939713db0882949a7c94527dfc5b9889c3e868bb7997d152a5520665ce69e5",
-          "bytes": 40855
+          "sha256": "a5052ee9a168386ed59b61475723e8881cf0dd4104349703eb98af421ef54dd4",
+          "bytes": 94707
         },
         "poster": {
           "asset": "exercise-videos/arnold-press/poster.webp",
-          "sha256": "2e571e1645b42036686f779bc7641fd35171439f90d155528ec5a6924210d55e",
-          "bytes": 6864
+          "sha256": "66989858d0e8395f38f332917bdf86359a3d5b354b9b47f4c3286a6d3068dfe8",
+          "bytes": 8780
         }
       }
     },
@@ -2443,16 +2443,16 @@
       "equipment": "Scott-pad + EZ-rúd",
       "sha256": "dfb770fbb67c8fb44dd2dcea3cc83355273ba45e32b82a9e3937655a312a96e3",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 73,
         "clip": {
           "asset": "exercise-videos/preacher-curl/clip.mp4",
-          "sha256": "12a8415cb5fe09ac87b1fb9239c46d363178e6769388d0073741c645da762a8e",
-          "bytes": 40412
+          "sha256": "4bc69645d27cb2e67fde662178b3f8aa0f0a0745cfa920f2234984baba10156c",
+          "bytes": 99512
         },
         "poster": {
           "asset": "exercise-videos/preacher-curl/poster.webp",
-          "sha256": "c8d3b98737f8292e6bc30b68e15979aab36209941110943fe28dbe4a758911d3",
-          "bytes": 7756
+          "sha256": "0579bd5d90a8e4b6879118c7bbe36da87b9d55fd50b0ba2d08c3a16188099f8a",
+          "bytes": 15960
         }
       }
     },
@@ -2481,16 +2481,16 @@
       "equipment": "T-rúd / landmine",
       "sha256": "f1632f12f515d1f301edbfa68e9d7a203860b97a60fcd89c97e759d35e49124e",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 85,
         "clip": {
           "asset": "exercise-videos/t-bar-row/clip.mp4",
-          "sha256": "0eb7481755e349b5a190a6976f14079261a9752be8460877894a508af7b64e73",
-          "bytes": 45323
+          "sha256": "37a02a1d6ac9d30e217b241eb2e0a58ecc5ac756a64b5807da9304f992650a76",
+          "bytes": 113772
         },
         "poster": {
           "asset": "exercise-videos/t-bar-row/poster.webp",
-          "sha256": "bd5265df14e78856130ffc2817b30cd1ecd54c13d201f5db89d6032911a78a3d",
-          "bytes": 6418
+          "sha256": "70926fe148cbf4aa66b5f43d090889339711388ba2a22286fa09cd85754c0278",
+          "bytes": 14476
         }
       }
     },
@@ -2500,16 +2500,16 @@
       "equipment": "kétkezes rúd",
       "sha256": "ebce7785267ed1f4e65e3f3778c7280111490b186d37208a6efbb28f8233cdc1",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 55,
         "clip": {
           "asset": "exercise-videos/pendlay-row/clip.mp4",
-          "sha256": "700a2b24b605a230f19e2fa8452cc39e60aea3da540477202b36f695b8a6b7ca",
-          "bytes": 83858
+          "sha256": "bd033e3b566e3af5da4a7287ac5639c87e382914bd5679935053adfb0bd65821",
+          "bytes": 92720
         },
         "poster": {
           "asset": "exercise-videos/pendlay-row/poster.webp",
-          "sha256": "23e1264eb7b5096c07eb72646bf55e467b007ef1854344a5e4a2f114b8dd0725",
-          "bytes": 8642
+          "sha256": "b7db7397d25143c3ed0258ccd0e33cd53ab71c81132077919ece6df0abed0290",
+          "bytes": 10746
         }
       }
     },
@@ -2519,16 +2519,16 @@
       "equipment": "kétkezes rúd",
       "sha256": "37999430a9f6df8f8cc79d8b6e00616a2b1b15ff5ceae5054a781a40e7c9f648",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/stiff-leg-deadlift/clip.mp4",
-          "sha256": "1e8d5922ec09de4acedf17b74d55cc1a76d3f23d1042a728e7f08af549bfa43e",
-          "bytes": 60908
+          "sha256": "12bb59d5baa8ff13528042a9e8c0e6edd9ad249e347675ba19aef6caa0f54a36",
+          "bytes": 78863
         },
         "poster": {
           "asset": "exercise-videos/stiff-leg-deadlift/poster.webp",
-          "sha256": "582ec6534a4410cd56abe6f66f887979c9160a16fdb9c534b03aa560cffc6d4b",
-          "bytes": 5868
+          "sha256": "34bb481ac2ce17a51eb4ac2dbe4c091d4dff06c2127e3b7862489acb72cc25b7",
+          "bytes": 9172
         }
       }
     },
@@ -2576,16 +2576,16 @@
       "equipment": "45 fokos hátpad",
       "sha256": "3f48ad746881e196c6ce7c8e389bade5695a14c9cff4e098aa96dfbad25c43e6",
       "offlineVideo": {
-        "frames": 97,
+        "frames": 96,
         "clip": {
           "asset": "exercise-videos/back-extension-45/clip.mp4",
-          "sha256": "e4bfefe446396dfa6f2a404519ef57aeb8c266db1f1b123c24a18d757cf9469a",
-          "bytes": 78272
+          "sha256": "6f6178a817297fea976d3bdc71c7bcabad21e2f86f1bea6a25960d32fa918233",
+          "bytes": 79631
         },
         "poster": {
           "asset": "exercise-videos/back-extension-45/poster.webp",
-          "sha256": "96ec1a5d4fcd27efdb1467db9d4f04423ca4ce4bbec94cff37012ed6979a8d54",
-          "bytes": 12610
+          "sha256": "664b4844bc68b705dc9226f70c94137f295572ba47d9606838ad8b26dbab8967",
+          "bytes": 12700
         }
       }
     },
@@ -2595,16 +2595,16 @@
       "equipment": "testsúly",
       "sha256": "9586af69083da1ab53131a1d468bb4c88d21b2d4ece6cb1356c7515f31a88018",
       "offlineVideo": {
-        "frames": 120,
+        "frames": 49,
         "clip": {
           "asset": "exercise-videos/russian-twist/clip.mp4",
-          "sha256": "dc8fe119ff94a4fc0574694f2570aabebdad41a06b8aaa3569fa5129d187ee23",
-          "bytes": 41977
+          "sha256": "004717aac5e6b5fa9074fa5593498a5ac8405d27088425d8f4dcc2b9c18e2307",
+          "bytes": 96265
         },
         "poster": {
           "asset": "exercise-videos/russian-twist/poster.webp",
-          "sha256": "d9455ac22d395e95d79352543fa7dadb88758a798e9d06da72a43534ce02c76a",
-          "bytes": 5530
+          "sha256": "d11e7e401923c969d43f84eed4906c952009ad8513e0b6033977260719846fbd",
+          "bytes": 11590
         }
       }
     },
@@ -2652,16 +2652,16 @@
       "equipment": "testsúly",
       "sha256": "6ec21b8d93300d09f8a2b4fa5e1473cfad91c297c861c48565d5ba2a2ebb793e",
       "offlineVideo": {
-        "frames": 77,
+        "frames": 61,
         "clip": {
           "asset": "exercise-videos/bear-crawl/clip.mp4",
-          "sha256": "a935bb451168198c60989e52bb214905bb4b80761d3fead70f4259b33f34e22c",
-          "bytes": 157762
+          "sha256": "5db1747654d9a6d2c8e1eccf1bfd2f8bc89e13c9bade2e42ff9654007a2b1814",
+          "bytes": 132651
         },
         "poster": {
           "asset": "exercise-videos/bear-crawl/poster.webp",
-          "sha256": "21e0df9e3c8628f90e2fcbbb5c0714bbe64d0ce6e21e9b3f137d80092cde9b70",
-          "bytes": 10802
+          "sha256": "6ee859a716c29886324208ac6ac0c5e2ab51e786c04bd0cdae1c3fcff99fb554",
+          "bytes": 9294
         }
       }
     },
