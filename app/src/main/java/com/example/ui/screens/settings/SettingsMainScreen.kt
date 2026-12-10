@@ -353,6 +353,7 @@ fun SettingsMainScreen(
                     if (showMyEquipment) {
                         com.example.ui.screens.MyEquipmentSheet(uiState.language, uiState.userWorkoutLocationHu,
                             uiState.userSelectedEquipmentHu.takeIf { uiState.userGearConfigured }.orEmpty(),
+                            uiState.userGearConfigured,
                             onDismiss = { showMyEquipment = false },
                             onSave = { place, items -> onSaveMyEquipment(place, items); showMyEquipment = false })
                     }

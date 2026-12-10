@@ -195,12 +195,18 @@ fun ExerciseLibraryScreen(
     val selectedEquipment = equipment?.takeIf { it in availableEquipment }
     var mineOnly by rememberSaveable(timedOnly) { mutableStateOf(false) }
     var myEquipmentSheet by rememberSaveable { mutableStateOf(false) }
+    var applyMineAfterSave by remember { mutableStateOf(false) }
     val mineActive = mineOnly && state.userGearConfigured
     if (myEquipmentSheet && onSaveMyEquipment != null) {
         MyEquipmentSheet(state.language, state.userWorkoutLocationHu,
             state.userSelectedEquipmentHu.takeIf { state.userGearConfigured }.orEmpty(),
+            state.userGearConfigured,
             onDismiss = { myEquipmentSheet = false },
-            onSave = { place, items -> onSaveMyEquipment(place, items); mineOnly = true; equipment = null; myEquipmentSheet = false })
+            onSave = { place, items -> onSaveMyEquipment(place, items); applyMineAfterSave = true; myEquipmentSheet = false })
+    }
+    // Applied only once the profile really holds the gear (a failed save never narrows the list).
+    androidx.compose.runtime.LaunchedEffect(state.userSelectedEquipmentHu, state.userGearConfigured) {
+        if (applyMineAfterSave && state.userGearConfigured) { mineOnly = true; equipment = null; applyMineAfterSave = false }
     }
     val activeRegion = region ?: ExerciseMuscleRegion.forCategory(state.selectedExerciseCategory)
     if (musclePickerOpen) {

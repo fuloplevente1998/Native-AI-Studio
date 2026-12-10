@@ -26,7 +26,11 @@ internal fun TrainPilotViewModel.saveMyEquipment(location: String, gearLabels: L
             withContext(Dispatchers.IO) {
                 NativeDataReplacement.mutate(context) {
                     val revised = NativeTrainingProfile.edit(JSONObject(store.current().profileJson),
-                        mapOf("gear" to gear.joinToString(","), "location" to location))
+                        buildMap {
+                            put("gear", gear.joinToString(","))
+                            // Blank = the user never chose a place: do not invent one.
+                            if (location.isNotBlank()) put("location", location)
+                        })
                     store.saveTrainingProfile(revised)
                 }
             }
@@ -34,8 +38,12 @@ internal fun TrainPilotViewModel.saveMyEquipment(location: String, gearLabels: L
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { false }
         if (saved) _uiState.update {
-            it.copy(userSelectedEquipmentHu = gear.joinToString(", "), userWorkoutLocationHu = location,
+            it.copy(userSelectedEquipmentHu = gear.joinToString(", "),
+                userWorkoutLocationHu = location.ifBlank { it.userWorkoutLocationHu },
                 userGearConfigured = gear.isNotEmpty())
+        } else _uiState.update {
+            it.copy(statusBannerMessage = tr("A felszerelés nem menthető.", "Equipment could not be saved.",
+                "Die Ausrüstung konnte nicht gespeichert werden.", "Echipamentul nu a putut fi salvat.", it.language))
         }
         onResult?.invoke(saved)
     }

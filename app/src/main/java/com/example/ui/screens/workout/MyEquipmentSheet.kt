@@ -34,11 +34,12 @@ internal fun MyEquipmentSheet(
     language: AppLanguage,
     initialLocation: String,
     initialGearText: String,
+    locationKnown: Boolean,
     onDismiss: () -> Unit,
     onSave: (location: String, gear: List<String>) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
-    var location by remember { mutableStateOf(initialLocation) }
+    var location by remember { mutableStateOf(if (locationKnown) initialLocation else "") }
     var gear by remember { mutableStateOf(MyEquipment.selectedLabels(initialGearText)) }
     TrainPilotRouteSheet(routeKey = "my_equipment", onDismiss = onDismiss, testTag = "my_equipment_sheet") {
         Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState())

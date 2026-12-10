@@ -47,6 +47,16 @@ class MyEquipmentTest {
         }
     }
 
+    @Test fun commaFreeLowBarLabelSurvivesTheProfileRoundTripAndLegacySplitIsRepaired() {
+        assertEquals(EquipmentFit.YES, MyEquipment.fit("inverted-row", false, gym))
+        val roundTrip = MyEquipment.presetGym.joinToString(",").split(',').joinToString(", ")
+        assertEquals(MyEquipment.presetGym.size, MyEquipment.selectedLabels(roundTrip).size)
+        val legacy = "Saját testsúly, Alacsony, stabil rúd"
+        assertTrue("low-bar" in MyEquipment.gearKeys(legacy))
+        assertTrue("support" !in MyEquipment.gearKeys(legacy))
+        assertEquals(2, MyEquipment.selectedLabels(legacy).size)
+    }
+
     @Test fun fitIsYesNoOrUnknownAndNeverGuessed() {
         assertEquals(EquipmentFit.YES, MyEquipment.fit("pushup", false, "Saját testsúly"))
         assertEquals(EquipmentFit.NO, MyEquipment.fit("leg-press", false, home))
@@ -68,7 +78,7 @@ class MyEquipmentTest {
     @Test fun sheetTogglesItemsAndSavesLocationAndGear() {
         var saved: Pair<String, List<String>>? = null
         compose.setContent { TrainPilotTheme {
-            MyEquipmentSheet(AppLanguage.HU, "Otthon", "Saját testsúly", {}, { l, g -> saved = l to g })
+            MyEquipmentSheet(AppLanguage.HU, "Otthon", "Saját testsúly", true, {}, { l, g -> saved = l to g })
         } }
         compose.onNodeWithTag("my_equipment_item_Kettlebell").performClick()
         compose.onNodeWithTag("my_equipment_location_Edzőterem").performClick()

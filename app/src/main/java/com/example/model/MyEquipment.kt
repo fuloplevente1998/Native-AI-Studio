@@ -16,7 +16,7 @@ internal object MyEquipment {
         "Pad / Szék / Kanapé", "Fekvenyomó pad", "Állítható fekvenyomó pad", "Biztonsági állvány",
         "Stabil támaszték / Fal / Szék", "Fellépő / Doboz / Lépcső", "Húzódzkodó rúd", "Tolódzkodó korlát",
         "Gumiszalag / Ellenállás-szalag", "Kettlebell", "Edzőtermi gépek / Csigás gépek",
-        "Alacsony, stabil rúd", "Biztonságos szalagrögzítő"
+        "Alacsony stabil rúd", "Biztonságos szalagrögzítő"
     )
     val locations: List<String> = listOf("Otthon", "Edzőterem", "Vegyes (Otthon + Terem)", "Szabadtér / Street workout")
 
@@ -26,8 +26,11 @@ internal object MyEquipment {
     val presetGym: List<String> = labels
 
     /** Comma-joined profile `gear` text -> planner gear keys (+ whether bodyweight is allowed). */
+    /** The legacy label "Alacsony, stabil rúd" contains a comma and would split into two tokens. */
+    private fun normalized(text: String) = text.replace(Regex("alacsony,\\s*stabil rúd", RegexOption.IGNORE_CASE), "Alacsony stabil rúd")
+
     fun parseGearKeys(equipmentHu: String): Pair<Set<String>, Boolean> {
-        val tokens = equipmentHu.split(',').map { it.trim().lowercase() }.filter { it.isNotBlank() }
+        val tokens = normalized(equipmentHu).split(',').map { it.trim().lowercase() }.filter { it.isNotBlank() }
         val gear = linkedSetOf<String>()
         var includeBodyweight = tokens.isEmpty()
         tokens.forEach { t ->
@@ -50,7 +53,7 @@ internal object MyEquipment {
                 gear.add("bench")
                 gear.add("support")
             }
-            if (t.contains("stabil") || t.contains("támasz") || t.contains("fal") || t == "support") {
+            if ((t.contains("stabil") && !t.contains("alacsony")) || t.contains("támasz") || t.contains("fal") || t == "support") {
                 gear.add("support")
             }
             if (t == "fekvenyomó pad" || t == "lifting-bench") gear.addAll(listOf("bench", "lifting-bench"))
@@ -58,7 +61,7 @@ internal object MyEquipment {
                 gear.addAll(listOf("bench", "lifting-bench", "incline-bench"))
             }
             if (t == "biztonsági állvány" || t == "rack") gear.add("rack")
-            if (t == "alacsony, stabil rúd" || t == "low-bar") gear.add("low-bar")
+            if (t == "alacsony stabil rúd" || t == "alacsony, stabil rúd" || t == "low-bar") gear.add("low-bar")
             if (t == "biztonságos szalagrögzítő" || t == "band-anchor") gear.add("band-anchor")
             if (t.contains("fellépő") || t.contains("doboz") || t.contains("lépcső") || t == "step") {
                 gear.add("step")
@@ -94,7 +97,7 @@ internal object MyEquipment {
 
     /** Selected labels from the stored `gear` text; legacy tokens are kept as typed. */
     fun selectedLabels(equipmentHu: String): List<String> =
-        equipmentHu.split(',').map(String::trim).filter(String::isNotBlank)
+        normalized(equipmentHu).split(',').map(String::trim).filter(String::isNotBlank)
 
     fun fit(exerciseId: String, isCustom: Boolean, equipmentHu: String): EquipmentFit {
         if (isCustom) return EquipmentFit.UNKNOWN

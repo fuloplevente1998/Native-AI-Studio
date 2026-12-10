@@ -42,6 +42,9 @@ internal fun ExerciseAlternativesSection(
 ) {
     val palette = LocalTrainPilotPalette.current
     val excluded = remember(state.activeWorkoutExercises) { state.activeWorkoutExercises.mapTo(hashSetOf()) { it.id } }
+    // A stale "my equipment" choice without saved gear falls back instead of using a placeholder list.
+    val altFilter = if (altFilter == AlternativeFilter.MY_EQUIPMENT && !state.userGearConfigured)
+        AlternativeFilter.SAME_MUSCLE else altFilter
     val alternatives = remember(selectedActive, pool, excluded, altFilter, state.userSelectedEquipmentHu) {
         exerciseAlternatives(selectedActive, pool, excluded, altFilter,
             myGearText = state.userSelectedEquipmentHu)
