@@ -125,7 +125,15 @@ class NativeFirstLaunchGateRegressionTest {
         awaitTag("first_run_permissions")
         compose.onNodeWithTag("onboarding_welcome").assertDoesNotExist()
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
-        compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("first_run_permissions_continue"))
+        // The footer button stays disabled until the first-run choices load, and the cloud card
+        // that appears then shifts the lazy footer, so re-scroll on every poll before clicking.
+        waitUntilDiagnosed(compose) {
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-footer")
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onAllNodes(hasTestTag("first_run_permissions_continue") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag("first_run_permissions_continue").performClick()
         awaitTag("gated_home")
         assertEquals(false, runBlocking { store.current().onboardingPermissionsPending })
