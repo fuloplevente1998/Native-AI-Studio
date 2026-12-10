@@ -19,7 +19,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 ## Gyakorlatlista átalakítás (draft PR, CI vár)
 
-- Lista/rács váltó (DataStore `exercise_library_view`), kapszula Indítás/Csere gomb (liquid: üveg, máshol lapos), 56 dp kép mindenhol, kompakt alternatívák, edzéskártyán [📱|⌚] csempe, alul Folytatás szünetben. [FIXES](docs/FIXES_gyakorlatlista.md).
+- Lista/rács váltó (DataStore `exercise_library_view`), kapszula Indítás/Csere gomb (liquid: üveg, máshol lapos), 56 dp kép mindenhol, kompakt alternatívák, edzéskártyán [📱|⌚] csempe, alul Folytatás szünetben; értesítésben Szünet gomb, a Leállítás az appban a befejezés lapot nyitja. [FIXES](docs/FIXES_gyakorlatlista.md).
 - Helyben nincs build; a CI-ban kell a fordítás és a tesztek. Fizikai ellenőrzés kell (liquid kinézet, rács, célméret).
 - Függő: #534 (dátumos mentésnév) draft, zöld CI; a következő verzió (pl. 1.7.1) még nincs eldöntve.
 
