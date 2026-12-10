@@ -3,6 +3,7 @@ package com.example
 import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -238,7 +239,8 @@ class TrainPilotPageLayoutRegressionTest {
                     com.example.ui.components.LocalPageLayoutRequest provides
                         (if (withHeaderButton) com.example.ui.components.PageLayoutRequest() else null)
                 ) {
-                    Box(Modifier.height(2400.dp)) {
+                    // requiredHeight: the window is only 900 dp, a plain height would be clamped to it and the test would pass vacuously.
+                    Box(Modifier.requiredHeight(2400.dp)) {
                         HomeScreen(TrainPilotUiState(), TrainPilotStrings.forLanguage(AppLanguage.HU),
                             onStartOrContinueWorkout = {}, onOpenProgramDayDetails = {},
                             onOpenQuickWorkout = {}, onOpenWatchAndSync = {},
@@ -253,6 +255,6 @@ class TrainPilotPageLayoutRegressionTest {
         compose.runOnIdle { withHeaderButton = false }
         compose.waitForIdle()
         assertTrue("without the header button the in-page footer is the item pinned to the bottom",
-            compose.onNodeWithTag("page_customize_home").getBoundsInRoot().bottom > 1800.dp && lastBottom() < 1800.dp)
+            compose.onNodeWithTag("page_customize_home").getBoundsInRoot().bottom > 2300.dp && lastBottom() < 1800.dp)
     }
 }
