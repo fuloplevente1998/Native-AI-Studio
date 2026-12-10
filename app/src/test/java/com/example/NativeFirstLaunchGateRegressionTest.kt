@@ -89,9 +89,12 @@ class NativeFirstLaunchGateRegressionTest {
         // The cloud card is intentionally withheld until the asynchronous privacy
         // initialization completes. Scroll to the stable lazy footer and wait for
         // its real enabled state, rather than searching for an absent offscreen node.
-        compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-footer")
+        // The cloud card appears above the footer once the choices are ready and pushes the
+        // lazy footer out of the composed window, so re-scroll on every poll.
         waitUntilDiagnosed(compose) {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-footer")
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodes(hasTestTag("first_run_permissions_skip") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }

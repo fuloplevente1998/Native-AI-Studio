@@ -99,9 +99,14 @@ class FirstRunPlannerRegressionTest {
         assertTrue(runBlocking { store.current().onboardingPermissionsPending })
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
         compose.onNodeWithTag("onboarding_step_3_done").assertExists()
-        compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("first_run_permissions_skip"))
         val skip = hasTestTag("first_run_permissions_skip") and isEnabled()
-        await { compose.onAllNodes(skip).fetchSemanticsNodes().isNotEmpty() }
+        // The cloud card appears above the footer after the choices are ready and pushes the
+        // lazy footer out of the composed window, so re-scroll on every poll.
+        await {
+            compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-footer")
+            shadowOf(Looper.getMainLooper()).idle()
+            compose.onAllNodes(skip).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNode(skip).performClick()
         awaitTag("gated_home")
         assertFalse(runBlocking { store.current().onboardingPermissionsPending })
