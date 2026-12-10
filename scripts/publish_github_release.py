@@ -54,7 +54,7 @@ def prepare(artifacts, out, repo, source, run_id):
     signer = apk["signerSha256"]
     require(re.fullmatch(r"[a-f0-9]{64}", signer) and signer == apk["wear"]["signerSha256"], "APK signer mismatch")
     version = apk["versionName"]
-    require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version) and version == apk["wear"]["versionName"] == aab["versionName"],
+    require(re.fullmatch(r"[0-9]+\.[0-9]+(\.[0-9]+)?", version) and version == apk["wear"]["versionName"] == aab["versionName"],
             "Artifact version names differ or are invalid")
     phone_code = int(apk["versionCode"])
     wear_code = int(apk["wear"]["versionCode"])
