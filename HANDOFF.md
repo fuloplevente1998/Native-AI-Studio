@@ -6,7 +6,6 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 ## Állapot: 1.7.2 beta (telefon `284700`, Wear `284702`); #537 mainen; 1.7.1 (`284600`) korábbi
 
 - Mind a 140 AI-videó kész (88 új/javított az 1.6.8 óta). [Play szöveg](docs/play-release-notes/1.7.md), [hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md).
-- Wear 1.7: páros kiadás, új órafunkció nincs. Package és signer változatlan.
 - Play Console jelenlegi verzió: 1.6.7 (`284200`, a felhasználó megerősítette). Az 1.7 Play-jegyzet az 1.6.7 óta minden újítást tartalmaz (74 videó, alternatívák, Felszerelésem, Folytatás a kártyán).
 
 ## Alternatívák + „Az eszközeim” (#529, mainen)
@@ -31,8 +30,11 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Fizikai ellenőrzés órán: az edzésnézeti pill 30 dp-s érintési célja elég-e; ≈192 dp-s kijelzőn a pill nem fér ki.
 - Szabály: merge, build, Play csak kifejezett engedéllyel; kódolás jóváhagyott mockup után, egy közös CI-körrel.
 
-## 1.7.2 gyűjtő (#537, mainen; verzióemelés `claude/version-1-7-2`)
+## 1.7.2 kész (#537/#538 mainen, release `v1.7.2-2847-72e54f5531b2`)
 
 - Felszerelés chip egy sor, Alternatívák a részleteken, sorozatsor oszlopfejléc, képernyőkatalógus, fejléc ✎ testreszabás, fő nav felül/alul (Beállítások). [FIXES](docs/FIXES_172_gyujto.md), [Play szöveg](docs/play-release-notes/1.7.2.md).
 - Készüléken nem ellenőrzött: a liquid alsó fülsáv és a ✎ kinézete. Napló/Coach dock nincs jóváhagyva.
-- 1.7.1 beta kész: `v1.7.1-2846-1bb8a318e4b3`; #468 lezárva.
+
+## 1.7.3 gyűjtő (`claude/fixes-1-7-3`, draft PR, CI vár)
+
+- Csempe-hézag javítás, „Téma és testreszabás” kártya, kapszula fejlécgombok. [FIXES](docs/FIXES_173_gyujto.md). Nyitott: egységes gombcsalád (m17), téves 1.7.1 release (`v1.7.1-2846-1d6af58e97a0`) kézi törlése.
