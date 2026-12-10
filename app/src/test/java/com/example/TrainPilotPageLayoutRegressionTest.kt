@@ -239,7 +239,8 @@ class TrainPilotPageLayoutRegressionTest {
                     com.example.ui.components.LocalPageLayoutRequest provides
                         (if (withHeaderButton) com.example.ui.components.PageLayoutRequest() else null)
                 ) {
-                    // requiredHeight: the window is only 900 dp, a plain height would be clamped to it and the test would pass vacuously.
+                    // requiredHeight + unclipped bounds: the window is only 900 dp; a plain height is clamped to it and
+                    // clipped bounds can never exceed it, so the test would pass or fail vacuously.
                     Box(Modifier.requiredHeight(2400.dp)) {
                         HomeScreen(TrainPilotUiState(), TrainPilotStrings.forLanguage(AppLanguage.HU),
                             onStartOrContinueWorkout = {}, onOpenProgramDayDetails = {},
@@ -249,12 +250,12 @@ class TrainPilotPageLayoutRegressionTest {
                 }
             }
         }
-        val lastBottom = { compose.onNodeWithTag("page_home_block_weekly").getBoundsInRoot().bottom }
+        val lastBottom = { compose.onNodeWithTag("page_home_block_weekly").getUnclippedBoundsInRoot().bottom }
         assertTrue("with the header ✎ the last tile must follow the others, not sit at the screen bottom",
             lastBottom() < 1800.dp)
         compose.runOnIdle { withHeaderButton = false }
         compose.waitForIdle()
         assertTrue("without the header button the in-page footer is the item pinned to the bottom",
-            compose.onNodeWithTag("page_customize_home").getBoundsInRoot().bottom > 2300.dp && lastBottom() < 1800.dp)
+            compose.onNodeWithTag("page_customize_home").getUnclippedBoundsInRoot().bottom > 2300.dp && lastBottom() < 1800.dp)
     }
 }
