@@ -1118,16 +1118,16 @@
       "equipment": "lábtoló gép",
       "sha256": "462620363b8578fbec8577d6933fec8ac71be92c8c0c9c1c903d16d5ba8b9fe7",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 72,
         "clip": {
           "asset": "exercise-videos/leg-press-calf/clip.mp4",
-          "sha256": "9e52073733c3c948e42139d1ad34464226d642bed6be2cd1669022300ca6f6b2",
-          "bytes": 42154
+          "sha256": "3343c96069e4ce3f90aa290a10f0dc11ad737fb0be5abe23c151716ce94bf138",
+          "bytes": 64169
         },
         "poster": {
           "asset": "exercise-videos/leg-press-calf/poster.webp",
-          "sha256": "201694aa5d24cfeead1f1ac19ebdb4f6e1c6dd6d938e901c0e07a785f11edfbd",
-          "bytes": 11812
+          "sha256": "c1a3dd9aadbebf424b3e5c56034e008b75387b865cb6d00a7ae8529bb0855f0a",
+          "bytes": 15364
         }
       }
     },
