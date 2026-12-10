@@ -35,4 +35,4 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 - Felszerelés chip egy sor, Alternatívák a részleteken, sorozatsor oszlopfejléc, képernyőkatalógus, fejléc ✎ testreszabás, fő nav felül/alul (Beállítások). [FIXES](docs/FIXES_172_gyujto.md).
 - Készüléken nem ellenőrzött: a liquid alsó fülsáv és a ✎ kinézete. Napló/Coach dock nincs jóváhagyva.
-- 1.7.1 beta kész: `v1.7.1-2846-1bb8a318e4b3`; #468 lezárva. 
+- 1.7.1 beta kész: `v1.7.1-2846-1bb8a318e4b3`; #468 lezárva.
