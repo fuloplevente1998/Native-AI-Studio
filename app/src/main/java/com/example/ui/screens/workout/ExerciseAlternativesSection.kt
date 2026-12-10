@@ -1,0 +1,84 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.example.model.AlternativeFilter
+import com.example.model.ExerciseItem
+import com.example.ui.viewmodel.TrainPilotUiState
+import com.example.model.exerciseAlternatives
+import com.example.ui.components.ExerciseThumb
+import com.example.ui.components.TrainPilotFilterChip
+import com.example.ui.theme.LocalTrainPilotPalette
+import com.repforge.app.ui.theme.trainPilotClickable
+
+/** A csere módú gyakorlatválasztó tetején: a jelenlegi gyakorlat katalógus-alapú alternatívái. */
+@Composable
+internal fun ExerciseAlternativesSection(
+    state: TrainPilotUiState,
+    selectedActive: ExerciseItem,
+    pool: List<ExerciseItem>,
+    altFilter: AlternativeFilter,
+    onFilter: (AlternativeFilter) -> Unit,
+    onPick: (ExerciseItem) -> Unit
+) {
+    val palette = LocalTrainPilotPalette.current
+    val excluded = remember(state.activeWorkoutExercises) { state.activeWorkoutExercises.mapTo(hashSetOf()) { it.id } }
+    val alternatives = remember(selectedActive, pool, excluded, altFilter) {
+        exerciseAlternatives(selectedActive, pool, excluded, altFilter)
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).testTag("exercise_alternatives")) {
+        Text(trW(state.language, "Alternatívák ehhez: ${selectedActive.localizedName(state.language)}",
+            "Alternatives to ${selectedActive.localizedName(state.language)}",
+            "Alternativen zu ${selectedActive.localizedName(state.language)}",
+            "Alternative la ${selectedActive.localizedName(state.language)}"),
+            style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = palette.primary)
+        Row(Modifier.padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                AlternativeFilter.SAME_MUSCLE to trW(state.language, "Ugyanaz az izom", "Same muscle", "Gleicher Muskel", "Același mușchi"),
+                AlternativeFilter.NO_EQUIPMENT to trW(state.language, "Eszköz nélkül", "No equipment", "Ohne Gerät", "Fără echipament"),
+                AlternativeFilter.SAME_EQUIPMENT to trW(state.language, "Azonos eszköz", "Same equipment", "Gleiches Gerät", "Același echipament")
+            ).forEach { (option, label) ->
+                TrainPilotFilterChip(selected = altFilter == option, onClick = { onFilter(option) },
+                    label = { Text(label, style = MaterialTheme.typography.labelMedium) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_alternatives_filter_${option.name}"),
+                    liveGlass = false, prominentSelection = true)
+            }
+        }
+        if (alternatives.isEmpty()) {
+            Text(trW(state.language, "Nincs találat ezzel a szűrővel.", "No match for this filter.",
+                "Keine Treffer für diesen Filter.", "Niciun rezultat pentru acest filtru."),
+                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(alternatives, key = { it.id }) { alt ->
+                Column(Modifier.width(108.dp).clip(RoundedCornerShape(12.dp))
+                    .trainPilotClickable(RoundedCornerShape(12.dp)) { onPick(alt) }
+                    .testTag("exercise_alternative_${alt.id}"),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ExerciseThumb(alt, 108.dp)
+                    Text(alt.localizedName(state.language), style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold, color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(alt.localizedEquipment(state.language), style = MaterialTheme.typography.labelSmall,
+                        color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}

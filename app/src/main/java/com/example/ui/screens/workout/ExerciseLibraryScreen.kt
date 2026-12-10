@@ -35,6 +35,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import com.example.model.AlternativeFilter
+import com.example.ui.components.ExerciseThumb
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.PaddingValues
 import com.example.ui.theme.paletteGradientChrome
@@ -123,6 +127,37 @@ fun ExerciseLibraryScreen(
     val removeLabel = trW(state.language, "Eltávolítás az edzésből", "Remove from workout", "Aus dem Training entfernen", "Elimină din antrenament")
     val selectedActive = state.activeWorkoutExercises.getOrNull(state.activeExerciseIndex)
     var confirmRemove by remember(state.activeWorkoutId, selectedActive?.id) { mutableStateOf(false) }
+    var pendingSwap by remember(state.activeWorkoutId, selectedActive?.id) { mutableStateOf<ExerciseItem?>(null) }
+    var altFilter by rememberSaveable { mutableStateOf(AlternativeFilter.SAME_MUSCLE) }
+    // Csere módban a gyakorlat cseréje előbb megerősítést kér; más módban (gyors edzés) azonnal indul.
+    val requestStart: (ExerciseItem) -> Unit = { ex ->
+        if (state.exerciseSwapMode && selectedActive != null) pendingSwap = ex else onStartExerciseNow(ex)
+    }
+    pendingSwap?.let { target ->
+        val oldName = selectedActive?.localizedName(state.language).orEmpty()
+        val newName = target.localizedName(state.language)
+        TrainPilotAlertDialog(
+            onDismissRequest = { pendingSwap = null },
+            title = { Text(trW(state.language, "Csere erre: $newName?", "Swap to $newName?",
+                "Tauschen gegen $newName?", "Schimbi cu $newName?")) },
+            text = { Text(trW(state.language,
+                "„$oldName” helyére csak ebben az edzésben kerül. A program és a mentett edzések nem változnak. A már rögzített sorozatok az eredeti gyakorlatnál maradnak a naplóban, a súlyai nem másolódnak át.",
+                "It replaces “$oldName” in this workout only. The program and saved workouts stay unchanged. Already recorded sets stay with the original exercise in the journal; its weights are not copied over.",
+                "Ersetzt „$oldName“ nur in diesem Training. Programm und gespeicherte Trainings bleiben unverändert. Bereits erfasste Sätze bleiben bei der ursprünglichen Übung im Protokoll; ihre Gewichte werden nicht übernommen.",
+                "Înlocuiește „$oldName” doar în acest antrenament. Programul și antrenamentele salvate rămân neschimbate. Seriile deja înregistrate rămân la exercițiul inițial în jurnal; greutățile lor nu se copiază.")) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { pendingSwap = null; onStartExerciseNow(target) },
+                    modifier = Modifier.testTag("exercise_library_confirm_swap")) {
+                    Text(trW(state.language, "Csere", "Swap", "Tauschen", "Schimbă"))
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { pendingSwap = null }) {
+                    Text(trW(state.language, "Mégse", "Cancel", "Abbrechen", "Anulează"))
+                }
+            }
+        )
+    }
     if (confirmRemove && canRemove && selectedActive != null) {
         val name = selectedActive.localizedName(state.language)
         TrainPilotAlertDialog(
@@ -362,6 +397,12 @@ fun ExerciseLibraryScreen(
                 .testTag("exercise_library_scroll"),
             contentPadding = PaddingValues(top = topInset, bottom = bottomInset)
         ) {
+            if (state.exerciseSwapMode && selectedActive != null && state.exerciseSearchQuery.isBlank()) {
+                item(key = "alternatives", contentType = "alternatives") {
+                    ExerciseAlternativesSection(state, selectedActive, pool, altFilter, { altFilter = it }, requestStart)
+                    TrainPilotListDivider()
+                }
+            }
             if (filtered.isEmpty() && (region != null || selectedEquipment != null)) {
                 item(key = "filtered_empty") {
                     Text(trW(state.language, "Nincs találat ezekkel a szűrőkkel.", "No exercises match these filters.",
@@ -418,7 +459,7 @@ fun ExerciseLibraryScreen(
                         .testTag("exercise_library_row_${ex.id}")
                 ) {
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        val inline = with(density) { (maxWidth - 48.dp - 144.dp - 8.dp).toPx() >= longestWord }
+                        val inline = with(density) { (maxWidth - 48.dp - 56.dp - 144.dp - 8.dp).toPx() >= longestWord }
                         val favoriteControl: @Composable () -> Unit = {
                             IconToggleButton(checked = favorite, onCheckedChange = { onToggleFavorite(ex.id) },
                                 enabled = !state.libraryMutationBusy,
@@ -454,7 +495,7 @@ fun ExerciseLibraryScreen(
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
-                                        .trainPilotClickable(RoundedCornerShape(10.dp), stretchOnDrag = true) { onStartExerciseNow(ex) }
+                                        .trainPilotClickable(RoundedCornerShape(10.dp), stretchOnDrag = true) { requestStart(ex) }
                                         .semantics { contentDescription = "$startLabel: $name" }
                                         .testTag("exercise_library_start_now_${ex.id}")
                                 ) {
@@ -524,6 +565,8 @@ fun ExerciseLibraryScreen(
                         if (inline) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 favoriteControl()
+                                ExerciseThumb(ex, 48.dp, Modifier.testTag("exercise_library_thumb_${ex.id}"))
+                                Spacer(Modifier.width(8.dp))
                                 Box(Modifier.weight(1f).padding(end = 4.dp)) { textContent() }
                                 actions()
                             }
@@ -531,6 +574,8 @@ fun ExerciseLibraryScreen(
                             Column(Modifier.fillMaxWidth()) {
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     favoriteControl()
+                                    ExerciseThumb(ex, 48.dp, Modifier.testTag("exercise_library_thumb_${ex.id}"))
+                                    Spacer(Modifier.width(8.dp))
                                     Box(Modifier.weight(1f).padding(end = 8.dp)) { textContent() }
                                 }
                                 Box(Modifier.fillMaxWidth().padding(bottom = 4.dp), contentAlignment = Alignment.CenterEnd) { actions() }

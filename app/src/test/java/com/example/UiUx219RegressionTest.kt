@@ -364,7 +364,10 @@ class UiUx219RegressionTest {
         // without restoring the old decorative stick figure or an extra gutter.
         val favoriteBounds = compose.onNodeWithTag("exercise_library_favorite_arnold-press").getUnclippedBoundsInRoot()
         assertEquals(rowBounds.left, favoriteBounds.left)
-        assertEquals(favoriteBounds.right, nameBounds.left)
+        // Approved 'alternatives' design: a small poster thumbnail sits between the favorite control and the name.
+        val thumbBounds = compose.onNodeWithTag("exercise_library_thumb_arnold-press", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertEquals(favoriteBounds.right, thumbBounds.left)
+        assertEquals(thumbBounds.right.value + 8f, nameBounds.left.value, 0.5f)
         compose.onNodeWithTag("exercise_library_name_arnold-press", useUnmergedTree = true).assertTextEquals("Arnold-nyomás")
         compose.onNodeWithTag("exercise_library_meta_arnold-press", useUnmergedTree = true)
             .assertTextEquals("Váll • 2 kézisúlyzó")
