@@ -345,6 +345,8 @@ data class TrainPilotUiState(
 
     // Active Workout & Measurement State (Mockup 2/4 #1..#6)
     val isSavingWorkout: Boolean = false,
+    /** Az értesítés „Leállítás” gombja: az edzésnézet nyissa meg a befejezés megerősítő lapot (egyszer). */
+    val finishWorkoutRequest: Boolean = false,
     val isWorkoutSessionActive: Boolean = false,
     val activeWorkoutId: String = "",
     val activeWorkoutGeneration: Long = 0L,
