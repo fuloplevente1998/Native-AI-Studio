@@ -29,4 +29,3 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 ## Mentés dátumos fájlnévvel (draft PR, `claude/backup-dated-name`)
 
 - A ZIP/JSON mentés javasolt neve `trainpilot-backup-ÉÉÉÉ-HH-NN_óó-pp.zip|json` (helyi idő), `BackupFileName`; az importálás a nevet nem használja. Teszt: `BackupFileNameTest`. CI vár, nincs verzióemelés.
-
