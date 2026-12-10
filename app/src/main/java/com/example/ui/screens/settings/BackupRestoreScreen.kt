@@ -147,7 +147,7 @@ fun BackupRestoreScreen(
     }
     val mimeType = if (uiState.selectedBackupFormat == "ZIP") "application/zip" else "application/json"
     var showHealthInfo by remember { mutableStateOf(false) }
-    val defaultFileName = if (uiState.selectedBackupFormat == "ZIP") "trainpilot-backup.zip" else "trainpilot-backup.json"
+    val backupIsZip = uiState.selectedBackupFormat == "ZIP"
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(mimeType)
@@ -299,7 +299,7 @@ fun BackupRestoreScreen(
                                 activity?.let { settingsViewModel.syncDriveCloud(it) }
                             }
                         } else {
-                            exportLauncher.launch(defaultFileName)
+                            exportLauncher.launch(com.repforge.app.BackupFileName.suggested(backupIsZip))
                         }
                     },
                     enabled = if (drive) driveBlock == null else localStatus?.busy != true && !cloudBusy,

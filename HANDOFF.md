@@ -31,3 +31,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Fizikai ellenőrzés órán: az edzésnézeti pill 30 dp-s érintési célja elég-e; ≈192 dp-s kijelzőn a pill nem fér ki.
 - First-run `ComposeTimeout` flake megoldva (#530): a Google-kártya a lábléc elé szúródott, a tesztek most újragörgetnek.
 - Szabály: merge, build, Play csak kifejezett engedéllyel; kódolás jóváhagyott mockup után, egy közös CI-körrel.
+
+## Mentés dátumos fájlnévvel (draft PR, `claude/backup-dated-name`)
+
+- A ZIP/JSON mentés javasolt neve `trainpilot-backup-ÉÉÉÉ-HH-NN_óó-pp.zip|json` (helyi idő), `BackupFileName`; az importálás a nevet nem használja. Teszt: `BackupFileNameTest`. CI vár, nincs verzióemelés.

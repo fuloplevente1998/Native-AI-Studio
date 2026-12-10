@@ -301,7 +301,7 @@ fun SettingsScreen(
                     Spacer(Modifier.height(12.dp))
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TrainPilotOutlinedButton(onClick = { exportJsonLauncher.launch("trainpilot-backup.json") }, modifier = Modifier.weight(1f)) {
+                        TrainPilotOutlinedButton(onClick = { exportJsonLauncher.launch(com.repforge.app.BackupFileName.suggested(zip = false)) }, modifier = Modifier.weight(1f)) {
                             Icon(Icons.Default.FileUpload, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
                             Text(strings.getString(R.string.native_settings_json_export), fontSize = 10.sp)
@@ -315,7 +315,7 @@ fun SettingsScreen(
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
-                            onClick = { exportZipLauncher.launch("TrainPilot.zip") },
+                            onClick = { exportZipLauncher.launch(com.repforge.app.BackupFileName.suggested(zip = true)) },
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColors(containerColor = colors.card2)
                         ) {
