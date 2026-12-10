@@ -85,7 +85,11 @@ class ExerciseLibraryViewModeTest {
         compose.onNodeWithText("2 gyakorlat").assertDoesNotExist()
         compose.onNodeWithTag("exercise_library_view_toggle").assertExists()
         compose.onNodeWithTag("exercise_library_view_grid").performClick()
-        compose.waitForIdle()
+        compose.waitUntil(5_000) {
+            val a = compose.onAllNodesWithTag("exercise_library_row_own").fetchSemanticsNodes()
+            val b = compose.onAllNodesWithTag("exercise_library_row_arnold-press").fetchSemanticsNodes()
+            a.isNotEmpty() && b.isNotEmpty() && a[0].boundsInRoot.top == b[0].boundsInRoot.top
+        }
         for (id in listOf("own", "arnold-press")) {
             compose.onNodeWithTag("exercise_library_thumb_$id", useUnmergedTree = true).assertExists()
             compose.onNodeWithTag("exercise_library_name_$id", useUnmergedTree = true).assertExists()
