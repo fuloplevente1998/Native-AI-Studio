@@ -169,7 +169,7 @@ class StudioStrengthSetCardRegressionTest {
 
     @Test fun headerShowsTheThreeColumnHeadsOnce() {
         compose.setContent { TrainPilotTheme { com.example.ui.components.StudioStrengthSetHeader("kg/kar", "ism.") } }
-        compose.onNodeWithTag("active_set_header").assertTextContains("kg/kar")
-        compose.onNodeWithTag("active_set_header").assertTextContains("RIR")
+        compose.onNodeWithTag("active_set_header").assertExists()
+        for (head in listOf("kg/kar", "ism.", "RIR")) compose.onNodeWithText(head).assertExists()
     }
 }
