@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -73,4 +74,24 @@ internal fun NavBarPositionSelector(
             )
         }
     }
+}
+
+/** Per-frame chrome state of the main shell: where the tabs are, and what the header's customise button does. */
+internal class MainChrome(val navAtBottom: Boolean, val customizablePage: String?, val request: PageLayoutRequest) {
+    fun customize(language: AppLanguage, banner: (String) -> Unit) {
+        val page = customizablePage
+        if (page != null) request.request(page) else banner(when (language) {
+            AppLanguage.HU -> "Ezen az oldalon nincs testreszabás."
+            AppLanguage.EN -> "This page has no customisation."
+            AppLanguage.DE -> "Diese Seite lässt sich nicht anpassen."
+            AppLanguage.RO -> "Această pagină nu se poate personaliza."
+        })
+    }
+}
+
+@Composable
+internal fun rememberMainChrome(tab: com.example.model.MainTab, subScreen: com.example.model.SubScreen): MainChrome {
+    val position by rememberNavBarPosition()
+    val request = remember { PageLayoutRequest() }
+    return MainChrome(position == NavBarPosition.BOTTOM, customizablePage(tab, subScreen), request)
 }

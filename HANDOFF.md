@@ -33,5 +33,6 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 ## 1.7.2 gyűjtő (`claude/fixes-1-7-2`, draft PR, CI vár)
 
-- Felszerelés chip egy sor, Alternatívák a gyakorlat részletein, sorozatsor oszlopfejléc, képernyőkatalógus (`PhoneScreenCatalogJvmTest`). [FIXES](docs/FIXES_172_gyujto.md).
-- 1.7.1 beta kész: `v1.7.1-2846-1bb8a318e4b3`; #468 lezárva. Nyitott: testreszabás Napló/Coach (koncepció kell).
+- Felszerelés chip egy sor, Alternatívák a részleteken, sorozatsor oszlopfejléc, képernyőkatalógus, fejléc ✎ testreszabás, fő nav felül/alul (Beállítások). [FIXES](docs/FIXES_172_gyujto.md).
+- Készüléken nem ellenőrzött: a liquid alsó fülsáv és a ✎ kinézete. Napló/Coach dock nincs jóváhagyva.
+- 1.7.1 beta kész: `v1.7.1-2846-1bb8a318e4b3`; #468 lezárva. 
