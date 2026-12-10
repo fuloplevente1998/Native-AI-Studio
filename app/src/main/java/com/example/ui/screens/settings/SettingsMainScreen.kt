@@ -224,11 +224,17 @@ fun SettingsMainScreen(
 
         // One shared frame owns the compact header and the expanded category panels.
         item(key = "settings_themes", contentType = "section") {
-            val toggleThemesHint = if (expandedMainThemesSection) {
-                tr(uiState.language, "Koppints a 5 téma stílus becsukásához", "Tap to collapse 5 theme categories", "Tippen zum Einklappen der 5 Themenkategorien", "Atinge pentru a restrânge cele 5 categorii de teme")
-            } else {
-                tr(uiState.language, "Koppints a 5 téma stílus kinyitásához", "Tap to expand 5 theme categories", "Tippen zum Ausklappen der 5 Themenkategorien", "Atinge pentru a extinde cele 5 categorii de teme")
+            val navPosition by com.example.ui.components.rememberNavBarPosition()
+            val navContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+            val navScope = androidx.compose.runtime.rememberCoroutineScope()
+            val themeName = when (uiState.language) {
+                com.example.model.AppLanguage.HU -> palette.nameHu; com.example.model.AppLanguage.EN -> palette.nameEn
+                com.example.model.AppLanguage.DE -> palette.nameDe; com.example.model.AppLanguage.RO -> palette.nameRo
             }
+            val navSummary = if (navPosition == com.example.ui.components.NavBarPosition.BOTTOM)
+                tr(uiState.language, "navigáció alul", "navigation at the bottom", "Navigation unten", "navigație jos")
+            else tr(uiState.language, "navigáció felül", "navigation at the top", "Navigation oben", "navigație sus")
+            val toggleThemesHint = "$themeName • $navSummary"
             Surface(
                 shape = RoundedCornerShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
@@ -252,7 +258,7 @@ fun SettingsMainScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(customThemeText(uiState.language, "Témák", "Themes", "Designs", "Teme"), style = MaterialTheme.typography.titleMedium,
+                                Text(customThemeText(uiState.language, "Téma és testreszabás", "Theme and layout", "Design und Anpassung", "Temă și personalizare"), style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold, color = palette.textPrimary)
                                 Text(toggleThemesHint, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                             }
@@ -278,6 +284,22 @@ fun SettingsMainScreen(
                         )
                         com.example.ui.components.CustomThemeSection(uiState.language)
                     }
+                    if (expandedMainThemesSection) {
+                        Column(Modifier.padding(horizontal = 6.dp, vertical = 4.dp).testTag("settings_nav_position"),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(tr(uiState.language, "Fő navigáció helye", "Main navigation position", "Position der Hauptnavigation", "Poziția navigației principale"),
+                                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = palette.textPrimary)
+                            com.example.ui.components.NavBarPositionSelector(uiState.language, navPosition) { position ->
+                                navScope.launch { com.example.ui.components.setNavBarPosition(navContext, position) }
+                            }
+                            Text(tr(uiState.language,
+                                "Oldal elrendezése: koppints a fejléc ✎ gombjára a megnyitott oldalon.",
+                                "Page layout: tap the ✎ button in the header on the open page.",
+                                "Seitenlayout: tippe auf der geöffneten Seite auf ✎ in der Kopfzeile.",
+                                "Aspectul paginii: atinge ✎ din antet pe pagina deschisă."),
+                                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                    }
                 }
             }
         }
@@ -294,28 +316,6 @@ fun SettingsMainScreen(
                     Text(strings.languageTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
                     Spacer(modifier = Modifier.height(8.dp))
                     com.example.ui.components.StudioLanguageSelector(uiState.language, onSelectLanguage)
-                }
-            }
-        }
-
-        item(key = "settings_nav_position", contentType = "section") {
-            val navPosition by com.example.ui.components.rememberNavBarPosition()
-            val navContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
-            val navScope = androidx.compose.runtime.rememberCoroutineScope()
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                modifier = Modifier
-                    .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
-            ) {
-                Column(modifier = Modifier.padding(14.dp)) {
-                    Text(tr(uiState.language, "Fő navigáció helye", "Main navigation position", "Position der Hauptnavigation", "Poziția navigației principale"),
-                        style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    com.example.ui.components.NavBarPositionSelector(uiState.language, navPosition) { position ->
-                        navScope.launch { com.example.ui.components.setNavBarPosition(navContext, position) }
-                    }
                 }
             }
         }
