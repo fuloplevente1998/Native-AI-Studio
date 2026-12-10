@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.example.model.AlternativeFilter
 import com.example.model.EquipmentFit
 import com.example.model.ExerciseItem
@@ -80,9 +81,9 @@ class MyEquipmentTest {
         compose.setContent { TrainPilotTheme {
             MyEquipmentSheet(AppLanguage.HU, "Otthon", "Saját testsúly", true, {}, { l, g -> saved = l to g })
         } }
-        compose.onNodeWithTag("my_equipment_item_Kettlebell").performClick()
-        compose.onNodeWithTag("my_equipment_location_Edzőterem").performClick()
-        compose.onNodeWithTag("my_equipment_save").performClick()
+        compose.onNodeWithTag("my_equipment_item_Kettlebell").performScrollTo().performClick()
+        compose.onNodeWithTag("my_equipment_location_Edzőterem").performScrollTo().performClick()
+        compose.onNodeWithTag("my_equipment_save").performScrollTo().performClick()
         compose.runOnIdle { assertEquals("Edzőterem" to listOf("Saját testsúly", "Kettlebell"), saved) }
     }
 }

@@ -8,7 +8,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -57,6 +56,7 @@ import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.selectionColors
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 import com.repforge.app.ui.theme.trainPilotFrame
+import com.repforge.app.ui.theme.trainPilotClickable
 import com.repforge.app.R
 
 /** "Az eszközeim" entry of the equipment picker; null hides it (e.g. screens without profile access). */
@@ -114,7 +114,7 @@ internal fun ExerciseEquipmentPicker(
                     trailingIcon = {
                         if (myEquipment.configured) Text(trW(language, "Szerkesztés", "Edit", "Bearbeiten", "Editează"),
                             color = palette.primary, style = MaterialTheme.typography.labelMedium,
-                            modifier = Modifier.heightIn(min = 48.dp).clickable { expanded = false; myEquipment.onEdit() }
+                            modifier = Modifier.heightIn(min = 48.dp).trainPilotClickable(RoundedCornerShape(10.dp)) { expanded = false; myEquipment.onEdit() }
                                 .padding(horizontal = 4.dp).wrapContentHeight().testTag("exercise_equipment_MINE_edit"))
                         else if (myEquipment.selected) Icon(Icons.Default.Check, null, tint = tint)
                     }
