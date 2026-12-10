@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.model.ExerciseCategory
+import com.example.model.AlternativeFilter
 import com.example.model.ExerciseItem
 import com.example.model.ExerciseMuscleRegion
 import com.example.ui.components.AnatomicalMuscleHeatmapCard
@@ -68,6 +69,7 @@ fun ExerciseDetailScreen(
     onAddExerciseToWorkout: (ExerciseItem) -> Unit,
     onStartDemoWithExercise: () -> Unit,
     onToggleFavorite: (String) -> Unit = {},
+    onOpenAlternative: (ExerciseItem) -> Unit = {},
     customExerciseActions: @Composable () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -173,6 +175,21 @@ fun ExerciseDetailScreen(
                     .testTag("exercise_detail_metadata_card")
             ) {
                 ExerciseDetailMetadata(exercise, state.language)
+            }
+
+            // Alternatívák (B2): ugyanaz a szakasz, mint csere módban; alapból zárt, koppintás az adott gyakorlat részleteit nyitja.
+            var detailAltFilter by androidx.compose.runtime.saveable.rememberSaveable {
+                androidx.compose.runtime.mutableStateOf(AlternativeFilter.SAME_MUSCLE) }
+            val altPool = remember(state.exercises) { quickWorkoutExercisePool(state.exercises, false) }
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = palette.glassTile(palette.surface),
+                modifier = Modifier.fillMaxWidth()
+                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+                    .testTag("exercise_detail_alternatives_card")
+            ) {
+                ExerciseAlternativesSection(state, exercise, altPool, detailAltFilter, { detailAltFilter = it },
+                    onOpenAlternative, startExpanded = false)
             }
 
             // Dual Front & Back Anatomical Muscle Map highlighting the target & secondary muscles of this exercise

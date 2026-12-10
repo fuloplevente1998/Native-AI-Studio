@@ -85,10 +85,10 @@ internal fun ExerciseEquipmentPicker(
                 myEquipment?.selected == true -> trW(language, "Felszerelés · Az enyém", "Equipment · Mine",
                     "Ausrüstung · Meine", "Echipament · Al meu")
                 else -> selected?.label(language) ?: trW(language, "Felszerelés", "Equipment", "Ausrüstung", "Echipament")
-            }) },
+            }, fontSize = MaterialTheme.typography.labelMedium.fontSize, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Default.FitnessCenter, null, modifier = Modifier.size(18.dp)) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("exercise_equipment_filter"),
-            liveGlass = false, prominentSelection = true
+            liveGlass = false, prominentSelection = true, contentSpacing = 3.dp, horizontalPadding = 8.dp
         )
         TrainPilotDropdownMenu(
             expanded, onDismissRequest = { expanded = false },

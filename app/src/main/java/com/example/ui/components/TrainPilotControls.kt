@@ -71,7 +71,10 @@ fun TrainPilotFilterChip(
     @Suppress("UNUSED_PARAMETER") border: BorderStroke? = null,
     @Suppress("UNUSED_PARAMETER") interactionSource: MutableInteractionSource? = null,
     liveGlass: Boolean = true,
-    prominentSelection: Boolean = false
+    prominentSelection: Boolean = false,
+    /** Gap between icon and label; the library filter row narrows it so long labels stay on one line. */
+    contentSpacing: androidx.compose.ui.unit.Dp = 6.dp,
+    horizontalPadding: androidx.compose.ui.unit.Dp = 12.dp
 ) {
     val p = LocalTrainPilotPalette.current
     val shape = if (p.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(14.dp)
@@ -108,8 +111,8 @@ fun TrainPilotFilterChip(
             LocalTextStyle provides MaterialTheme.typography.labelLarge.copy(
                 color = content, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
         ) {
-            Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
+            Row(Modifier.padding(horizontal = horizontalPadding, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(contentSpacing, Alignment.CenterHorizontally)) {
                 leadingIcon?.invoke()
                 label()
                 trailingIcon?.invoke()

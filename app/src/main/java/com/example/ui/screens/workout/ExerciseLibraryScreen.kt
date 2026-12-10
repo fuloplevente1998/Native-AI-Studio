@@ -351,11 +351,12 @@ fun ExerciseLibraryScreen(
                                 selected = activeRegion != null, onClick = { musclePickerOpen = true },
                                 label = {
                                     Text(activeRegion?.let { "$muscleLabel · ${it.label(state.language)}" } ?: muscleLabel,
-                                        fontSize = MaterialTheme.typography.labelMedium.fontSize)
+                                        fontSize = MaterialTheme.typography.labelMedium.fontSize, maxLines = 1, softWrap = false,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                 },
                                 leadingIcon = { Icon(Icons.Default.AccessibilityNew, null, modifier = Modifier.size(18.dp)) },
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("exercise_muscle_toggle"),
-                                liveGlass = false, prominentSelection = true
+                                liveGlass = false, prominentSelection = true, contentSpacing = 3.dp, horizontalPadding = 8.dp
                             )
                             if (availableEquipment.isNotEmpty()) {
                                 ExerciseEquipmentPicker(state.language, availableEquipment, selectedEquipment,

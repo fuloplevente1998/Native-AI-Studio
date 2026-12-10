@@ -691,6 +691,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                         ExerciseDetailScreen(
                             state = uiState,
                             onToggleFavorite = viewModel::toggleExerciseFavorite,
+                            onOpenAlternative = { alt -> viewModel.openExerciseDetail(alt.id) },
                             customExerciseActions = { currentDetailExercise?.takeIf { it.isCustom }?.let { ex ->
                                 com.example.ui.components.StudioCustomExerciseActions(ex.id, uiState.language.name.lowercase(),
                                     beforeWrite = viewModel::awaitStudioProgramWrites,
