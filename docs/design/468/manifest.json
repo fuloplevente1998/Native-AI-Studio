@@ -2329,16 +2329,16 @@
       "equipment": "testsúly",
       "sha256": "2b6cc444f2910d774636ad7d5103d6590dd6bbaae8d62be97f0d6084ed32e86d",
       "offlineVideo": {
-        "frames": 108,
+        "frames": 49,
         "clip": {
           "asset": "exercise-videos/reverse-crunch/clip.mp4",
-          "sha256": "0275151bd0f38d2ecbefcad30c703119f77bf9948d7f7dd61dc3320f8f4711f2",
-          "bytes": 52609
+          "sha256": "a6acc292c133c5dc73e7f6bb8f0ba371b2ebbc4d06fc7a4ada03725b3a92f874",
+          "bytes": 57423
         },
         "poster": {
           "asset": "exercise-videos/reverse-crunch/poster.webp",
-          "sha256": "fe7271f05d9bd2c3b74e6cda59d6e65eff39e71cffefcb3971088bf5caa9bb78",
-          "bytes": 6038
+          "sha256": "a0f65c6d64c0b4780af8ece3cb6c041ee7cd8e229cc7344fbe0880e34e4e27f5",
+          "bytes": 8816
         }
       }
     },
