@@ -34,7 +34,7 @@ class NativeFirstLaunchGateRegressionTest {
         TrainPilotSettingsStore(context).resetAllSettingsForEraseLocal()
     }
     private fun awaitTag(tag: String) {
-        compose.waitUntil(30_000) {
+        waitUntilDiagnosed(compose) {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
@@ -57,7 +57,7 @@ class NativeFirstLaunchGateRegressionTest {
         compose.onNodeWithTag("onboarding_step_2_active").assertExists()
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
         compose.onNodeWithTag("onboarding_language_EN").performScrollTo().performClick()
-        compose.waitUntil(30_000) {
+        waitUntilDiagnosed(compose) {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             runBlocking { store.current().language == "en" } &&
@@ -65,7 +65,7 @@ class NativeFirstLaunchGateRegressionTest {
         }
         compose.onNodeWithTag("settings_theme_category_toggle_4").performScrollTo().performClick()
         compose.onNodeWithTag("onboarding_palette_34").performScrollTo().performClick()
-        compose.waitUntil(30_000) {
+        waitUntilDiagnosed(compose) {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             runBlocking { store.current().themeKey == "glass_ice" } &&
@@ -75,7 +75,7 @@ class NativeFirstLaunchGateRegressionTest {
         awaitTag("profile_height_box")
         compose.onNodeWithTag("onboarding_edit_profile").assertDoesNotExist()
         compose.onNodeWithTag("onboarding_step_3_active").assertExists()
-        compose.waitUntil(30_000) {
+        waitUntilDiagnosed(compose) {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodes(hasTestTag("onboarding_skip") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
@@ -89,9 +89,12 @@ class NativeFirstLaunchGateRegressionTest {
         // The cloud card is intentionally withheld until the asynchronous privacy
         // initialization completes. Scroll to the stable lazy footer and wait for
         // its real enabled state, rather than searching for an absent offscreen node.
-        compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-footer")
-        compose.waitUntil(30_000) {
+        // The cloud card appears above the footer once the choices are ready and pushes the
+        // lazy footer out of the composed window, so re-scroll on every poll.
+        waitUntilDiagnosed(compose) {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-footer")
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
             compose.onAllNodes(hasTestTag("first_run_permissions_skip") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
@@ -122,7 +125,15 @@ class NativeFirstLaunchGateRegressionTest {
         awaitTag("first_run_permissions")
         compose.onNodeWithTag("onboarding_welcome").assertDoesNotExist()
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
-        compose.onNodeWithTag("permissions_screen").performScrollToNode(hasTestTag("first_run_permissions_continue"))
+        // The footer button stays disabled until the first-run choices load, and the cloud card
+        // that appears then shifts the lazy footer, so re-scroll on every poll before clicking.
+        waitUntilDiagnosed(compose) {
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onNodeWithTag("permissions_screen").performScrollToKey("onboarding-footer")
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.onAllNodes(hasTestTag("first_run_permissions_continue") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag("first_run_permissions_continue").performClick()
         awaitTag("gated_home")
         assertEquals(false, runBlocking { store.current().onboardingPermissionsPending })
