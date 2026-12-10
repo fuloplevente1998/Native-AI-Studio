@@ -59,7 +59,7 @@ class FirstRunPlannerRegressionTest {
         TrainPilotDatabase::class.java.getDeclaredField("INSTANCE").apply { isAccessible = true }.set(null, null)
     }
 
-    private fun await(condition: () -> Boolean) = compose.waitUntil(30_000) {
+    private fun await(condition: () -> Boolean) = waitUntilDiagnosed(compose) {
         Snapshot.sendApplyNotifications()
         shadowOf(Looper.getMainLooper()).idle()
         condition()
