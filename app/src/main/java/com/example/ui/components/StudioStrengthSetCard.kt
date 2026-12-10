@@ -46,6 +46,25 @@ import com.repforge.app.ui.theme.TrainPilotFrames
 import java.text.NumberFormat
 import java.util.Locale
 
+/** One-line set rows (number, three values, check, menu) fit only on a wide card at normal font scale. */
+internal fun setRowsSingleLine(cardWidth: androidx.compose.ui.unit.Dp, fontScale: Float): Boolean =
+    cardWidth - 12.dp >= 324.dp && fontScale <= 1.3f
+
+/** Column heads shown once above the first set when the rows are one-line ([setRowsSingleLine]). */
+@Composable
+internal fun StudioStrengthSetHeader(weightLabel: String, repsLabel: String, modifier: Modifier = Modifier) {
+    val p = LocalTrainPilotPalette.current
+    Row(modifier.fillMaxWidth().padding(start = 6.dp + 20.dp + 4.dp, end = 6.dp).testTag("active_set_header"),
+        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        listOf(weightLabel, repsLabel, "RIR").forEach {
+            Text(it, color = p.textSecondary, style = MaterialTheme.typography.labelSmall, maxLines = 1,
+                softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
+        }
+        Spacer(Modifier.width(100.dp))
+    }
+}
+
 /** Presentation only: values and completion still use the existing canonical callbacks. */
 @Composable
 internal fun StudioStrengthSetCard(
@@ -60,7 +79,9 @@ internal fun StudioStrengthSetCard(
     onToggle: () -> Unit,
     onDelete: () -> Unit,
     /** 2775: "legutóbb: 5,5 × 12" from a saved workout; null = no history, nothing is shown. */
-    lastLabel: String? = null
+    lastLabel: String? = null,
+    /** The column heads live in [StudioStrengthSetHeader]; one-line rows then drop their per-field labels. */
+    columnarLabels: Boolean = false
 ) {
     val p = LocalTrainPilotPalette.current
     fun tr(hu: String, en: String, de: String, ro: String) = when (language) {
@@ -91,22 +112,23 @@ internal fun StudioStrengthSetCard(
         modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(p, shape).testTag("active_strength_set_${item.setNumber}")
     ) {
         Column {
-        BoxWithConstraints(Modifier.padding(6.dp)) {
+        BoxWithConstraints(Modifier.padding(if (columnarLabels) 4.dp else 6.dp)) {
             val availableWidth = maxWidth
-            val singleRow = availableWidth >= 324.dp && LocalDensity.current.fontScale <= 1.3f
+            val singleRow = setRowsSingleLine(maxWidth + 12.dp, LocalDensity.current.fontScale)
+            val hideLabels = columnarLabels && singleRow
                 val fields: @Composable (Modifier) -> Unit = { field ->
                     WorkoutSetValuePicker(identity + "/weight", weightLabel, item.weightKg.toString(), weights,
-                        enabled, language, "active_set_weight_${item.setNumber}", field,
+                        enabled, language, "active_set_weight_${item.setNumber}", field, showLabel = !hideLabels,
                         display = { it.toDoubleOrNull()?.let { n -> number.format(n) } ?: it },
                         customValid = { it.toFloatOrNull()?.let { n -> n.isFinite() && n >= 0f } == true },
                         onSelect = { onValues(it.toFloat(), item.reps, selectedRir) })
                     WorkoutSetValuePicker(identity + "/reps", repsLabel, item.reps.toString(),
                         ((1..100).map(Int::toString) + item.reps.toString()).distinct(), enabled, language,
-                        "active_set_reps_${item.setNumber}", field,
+                        "active_set_reps_${item.setNumber}", field, showLabel = !hideLabels,
                         onSelect = { onValues(item.weightKg, it.toInt(), selectedRir) })
                     WorkoutSetValuePicker(identity + "/rir", "RIR", selectedRir?.toString() ?: "—",
                         listOf("—") + (0..10).map(Int::toString), enabled, language,
-                        "active_set_rir_${item.setNumber}", field,
+                        "active_set_rir_${item.setNumber}", field, showLabel = !hideLabels,
                         onSelect = { onValues(item.weightKg, item.reps, it.toIntOrNull()) })
                 }
 
@@ -186,7 +208,7 @@ internal fun StudioStrengthSetCard(
 @Composable
 private fun WorkoutSetValuePicker(
     identity: String, label: String, value: String, choices: List<String>, enabled: Boolean,
-    language: AppLanguage, tag: String, modifier: Modifier = Modifier,
+    language: AppLanguage, tag: String, modifier: Modifier = Modifier, showLabel: Boolean = true,
     display: (String) -> String = { it }, customValid: ((String) -> Boolean)? = null,
     onSelect: (String) -> Unit
 ) {
@@ -208,10 +230,11 @@ private fun WorkoutSetValuePicker(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     .liquidDropMaterial(p, RoundedCornerShape(10.dp), GlassMaterialRole.Input, live = false)
                     .trainPilotClickable(RoundedCornerShape(10.dp), enabled = enabled) { custom = false; expanded = true }
+                    .then(if (showLabel) Modifier else Modifier.semantics { contentDescription = label })
                     .testTag(tag)) {
                 Row(Modifier.padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(label, color = p.textSecondary, style = MaterialTheme.typography.labelSmall,
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
+                        if (showLabel) Text(label, color = p.textSecondary, style = MaterialTheme.typography.labelSmall,
                             maxLines = 1)
                         Text(display(value), color = p.textPrimary.copy(alpha = if (enabled) 1f else 0.5f),
                             fontWeight = FontWeight.Bold, maxLines = 1)

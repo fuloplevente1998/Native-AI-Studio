@@ -21,12 +21,14 @@ import com.example.model.AppLanguage
 import com.example.model.ExerciseItem
 import com.example.ui.screens.ExerciseLibraryScreen
 import com.example.ui.screens.ExerciseLibraryViewMode
+import com.example.ui.screens.exerciseLibraryViewStore
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -43,6 +45,12 @@ import org.robolectric.annotation.LooperMode
 class ExerciseLibraryViewModeTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     @get:Rule val temp = TemporaryFolder()
+
+    /** A felület a tartós nézetválasztást a processz-szintű DataStore-ban tartja; a rács ne szivárogjon a többi tesztbe. */
+    @After fun resetPersistedViewMode() = runBlocking {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        com.example.ui.screens.saveLibraryViewMode(context.exerciseLibraryViewStore(), ExerciseLibraryViewMode.LIST)
+    }
 
     @Test fun parseDefaultsToListAndGridFallsBackToOneColumnAtLargeText() {
         assertEquals(ExerciseLibraryViewMode.LIST, ExerciseLibraryViewMode.parse(null))

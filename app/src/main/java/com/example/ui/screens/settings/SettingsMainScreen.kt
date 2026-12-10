@@ -84,6 +84,7 @@ import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.viewmodel.TrainPilotUiState
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * 4/4 #1 BEÁLLÍTÁSOK (Mockup 4/4 #1 + main Beállítások + 4 lenyíló téma-kategória oszlopokban)
@@ -293,6 +294,28 @@ fun SettingsMainScreen(
                     Text(strings.languageTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
                     Spacer(modifier = Modifier.height(8.dp))
                     com.example.ui.components.StudioLanguageSelector(uiState.language, onSelectLanguage)
+                }
+            }
+        }
+
+        item(key = "settings_nav_position", contentType = "section") {
+            val navPosition by com.example.ui.components.rememberNavBarPosition()
+            val navContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+            val navScope = androidx.compose.runtime.rememberCoroutineScope()
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
+                modifier = Modifier
+                    .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text(tr(uiState.language, "Fő navigáció helye", "Main navigation position", "Position der Hauptnavigation", "Poziția navigației principale"),
+                        style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    com.example.ui.components.NavBarPositionSelector(uiState.language, navPosition) { position ->
+                        navScope.launch { com.example.ui.components.setNavBarPosition(navContext, position) }
+                    }
                 }
             }
         }

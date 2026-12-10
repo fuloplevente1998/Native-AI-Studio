@@ -42,7 +42,9 @@ internal fun ExerciseAlternativesSection(
     pool: List<ExerciseItem>,
     altFilter: AlternativeFilter,
     onFilter: (AlternativeFilter) -> Unit,
-    onPick: (ExerciseItem) -> Unit
+    onPick: (ExerciseItem) -> Unit,
+    /** Csere módban nyitva indul; a részletek oldalon alapból zárt, hogy a Végrehajtást ne tolja le. */
+    startExpanded: Boolean = true
 ) {
     val palette = LocalTrainPilotPalette.current
     val excluded = remember(state.activeWorkoutExercises) { state.activeWorkoutExercises.mapTo(hashSetOf()) { it.id } }
@@ -53,7 +55,7 @@ internal fun ExerciseAlternativesSection(
         exerciseAlternatives(selectedActive, pool, excluded, altFilter,
             myGearText = state.userSelectedEquipmentHu)
     }
-    var expanded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(true) }
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(startExpanded) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).testTag("exercise_alternatives")) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
             .trainPilotClickable(RoundedCornerShape(12.dp)) { expanded = !expanded }

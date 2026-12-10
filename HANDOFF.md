@@ -29,9 +29,10 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
   (verzió, signer, hash, nyers XML tesztszám).
 - AI-videó csomag nincs függőben; ha új klip jön: klip + poszter + manifest, ugyanazzal a módszerrel.
 - Fizikai ellenőrzés órán: az edzésnézeti pill 30 dp-s érintési célja elég-e; ≈192 dp-s kijelzőn a pill nem fér ki.
-- First-run `ComposeTimeout` flake megoldva (#530): a Google-kártya a lábléc elé szúródott, a tesztek most újragörgetnek.
 - Szabály: merge, build, Play csak kifejezett engedéllyel; kódolás jóváhagyott mockup után, egy közös CI-körrel.
 
-## Mentés dátumos fájlnévvel (#534, mainen)
+## 1.7.2 gyűjtő (`claude/fixes-1-7-2`, draft PR, CI vár)
 
-- A ZIP/JSON mentés neve `trainpilot-backup-ÉÉÉÉ-HH-NN_óó-pp.zip|json`, `BackupFileName`; teszt: `BackupFileNameTest`.
+- Felszerelés chip egy sor, Alternatívák a részleteken, sorozatsor oszlopfejléc, képernyőkatalógus, fejléc ✎ testreszabás, fő nav felül/alul (Beállítások). [FIXES](docs/FIXES_172_gyujto.md).
+- Készüléken nem ellenőrzött: a liquid alsó fülsáv és a ✎ kinézete. Napló/Coach dock nincs jóváhagyva.
+- 1.7.1 beta kész: `v1.7.1-2846-1bb8a318e4b3`; #468 lezárva.

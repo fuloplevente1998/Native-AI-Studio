@@ -11,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import com.example.model.AlternativeFilter
 import com.example.model.ExerciseItem
 import com.example.model.exerciseAlternatives
+import com.example.ui.screens.ExerciseDetailScreen
 import com.example.ui.screens.ExerciseLibraryScreen
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
@@ -75,6 +76,20 @@ class ExerciseAlternativesTest {
         compose.runOnIdle { assertEquals(null, started) }
         compose.onNodeWithTag("exercise_library_confirm_swap").performClick()
         compose.runOnIdle { assertEquals("bodyweight", started?.id) }
+    }
+
+    @Test fun detailPageAlternativesStartCollapsedOpenOnTapAndOpenTheChosenDetail() {
+        var opened: ExerciseItem? = null
+        val state = TrainPilotUiState(exercises = pool, selectedExerciseId = "goblet")
+        compose.setContent { TrainPilotTheme {
+            ExerciseDetailScreen(state, onBack = {}, onOpenSettings = {}, onAddExerciseToWorkout = {},
+                onStartDemoWithExercise = {}, onOpenAlternative = { opened = it })
+        } }
+        compose.onNodeWithTag("exercise_alternatives").assertExists()
+        compose.onNodeWithTag("exercise_alternative_bodyweight").assertDoesNotExist()
+        compose.onNodeWithTag("exercise_alternatives_toggle").performClick()
+        compose.onNodeWithTag("exercise_alternative_bodyweight").performClick()
+        compose.runOnIdle { assertEquals("bodyweight", opened?.id) }
     }
 
     @Test fun alternativesDoNotAppearOutsideSwapMode() {

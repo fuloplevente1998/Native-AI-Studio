@@ -48,6 +48,7 @@ import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Home
@@ -64,6 +65,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
@@ -92,6 +94,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.example.localization.LocalTrainPilotStrings
 import com.example.model.SubScreen
 
@@ -124,7 +127,12 @@ fun TrainPilotGlobalTopHeaderAndNav(
     onNavigateToSubScreen: (SubScreen, MainTab?) -> Unit,
     onSelectLanguage: (AppLanguage) -> Unit,
     onOpenPalettePicker: () -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    /** The five primary tabs live in [TrainPilotBottomTabBar] instead of this header (user choice). */
+    navAtBottom: Boolean = false,
+    /** Page customisation entry: null hides the button (screens without the shared page layout). */
+    onCustomize: (() -> Unit)? = null,
+    customizeEnabled: Boolean = true
 ) {
     val palette = LocalTrainPilotPalette.current
     val selection = remember(palette) { palette.selectionColors() }
@@ -150,7 +158,7 @@ fun TrainPilotGlobalTopHeaderAndNav(
     ).map { it && (!palette.isLiquidGlass || shortcutIndex < 0) }
     val trackShape = RoundedCornerShape(50)
 
-    val destination = if (shortcutIndex >= 0) 5 + shortcutIndex else tabSelected.indexOf(true)
+    val destination = if (shortcutIndex >= 0) 5 + shortcutIndex else if (navAtBottom) -1 else tabSelected.indexOf(true)
     Box(Modifier.fillMaxWidth().glassPillHost(pillTrack)) {
     if (palette.isLiquidGlass) {
         // Only the optical background is feathered. The foreground stays sharp and
@@ -220,6 +228,33 @@ fun TrainPilotGlobalTopHeaderAndNav(
                                 fontWeight = FontWeight.Bold, minSize = 11.sp)
                         }
                     }
+                }
+
+                if (onCustomize != null) {
+                    val editShape = if (palette.isLiquidGlass) liquidTopShortcutShape else RoundedCornerShape(10.dp)
+                    val editLabel = when (currentLanguage) {
+                        AppLanguage.HU -> "Oldal testreszabása"; AppLanguage.EN -> "Customize page"
+                        AppLanguage.DE -> "Seite anpassen"; AppLanguage.RO -> "Personalizează pagina"
+                    }
+                    Surface(
+                        shape = editShape,
+                        color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .alpha(if (customizeEnabled) 1f else 0.4f)
+                            .then(if (palette.isLiquidGlass) Modifier.glassHeaderControl(palette, editShape, GlassMaterialRole.Button) else Modifier)
+                            .trainPilotClickable(editShape) { onCustomize() }
+                            .semantics { contentDescription = editLabel }
+                            .testTag("top_bar_customize_button")
+                            .trainPilotBorder(1.dp, palette.cardBorder, editShape)
+                            .clip(editShape)
+                    ) {
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Icon(Icons.Default.Edit, contentDescription = null, tint = palette.textPrimary,
+                                modifier = Modifier.size(20.dp))
+                        }
+                    }
+                    Spacer(Modifier.width(4.dp))
                 }
 
                 // Liquid shortcuts share the same header material and spring as the five-tab row.
@@ -331,76 +366,139 @@ fun TrainPilotGlobalTopHeaderAndNav(
             // 2. Fő navigációs sor: Kezdőlap | Programok | Edzés | Fejlődés | Egészség (5 optimális fül)
             // Liquid Glass: one shared glass pill slides between the tabs (spring, liquid stretch).
             val navRow: @Composable () -> Unit = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Min)
-                    .then(if (palette.isLiquidGlass && pillTrack == null) Modifier.glassHeaderControl(palette, trackShape, GlassMaterialRole.Navigation)
-                        .padding(2.dp) else Modifier)
-                    .testTag("top_nav_row")
-                    .selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(if (palette.isLiquidGlass) 2.dp else 6.dp)
-            ) {
-                val itemModifier = Modifier.weight(1f).fillMaxHeight()
-
-                TopNavPillItem(
-                    label = strings.navHome,
-                    icon = Icons.Default.Home,
-                    selected = tabSelected[0],
-                    onClick = { onSelectTab(MainTab.HOME) },
-                    modifier = itemModifier,
-                    testTag = "top_nav_home",
-                    pillTrack = pillTrack, pillIndex = 0
-                )
-                TopNavPillItem(
-                    label = strings.navPrograms,
-                    icon = Icons.AutoMirrored.Filled.FormatListBulleted,
-                    selected = tabSelected[1],
-                    onClick = { onSelectTab(MainTab.PROGRAMS) },
-                    modifier = itemModifier,
-                    testTag = "top_nav_programs",
-                    pillTrack = pillTrack, pillIndex = 1
-                )
-                TopNavPillItem(
-                    label = strings.navWorkout,
-                    icon = Icons.AutoMirrored.Filled.DirectionsRun,
-                    selected = tabSelected[2],
-                    onClick = { onSelectTab(MainTab.WORKOUT) },
-                    modifier = itemModifier,
-                    testTag = "top_nav_workout",
-                    pillTrack = pillTrack, pillIndex = 2
-                )
-                TopNavPillItem(
-                    label = strings.navProgress,
-                    icon = Icons.AutoMirrored.Filled.TrendingUp,
-                    selected = tabSelected[3],
-                    onClick = { onSelectTab(MainTab.PROGRESS) },
-                    modifier = itemModifier,
-                    testTag = "top_nav_progress",
-                    pillTrack = pillTrack, pillIndex = 3
-                )
-                TopNavPillItem(
-                    label = strings.navHealth,
-                    icon = if (tabSelected[4]) {
-                        Icons.Default.Favorite
-                    } else {
-                        Icons.Default.FavoriteBorder
-                    },
-                    selected = tabSelected[4],
-                    onClick = { onSelectTab(MainTab.HEALTH) },
-                    modifier = itemModifier,
-                    testTag = "top_nav_health",
-                    pillTrack = pillTrack, pillIndex = 4
-                )
+                MainNavRow(tabSelected, strings, pillTrack, trackShape, onSelectTab)
             }
-            }
-            if (pillTrack != null) {
+            if (navAtBottom) Unit
+            else if (pillTrack != null) {
                 Box(Modifier.fillMaxWidth().glassPillRow(pillTrack, 1).padding(2.dp)) {
                     navRow()
                 }
             } else navRow()
         }
     }
+    }
+}
+
+/** The five primary tabs. Shared by the top header and the optional bottom bar (same tags, same shared glass pill). */
+@Composable
+internal fun MainNavRow(
+    tabSelected: List<Boolean>,
+    strings: LocalizedStrings,
+    pillTrack: GlassPillTrack?,
+    trackShape: androidx.compose.ui.graphics.Shape,
+    onSelectTab: (MainTab) -> Unit
+) {
+    val palette = LocalTrainPilotPalette.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min)
+            .then(if (palette.isLiquidGlass && pillTrack == null) Modifier.glassHeaderControl(palette, trackShape, GlassMaterialRole.Navigation)
+                .padding(2.dp) else Modifier)
+            .testTag("top_nav_row")
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(if (palette.isLiquidGlass) 2.dp else 6.dp)
+    ) {
+        val itemModifier = Modifier.weight(1f).fillMaxHeight()
+
+        TopNavPillItem(
+            label = strings.navHome,
+            icon = Icons.Default.Home,
+            selected = tabSelected[0],
+            onClick = { onSelectTab(MainTab.HOME) },
+            modifier = itemModifier,
+            testTag = "top_nav_home",
+            pillTrack = pillTrack, pillIndex = 0
+        )
+        TopNavPillItem(
+            label = strings.navPrograms,
+            icon = Icons.AutoMirrored.Filled.FormatListBulleted,
+            selected = tabSelected[1],
+            onClick = { onSelectTab(MainTab.PROGRAMS) },
+            modifier = itemModifier,
+            testTag = "top_nav_programs",
+            pillTrack = pillTrack, pillIndex = 1
+        )
+        TopNavPillItem(
+            label = strings.navWorkout,
+            icon = Icons.AutoMirrored.Filled.DirectionsRun,
+            selected = tabSelected[2],
+            onClick = { onSelectTab(MainTab.WORKOUT) },
+            modifier = itemModifier,
+            testTag = "top_nav_workout",
+            pillTrack = pillTrack, pillIndex = 2
+        )
+        TopNavPillItem(
+            label = strings.navProgress,
+            icon = Icons.AutoMirrored.Filled.TrendingUp,
+            selected = tabSelected[3],
+            onClick = { onSelectTab(MainTab.PROGRESS) },
+            modifier = itemModifier,
+            testTag = "top_nav_progress",
+            pillTrack = pillTrack, pillIndex = 3
+        )
+        TopNavPillItem(
+            label = strings.navHealth,
+            icon = if (tabSelected[4]) {
+                Icons.Default.Favorite
+            } else {
+                Icons.Default.FavoriteBorder
+            },
+            selected = tabSelected[4],
+            onClick = { onSelectTab(MainTab.HEALTH) },
+            modifier = itemModifier,
+            testTag = "top_nav_health",
+            pillTrack = pillTrack, pillIndex = 4
+        )
+    }
+}
+
+/**
+ * Optional bottom placement of the five primary tabs (user setting [NavBarPosition]). Same tags, labels and
+ * shared glass pill as the header row, on its own track; the header then keeps brand, customise and shortcuts.
+ */
+@Composable
+fun TrainPilotBottomTabBar(
+    currentTab: MainTab,
+    currentSubScreen: SubScreen,
+    strings: LocalizedStrings,
+    onSelectTab: (MainTab) -> Unit
+) {
+    val palette = LocalTrainPilotPalette.current
+    val selection = remember(palette) { palette.selectionColors() }
+    val shortcutActive = currentSubScreen == SubScreen.SETTINGS_MAIN || currentTab == MainTab.COACH ||
+        currentSubScreen == SubScreen.COACH_DETAIL || currentTab == MainTab.LOG ||
+        currentTab == MainTab.CALENDAR || currentSubScreen == SubScreen.CALENDAR_PLANNER
+    val tabSelected = listOf(
+        currentTab == MainTab.HOME && currentSubScreen == SubScreen.NONE,
+        (currentTab == MainTab.PROGRAMS || currentSubScreen == SubScreen.PROGRAMS_LIST) && currentSubScreen != SubScreen.SETTINGS_MAIN,
+        isWorkoutTabSelected(currentTab, currentSubScreen),
+        currentTab == MainTab.PROGRESS && currentSubScreen == SubScreen.NONE,
+        currentTab == MainTab.HEALTH && currentSubScreen == SubScreen.NONE
+    ).map { it && (!palette.isLiquidGlass || !shortcutActive) }
+    val glassNav = palette.glassEffectsActive(LocalGlassOpticsEnabled.current)
+    val pillTrack = if (glassNav) remember { GlassPillTrack(commonCoordinates = true) } else null
+    val trackShape = RoundedCornerShape(50)
+    Box(Modifier.fillMaxWidth().glassPillHost(pillTrack).testTag("bottom_tab_bar")) {
+        if (pillTrack != null) {
+            GlassPillRowBackground(pillTrack, 0, trackShape, palette)
+            GlassSelectionPill(pillTrack, tabSelected.indexOf(true), trackShape, palette, selection.border)
+        }
+        Surface(
+            color = if (palette.isLiquidGlass) Color.Transparent else palette.customCardPaint ?: palette.background,
+            modifier = Modifier.fillMaxWidth()
+                .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotBorder(
+                    width = 0.5.dp, color = palette.cardBorder.copy(alpha = 0.5f)))
+        ) {
+            Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 4.dp)) {
+                if (pillTrack != null) {
+                    Box(Modifier.fillMaxWidth().glassPillRow(pillTrack, 0).padding(2.dp)) {
+                        MainNavRow(tabSelected, strings, pillTrack, trackShape, onSelectTab)
+                    }
+                } else MainNavRow(tabSelected, strings, null, trackShape, onSelectTab)
+            }
+        }
     }
 }
 

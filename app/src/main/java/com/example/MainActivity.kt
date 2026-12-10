@@ -351,8 +351,10 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         }
     }
 
+    val chrome = com.example.ui.components.rememberMainChrome(uiState.currentTab, uiState.sheetHostState().currentSubScreen)
     CompositionLocalProvider(
         LocalTrainPilotStrings provides strings,
+        com.example.ui.components.LocalPageLayoutRequest provides chrome.request,
         com.example.ui.components.LocalOpenWorkoutHealth provides { showLiveHealth = true },
         com.example.ui.components.LocalWorkoutHealthPreviews provides liveWorkoutHealth,
         com.example.ui.components.LocalRequestWorkoutHealthPermission provides { provider -> requestPlatformPermission(if (provider == com.repforge.app.HealthJournalStore.SAMSUNG) "samsung_permission" else "hc_permission") },
@@ -491,6 +493,15 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         }
 
         GlassAwareScaffold(uiState, palette,
+            bottomBar = {
+                if (chrome.navAtBottom)
+                    com.example.ui.components.TrainPilotBottomTabBar(
+                        currentTab = uiState.currentTab,
+                        currentSubScreen = uiState.sheetHostState().currentSubScreen,
+                        strings = strings,
+                        onSelectTab = { tab -> viewModel.selectTab(tab) }
+                    )
+            },
             topBar = {
                 Column {
                 TrainPilotGlobalTopHeaderAndNav(
@@ -503,7 +514,10 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     onNavigateToSubScreen = { sub, tab -> viewModel.navigateToSubScreen(sub, tab) },
                     onSelectLanguage = { lang -> viewModel.selectLanguage(lang) },
                     onOpenPalettePicker = { viewModel.togglePalettePickerSheet(true) },
-                    onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) }
+                    onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
+                    navAtBottom = chrome.navAtBottom,
+                    customizeEnabled = chrome.customizablePage != null,
+                    onCustomize = { chrome.customize(uiState.language) { viewModel.showBannerMessage(it) } }
                 )
                     // #347: decided by the screen under an open sheet (e.g. the exercise library during a
                     // swap), so the workout bar stays in place instead of disappearing and jumping back.
@@ -691,6 +705,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                         ExerciseDetailScreen(
                             state = uiState,
                             onToggleFavorite = viewModel::toggleExerciseFavorite,
+                            onOpenAlternative = { alt -> viewModel.openExerciseDetail(alt.id) },
                             customExerciseActions = { currentDetailExercise?.takeIf { it.isCustom }?.let { ex ->
                                 com.example.ui.components.StudioCustomExerciseActions(ex.id, uiState.language.name.lowercase(),
                                     beforeWrite = viewModel::awaitStudioProgramWrites,
