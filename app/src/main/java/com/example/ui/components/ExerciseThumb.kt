@@ -5,6 +5,7 @@ import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessibilityNew
@@ -28,33 +29,38 @@ import kotlinx.coroutines.withContext
 
 /** Kicsi, kis felbontásban dekódolt poszter (listák, alternatívák); a saját gyakorlatnak nincs képe, ikon jelenik meg. */
 private object ExerciseThumbCache {
-    private val cache = LruCache<String, ImageBitmap>(80)
+    private val cache = LruCache<String, ImageBitmap>(48)
     fun get(path: String): ImageBitmap? = synchronized(cache) { cache.get(path) }
     fun put(path: String, image: ImageBitmap) { synchronized(cache) { cache.put(path, image) } }
 }
 
 @Composable
-internal fun ExerciseThumb(exercise: ExerciseItem, size: Dp, modifier: Modifier = Modifier) {
+internal fun ExerciseThumb(exercise: ExerciseItem, size: Dp, modifier: Modifier = Modifier) =
+    ExercisePoster(exercise, modifier.size(size), size / 2, sampleSize = 4)
+
+/** Rácskártya: a szülő által megadott méretben (pl. négyzet), nagyobb felbontásban dekódolva; saját gyakorlatnak ikon. */
+@Composable
+internal fun ExercisePoster(exercise: ExerciseItem, modifier: Modifier, iconSize: Dp, sampleSize: Int = 2) {
     val palette = LocalTrainPilotPalette.current
     val assets = LocalContext.current.assets
     val poster = ExerciseMediaAssets.forExercise(exercise.id, exercise.isCustom)?.poster
-    val image by produceState(poster?.let(ExerciseThumbCache::get), poster) {
+    val image by produceState(poster?.let { ExerciseThumbCache.get("$it@$sampleSize") }, poster, sampleSize) {
         if (poster != null && value == null) {
             value = withContext(Dispatchers.IO) {
                 runCatching {
                     assets.open(poster).use { stream ->
-                        BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = 4 })
-                    }?.asImageBitmap()?.also { ExerciseThumbCache.put(poster, it) }
+                        BitmapFactory.decodeStream(stream, null, BitmapFactory.Options().apply { inSampleSize = sampleSize })
+                    }?.asImageBitmap()?.also { ExerciseThumbCache.put("$poster@$sampleSize", it) }
                 }.getOrNull()
             }
         }
     }
     Box(
-        modifier.size(size).clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+        modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
             .background(palette.textSecondary.copy(alpha = 0.12f)),
         contentAlignment = Alignment.Center
     ) {
-        image?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size)) }
-            ?: Icon(Icons.Default.AccessibilityNew, contentDescription = null, tint = palette.textSecondary, modifier = Modifier.size(size / 2))
+        image?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+            ?: Icon(Icons.Default.AccessibilityNew, contentDescription = null, tint = palette.textSecondary, modifier = Modifier.size(iconSize))
     }
 }

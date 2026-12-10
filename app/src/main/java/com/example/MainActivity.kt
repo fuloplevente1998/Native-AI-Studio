@@ -180,6 +180,7 @@ import com.example.ui.viewmodel.renameProgram
 import com.example.ui.viewmodel.requestCalendarClear
 import com.example.ui.viewmodel.requestWatchDeviceInfo
 import com.example.ui.viewmodel.returnToActiveWorkout
+import com.example.ui.viewmodel.consumeFinishWorkoutRequest
 import com.example.ui.viewmodel.resumeActiveWorkoutInPlace
 import com.example.ui.viewmodel.saveAndStartIntervals
 import com.example.ui.viewmodel.saveEditorProgram
@@ -507,8 +508,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     // #347: decided by the screen under an open sheet (e.g. the exercise library during a
                     // swap), so the workout bar stays in place instead of disappearing and jumping back.
                     if (com.example.ui.components.isActiveMeasurementScreen(uiState.sheetHostState().currentSubScreen)) {
-                        com.example.ui.components.StudioWorkoutHandoverBar(uiState, strings,
-                            onResume = { viewModel.resumeActiveWorkoutInPlace() }) {
+                        com.example.ui.components.StudioWorkoutHandoverBar(uiState, strings) {
                             viewModel.toggleWatchControlMode(context as? android.app.Activity)
                         }
                     }
@@ -749,6 +749,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onNextExercise = nextWithFeedback,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+                            onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
+                            onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
                             exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
                                 onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
@@ -770,6 +772,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onNextExercise = nextWithFeedback,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+                            onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
+                            onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
                             exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
                                 onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
@@ -805,6 +809,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onNextExercise = nextWithFeedback,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+                            onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
+                            onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
                             exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
                                 onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },

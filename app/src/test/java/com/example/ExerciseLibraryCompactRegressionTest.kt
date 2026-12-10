@@ -97,8 +97,9 @@ class ExerciseLibraryCompactRegressionTest {
         listOf(1, 33).forEach { palette ->
             compose.runOnIdle { paletteId = palette }
             compose.onNodeWithTag("exercise_category_CHEST").assertDoesNotExist()
-            compose.onNodeWithTag("exercise_library_secondary_incline-db-press", useUnmergedTree = true)
-                .assertTextEquals("Segédizmok: Tricepsz, Váll").assertIsDisplayed()
+            // Jóváhagyott lista-terv: a sorban nincs "Segédizmok" sor, csak név + 1 sor adat.
+            compose.onNodeWithTag("exercise_library_secondary_incline-db-press", useUnmergedTree = true).assertDoesNotExist()
+            compose.onNodeWithTag("exercise_library_meta_incline-db-press", useUnmergedTree = true).assertIsDisplayed()
             compose.onNodeWithTag("exercise_muscle_toggle").performClick()
             compose.onNodeWithTag("exercise_muscle_picker").assertIsDisplayed()
             compose.onNodeWithTag("exercise_muscle_CORE").assertIsDisplayed()
@@ -261,7 +262,8 @@ class ExerciseLibraryCompactRegressionTest {
             val action = node.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult]
             assertTrue(action.action!!.invoke(layouts))
             val layout = layouts.single()
-            assertFalse("Title clipped: $name", layout.hasVisualOverflow)
+            // Jóváhagyott terv: a név legfeljebb 2 (gombok alatt 3) sor, utána kipontozva; szó nem törik.
+            assertTrue("Title too tall: $name", layout.lineCount <= 3)
             for (line in 0 until layout.lineCount - 1) {
                 val end = layout.getLineEnd(line)
                 if (end in 1 until name.length) {

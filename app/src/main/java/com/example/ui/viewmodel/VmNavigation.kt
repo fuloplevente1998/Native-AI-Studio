@@ -196,3 +196,12 @@ fun TrainPilotViewModel.navigateBack(): Boolean {
     }
     return false
 }
+
+/** Az értesítés „Leállítás” gombja: csak megerősítő lapot kér, nem ment és nem töröl semmit. */
+fun TrainPilotViewModel.requestFinishWorkout() {
+    _uiState.update { if (it.isWorkoutSessionActive) it.copy(finishWorkoutRequest = true) else it }
+}
+
+fun TrainPilotViewModel.consumeFinishWorkoutRequest() {
+    _uiState.update { if (it.finishWorkoutRequest) it.copy(finishWorkoutRequest = false) else it }
+}

@@ -70,10 +70,23 @@ fun ActiveWorkoutBottomBar(
     onFinish: () -> Unit,
     onDiscard: () -> Unit,
     /** Non-null only while [workoutNeedsPhoneTakeBack]: shows the explicit take-back above the disabled row. */
-    onTakeBack: (() -> Unit)? = null
+    onTakeBack: (() -> Unit)? = null,
+    /** Non-null only while [workoutNeedsPhoneResume]: the explicit Continue above the row; it disappears once resumed. */
+    onResume: (() -> Unit)? = null,
+    /** Értesítés „Leállítás”: egyszer megnyitja a befejezés megerősítő lapot. */
+    openFinishRequest: Boolean = false,
+    onFinishRequestConsumed: () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
     var showFinish by rememberSaveable { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(openFinishRequest) {
+        if (openFinishRequest) { showFinish = true; onFinishRequestConsumed() }
+    }
+    if (onResume != null) com.repforge.app.ui.theme.TrainPilotButton(
+        onClick = onResume, shape = RoundedCornerShape(50),
+        colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_resume_btn")
+    ) { Text(bb(language, "Folytatás ▶", "Continue ▶", "Weiter ▶", "Continuă ▶"), fontWeight = FontWeight.Bold, maxLines = 1) }
     if (onTakeBack != null) com.repforge.app.ui.theme.TrainPilotButton(
         onClick = onTakeBack, shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),

@@ -542,6 +542,14 @@ class IntervalTimerService : Service() {
             }
             return START_NOT_STICKY
         }
+        if (WorkoutNotificationActions.PAUSE_WORKOUT == intent.action) {
+            // Csak szünet: ugyanaz a stopper-checkpoint, mint a régi „Leállítás”-nál, de az értesítés marad.
+            if (key == intent.getStringExtra("key") && armedWorkoutId.isNotEmpty() && PhoneOwnership193.phoneAllowed(this, armedWorkoutId)) {
+                runCatching { PhoneWorkoutExecution.store(this).checkpointStopwatch(stopwatchOwnerId, stopwatchOwnerGeneration, SystemClock.elapsedRealtime(), pause = true) }
+                notifyStatus()
+            }
+            return START_NOT_STICKY
+        }
         if (ARM == intent.action) {
             val requested = intent.getStringExtra("workoutId")
             if (!PhoneOwnership193.phoneAllowed(this, requested.orEmpty())) return START_NOT_STICKY
@@ -971,7 +979,9 @@ class IntervalTimerService : Service() {
             val detail = if (workoutClock != null) workoutClock.detail else text(
                 "Automata edzés · Sorozat rögzítésére vár", "Automatic workout · Waiting for set recording",
                 "Automatiktraining · Satz erfassen", "Antrenament automat · Înregistrează seria")
-            return builder.setContentText(detail).addAction(0, text("Leállítás", "Stop", "Stoppen", "Oprește"), stop).build()
+            WorkoutNotificationActions.addTo(builder.setContentText(detail), this, key,
+                notificationWorkout()?.optBoolean("workoutPaused") == true, ::text)
+            return builder.build()
         }
         val isRest = phase.phase == "rest"
         val label = if (isRest) text("Pihenő", "Rest", "Pause", "Odihnă") else text("Munka", "Work", "Belastung", "Efort")

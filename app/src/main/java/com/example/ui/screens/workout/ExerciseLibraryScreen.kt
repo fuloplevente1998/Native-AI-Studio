@@ -67,6 +67,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -195,6 +197,12 @@ fun ExerciseLibraryScreen(
     val selectedEquipment = equipment?.takeIf { it in availableEquipment }
     var mineOnly by rememberSaveable(timedOnly) { mutableStateOf(false) }
     var myEquipmentSheet by rememberSaveable { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val viewStore = remember(context) { context.exerciseLibraryViewStore() }
+    val viewMode by remember(viewStore) { libraryViewModeFlow(viewStore) }
+        .collectAsState(initial = ExerciseLibraryViewMode.LIST)
+    val viewScope = androidx.compose.runtime.rememberCoroutineScope()
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     var applyMineAfterSave by remember { mutableStateOf(false) }
     val mineActive = mineOnly && state.userGearConfigured
     if (myEquipmentSheet && onSaveMyEquipment != null) {
@@ -360,16 +368,10 @@ fun ExerciseLibraryScreen(
                                             onEdit = { myEquipmentSheet = true })
                                     }) { mineOnly = false; equipment = it }
                             }
+                            ExerciseViewModeToggle(viewMode, state.language) { mode ->
+                                viewScope.launch { saveLibraryViewMode(viewStore, mode) }
+                            }
                         }
-
-                        val resultCount = if (filtered.size == pool.size) "${pool.size}" else "${filtered.size} / ${pool.size}"
-                        Text(
-                            text = trW(state.language, "$resultCount gyakorlat", "$resultCount exercises",
-                                "$resultCount Übungen", "$resultCount exerciții"),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = palette.textSecondary
-                        )
                     }
                 }
             },
@@ -439,189 +441,29 @@ fun ExerciseLibraryScreen(
                         color = palette.textSecondary, modifier = Modifier.padding(12.dp))
                 }
             }
-            itemsIndexed(filtered, key = { _, ex -> ex.id }, contentType = { _, _ -> "exercise" }) { index, ex ->
+            val rowActions = ExerciseRowActions(
+                onOpen = onSelectExercise, onToggleFavorite = onToggleFavorite, onStart = requestStart,
+                onAddToQueue = onAddExerciseToQueue, onRemoveFromQueue = onRemoveExerciseFromQueue,
+                onDelete = if (onDeleteCustomExercise != null) { ex -> pendingDelete = ex } else null)
+            val gridColumns = if (viewMode == ExerciseLibraryViewMode.GRID) ExerciseLibraryViewMode.gridColumns(fontScale) else 0
+            if (gridColumns > 0) {
+                val chunks = filtered.chunked(gridColumns)
+                items(chunks, key = { chunk -> "grid_${chunk.first().id}" }, contentType = { "exercise_grid" }) { chunk ->
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        chunk.forEach { ex ->
+                            ExerciseGridCard(ex, state, ex.id in queueIds, ex.id in state.favoriteExerciseIds, rowActions,
+                                Modifier.weight(1f))
+                        }
+                        repeat(gridColumns - chunk.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
+            } else itemsIndexed(filtered, key = { _, ex -> ex.id }, contentType = { _, _ -> "exercise" }) { index, ex ->
                 Column(Modifier.fillMaxWidth()) {
-                if (index > 0) {
-                    TrainPilotListDivider()
+                    if (index > 0) TrainPilotListDivider()
+                    ExerciseListRow(ex, state, ex.id in queueIds, ex.id in state.favoriteExerciseIds, rowActions)
                 }
-                val inQueue = ex.id in queueIds
-                val favorite = ex.id in state.favoriteExerciseIds
-                val name = ex.localizedName(state.language)
-                val metadata = remember(ex, state.language) {
-                    val category = ex.category.takeUnless { it == ExerciseCategory.CORE }?.localized(state.language).orEmpty()
-                    val primary = ex.catalogMuscleKeys.firstOrNull()?.takeUnless { ex.category == ExerciseCategory.CORE }
-                        ?.let { ExerciseMuscleRegion.catalogLabel(it, state.language) } ?: ex.localizedPrimaryMuscles(state.language)
-                    listOf(category, primary, ex.localizedEquipment(state.language))
-                        .map(String::trim).filter(String::isNotBlank).distinctBy { it.lowercase(java.util.Locale.ROOT) }
-                        .joinToString(" • ")
-                }
-                val secondary = remember(ex, state.language) {
-                    if (ex.catalogMuscleKeys.isEmpty()) {
-                        ex.localizedSecondaryMuscles(state.language).takeUnless {
-                            ex.secondaryMusclesHu in setOf("Törzs", "Stabilizáló izmok")
-                        }.orEmpty()
-                    } else {
-                        val muscles = ex.catalogMuscleKeys.map { ExerciseMuscleRegion.catalogLabel(it, state.language) }
-                        muscles.distinct().drop(1).joinToString(", ")
-                    }
-                }
-                val openVideo = LocalOpenExerciseVideo.current
-                var rowMenuOpen by remember(ex.id) { mutableStateOf(false) }
-                val nameStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold)
-                val measurer = rememberTextMeasurer()
-                val density = LocalDensity.current
-                val longestWord = remember(name, nameStyle, density) {
-                    name.split(Regex("\\s+")).maxOfOrNull { measurer.measure(it, style = nameStyle).size.width } ?: 0
-                }
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = if (inQueue) palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .10f)) else Color.Transparent,
-                    modifier = Modifier.fillMaxWidth()
-                        .then(if (inQueue) Modifier.trainPilotBorder(1.5.dp, palette.primary, RoundedCornerShape(14.dp)) else Modifier)
-                        .trainPilotCombinedClickable(
-                            shape = RoundedCornerShape(14.dp),
-                            stretchOnDrag = true,
-                            onLongClickLabel = trW(state.language, "Műveletek: $name", "Actions: $name", "Aktionen: $name", "Acțiuni: $name"),
-                            onLongClick = { rowMenuOpen = true },
-                            onClick = { onSelectExercise(ex.id) }
-                        )
-                        .testTag("exercise_library_row_${ex.id}")
-                ) {
-                    BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        // A kép csak akkor jelenik meg, ha nem rontja el a kompakt sort: nagy betűméretnél, vagy ha a kép miatt
-                        // a rövid cím és a gombok már nem férnének egy sorba, a kép elmarad (a hosszú, úgyis több soros címeknél marad).
-                        val inlineBare = with(density) { (maxWidth - 48.dp - 144.dp - 8.dp).toPx() >= longestWord }
-                        val inlineWithThumb = with(density) { (maxWidth - 48.dp - 56.dp - 144.dp - 8.dp).toPx() >= longestWord }
-                        val showThumb = density.fontScale < 1.3f && (inlineWithThumb || !inlineBare)
-                        val inline = if (showThumb) inlineWithThumb else inlineBare
-                        val favoriteControl: @Composable () -> Unit = {
-                            IconToggleButton(checked = favorite, onCheckedChange = { onToggleFavorite(ex.id) },
-                                enabled = !state.libraryMutationBusy,
-                                modifier = Modifier.size(48.dp).testTag("exercise_library_favorite_${ex.id}")) {
-                                Icon(if (favorite) Icons.Default.Star else Icons.Default.StarBorder,
-                                    contentDescription = if (favorite) trW(state.language, "Eltávolítás a kedvencekből", "Remove from favorites", "Aus Favoriten entfernen", "Elimină din favorite")
-                                    else trW(state.language, "Hozzáadás a kedvencekhez", "Add to favorites", "Zu Favoriten hinzufügen", "Adaugă la favorite"),
-                                    tint = if (favorite) palette.primary else palette.textSecondary, modifier = Modifier.size(20.dp))
-                            }
-                        }
-                        val textContent: @Composable () -> Unit = {
-                            Column(Modifier.padding(vertical = 6.dp)) {
-                                Text(name, style = nameStyle, color = palette.textPrimary,
-                                    modifier = Modifier.fillMaxWidth().testTag("exercise_library_name_${ex.id}"))
-                                Text(metadata,
-                                    style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
-                                    color = palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.fillMaxWidth().testTag("exercise_library_meta_${ex.id}"))
-                                if (secondary.isNotBlank()) {
-                                    Text(trW(state.language, "Segédizmok: $secondary", "Secondary: $secondary",
-                                        "Sekundär: $secondary", "Secundari: $secondary"),
-                                        style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
-                                        color = palette.textSecondary,
-                                        modifier = Modifier.fillMaxWidth().testTag("exercise_library_secondary_${ex.id}"))
-                                }
-                            }
-                        }
-                        // Approved option B: one primary "Start" action + a more button; video and
-                        // add/remove live in the menu (also on long press). Row tap = details.
-                        val actions: @Composable () -> Unit = {
-                            Row(Modifier.padding(end = 2.dp).testTag("exercise_library_actions_${ex.id}"),
-                                verticalAlignment = Alignment.CenterVertically) {
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
-                                        .trainPilotClickable(RoundedCornerShape(10.dp), stretchOnDrag = true) { requestStart(ex) }
-                                        .semantics { contentDescription = "$startLabel: $name" }
-                                        .testTag("exercise_library_start_now_${ex.id}")
-                                ) {
-                                    Row(
-                                        Modifier.clip(RoundedCornerShape(10.dp))
-                                            .background(palette.glassControlFill(palette.primary, GlassMaterialRole.Selection))
-                                            .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, RoundedCornerShape(10.dp), GlassMaterialRole.Selection) else Modifier)
-                                            .padding(horizontal = 10.dp, vertical = 7.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Icon(if (state.exerciseSwapMode) Icons.Default.SwapHoriz else Icons.Default.PlayArrow, contentDescription = null, tint = if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary, modifier = Modifier.size(16.dp))
-                                        Spacer(Modifier.width(2.dp))
-                                        Text(startLabel, style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold, color = if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary, maxLines = 1)
-                                    }
-                                }
-                                Box {
-                                    Box(
-                                        contentAlignment = Alignment.Center,
-                                        modifier = Modifier.size(48.dp)
-                                            .trainPilotClickable(RoundedCornerShape(10.dp), stretchOnDrag = true) { rowMenuOpen = true }
-                                            .semantics { contentDescription = trW(state.language, "További műveletek: $name", "More actions: $name", "Weitere Aktionen: $name", "Mai multe acțiuni: $name") }
-                                            .testTag("exercise_library_more_${ex.id}")
-                                    ) {
-                                        Icon(Icons.Default.MoreVert, contentDescription = null, tint = palette.textSecondary)
-                                    }
-                                    DropdownMenu(
-                                        expanded = rowMenuOpen,
-                                        onDismissRequest = { rowMenuOpen = false },
-                                        containerColor = palette.surfaceCard,
-                                        shape = RoundedCornerShape(14.dp),
-                                        border = com.repforge.app.ui.theme.trainPilotFrameStroke(androidx.compose.foundation.BorderStroke(1.dp, palette.cardBorder))
-                                    ) {
-                                        val videoLabel = "${strings.videoLabel}: $name"
-                                        TrainPilotMenuItem(
-                                            text = { Text(strings.videoLabel, color = palette.textPrimary) },
-                                            leadingIcon = { Icon(Icons.Default.OndemandVideo, contentDescription = null, tint = Color(0xFFE53935)) },
-                                            onClick = { rowMenuOpen = false; openVideo(name, ex.id) },
-                                            modifier = Modifier.semantics { contentDescription = videoLabel }
-                                                .testTag("exercise_video_btn_${name.hashCode()}")
-                                        )
-                                        val queueLabel = if (inQueue) trW(state.language, "Visszavonás az összeállításból", "Remove from workout selection", "Aus Trainingsauswahl entfernen", "Elimină din selecția antrenamentului")
-                                            else trW(state.language, "Hozzáadás az edzéshez", "Add to workout", "Zum Training hinzufügen", "Adaugă la antrenament")
-                                        if (!state.exerciseSwapMode) TrainPilotMenuItem(
-                                            text = { Text(queueLabel, color = palette.textPrimary) },
-                                            leadingIcon = { Icon(if (inQueue) Icons.Default.Check else Icons.Default.Add, contentDescription = null,
-                                                tint = if (inQueue) Color(0xFFE53935) else palette.primary) },
-                                            enabled = !state.libraryMutationBusy,
-                                            onClick = {
-                                                rowMenuOpen = false
-                                                if (inQueue) onRemoveExerciseFromQueue(ex.id) else onAddExerciseToQueue(ex)
-                                            },
-                                            modifier = Modifier.semantics { contentDescription = queueLabel }
-                                                .testTag("exercise_library_add_to_queue_${ex.id}")
-                                        )
-                                        if (ex.isCustom && onDeleteCustomExercise != null) TrainPilotMenuItem(
-                                            text = { Text(strings.deleteAction, color = palette.danger) },
-                                            leadingIcon = { Icon(Icons.Default.DeleteOutline, null, tint = palette.danger) },
-                                            enabled = !state.libraryMutationBusy,
-                                            onClick = { rowMenuOpen = false; pendingDelete = ex },
-                                            modifier = Modifier.testTag("exercise_library_delete_${ex.id}")
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                        if (inline) {
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                favoriteControl()
-                                if (showThumb) {
-                                    ExerciseThumb(ex, 48.dp, Modifier.testTag("exercise_library_thumb_${ex.id}"))
-                                    Spacer(Modifier.width(8.dp))
-                                }
-                                Box(Modifier.weight(1f).padding(end = 4.dp)) { textContent() }
-                                actions()
-                            }
-                        } else {
-                            Column(Modifier.fillMaxWidth()) {
-                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                    favoriteControl()
-                                    if (showThumb) {
-                                        ExerciseThumb(ex, 48.dp, Modifier.testTag("exercise_library_thumb_${ex.id}"))
-                                        Spacer(Modifier.width(8.dp))
-                                    }
-                                    Box(Modifier.weight(1f).padding(end = 8.dp)) { textContent() }
-                                }
-                                Box(Modifier.fillMaxWidth().padding(bottom = 4.dp), contentAlignment = Alignment.CenterEnd) { actions() }
-                            }
-                        }
-                    }
-                }
-            } }
+            }
         }
 
         }

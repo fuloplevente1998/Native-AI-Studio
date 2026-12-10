@@ -71,6 +71,7 @@ import com.example.ui.viewmodel.TrainPilotViewModel
 import com.example.ui.viewmodel.syncNativeSettings
 import com.example.ui.viewmodel.navigateToSubScreen
 import com.example.ui.viewmodel.selectTab
+import com.example.ui.viewmodel.requestFinishWorkout
 
 class MainActivity : ComponentActivity() {
     private lateinit var startupScreen: StartupScreen
@@ -86,10 +87,12 @@ class MainActivity : ComponentActivity() {
     private var migrationFailure by mutableStateOf(false)
     private var migrationJob: Job? = null
     private var widgetOpenPending by mutableStateOf(false)
+    private var finishRequestPending by mutableStateOf(false)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.action == WorkoutHomeWidget.OPEN_WORKOUT) widgetOpenPending = true
+        if (WorkoutNotificationActions.isFinishRequest(intent)) finishRequestPending = true
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -107,6 +110,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         widgetOpenPending = savedInstanceState?.getBoolean(WorkoutHomeWidget.OPEN_WORKOUT)
             ?: (intent.action == WorkoutHomeWidget.OPEN_WORKOUT)
+        finishRequestPending = savedInstanceState == null && WorkoutNotificationActions.isFinishRequest(intent)
         WorkoutWidgetUpdates.refresh(applicationContext)
         // Establish transparent edge-to-edge bars before the selected palette is loaded.
         enableEdgeToEdge(
@@ -234,6 +238,15 @@ class MainActivity : ComponentActivity() {
                                     if (!widgetOpenPending) return@LaunchedEffect
                                     openWorkoutFromWidget()
                                     widgetOpenPending = false
+                                }
+                                LaunchedEffect(finishRequestPending) {
+                                    if (!finishRequestPending) return@LaunchedEffect
+                                    // Szüneteltetés nélkül az edzésnézetre, majd a megerősítő lapot kéri; hidegindításnál
+                                    // megvárja a futó edzés visszaállítását.
+                                    withTimeoutOrNull(5_000L) { viewModel.uiState.first { it.isWorkoutSessionActive } }
+                                    openWorkoutFromWidget()
+                                    viewModel.requestFinishWorkout()
+                                    finishRequestPending = false
                                 }
                                 TrainPilotAppRoot(viewModel = viewModel)
                             }

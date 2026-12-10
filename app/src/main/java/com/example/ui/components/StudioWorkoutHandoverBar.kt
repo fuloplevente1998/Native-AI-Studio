@@ -18,6 +18,9 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import com.example.ui.theme.glassControlFill
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -56,10 +59,27 @@ internal fun workoutNeedsPhoneResume(state: TrainPilotUiState, paused: Boolean):
         // The outdoor GPS screen keeps its own pause/continue control.
         state.currentSubScreen != SubScreen.ACTIVE_OUTDOOR_GPS
 
-/** Compact presentation only. The native ownership, ACK and command guards remain unchanged. */
+/** The durable snapshot of this workout says it is paused (same match rules as the handover bar). */
 @Composable
-internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: LocalizedStrings, onResume: () -> Unit = {},
-    onToggle: () -> Unit) {
+internal fun workoutSnapshotPaused(state: TrainPilotUiState): Boolean {
+    val frame by ActiveWorkoutStore.snapshotFlow.collectAsState()
+    val snapshot = frame?.takeIf {
+        it.optBoolean("active") &&
+            (state.activeWorkoutId.isBlank() || it.optString("workoutId") == state.activeWorkoutId) &&
+            (state.activeWorkoutGeneration <= 0L || it.optLong("generation") == state.activeWorkoutGeneration)
+    }
+    return snapshot?.optBoolean("workoutPaused") == true
+}
+
+/** The explicit Continue of the bottom dock: non-null only while [workoutNeedsPhoneResume]. */
+@Composable
+internal fun workoutResumeAction(state: TrainPilotUiState, onResume: () -> Unit): (() -> Unit)? =
+    onResume.takeIf { workoutNeedsPhoneResume(state, workoutSnapshotPaused(state)) }
+
+/** Compact presentation only. The native ownership, ACK and command guards remain unchanged. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: LocalizedStrings, onToggle: () -> Unit) {
     val palette = LocalTrainPilotPalette.current
     val banner = state.statusBannerMessage?.takeIf { it.isNotBlank() }
     if (!state.isWorkoutSessionActive && banner == null) return
@@ -134,7 +154,6 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val elapsedSeconds = currentSnapshot?.let { StudioWorkoutSessionPresentation.elapsedSeconds(it, now) }
         ?: state.workoutStartedEpochMs.takeIf { it > 0L }?.let { ((now.toEpochMilli() - it) / 1000L).coerceAtLeast(0L) }
     val elapsedText = elapsedSeconds?.let(StudioWorkoutSessionPresentation::durationLabel) ?: "00:00"
-    val pauseLabel = word("Szünet", "Paused", "Pause", "Pauză")
     val enabled = state.isWorkoutSessionActive && !state.watchControlPending && !state.isSavingWorkout &&
         (!state.phoneControlsWorkout || state.showConnectedWatch)
     val ownerLabel = if (state.phoneControlsWorkout) word("Telefon", "Phone", "Telefon", "Telefon")
@@ -154,7 +173,9 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
             if (state.isWorkoutSessionActive) {
                 val statusContent: @Composable () -> Unit = {
                     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        // The owner is shown inside the handover tile; without watch controls it keeps its own label.
+                        if (!state.showWatchWorkoutControls) Row(verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(word("Vezérlés:", "Control:", "Steuerung:", "Control:"),
                                 style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
                             Icon(if (state.phoneControlsWorkout) Icons.Default.PhoneAndroid else Icons.Default.Watch,
@@ -168,18 +189,12 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                         if (!state.showConnectedWatch && !state.phoneControlsWorkout && !state.watchControlPending)
                             Text(word("Óravezérlés nem elérhető", "Watch control unavailable", "Uhrsteuerung nicht verfügbar", "Control ceas indisponibil"),
                                 color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
-                        if (workoutNeedsPhoneResume(state, paused)) com.repforge.app.ui.theme.TrainPilotButton(
-                            onClick = onResume, shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("workout_resume_action")
-                        ) { Text(word("Folytatás ▶", "Continue ▶", "Weiter ▶", "Continuă ▶"), fontWeight = FontWeight.Bold, maxLines = 1) }
-                        else if (paused) Text(pauseLabel, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
                     }
                 }
                 val fontScale = LocalDensity.current.fontScale
                 // The two visible frames share a single geometry. The button's outer touch
                 // target is larger than its paint; the timer can grow with accessibility text.
-                val timeStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                val timeStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
                 val measurer = androidx.compose.ui.text.rememberTextMeasurer()
                 val density = LocalDensity.current
                 val timeSize = measurer.measure(elapsedText, style = timeStyle, maxLines = 1).size
@@ -196,7 +211,10 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                         }
                 }
                 val transferFrame: @Composable () -> Unit = {
-                        if (state.showWatchWorkoutControls) {
+                        if (state.showWatchWorkoutControls) Box {
+                            // The owner's description lives on its own node: inside the clickable it would merge into the
+                            // action label and the action would announce two descriptions.
+                            Box(Modifier.size(1.dp).semantics { contentDescription = ownerLabel }.testTag("workout_control_owner"))
                             Box(Modifier.width(frameWidth).heightIn(min = maxOf(48.dp, frameHeight))
                                 .trainPilotClickable(shape, enabled = enabled, onClick = onToggle)
                                 .semantics { contentDescription = actionLabel }
@@ -206,42 +224,41 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                                     modifier = Modifier.size(frameWidth, frameHeight)
                                         .trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance)
                                         .testTag("workout_handover_frame")) {
-                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                                        val tint = if (enabled) foreground else palette.textSecondary.copy(alpha = 0.6f)
-                                        Icon(Icons.Default.SwapHoriz, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
-                                        Spacer(Modifier.width(4.dp))
-                                        Icon(if (state.phoneControlsWorkout) Icons.Default.Watch else Icons.Default.PhoneAndroid,
-                                            contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+                                    Row(Modifier.padding(3.dp), verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        val dim = palette.textSecondary.copy(alpha = if (enabled) 0.65f else 0.4f)
+                                        listOf(true to Icons.Default.PhoneAndroid, false to Icons.Default.Watch).forEach { (isPhone, icon) ->
+                                            val active = state.phoneControlsWorkout == isPhone
+                                            Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(50))
+                                                .then(if (active) Modifier.background(palette.glassControlFill(palette.primary, GlassMaterialRole.Selection)) else Modifier),
+                                                contentAlignment = Alignment.Center) {
+                                                Icon(icon, contentDescription = null,
+                                                    tint = if (active) (if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary) else dim,
+                                                    modifier = Modifier.size(18.dp))
+                                            }
+                                        }
                                     }
                                 }
                             }
                         }
                 }
-                val controls: @Composable () -> Unit = {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        elapsedFrame()
-                        transferFrame()
-                    }
-                }
-                BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    val availableWidth = maxWidth
-                    val controlsWidth = if (state.showWatchWorkoutControls) frameWidth * 2 + 6.dp else frameWidth
-                    if (availableWidth - controlsWidth < 120.dp || fontScale > 1.3f) {
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            statusContent()
-                            if (availableWidth < controlsWidth) {
-                                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End,
-                                    verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    elapsedFrame()
-                                    transferFrame()
-                                }
-                            } else Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { controls() }
+                // Approved layout: [phone | watch] tile, elapsed time and the explicit Continue on one row,
+                // the measurement status in one long line below. Narrow or large-text screens wrap the row.
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val framesWidth = if (state.showWatchWorkoutControls) frameWidth * 2 + 6.dp else frameWidth
+                        if (fontScale > 1.3f || maxWidth < framesWidth + 6.dp) {
+                            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                transferFrame(); elapsedFrame()
+                            }
+                        } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            transferFrame(); elapsedFrame()
                         }
-                    } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Box(Modifier.weight(1f)) { statusContent() }
-                        controls()
                     }
+                    statusContent()
                 }
             }
             // FIXES_handover_resume A: the only place the banner shows on a workout screen; errors stay red,
