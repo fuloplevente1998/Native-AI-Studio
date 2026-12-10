@@ -7,7 +7,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 - Mind a 140 AI-videó kész (88 új/javított az 1.6.8 óta). [Play szöveg](docs/play-release-notes/1.7.md), [hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md).
 - Wear 1.7: páros kiadás, új órafunkció nincs. Package és signer változatlan.
-- Play Console utolsó ismert feltöltés: 1.6.7 (`284200`). Az 1.6.8 Play-feltöltése nem igazolt.
+- Play Console jelenlegi verzió: 1.6.7 (`284200`, a felhasználó megerősítette). Az 1.7 Play-jegyzet az 1.6.7 óta minden újítást tartalmaz (74 videó, alternatívák, Felszerelésem, Folytatás a kártyán).
 
 ## Alternatívák + „Az eszközeim” (#529, mainen)
 
