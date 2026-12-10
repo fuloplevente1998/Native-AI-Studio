@@ -123,7 +123,7 @@ internal fun rememberPageLayout(
     mergedBlocks: Map<String, String> = emptyMap()
 ): PageLayoutState {
     val context = LocalContext.current.applicationContext
-    return remember(context, page, defaults, newBlockPlacements, mergedBlocks) {
+    val state = remember(context, page, defaults, newBlockPlacements, mergedBlocks) {
         val prefs = context.getSharedPreferences("trainpilot-page-layout", Context.MODE_PRIVATE)
         val previous = mergeSavedPageBlocks(prefs.getString(page, null).orEmpty().split(','), mergedBlocks)
         val children = runCatching { JSONObject(prefs.getString("${page}_children", "{}") ?: "{}") }
@@ -139,7 +139,40 @@ internal fun rememberPageLayout(
         }
         PageLayoutState(page, defaults, initial, savedChildren)
     }
+    // The header's customise button asks the open page to start editing (requests older than this page are ignored).
+    val request = LocalPageLayoutRequest.current
+    if (request != null) {
+        var handled by remember { androidx.compose.runtime.mutableIntStateOf(request.tick) }
+        LaunchedEffect(request.tick) {
+            if (request.tick != handled) {
+                handled = request.tick
+                if (request.page == page) state.open()
+            }
+        }
+    }
+    return state
 }
+
+/** Header ✎ → the visible page. When provided, pages hide their own footer link (the button moved to the header). */
+internal class PageLayoutRequest {
+    var page by mutableStateOf<String?>(null)
+        private set
+    var tick by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+    fun request(page: String) { this.page = page; tick++ }
+}
+
+internal val LocalPageLayoutRequest = androidx.compose.runtime.staticCompositionLocalOf<PageLayoutRequest?> { null }
+
+/** Pages that own a [rememberPageLayout]; null = nothing to customise here. */
+internal fun customizablePage(tab: com.example.model.MainTab, subScreen: com.example.model.SubScreen): String? =
+    if (subScreen != com.example.model.SubScreen.NONE) null else when (tab) {
+        com.example.model.MainTab.HOME -> "home"
+        com.example.model.MainTab.WORKOUT -> "workout"
+        com.example.model.MainTab.PROGRESS -> "progress"
+        com.example.model.MainTab.HEALTH -> "health"
+        else -> null
+    }
 
 private fun AppLanguage.pageLayoutText(hu: String, en: String, de: String, ro: String): String = when (this) {
     AppLanguage.HU -> hu
@@ -468,7 +501,7 @@ internal fun pageFooterArrangement(gap: Dp, footerVisible: Boolean): Arrangement
 
 @Composable
 internal fun PageLayoutFooter(layout: PageLayoutState, language: AppLanguage) {
-    if (layout.draft != null) return
+    if (layout.draft != null || LocalPageLayoutRequest.current != null) return
     val palette = LocalTrainPilotPalette.current
     TrainPilotTextButton(onClick = layout::open,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("page_customize_${layout.page}")) {

@@ -47,6 +47,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -60,6 +61,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.localization.LocalTrainPilotStrings
 import com.example.localization.TrainPilotStrings
+import com.example.model.AppLanguage
 import com.example.model.HomeDemoMode
 import com.example.model.MainTab
 import com.example.model.SubScreen
@@ -351,8 +353,13 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         }
     }
 
+    val navPosition by com.example.ui.components.rememberNavBarPosition()
+    val pageLayoutRequest = remember { com.example.ui.components.PageLayoutRequest() }
+    val customizablePage = com.example.ui.components.customizablePage(
+        uiState.currentTab, uiState.sheetHostState().currentSubScreen)
     CompositionLocalProvider(
         LocalTrainPilotStrings provides strings,
+        com.example.ui.components.LocalPageLayoutRequest provides pageLayoutRequest,
         com.example.ui.components.LocalOpenWorkoutHealth provides { showLiveHealth = true },
         com.example.ui.components.LocalWorkoutHealthPreviews provides liveWorkoutHealth,
         com.example.ui.components.LocalRequestWorkoutHealthPermission provides { provider -> requestPlatformPermission(if (provider == com.repforge.app.HealthJournalStore.SAMSUNG) "samsung_permission" else "hc_permission") },
@@ -491,6 +498,15 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
         }
 
         GlassAwareScaffold(uiState, palette,
+            bottomBar = {
+                if (navPosition == com.example.ui.components.NavBarPosition.BOTTOM)
+                    com.example.ui.components.TrainPilotBottomTabBar(
+                        currentTab = uiState.currentTab,
+                        currentSubScreen = uiState.sheetHostState().currentSubScreen,
+                        strings = strings,
+                        onSelectTab = { tab -> viewModel.selectTab(tab) }
+                    )
+            },
             topBar = {
                 Column {
                 TrainPilotGlobalTopHeaderAndNav(
@@ -503,7 +519,19 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     onNavigateToSubScreen = { sub, tab -> viewModel.navigateToSubScreen(sub, tab) },
                     onSelectLanguage = { lang -> viewModel.selectLanguage(lang) },
                     onOpenPalettePicker = { viewModel.togglePalettePickerSheet(true) },
-                    onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) }
+                    onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
+                    navAtBottom = navPosition == com.example.ui.components.NavBarPosition.BOTTOM,
+                    customizeEnabled = customizablePage != null,
+                    onCustomize = {
+                        val page = customizablePage
+                        if (page != null) pageLayoutRequest.request(page)
+                        else viewModel.showBannerMessage(when (uiState.language) {
+                            AppLanguage.HU -> "Ezen az oldalon nincs testreszabás."
+                            AppLanguage.EN -> "This page has no customisation."
+                            AppLanguage.DE -> "Diese Seite lässt sich nicht anpassen."
+                            AppLanguage.RO -> "Această pagină nu se poate personaliza."
+                        })
+                    }
                 )
                     // #347: decided by the screen under an open sheet (e.g. the exercise library during a
                     // swap), so the workout bar stays in place instead of disappearing and jumping back.

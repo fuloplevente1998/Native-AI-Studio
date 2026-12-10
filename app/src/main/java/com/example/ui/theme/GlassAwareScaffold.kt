@@ -32,6 +32,8 @@ internal fun GlassAwareScaffold(
     uiState: TrainPilotUiState,
     palette: TrainPilotPalette,
     topBar: @Composable () -> Unit,
+    /** Optional bottom tab bar (user setting); empty by default, so the top-only layout is unchanged. */
+    bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues, Modifier, Dp) -> Unit
 ) {
     // Only routes with an explicit in-scroll safe-area spacer can extend under glass navigation.
@@ -64,7 +66,8 @@ internal fun GlassAwareScaffold(
                     LocalGlassChromeUnderlap provides glassUnderlap) {
                     topBar()
                 }
-            }
+            },
+            bottomBar = bottomBar
         ) { innerPadding ->
             val direction = LocalLayoutDirection.current
             val bodyPadding = if (glassUnderlap) PaddingValues(
