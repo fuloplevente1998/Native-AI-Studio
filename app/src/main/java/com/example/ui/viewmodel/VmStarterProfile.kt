@@ -8,69 +8,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
 
-internal fun TrainPilotViewModel.parseEquipmentSelectionToGearKeys(equipmentHu: String): Pair<Set<String>, Boolean> {
-    val tokens = equipmentHu.split(',').map { it.trim().lowercase() }.filter { it.isNotBlank() }
-    val gear = linkedSetOf<String>()
-    var includeBodyweight = tokens.isEmpty()
-    tokens.forEach { t ->
-        if (t.contains("saját testsúly") || t == "bodyweight") {
-            includeBodyweight = true
-        }
-        if (t.contains("egykezes") || t.contains("1 db") || t.contains("1 kézisúlyzó") || t == "dumbbell") {
-            gear.add("dumbbell")
-        }
-        if (t.contains("kézisúlyzó") || t.contains("kézi súlyzó") || t.contains("2 db") || t == "dumbbells") {
-            gear.add("dumbbell")
-            if (!t.contains("egykezes") && !t.contains("1 db") && !t.contains("1 kézisúlyzó")) {
-                gear.add("dumbbells")
-            }
-        }
-        if (t.contains("kétkezes rúd") || t.contains("súlyzórúd") || t == "barbell") {
-            gear.add("barbell")
-        }
-        if (t == "pad / szék / kanapé" || t == "bench") {
-            gear.add("bench")
-            gear.add("support")
-        }
-        if (t.contains("stabil") || t.contains("támasz") || t.contains("fal") || t == "support") {
-            gear.add("support")
-        }
-        if (t == "fekvenyomó pad" || t == "lifting-bench") gear.addAll(listOf("bench", "lifting-bench"))
-        if (t == "állítható fekvenyomó pad" || t == "incline-bench") {
-            gear.addAll(listOf("bench", "lifting-bench", "incline-bench"))
-        }
-        if (t == "biztonsági állvány" || t == "rack") gear.add("rack")
-        if (t == "alacsony, stabil rúd" || t == "low-bar") gear.add("low-bar")
-        if (t == "biztonságos szalagrögzítő" || t == "band-anchor") gear.add("band-anchor")
-        if (t.contains("fellépő") || t.contains("doboz") || t.contains("lépcső") || t == "step") {
-            gear.add("step")
-        }
-        if (t.contains("húzódzkodó") || t == "pullupbar") {
-            gear.add("pullupbar")
-        }
-        if (t.contains("tolódzkodó") || t == "dipbars") {
-            gear.add("dipbars")
-        }
-        if (t.contains("gumiszalag") || t.contains("ellenállás") || t == "bands") {
-            gear.add("bands")
-        }
-        if (t.contains("kettlebell")) {
-            gear.add("kettlebell")
-        }
-        if (t.contains("edzőtermi") || t.contains("csigás") || t.contains("gépek") || t == "machines") {
-            gear.add("machines")
-        }
-        if (t.contains("teljes edzőterem")) {
-            includeBodyweight = true
-            gear.addAll(listOf("dumbbell", "dumbbells", "barbell", "bench", "support", "step", "pullupbar", "dipbars", "bands", "kettlebell", "machines"))
-        }
-        if (t.contains("otthoni alap")) {
-            includeBodyweight = true
-            gear.addAll(listOf("dumbbell", "dumbbells", "bands", "pullupbar", "support", "bench"))
-        }
-    }
-    return gear to includeBodyweight
-}
+internal fun TrainPilotViewModel.parseEquipmentSelectionToGearKeys(equipmentHu: String): Pair<Set<String>, Boolean> =
+    com.example.model.MyEquipment.parseGearKeys(equipmentHu)
 
 internal fun TrainPilotViewModel.starterPlan(equipment: String, location: String, experience: String, duration: Int,
     muscles: Set<String>, exercises: Set<String>, gentlerStart: Boolean = false): com.example.model.StudioStarterPlan {
@@ -186,7 +125,8 @@ fun TrainPilotViewModel.saveInitialProfileAndPlan(
             if (success) _uiState.update {
                 it.copy(userHeightCm = heightCm, userWeightKg = weightKg, userFitnessGoalHu = goalHu,
                     userExperienceLevelHu = experienceHu, userWorkoutLocationHu = locationHu,
-                    userSelectedEquipmentHu = equipmentHu, userScheduleDaysPerWeek = daysPerWeek,
+                    userSelectedEquipmentHu = equipmentHu, userGearConfigured = equipmentHu.isNotBlank(),
+                    userScheduleDaysPerWeek = daysPerWeek,
                     userWorkoutDurationMin = durationMin, userExcludedMusclesHu = excludedMuscles,
                     userExcludedExercisesHu = excludedExercises,
                     programs = if (recommended == null) listOf(newProgram) +

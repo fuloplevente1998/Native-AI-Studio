@@ -107,6 +107,7 @@ import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotViewModel
 import kotlinx.coroutines.delay
 import com.example.ui.viewmodel.activateProgram
+import com.example.ui.viewmodel.saveMyEquipment
 import com.example.ui.viewmodel.addCustomExercise
 import com.example.ui.viewmodel.addEditorDay
 import com.example.ui.viewmodel.addExerciseToActiveProgramDay
@@ -453,6 +454,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     onToggleFavoritesOnly = viewModel::toggleFavoriteExercisesOnly,
                     onToggleFavorite = viewModel::toggleExerciseFavorite,
                     onDeleteCustomExercise = viewModel::deleteStudioCustomExercise,
+                    onSaveMyEquipment = { place, items -> viewModel.saveMyEquipment(place, items) },
                     embedded = true,
                     timedOnly = timed
                 )
@@ -678,7 +680,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onToggleFavoritesOnly = viewModel::toggleFavoriteExercisesOnly,
                             onToggleFavorite = viewModel::toggleExerciseFavorite,
                             onDeleteCustomExercise = viewModel::deleteStudioCustomExercise,
-                            onRemoveActiveExercise = viewModel::removeCurrentExerciseFromWorkout
+                            onRemoveActiveExercise = viewModel::removeCurrentExerciseFromWorkout,
+                            onSaveMyEquipment = { place, items -> viewModel.saveMyEquipment(place, items) }
                         )
                     }
 
@@ -927,6 +930,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onToggleSoundAlert = { viewModel.toggleSoundAlert(it) },
                             onToggleVibration = { viewModel.toggleVibrationAlert(it) },
                             onToggleProgressionModal = { viewModel.toggleProgressionModal(it) },
+                            onSaveMyEquipment = { place, items -> viewModel.saveMyEquipment(place, items) },
                             onNavigateToSubScreen = { viewModel.navigateToSubScreen(it) },
                             onShowBanner = { viewModel.showBannerMessage(it) },
                             onCloudSyncCompleted = { viewModel.refreshAfterCloudSync(context) },
