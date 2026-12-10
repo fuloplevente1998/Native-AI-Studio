@@ -1372,16 +1372,16 @@
       "equipment": "testsúly",
       "sha256": "5f205687f60be1f68464a422711aff28edf556d740c3fe953e5131704f945c68",
       "offlineVideo": {
-        "frames": 86,
+        "frames": 48,
         "clip": {
           "asset": "exercise-videos/hollow-hold/clip.mp4",
-          "sha256": "c26ba1e9e0e921a4c47c99e3e1b48c263b1a1872cd2d2f0027ce4f0f1e75789e",
-          "bytes": 52443
+          "sha256": "90022a0b986b357e43a6afa8adbdfd1e59a3677f8b3f263309e44577f60e7b19",
+          "bytes": 22589
         },
         "poster": {
           "asset": "exercise-videos/hollow-hold/poster.webp",
-          "sha256": "20b2cc7e248bb7c6a68be54aecfba117940f3d8731a265268409b773432b0e9c",
-          "bytes": 7994
+          "sha256": "297cf826197c61fc82916a8f790d0c4e4bb445007d46a61864b3ed1336616994",
+          "bytes": 7496
         }
       }
     },
@@ -1923,16 +1923,16 @@
       "equipment": "Futócipő",
       "sha256": "c894ff3a308f9a7f0e4e9ec1c654963fc432400e1ed8594b6ce86c105a5a5819",
       "offlineVideo": {
-        "frames": 49,
+        "frames": 87,
         "clip": {
           "asset": "exercise-videos/running/clip.mp4",
-          "sha256": "462c5e2e688847d270ccdd084e99ccca57fd7d83bcd82099f9f07b272409ab1a",
-          "bytes": 76368
+          "sha256": "ccfed4b40fc42c960a797cc7f3aa8512d3d671fb229007fdc475a1beda633577",
+          "bytes": 169074
         },
         "poster": {
           "asset": "exercise-videos/running/poster.webp",
-          "sha256": "bad232ef3636562a1db9bb5f4add5f1236b5ea7bcc07c1580d643300a67036c4",
-          "bytes": 5990
+          "sha256": "c8ba0f6fdc3f01e4c8866f8eaca60b4c6eac2eb5041063d3a365341c7d14a62f",
+          "bytes": 6888
         }
       }
     },
