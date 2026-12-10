@@ -29,7 +29,7 @@ Az 1.6.8 óta új AI-videó: 39 (#527) + 5 új = 44 gyakorlat (a pushup csere). 
 - 59 további elfogadott loop cserélve (87-es zip; db-curl és reverse-crunch kimarad: látható loopugrás, bird-dog: ismert hiba, a kéz összeolvad).
 - superman-hold: 3 generálás is úszó karral bukott, ezért a take3 első (referencia) kockájából 48 kockás, légzésszerű (1,2 %) zoomos tartás-loop készült. Nem generált mozgás.
 - bird-dog: a take2-ben a kamera elmozdul, a szünet kivágása nem lehetséges; új generálás kell.
-- Az `exercise-videos/` változása a main-hez képest: 81 klip + poszter.
+- Az `exercise-videos/` változása a main-hez képest: 85 klip + poszter.
 
 ## Kiegészítés (126-os Muse zip, 2026-12-10)
 - 54 elfogadott klip újabb változatra cserélve (sorrend: a zip `manifest.json` `status=accepted`; poszter = első kocka, manifest sha/bájt/kocka frissítve).
