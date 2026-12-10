@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -49,40 +51,57 @@ internal fun ExerciseAlternativesSection(
         exerciseAlternatives(selectedActive, pool, excluded, altFilter,
             myGearText = state.userSelectedEquipmentHu)
     }
-    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).testTag("exercise_alternatives")) {
-        Text(trW(state.language, "Alternatívák ehhez: ${selectedActive.localizedName(state.language)}",
-            "Alternatives to ${selectedActive.localizedName(state.language)}",
-            "Alternativen zu ${selectedActive.localizedName(state.language)}",
-            "Alternative la ${selectedActive.localizedName(state.language)}"),
-            style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = palette.primary)
-        androidx.compose.foundation.layout.FlowRow(Modifier.padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf(
-                AlternativeFilter.SAME_MUSCLE to trW(state.language, "Ugyanaz az izom", "Same muscle", "Gleicher Muskel", "Același mușchi"),
-                AlternativeFilter.NO_EQUIPMENT to trW(state.language, "Eszköz nélkül", "No equipment", "Ohne Gerät", "Fără echipament"),
-                AlternativeFilter.SAME_EQUIPMENT to trW(state.language, "Azonos eszköz", "Same equipment", "Gleiches Gerät", "Același echipament"),
-                AlternativeFilter.MY_EQUIPMENT to trW(state.language, "Az eszközeim", "My equipment", "Meine Geräte", "Echipamentul meu")
-            ).filter { (option, _) -> option != AlternativeFilter.MY_EQUIPMENT || state.userGearConfigured }.forEach { (option, label) ->
-                TrainPilotFilterChip(selected = altFilter == option, onClick = { onFilter(option) },
-                    label = { Text(label, style = MaterialTheme.typography.labelMedium) },
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_alternatives_filter_${option.name}"),
-                    liveGlass = false, prominentSelection = true)
-            }
+    var expanded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(true) }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).testTag("exercise_alternatives")) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .trainPilotClickable(RoundedCornerShape(12.dp)) { expanded = !expanded }
+            .testTag("exercise_alternatives_toggle"), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text(trW(state.language, "Alternatívák ehhez: ${selectedActive.localizedName(state.language)}",
+                "Alternatives to ${selectedActive.localizedName(state.language)}",
+                "Alternativen zu ${selectedActive.localizedName(state.language)}",
+                "Alternative la ${selectedActive.localizedName(state.language)}"),
+                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = palette.primary,
+                modifier = Modifier.weight(1f))
+            androidx.compose.material3.Icon(
+                if (expanded) androidx.compose.material.icons.Icons.Default.ExpandLess else androidx.compose.material.icons.Icons.Default.ExpandMore,
+                contentDescription = trW(state.language, if (expanded) "Összecsukás" else "Kinyitás",
+                    if (expanded) "Collapse" else "Expand", if (expanded) "Einklappen" else "Ausklappen",
+                    if (expanded) "Restrânge" else "Extinde"), tint = palette.primary)
         }
-        if (alternatives.isEmpty()) {
-            Text(trW(state.language, "Nincs találat ezzel a szűrővel.", "No match for this filter.",
-                "Keine Treffer für diesen Filter.", "Niciun rezultat pentru acest filtru."),
-                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-        } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(alternatives, key = { it.id }) { alt ->
-                Column(Modifier.width(108.dp).clip(RoundedCornerShape(12.dp))
-                    .trainPilotClickable(RoundedCornerShape(12.dp)) { onPick(alt) }
-                    .testTag("exercise_alternative_${alt.id}"),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ExerciseThumb(alt, 108.dp)
-                    Text(alt.localizedName(state.language), style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold, color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(alt.localizedEquipment(state.language), style = MaterialTheme.typography.labelSmall,
-                        color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (expanded) {
+            LazyRow(Modifier.padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(listOf(
+                    AlternativeFilter.SAME_MUSCLE to trW(state.language, "Ugyanaz az izom", "Same muscle", "Gleicher Muskel", "Același mușchi"),
+                    AlternativeFilter.NO_EQUIPMENT to trW(state.language, "Eszköz nélkül", "No equipment", "Ohne Gerät", "Fără echipament"),
+                    AlternativeFilter.SAME_EQUIPMENT to trW(state.language, "Azonos eszköz", "Same equipment", "Gleiches Gerät", "Același echipament"),
+                    AlternativeFilter.MY_EQUIPMENT to trW(state.language, "Az eszközeim", "My equipment", "Meine Geräte", "Echipamentul meu")
+                ).filter { (option, _) -> option != AlternativeFilter.MY_EQUIPMENT || state.userGearConfigured }, key = { it.first.name }) { (option, label) ->
+                    TrainPilotFilterChip(selected = altFilter == option, onClick = { onFilter(option) },
+                        label = { Text(label, style = MaterialTheme.typography.labelLarge) },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_alternatives_filter_${option.name}"),
+                        liveGlass = false, prominentSelection = true)
+                }
+            }
+            if (alternatives.isEmpty()) {
+                Text(trW(state.language, "Nincs találat ezzel a szűrővel.", "No match for this filter.",
+                    "Keine Treffer für diesen Filter.", "Niciun rezultat pentru acest filtru."),
+                    style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+            } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(alternatives, key = { it.id }) { alt ->
+                    Row(Modifier.width(176.dp).clip(RoundedCornerShape(12.dp))
+                        .trainPilotClickable(RoundedCornerShape(12.dp)) { onPick(alt) }
+                        .padding(vertical = 4.dp)
+                        .testTag("exercise_alternative_${alt.id}"),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ExerciseThumb(alt, 56.dp)
+                        Column(Modifier.weight(1f)) {
+                            Text(alt.localizedName(state.language), style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold, color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(alt.localizedEquipment(state.language), style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
                 }
             }
         }

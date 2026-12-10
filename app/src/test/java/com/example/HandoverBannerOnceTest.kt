@@ -70,8 +70,8 @@ class HandoverBannerOnceTest {
             acknowledged.copy(currentSubScreen = com.example.model.SubScreen.ACTIVE_OUTDOOR_GPS), paused = true))
     }
 
-    /** FIXES_handover_resume B: Continue on the workout screen resumes the durable frame and the bar follows at once. */
-    @Test fun continueInTheHandoverBarResumesTheCollectedWorkoutAtOnce() {
+    /** FIXES_handover_resume B: Continue in the bottom dock resumes the durable frame; the button then disappears. */
+    @Test fun continueInTheBottomDockResumesTheCollectedWorkoutAtOnce() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         NativeWorkoutSession.installPrepared(context, NativeWorkoutSession.quickCandidate(JSONObject("""
             {"id":"press","name":"Press","repUnit":"ism.","measurementType":"reps","loadType":"weight",
@@ -81,16 +81,21 @@ class HandoverBannerOnceTest {
         val state = acknowledged.copy(activeWorkoutId = frame.getString("workoutId"),
             activeWorkoutGeneration = frame.getLong("generation"))
         var resumes = 0
-        compose.setContent { TrainPilotTheme {
-            StudioWorkoutHandoverBar(state, strings, onResume = { resumes++; StudioWorkoutBridge.pause(context, false) }) {}
-        } }
+        compose.setContent { TrainPilotTheme { Column {
+            StudioWorkoutHandoverBar(state, strings) {}
+            com.example.ui.components.ActiveWorkoutBottomBar(
+                language = AppLanguage.HU, enabled = true, hasNext = true, completedSets = 0, totalSets = 1,
+                elapsedLabel = "", tagPrefix = "active", onPrevious = {}, onNext = {}, onFinish = {}, onDiscard = {},
+                onResume = com.example.ui.components.workoutResumeAction(state) { resumes++; StudioWorkoutBridge.pause(context, false) })
+        } } }
+        // Felül nincs Folytatás és nincs "Szünet" felirat; alul van.
         compose.onNodeWithText("Szünet", useUnmergedTree = true).assertDoesNotExist()
-        compose.onNodeWithTag("workout_resume_action").assertIsEnabled().performClick()
+        compose.onNodeWithTag("workout_resume_action").assertDoesNotExist()
+        compose.onNodeWithTag("active_resume_btn").assertIsEnabled().performClick()
         compose.waitForIdle()
         assertEquals(1, resumes)
         assertFalse(ActiveWorkoutStore.snapshotFlow.value!!.optBoolean("workoutPaused"))
-        compose.onNodeWithTag("workout_resume_action").assertDoesNotExist()
-        compose.onNodeWithText("Szünet", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("active_resume_btn").assertDoesNotExist()
     }
 
     @Test fun acknowledgedHandoverIsAConfirmationButFailuresStayErrors() {

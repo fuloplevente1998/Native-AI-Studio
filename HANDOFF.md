@@ -17,6 +17,12 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Fizikai ellenőrzés kell: 140 poszter görgetése, a lap 48 dp-s célok és a „Szerkesztés” a menüben.
 - 3. kör (külön mockup): program-alternatívák, „A programban is” csere, „ismeretlen” címke a sorokon.
 
+## Gyakorlatlista átalakítás (draft PR, CI vár)
+
+- Lista/rács váltó (DataStore `exercise_library_view`), kapszula Indítás/Csere gomb (liquid: üveg, máshol lapos), 56 dp kép mindenhol, kompakt alternatívák, edzéskártyán [📱|⌚] csempe, alul Folytatás szünetben. [FIXES](docs/FIXES_gyakorlatlista.md).
+- Helyben nincs build; a CI-ban kell a fordítás és a tesztek. Fizikai ellenőrzés kell (liquid kinézet, rács, célméret).
+- Függő: #534 (dátumos mentésnév) draft, zöld CI; a következő verzió (pl. 1.7.1) még nincs eldöntve.
+
 ## Nyitott / következő
 
 - CI zöld → merge main → aláírt APK+AAB (`build_aab=true`) csak kifejezett engedéllyel; 4 fájl ellenőrzése
