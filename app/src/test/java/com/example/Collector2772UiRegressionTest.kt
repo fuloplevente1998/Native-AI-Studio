@@ -126,6 +126,10 @@ class Collector2772UiRegressionTest {
         compose.onNodeWithTag("exercise_library_remove_active").assertDoesNotExist()
         compose.runOnIdle { state = state.copy(exerciseSwapMode = true) }
         compose.onNodeWithTag("exercise_library_start_now_one").assertContentDescriptionContains("Csere", substring = true).performClick()
+        // Swapping now asks for confirmation first; cancelling must not replace anything.
+        compose.onNodeWithTag("exercise_library_confirm_swap").assertExists()
+        compose.runOnIdle { assertEquals(null, started) }
+        compose.onNodeWithTag("exercise_library_confirm_swap").performClick()
         compose.runOnIdle { assertEquals(ex, started) }
         compose.onNodeWithTag("exercise_library_remove_active").performClick()
         compose.runOnIdle { assertEquals(0, removed) }

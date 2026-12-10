@@ -364,6 +364,7 @@ class UiUx219RegressionTest {
         // without restoring the old decorative stick figure or an extra gutter.
         val favoriteBounds = compose.onNodeWithTag("exercise_library_favorite_arnold-press").getUnclippedBoundsInRoot()
         assertEquals(rowBounds.left, favoriteBounds.left)
+        // At this width the thumbnail would break the compact inline row, so it stays out (see ExerciseAlternativesTest).
         assertEquals(favoriteBounds.right, nameBounds.left)
         compose.onNodeWithTag("exercise_library_name_arnold-press", useUnmergedTree = true).assertTextEquals("Arnold-nyomás")
         compose.onNodeWithTag("exercise_library_meta_arnold-press", useUnmergedTree = true)

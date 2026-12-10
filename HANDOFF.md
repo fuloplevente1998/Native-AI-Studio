@@ -13,6 +13,14 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Wear 1.6.9: páros kiadás, új órafunkció nincs.
 - Play Console-on az utolsó ismert feltöltés: 1.6.7 (`284200`). Az 1.6.8 Play-feltöltése nem igazolt.
 
+## Gyűjtő PR #529: alternatívák + „Az eszközeim” (draft, `claude/alternativak-csere`, CI zöld `1651c564`)
+
+- Csere módban alternatívák (kép, szűrők), csere előtt megerősítés; gyakorlatlistában poszter-bélyegkép (csak ha elfér). Részletek: [FIXES](docs/FIXES_alternativak.md).
+- „Az eszközeim”: Beállítások → „Felszerelésem” lap és a Gyakorlatkönyvtár „Felszerelés” gomb első opciója; az edzésprofil `gear`/`location` mezőjét írja (nincs új tábla). Csak az ismert eltérést rejti, ismeretlent nem.
+- Független átnézés lefutott, 4 hiba javítva. Nyitott: a régi mentett tokenek (pl. „Teljes edzőterem”) chip nélkül szűrnek; a tervező még vesszős címkét ír.
+- Fizikai ellenőrzés kell: 140 poszter görgetése, a lap 48 dp-s célok és a „Szerkesztés” a menüben.
+- 3. kör (külön mockup): program-alternatívák, „A programban is” csere, „ismeretlen” címke a sorokon.
+
 ## Nyitott / következő
 
 - CI zöld → merge main → aláírt APK+AAB (`build_aab=true`) csak kifejezett engedéllyel; 4 fájl ellenőrzése

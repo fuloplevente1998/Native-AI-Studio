@@ -96,6 +96,7 @@ fun SettingsMainScreen(
     onOpenPalettePicker: () -> Unit,
     onSelectPalette: (Int) -> Unit = {},
     onSelectLanguage: (AppLanguage) -> Unit,
+    onSaveMyEquipment: (String, List<String>) -> Unit = { _, _ -> },
     onCycleRestTimer: () -> Unit,
     onToggleSoundAlert: (Boolean) -> Unit,
     onToggleVibration: (Boolean) -> Unit,
@@ -332,6 +333,29 @@ fun SettingsMainScreen(
                             onEditPreview = onEditProgressionPreview,
                             onUndo = onUndoProgression
                         )
+                    }
+                    var showMyEquipment by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+                    Row(
+                        Modifier.fillMaxWidth().trainPilotClickable(RoundedCornerShape(12.dp)) { showMyEquipment = true }
+                            .testTag("settings_my_equipment").padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(tr(uiState.language, "Felszerelésem", "My equipment", "Meine Ausrüstung", "Echipamentul meu"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold, color = palette.textPrimary)
+                            Text(com.example.ui.screens.myEquipmentSummary(uiState.language, uiState.userWorkoutLocationHu,
+                                uiState.userSelectedEquipmentHu, uiState.userGearConfigured),
+                                style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                        }
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = palette.primary)
+                    }
+                    if (showMyEquipment) {
+                        com.example.ui.screens.MyEquipmentSheet(uiState.language, uiState.userWorkoutLocationHu,
+                            uiState.userSelectedEquipmentHu.takeIf { uiState.userGearConfigured }.orEmpty(),
+                            uiState.userGearConfigured,
+                            onDismiss = { showMyEquipment = false },
+                            onSave = { place, items -> onSaveMyEquipment(place, items); showMyEquipment = false })
                     }
                 }
             }
