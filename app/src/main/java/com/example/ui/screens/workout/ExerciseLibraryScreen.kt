@@ -38,6 +38,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import com.example.model.AlternativeFilter
+import com.example.model.EquipmentFit
+import com.example.model.MyEquipment
 import com.example.ui.components.ExerciseThumb
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.PaddingValues
@@ -118,7 +120,9 @@ fun ExerciseLibraryScreen(
     /** Timed tab of the Quick workout sheet: only time-based exercises. */
     timedOnly: Boolean = false,
     onDeleteCustomExercise: ((String) -> Unit)? = null,
-    onRemoveActiveExercise: (() -> Unit)? = null
+    onRemoveActiveExercise: (() -> Unit)? = null,
+    /** Saves "Az eszközeim" (location + gear) into the training profile; null hides the entry. */
+    onSaveMyEquipment: ((String, List<String>) -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
@@ -189,6 +193,15 @@ fun ExerciseLibraryScreen(
         ExerciseEquipmentFilter.entries.filter { option -> pool.any { option.matches(it.equipmentHu) } }
     }
     val selectedEquipment = equipment?.takeIf { it in availableEquipment }
+    var mineOnly by rememberSaveable(timedOnly) { mutableStateOf(false) }
+    var myEquipmentSheet by rememberSaveable { mutableStateOf(false) }
+    val mineActive = mineOnly && state.userGearConfigured
+    if (myEquipmentSheet && onSaveMyEquipment != null) {
+        MyEquipmentSheet(state.language, state.userWorkoutLocationHu,
+            state.userSelectedEquipmentHu.takeIf { state.userGearConfigured }.orEmpty(),
+            onDismiss = { myEquipmentSheet = false },
+            onSave = { place, items -> onSaveMyEquipment(place, items); mineOnly = true; equipment = null; myEquipmentSheet = false })
+    }
     val activeRegion = region ?: ExerciseMuscleRegion.forCategory(state.selectedExerciseCategory)
     if (musclePickerOpen) {
         ExerciseMusclePicker(state.language, activeRegion,
@@ -209,7 +222,8 @@ fun ExerciseLibraryScreen(
         )
     }
     val filtered = remember(pool, state.selectedExerciseCategory, state.exerciseSearchQuery, state.language, ownOnly,
-        state.favoriteExercisesOnly, state.favoriteExerciseIds, region, selectedEquipment) { pool.filter { ex ->
+        state.favoriteExercisesOnly, state.favoriteExerciseIds, region, selectedEquipment, mineActive,
+        state.userSelectedEquipmentHu) { pool.filter { ex ->
         val matchesCategory = state.selectedExerciseCategory == ExerciseCategory.ALL || ex.category == state.selectedExerciseCategory
         val matchesSearch = state.exerciseSearchQuery.isBlank() ||
             ex.nameHu.contains(state.exerciseSearchQuery, ignoreCase = true) ||
@@ -225,6 +239,8 @@ fun ExerciseLibraryScreen(
             ex.equipmentHu.contains(state.exerciseSearchQuery, ignoreCase = true)
         matchesCategory && matchesSearch && (region?.matches(ex) != false) &&
             (selectedEquipment?.matches(ex.equipmentHu) != false) && (!ownOnly || ex.isCustom) &&
+            // "Az eszközeim": only a known mismatch is hidden, unknown equipment stays visible.
+            (!mineActive || MyEquipment.fit(ex.id, ex.isCustom, state.userSelectedEquipmentHu) != EquipmentFit.NO) &&
             (!state.favoriteExercisesOnly || ex.id in state.favoriteExerciseIds)
     } }
 
@@ -329,7 +345,14 @@ fun ExerciseLibraryScreen(
                             )
                             if (availableEquipment.isNotEmpty()) {
                                 ExerciseEquipmentPicker(state.language, availableEquipment, selectedEquipment,
-                                    modifier = Modifier.weight(1f)) { equipment = it }
+                                    modifier = Modifier.weight(1f),
+                                    myEquipment = onSaveMyEquipment?.let {
+                                        MyEquipmentPickerState(state.userGearConfigured, mineActive,
+                                            myEquipmentSummary(state.language, state.userWorkoutLocationHu,
+                                                state.userSelectedEquipmentHu, state.userGearConfigured),
+                                            onSelect = { mineOnly = true; equipment = null },
+                                            onEdit = { myEquipmentSheet = true })
+                                    }) { mineOnly = false; equipment = it }
                             }
                         }
 
@@ -403,7 +426,7 @@ fun ExerciseLibraryScreen(
                     TrainPilotListDivider()
                 }
             }
-            if (filtered.isEmpty() && (region != null || selectedEquipment != null)) {
+            if (filtered.isEmpty() && (region != null || selectedEquipment != null || mineActive)) {
                 item(key = "filtered_empty") {
                     Text(trW(state.language, "Nincs találat ezekkel a szűrőkkel.", "No exercises match these filters.",
                         "Keine Übungen entsprechen diesen Filtern.", "Niciun exercițiu nu corespunde filtrelor."),

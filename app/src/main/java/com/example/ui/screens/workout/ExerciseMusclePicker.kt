@@ -6,6 +6,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -56,12 +59,19 @@ import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 import com.repforge.app.ui.theme.trainPilotFrame
 import com.repforge.app.R
 
+/** "Az eszközeim" entry of the equipment picker; null hides it (e.g. screens without profile access). */
+internal class MyEquipmentPickerState(
+    val configured: Boolean, val selected: Boolean, val summary: String,
+    val onSelect: () -> Unit, val onEdit: () -> Unit
+)
+
 @Composable
 internal fun ExerciseEquipmentPicker(
     language: AppLanguage,
     options: List<ExerciseEquipmentFilter>,
     selected: ExerciseEquipmentFilter?,
     modifier: Modifier = Modifier,
+    myEquipment: MyEquipmentPickerState? = null,
     onSelect: (ExerciseEquipmentFilter?) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -69,8 +79,13 @@ internal fun ExerciseEquipmentPicker(
     var expanded by remember { mutableStateOf(false) }
     Box(modifier) {
         TrainPilotFilterChip(
-            selected = selected != null, onClick = { expanded = true },
-            label = { Text(selected?.label(language) ?: trW(language, "Felszerelés", "Equipment", "Ausrüstung", "Echipament")) },
+            onClick = { expanded = true },
+            selected = selected != null || myEquipment?.selected == true,
+            label = { Text(when {
+                myEquipment?.selected == true -> trW(language, "Felszerelés · Az enyém", "Equipment · Mine",
+                    "Ausrüstung · Meine", "Echipament · Al meu")
+                else -> selected?.label(language) ?: trW(language, "Felszerelés", "Equipment", "Ausrüstung", "Echipament")
+            }) },
             leadingIcon = { Icon(Icons.Default.FitnessCenter, null, modifier = Modifier.size(18.dp)) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("exercise_equipment_filter"),
             liveGlass = false, prominentSelection = true
@@ -81,8 +96,32 @@ internal fun ExerciseEquipmentPicker(
             containerColor = palette.surfaceCard,
             border = BorderStroke(1.dp, palette.cardBorder)
         ) {
+            if (myEquipment != null) {
+                val tint = if (myEquipment.selected) selection.foreground else palette.textPrimary
+                TrainPilotMenuItem(
+                    text = { Column {
+                        Text(trW(language, "Az eszközeim", "My equipment", "Meine Geräte", "Echipamentul meu"), color = tint)
+                        Text(if (myEquipment.configured) myEquipment.summary else trW(language,
+                            "Felszerelés beállítása", "Set up equipment", "Ausrüstung einrichten", "Setează echipamentul"),
+                            style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    } },
+                    onClick = {
+                        expanded = false
+                        if (myEquipment.configured) myEquipment.onSelect() else myEquipment.onEdit()
+                    },
+                    modifier = Modifier.trainPilotMenuSelection(myEquipment.selected, selection.surface)
+                        .testTag("exercise_equipment_MINE"),
+                    trailingIcon = {
+                        if (myEquipment.configured) Text(trW(language, "Szerkesztés", "Edit", "Bearbeiten", "Editează"),
+                            color = palette.primary, style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.heightIn(min = 48.dp).clickable { expanded = false; myEquipment.onEdit() }
+                                .padding(horizontal = 4.dp).wrapContentHeight().testTag("exercise_equipment_MINE_edit"))
+                        else if (myEquipment.selected) Icon(Icons.Default.Check, null, tint = tint)
+                    }
+                )
+            }
             (listOf(null) + options).forEach { option ->
-                val isSelected = option == selected
+                val isSelected = option == selected && myEquipment?.selected != true
                 val tint = if (isSelected) selection.foreground else palette.textPrimary
                 TrainPilotMenuItem(
                     text = { Text(option?.label(language) ?: trW(language, "Mindegy", "Any equipment",

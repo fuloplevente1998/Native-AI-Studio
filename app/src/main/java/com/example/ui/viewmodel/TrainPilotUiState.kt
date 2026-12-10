@@ -368,6 +368,8 @@ data class TrainPilotUiState(
     val userExperienceLevelHu: String = "Kezdő",
     val userWorkoutLocationHu: String = "Otthon",
     val userSelectedEquipmentHu: String = "Kézisúlyzó és pad",
+    /** True only when the saved profile really has a gear list (the default above is a UI placeholder). */
+    val userGearConfigured: Boolean = false,
     val userScheduleDaysPerWeek: Int = 3,
     val userWorkoutDurationMin: Int = 45,
     val userExcludedMusclesHu: Set<String> = emptySet(),

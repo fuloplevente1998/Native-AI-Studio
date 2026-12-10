@@ -1,7 +1,7 @@
 package com.example.model
 
 /** Alternatív gyakorlatok szűrői (kódtérkép: gyakorlatválasztó, csere mód). */
-internal enum class AlternativeFilter { SAME_MUSCLE, NO_EQUIPMENT, SAME_EQUIPMENT }
+internal enum class AlternativeFilter { SAME_MUSCLE, NO_EQUIPMENT, SAME_EQUIPMENT, MY_EQUIPMENT }
 
 private fun ExerciseItem.primaryKey(): String =
     catalogMuscleKeys.firstOrNull()?.lowercase()?.takeIf { it.isNotBlank() }
@@ -17,7 +17,8 @@ internal fun exerciseAlternatives(
     pool: List<ExerciseItem>,
     excludeIds: Set<String>,
     filter: AlternativeFilter,
-    limit: Int = 8
+    limit: Int = 8,
+    myGearText: String = ""
 ): List<ExerciseItem> {
     val key = current.primaryKey()
     val currentKeys = current.catalogMuscleKeys.map { it.lowercase() }.toSet()
@@ -30,6 +31,8 @@ internal fun exerciseAlternatives(
                 AlternativeFilter.SAME_MUSCLE -> true
                 AlternativeFilter.NO_EQUIPMENT -> ExerciseEquipmentFilter.BODYWEIGHT.matches(it.equipmentHu)
                 AlternativeFilter.SAME_EQUIPMENT -> sameEquipment(it)
+                // Unknown equipment is kept (never guessed away); only a known mismatch is dropped.
+                AlternativeFilter.MY_EQUIPMENT -> MyEquipment.fit(it.id, it.isCustom, myGearText) != EquipmentFit.NO
             }
         }
         .sortedWith(

@@ -1305,6 +1305,7 @@ class TrainPilotViewModel : ViewModel() {
                         userSelectedEquipmentHu = savedProfile.optJSONArray("gear")?.let { arr ->
                             (0 until arr.length()).joinToString(", ") { arr.optString(it) }
                         } ?: st.userSelectedEquipmentHu,
+                        userGearConfigured = (savedProfile.optJSONArray("gear")?.length() ?: 0) > 0,
                         userScheduleDaysPerWeek = savedProfile.optInt("daysPerWeek", st.userScheduleDaysPerWeek),
                         userWorkoutDurationMin = savedProfile.optInt("minutes", st.userWorkoutDurationMin),
                         userExcludedMusclesHu = savedProfile.optJSONArray("avoidAreas")?.let { arr ->

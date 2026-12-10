@@ -30,6 +30,7 @@ import com.example.ui.theme.LocalTrainPilotPalette
 import com.repforge.app.ui.theme.trainPilotClickable
 
 /** A csere módú gyakorlatválasztó tetején: a jelenlegi gyakorlat katalógus-alapú alternatívái. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun ExerciseAlternativesSection(
     state: TrainPilotUiState,
@@ -41,8 +42,9 @@ internal fun ExerciseAlternativesSection(
 ) {
     val palette = LocalTrainPilotPalette.current
     val excluded = remember(state.activeWorkoutExercises) { state.activeWorkoutExercises.mapTo(hashSetOf()) { it.id } }
-    val alternatives = remember(selectedActive, pool, excluded, altFilter) {
-        exerciseAlternatives(selectedActive, pool, excluded, altFilter)
+    val alternatives = remember(selectedActive, pool, excluded, altFilter, state.userSelectedEquipmentHu) {
+        exerciseAlternatives(selectedActive, pool, excluded, altFilter,
+            myGearText = state.userSelectedEquipmentHu)
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).testTag("exercise_alternatives")) {
         Text(trW(state.language, "Alternatívák ehhez: ${selectedActive.localizedName(state.language)}",
@@ -50,12 +52,13 @@ internal fun ExerciseAlternativesSection(
             "Alternativen zu ${selectedActive.localizedName(state.language)}",
             "Alternative la ${selectedActive.localizedName(state.language)}"),
             style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = palette.primary)
-        Row(Modifier.padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        androidx.compose.foundation.layout.FlowRow(Modifier.padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(
                 AlternativeFilter.SAME_MUSCLE to trW(state.language, "Ugyanaz az izom", "Same muscle", "Gleicher Muskel", "Același mușchi"),
                 AlternativeFilter.NO_EQUIPMENT to trW(state.language, "Eszköz nélkül", "No equipment", "Ohne Gerät", "Fără echipament"),
-                AlternativeFilter.SAME_EQUIPMENT to trW(state.language, "Azonos eszköz", "Same equipment", "Gleiches Gerät", "Același echipament")
-            ).forEach { (option, label) ->
+                AlternativeFilter.SAME_EQUIPMENT to trW(state.language, "Azonos eszköz", "Same equipment", "Gleiches Gerät", "Același echipament"),
+                AlternativeFilter.MY_EQUIPMENT to trW(state.language, "Az eszközeim", "My equipment", "Meine Geräte", "Echipamentul meu")
+            ).filter { (option, _) -> option != AlternativeFilter.MY_EQUIPMENT || state.userGearConfigured }.forEach { (option, label) ->
                 TrainPilotFilterChip(selected = altFilter == option, onClick = { onFilter(option) },
                     label = { Text(label, style = MaterialTheme.typography.labelMedium) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("exercise_alternatives_filter_${option.name}"),
