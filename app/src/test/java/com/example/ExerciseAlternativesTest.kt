@@ -83,7 +83,8 @@ class ExerciseAlternativesTest {
         compose.onNodeWithTag("exercise_alternatives").assertDoesNotExist()
     }
 
-    @Test fun rowsShowAPosterThumbnailOnlyWhenThereIsRoom() {
+    /** Jóváhagyott lista-terv: minden sorban van kép, nagy betűnél is (csak a szó kitörését megelőző szélsőséges eset marad ki). */
+    @Test fun rowsShowAPosterThumbnailAtNormalAndLargeText() {
         var width by androidx.compose.runtime.mutableStateOf(420)
         var scale by androidx.compose.runtime.mutableStateOf(1f)
         compose.setContent {
@@ -100,6 +101,6 @@ class ExerciseAlternativesTest {
         }
         compose.onNodeWithTag("exercise_library_thumb_goblet", useUnmergedTree = true).assertExists()
         compose.runOnIdle { scale = 1.5f }
-        compose.onNodeWithTag("exercise_library_thumb_goblet", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("exercise_library_thumb_goblet", useUnmergedTree = true).assertExists()
     }
 }

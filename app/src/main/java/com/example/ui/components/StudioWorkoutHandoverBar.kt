@@ -211,7 +211,10 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                         }
                 }
                 val transferFrame: @Composable () -> Unit = {
-                        if (state.showWatchWorkoutControls) {
+                        if (state.showWatchWorkoutControls) Box {
+                            // The owner's description lives on its own node: inside the clickable it would merge into the
+                            // action label and the action would announce two descriptions.
+                            Box(Modifier.size(1.dp).semantics { contentDescription = ownerLabel }.testTag("workout_control_owner"))
                             Box(Modifier.width(frameWidth).heightIn(min = maxOf(48.dp, frameHeight))
                                 .trainPilotClickable(shape, enabled = enabled, onClick = onToggle)
                                 .semantics { contentDescription = actionLabel }
@@ -229,9 +232,9 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                                             Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(50))
                                                 .then(if (active) Modifier.background(palette.glassControlFill(palette.primary, GlassMaterialRole.Selection)) else Modifier),
                                                 contentAlignment = Alignment.Center) {
-                                                Icon(icon, contentDescription = if (active) ownerLabel else null,
+                                                Icon(icon, contentDescription = null,
                                                     tint = if (active) (if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary) else dim,
-                                                    modifier = Modifier.size(18.dp).then(if (active) Modifier.testTag("workout_control_owner") else Modifier))
+                                                    modifier = Modifier.size(18.dp))
                                             }
                                         }
                                     }

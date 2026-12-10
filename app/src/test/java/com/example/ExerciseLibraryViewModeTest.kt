@@ -23,6 +23,7 @@ import com.example.ui.screens.ExerciseLibraryScreen
 import com.example.ui.screens.ExerciseLibraryViewMode
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
@@ -55,11 +56,16 @@ class ExerciseLibraryViewModeTest {
 
     @Test fun chosenViewIsDurablyStoredAndReadBack() = runBlocking {
         val file = temp.newFile("view.preferences_pb").also { it.delete() }
-        val store = PreferenceDataStoreFactory.create(produceFile = { file })
+        val firstScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
+        val store = PreferenceDataStoreFactory.create(scope = firstScope, produceFile = { file })
         assertEquals(ExerciseLibraryViewMode.LIST, com.example.ui.screens.libraryViewModeFlow(store).first())
         com.example.ui.screens.saveLibraryViewMode(store, ExerciseLibraryViewMode.GRID)
-        val reopened = PreferenceDataStoreFactory.create(produceFile = { file })
+        // A second DataStore on the same file is only legal after the first one is closed.
+        firstScope.coroutineContext[kotlinx.coroutines.Job]!!.cancelAndJoin()
+        val secondScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob())
+        val reopened = PreferenceDataStoreFactory.create(scope = secondScope, produceFile = { file })
         assertEquals(ExerciseLibraryViewMode.GRID, com.example.ui.screens.libraryViewModeFlow(reopened).first())
+        secondScope.coroutineContext[kotlinx.coroutines.Job]!!.cancelAndJoin()
     }
 
     @Test fun gridShowsEveryExerciseWithItsControlsAndTheChoiceSurvivesRecomposition() {
