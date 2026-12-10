@@ -225,4 +225,32 @@ class TrainPilotPageLayoutRegressionTest {
             assertEquals("sources,today", prefs.getString("health", ""))
         }
     }
+
+    @Test fun headerCustomizeLetsHomeTilesFlowFromTheTopInsteadOfPinningTheLastTileToTheBottom() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        context.getSharedPreferences("trainpilot-page-layout", Context.MODE_PRIVATE).edit().remove("home").apply()
+        var withHeaderButton by androidx.compose.runtime.mutableStateOf(true)
+        compose.setContent {
+            TrainPilotTheme {
+                androidx.compose.runtime.CompositionLocalProvider(
+                    com.example.ui.components.LocalPageLayoutRequest provides
+                        (if (withHeaderButton) com.example.ui.components.PageLayoutRequest() else null)
+                ) {
+                    Box(Modifier.height(2400.dp)) {
+                        HomeScreen(TrainPilotUiState(), TrainPilotStrings.forLanguage(AppLanguage.HU),
+                            onStartOrContinueWorkout = {}, onOpenProgramDayDetails = {},
+                            onOpenQuickWorkout = {}, onOpenWatchAndSync = {},
+                            onOpenCoachReadiness = {}, onOpenGoalsDialog = {}, onOpenPersonalPlanner = {})
+                    }
+                }
+            }
+        }
+        val lastBottom = { compose.onNodeWithTag("page_home_block_weekly").getBoundsInRoot().bottom }
+        assertTrue("with the header ✎ the last tile must follow the others, not sit at the screen bottom",
+            lastBottom() < 1800.dp)
+        compose.runOnIdle { withHeaderButton = false }
+        compose.waitForIdle()
+        assertTrue("without the header button the in-page footer is the item pinned to the bottom",
+            compose.onNodeWithTag("page_customize_home").getBoundsInRoot().bottom > 1800.dp && lastBottom() < 1800.dp)
+    }
 }

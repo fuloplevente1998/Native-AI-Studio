@@ -499,6 +499,10 @@ internal fun pageFooterArrangement(gap: Dp, footerVisible: Boolean): Arrangement
     }
 }
 
+/** True only while the in-page "Customize" footer is really drawn; the header ✎ replaces it, so tiles then flow from the top. */
+@Composable
+internal fun PageLayoutState.footerShown(): Boolean = draft == null && LocalPageLayoutRequest.current == null
+
 @Composable
 internal fun PageLayoutFooter(layout: PageLayoutState, language: AppLanguage) {
     if (layout.draft != null || LocalPageLayoutRequest.current != null) return

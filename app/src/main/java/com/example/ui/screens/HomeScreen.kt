@@ -15,6 +15,7 @@ import androidx.compose.runtime.key
 import com.example.ui.components.rememberPageLayout
 import com.example.ui.components.PageLayoutTile
 import com.example.ui.components.PageLayoutFooter
+import com.example.ui.components.footerShown
 import com.example.ui.components.pageFooterArrangement
 import com.example.ui.components.PageLayoutFrame
 import com.example.ui.components.PageLayoutBlock
@@ -160,7 +161,7 @@ fun HomeScreen(
                 .verticalScroll(scrollState)
                 .padding(horizontal = TrainPilotCardSpacing.ScreenGutter)
                 .padding(top = com.example.ui.theme.MainTabContentGap + LocalGlassTopInset.current, bottom = 6.dp),
-            verticalArrangement = remember(layout.draft == null) { pageFooterArrangement(5.dp, layout.draft == null) }
+            verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(5.dp, shown) } }
         ) {
         layout.order.forEach { id ->
             key(id) {
