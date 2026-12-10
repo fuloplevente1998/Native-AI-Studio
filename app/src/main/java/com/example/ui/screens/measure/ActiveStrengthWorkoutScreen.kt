@@ -17,6 +17,8 @@ import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 import com.repforge.app.ui.theme.trainPilotBorder
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -217,6 +219,14 @@ fun ActiveStrengthWorkoutScreen(
             )
         }
 
+        // Column heads once above the first row (only when the rows are one-line; otherwise rows keep their labels).
+        if (uiState.activeSets.isNotEmpty()) item(key = "active_set_header") {
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (com.example.ui.components.setRowsSingleLine(maxWidth, LocalDensity.current.fontScale))
+                    com.example.ui.components.StudioStrengthSetHeader(columnLabels.weight, columnLabels.repetitions)
+            }
+        }
+
         // Inline set cards share the editor mockup style; values remain native-backed.
         items(uiState.activeSets, key = { it.id.ifBlank { it.setNumber.toString() } }) { setItem ->
             val canEdit = uiState.phoneControlsWorkout && !uiState.watchControlPending && !uiState.isSavingWorkout
@@ -224,6 +234,7 @@ fun ActiveStrengthWorkoutScreen(
             com.example.ui.components.StudioStrengthSetCard(
                 item = setItem, identity = identity, language = lang,
                 weightLabel = columnLabels.weight, repsLabel = columnLabels.repetitions,
+                columnarLabels = true,
                 enabled = canEdit,
                 active = !setItem.completed && uiState.activeSets.firstOrNull { !it.completed }?.setNumber == setItem.setNumber,
                 onValues = { kg, reps, rir -> onUpdateSetValuesExact(setItem.setNumber, kg, reps, rir) },

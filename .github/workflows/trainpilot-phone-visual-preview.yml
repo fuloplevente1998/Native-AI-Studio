@@ -53,7 +53,7 @@ jobs:
           fi
 
       - name: Render phone screens (Robolectric)
-        run: gradle :app:testDebugUnitTest --tests com.example.PhoneVisualPreviewJvmTest --stacktrace
+        run: gradle :app:testDebugUnitTest --tests com.example.PhoneVisualPreviewJvmTest --tests com.example.PhoneScreenCatalogJvmTest --stacktrace
 
       - name: Collect PNGs and manifest
         if: always()
@@ -64,6 +64,9 @@ jobs:
           mkdir -p phone-visual-preview/jvm
           if [[ -d app/build/phone-visual-preview-jvm ]]; then cp -R app/build/phone-visual-preview-jvm/. phone-visual-preview/jvm/; fi
           cp app/build/test-results/testDebugUnitTest/TEST-com.example.PhoneVisualPreviewJvmTest.xml phone-visual-preview/ 2>/dev/null || true
+          cp app/build/test-results/testDebugUnitTest/TEST-com.example.PhoneScreenCatalogJvmTest.xml phone-visual-preview/ 2>/dev/null || true
+          mkdir -p phone-visual-preview/catalog
+          if [[ -d app/build/phone-screen-catalog-jvm ]]; then cp -R app/build/phone-screen-catalog-jvm/. phone-visual-preview/catalog/; fi
           python3 - <<'PY'
           import hashlib, json, pathlib, struct
           root = pathlib.Path("phone-visual-preview")
@@ -79,7 +82,24 @@ jobs:
                       fixtures="DEMO only (bundled catalog + demo program), no user data, no measurements", images=images)
           (root / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
           print(f"{len(images)} PNG")
+          # Screen catalog: PNG + flags per language/font scale/theme. Flags are review evidence, not a gate.
+          cat = []
+          for j in sorted(root.glob("catalog/*.json")):
+              item = json.loads(j.read_text())
+              png = j.with_suffix(".png")
+              item["file"] = str(png.relative_to(root)) if png.exists() else None
+              cat.append(item)
+          (root / "catalog.json").write_text(json.dumps(cat, indent=2) + "\n")
+          lines = ["### Screen catalog", f"{len(cat)} renders, " + str(sum(1 for c in cat if c.get('flags'))) + " with flags, "
+                   + str(sum(1 for c in cat if c.get('error'))) + " not drawable on the JVM"]
+          for c in cat:
+              if c.get("error"):
+                  lines.append(f"- `{c['name']}`: not drawable ({c['error'][:90]})")
+              for f in c.get("flags", [])[:6]:
+                  lines.append(f"- `{c['name']}`: {f['kind']} {f.get('text') or f.get('label')} {f.get('dp','')}".rstrip())
+          open("phone-visual-preview/catalog-summary.md", "w").write("\n".join(lines[:400]) + "\n")
           PY
+          cat phone-visual-preview/catalog-summary.md >> "$GITHUB_STEP_SUMMARY" || true
           echo "### Phone visual preview" >> "$GITHUB_STEP_SUMMARY"
           ls phone-visual-preview/jvm 2>/dev/null | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || true
 

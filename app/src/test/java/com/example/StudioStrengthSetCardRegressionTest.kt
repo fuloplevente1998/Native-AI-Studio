@@ -148,4 +148,28 @@ class StudioStrengthSetCardRegressionTest {
         compose.runOnIdle { label = "legutóbb: 5,5 × 12" }
         compose.onNodeWithTag("active_set_last_1").assertTextEquals("legutóbb: 5,5 × 12")
     }
+
+    @Test fun columnarRowsDropFieldLabelsOnWideCardsButNarrowCardsKeepThem() {
+        var width by mutableStateOf(400.dp)
+        compose.setContent {
+            TrainPilotTheme {
+                Box(Modifier.width(width)) {
+                    StudioStrengthSetCard(ExerciseSetItem(1, 5.5f, 15, 2, false, id = "set-a"),
+                        "workout/1/exercise/set-a", AppLanguage.HU, "kg/kar", "ism.", true, true,
+                        onValues = { _, _, _ -> }, onToggle = {}, onDelete = {}, columnarLabels = true)
+                }
+            }
+        }
+        // Wide: heads live in the header above the first row, so the field shows only the value.
+        compose.onNodeWithTag("active_set_weight_1").assertTextEquals("5,5")
+        compose.runOnIdle { width = 280.dp }
+        // Narrow: stacked layout, each field keeps its own label.
+        compose.onNodeWithTag("active_set_weight_1").assertTextContains("kg/kar")
+    }
+
+    @Test fun headerShowsTheThreeColumnHeadsOnce() {
+        compose.setContent { TrainPilotTheme { com.example.ui.components.StudioStrengthSetHeader("kg/kar", "ism.") } }
+        compose.onNodeWithTag("active_set_header").assertTextContains("kg/kar")
+        compose.onNodeWithTag("active_set_header").assertTextContains("RIR")
+    }
 }
