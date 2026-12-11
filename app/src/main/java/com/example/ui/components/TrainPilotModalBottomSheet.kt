@@ -1,4 +1,6 @@
 package com.example.ui.components
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalGlassScene
 import com.example.ui.theme.LocalKyantScene
 import com.example.ui.theme.LocalKyantHeader
@@ -77,9 +79,11 @@ internal fun TrainPilotModalBottomSheet(
     contentWindowInsets: @Composable () -> WindowInsets = { BottomSheetDefaults.windowInsets },
     @Suppress("UNUSED_PARAMETER") staticGlass: Boolean = false,
     cacheFrozenScene: Boolean = false,
+    /** 1.7.5: a floating sheet keeps the 12 dp page margin and a 26 dp corner on all sides. */
+    floating: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = BottomSheetDefaults.ExpandedShape
+    val shape = if (floating) com.repforge.app.ui.theme.SoftShape(26.dp) else BottomSheetDefaults.ExpandedShape
     val palette = LocalTrainPilotPalette.current
     // Only the frozen scene is composited over the actual parent window.
     val customPaint = palette.customCardPaint != null && containerColor == palette.surface
@@ -97,7 +101,7 @@ internal fun TrainPilotModalBottomSheet(
     // Material owns measurement, anchors, drag and settling; the background alone is translucent.
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
-        modifier = modifier,
+        modifier = if (floating) modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp) else modifier,
         sheetState = sheetState,
         shape = shape,
         containerColor = fill,

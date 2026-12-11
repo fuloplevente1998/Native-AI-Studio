@@ -92,6 +92,8 @@ fun TrainPilotScreenSheet(
     /** Compatibility flag: all glass sheets use the same bounded translucent background. */
     staticGlass: Boolean = false,
     cacheFrozenScene: Boolean = false,
+    /** Floating variant: 12 dp page margin, 26 dp corners all around (Fejlődési javaslat). */
+    floating: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -104,6 +106,7 @@ fun TrainPilotScreenSheet(
         contentColor = palette.textPrimary,
         staticGlass = staticGlass,
         cacheFrozenScene = cacheFrozenScene,
+        floating = floating,
         dragHandle = {
             androidx.compose.foundation.layout.Box(
                 Modifier
