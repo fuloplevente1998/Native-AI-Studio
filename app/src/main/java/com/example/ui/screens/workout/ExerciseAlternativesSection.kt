@@ -46,7 +46,9 @@ internal fun ExerciseAlternativesSection(
     onFilter: (AlternativeFilter) -> Unit,
     onPick: (ExerciseItem) -> Unit,
     /** Csere módban nyitva indul; a részletek oldalon alapból zárt, hogy a Végrehajtást ne tolja le. */
-    startExpanded: Boolean = true
+    startExpanded: Boolean = true,
+    /** Részletek oldal: rövid cím ("Alternatívák"), a gyakorlat neve már a fejlécben van. */
+    compactTitle: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
     val excluded = remember(state.activeWorkoutExercises) { state.activeWorkoutExercises.mapTo(hashSetOf()) { it.id } }
@@ -62,7 +64,7 @@ internal fun ExerciseAlternativesSection(
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
             .trainPilotClickable(SoftShape(12.dp)) { expanded = !expanded }
             .testTag("exercise_alternatives_toggle"), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            Text(trW(state.language, "Alternatívák ehhez: ${selectedActive.localizedName(state.language)}",
+            Text(if (compactTitle) trW(state.language, "Alternatívák", "Alternatives", "Alternativen", "Alternative") else trW(state.language, "Alternatívák ehhez: ${selectedActive.localizedName(state.language)}",
                 "Alternatives to ${selectedActive.localizedName(state.language)}",
                 "Alternativen zu ${selectedActive.localizedName(state.language)}",
                 "Alternative la ${selectedActive.localizedName(state.language)}"),

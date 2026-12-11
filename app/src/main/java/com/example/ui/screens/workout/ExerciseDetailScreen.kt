@@ -102,9 +102,9 @@ fun ExerciseDetailScreen(
             .then(com.example.ui.components.sheetAwareFillMaxSize())
     ) {
         // Matches Mockup 1/4 #6 "Gyakorlat részletei"
-        Box(Modifier.padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 8.dp)) {
+        Box(Modifier.padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 4.dp)) {
             SubScreenTopBar(
-                title = strings.detailsAction,
+                title = exercise.localizedName(state.language),
                 onBack = onBack,
                 onOpenSettings = onOpenSettings
             )
@@ -117,11 +117,6 @@ fun ExerciseDetailScreen(
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = exercise.localizedName(state.language),
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -193,7 +188,7 @@ fun ExerciseDetailScreen(
                     .testTag("exercise_detail_alternatives_card")
             ) {
                 ExerciseAlternativesSection(state, exercise, altPool, detailAltFilter, { detailAltFilter = it },
-                    onOpenAlternative, startExpanded = false)
+                    onOpenAlternative, startExpanded = false, compactTitle = true)
             }
 
             // Dual Front & Back Anatomical Muscle Map highlighting the target & secondary muscles of this exercise
