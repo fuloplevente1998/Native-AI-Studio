@@ -154,7 +154,7 @@ internal fun HealthSectionLauncher(
             .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(20.dp))
             .trainPilotClickable(SoftShape(20.dp), onClick = onOpen)
     ) {
-        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -328,7 +328,7 @@ fun LogTabScreen(
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)
                     .testTag("log_fixed_header")
             ) {
-                Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+                Column(Modifier.padding(horizontal = 8.dp, vertical = 11.dp)) {
                     Box {
                         Box(Modifier.padding(bottom = TrainPilotCardSpacing.CardGap)) {
                             CompactJournalSearchField(uiState.logSearchQuery, onSearchChange, strings.logSearchHint)

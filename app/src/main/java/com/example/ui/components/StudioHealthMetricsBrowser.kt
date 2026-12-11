@@ -296,7 +296,7 @@ internal fun StudioHealthMetricsBrowser(
                                                 .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotFrame(
                                                     0.75.dp, palette.cardBorder, tileShape))
                                                 .testTag("journal_metric_${date}_$metricKey")) {
-                                            Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+                                            Column(Modifier.padding(horizontal = 8.dp, vertical = 11.dp)) {
                                                 Text(title, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1,
                                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                                 Text(value, color = palette.textPrimary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)

@@ -579,7 +579,7 @@ fun HealthTabScreen(
                         modifier = Modifier.testTag("health_weekly_goals_compact")
                     )
                     com.example.ui.components.TrainPilotAnimatedDisclosure(visible = uiState.expandedHealthWeeklyGoals) {
-                        Column(Modifier.padding(8.dp)) {
+                        Column(Modifier.padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 12.dp)) {
                             HealthWeeklyGoalsPanel(uiState)
                         }
                     }
@@ -592,7 +592,7 @@ fun HealthTabScreen(
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, shape).trainPilotBorder(1.dp, palette.cardBorder, shape)
                 ) {
-                    Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    Box(Modifier.padding(horizontal = 12.dp, vertical = 14.dp)) {
                         StudioBodyFitnessTiles(uiState, layout) { key, reading ->
                             selectedFitnessReading = reading
                             expandedTodayTileKey = key

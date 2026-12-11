@@ -472,13 +472,13 @@ fun CalendarPlannerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Surface(
-                            shape = SoftShape(12.dp),
+                            shape = RoundedCornerShape(50),
                             color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                             modifier = Modifier
                                 .size(if (palette.isLiquidGlass) 48.dp else 36.dp)
-                                .liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Button)
-                                .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
-                                .trainPilotClickable(SoftShape(10.dp)) { openedDay = null; onSelectMonth(displayedYearMonth.minusMonths(1).toString()) }
+                                .liquidDropMaterial(palette, RoundedCornerShape(50), GlassMaterialRole.Button)
+                                .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(50))
+                                .trainPilotClickable(RoundedCornerShape(50)) { openedDay = null; onSelectMonth(displayedYearMonth.minusMonths(1).toString()) }
                                 .testTag("calendar_prev_month")
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -498,13 +498,13 @@ fun CalendarPlannerScreen(
 
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Surface(
-                                shape = SoftShape(12.dp),
+                                shape = RoundedCornerShape(50),
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                                 modifier = Modifier
                                     .size(if (palette.isLiquidGlass) 48.dp else 36.dp)
-                                .liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Button)
-                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
-                                    .trainPilotClickable(SoftShape(10.dp)) { openedDay = null; onSelectMonth(displayedYearMonth.plusMonths(1).toString()) }
+                                .liquidDropMaterial(palette, RoundedCornerShape(50), GlassMaterialRole.Button)
+                                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(50))
+                                    .trainPilotClickable(RoundedCornerShape(50)) { openedDay = null; onSelectMonth(displayedYearMonth.plusMonths(1).toString()) }
                                     .testTag("calendar_next_month")
                             ) {
                                 Box(contentAlignment = Alignment.Center) {

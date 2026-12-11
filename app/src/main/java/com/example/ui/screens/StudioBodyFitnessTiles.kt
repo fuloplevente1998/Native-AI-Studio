@@ -152,7 +152,7 @@ internal fun StudioBodyFitnessTiles(state: TrainPilotUiState, layout: PageLayout
                     .trainPilotClickable(shape) { onSelect(key, reading) }
                     .testTag("health_body_fitness_$key")
             ) {
-                Column(Modifier.padding(horizontal = 7.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(Modifier.padding(horizontal = 10.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                         val icon = when (key) {
                             "bodyFat" -> Icons.Default.MonitorWeight

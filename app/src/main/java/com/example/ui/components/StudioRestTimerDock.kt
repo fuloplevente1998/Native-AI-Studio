@@ -132,10 +132,10 @@ internal fun StudioRestTimerDock(
                             )
                             // #347: only the arrow (pointing down = collapse); no "compact mode" caption.
                             val collapse = tr(lang, "Pihenő összecsukása", "Collapse rest timer", "Pause zuklappen", "Restrânge pauza")
-                            Box(Modifier.size(48.dp).trainPilotClickable(SoftShape(8.dp)) { onLarge(false) }
+                            Box(Modifier.size(48.dp).trainPilotClickable(RoundedCornerShape(50)) { onLarge(false) }
                                 .semantics { contentDescription = collapse }.testTag("rest_dock_collapse"),
                                 contentAlignment = Alignment.Center) {
-                                Surface(shape = SoftShape(8.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
+                                Surface(shape = RoundedCornerShape(50), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
                                     Icon(Icons.Default.ExpandMore, null, tint = palette.textSecondary,
                                         modifier = Modifier.padding(4.dp).size(18.dp))
                                 }

@@ -265,7 +265,7 @@ fun AnatomicalMuscleHeatmapCard(
             .trainPilotAnimatedExpansion()
             .testTag("anatomical_muscle_heatmap_card")
     ) {
-        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 9.dp)) {
             // Compact header: 41dp visual period pill, but a 48dp tap target.
             Row(
                 modifier = Modifier.fillMaxWidth(),

@@ -142,7 +142,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     .testTag("progress_total_volume_card")
                                     .trainPilotSoftGlow(palette.primary, SoftShape(18.dp), 3.dp)
                             ) {
-                                Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+                                Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)) {
                                     // Header row (clickable to expand/collapse between compact & Screenshot 6 large Volumen trend)
                                     Row(
                                         modifier = Modifier
@@ -616,7 +616,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     .trainPilotClickable(SoftShape(16.dp)) { expandedAdviceDetails = !expandedAdviceDetails }
                                     .testTag("progress_advice_card")
                             ) {
-                                Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)) {
+                                Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         verticalAlignment = Alignment.CenterVertically,
