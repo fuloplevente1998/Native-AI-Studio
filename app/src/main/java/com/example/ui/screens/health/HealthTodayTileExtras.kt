@@ -284,23 +284,11 @@ internal fun CalorieChartLegend(color: Color, label: String) {
 @Composable
 internal fun PulseDayDetail(pulse: com.repforge.app.healthreadings.PulseDayReading?, date: java.time.LocalDate, lang: com.example.model.AppLanguage) {
     val palette = LocalTrainPilotPalette.current
-    val locale = java.util.Locale.forLanguageTag(lang.name.lowercase())
-    val dateLabel = date.format(java.time.format.DateTimeFormatter.ofPattern("MMM d.", locale))
     fun bpm(v: Double?) = v?.let { "${kotlin.math.round(it).toInt()} bpm" } ?: "—"
     val samples = pulse?.displayedSamples.orEmpty()
     Column(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("health_pulse_day_detail"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("$dateLabel · " + tr(lang, "pulzus", "heart rate", "Puls", "puls"), style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold, color = palette.textPrimary)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PulseInnerBox(tr(lang, "Átlagpulzus", "Avg HR", "Ø Puls", "Puls mediu"), bpm(pulse?.averageBpm), Modifier.weight(1f))
-            PulseInnerBox(tr(lang, "Nyugalmi pulzus", "Resting HR", "Ruhepuls", "Puls în repaus"), bpm(pulse?.restingBpm), Modifier.weight(1f))
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PulseInnerBox(tr(lang, "Max. pulzus", "Max HR", "Max. Puls", "Puls max."), bpm(pulse?.observedMaxBpm), Modifier.weight(1f))
-            PulseInnerBox(tr(lang, "Min. pulzus", "Min HR", "Min. Puls", "Puls min."), bpm(pulse?.observedMinBpm), Modifier.weight(1f))
-        }
         Surface(shape = SoftShape(14.dp), color = palette.glassTile(palette.surfaceCard.copy(alpha = 0.7f)),
-            modifier = Modifier.fillMaxWidth().height(40.dp).trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), SoftShape(14.dp))) {
+            modifier = Modifier.fillMaxWidth().height(56.dp).trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), SoftShape(14.dp))) {
             if (samples.size < 2) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(tr(lang, "Nincs pulzus-idősor erre a napra", "No heart rate series for this day", "Keine Puls-Zeitreihe für diesen Tag", "Fără serie de puls pentru această zi"),
@@ -322,6 +310,14 @@ internal fun PulseDayDetail(pulse: com.repforge.app.healthreadings.PulseDayReadi
                 }
                 drawPath(line, color = Color(0xFFEF4444), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
             }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PulseInnerBox(tr(lang, "Átlagpulzus", "Avg HR", "Ø Puls", "Puls mediu"), bpm(pulse?.averageBpm), Modifier.weight(1f))
+            PulseInnerBox(tr(lang, "Nyugalmi pulzus", "Resting HR", "Ruhepuls", "Puls în repaus"), bpm(pulse?.restingBpm), Modifier.weight(1f))
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PulseInnerBox(tr(lang, "Max. pulzus", "Max HR", "Max. Puls", "Puls max."), bpm(pulse?.observedMaxBpm), Modifier.weight(1f))
+            PulseInnerBox(tr(lang, "Min. pulzus", "Min HR", "Min. Puls", "Puls min."), bpm(pulse?.observedMinBpm), Modifier.weight(1f))
         }
     }
 }
