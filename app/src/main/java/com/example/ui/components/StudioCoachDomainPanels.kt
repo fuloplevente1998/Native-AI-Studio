@@ -70,7 +70,7 @@ private fun CoachInfoPill(text: String) {
     val palette = LocalTrainPilotPalette.current
     Text(text, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall,
         modifier = Modifier.border(1.dp, palette.cardBorder.copy(alpha = .7f), RoundedCornerShape(50))
-            .padding(horizontal = 10.dp, vertical = 4.dp))
+            .padding(horizontal = 10.dp, vertical = 8.dp))
 }
 
 /** Five dots: how many matching history entries back this advice (a missing history stays empty, never a made-up value). */
@@ -100,7 +100,7 @@ private fun CoachRecommendationMetadata(
         if (label != null) Surface(color = palette.glassStateTile(labelColor, labelColor.copy(alpha = .16f)), shape = chipShape,
             modifier = Modifier.trainPilotGlassRim(palette, chipShape, GlassMaterialRole.Tile)) {
             Text(label, color = labelColor, style = MaterialTheme.typography.labelSmall,
-                modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp).testTag("studio_coach_action_$id"))
+                modifier = Modifier.padding(horizontal = 7.dp, vertical = 7.dp).testTag("studio_coach_action_$id"))
         }
         Text(listOfNotNull(target.takeIf(String::isNotBlank), sets?.let { "${it}×" }).joinToString(" · "),
             color = palette.textSecondary, style = MaterialTheme.typography.labelMedium,

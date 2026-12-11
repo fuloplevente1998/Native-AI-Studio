@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.components.TrainPilotMenuItem
 
 import com.example.ui.theme.GlassMaterialRole
@@ -290,7 +291,7 @@ fun ExerciseLibraryScreen(
                                     if (state.exerciseSwapMode) {
                                         if (canRemove) {
                                             Box(Modifier.size(48.dp)
-                                                .trainPilotClickable(SoftShape(12.dp)) { confirmRemove = true }
+                                                .trainPilotClickable(TrainPilotIconButtonShape) { confirmRemove = true }
                                                 .testTag("exercise_library_remove_active"), contentAlignment = Alignment.Center) {
                                                 Icon(Icons.Default.DeleteOutline, removeLabel, tint = palette.danger)
                                             }

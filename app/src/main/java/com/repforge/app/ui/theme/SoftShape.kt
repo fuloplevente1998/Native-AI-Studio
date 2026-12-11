@@ -11,6 +11,9 @@ import androidx.compose.ui.unit.dp
 /** App-wide soft corner (1.7.4): panels, cards, windows and their thin frames share one 26 dp radius. */
 val TrainPilotSoftCorner: Dp = 26.dp
 
+/** Square icon buttons (48 dp): soft 20 dp corner, deliberately not a full circle. */
+val TrainPilotIconButtonShape: RoundedCornerShape = RoundedCornerShape(20.dp)
+
 /**
  * A corner that grows with the element: legacy radii below 10 dp (tiny tags, emblem details) stay as they are;
  * wide controls and rows become capsules up to [TrainPilotSoftCorner]; squarer tiles get 30% of their short side.

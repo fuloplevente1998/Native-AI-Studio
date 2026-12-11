@@ -257,7 +257,7 @@ fun LogWorkoutDetailScreen(
                                     .trainPilotClickable(shape, stretchOnDrag = true) { onToggleExpandedExercise(index) }
                                     .semantics { stateDescription = expansionState }
                                     .testTag("log_exercise_card_$index")
-                                    .padding(horizontal = 4.dp, vertical = 3.dp),
+                                    .padding(horizontal = 4.dp, vertical = 7.dp),
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -286,7 +286,7 @@ fun LogWorkoutDetailScreen(
                                 )
                             }
 
-                            if (expanded) Column(Modifier.padding(horizontal = 4.dp, vertical = 3.dp)) {
+                            if (expanded) Column(Modifier.padding(horizontal = 4.dp, vertical = 7.dp)) {
                                 Spacer(modifier = Modifier.height(10.dp))
                                 HorizontalDivider(color = palette.cardBorder)
                                 Spacer(modifier = Modifier.height(8.dp))

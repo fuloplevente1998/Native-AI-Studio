@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.paletteGradientChrome
 import androidx.compose.ui.graphics.Color
 import com.example.ui.theme.glassTile
@@ -132,10 +133,10 @@ internal fun StudioRestTimerDock(
                             )
                             // #347: only the arrow (pointing down = collapse); no "compact mode" caption.
                             val collapse = tr(lang, "Pihenő összecsukása", "Collapse rest timer", "Pause zuklappen", "Restrânge pauza")
-                            Box(Modifier.size(48.dp).trainPilotClickable(RoundedCornerShape(50)) { onLarge(false) }
+                            Box(Modifier.size(48.dp).trainPilotClickable(TrainPilotIconButtonShape) { onLarge(false) }
                                 .semantics { contentDescription = collapse }.testTag("rest_dock_collapse"),
                                 contentAlignment = Alignment.Center) {
-                                Surface(shape = RoundedCornerShape(50), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
+                                Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
                                     Icon(Icons.Default.ExpandMore, null, tint = palette.textSecondary,
                                         modifier = Modifier.padding(4.dp).size(18.dp))
                                 }

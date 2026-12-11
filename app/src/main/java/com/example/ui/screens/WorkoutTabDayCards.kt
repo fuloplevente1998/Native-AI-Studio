@@ -223,7 +223,7 @@ private fun WorkoutDayCard(
                 Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
                     color = palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (!compact) Surface(shape = SoftShape(8.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
+            if (!compact) Surface(shape = SoftShape(12.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
                 Text(programEquipmentSummary(day.exercises.ifEmpty { program.days.flatMap { it.exercises } },
                     program.tagsHu.firstOrNull().orEmpty(), language),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), color = palette.primary,

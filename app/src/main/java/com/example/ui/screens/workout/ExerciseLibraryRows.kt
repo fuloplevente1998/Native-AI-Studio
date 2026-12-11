@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -101,7 +102,7 @@ private fun ExerciseMoreMenu(ex: ExerciseItem, name: String, inQueue: Boolean, s
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(48.dp)
-                .trainPilotClickable(SoftShape(10.dp), stretchOnDrag = true) { onOpenChange(true) }
+                .trainPilotClickable(TrainPilotIconButtonShape, stretchOnDrag = true) { onOpenChange(true) }
                 .semantics { contentDescription = trW(state.language, "További műveletek: $name", "More actions: $name", "Weitere Aktionen: $name", "Mai multe acțiuni: $name") }
                 .testTag("exercise_library_more_${ex.id}")
         ) { Icon(Icons.Default.MoreVert, contentDescription = null, tint = palette.textSecondary) }

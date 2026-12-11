@@ -423,7 +423,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         modifier = Modifier
                                                             .widthIn(min = 48.dp).heightIn(min = 48.dp)
                                                             .testTag("stats_pr_close")
-                                                            .trainPilotClickable(SoftShape(8.dp)) { onSelectExpandedStatsCard(0) }
+                                                            .trainPilotClickable(SoftShape(12.dp)) { onSelectExpandedStatsCard(0) }
                                                     ) {
                                                         Text(trL(uiState.language, "Bezárás", "Close", "Schließen", "Închide"), style = MaterialTheme.typography.labelSmall, color = palette.primary)
                                                         Icon(imageVector = Icons.Default.ExpandLess, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
@@ -473,7 +473,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                     Row(
                                                         verticalAlignment = Alignment.CenterVertically,
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                        modifier = Modifier.trainPilotClickable(SoftShape(8.dp)) { onSelectExpandedStatsCard(1) }
+                                                        modifier = Modifier.trainPilotClickable(SoftShape(12.dp)) { onSelectExpandedStatsCard(1) }
                                                     ) {
                                                         Text(trL(uiState.language, "Bezárás", "Close", "Schließen", "Închide"), style = MaterialTheme.typography.labelSmall, color = palette.primary)
                                                         Icon(imageVector = Icons.Default.ExpandLess, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
@@ -513,7 +513,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                     Row(
                                                         verticalAlignment = Alignment.CenterVertically,
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                        modifier = Modifier.trainPilotClickable(SoftShape(8.dp)) { onSelectExpandedStatsCard(2) }
+                                                        modifier = Modifier.trainPilotClickable(SoftShape(12.dp)) { onSelectExpandedStatsCard(2) }
                                                     ) {
                                                         Text(trL(uiState.language, "Bezárás", "Close", "Schließen", "Închide"), style = MaterialTheme.typography.labelSmall, color = palette.primary)
                                                         Icon(imageVector = Icons.Default.ExpandLess, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
@@ -549,7 +549,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                     Row(
                                                         verticalAlignment = Alignment.CenterVertically,
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                        modifier = Modifier.trainPilotClickable(SoftShape(8.dp)) { onSelectExpandedStatsCard(3) }
+                                                        modifier = Modifier.trainPilotClickable(SoftShape(12.dp)) { onSelectExpandedStatsCard(3) }
                                                     ) {
                                                         Text(trL(uiState.language, "Bezárás", "Close", "Schließen", "Închide"), style = MaterialTheme.typography.labelSmall, color = palette.primary)
                                                         Icon(imageVector = Icons.Default.ExpandLess, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))

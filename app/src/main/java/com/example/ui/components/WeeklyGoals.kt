@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -157,7 +158,7 @@ fun WeeklyGoalsCompact(
                     }
                 }
             }
-            val goalControlShape = RoundedCornerShape(50)
+            val goalControlShape = TrainPilotIconButtonShape
             if (onGoals != null && expanded != false) Surface(shape = goalControlShape, color = p.glassStateTile(p.primary, p.primary.copy(alpha = 0.12f)),
                 modifier = Modifier.size(if (expanded == null) 44.dp else 48.dp)
                     .then(if (p.isLiquidGlass) Modifier.trainPilotGlassRim(p, goalControlShape, com.example.ui.theme.GlassMaterialRole.Button) else Modifier)

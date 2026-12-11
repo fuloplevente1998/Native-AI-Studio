@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.repforge.app.ui.theme.trainPilotClickable
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
@@ -170,7 +171,7 @@ private fun JournalDetailDialog(state: JournalUiState, text: Resources, language
                     if (com.example.ui.theme.LocalTrainPilotPalette.current.isLiquidGlass) {
                         com.example.ui.components.TrainPilotRedCloseButton(onClick = model::closeDetails, enabled = !state.deleting, testTag = "journal_details_close", closeDescription = text.getString(R.string.journal_close))
                     } else IconButton(onClick = model::closeDetails, enabled = !state.deleting,
-                        modifier = Modifier.size(48.dp).testTag("journal_details_close").background(colors.danger, RoundedCornerShape(50))) {
+                        modifier = Modifier.size(48.dp).testTag("journal_details_close").background(colors.danger, TrainPilotIconButtonShape)) {
                         Icon(Icons.Default.Close, text.getString(R.string.journal_close), tint = colors.dangerText)
                     }
                 }

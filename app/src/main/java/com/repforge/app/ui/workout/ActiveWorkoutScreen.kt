@@ -754,7 +754,7 @@ fun ActiveWorkoutHeader(
                     modifier = Modifier
                         .clip(SoftShape(8.dp).contentSafeShape())
                         .background(colors.card2)
-                        .trainPilotClickable(SoftShape(8.dp), onClick = onOwnershipAction)
+                        .trainPilotClickable(SoftShape(12.dp), onClick = onOwnershipAction)
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1151,7 +1151,7 @@ fun RestTimerFloatingBar(
     val context = LocalContext.current
     val strings = remember(context, language) { nativeResources(context, language) }
     Column(Modifier.fillMaxWidth().clip(SoftShape(14.dp).contentSafeShape()).background(colors.card2)
-        .trainPilotBorder(1.dp, colors.emphasisBorder, SoftShape(14.dp)).padding(horizontal = 12.dp, vertical = 4.dp)) {
+        .trainPilotBorder(1.dp, colors.emphasisBorder, SoftShape(14.dp)).padding(horizontal = 12.dp, vertical = 8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("⏱ ${remainingSec / 60}:${(remainingSec % 60).toString().padStart(2, '0')}",
                 color = colors.accentText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
@@ -1169,7 +1169,7 @@ fun RestTimerFloatingBar(
             TextButton(onClick = { onAdjust(-15) }, enabled = canAdjust) { Text("-15s", color = colors.text, fontSize = 11.sp) }
             TextButton(onClick = { onAdjust(15) }, enabled = canAdjust) { Text("+15s", color = colors.text, fontSize = 11.sp) }
             Button(onClick = onSkip, enabled = canAdjust, modifier = Modifier.testTag("workout_rest_skip"),
-                shape = SoftShape(8.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.accent)) {
+                shape = SoftShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.accent)) {
                 Text(strings.getString(R.string.native_workout_component_skip), color = colors.onAccent,
                     fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }

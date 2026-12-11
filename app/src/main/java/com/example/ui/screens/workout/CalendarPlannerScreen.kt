@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.components.TrainPilotIconButton
 
 import com.example.ui.theme.liquidDropMaterial
@@ -222,7 +223,7 @@ fun CalendarPlannerScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
-                                    .trainPilotClickable(SoftShape(8.dp)) { timeSel = tm }
+                                    .trainPilotClickable(SoftShape(12.dp)) { timeSel = tm }
                             ) {
                                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
                                     Text(tm, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = if (isSel) palette.onPrimary else palette.textPrimary)
@@ -472,13 +473,13 @@ fun CalendarPlannerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(50),
+                            shape = TrainPilotIconButtonShape,
                             color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                             modifier = Modifier
-                                .size(if (palette.isLiquidGlass) 48.dp else 36.dp)
-                                .liquidDropMaterial(palette, RoundedCornerShape(50), GlassMaterialRole.Button)
-                                .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(50))
-                                .trainPilotClickable(RoundedCornerShape(50)) { openedDay = null; onSelectMonth(displayedYearMonth.minusMonths(1).toString()) }
+                                .size(48.dp)
+                                .liquidDropMaterial(palette, TrainPilotIconButtonShape, GlassMaterialRole.Button)
+                                .trainPilotBorder(1.dp, palette.cardBorder, TrainPilotIconButtonShape)
+                                .trainPilotClickable(TrainPilotIconButtonShape) { openedDay = null; onSelectMonth(displayedYearMonth.minusMonths(1).toString()) }
                                 .testTag("calendar_prev_month")
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -498,13 +499,13 @@ fun CalendarPlannerScreen(
 
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Surface(
-                                shape = RoundedCornerShape(50),
+                                shape = TrainPilotIconButtonShape,
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                                 modifier = Modifier
-                                    .size(if (palette.isLiquidGlass) 48.dp else 36.dp)
-                                .liquidDropMaterial(palette, RoundedCornerShape(50), GlassMaterialRole.Button)
-                                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(50))
-                                    .trainPilotClickable(RoundedCornerShape(50)) { openedDay = null; onSelectMonth(displayedYearMonth.plusMonths(1).toString()) }
+                                    .size(48.dp)
+                                .liquidDropMaterial(palette, TrainPilotIconButtonShape, GlassMaterialRole.Button)
+                                    .trainPilotBorder(1.dp, palette.cardBorder, TrainPilotIconButtonShape)
+                                    .trainPilotClickable(TrainPilotIconButtonShape) { openedDay = null; onSelectMonth(displayedYearMonth.plusMonths(1).toString()) }
                                     .testTag("calendar_next_month")
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
@@ -518,12 +519,12 @@ fun CalendarPlannerScreen(
 
                             if (state.currentSubScreen == SubScreen.CALENDAR_PLANNER) {
                                 Surface(
-                                    shape = SoftShape(12.dp),
+                                    shape = TrainPilotIconButtonShape,
                                     color = palette.danger.copy(alpha = 0.12f),
                                     modifier = Modifier
                                         .size(48.dp)
-                                        .border(1.dp, palette.danger.copy(alpha = 0.5f), SoftShape(12.dp))
-                                        .trainPilotClickable(SoftShape(12.dp)) { onBack() }
+                                        .border(1.dp, palette.danger.copy(alpha = 0.5f), TrainPilotIconButtonShape)
+                                        .trainPilotClickable(TrainPilotIconButtonShape) { onBack() }
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Text(
@@ -863,7 +864,7 @@ fun CalendarPlannerScreen(
                                             color = palette.primary.copy(alpha = 0.16f),
                                             modifier = Modifier
                                                 .heightIn(min = 48.dp)
-                                                .trainPilotClickable(SoftShape(8.dp)) {
+                                                .trainPilotClickable(SoftShape(12.dp)) {
                                                     openedDay = null
                                                     onOpenWorkoutDetail(ev.id)
                                                 }
