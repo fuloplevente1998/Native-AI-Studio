@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.activeWorkoutFrame
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
 import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
@@ -269,7 +270,7 @@ fun ActiveTimedWorkoutScreen(
             }
             item {
                 // 2775: same header as the strength screen + shared exercise title row.
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(modifier = Modifier.activeWorkoutFrame(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     com.example.ui.components.StudioActiveWorkoutTop(uiState, workoutExercises, currentIdx,
                         onBack, onOpenSettings, onSwitchExercise)
                     com.example.ui.components.StudioActiveExerciseTitleRow(uiState.language, exerciseNameHu,

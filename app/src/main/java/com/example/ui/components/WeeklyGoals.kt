@@ -196,7 +196,7 @@ private fun WeeklyGoalBar(label: String, value: String, fraction: Float, modifie
  */
 @Composable
 fun WeeklyDayBars(days: List<LocalDate>, values: List<Double?>, label: (LocalDate, Double?) -> String, tag: String,
-    lang: String = "hu", showScale: Boolean = false, detailIcon: ImageVector? = null) {
+    lang: String = "hu", showScale: Boolean = false, detailIcon: ImageVector? = null, onSelected: (Int) -> Unit = {}) {
     val p = LocalTrainPilotPalette.current
     if (days.isEmpty() || values.isEmpty() || values.none { it != null }) return
     val max = values.filterNotNull().maxOrNull()?.coerceAtLeast(1.0) ?: 1.0
@@ -243,7 +243,7 @@ fun WeeklyDayBars(days: List<LocalDate>, values: List<Double?>, label: (LocalDat
                     val color = trainPilotChartMarkColor(selected, p.primary, p.textSecondary)
                     Box(
                         Modifier.weight(1f).fillMaxHeight()
-                            .trainPilotClickable(SoftShape(6.dp)) { sel = i }
+                            .trainPilotClickable(SoftShape(6.dp)) { sel = i; onSelected(i) }
                             .trainPilotChartSelection(selected, label(days[i], v))
                             .testTag("${tag}_$i"),
                         contentAlignment = Alignment.BottomCenter

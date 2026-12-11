@@ -74,9 +74,9 @@ internal fun ExerciseDetailMetadata(exercise: ExerciseItem, language: AppLanguag
     val palette = LocalTrainPilotPalette.current
     val openVideo = com.example.ui.components.LocalOpenExerciseVideo.current
     val photoInteraction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-    BoxWithConstraints(Modifier.padding(14.dp)) {
+    BoxWithConstraints(Modifier.padding(10.dp)) {
         val stacked = maxWidth < 270.dp || LocalDensity.current.fontScale >= 1.4f
-        val photoSize = if (maxWidth < 340.dp) 96.dp else 120.dp
+        val photoSize = if (maxWidth < 340.dp) 84.dp else 96.dp
         val picture: @Composable () -> Unit = {
             Image(
                 bitmap = photo,
@@ -88,17 +88,22 @@ internal fun ExerciseDetailMetadata(exercise: ExerciseItem, language: AppLanguag
             )
         }
         val information: @Composable () -> Unit = {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val field: @Composable (Pair<String, String>, Modifier) -> Unit = { (label, value), m ->
+                Column(m) {
+                    Text(label, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                    Text(
+                        value,
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = palette.textPrimary
+                    )
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(caption, style = MaterialTheme.typography.labelLarge, color = palette.primary)
-                metadata.forEach { (label, value) ->
-                    Column {
-                        Text(label, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                        Text(
-                            value,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = palette.textPrimary
-                        )
-                    }
+                field(metadata[0], Modifier)
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    field(metadata[1], Modifier.weight(1f, fill = false))
+                    field(metadata[2], Modifier.weight(1f, fill = false))
                 }
             }
         }

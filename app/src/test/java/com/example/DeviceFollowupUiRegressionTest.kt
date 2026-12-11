@@ -120,6 +120,6 @@ class DeviceFollowupUiRegressionTest {
         }
         assertHeader(strings.editProgramTitle, "program_editor_body")
         compose.runOnIdle { detail = true }
-        assertHeader(strings.detailsAction, "exercise_detail_body")
+        assertHeader(exercise.nameHu, "exercise_detail_body")
     }
 }
