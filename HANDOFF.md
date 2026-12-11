@@ -3,7 +3,7 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
-## Állapot: 1.7.2 beta (telefon `284700`, Wear `284702`); #537 mainen; 1.7.1 (`284600`) korábbi
+## Állapot: 1.7.3 beta (telefon `284800`, Wear `284802`); 1.7.2 (`284700`) korábbi
 
 - Mind a 140 AI-videó kész (88 új/javított az 1.6.8 óta). [Play szöveg](docs/play-release-notes/1.7.md), [hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md).
 - Play Console jelenlegi verzió: 1.6.7 (`284200`, a felhasználó megerősítette). Az 1.7 Play-jegyzet az 1.6.7 óta minden újítást tartalmaz (74 videó, alternatívák, Felszerelésem, Folytatás a kártyán).
@@ -35,6 +35,6 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Felszerelés chip egy sor, Alternatívák a részleteken, sorozatsor oszlopfejléc, képernyőkatalógus, fejléc ✎ testreszabás, fő nav felül/alul (Beállítások). [FIXES](docs/FIXES_172_gyujto.md), [Play szöveg](docs/play-release-notes/1.7.2.md).
 - Készüléken nem ellenőrzött: a liquid alsó fülsáv és a ✎ kinézete. Napló/Coach dock nincs jóváhagyva.
 
-## 1.7.3 gyűjtő (`claude/fixes-1-7-3`, draft PR, CI zöld `b0e0ac04`)
+## 1.7.3 (`claude/fixes-1-7-3`, #539, CI zöld `b0e0ac04`, verzióemelés kész)
 
 - Csempe-hézag javítás, „Téma és testreszabás” kártya, kapszula fejlécgombok. [FIXES](docs/FIXES_173_gyujto.md). Egységes kapszula gombcsalád kész. Nyitott: készülékteszt; merge/1.7.3 verzió csak engedéllyel. A téves 1.7.1 release törölve (felhasználó).
