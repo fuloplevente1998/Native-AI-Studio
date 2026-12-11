@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.model.AppLanguage
-import com.example.ui.screens.health.PulseDayDetail
+import com.example.ui.screens.PulseDayDetail
 import com.example.ui.theme.TrainPilotTheme
 import com.repforge.app.healthreadings.HeartSample
 import com.repforge.app.healthreadings.PulseDayReading
