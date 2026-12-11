@@ -37,4 +37,4 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 ## 1.7.3 kiadva (`v1.7.3-2848-3bf9e316342a`, telefon `284800`, Wear `284802`); 1.7.4 gyűjtő (`claude/fixes-1-7-4`)
 
 - 1.7.3: kapszula gombcsalád, „Téma és testreszabás”, csempe-hézag. Készüléken nem ellenőrzött. [FIXES](docs/FIXES_173_gyujto.md).
-- 1.7.4 kiadva (`v1.7.4-2849-8a1694414bd2`; verzióemelés nélküli build: #542 `6ddb4767`). 1.7.6 gyűjtő (#543): lebegő Fejlődési javaslat lap, lágy menük mindenhol. [FIXES](docs/FIXES_176_gyujto.md). Liquid és lebegő lap készüléken nem ellenőrzött.
+- 1.7.4 kiadva; Play jegyzet (`docs/play-release-notes/1.7.4.md`) mostantól az 1.7-től minden újítást tartalmaz (HU/DE/EN/RO, telefon és Wear, mind ≤500 karakter). 1.7.6 gyűjtő mainen (#543). [FIXES](docs/FIXES_176_gyujto.md).
