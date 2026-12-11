@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -40,12 +41,12 @@ fun ProgramTypeEmblemIcon(
     val accent = if (isHighlighted) palette.primary else palette.textPrimary
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = SoftShape(14.dp),
         color = if (isHighlighted) palette.primary.copy(alpha = 0.16f) else palette.glassTile(palette.surfaceElevated, elevated = true),
         modifier = modifier.trainPilotBorder(
             1.dp,
             if (isHighlighted) palette.primary.copy(alpha = 0.5f) else palette.cardBorder,
-            RoundedCornerShape(14.dp)
+            SoftShape(14.dp)
         )
     ) {
         val goldColor = palette.primary

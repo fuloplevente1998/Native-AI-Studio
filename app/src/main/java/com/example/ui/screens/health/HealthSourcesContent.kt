@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -91,13 +92,13 @@ internal fun HealthSourcesContent(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 color = palette.primary.copy(alpha = 0.42f),
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 52.dp)
-                    .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.65f), RoundedCornerShape(16.dp))
-                    .trainPilotClickable(RoundedCornerShape(16.dp), enabled = !uiState.healthSyncBusy) { onTriggerHealthSync() }
+                    .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.65f), SoftShape(16.dp))
+                    .trainPilotClickable(SoftShape(16.dp), enabled = !uiState.healthSyncBusy) { onTriggerHealthSync() }
                     .testTag("health_sync_button")
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -110,13 +111,13 @@ internal fun HealthSourcesContent(
                 }
             }
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 color = palette.glassTile(palette.surfaceCard),
-                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(16.dp))
+                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(16.dp))
                     .weight(1f)
                     .heightIn(min = 52.dp)
-                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
-                    .trainPilotClickable(RoundedCornerShape(16.dp)) { onRequestHealthPermissions() }
+                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
+                    .trainPilotClickable(SoftShape(16.dp)) { onRequestHealthPermissions() }
                     .testTag("health_open_permissions_button")
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -134,12 +135,12 @@ internal fun HealthSourcesContent(
         if (uiState.showConnectedWatch) {
             Spacer(Modifier.height(10.dp))
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = SoftShape(20.dp),
                 color = palette.glassTile(palette.surfaceCard),
-                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(20.dp))
+                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(20.dp))
                     .fillMaxWidth()
-                    .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
-                    .trainPilotClickable(RoundedCornerShape(20.dp)) {
+                    .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.5f), SoftShape(20.dp))
+                    .trainPilotClickable(SoftShape(20.dp)) {
                         closeSheet()
                         onNavigateToSubScreen(SubScreen.WATCH_AND_SYNC)
                     }

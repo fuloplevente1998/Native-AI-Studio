@@ -3,6 +3,7 @@ package com.example.ui.components
 import androidx.compose.foundation.layout.*
 import com.repforge.app.ui.theme.trainPilotClickable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -67,7 +68,7 @@ internal fun StudioCompactRestControls(
                 verticalAlignment = Alignment.CenterVertically) {
                 @Composable fun action(tag: String, description: String, highlighted: Boolean = false,
                     click: () -> Unit, content: @Composable () -> Unit) {
-                    val shape = RoundedCornerShape(8.dp)
+                    val shape = SoftShape(8.dp)
                     Box(Modifier.size(48.dp).testTag("compact_rest_" + tag)
                         .semantics { contentDescription = description }
                         .trainPilotClickable(shape, enabled = enabled, onClick = click),

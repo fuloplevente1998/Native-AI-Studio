@@ -4,6 +4,7 @@ import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
 import com.repforge.app.ui.theme.TrainPilotButton as Button
@@ -28,10 +29,10 @@ internal fun StudioPausedWorkoutActions(workoutId: String, phoneControls: Boolea
     var pendingId by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(workoutId) { if (pendingId != workoutId) pendingId = null }
     StudioAdaptiveControlRow(minimumWidth = 148.dp) {
-        Button(onClick = onContinue, enabled = !busy, shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+        Button(onClick = onContinue, enabled = !busy, shape = SoftShape(14.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)
             .testTag("home_continue_workout_button")) { Text(continueLabel) }
         com.repforge.app.ui.theme.TrainPilotNegativeButton(onClick = { pendingId = workoutId },
-            enabled = !busy && phoneControls && workoutId.isNotBlank(), shape = RoundedCornerShape(14.dp),
+            enabled = !busy && phoneControls && workoutId.isNotBlank(), shape = SoftShape(14.dp),
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("home_discard_workout_button")) {
             Text(word("Elvetés", "Discard", "Verwerfen", "Renunță"))
         }

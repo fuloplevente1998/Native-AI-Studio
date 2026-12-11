@@ -3,6 +3,7 @@ package com.example.ui.components
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxColors
 import androidx.compose.material3.CheckboxDefaults
@@ -53,7 +54,7 @@ internal fun TrainPilotSlider(
     val source = remember { MutableInteractionSource() }
     CompositionLocalProvider(LocalRippleConfiguration provides null) {
         Slider(value = value, onValueChange = onValueChange,
-            modifier = modifier.trainPilotPressIndication(RoundedCornerShape(14.dp), source, enabled, trackDrag = true),
+            modifier = modifier.trainPilotPressIndication(SoftShape(14.dp), source, enabled, trackDrag = true),
             enabled = enabled, valueRange = valueRange, steps = steps,
             onValueChangeFinished = onValueChangeFinished, colors = colors, interactionSource = source)
     }
@@ -73,7 +74,7 @@ internal fun TrainPilotCheckbox(
     val source = remember { MutableInteractionSource() }
     CompositionLocalProvider(LocalRippleConfiguration provides null) {
         Checkbox(checked, onCheckedChange,
-            modifier.trainPilotPressIndication(RoundedCornerShape(12.dp), source, enabled),
+            modifier.trainPilotPressIndication(SoftShape(12.dp), source, enabled),
             enabled, colors, interactionSource = source)
     }
 }

@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import com.example.ui.components.TrainPilotSlider as Slider
 import androidx.compose.material3.Text
@@ -114,7 +115,7 @@ private fun LiquidGlassBackdropPicker(access: GlassThemeAccess, language: AppLan
 
 @Composable
 private fun LiquidGlassMaterialPreview(p: TrainPilotPalette, language: AppLanguage) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     val kyant = KyantGlass.active(p) && LocalGlassOpticsEnabled.current
     val kyantLayer = if (kyant) rememberLayerBackdrop() else null
     val previewScene = kyantLayer?.let { rememberKyantScene(it, samplesContent = true) }
@@ -132,7 +133,7 @@ private fun LiquidGlassMaterialPreview(p: TrainPilotPalette, language: AppLangua
             verticalAlignment = Alignment.CenterVertically) {
             repeat(12) { i ->
                 Box(Modifier.width(34.dp).height((44 + (i * 37 % 104)).dp)
-                    .background(if (i % 2 == 0) p.primary else p.secondary.copy(alpha = .65f), RoundedCornerShape(12.dp)))
+                    .background(if (i % 2 == 0) p.primary else p.secondary.copy(alpha = .65f), SoftShape(12.dp)))
             }
         }
         val glass = when {

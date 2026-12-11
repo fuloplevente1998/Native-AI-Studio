@@ -29,6 +29,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -227,7 +228,7 @@ internal fun OutdoorGpsDashboard(
                             MetricsPanel(state, strings, showTimer = false, overMap = true)
                             if (state.error.isNotBlank()) {
                                 val backing = if (palette.isLiquidGlass) {
-                                    Modifier.background(outdoorMapOverlayBacking(palette), RoundedCornerShape(12.dp))
+                                    Modifier.background(outdoorMapOverlayBacking(palette), SoftShape(12.dp))
                                         .padding(horizontal = 8.dp, vertical = 4.dp)
                                 } else Modifier
                                 Text(state.error, color = palette.danger,
@@ -253,10 +254,10 @@ internal fun OutdoorGpsDashboard(
                         .testTag("outdoor_dashboard_body"),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Surface(shape = RoundedCornerShape(20.dp), color = palette.surfaceCard,
+                    Surface(shape = SoftShape(20.dp), color = palette.surfaceCard,
                         modifier = Modifier.fillMaxWidth()
                             .height(compactMapHeight).testTag("outdoor_compact_map_card")
-                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.45f), RoundedCornerShape(20.dp))) {
+                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.45f), SoftShape(20.dp))) {
                         Column(Modifier.padding(6.dp)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 ActivityPicker(state, actions, Modifier.weight(1f))
@@ -313,15 +314,15 @@ private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: Outdoor
         AppLanguage.HU -> "Törlés"
     }
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = SoftShape(16.dp),
         color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
         modifier = Modifier
             .fillMaxWidth()
-            .liquidDropMaterial(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Performance, live = false)
+            .liquidDropMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Performance, live = false)
             .trainPilotBorder(
                 1.dp,
                 if (state.hasManualDistance) palette.primary.copy(alpha = 0.55f) else palette.cardBorder,
-                RoundedCornerShape(16.dp)
+                SoftShape(16.dp)
             )
             .testTag("outdoor_manual_distance_card")
     ) {
@@ -352,7 +353,7 @@ private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: Outdoor
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 // 2772: app-style compact field (48 dp, rounded, palette colours) instead of the square Material box.
-                val fieldShape = RoundedCornerShape(12.dp)
+                val fieldShape = SoftShape(12.dp)
                 androidx.compose.foundation.text.BasicTextField(
                     value = state.manualDistanceInput,
                     onValueChange = actions.onManualDistanceInputChange,
@@ -452,10 +453,10 @@ private fun DashboardHeader(state: OutdoorGpsDisplay, actions: OutdoorGpsActions
         }
         else -> state.title
     }
-    Surface(shape = RoundedCornerShape(16.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-        modifier = Modifier.background(if (fullscreen) outdoorMapOverlayBacking(palette) else Color.Transparent, RoundedCornerShape(16.dp))
-            .liquidDropMaterial(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Performance, live = false)
-            .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(16.dp))) {
+    Surface(shape = SoftShape(16.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
+        modifier = Modifier.background(if (fullscreen) outdoorMapOverlayBacking(palette) else Color.Transparent, SoftShape(16.dp))
+            .liquidDropMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Performance, live = false)
+            .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(16.dp))) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             if (fullscreen) {
                 com.example.ui.components.TrainPilotRedCloseButton(actions.back, testTag = "gps_close_fullscreen")
@@ -510,9 +511,9 @@ private fun ActivityPicker(state: OutdoorGpsDisplay, actions: OutdoorGpsActions,
 private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, showTimer: Boolean, overMap: Boolean = false) {
     val copy = outdoorCopy(state.language)
     val palette = LocalTrainPilotPalette.current
-    Surface(shape = RoundedCornerShape(18.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-        modifier = Modifier.background(if (overMap) outdoorMapOverlayBacking(palette) else Color.Transparent, RoundedCornerShape(18.dp))
-            .liquidDropMaterial(palette, RoundedCornerShape(18.dp), GlassMaterialRole.Performance, live = false)) {
+    Surface(shape = SoftShape(18.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
+        modifier = Modifier.background(if (overMap) outdoorMapOverlayBacking(palette) else Color.Transparent, SoftShape(18.dp))
+            .liquidDropMaterial(palette, SoftShape(18.dp), GlassMaterialRole.Performance, live = false)) {
         Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (showTimer) Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -539,10 +540,10 @@ private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, sh
 @Composable
 private fun MetricTile(metric: Triple<String, String, String>, highlighted: Boolean, modifier: Modifier) {
     val palette = LocalTrainPilotPalette.current
-    Surface(shape = RoundedCornerShape(12.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.background,
-        modifier = modifier.liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Performance, live = false)
+    Surface(shape = SoftShape(12.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.background,
+        modifier = modifier.liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Performance, live = false)
             .trainPilotBorder(1.dp, if (highlighted) palette.primary.copy(alpha = 0.5f) else palette.cardBorder,
-            RoundedCornerShape(12.dp))) {
+            SoftShape(12.dp))) {
         Column(Modifier.padding(6.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(metric.first, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -558,9 +559,9 @@ private fun MetricTile(metric: Triple<String, String, String>, highlighted: Bool
 private fun DashboardControls(state: OutdoorGpsDisplay, strings: LocalizedStrings, actions: OutdoorGpsActions, overMap: Boolean = false) {
     val copy = outdoorCopy(state.language)
     val palette = LocalTrainPilotPalette.current
-    Surface(shape = RoundedCornerShape(16.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-        modifier = Modifier.background(if (overMap) outdoorMapOverlayBacking(palette) else Color.Transparent, RoundedCornerShape(16.dp))
-            .liquidDropMaterial(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Performance, live = false)) {
+    Surface(shape = SoftShape(16.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
+        modifier = Modifier.background(if (overMap) outdoorMapOverlayBacking(palette) else Color.Transparent, SoftShape(16.dp))
+            .liquidDropMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Performance, live = false)) {
         BoxWithConstraints(Modifier.fillMaxWidth().padding(6.dp)) {
             val stack = maxWidth < 300.dp || LocalDensity.current.fontScale > 1.35f
             if (!state.started) {

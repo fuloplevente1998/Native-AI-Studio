@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
@@ -101,7 +102,7 @@ internal fun StudioActiveExerciseTitleRow(
 ) {
     val palette = LocalTrainPilotPalette.current
     Column(Modifier.fillMaxWidth().testTag("active_exercise_title_row"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Column(Modifier.fillMaxWidth().trainPilotClickable(RoundedCornerShape(12.dp)) { onOpenLibrary() }
+        Column(Modifier.fillMaxWidth().trainPilotClickable(SoftShape(12.dp)) { onOpenLibrary() }
             .padding(vertical = 2.dp).testTag("active_exercise_title")) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(name, modifier = Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium,
@@ -125,7 +126,7 @@ internal fun StudioActiveExerciseTitleRow(
                 reservedWidth = if (coachOwner != null && !coachExerciseId.isNullOrBlank()) 212.dp else 112.dp,
             )
             if (coachOwner != null && !coachExerciseId.isNullOrBlank()) StudioWorkoutCoachChip(coachExerciseId, coachOwner)
-            val shape = RoundedCornerShape(8.dp)
+            val shape = SoftShape(8.dp)
             Box(Modifier.heightIn(min = 48.dp).clip(shape)
                 .trainPilotClickable(shape) { exerciseId?.let(onOpenDetail) }
                 .testTag("active_exercise_kind_icon"), contentAlignment = Alignment.Center) {

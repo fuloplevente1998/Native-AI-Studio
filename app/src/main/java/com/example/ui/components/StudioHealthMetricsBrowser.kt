@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.Refresh
@@ -152,7 +153,7 @@ internal fun StudioHealthMetricsBrowser(
         rootInset = 0.dp,
         localWindow = true,
         top = {
-            val shape = RoundedCornerShape(18.dp)
+            val shape = SoftShape(18.dp)
             Surface(shape = shape,
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surface,
                 modifier = Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, shape)
@@ -160,7 +161,7 @@ internal fun StudioHealthMetricsBrowser(
                 Column(Modifier.fillMaxWidth().padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     pinnedHeader?.invoke()
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            val pillShape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(14.dp)
+            val pillShape = if (palette.isLiquidGlass) RoundedCornerShape(50) else SoftShape(14.dp)
             Surface(shape = pillShape, color = palette.overlayRoleFill(palette.glassTile(palette.surfaceCard), GlassMaterialRole.Button), modifier = Modifier
                 .then(if (LocalGlassOverlay.current && palette.isLiquidGlass) Modifier.overlayRoleRim(palette, pillShape, GlassMaterialRole.Button)
                     else Modifier.trainPilotGlassRim(palette, pillShape)).weight(1f).heightIn(min = 48.dp)
@@ -194,7 +195,7 @@ internal fun StudioHealthMetricsBrowser(
     ) { scrollModifier, topInset, bottomInset ->
         LazyColumn(
             state = listState,
-            modifier = scrollModifier.then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp)) else Modifier.trainPilotListPanel())
+            modifier = scrollModifier.then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel())
                 .testTag("health_journal_sheet_scroll"),
             contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 2.dp + topInset, bottom = 2.dp + bottomInset)
         ) {
@@ -235,7 +236,7 @@ internal fun StudioHealthMetricsBrowser(
                 val available = remember(metrics) { metrics.filter { it.isAvailable } }
                 Surface(color = Color.Transparent, modifier = Modifier.fillMaxWidth().trainPilotAnimatedExpansion()) {
                     Column {
-                        val headerShape = RoundedCornerShape(12.dp)
+                        val headerShape = SoftShape(12.dp)
                         Row(
                             Modifier.fillMaxWidth()
                                 .heightIn(min = 48.dp)
@@ -285,7 +286,7 @@ internal fun StudioHealthMetricsBrowser(
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     cells.forEach { (metricKey, title, value) ->
                                         val recordType = if (metricKey == "sleep") "SleepSessionRecord" else NativeDetailedHealthMetrics.recordType(metricKey)
-                                        val tileShape = RoundedCornerShape(10.dp)
+                                        val tileShape = SoftShape(10.dp)
                                         val role = if (type == recordType) GlassMaterialRole.Selection else GlassMaterialRole.Tile
                                         val legacyFill = if (type == recordType) palette.primary.copy(alpha = 0.16f)
                                             else if (palette.isLiquidGlass) palette.surfaceCard else palette.surfaceElevated

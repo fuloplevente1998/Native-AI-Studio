@@ -11,6 +11,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Pause
@@ -74,17 +75,17 @@ internal fun StudioRestTimerDock(
     if (!isLarge) {
         // COMPACT FLAT STICKY REST TIMER BAR
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = SoftShape(14.dp),
             color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard,
             modifier = Modifier
                 .fillMaxWidth()
-                .paletteGradientChrome(palette, RoundedCornerShape(14.dp), inset = true)
+                .paletteGradientChrome(palette, SoftShape(14.dp), inset = true)
                 .trainPilotBorder(
                     width = 1.dp,
                     color = if (uiState.restTimerRunning) palette.primary else palette.cardBorder,
-                    shape = RoundedCornerShape(14.dp)
+                    shape = SoftShape(14.dp)
                 )
-                .trainPilotClickable(RoundedCornerShape(14.dp)) { onLarge(true) }
+                .trainPilotClickable(SoftShape(14.dp)) { onLarge(true) }
                 .testTag("sticky_rest_timer_compact")
         ) {
             com.example.ui.components.StudioCompactRestControls(
@@ -98,12 +99,12 @@ internal fun StudioRestTimerDock(
     } else {
         // LARGE EXPANDED STICKY REST TIMER CARD (shown when scrolled down or expanded)
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = SoftShape(16.dp),
             color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard,
             modifier = Modifier
                 .fillMaxWidth()
-                .paletteGradientChrome(palette, RoundedCornerShape(16.dp), inset = true)
-                .trainPilotBorder(0.5.dp, palette.primary.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
+                .paletteGradientChrome(palette, SoftShape(16.dp), inset = true)
+                .trainPilotBorder(0.5.dp, palette.primary.copy(alpha = 0.35f), SoftShape(16.dp))
                 .testTag("sticky_rest_timer_large")
         ) {
             Column(modifier = Modifier.padding(12.dp)) {
@@ -131,10 +132,10 @@ internal fun StudioRestTimerDock(
                             )
                             // #347: only the arrow (pointing down = collapse); no "compact mode" caption.
                             val collapse = tr(lang, "Pihenő összecsukása", "Collapse rest timer", "Pause zuklappen", "Restrânge pauza")
-                            Box(Modifier.size(48.dp).trainPilotClickable(RoundedCornerShape(8.dp)) { onLarge(false) }
+                            Box(Modifier.size(48.dp).trainPilotClickable(SoftShape(8.dp)) { onLarge(false) }
                                 .semantics { contentDescription = collapse }.testTag("rest_dock_collapse"),
                                 contentAlignment = Alignment.Center) {
-                                Surface(shape = RoundedCornerShape(8.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
+                                Surface(shape = SoftShape(8.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
                                     Icon(Icons.Default.ExpandMore, null, tint = palette.textSecondary,
                                         modifier = Modifier.padding(4.dp).size(18.dp))
                                 }
@@ -199,7 +200,7 @@ internal fun StudioRestTimerDock(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     val enabled = uiState.phoneControlsWorkout && !uiState.watchControlPending
-                    val shape = RoundedCornerShape(12.dp)
+                    val shape = SoftShape(12.dp)
                     @Composable fun restAction(label: String, weight: Float, primary: Boolean, onClick: () -> Unit) {
                         Box(Modifier.weight(weight).height(48.dp)
                             .trainPilotClickable(shape, enabled = enabled, onClick = onClick),

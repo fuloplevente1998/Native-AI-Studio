@@ -2,6 +2,7 @@ package com.repforge.app.ui.onboarding
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,7 +28,7 @@ internal fun OnboardingProgress(language: AppLanguage, stage: Int, profileSkippe
         AppLanguage.DE -> listOf("Sprache", "Design", "Profil", "Zugriff")
         AppLanguage.RO -> listOf("Limbă", "Temă", "Profil", "Permisiuni")
     }
-    val shape = RoundedCornerShape(16.dp)
+    val shape = SoftShape(16.dp)
     Surface(shape = shape, color = palette.glassCardFill(palette.surfaceCard),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp)
             .trainPilotGlassRim(palette, shape, GlassMaterialRole.Navigation).testTag("onboarding_steps")) {
@@ -36,7 +37,7 @@ internal fun OnboardingProgress(language: AppLanguage, stage: Int, profileSkippe
                 val complete = index + 1 < stage && !(index == 2 && profileSkipped)
                 val skipped = index == 2 && profileSkipped
                 val active = index + 1 == stage || (stage == 1 && index == 1)
-                val stepShape = RoundedCornerShape(12.dp)
+                val stepShape = SoftShape(12.dp)
                 Surface(shape = stepShape, color = if (active) palette.glassStateTile(palette.primary, palette.primary, strong = true)
                     else androidx.compose.ui.graphics.Color.Transparent,
                     modifier = Modifier.weight(1f).testTag("onboarding_step_${index + 1}_${if (skipped) "skipped" else if (complete) "done" else if (active) "active" else "pending"}")) {

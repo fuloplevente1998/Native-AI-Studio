@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material3.Icon
@@ -55,7 +56,7 @@ internal fun MainTodayStatusTile(
     titleTag: String = "today_tile_title"
 ) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(if (palette.isLiquidGlass) 20.dp else 16.dp)
+    val shape = SoftShape(if (palette.isLiquidGlass) 20.dp else 16.dp)
     Surface(
         shape = shape,
         color = palette.glassTile(palette.background.copy(alpha = 0.55f)),
@@ -106,11 +107,11 @@ internal fun PulseInnerBox(
 ) {
     val palette = LocalTrainPilotPalette.current
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = SoftShape(14.dp),
         color = palette.glassTile(palette.background.copy(alpha = 0.45f)),
         modifier = modifier
-            .trainPilotGlassRim(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Tile)
-            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+            .trainPilotGlassRim(palette, SoftShape(14.dp), GlassMaterialRole.Tile)
+            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
     ) {
         Column(
             modifier = Modifier.padding(12.dp),
@@ -144,14 +145,14 @@ internal fun HealthSectionLauncher(
 ) {
     val palette = LocalTrainPilotPalette.current
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = SoftShape(20.dp),
         color = palette.glassTile(palette.surfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .trainPilotSoftGlow(palette.primary, RoundedCornerShape(20.dp), 3.dp)
-            .trainPilotGlassRim(palette, RoundedCornerShape(20.dp))
-            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(20.dp))
-            .trainPilotClickable(RoundedCornerShape(20.dp), onClick = onOpen)
+            .trainPilotSoftGlow(palette.primary, SoftShape(20.dp), 3.dp)
+            .trainPilotGlassRim(palette, SoftShape(20.dp))
+            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(20.dp))
+            .trainPilotClickable(SoftShape(20.dp), onClick = onOpen)
     ) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
             Row(
@@ -165,11 +166,11 @@ internal fun HealthSectionLauncher(
                     customLeadingBadge()
                 } else {
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         color = palette.primary.copy(alpha = 0.14f),
                         modifier = Modifier
                             .size(34.dp)
-                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.35f), SoftShape(14.dp))
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
@@ -210,9 +211,9 @@ internal fun HealthSectionLauncher(
 internal fun SummarySmallPill(label: String, value: String, modifier: Modifier = Modifier) {
     val palette = LocalTrainPilotPalette.current
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = SoftShape(12.dp),
         color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
-        modifier = modifier.liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Tile, live = false)
+        modifier = modifier.liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Tile, live = false)
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Text(label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1)

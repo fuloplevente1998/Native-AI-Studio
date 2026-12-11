@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
@@ -59,14 +60,14 @@ internal fun ExerciseFeedbackChips(effort: String?, note: String, language: Stri
             StudioWorkoutFeedback.efforts.forEach { key ->
                 val chosen = selected == key
                 val accent = if (key == "pain") com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeOutline else palette.primary
-                Surface(shape = RoundedCornerShape(12.dp),
+                Surface(shape = SoftShape(12.dp),
                     // 2811/4: glass = accent state tint / tile (legacy unchanged); the chosen label stays the accent.
                     color = if (chosen) palette.glassStateTile(accent, accent.copy(alpha = 0.2f), strong = true)
                         else if (key == "pain") palette.glassStateTile(accent, accent.copy(alpha = 0.04f))
                         else palette.glassTile(palette.surfaceElevated, elevated = true),
                     modifier = Modifier.heightIn(min = 48.dp)
-                        .trainPilotBorder(1.dp, if (chosen) accent else if (key == "pain") accent.copy(alpha = 0.45f) else palette.cardBorder, RoundedCornerShape(12.dp))
-                        .trainPilotSelectable(chosen, RoundedCornerShape(12.dp), enabled = enabled, role = Role.RadioButton, onClick = { onEffort(key) })
+                        .trainPilotBorder(1.dp, if (chosen) accent else if (key == "pain") accent.copy(alpha = 0.45f) else palette.cardBorder, SoftShape(12.dp))
+                        .trainPilotSelectable(chosen, SoftShape(12.dp), enabled = enabled, role = Role.RadioButton, onClick = { onEffort(key) })
                         .testTag("${tag}_$key")) {
                     Box(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
                         Text(feedbackChoiceLabel(key, language), color = if (chosen) accent else palette.textPrimary,
@@ -88,7 +89,7 @@ internal fun ExerciseFeedbackChips(effort: String?, note: String, language: Stri
         if (showNote) com.example.ui.components.TrainPilotTextField(note, { onNote(it.take(3000)) }, enabled = enabled,
             label = { Text(noteTitle ?: feedbackText(language, "Gyakorlatjegyzet", "Exercise note", "Übungsnotiz", "Notiță exercițiu")) },
             modifier = Modifier.fillMaxWidth().testTag("${tag}_note"), maxLines = 3,
-            shape = RoundedCornerShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
+            shape = SoftShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
             colors = com.repforge.app.ui.journal.journalEditorFieldColors())
     }
 }
@@ -105,7 +106,7 @@ internal fun StudioExerciseFeedbackReview(effort: String?, note: String, languag
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(title, modifier = Modifier.weight(1f), color = palette.textPrimary, style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.SemiBold)
-        Surface(shape = RoundedCornerShape(8.dp), color = paint?.fill ?: palette.surfaceElevated) {
+        Surface(shape = SoftShape(8.dp), color = paint?.fill ?: palette.surfaceElevated) {
             Text(feedbackSummaryLabel(effort, language), color = paint?.text ?: palette.textSecondary,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp).testTag("${tag}_answer"),
                 style = MaterialTheme.typography.labelSmall)
@@ -159,7 +160,7 @@ internal fun StudioWorkoutOverallFeedback(effort: String?, note: String, languag
     val palette = LocalTrainPilotPalette.current
     val optionalWord = feedbackText(language, "Opcionális", "Optional", "Optional", "Opțional")
     val secondaryText = if (effort != null) "$optionalWord • ${feedbackChoiceLabel(effort, language)}" else optionalWord
-    Surface(Modifier.fillMaxWidth().testTag(tag), color = palette.glassTile(palette.surfaceCard), shape = RoundedCornerShape(14.dp),
+    Surface(Modifier.fillMaxWidth().testTag(tag), color = palette.glassTile(palette.surfaceCard), shape = SoftShape(14.dp),
         border = com.repforge.app.ui.theme.trainPilotFrameStroke(com.repforge.app.ui.theme.TrainPilotFrames.control(
             if (effort == "pain") com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeOutline.copy(alpha = 0.45f) else palette.cardBorder))) {
         Column(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -34,7 +35,7 @@ import com.repforge.app.ui.theme.LocalTrainPilotColors
 internal fun NativeLanguagePicker(language: String, enabled: Boolean, onSelect: (String) -> Unit) {
     val colors = LocalTrainPilotColors.current
     val strings = nativeResources(LocalContext.current, language)
-    Card(Modifier.fillMaxWidth().testTag("settings_language_picker"), shape = RoundedCornerShape(16.dp),
+    Card(Modifier.fillMaxWidth().testTag("settings_language_picker"), shape = SoftShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = colors.card),
         border = TrainPilotFrames.stroke(1.dp, colors.line)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -47,7 +48,7 @@ internal fun NativeLanguagePicker(language: String, enabled: Boolean, onSelect: 
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for ((code, label) in listOf("hu" to "Magyar", "en" to "English", "de" to "Deutsch", "ro" to "Română")) {
                     val selected = language == code
-                    Surface(shape = RoundedCornerShape(12.dp),
+                    Surface(shape = SoftShape(12.dp),
                         color = if (selected) colors.selectedSurface else colors.card,
                         border = TrainPilotFrames.stroke(if (selected) 2.dp else 1.dp,
                             if (selected) colors.selectedBorder else colors.line)) {

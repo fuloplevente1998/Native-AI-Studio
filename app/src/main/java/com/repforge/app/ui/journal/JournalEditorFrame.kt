@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -51,7 +52,7 @@ internal fun JournalEditorFrame(title: String, saving: Boolean, onCancel: () -> 
         }
         val top = with(density) { (viewport?.topInset ?: 0).toDp() }
         val height = viewport?.let { with(density) { it.height.toDp() }.coerceAtMost(maxHeight) } ?: maxHeight
-        val shape = RoundedCornerShape(20.dp)
+        val shape = SoftShape(20.dp)
         Surface(color = if (palette.isLiquidGlass) Color.Transparent else colors.card, shape = shape,
             modifier = Modifier.align(Alignment.TopCenter).offset(y = top).height(height)
                 .padding(horizontal = 8.dp, vertical = 6.dp).widthIn(max = 620.dp).fillMaxWidth()
@@ -81,7 +82,7 @@ internal fun JournalEditorFrame(title: String, saving: Boolean, onCancel: () -> 
 internal fun JournalEditorPanel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val colors = LocalTrainPilotColors.current
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = SoftShape(12.dp)
     Surface(modifier = modifier.then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Tile) else Modifier),
         color = if (palette.isLiquidGlass) palette.glassTile(palette.surfaceCard) else colors.card2, shape = shape,
         border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.stroke(TrainPilotFrames.panelWidth, colors.line))) {

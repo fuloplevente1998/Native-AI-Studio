@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -122,7 +123,7 @@ fun WeeklyGoalsCompact(
     val p = LocalTrainPilotPalette.current
     val lang = state.language
     val monthly = state.workoutGoalPeriod == WorkoutGoalPeriod.MONTHLY
-    val shape = RoundedCornerShape(if (framed) 16.dp else 12.dp)
+    val shape = SoftShape(if (framed) 16.dp else 12.dp)
     // 2810/2: framed = its own glass card over the page backdrop; inline = an inner glass tile.
     Surface(shape = shape, color = if (framed) p.glassCardFill(p.surface) else p.glassTile(p.surfaceElevated.copy(alpha = 0.6f), elevated = true),
         modifier = modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -155,7 +156,7 @@ fun WeeklyGoalsCompact(
                     }
                 }
             }
-            val goalControlShape = if (p.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(12.dp)
+            val goalControlShape = if (p.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp)
             if (onGoals != null && expanded != false) Surface(shape = goalControlShape, color = p.glassStateTile(p.primary, p.primary.copy(alpha = 0.12f)),
                 modifier = Modifier.size(if (expanded == null) 44.dp else 48.dp)
                     .then(if (p.isLiquidGlass) Modifier.trainPilotGlassRim(p, goalControlShape, com.example.ui.theme.GlassMaterialRole.Button) else Modifier)
@@ -179,8 +180,8 @@ private fun WeeklyGoalBar(label: String, value: String, fraction: Float, modifie
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             Text(value, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = p.textPrimary, maxLines = 1)
         }
-        Box(Modifier.fillMaxWidth().height(7.dp).background(p.glassTile(p.surfaceElevated, elevated = true), RoundedCornerShape(4.dp))) {
-            if (fraction > 0f) Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(p.primary, RoundedCornerShape(4.dp)))
+        Box(Modifier.fillMaxWidth().height(7.dp).background(p.glassTile(p.surfaceElevated, elevated = true), SoftShape(4.dp))) {
+            if (fraction > 0f) Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(p.primary, SoftShape(4.dp)))
         }
     }
 }
@@ -240,7 +241,7 @@ fun WeeklyDayBars(days: List<LocalDate>, values: List<Double?>, label: (LocalDat
                     val color = trainPilotChartMarkColor(selected, p.primary, p.textSecondary)
                     Box(
                         Modifier.weight(1f).fillMaxHeight()
-                            .trainPilotClickable(RoundedCornerShape(6.dp)) { sel = i }
+                            .trainPilotClickable(SoftShape(6.dp)) { sel = i }
                             .trainPilotChartSelection(selected, label(days[i], v))
                             .testTag("${tag}_$i"),
                         contentAlignment = Alignment.BottomCenter
@@ -263,7 +264,7 @@ fun WeeklyDayBars(days: List<LocalDate>, values: List<Double?>, label: (LocalDat
     }
     Spacer(Modifier.height(2.dp))
     if (detailIcon != null) {
-        Surface(shape = RoundedCornerShape(10.dp), color = p.glassTile(p.surfaceElevated, elevated = true), modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = SoftShape(10.dp), color = p.glassTile(p.surfaceElevated, elevated = true), modifier = Modifier.fillMaxWidth()) {
             Row(Modifier.padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(detailIcon, contentDescription = null, tint = p.primary, modifier = Modifier.size(18.dp))

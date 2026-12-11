@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -31,9 +32,9 @@ fun ExercisePostureMiniIllustration(
     val lower = exerciseNameOrId.lowercase()
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = SoftShape(14.dp),
         color = palette.glassTile(palette.surfaceElevated, elevated = true),
-        modifier = modifier.trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+        modifier = modifier.trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
     ) {
         val primaryGold = palette.primary
         val muscleOrange = Color(0xFFF97316)

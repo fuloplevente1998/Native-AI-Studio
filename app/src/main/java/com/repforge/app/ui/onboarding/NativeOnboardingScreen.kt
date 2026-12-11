@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -99,7 +100,7 @@ internal fun NativeOnboardingScreen(
             color = colors.muted, fontSize = 16.sp
         )
         if (welcome) {
-            val shape = RoundedCornerShape(18.dp)
+            val shape = SoftShape(18.dp)
             val uiStrings = TrainPilotStrings.forLanguage(language)
             Surface(shape = shape, color = palette.glassCardFill(palette.cardPaint),
                 modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, shape)

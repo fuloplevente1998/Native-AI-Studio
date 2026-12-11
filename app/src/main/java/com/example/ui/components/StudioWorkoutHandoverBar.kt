@@ -12,6 +12,7 @@ import com.example.ui.theme.GlassMaterialRole
 import com.repforge.app.ui.theme.trainPilotClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.SwapHoriz
@@ -161,13 +162,13 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val actionLabel = if (state.watchControlPending) word("Átadás folyamatban", "Transfer in progress", "Übergabe läuft", "Transfer în curs")
         else if (state.phoneControlsWorkout) strings.handoverToWatchAction else strings.reclaimToPhoneAction
     val liveChrome = LocalGlassChromeUnderlap.current && palette.isLiquidGlass
-    val shape = RoundedCornerShape(10.dp)
+    val shape = SoftShape(26.dp)
     val fill = if (palette.isLiquidGlass) palette.glassTintedTile(selection.surface) else selection.surface
     val foreground = if (palette.isLiquidGlass) palette.textPrimary else selection.foreground
-    Surface(color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard, shape = RoundedCornerShape(14.dp),
+    Surface(color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard, shape = SoftShape(14.dp),
         border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.stroke(0.75.dp, palette.cardBorder)),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
-            .paletteGradientChrome(palette, RoundedCornerShape(14.dp))
+            .paletteGradientChrome(palette, SoftShape(14.dp))
             .testTag("workout_sticky_handover")) {
         Column(Modifier.padding(horizontal = 10.dp, vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (state.isWorkoutSessionActive) {
@@ -194,15 +195,18 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 val fontScale = LocalDensity.current.fontScale
                 // The two visible frames share a single geometry. The button's outer touch
                 // target is larger than its paint; the timer can grow with accessibility text.
-                val timeStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                val timeStyle = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
                 val measurer = androidx.compose.ui.text.rememberTextMeasurer()
                 val density = LocalDensity.current
                 val timeSize = measurer.measure(elapsedText, style = timeStyle, maxLines = 1).size
-                val frameWidth = maxOf(72.dp, with(density) { timeSize.width.toDp() } + 12.dp)
-                val frameHeight = maxOf(36.dp, with(density) { timeSize.height.toDp() } + 6.dp)
+                // 1.7.4: the handover tile keeps the compact geometry; the larger elapsed time sits at the right end of the band.
+                val frameWidth = 72.dp
+                val frameHeight = 40.dp
+                val timeWidth = maxOf(116.dp, with(density) { timeSize.width.toDp() } + 28.dp)
+                val timeHeight = maxOf(48.dp, with(density) { timeSize.height.toDp() } + 10.dp)
                 val elapsedFrame: @Composable () -> Unit = {
                         Surface(shape = shape, color = fill, border = TrainPilotFrames.stroke(1.dp, selection.border),
-                            modifier = Modifier.size(frameWidth, frameHeight)
+                            modifier = Modifier.size(timeWidth, timeHeight)
                                 .trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance)
                                 .testTag("active_workout_elapsed")) {
                             Box(contentAlignment = Alignment.Center) {
@@ -246,7 +250,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 // the measurement status in one long line below. Narrow or large-text screens wrap the row.
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        val framesWidth = if (state.showWatchWorkoutControls) frameWidth * 2 + 6.dp else frameWidth
+                        val framesWidth = (if (state.showWatchWorkoutControls) frameWidth else 0.dp) + timeWidth
                         if (fontScale > 1.3f || maxWidth < framesWidth + 6.dp) {
                             androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -255,7 +259,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                             }
                         } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            transferFrame(); elapsedFrame()
+                            transferFrame(); androidx.compose.foundation.layout.Spacer(Modifier.weight(1f)); elapsedFrame()
                         }
                     }
                     statusContent()

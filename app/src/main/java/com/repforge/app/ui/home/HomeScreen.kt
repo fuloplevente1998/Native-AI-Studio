@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DirectionsRun
@@ -184,7 +185,7 @@ fun HomeScreen(
                     else target?.let { onStartWorkout(it.programId, it.dayId, it.scheduleId) } },
                 enabled = !busy && (hasActiveSession || (!state.loading && target != null)),
                 modifier = Modifier.fillMaxWidth().heightIn(min = TrainPilotDimensions.PrimaryAction)
-                    .testTag("home_start_workout"), shape = RoundedCornerShape(12.dp),
+                    .testTag("home_start_workout"), shape = SoftShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent)
             ) {
                 Icon(Icons.Default.PlayArrow, null)
@@ -218,7 +219,7 @@ fun HomeScreen(
         // 4. Wear OS kapcsolat és diagnosztika státusz sáv
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = SoftShape(14.dp),
             colors = CardDefaults.cardColors(containerColor = colors.card2)
         ) {
             Row(
@@ -351,7 +352,7 @@ fun TodayMetricsGrid(metrics: TodayMetricsUiModel, language: String = "hu", onMe
                     for ((key, label, value, unit, detail, notice) in row) {
                         TrainPilotMetricSurface(Modifier.weight(1f).fillMaxHeight().testTag("home_metric_$key")) {
                             Row(Modifier.fillMaxWidth().then(if (onMetricClick != null)
-                                Modifier.heightIn(min = TrainPilotDimensions.Control).trainPilotClickable(RoundedCornerShape(12.dp)) { onMetricClick(key) }
+                                Modifier.heightIn(min = TrainPilotDimensions.Control).trainPilotClickable(SoftShape(12.dp)) { onMetricClick(key) }
                                 else Modifier), verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Icon(trainPilotMetricIcon(key), null, Modifier.size(18.dp), tint = colors.accentText)

@@ -37,6 +37,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -161,8 +162,8 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                 all.copy(progressPhotos = photos, language = state.language.name.lowercase()),
                 model::openPhoto, model::closePhoto, vertical = true, modifier = Modifier.weight(1f),
                 pinnedHeader = {
-                    Box(Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, RoundedCornerShape(18.dp))
-                        .then(if (palette.isLiquidGlass) Modifier else Modifier.background(palette.surface, RoundedCornerShape(18.dp)))) {
+                    Box(Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, SoftShape(18.dp))
+                        .then(if (palette.isLiquidGlass) Modifier else Modifier.background(palette.surface, SoftShape(18.dp)))) {
                         SubScreenTopBar(strings.privatePhotosTitle, back, settings)
                     }
                 },
@@ -170,10 +171,10 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (state.privatePhotoWorkoutId == null) {
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = SoftShape(18.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.glassTile(palette.surfaceCard),
-                    modifier = Modifier.pinnedListGlassMaterial(palette, RoundedCornerShape(18.dp)).fillMaxWidth()
-                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(18.dp))
+                    modifier = Modifier.pinnedListGlassMaterial(palette, SoftShape(18.dp)).fillMaxWidth()
+                        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(18.dp))
                         .testTag("other_photo_attach_card")
                 ) {
                     Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -205,7 +206,7 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                         photoError = true
                                     }
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 colors = ButtonDefaults.outlinedButtonColors(
                                     containerColor = photoActionFill,
                                     contentColor = palette.textPrimary
@@ -229,7 +230,7 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                         photoError = true
                                     }
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 colors = ButtonDefaults.outlinedButtonColors(
                                     containerColor = photoActionFill,
                                     contentColor = palette.textPrimary
@@ -250,11 +251,11 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
             // If viewing photos for a specific workout, provide photo attachment controls
             if (state.privatePhotoWorkoutId != null) {
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = SoftShape(18.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.glassTile(palette.surfaceCard),
-                    modifier = Modifier.glassHeaderMaterial(palette, RoundedCornerShape(18.dp), preserveOriginalMaterial = true)
+                    modifier = Modifier.glassHeaderMaterial(palette, SoftShape(18.dp), preserveOriginalMaterial = true)
                         .fillMaxWidth()
-                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(18.dp))
+                        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(18.dp))
                         .testTag("journal_photo_attach_card")
                 ) {
                     Column(
@@ -289,11 +290,11 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                             categories.forEach { (catKey, catLabel) ->
                                 val isSelected = selectedCategory == catKey
                                 Surface(
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = SoftShape(10.dp),
                                     color = if (isSelected) palette.primary else palette.surfaceElevated,
                                     modifier = Modifier
                                         .weight(1f)
-                                        .trainPilotClickable(RoundedCornerShape(10.dp)) { selectedCategory = catKey }
+                                        .trainPilotClickable(SoftShape(10.dp)) { selectedCategory = catKey }
                                         .testTag("photo_cat_chip_$catKey")
                                 ) {
                                     Box(
@@ -328,7 +329,7 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                         photoError = true
                                     }
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = photoActionFill,
                                     contentColor = palette.textPrimary
@@ -355,7 +356,7 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                         photoError = true
                                     }
                                 },
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = photoActionFill,
                                     contentColor = palette.textPrimary

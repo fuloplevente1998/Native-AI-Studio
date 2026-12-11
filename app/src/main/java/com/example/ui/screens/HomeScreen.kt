@@ -51,6 +51,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
@@ -170,13 +171,13 @@ fun HomeScreen(
                         "profile" -> {
                             // A kompakt Profil és új terv belépő mindig elérhető a Kezdőlapon.
                             Surface(
-                                shape = RoundedCornerShape(14.dp),
+                                shape = SoftShape(14.dp),
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                                 modifier = Modifier
-                                    .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(14.dp))
-                                    .trainPilotSoftGlow(palette.primary, RoundedCornerShape(14.dp), 3.dp)
-                                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
-                                    .trainPilotClickable(RoundedCornerShape(14.dp)) { onOpenPersonalPlanner() }
+                                    .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(14.dp))
+                                    .trainPilotSoftGlow(palette.primary, SoftShape(14.dp), 3.dp)
+                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
+                                    .trainPilotClickable(SoftShape(14.dp)) { onOpenPersonalPlanner() }
                                     .testTag("home_personal_planner_mini_card")
                             ) {
                                 Row(
@@ -219,11 +220,11 @@ fun HomeScreen(
                         "program" -> {
                             // 3. HERO WORKOUT CARD (Mockup 1/4 #1: "Szüneteltetve • Teljes test A • 8 gyakorlat • kb. 60 perc • ▶ Folytatás")
                             Surface(
-                                shape = RoundedCornerShape(20.dp),
+                                shape = SoftShape(20.dp),
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                                 modifier = Modifier
-                                    .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(20.dp))
-                                    .trainPilotSoftGlow(palette.primary, RoundedCornerShape(20.dp))
+                                    .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(20.dp))
+                                    .trainPilotSoftGlow(palette.primary, SoftShape(20.dp))
                                     .trainPilotBorder(
                                         width = 1.dp,
                                         brush = Brush.linearGradient(
@@ -232,7 +233,7 @@ fun HomeScreen(
                                                 palette.cardBorder
                                             )
                                         ),
-                                        shape = RoundedCornerShape(20.dp)
+                                        shape = SoftShape(20.dp)
                                     )
                                     .testTag("home_hero_workout_card")
                             ) {
@@ -241,7 +242,7 @@ fun HomeScreen(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .trainPilotClickable(RoundedCornerShape(20.dp)) { onOpenProgramDayDetails() }
+                                        .trainPilotClickable(SoftShape(20.dp)) { onOpenProgramDayDetails() }
                                         .testTag("home_hero_workout_header")
                                         .then(if (palette.isLiquidGlass) Modifier.background(palette.glassTile(palette.surface))
                                             else Modifier.background(Brush.verticalGradient(
@@ -256,14 +257,14 @@ fun HomeScreen(
                                     ) {
                                         // Left Dumbbell Icon in warm dark gold container
                                         Surface(
-                                            shape = RoundedCornerShape(12.dp),
+                                            shape = SoftShape(12.dp),
                                             color = if (palette.isLiquidGlass) palette.glassTile(palette.surface) else palette.tintedSurface(0.14f),
                                             modifier = Modifier
                                                 .size(40.dp)
                                                 .trainPilotBorder(
                                                     width = 1.dp,
                                                     color = palette.tintedSurface(0.3f),
-                                                    shape = RoundedCornerShape(12.dp)
+                                                    shape = SoftShape(12.dp)
                                                 )
                                         ) {
                                             Box(contentAlignment = Alignment.Center) {
@@ -314,10 +315,10 @@ fun HomeScreen(
                                             }
 
                                             Surface(
-                                                shape = RoundedCornerShape(8.dp),
+                                                shape = SoftShape(8.dp),
                                                 color = palette.glassControlFill(palette.selectionColors().surface, GlassMaterialRole.Selection),
-                                                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(8.dp), GlassMaterialRole.Selection)
-                                                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(8.dp))
+                                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(8.dp), GlassMaterialRole.Selection)
+                                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(8.dp))
                                             ) {
                                                 Text(
                                                     text = if (state.isWorkoutSessionActive) {
@@ -382,7 +383,7 @@ fun HomeScreen(
                                             state.isSavingWorkout, strings.continueBtn, onStartOrContinueWorkout, onDiscardWorkout)
                                     } else TrainPilotGlassPrimaryButton(
                                         onClick = onStartOrContinueWorkout,
-                                        shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(12.dp),
+                                        shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp),
                                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
                                         colors = ButtonDefaults.buttonColors(
                                             containerColor = palette.primary,
@@ -465,7 +466,7 @@ fun HomeScreen(
                             }
                         }
                         "daily_health" -> {
-                            val todayShape = RoundedCornerShape(20.dp)
+                            val todayShape = SoftShape(20.dp)
                             Surface(
                                 shape = todayShape,
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
@@ -522,7 +523,7 @@ fun HomeScreen(
 private fun HomeCompactShortcut(modifier: Modifier, icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String, subtitle: String, onClick: () -> Unit, enabled: Boolean = true, connected: Boolean? = null) {
     val p = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(if (p.isLiquidGlass) 22.dp else 14.dp)
+    val shape = SoftShape(if (p.isLiquidGlass) 22.dp else 14.dp)
     Surface(color = p.glassCardFill(p.surface), shape = shape,
         modifier = modifier.trainPilotSoftGlow(p.primary, shape, 3.dp).trainPilotGlassMaterial(p, shape)
             .trainPilotBorder(1.dp, Brush.linearGradient(listOf(p.sectionBorder, p.cardBorder)), shape)

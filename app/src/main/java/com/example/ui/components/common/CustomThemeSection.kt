@@ -4,6 +4,7 @@ import com.repforge.app.ui.theme.trainPilotFrame
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import com.repforge.app.ui.theme.TrainPilotNegativeButton
 import com.repforge.app.ui.theme.TrainPilotTextButton
 import androidx.compose.material3.MaterialTheme
@@ -76,7 +77,7 @@ internal fun CustomThemeSection(language: AppLanguage) {
         access.themes.forEach { theme ->
             key(theme.key) {
                 val active = theme.key == access.activeKey
-                val shape = RoundedCornerShape(12.dp)
+                val shape = SoftShape(12.dp)
                 Column(Modifier.fillMaxWidth().trainPilotFrame(1.dp,
                     if (active) palette.selectionColors().border else palette.cardBorder, shape).padding(8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {

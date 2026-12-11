@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -108,8 +109,8 @@ fun NativeWorkoutRouteMapBox(
             if (!loaded) timedOut = true
         }
     }
-    BoxWithConstraints(modifier.clip(RoundedCornerShape(24.dp)).background(palette.background)
-        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(24.dp)), contentAlignment = Alignment.Center) {
+    BoxWithConstraints(modifier.clip(SoftShape(24.dp)).background(palette.background)
+        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(24.dp)), contentAlignment = Alignment.Center) {
         // Native Google zoom/logo controls must fit between the actual map overlays.
         // On cramped windows gesture zoom remains enabled; avoid buried +/- buttons.
         val googleControlsHeight = maxHeight - mapContentPadding.calculateTopPadding() -
@@ -255,7 +256,7 @@ fun NativeWorkoutRouteMapBox(
                     AppLanguage.DE -> "Erneut versuchen"
                     AppLanguage.RO -> "Reîncearcă"
                 }
-                Surface(color = palette.surfaceCard.copy(alpha = 0.94f), shape = RoundedCornerShape(12.dp)) {
+                Surface(color = palette.surfaceCard.copy(alpha = 0.94f), shape = SoftShape(12.dp)) {
                     Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(mapStatusText, style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary)

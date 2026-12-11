@@ -30,9 +30,9 @@ object TrainPilotCardSpacing {
 }
 
 val TrainPilotShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(TrainPilotDimensions.CardRadius),
-    large = RoundedCornerShape(TrainPilotDimensions.HeroRadius),
-    extraLarge = RoundedCornerShape(24.dp)
+    extraSmall = SoftShape(8.dp),
+    small = SoftShape(12.dp),
+    medium = SoftShape(TrainPilotDimensions.CardRadius),
+    large = SoftShape(TrainPilotDimensions.HeroRadius),
+    extraLarge = SoftShape(24.dp)
 )

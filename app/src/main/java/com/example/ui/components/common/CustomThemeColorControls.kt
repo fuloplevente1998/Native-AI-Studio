@@ -6,6 +6,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -90,7 +91,7 @@ internal fun CustomThemeColorControls(
                 } else null)
             Box(Modifier.size(48.dp).background(
                 normalized?.let { NativeThemeTokens.parseHex(it, palette.surface) } ?: palette.surface,
-                RoundedCornerShape(10.dp)).border(1.dp, palette.fieldOutline(), RoundedCornerShape(10.dp)))
+                SoftShape(10.dp)).border(1.dp, palette.fieldOutline(), SoftShape(10.dp)))
         }
         CustomThemeColorWheel(hsv, language, ::update)
         Text(customThemeText(language, "Gyors színek", "Quick colors", "Schnellfarben", "Culori rapide"),
@@ -98,7 +99,7 @@ internal fun CustomThemeColorControls(
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             role.quickColors().forEach { hex ->
-                val shape = RoundedCornerShape(10.dp)
+                val shape = SoftShape(10.dp)
                 Box(Modifier.size(48.dp).trainPilotClickable(shape) { lastSliderHex = null; onValueChange(hex) }
                     .semantics { contentDescription = hex }
                     .border(if (normalized == hex) 3.dp else 1.dp,

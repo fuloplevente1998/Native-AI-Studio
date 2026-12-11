@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import com.repforge.app.ui.theme.TrainPilotButton as Button
 import androidx.compose.material3.ButtonDefaults
@@ -97,7 +98,7 @@ private fun ModeOption(label: String, selected: Boolean, tag: String, onClick: (
     val p = LocalTrainPilotPalette.current
     val role = if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Tile
     val overlay = p.isLiquidGlass && LocalGlassOverlay.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = SoftShape(12.dp)
     Surface(
         shape = shape,
         color = p.overlayRoleFill(
@@ -106,7 +107,7 @@ private fun ModeOption(label: String, selected: Boolean, tag: String, onClick: (
         modifier = Modifier.fillMaxWidth().then(
             if (overlay) Modifier.overlayRoleRim(p, shape, role) else Modifier.trainPilotGlassRim(p, shape))
             .semantics { this.selected = selected }
-            .trainPilotClickable(RoundedCornerShape(12.dp), onClick = onClick).testTag(tag)
+            .trainPilotClickable(SoftShape(12.dp), onClick = onClick).testTag(tag)
     ) {
         Text(label, fontWeight = FontWeight.SemiBold,
             color = if (selected && !p.isLiquidGlass) p.onPrimary else p.textPrimary,
@@ -190,9 +191,9 @@ internal fun StudioWorkoutModesDialog(
                         color = p.textSecondary, modifier = Modifier.testTag("studio_modes_weight_explanation"))
                     for ((index, row) in review.rows.withIndex()) {
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = SoftShape(10.dp),
                             color = p.overlayRoleFill(p.glassTile(p.surfaceElevated), GlassMaterialRole.Tile),
-                            modifier = Modifier.fillMaxWidth().overlayRoleRim(p, RoundedCornerShape(10.dp), GlassMaterialRole.Tile).testTag("studio_modes_comparison_$index")
+                            modifier = Modifier.fillMaxWidth().overlayRoleRim(p, SoftShape(10.dp), GlassMaterialRole.Tile).testTag("studio_modes_comparison_$index")
                         ) {
                             Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(row.day, color = p.textSecondary)
@@ -233,8 +234,8 @@ internal fun StudioWorkoutModesDialog(
                         horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(workoutModeText(lang, "Alapértelmezett pihenőidő", "Default rest timer",
                             "Standard-Pausenzeit", "Timp implicit de pauză"), color = p.textPrimary)
-                        Surface(shape = RoundedCornerShape(10.dp), color = p.overlayRoleFill(p.glassTile(p.surfaceElevated), GlassMaterialRole.Button),
-                            modifier = Modifier.overlayRoleRim(p, RoundedCornerShape(10.dp), GlassMaterialRole.Button).trainPilotClickable(RoundedCornerShape(10.dp), onClick = onCycleRest).testTag("studio_modes_rest")) {
+                        Surface(shape = SoftShape(10.dp), color = p.overlayRoleFill(p.glassTile(p.surfaceElevated), GlassMaterialRole.Button),
+                            modifier = Modifier.overlayRoleRim(p, SoftShape(10.dp), GlassMaterialRole.Button).trainPilotClickable(SoftShape(10.dp), onClick = onCycleRest).testTag("studio_modes_rest")) {
                             Text("${state.defaultRestSec} $unit ↻", color = p.primary,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                                 fontWeight = FontWeight.Bold)

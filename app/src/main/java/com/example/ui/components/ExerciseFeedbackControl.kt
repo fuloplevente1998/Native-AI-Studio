@@ -4,6 +4,7 @@ import com.example.ui.components.trainPilotAnimatedExpansion
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.ExpandLess
@@ -39,7 +40,7 @@ internal fun ExerciseFeedbackControl(effort: String?, note: String, language: St
     val palette = LocalTrainPilotPalette.current
     Surface(Modifier.fillMaxWidth().trainPilotAnimatedExpansion().testTag(tag),
         color = if (useGlassTile) palette.glassTile(colors.card) else colors.card,
-        shape = RoundedCornerShape(12.dp), border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.control(colors.line))) {
+        shape = SoftShape(12.dp), border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.control(colors.line))) {
         Column(Modifier.padding(horizontal = 8.dp, vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp)) {
@@ -65,7 +66,7 @@ internal fun ExerciseFeedbackControl(effort: String?, note: String, language: St
                 }
                 com.example.ui.components.TrainPilotTextField(note, { onNote(it.take(3000)) }, enabled = enabled,
                     label = { Text(when (language) { "en" -> "Exercise note"; "de" -> "Übungsnotiz"; "ro" -> "Notiță exercițiu"; else -> "Gyakorlatjegyzet" }) },
-                    shape = RoundedCornerShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
+                    shape = SoftShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
                     colors = com.repforge.app.ui.journal.journalEditorFieldColors(),
                     modifier = Modifier.fillMaxWidth().testTag("${tag}_note"), maxLines = 4)
             }

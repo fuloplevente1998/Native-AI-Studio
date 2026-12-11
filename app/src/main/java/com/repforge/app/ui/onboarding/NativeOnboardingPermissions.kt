@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FitnessCenter
@@ -198,7 +199,7 @@ internal fun FirstRunPermissionsScreen(
         Text(localized(language, "Válaszd ki, mit szeretnél használni.", "Choose what you want to use.",
             "Wähle aus, was du verwenden möchtest.", "Alege ce vrei să folosești."),
             color = palette.textSecondary)
-        val shape = RoundedCornerShape(14.dp)
+        val shape = SoftShape(14.dp)
         options.forEach { option ->
             val checked = option.key in selected
             Surface(shape = shape, color = palette.surfaceCard,

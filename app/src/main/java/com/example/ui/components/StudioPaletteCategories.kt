@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ExpandLess
@@ -71,7 +72,7 @@ internal fun StudioPaletteCategories(
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         families.forEachIndexed { index, family ->
             val open = family == expanded
-            val shape = RoundedCornerShape(14.dp)
+            val shape = SoftShape(14.dp)
             // 2811/5: glass = translucent tile + Tile rim inside the glass Themes panel (legacy unchanged).
             Surface(shape = shape, color = palette.glassTile(palette.surfaceElevated, elevated = open),
                 modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape)

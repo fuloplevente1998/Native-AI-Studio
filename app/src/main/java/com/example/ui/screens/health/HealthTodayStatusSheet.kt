@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -97,14 +98,14 @@ internal fun StudioTodayStatusDetailSheet(
         val heartRange = if (currentDaily && uiState.minHrBpm > 0 && uiState.maxHrBpm > 0)
             "${uiState.minHrBpm}–${uiState.maxHrBpm} bpm" else tr(uiState.language, "nincs lekért napi tartomány", "no daily range fetched", "kein Tagesbereich geladen", "fără interval zilnic preluat")
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = SoftShape(16.dp),
             color = palette.glassTile(palette.background.copy(alpha = 0.75f)),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
                 .then(if (activeKey == "pulse") Modifier.height(maxDetailHeight)
                     else Modifier.heightIn(max = maxDetailHeight))
-                .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
+                .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), SoftShape(16.dp))
                 .testTag("health_today_tile_expanded_card")
         ) {
             Column(
@@ -297,7 +298,7 @@ internal fun StudioTodayStatusDetailSheet(
                     )
                     if (activeKey == "pulse") {
                         Surface(
-                            shape = RoundedCornerShape(20.dp),
+                            shape = SoftShape(20.dp),
                             color = palette.glassTile(palette.background.copy(alpha = 0.55f)),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -305,7 +306,7 @@ internal fun StudioTodayStatusDetailSheet(
                                 .trainPilotBorder(
                                     width = 1.dp,
                                     color = if (uiState.expandedHealthPulseTrend) palette.primary.copy(alpha = 0.55f) else palette.cardBorder,
-                                    shape = RoundedCornerShape(20.dp)
+                                    shape = SoftShape(20.dp)
                                 )
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
@@ -313,7 +314,7 @@ internal fun StudioTodayStatusDetailSheet(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .heightIn(min = 48.dp)
-                                        .healthDetailsToggle(uiState.expandedHealthPulseTrend, uiState.language, RoundedCornerShape(14.dp)) {
+                                        .healthDetailsToggle(uiState.expandedHealthPulseTrend, uiState.language, SoftShape(14.dp)) {
                                             onTogglePulseTrend()
                                         }
                                         .testTag("health_pulse_trend_header"),
@@ -365,13 +366,13 @@ internal fun StudioTodayStatusDetailSheet(
                                 }
                                 // Full-width dark sparkline box with red wave curve (Screenshot 9)
                                 Surface(
-                                    shape = RoundedCornerShape(14.dp),
+                                    shape = SoftShape(14.dp),
                                     color = palette.glassTile(palette.surfaceCard.copy(alpha = 0.7f)),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(54.dp)
-                                        .trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
-                                        .trainPilotClickable(RoundedCornerShape(14.dp)) { onTogglePulseTrend() }
+                                        .trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), SoftShape(14.dp))
+                                        .trainPilotClickable(SoftShape(14.dp)) { onTogglePulseTrend() }
                                 ) {
                                     if (uiState.dailyPulseHistory.size < 2) {
                                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -438,11 +439,11 @@ internal fun StudioTodayStatusDetailSheet(
                                     Spacer(modifier = Modifier.height(12.dp))
 
                                     Surface(
-                                        shape = RoundedCornerShape(16.dp),
+                                        shape = SoftShape(16.dp),
                                         color = palette.glassTile(palette.surfaceCard),
-                                        modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(16.dp))
+                                        modifier = Modifier.trainPilotGlassRim(palette, SoftShape(16.dp))
                                             .fillMaxWidth()
-                                            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+                                            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
                                     ) {
                                         Column(
                                             modifier = Modifier.padding(14.dp),
@@ -492,7 +493,7 @@ internal fun StudioTodayStatusDetailSheet(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .trainPilotClickable(RoundedCornerShape(12.dp)) { onDismiss(); onNavigateToSubScreen(SubScreen.COACH_DETAIL) }
+                                            .trainPilotClickable(SoftShape(12.dp)) { onDismiss(); onNavigateToSubScreen(SubScreen.COACH_DETAIL) }
                                             .padding(vertical = 4.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
@@ -519,13 +520,13 @@ internal fun StudioTodayStatusDetailSheet(
                         onOpenWeekly()
                     })
                     if (activeKey != "pulse") Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = SoftShape(10.dp),
                         color = palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.16f)),
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
-                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
-                            .trainPilotClickable(RoundedCornerShape(10.dp)) { onDismiss(); onActionClick() }
+                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), SoftShape(10.dp))
+                            .trainPilotClickable(SoftShape(10.dp)) { onDismiss(); onActionClick() }
                             .testTag("health_expanded_action_button")
                     ) {
                         Row(
@@ -558,7 +559,7 @@ internal fun StudioTodayStatusDetailSheet(
 @Composable
 private fun EnergyDetailValue(label: String, value: String, modifier: Modifier) {
     val palette = LocalTrainPilotPalette.current
-    Surface(modifier = modifier, shape = RoundedCornerShape(12.dp), color = palette.glassTile(palette.surfaceCard)) {
+    Surface(modifier = modifier, shape = SoftShape(12.dp), color = palette.glassTile(palette.surfaceCard)) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)

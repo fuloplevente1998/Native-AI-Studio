@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -253,13 +254,13 @@ fun AnatomicalMuscleHeatmapCard(
     }
 
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = SoftShape(20.dp),
         color = palette.glassCardFill(palette.surfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .trainPilotGlassMaterial(palette, RoundedCornerShape(20.dp))
-                .trainPilotSoftGlow(palette.primary, RoundedCornerShape(20.dp), 3.dp)
-            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(20.dp))
+            .trainPilotGlassMaterial(palette, SoftShape(20.dp))
+                .trainPilotSoftGlow(palette.primary, SoftShape(20.dp), 3.dp)
+            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(20.dp))
             .trainPilotAnimatedExpansion()
             .testTag("anatomical_muscle_heatmap_card")
     ) {
@@ -288,12 +289,12 @@ fun AnatomicalMuscleHeatmapCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = SoftShape(10.dp),
                             color = palette.glassTile(palette.surfaceElevated, elevated = true),
                             modifier = Modifier.size(41.dp)
-                                .trainPilotGlassRim(palette, RoundedCornerShape(10.dp), GlassMaterialRole.Button)
-                                .trainPilotPressIndication(RoundedCornerShape(10.dp), periodInteraction)
-                                .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(10.dp))
+                                .trainPilotGlassRim(palette, SoftShape(10.dp), GlassMaterialRole.Button)
+                                .trainPilotPressIndication(SoftShape(10.dp), periodInteraction)
+                                .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
                                 .testTag("muscle_heatmap_period_visual")
                         ) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -323,7 +324,7 @@ fun AnatomicalMuscleHeatmapCard(
                     modifier = Modifier
                         .weight(0.46f)
                         .height(114.dp)
-                        .clip(RoundedCornerShape(10.dp)),
+                        .clip(SoftShape(10.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     val nativeLoads = remember(muscleLoads, lang, selectedMuscleId) {
@@ -359,8 +360,8 @@ fun AnatomicalMuscleHeatmapCard(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(if (isSel) palette.primary.copy(alpha = 0.13f) else Color.Transparent, RoundedCornerShape(6.dp))
-                                .trainPilotClickable(RoundedCornerShape(6.dp)) {
+                                .background(if (isSel) palette.primary.copy(alpha = 0.13f) else Color.Transparent, SoftShape(6.dp))
+                                .trainPilotClickable(SoftShape(6.dp)) {
                                     selectedMuscleId = if (selectedMuscleId == m.id) "all" else m.id
                                 }
                                 .trainPilotChartSelection(isSel, "${m.localizedName(lang)} · ${m.percentage}% · $level")
@@ -382,14 +383,14 @@ fun AnatomicalMuscleHeatmapCard(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(8.dp)
-                                    .clip(RoundedCornerShape(4.dp))
+                                    .clip(SoftShape(4.dp))
                                     .background(palette.surfaceElevated)
                             ) {
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth(m.ratio)
                                         .height(8.dp)
-                                        .clip(RoundedCornerShape(4.dp))
+                                        .clip(SoftShape(4.dp))
                                         .background(levelColor)
                                 )
                             }
@@ -434,7 +435,7 @@ fun AnatomicalMuscleHeatmapCard(
             // Keep the safety caveat visible; put the longer explanation behind a tap.
             Text(
                 text = explanationToggleLabel,
-                modifier = Modifier.trainPilotClickable(RoundedCornerShape(8.dp)) { showExplanation = !showExplanation }
+                modifier = Modifier.trainPilotClickable(SoftShape(8.dp)) { showExplanation = !showExplanation }
                     .testTag("muscle_explanation_toggle"),
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
@@ -463,14 +464,14 @@ fun AnatomicalMuscleHeatmapCard(
                     AppLanguage.RO -> "Închide ✕"
                 }
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     color = palette.glassTile(palette.surfaceElevated, elevated = true),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .trainPilotGlassRim(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Tile)
+                        .trainPilotGlassRim(palette, SoftShape(14.dp), GlassMaterialRole.Tile)
                         .testTag("muscle_selected_summary")
-                        .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
-                        .trainPilotClickable(RoundedCornerShape(14.dp)) { selectedMuscleId = "all" }
+                        .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.5f), SoftShape(14.dp))
+                        .trainPilotClickable(SoftShape(14.dp)) { selectedMuscleId = "all" }
                 ) {
                     Column(
                         modifier = Modifier.padding(horizontal = 8.dp),
@@ -496,7 +497,7 @@ fun AnatomicalMuscleHeatmapCard(
                                     color = palette.primary,
                                     modifier = Modifier.heightIn(min = 48.dp).wrapContentHeight()
                                         .testTag("muscle_open_workouts")
-                                        .trainPilotClickable(RoundedCornerShape(8.dp)) { showWorkoutRows = true }
+                                        .trainPilotClickable(SoftShape(8.dp)) { showWorkoutRows = true }
                                 )
                             } else {
                                 Text(
@@ -557,7 +558,7 @@ fun AnatomicalMuscleHeatmapCard(
                         }
                         Column(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                             .testTag("muscle_workout_${entry.workoutId}")
-                            .trainPilotClickable(RoundedCornerShape(8.dp)) {
+                            .trainPilotClickable(SoftShape(8.dp)) {
                                 showWorkoutRows = false
                                 onOpenWorkout(entry.workoutId)
                             }.padding(8.dp)) {

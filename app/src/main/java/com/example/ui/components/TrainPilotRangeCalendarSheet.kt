@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Today
@@ -113,7 +114,7 @@ fun TrainPilotRangeCalendarSheet(
             }
             // Emphasized actions: Today = filled primary, Clear = red tonal (2772).
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val shape = RoundedCornerShape(12.dp)
+                val shape = SoftShape(12.dp)
                 Surface(shape = shape, color = primaryActionFill, modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                     .overlayRoleRim(palette, shape, GlassMaterialRole.Selection)
                     .trainPilotClickable(shape, stretchOnDrag = true) { onToday() }.testTag("${tagPrefix}_jump_today_button")) {

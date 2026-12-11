@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -59,11 +60,11 @@ fun MeasurementModeSwitcherRow(
         modes.forEach { (mode, label) ->
             val selected = currentSubScreen == mode
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = SoftShape(10.dp),
                 color = if (selected) palette.primary else palette.surfaceElevated,
                 modifier = Modifier
                     .height(48.dp)
-                    .trainPilotClickable(RoundedCornerShape(10.dp)) { onSelectMode(mode) }
+                    .trainPilotClickable(SoftShape(10.dp)) { onSelectMode(mode) }
                     .testTag("measurement_mode_${mode.name.lowercase()}")
             ) {
                 Box(

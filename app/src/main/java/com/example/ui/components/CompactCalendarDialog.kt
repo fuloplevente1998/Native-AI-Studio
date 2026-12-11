@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -37,7 +38,7 @@ internal fun CompactCalendarDialog(
         CompactCalendarSheet(title, tag, onClose, content)
         return
     }
-    val shape = RoundedCornerShape(20.dp)
+    val shape = SoftShape(20.dp)
     val maximumHeight = LocalConfiguration.current.screenHeightDp.dp * 0.82f
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(color = palette.surfaceCard, shape = shape,

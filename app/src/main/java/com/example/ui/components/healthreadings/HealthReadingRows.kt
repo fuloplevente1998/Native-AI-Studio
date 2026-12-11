@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -128,7 +129,7 @@ fun HealthPulseDayRow(
     }
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = SoftShape(14.dp),
         color = palette.glassTile(palette.surfaceElevated, elevated = true),
         border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, palette.cardBorder)),
         modifier = modifier.fillMaxWidth()
@@ -154,7 +155,7 @@ fun HealthPulseDayRow(
                     )
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
+                            .clip(SoftShape(6.dp))
                             .background(palette.primary.copy(alpha = 0.14f))
                             .padding(horizontal = 7.dp, vertical = 2.dp)
                     ) {
@@ -220,7 +221,7 @@ fun HealthRecoveryRow(reading: RecoveryDayReading, modifier: Modifier = Modifier
         )
     }
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = SoftShape(14.dp),
         color = palette.glassTile(palette.surfaceElevated, elevated = true),
         border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, palette.cardBorder)),
         modifier = modifier.fillMaxWidth()

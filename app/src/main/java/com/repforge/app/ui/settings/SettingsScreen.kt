@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudDone
@@ -175,7 +176,7 @@ fun SettingsScreen(
         item { NativeThemePicker(state.settings, viewModel::setTheme) }
         item {
             Card(modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.card)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(strings.getString(R.string.native_settings_profile_title), color = colors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
@@ -197,12 +198,12 @@ fun SettingsScreen(
             val gs = state.googleSyncState
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.card),
                 border = TrainPilotFrames.stroke(1.dp, colors.line)
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(RoundedCornerShape(12.dp)) { cloudExpanded = !cloudExpanded }
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(SoftShape(12.dp)) { cloudExpanded = !cloudExpanded }
                         .testTag("native_google_expand"), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.CloudSync, contentDescription = null, tint = colors.accentText, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
@@ -291,7 +292,7 @@ fun SettingsScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.card),
                 border = TrainPilotFrames.stroke(1.dp, colors.line)
             ) {
@@ -338,7 +339,7 @@ fun SettingsScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.card),
                 border = TrainPilotFrames.stroke(1.dp, colors.line)
             ) {
@@ -386,7 +387,7 @@ fun SettingsScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.card),
                 border = TrainPilotFrames.stroke(1.dp, colors.line)
             ) {
@@ -394,7 +395,7 @@ fun SettingsScreen(
                     Button(
                         onClick = { viewModel.openPrivacyDialog() },
                         modifier = Modifier.fillMaxWidth().height(44.dp),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = SoftShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = colors.card2)
                     ) {
                         Icon(Icons.Default.Security, contentDescription = null, tint = colors.accentText, modifier = Modifier.size(16.dp))
@@ -406,7 +407,7 @@ fun SettingsScreen(
                         enabled = allowDataReplacement,
                         onClick = { viewModel.openEraseLocalDialog() },
                         modifier = Modifier.fillMaxWidth().height(44.dp),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = SoftShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = colors.danger)
                     ) {
                         Icon(Icons.Default.DeleteForever, contentDescription = null, tint = colors.dangerText, modifier = Modifier.size(16.dp))

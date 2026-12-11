@@ -38,6 +38,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
@@ -214,9 +215,9 @@ fun ProgressScreen(
                             val isSelected = ex.id == state.selectedExerciseId
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(SoftShape(8.dp))
                                     .background(if (isSelected) colors.accent else colors.card2)
-                                    .trainPilotClickable(RoundedCornerShape(8.dp)) { viewModel.selectExercise(ex.id) }
+                                    .trainPilotClickable(SoftShape(8.dp)) { viewModel.selectExercise(ex.id) }
                                     .testTag("progress_exercise_${ex.id}")
                                     .padding(horizontal = 10.dp, vertical = 6.dp)
                             ) {
@@ -236,7 +237,7 @@ fun ProgressScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(140.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(SoftShape(12.dp))
                             .background(colors.card2)
                             .padding(12.dp)
                     ) {

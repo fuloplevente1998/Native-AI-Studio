@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Sync
@@ -194,7 +195,7 @@ fun PermissionsScreen(
 @Composable
 internal fun PermissionSettingsGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
         modifier = Modifier.fillMaxWidth().trainPilotBorder(1.25.dp, palette.sectionBorder, shape)) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -215,7 +216,7 @@ internal fun PermissionSettingsDivider() {
 internal fun PermissionSettingsRow(title: String, tag: String, status: String? = null, onClick: () -> Unit) {
     val palette = LocalTrainPilotPalette.current
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-        .trainPilotClickable(RoundedCornerShape(10.dp), onClick = onClick)
+        .trainPilotClickable(SoftShape(10.dp), onClick = onClick)
         .testTag(tag).padding(horizontal = 2.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = palette.primary, style = MaterialTheme.typography.bodyMedium,

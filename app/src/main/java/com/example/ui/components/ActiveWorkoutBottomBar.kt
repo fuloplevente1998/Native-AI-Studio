@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -88,7 +89,7 @@ fun ActiveWorkoutBottomBar(
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_resume_btn")
     ) { Text(bb(language, "Folytatás ▶", "Continue ▶", "Weiter ▶", "Continuă ▶"), fontWeight = FontWeight.Bold, maxLines = 1) }
     if (onTakeBack != null) com.repforge.app.ui.theme.TrainPilotButton(
-        onClick = onTakeBack, shape = RoundedCornerShape(16.dp),
+        onClick = onTakeBack, shape = SoftShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_take_back_btn")
     ) { Text(workoutTakeBackLabel(language), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
@@ -96,14 +97,14 @@ fun ActiveWorkoutBottomBar(
         TrainPilotOutlinedButton(
             onClick = onPrevious, enabled = enabled,
             colors = WorkoutControlAppearance.secondaryColors(), border = WorkoutControlAppearance.secondaryBorder(),
-            shape = RoundedCornerShape(16.dp),
+            shape = SoftShape(16.dp),
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("${tagPrefix}_prev_exercise_btn")
         ) { Text(bb(language, "‹ Előző", "‹ Previous", "‹ Zurück", "‹ Anterior"), fontWeight = FontWeight.SemiBold, maxLines = 1) }
         // 2775: theme-following secondary button with a drawn stop icon (no emoji square).
         TrainPilotOutlinedButton(
             onClick = { showFinish = true }, enabled = enabled,
             colors = WorkoutControlAppearance.secondaryColors(), border = WorkoutControlAppearance.secondaryBorder(),
-            shape = RoundedCornerShape(16.dp),
+            shape = SoftShape(16.dp),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("${tagPrefix}_finish_menu_btn")
         ) {
@@ -114,7 +115,7 @@ fun ActiveWorkoutBottomBar(
                 overflow = TextOverflow.Ellipsis)
         }
         TrainPilotGlassPrimaryButton(
-            onClick = onNext, enabled = enabled, shape = RoundedCornerShape(16.dp),
+            onClick = onNext, enabled = enabled, shape = SoftShape(16.dp),
             colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
             modifier = Modifier.weight(1f).height(48.dp).testTag("${tagPrefix}_next_exercise_btn")
         ) {

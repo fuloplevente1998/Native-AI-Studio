@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.SoftShape
+
 import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.compose.foundation.Image
@@ -56,7 +58,7 @@ internal fun ExercisePoster(exercise: ExerciseItem, modifier: Modifier, iconSize
         }
     }
     Box(
-        modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+        modifier.clip(com.repforge.app.ui.theme.SoftShape(10.dp))
             .background(palette.textSecondary.copy(alpha = 0.12f)),
         contentAlignment = Alignment.Center
     ) {

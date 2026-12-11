@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Timer
@@ -38,7 +39,7 @@ internal fun WorkoutModeArt(
     val palette = LocalTrainPilotPalette.current
     val graphic = modifier.testTag("workout_mode_art_${mode.name.lowercase()}")
     if (mode == QuickWorkoutMode.OUTDOOR) {
-        val shape = RoundedCornerShape(14.dp)
+        val shape = SoftShape(14.dp)
         Canvas(graphic.fillMaxWidth().height(height).clip(shape)
             .background(Color(0xFF14261C)).border(1.dp, palette.success.copy(alpha = 0.45f), shape)) {
             val w = size.width
@@ -57,7 +58,7 @@ internal fun WorkoutModeArt(
         }
     } else {
         val tint = if (selected) palette.onPrimary else palette.primary
-        Surface(shape = RoundedCornerShape(18.dp), color = tint.copy(alpha = 0.16f),
+        Surface(shape = SoftShape(18.dp), color = tint.copy(alpha = 0.16f),
             modifier = graphic.size(height)) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Icon(if (mode == QuickWorkoutMode.REPS) Icons.Default.FitnessCenter else Icons.Default.Timer,

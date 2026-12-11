@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Pause
@@ -220,12 +221,12 @@ fun ActiveTimedWorkoutScreen(
 
         // Fixed Sticky Bottom navigation buttons
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = SoftShape(18.dp),
             color = palette.glassCardFill(palette.background), // 2776 (A): darker dock; 2810/3: glass bar in Liquid Glass
             modifier = Modifier
                 .fillMaxWidth()
                 .activeWorkoutDockFrame(palette.background, palette.primary, 18.dp, glass = palette.isLiquidGlass)
-                .paletteGradientChrome(palette, RoundedCornerShape(18.dp))
+                .paletteGradientChrome(palette, SoftShape(18.dp))
         ) {
             val lang = uiState.language
             // 2772: ‹ Previous · ⏹ Finish · Next › (Finish = save & finish / discard / keep training).
@@ -285,17 +286,17 @@ fun ActiveTimedWorkoutScreen(
                 val lang = uiState.language
                 val secWord = tr(lang, "mp", "s", "Sek.", "sec")
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = SoftShape(20.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .liquidDropMaterial(palette, RoundedCornerShape(20.dp), GlassMaterialRole.Panel, live = false)
-                        .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(20.dp))
+                        .liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)
+                        .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(20.dp))
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         // 2775: name, target and switching live in the shared title row above; only the state stays here.
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = SoftShape(8.dp),
                             color = if (isRunning) palette.primary.copy(alpha = 0.2f) else palette.secondary.copy(alpha = 0.18f),
                             modifier = Modifier.align(Alignment.CenterHorizontally).testTag("timed_stopwatch_state")
                         ) {
@@ -411,7 +412,7 @@ fun ActiveTimedWorkoutScreen(
                         TrainPilotGlassPrimaryButton(
                             onClick = { target?.let { if (isRunning) nativeModel.pauseSetStopwatch(it) else nativeModel.startSetStopwatch(it, "single") } },
                             enabled = target != null,
-                            shape = RoundedCornerShape(14.dp),
+                            shape = SoftShape(14.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = palette.primary, // 2775: theme primary like Save/Next
                                 contentColor = palette.onPrimary
@@ -439,7 +440,7 @@ fun ActiveTimedWorkoutScreen(
                             onClick = {
                                 target?.let(nativeModel::resetSetStopwatch)
                             },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = SoftShape(14.dp),
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 44.dp)
@@ -458,7 +459,7 @@ fun ActiveTimedWorkoutScreen(
                             target?.let { nativeModel.recordSetStopwatch(it, "single") }
                         },
                         enabled = target != null && currentSec > 0,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 44.dp)
@@ -487,12 +488,12 @@ fun ActiveTimedWorkoutScreen(
             val lang = uiState.language
             val secWord = tr(lang, "mp", "s", "Sek.", "sec")
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = SoftShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .liquidDropMaterial(palette, RoundedCornerShape(18.dp), GlassMaterialRole.Panel, live = false)
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                    .liquidDropMaterial(palette, SoftShape(18.dp), GlassMaterialRole.Panel, live = false)
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
@@ -507,11 +508,11 @@ fun ActiveTimedWorkoutScreen(
                     ) {
                         listOf(30, 45, 60, 90).forEach { sec ->
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = SoftShape(10.dp),
                                 color = if (targetSec == sec) palette.primary else palette.surfaceElevated,
                                 modifier = Modifier
                                     .weight(1f)
-                                    .trainPilotClickable(RoundedCornerShape(10.dp)) { targetSec = sec }
+                                    .trainPilotClickable(SoftShape(10.dp)) { targetSec = sec }
                             ) {
                                 Text(
                                     text = "$sec $secWord",

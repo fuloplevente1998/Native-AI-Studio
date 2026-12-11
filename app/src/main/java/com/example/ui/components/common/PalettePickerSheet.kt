@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -128,11 +129,11 @@ fun PalettePickerBottomSheet(
                 AppLanguage.entries.forEach { lang ->
                     val active = currentLanguage == lang
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = SoftShape(10.dp),
                         color = if (active) palette.primary else palette.surfaceElevated,
                         modifier = Modifier
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                            .trainPilotClickable(RoundedCornerShape(10.dp)) { onSelectLanguage(lang) }
+                            .trainPilotClickable(SoftShape(10.dp)) { onSelectLanguage(lang) }
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
@@ -155,16 +156,16 @@ fun PalettePickerBottomSheet(
                 ).forEach { (scale, label) ->
                     val active = kotlin.math.abs(fontScaleMultiplier - scale) < 0.03f
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = SoftShape(10.dp),
                         color = if (active) selection.surface else palette.surfaceElevated,
                         modifier = Modifier
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                             .trainPilotBorder(
                                 width = 1.dp,
                                 color = if (active) selection.border else palette.cardBorder,
-                                shape = RoundedCornerShape(10.dp)
+                                shape = SoftShape(10.dp)
                             )
-                            .trainPilotClickable(RoundedCornerShape(10.dp)) { onSelectFontScale(scale) }
+                            .trainPilotClickable(SoftShape(10.dp)) { onSelectFontScale(scale) }
                     ) {
                         Box(
                             contentAlignment = Alignment.Center,
@@ -180,16 +181,16 @@ fun PalettePickerBottomSheet(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = SoftShape(10.dp),
                     color = if (compactPhoneMode) selection.surface else palette.surfaceElevated,
                     modifier = Modifier
                         .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .trainPilotBorder(
                             width = 1.dp,
                             color = if (compactPhoneMode) selection.border else palette.cardBorder,
-                            shape = RoundedCornerShape(10.dp)
+                            shape = SoftShape(10.dp)
                         )
-                        .trainPilotClickable(RoundedCornerShape(10.dp)) { onToggleCompactMode(!compactPhoneMode) }
+                        .trainPilotClickable(SoftShape(10.dp)) { onToggleCompactMode(!compactPhoneMode) }
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,

@@ -9,6 +9,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,7 +39,7 @@ internal fun NativeThemePicker(settings: TrainPilotUserSettings, onSelect: (Them
         "ro" -> listOf("Aspect", "Culori de bază", "Culori intense")
         else -> listOf("Megjelenés", "Alapszínek", "Élénk színek")
     }
-    Card(Modifier.fillMaxWidth().testTag("settings_theme_picker"), shape = RoundedCornerShape(16.dp),
+    Card(Modifier.fillMaxWidth().testTag("settings_theme_picker"), shape = SoftShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = colors.card), border = TrainPilotFrames.stroke(1.dp, colors.line)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(labels[0], color = colors.text, style = MaterialTheme.typography.titleLarge)
@@ -49,7 +50,7 @@ internal fun NativeThemePicker(settings: TrainPilotUserSettings, onSelect: (Them
                         for (theme in TrainPilotSettingsStore.AVAILABLE_THEMES.filter { it.family == family }) {
                             val selected = settings.themeKey == theme.key
                             var focused by remember(theme.key) { mutableStateOf(false) }
-                            Surface(shape = RoundedCornerShape(12.dp),
+                            Surface(shape = SoftShape(12.dp),
                                 color = if (selected) colors.selectedSurface else colors.card,
                                 border = TrainPilotFrames.stroke(if (selected || focused) 2.dp else 1.dp,
                                     if (selected || focused) colors.selectedBorder else colors.line)) {

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -108,7 +109,7 @@ fun TrainPilotScreenSheet(
                 Modifier
                     .padding(top = 6.dp, bottom = 2.dp)
                     .size(width = 36.dp, height = 4.dp)
-                    .background(palette.textSecondary.copy(alpha = 0.45f), RoundedCornerShape(2.dp))
+                    .background(palette.textSecondary.copy(alpha = 0.45f), SoftShape(2.dp))
                     .testTag("${testTag}_handle")
             )
         }

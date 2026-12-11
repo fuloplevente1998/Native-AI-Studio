@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -135,13 +136,13 @@ internal fun HealthWeeklyGoalsPanel(uiState: TrainPilotUiState) {
     @Composable
     fun Section(title: String, tag: String, progress: @Composable () -> Unit, content: @Composable () -> Unit) {
         var expanded by rememberSaveable { mutableStateOf(false) }
-        Surface(shape = RoundedCornerShape(18.dp), color = palette.glassTile(palette.background.copy(alpha = 0.55f)),
-            modifier = Modifier.fillMaxWidth().trainPilotGlassRim(palette, RoundedCornerShape(18.dp), GlassMaterialRole.Tile)
-                .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp)).testTag(tag)) {
+        Surface(shape = SoftShape(18.dp), color = palette.glassTile(palette.background.copy(alpha = 0.55f)),
+            modifier = Modifier.fillMaxWidth().trainPilotGlassRim(palette, SoftShape(18.dp), GlassMaterialRole.Tile)
+                .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp)).testTag(tag)) {
             Column(Modifier.padding(horizontal = 12.dp, vertical = if (expanded) 8.dp else 4.dp),
                 verticalArrangement = Arrangement.spacedBy(if (expanded) 4.dp else 0.dp)) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    .healthDetailsToggle(expanded, lang, RoundedCornerShape(10.dp)) { expanded = !expanded }
+                    .healthDetailsToggle(expanded, lang, SoftShape(10.dp)) { expanded = !expanded }
                     .testTag("${tag}_toggle"), verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
                         color = palette.textPrimary, modifier = Modifier.weight(1f))
@@ -313,10 +314,10 @@ internal fun WeightLogBody(
             }
         }
     }
-    Surface(shape = RoundedCornerShape(14.dp), color = palette.glassTile(palette.surfaceCard.copy(alpha = 0.7f), elevated = true),
-        modifier = Modifier.fillMaxWidth().trainPilotGlassRim(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Tile)
-            .trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
-            .trainPilotClickable(RoundedCornerShape(14.dp)) { if (!expanded) onToggle() }
+    Surface(shape = SoftShape(14.dp), color = palette.glassTile(palette.surfaceCard.copy(alpha = 0.7f), elevated = true),
+        modifier = Modifier.fillMaxWidth().trainPilotGlassRim(palette, SoftShape(14.dp), GlassMaterialRole.Tile)
+            .trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), SoftShape(14.dp))
+            .trainPilotClickable(SoftShape(14.dp)) { if (!expanded) onToggle() }
             .testTag(if (expanded) "health_weight_chart_large" else "health_weight_chart_compact")) {
         Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
             val latest = newestFirst.firstOrNull()
@@ -446,11 +447,11 @@ internal fun WeightLogBody(
         }
     }
     Spacer(Modifier.height(6.dp))
-    Surface(shape = RoundedCornerShape(14.dp), color = palette.glassCardFill(palette.surfaceCard),
+    Surface(shape = SoftShape(14.dp), color = palette.glassCardFill(palette.surfaceCard),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            .trainPilotGlassMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Button)
-            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
-            .trainPilotClickable(RoundedCornerShape(14.dp)) { onAdd() }.testTag("health_add_weight_button")) {
+            .trainPilotGlassMaterial(palette, SoftShape(14.dp), GlassMaterialRole.Button)
+            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), SoftShape(14.dp))
+            .trainPilotClickable(SoftShape(14.dp)) { onAdd() }.testTag("health_add_weight_button")) {
         Box(Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
             Text(strings.newMeasurementAction, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = palette.primary)
         }

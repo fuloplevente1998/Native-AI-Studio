@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.ButtonDefaults
@@ -208,7 +209,7 @@ private fun WorkoutDayCard(
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
     val day = program.days[index]
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     val title = day.localizedDayCode(language)
     val summary: @Composable (Modifier) -> Unit = { summaryModifier ->
         Column(summaryModifier, verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 5.dp)) {
@@ -222,7 +223,7 @@ private fun WorkoutDayCard(
                 Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
                     color = palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (!compact) Surface(shape = RoundedCornerShape(8.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
+            if (!compact) Surface(shape = SoftShape(8.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true)) {
                 Text(programEquipmentSummary(day.exercises.ifEmpty { program.days.flatMap { it.exercises } },
                     program.tagsHu.firstOrNull().orEmpty(), language),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), color = palette.primary,
@@ -260,7 +261,7 @@ private fun WorkoutDayCard(
                 colors = ButtonDefaults.textButtonColors(contentColor = palette.textPrimary),
                 contentPadding = startPadding) { startContent() }
         } else {
-            TrainPilotGlassPrimaryButton(onClick = onStart, shape = RoundedCornerShape(12.dp),
+            TrainPilotGlassPrimaryButton(onClick = onStart, shape = SoftShape(12.dp),
                 contentPadding = startPadding,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (primary) palette.primary else palette.surfaceElevated,

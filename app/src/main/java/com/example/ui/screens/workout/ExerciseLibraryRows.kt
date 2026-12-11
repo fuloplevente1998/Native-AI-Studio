@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -100,13 +101,13 @@ private fun ExerciseMoreMenu(ex: ExerciseItem, name: String, inQueue: Boolean, s
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(48.dp)
-                .trainPilotClickable(RoundedCornerShape(10.dp), stretchOnDrag = true) { onOpenChange(true) }
+                .trainPilotClickable(SoftShape(10.dp), stretchOnDrag = true) { onOpenChange(true) }
                 .semantics { contentDescription = trW(state.language, "További műveletek: $name", "More actions: $name", "Weitere Aktionen: $name", "Mai multe acțiuni: $name") }
                 .testTag("exercise_library_more_${ex.id}")
         ) { Icon(Icons.Default.MoreVert, contentDescription = null, tint = palette.textSecondary) }
         DropdownMenu(
             expanded = open, onDismissRequest = { onOpenChange(false) },
-            containerColor = palette.surfaceCard, shape = RoundedCornerShape(14.dp),
+            containerColor = palette.surfaceCard, shape = SoftShape(14.dp),
             border = com.repforge.app.ui.theme.trainPilotFrameStroke(androidx.compose.foundation.BorderStroke(1.dp, palette.cardBorder))
         ) {
             val videoLabel = "${strings.videoLabel}: $name"
@@ -151,7 +152,7 @@ internal fun ExerciseListRow(ex: ExerciseItem, state: TrainPilotUiState, inQueue
     val name = ex.localizedName(state.language)
     val metadata = remember(ex, state.language) { exerciseMetadata(ex, state) }
     var menuOpen by remember(ex.id) { mutableStateOf(false) }
-    val shape = RoundedCornerShape(14.dp)
+    val shape = SoftShape(14.dp)
     Surface(
         shape = shape,
         color = if (inQueue) palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .10f)) else Color.Transparent,
@@ -222,7 +223,7 @@ internal fun ExerciseGridCard(ex: ExerciseItem, state: TrainPilotUiState, inQueu
     val name = ex.localizedName(state.language)
     val metadata = remember(ex, state.language) { exerciseMetadata(ex, state) }
     var menuOpen by remember(ex.id) { mutableStateOf(false) }
-    val shape = RoundedCornerShape(14.dp)
+    val shape = SoftShape(14.dp)
     val scrim = Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.45f))
     Surface(
         shape = shape,

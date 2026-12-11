@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.runtime.remember
 import com.example.ui.theme.glassTouchBubble
 import com.repforge.app.ui.theme.trainPilotPressIndication
@@ -64,7 +65,7 @@ fun Modifier.trainPilotChartTap(
     val currentOnSelect = rememberUpdatedState(onSelect)
     val glass = LocalTrainPilotPalette.current.isLiquidGlass
     val source = if (glass) remember { MutableInteractionSource() } else null
-    val visual = if (source != null) glassTouchBubble(source, true, RoundedCornerShape(6.dp)) else this
+    val visual = if (source != null) glassTouchBubble(source, true, SoftShape(6.dp)) else this
     return visual.pointerInput(key, source) {
         if (source == null) {
             detectTapGestures { tap -> currentOnSelect.value(currentNearest.value(tap.x, size.width.toFloat())) }
@@ -102,6 +103,6 @@ fun TrainPilotChartInfoLine(text: String, modifier: Modifier = Modifier) {
 internal fun Modifier.trainPilotChartClick(onClick: () -> Unit): Modifier {
     if (!LocalTrainPilotPalette.current.isLiquidGlass) return clickable(onClick = onClick)
     val source = remember { MutableInteractionSource() }
-    return trainPilotPressIndication(RoundedCornerShape(6.dp), source)
+    return trainPilotPressIndication(SoftShape(6.dp), source)
         .clickable(interactionSource = source, indication = null, onClick = onClick)
 }

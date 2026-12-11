@@ -19,6 +19,7 @@ nagy fájlok sorai frissülnek.
 | Felső fejléc, alsó nav, piros X | `ex/ui/components/common/TopHeaderAndNav.kt` |
 | Fő navigáció helye (felül/alul), fejléc ✎ testreszabás | `ex/ui/components/common/NavBarPosition.kt` (`NavBarPosition`, `MainChrome`, `rememberMainChrome`, DataStore `nav_bar_position`), `TopHeaderAndNav.kt` (`MainNavRow`, `TrainPilotBottomTabBar`, ✎ gomb), `TrainPilotPageLayout.kt` (`PageLayoutRequest`, `customizablePage`), `SettingsMainScreen.kt` (`settings_nav_position`); teszt: `NavBarPositionTest.kt` |
 | Kapszula fejlécgombok (lapos témák: 46 dp látható, 48 dp érintési cél), arany aktív jelölés | `ex/ui/components/common/HeaderCapsule.kt` (`FlatHeaderIconButton`, `HeaderCapsuleShape`, `activeCapsuleBrush`), `TopHeaderAndNav.kt` (`TopNavPillItem`); teszt: `NavBarPositionTest.kt` |
+| App-szintű lágy sarok (26 dp: panelek, kártyák, ablakok, keretek; széles elemek kapszulává nőnek, <10 dp érintetlen) | `repforge/app/ui/theme/SoftShape.kt` (`SoftCorner`, `SoftShape`), `TrainPilotVisualSystem.kt` (`TrainPilotShapes`); az óra a sáv jobb oldalán: `ex/ui/components/StudioWorkoutHandoverBar.kt` |
 | Téma és testreszabás egy kártyában (téma + fő nav helye) | `ex/ui/screens/settings/SettingsMainScreen.kt` (`settings_themes`, `settings_nav_position`) |
 | Palettaválasztó lap, céldialógus | `ex/ui/components/common/PalettePickerSheet.kt`, `ex/ui/components/common/GoalsEditDialog.kt` |
 | Gyakorlatvideó gomb, görgetés-segédek | `ex/ui/components/common/ExerciseVideoButton.kt`, `ex/ui/components/common/ScrollHelpers.kt` |

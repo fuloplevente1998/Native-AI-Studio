@@ -18,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
@@ -99,7 +100,7 @@ internal fun NativeCardioProgressPanel(state: ProgressUiState, onRetry: () -> Un
                             else tr("nincs edzés", "no workout", "kein Training", "fără antrenament")
                         val week = model.weeks[selectedWeek.coerceIn(0, model.weeks.lastIndex)]
                         val end = week.weekStartDate.plusDays(6)
-                        Column(Modifier.fillMaxWidth().background(tileFill, RoundedCornerShape(10.dp))
+                        Column(Modifier.fillMaxWidth().background(tileFill, SoftShape(10.dp))
                             .padding(horizontal = 10.dp, vertical = 6.dp).testTag("progress_cardio_selected_week")) {
                             Row(Modifier.fillMaxWidth()) {
                                 Text("${week.weekStartDate.monthValue}.${"%02d".format(week.weekStartDate.dayOfMonth)}.–" +
@@ -187,7 +188,7 @@ private fun CardioEightWeekChart(
             val on = i == selected
             val mark = trainPilotChartMarkColor(on, c.accentText, c.muted)
             val label = "${chartDateLabel(w.weekStartDate, language)} – ${chartDateLabel(w.weekStartDate.plusDays(6), language)} · ${distanceLabel(w)}"
-            Column(Modifier.weight(1f).fillMaxHeight().trainPilotClickable(RoundedCornerShape(6.dp)) { onSelect(i) }
+            Column(Modifier.weight(1f).fillMaxHeight().trainPilotClickable(SoftShape(6.dp)) { onSelect(i) }
                 .trainPilotChartSelection(on, label).testTag("progress_cardio_week_$i"),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.BottomCenter) {

@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ExpandLess
@@ -101,13 +102,13 @@ fun LogWorkoutDetailScreen(
                 onOpenSettings = onOpenSettings
             )
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = SoftShape(18.dp),
                 color = palette.glassTile(palette.surface),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 24.dp)
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
-                    .padding(24.dp).trainPilotGlassRim(palette, RoundedCornerShape(18.dp))
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
+                    .padding(24.dp).trainPilotGlassRim(palette, SoftShape(18.dp))
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -141,11 +142,11 @@ fun LogWorkoutDetailScreen(
         // Summary Header Card
         item {
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = SoftShape(22.dp),
                 color = palette.glassTile(palette.surfaceCard),
-                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(22.dp))
+                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(22.dp))
                     .fillMaxWidth()
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(22.dp))
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(22.dp))
                     .testTag("journal_detail_header")
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
@@ -211,12 +212,12 @@ fun LogWorkoutDetailScreen(
                 tabTitles.forEachIndexed { idx, label ->
                     val selected = uiState.logDetailTabIndex == idx
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = SoftShape(12.dp),
                         color = palette.overlayRoleFill(if (selected) palette.primary else palette.surfaceCard,
                             if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Button),
                         modifier = Modifier
                             .weight(1f)
-                            .trainPilotClickable(RoundedCornerShape(12.dp)) { onSelectDetailTab(idx) }
+                            .trainPilotClickable(SoftShape(12.dp)) { onSelectDetailTab(idx) }
                             .testTag("log_detail_tab_$idx")
                     ) {
                         Text(
@@ -242,7 +243,7 @@ fun LogWorkoutDetailScreen(
                     details.forEachIndexed { index, exDetail ->
                         if (index > 0) TrainPilotListDivider()
                         val expanded = uiState.expandedLogExerciseIndex == index
-                        val shape = RoundedCornerShape(18.dp)
+                        val shape = SoftShape(18.dp)
                         val exerciseName = exDetail.localizedName(uiState.language, uiState.exercises)
                         val expansionState = if (expanded) {
                             trL(uiState.language, "Kinyitva", "Expanded", "Ausgeklappt", "Extins")
@@ -333,9 +334,9 @@ fun LogWorkoutDetailScreen(
             item {
                 if (workout.isOutdoorRun) {
                     Surface(
-                        shape = RoundedCornerShape(18.dp),
+                        shape = SoftShape(18.dp),
                         color = palette.glassTile(palette.surfaceCard),
-                        modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(18.dp)).fillMaxWidth().trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                        modifier = Modifier.trainPilotGlassRim(palette, SoftShape(18.dp)).fillMaxWidth().trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(trL(uiState.language, "Kültéri edzés mért adatai", "Outdoor workout measured data", "Gemessene Daten des Outdoor-Trainings", "Date măsurate ale antrenamentului exterior"), style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
@@ -359,11 +360,11 @@ fun LogWorkoutDetailScreen(
         } else {
             item {
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = SoftShape(18.dp),
                     color = palette.glassTile(palette.surfaceCard),
-                    modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(18.dp))
+                    modifier = Modifier.trainPilotGlassRim(palette, SoftShape(18.dp))
                         .fillMaxWidth()
-                        .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                        .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(trL(uiState.language, "Adatforrás és szinkron napló", "Data source & sync log", "Datenquelle & Synchronisationsprotokoll", "Sursă de date și jurnal de sincronizare"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
@@ -405,7 +406,7 @@ fun LogWorkoutDetailScreen(
                 TrainPilotOutlinedButton(
                     onClick = onOpenPhotos,
                     enabled = true,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
@@ -418,7 +419,7 @@ fun LogWorkoutDetailScreen(
                 TrainPilotOutlinedButton(
                     onClick = onOpenRouteMap,
                     enabled = workout.routeKeys.isNotEmpty(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     modifier = Modifier
                         .weight(1.2f)
                         .height(48.dp)

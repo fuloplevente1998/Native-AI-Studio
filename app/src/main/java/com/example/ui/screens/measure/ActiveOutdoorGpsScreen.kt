@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.Timer
@@ -566,7 +567,7 @@ fun ActiveOutdoorGpsScreen(
                 restHidden = restShown
             },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("outdoor_rest_toggle"),
-            shape = RoundedCornerShape(14.dp)) {
+            shape = SoftShape(14.dp)) {
             Icon(Icons.Default.Timer, null, tint = palette.primary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(if (restShown) tr(uiState.language, "Pihenő elrejtése", "Hide rest", "Pause ausblenden", "Ascunde pauza")

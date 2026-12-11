@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
@@ -80,7 +81,7 @@ internal fun WorkoutModeTile(
     graphic: @Composable () -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     val tint = badgeColor ?: palette.primary
     Surface(
         shape = shape,
@@ -108,7 +109,7 @@ internal fun WorkoutModeTile(
                 color = palette.textSecondary, minSize = 9.sp,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 24.dp).testTag("${testTag}_subtitle"))
             Box(Modifier.fillMaxWidth().weight(1f).testTag("${testTag}_graphic"), contentAlignment = Alignment.TopCenter) { graphic() }
-            Surface(shape = RoundedCornerShape(8.dp), color = tint.copy(alpha = 0.16f)) {
+            Surface(shape = SoftShape(8.dp), color = tint.copy(alpha = 0.16f)) {
                 com.example.ui.components.TrainPilotFitText(badge, style = MaterialTheme.typography.labelSmall,
                     color = tint, fontWeight = FontWeight.Bold, minSize = 9.sp,
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 3.dp).testTag("${testTag}_badge"))
@@ -226,14 +227,14 @@ fun WorkoutTabScreen(
                         "library" -> {
                             // 2773 (A): exercise library entry right under the three tiles.
                             Surface(
-                                shape = RoundedCornerShape(18.dp),
+                                shape = SoftShape(18.dp),
                                 color = palette.glassCardFill(palette.surface),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = 56.dp)
-                                    .trainPilotClickable(RoundedCornerShape(18.dp), stretchOnDrag = true) { onOpenExerciseCatalog() }
-                                    .liquidDropMaterial(palette, RoundedCornerShape(18.dp), GlassMaterialRole.Button, live = false)
-                                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                                    .trainPilotClickable(SoftShape(18.dp), stretchOnDrag = true) { onOpenExerciseCatalog() }
+                                    .liquidDropMaterial(palette, SoftShape(18.dp), GlassMaterialRole.Button, live = false)
+                                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
                                     .testTag("workout_tab_exercise_catalog")
                             ) {
                                 Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -270,7 +271,7 @@ fun WorkoutTabScreen(
                                 Row(
                                     modifier = Modifier
                                         .heightIn(min = 48.dp)
-                                        .trainPilotClickable(RoundedCornerShape(8.dp)) { onOpenProgramsList() }
+                                        .trainPilotClickable(SoftShape(8.dp)) { onOpenProgramsList() }
                                         .padding(horizontal = 8.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -304,12 +305,12 @@ fun WorkoutTabScreen(
                             } else {
                                 PageLayoutCard {
                                 Surface(
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = SoftShape(18.dp),
                                     color = palette.glassCardFill(palette.surface),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
-                                        .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                                        .trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                                        .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
                                         .padding(20.dp)
                                 ) {
                                     Column(
@@ -336,7 +337,7 @@ fun WorkoutTabScreen(
                                         Spacer(modifier = Modifier.height(4.dp))
                                         TrainPilotGlassPrimaryButton(
                                             onClick = onOpenProgramsList,
-                                            shape = RoundedCornerShape(12.dp),
+                                            shape = SoftShape(12.dp),
                                             colors = ButtonDefaults.buttonColors(
                                                 containerColor = palette.primary,
                                                 contentColor = palette.onPrimary
@@ -354,13 +355,13 @@ fun WorkoutTabScreen(
                             if (activeProgram != null) {
                                 // Edzés beállításai (from main Edzés screen)
                                 Surface(
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = SoftShape(16.dp),
                                     color = palette.glassCardFill(palette.surface),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .trainPilotClickable(RoundedCornerShape(16.dp), stretchOnDrag = true) { onOpenProgressionModal() }
-                                        .liquidDropMaterial(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Button, live = false)
-                                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+                                        .trainPilotClickable(SoftShape(16.dp), stretchOnDrag = true) { onOpenProgressionModal() }
+                                        .liquidDropMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Button, live = false)
+                                        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
                                 ) {
                                     Row(
                                         modifier = Modifier
@@ -420,13 +421,13 @@ internal fun ShortcutSquareCard(
 ) {
     val palette = LocalTrainPilotPalette.current
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = SoftShape(16.dp),
         color = palette.glassCardFill(palette.surface),
         modifier = modifier
             .heightIn(min = 48.dp)
-            .trainPilotClickable(RoundedCornerShape(16.dp), stretchOnDrag = true) { onClick() }
-            .liquidDropMaterial(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Button, live = false)
-            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+            .trainPilotClickable(SoftShape(16.dp), stretchOnDrag = true) { onClick() }
+            .liquidDropMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Button, live = false)
+            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
     ) {
         Column(
             modifier = Modifier.padding(14.dp),

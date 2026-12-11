@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -15,7 +16,7 @@ import com.repforge.app.ui.theme.trainPilotBorder
 @Composable
 internal fun Modifier.trainPilotListPanel(): Modifier {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(24.dp)
+    val shape = SoftShape(24.dp)
     return trainPilotGlassMaterial(palette, shape)
         .background(palette.glassCardFill(palette.surface), shape)
         .trainPilotBorder(1.dp, palette.cardBorder, shape)

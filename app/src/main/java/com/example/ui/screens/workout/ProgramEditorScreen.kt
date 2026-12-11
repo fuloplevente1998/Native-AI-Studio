@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
@@ -186,7 +187,7 @@ internal fun ProgramEditorContent(
             value = programName,
             onValueChange = { programName = it },
             modifier = Modifier.fillMaxWidth().testTag("studio_program_name"),
-            shape = RoundedCornerShape(12.dp),
+            shape = SoftShape(12.dp),
             singleLine = true
         )
 
@@ -209,7 +210,7 @@ internal fun ProgramEditorContent(
         ) {
             itemsIndexed(program.days, key = { _, day -> day.id }, contentType = { _, _ -> "program_day" }) { idx, d ->
                 val selected = idx == dayIndex
-                val shape = RoundedCornerShape(12.dp)
+                val shape = SoftShape(12.dp)
                 val role = programDayGlassRole(selected)
                 Surface(
                     shape = shape,
@@ -269,16 +270,16 @@ internal fun ProgramEditorContent(
             }
 
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 color = palette.glassTile(palette.surface),
-                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(16.dp))
+                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(16.dp))
                     .fillMaxWidth()
                     .trainPilotReorderItem(exerciseReorder, ex.id, index, layerWhenIdle = false)
                     .trainPilotAnimatedExpansion()
                     .trainPilotBorder(
                         width = if (isExpanded) 1.5.dp else 1.dp,
                         color = if (isExpanded) palette.primary else palette.cardBorder,
-                        shape = RoundedCornerShape(16.dp)
+                        shape = SoftShape(16.dp)
                     )
             ) {
                 // Compact row like the program cards: 48 dp touch height, less padding.
@@ -287,7 +288,7 @@ internal fun ProgramEditorContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
-                            .trainPilotClickable(RoundedCornerShape(16.dp)) { onToggleExpandExercise(ex.id) },
+                            .trainPilotClickable(SoftShape(16.dp)) { onToggleExpandExercise(ex.id) },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         // Only reorder control: long press the handle, drag, release (saved once).
@@ -332,7 +333,7 @@ internal fun ProgramEditorContent(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                .trainPilotClickable(RoundedCornerShape(8.dp)) { onOpenExerciseDetail(ex.id) }
+                                .trainPilotClickable(SoftShape(8.dp)) { onOpenExerciseDetail(ex.id) }
                                 .semantics { contentDescription = "${strings.detailsAction}: ${ex.localizedName(state.language)}" }
                                 .testTag("editor_exercise_details_${ex.id}")
                         ) {
@@ -390,7 +391,7 @@ internal fun ProgramEditorContent(
                                 ex.id, ex.localizedName(state.language), state.libraryMutationBusy, onRemoveExercise)
 
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = SoftShape(10.dp),
                                 color = palette.glassTile(palette.surfaceElevated, elevated = true),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -411,7 +412,7 @@ internal fun ProgramEditorContent(
                                     modifier = Modifier
                                         .weight(1f)
                                         .heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(10.dp)
+                                    shape = SoftShape(10.dp)
                                 ) {
                                     Text(strings.cancelBtn, color = palette.textPrimary)
                                 }
@@ -423,7 +424,7 @@ internal fun ProgramEditorContent(
                                     modifier = Modifier
                                         .weight(1f)
                                         .heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(10.dp)) {
+                                    shape = SoftShape(10.dp)) {
                                     Text(strings.saveBtn, fontWeight = FontWeight.Bold)
                                 }
                             }
@@ -435,7 +436,7 @@ internal fun ProgramEditorContent(
 
         TrainPilotOutlinedButton(
             onClick = onOpenExerciseLibrary,
-            shape = RoundedCornerShape(14.dp),
+            shape = SoftShape(14.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
@@ -449,7 +450,7 @@ internal fun ProgramEditorContent(
             TrainPilotOutlinedButton(
                 onClick = onOpenAddCustomExercise,
                 enabled = !state.libraryMutationBusy,
-                shape = RoundedCornerShape(14.dp),
+                shape = SoftShape(14.dp),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     .testTag("program_editor_create_custom_exercise")
             ) {
@@ -479,11 +480,11 @@ internal fun EditorStepperBox(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(text = label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = SoftShape(10.dp),
             color = palette.glassTile(palette.surfaceElevated, elevated = true),
             modifier = Modifier
                 .fillMaxWidth()
-                .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(10.dp))
+                .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
         ) {
             Row(
                 modifier = Modifier
