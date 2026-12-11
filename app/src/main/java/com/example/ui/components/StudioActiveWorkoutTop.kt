@@ -4,6 +4,7 @@ import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassCardFill
+import com.example.ui.theme.glassTile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,6 +84,17 @@ internal fun StudioActiveWorkoutTop(
                 currentIndex = currentIndex.coerceIn(0, total - 1), onSelect = onSwitchExercise)
         }
     )
+}
+
+/** m30: one soft frame holds the workout title, exercise strip, exercise name and tools together. */
+@Composable
+internal fun Modifier.activeWorkoutFrame(): Modifier {
+    val palette = LocalTrainPilotPalette.current
+    val shape = SoftShape(26.dp)
+    return this.fillMaxWidth()
+        .background(palette.glassTile(palette.surface), shape)
+        .trainPilotBorder(1.dp, palette.cardBorder, shape)
+        .padding(horizontal = 12.dp, vertical = 10.dp)
 }
 
 /**

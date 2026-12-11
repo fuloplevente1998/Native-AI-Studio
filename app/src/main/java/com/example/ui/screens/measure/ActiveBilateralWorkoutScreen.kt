@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.activeWorkoutFrame
 import com.example.ui.theme.trainPilotGlassRim
 
 import com.example.ui.theme.liquidDropMaterial
@@ -345,7 +346,7 @@ fun ActiveBilateralWorkoutScreen(
             }
             // 2775: same header as the strength screen; the duplicated title/name/target texts are gone.
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("bilateral_header")) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.activeWorkoutFrame().testTag("bilateral_header")) {
                     com.example.ui.components.StudioActiveWorkoutTop(uiState, workoutExercises, uiState.activeExerciseIndex,
                         onBack, onOpenSettings, onSwitchExercise)
                     com.example.ui.components.StudioActiveExerciseTitleRow(lang, exerciseTitle,

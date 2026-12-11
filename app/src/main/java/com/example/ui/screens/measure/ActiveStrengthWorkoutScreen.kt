@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.activeWorkoutFrame
 import com.example.ui.theme.trainPilotScreenBackdrop
 import com.example.ui.theme.GlassScrollChrome
 import com.example.ui.theme.paletteGradientChrome
@@ -201,7 +202,7 @@ fun ActiveStrengthWorkoutScreen(
         ) {
             // 2775: shared header (title, day badge + Coach, exercise strip) and exercise title row.
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(modifier = Modifier.activeWorkoutFrame(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 com.example.ui.components.StudioActiveWorkoutTop(uiState, workoutExercises, currentExerciseIdx,
                     onBack, onOpenSettings, onSwitchExercise)
                 com.example.ui.components.StudioActiveExerciseTitleRow(lang, currentExerciseName, currentExerciseSubtitle,
