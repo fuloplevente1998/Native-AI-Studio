@@ -1,6 +1,5 @@
 package com.example.ui.components
 
-import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -291,12 +290,12 @@ fun AnatomicalMuscleHeatmapCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Surface(
-                            shape = TrainPilotIconButtonShape,
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
                             color = palette.glassTile(palette.surfaceElevated, elevated = true),
-                            modifier = Modifier.size(48.dp)
-                                .trainPilotGlassRim(palette, TrainPilotIconButtonShape, GlassMaterialRole.Button)
-                                .trainPilotPressIndication(TrainPilotIconButtonShape, periodInteraction)
-                                .trainPilotBorder(1.dp, palette.cardBorder, TrainPilotIconButtonShape)
+                            modifier = Modifier.size(41.dp)
+                                .trainPilotGlassRim(palette, androidx.compose.foundation.shape.RoundedCornerShape(16.dp), GlassMaterialRole.Button)
+                                .trainPilotPressIndication(androidx.compose.foundation.shape.RoundedCornerShape(16.dp), periodInteraction)
+                                .trainPilotBorder(1.dp, palette.cardBorder, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                                 .testTag("muscle_heatmap_period_visual")
                         ) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
