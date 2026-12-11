@@ -27,9 +27,9 @@ data class SoftCorner(val base: Dp) : CornerSize {
         val short = minOf(shapeSize.width, shapeSize.height)
         if (short <= 0f) return basePx
         val wide = shapeSize.width >= shapeSize.height * 1.6f
-        // Small wide controls (inputs, chips) become capsules; taller rows and panels grow gently so content keeps clear of the corners.
+        // Small wide controls (inputs, chips) become capsules; taller rows (up to ~72 dp) reach the full corner and panels grow gently so content keeps clear of the corners.
         val grown = if (wide && short <= with(density) { 56.dp.toPx() }) minOf(cap, short / 2f)
-            else if (wide) minOf(cap, maxOf(basePx, short * 0.25f)) else minOf(cap, maxOf(basePx, short * 0.3f))
+            else if (wide) minOf(cap, maxOf(basePx, short * 0.36f)) else minOf(cap, maxOf(basePx, short * 0.3f))
         return maxOf(basePx, grown)
     }
     override fun toString(): String = "SoftCorner($base)"

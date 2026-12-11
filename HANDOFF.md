@@ -4,6 +4,7 @@
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 ## Állapot: 1.7.4 beta (telefon `284900`, Wear `284902`); 1.7.3 (`284800`) korábbi
+- 1.7.7 gyűjtő (`claude/fixes-1-7-8`): kerek ikon gombok, lágy sorok, Heti célok. [FIXES](docs/FIXES_177_gyujto.md).
 
 - Mind a 140 AI-videó kész (88 új/javított az 1.6.8 óta). [Play szöveg](docs/play-release-notes/1.7.md), [hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md).
 - Play Console jelenlegi verzió: 1.6.7 (`284200`, a felhasználó megerősítette). Az 1.7 Play-jegyzet az 1.6.7 óta minden újítást tartalmaz (74 videó, alternatívák, Felszerelésem, Folytatás a kártyán).
@@ -14,7 +15,6 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - „Az eszközeim”: Beállítások → „Felszerelésem” lap és a Gyakorlatkönyvtár „Felszerelés” gomb első opciója; az edzésprofil `gear`/`location` mezőjét írja (nincs új tábla). Csak az ismert eltérést rejti, ismeretlent nem.
 - Független átnézés lefutott, 4 hiba javítva. Nyitott: a régi mentett tokenek (pl. „Teljes edzőterem”) chip nélkül szűrnek; a tervező még vesszős címkét ír.
 - Fizikai ellenőrzés kell: 140 poszter görgetése, a lap 48 dp-s célok és a „Szerkesztés” a menüben.
-- 3. kör (külön mockup): program-alternatívák, „A programban is” csere, „ismeretlen” címke a sorokon.
 
 ## Gyakorlatlista átalakítás (#535, mainen)
 
