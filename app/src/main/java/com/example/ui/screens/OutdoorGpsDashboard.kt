@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -364,7 +365,7 @@ private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: Outdoor
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
-                        .clip(fieldShape)
+                        .clip(fieldShape.contentSafeShape())
                         .background(palette.glassTile(palette.background))
                         .trainPilotGlassRim(palette, fieldShape, GlassMaterialRole.Input)
                         .trainPilotFrame(1.dp, palette.cardBorder, fieldShape)

@@ -143,7 +143,7 @@ internal fun StudioStrengthSetCard(
                     border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, if (item.completed) p.success else p.cardBorder)),
                     modifier = Modifier.size(48.dp).liquidDropMaterial(p, toggleShape,
                         if (item.completed) GlassMaterialRole.Selection else GlassMaterialRole.Button,
-                        accent = if (item.completed) p.success else null, live = false).clip(toggleShape)
+                        accent = if (item.completed) p.success else null, live = false).clip(toggleShape.contentSafeShape())
                         .toggleable(value = item.completed, enabled = enabled, role = Role.Checkbox, onValueChange = { onToggle() })
                         .semantics { contentDescription = tr("Sorozat teljesítve", "Set completed", "Satz abgeschlossen", "Serie finalizată") }
                         .testTag("toggle_set_${item.setNumber}")

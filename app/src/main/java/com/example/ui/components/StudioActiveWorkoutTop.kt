@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
@@ -127,7 +128,7 @@ internal fun StudioActiveExerciseTitleRow(
             )
             if (coachOwner != null && !coachExerciseId.isNullOrBlank()) StudioWorkoutCoachChip(coachExerciseId, coachOwner)
             val shape = SoftShape(8.dp)
-            Box(Modifier.heightIn(min = 48.dp).clip(shape)
+            Box(Modifier.heightIn(min = 48.dp).clip(shape.contentSafeShape())
                 .trainPilotClickable(shape) { exerciseId?.let(onOpenDetail) }
                 .testTag("active_exercise_kind_icon"), contentAlignment = Alignment.Center) {
                 Surface(shape = shape, color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,

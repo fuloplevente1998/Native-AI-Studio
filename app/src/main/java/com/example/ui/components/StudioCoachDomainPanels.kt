@@ -49,6 +49,7 @@ import com.repforge.app.ui.text.nativeResources
 import com.repforge.app.ui.theme.trainPilotBorder
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -512,7 +513,7 @@ internal fun StudioWorkoutCoachChip(exerciseId: String,
         com.example.model.AppLanguage.RO -> "Recomandare Coach disponibilă"
     }
     val shape = SoftShape(8.dp)
-    androidx.compose.foundation.layout.Box(modifier.heightIn(min = 48.dp).clip(shape)
+    androidx.compose.foundation.layout.Box(modifier.heightIn(min = 48.dp).clip(shape.contentSafeShape())
         .then(if (warning || proposal) Modifier.semantics { stateDescription = adviceDescription } else Modifier)
         .trainPilotClickable(shape) { open = true }.testTag("studio_active_coach_chip"),
         contentAlignment = androidx.compose.ui.Alignment.Center) {

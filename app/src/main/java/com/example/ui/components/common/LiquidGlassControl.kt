@@ -5,6 +5,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material3.MaterialTheme
 import com.example.ui.components.TrainPilotSlider as Slider
 import androidx.compose.material3.Text
@@ -121,7 +122,7 @@ private fun LiquidGlassMaterialPreview(p: TrainPilotPalette, language: AppLangua
     val previewScene = kyantLayer?.let { rememberKyantScene(it, samplesContent = true) }
     val compatibilityLayer = if (kyant) null else rememberGlassBackdrop()
     val scroll = androidx.compose.foundation.rememberScrollState()
-    Box(Modifier.fillMaxWidth().height(164.dp).clip(shape).testTag("liquid_glass_preview")) {
+    Box(Modifier.fillMaxWidth().height(164.dp).clip(shape.contentSafeShape()).testTag("liquid_glass_preview")) {
         val capture = when {
             kyantLayer != null -> Modifier.layerBackdrop(kyantLayer)
             compatibilityLayer != null -> Modifier.captureGlassBackdrop(compatibilityLayer)
@@ -138,7 +139,7 @@ private fun LiquidGlassMaterialPreview(p: TrainPilotPalette, language: AppLangua
         }
         val glass = when {
             previewScene != null -> Modifier.kyantGlass(previewScene, p, shape, GlassMaterialRole.Panel)
-            compatibilityLayer != null -> Modifier.clip(shape).liveGlassLens(compatibilityLayer, p, shape)
+            compatibilityLayer != null -> Modifier.clip(shape.contentSafeShape()).liveGlassLens(compatibilityLayer, p, shape)
             else -> Modifier
         }
         Column(Modifier.align(Alignment.Center).fillMaxWidth(.82f).then(glass).padding(12.dp),

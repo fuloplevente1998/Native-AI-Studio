@@ -114,7 +114,7 @@ internal fun OfflineExerciseVideoDialog(
     ) {
         ExerciseVideoSystemBars(fullscreen)
         val frame = if (fullscreen) Modifier.fillMaxSize().background(Color(0xFF090B10)).safeDrawingPadding()
-        else Modifier.widthIn(max = 560.dp).fillMaxWidth(.94f).clip(popupShape)
+        else Modifier.widthIn(max = 560.dp).fillMaxWidth(.94f).clip(popupShape.contentSafeShape())
             .background(palette.photoViewerBackground(palette.surfaceCard))
             .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, popupShape, GlassMaterialRole.Overlay)
                 else Modifier.trainPilotFrame(TrainPilotFrames.page(palette.sectionBorder, palette.primary), popupShape))

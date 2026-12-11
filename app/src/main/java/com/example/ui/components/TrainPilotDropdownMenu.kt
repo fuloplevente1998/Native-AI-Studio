@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
@@ -78,7 +79,7 @@ private val menuSelectionShape = SoftShape(10.dp)
 
 internal fun Modifier.trainPilotMenuSelection(isSelected: Boolean, selectedFill: Color): Modifier =
     padding(horizontal = 4.dp, vertical = 2.dp)
-        .clip(menuSelectionShape)
+        .clip(menuSelectionShape.contentSafeShape())
         .background(if (isSelected) selectedFill else Color.Transparent)
         .semantics { selected = isSelected }
 
