@@ -48,6 +48,7 @@ ellenőrzési kapui az eszközök használatakor is érvényesek.
   A főagent integrátor: a közös fájlok módosítását sorrendben végzi, és a követelményekhez mér minden diffet.
 - Egyszerű feladatot a főagent önállóan elvégezhet. Alagent csak felhasználói kérésre vagy az adott munkára
   szóló egyértelmű engedéllyel, valóban hasznos elkülöníthető feladatra. Nincs kötelező agentgyártás.
+- Verziósorrend: a Play-ba menő build kapja az új `X.Y.Z` verziónevet (belső kód a következő sorszám). Közbülső tesztbuild: `X.Y.Z-test<PR>` vagy `-rc<N>` a következő Play-verzió előtt, a jegyzet az alap `X.Y.Z.md`; a kiadás prerelease, nem „latest”.
 - Visszajelzéseket gyűjtő draft PR-ba rögzítjük (`docs/FIXES_<verzió>.md` táblázat); kódolás csak
   „mehet” után, egy közös CI-körrel. UI-változás előtt mockup, kódolás a jóváhagyása után.
 - Ne olvasd újra a változatlan nagy fájlokat, generált outputot, lockfile-t, archívumot; módosult vagy
