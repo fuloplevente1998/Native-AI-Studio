@@ -149,12 +149,18 @@ fun WeeklyGoalsCompact(
                 }
                 if (expanded != true) {
                     val s = weeklyGoalSummary(state)
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        val period = if (s.monthly) wgTr(lang, "Edzés (hó)", "Workouts (mo)", "Trainings (Mon.)", "Antr. (lună)")
-                            else wgTr(lang, "Edzés", "Workouts", "Trainings", "Antrenamente")
+                    val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
+                    val period = if (s.monthly) wgTr(lang, "Edzés (hó)", "Workouts (mo)", "Trainings (Mon.)", "Antr. (lună)")
+                        else wgTr(lang, "Edzés", "Workouts", "Trainings", "Antrenamente")
+                    val stepsLabel = wgTr(lang, "Lépés · 7 nap", "Steps · 7 days", "Schritte · 7 Tage", "Pași · 7 zile")
+                    val stepsValue = s.stepPercent?.let { "$it%" } ?: "—"
+                    // Large font: stack the bars so neither label is cut off.
+                    if (stacked) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        WeeklyGoalBar(period, "${s.workoutsDone} / ${s.workoutsTarget}", s.workoutFraction, Modifier.fillMaxWidth().testTag("weekly_goals_workouts"))
+                        WeeklyGoalBar(stepsLabel, stepsValue, s.stepFraction, Modifier.fillMaxWidth().testTag("weekly_goals_steps"))
+                    } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         WeeklyGoalBar(period, "${s.workoutsDone} / ${s.workoutsTarget}", s.workoutFraction, Modifier.weight(1f).testTag("weekly_goals_workouts"))
-                        WeeklyGoalBar(wgTr(lang, "Lépés · 7 nap", "Steps · 7 days", "Schritte · 7 Tage", "Pași · 7 zile"),
-                            s.stepPercent?.let { "$it%" } ?: "—", s.stepFraction, Modifier.weight(1f).testTag("weekly_goals_steps"))
+                        WeeklyGoalBar(stepsLabel, stepsValue, s.stepFraction, Modifier.weight(1f).testTag("weekly_goals_steps"))
                     }
                 }
             }
