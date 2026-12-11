@@ -241,7 +241,7 @@ class TrainPilotPageLayoutRegressionTest {
                 ) {
                     // requiredHeight + unclipped bounds: the window is only 900 dp; a plain height is clamped to it and
                     // clipped bounds can never exceed it, so the test would pass or fail vacuously.
-                    Box(Modifier.requiredHeight(2400.dp)) {
+                    Box(Modifier.requiredHeight(2400.dp).testTag("home_host")) {
                         HomeScreen(TrainPilotUiState(), TrainPilotStrings.forLanguage(AppLanguage.HU),
                             onStartOrContinueWorkout = {}, onOpenProgramDayDetails = {},
                             onOpenQuickWorkout = {}, onOpenWatchAndSync = {},
@@ -250,12 +250,14 @@ class TrainPilotPageLayoutRegressionTest {
                 }
             }
         }
-        val lastBottom = { compose.onNodeWithTag("page_home_block_weekly").getUnclippedBoundsInRoot().bottom }
+        // The 2400 dp host is wider than the 900 dp window and is centred, so measure inside the host.
+        val hostTop = { compose.onNodeWithTag("home_host").getUnclippedBoundsInRoot().top }
+        val lastBottom = { compose.onNodeWithTag("page_home_block_weekly").getUnclippedBoundsInRoot().bottom - hostTop() }
         assertTrue("with the header ✎ the last tile must follow the others, not sit at the screen bottom",
             lastBottom() < 1800.dp)
         compose.runOnIdle { withHeaderButton = false }
         compose.waitForIdle()
-        val footerBottom = compose.onNodeWithTag("page_customize_home").getUnclippedBoundsInRoot().bottom
+        val footerBottom = compose.onNodeWithTag("page_customize_home").getUnclippedBoundsInRoot().bottom - hostTop()
         val weeklyBottom = lastBottom()
         assertTrue("without the header button the in-page footer is pinned to the bottom (footer=$footerBottom, last tile=$weeklyBottom)",
             footerBottom > 2300.dp)
