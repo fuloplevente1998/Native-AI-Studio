@@ -37,6 +37,8 @@ import com.example.model.AppLanguage
 import com.example.ui.theme.LocalTrainPilotPalette
 
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.example.localization.LocalTrainPilotStrings
@@ -221,19 +223,12 @@ fun GoalsEditDialog(
                             color = palette.textPrimary,
                             modifier = Modifier.weight(1f)
                         )
-                        com.example.ui.components.TrainPilotTextField(
-                            value = workoutsInputText,
-                            onValueChange = { input ->
+                        GoalNumberField(value = workoutsInputText, width = 52.dp, tag = "workout_count_numeric_input", onValueChange = { input ->
                                 workoutsInputText = input.filter { it.isDigit() }.take(2)
                                 input.toIntOrNull()?.let { num ->
                                     workouts = num.coerceIn(minWorkouts, maxWorkouts)
                                 }
-                            },
-                            singleLine = true,
-                            modifier = Modifier.width(68.dp).heightIn(min = 44.dp).testTag("workout_count_numeric_input"),
-                            textStyle = MaterialTheme.typography.bodyMedium.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center, fontWeight = FontWeight.Bold),
-                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)
-                        )
+                            })
                     }
                     Slider(
                         value = workouts.toFloat(),
@@ -270,19 +265,12 @@ fun GoalsEditDialog(
                             color = palette.textPrimary,
                             modifier = Modifier.weight(1f)
                         )
-                        com.example.ui.components.TrainPilotTextField(
-                            value = stepsInputText,
-                            onValueChange = { input ->
+                        GoalNumberField(value = stepsInputText, width = 72.dp, tag = "steps_count_numeric_input", onValueChange = { input ->
                                 stepsInputText = input.filter { it.isDigit() }.take(5)
                                 input.toIntOrNull()?.let { num ->
                                     steps = num.coerceIn(2000, 30000)
                                 }
-                            },
-                            singleLine = true,
-                            modifier = Modifier.width(88.dp).heightIn(min = 44.dp).testTag("steps_count_numeric_input"),
-                            textStyle = MaterialTheme.typography.bodyMedium.copy(textAlign = androidx.compose.ui.text.style.TextAlign.Center, fontWeight = FontWeight.Bold),
-                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)
-                        )
+                            })
                     }
                     Slider(
                         value = steps.toFloat(),
@@ -346,3 +334,24 @@ typealias PersonalPlannerSave = (
         excludedMuscles: Set<String>,
         excludedExercises: Set<String>
     ) -> Unit
+
+
+/** Compact numeric input (44 dp high, content-sized width): the Material field was a 56 dp tall block next to a slider. */
+@Composable
+private fun GoalNumberField(value: String, width: androidx.compose.ui.unit.Dp, tag: String, onValueChange: (String) -> Unit) {
+    val palette = com.example.ui.theme.LocalTrainPilotPalette.current
+    val shape = SoftShape(14.dp)
+    androidx.compose.foundation.text.BasicTextField(
+        value = value, onValueChange = onValueChange, singleLine = true,
+        textStyle = MaterialTheme.typography.bodyMedium.copy(
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, fontWeight = FontWeight.Bold, color = palette.textPrimary),
+        cursorBrush = androidx.compose.ui.graphics.SolidColor(palette.primary),
+        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
+        modifier = Modifier.width(width).height(44.dp)
+            .background(palette.surfaceElevated, shape).trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), shape)
+            .testTag(tag),
+        decorationBox = { inner -> Box(Modifier.padding(horizontal = 6.dp), contentAlignment = Alignment.Center) { inner() } }
+    )
+}
+
+private fun Modifier.height(44.dp): Modifier = this.then(Modifier.height(44.dp))
