@@ -214,10 +214,14 @@ internal fun TodayTileSheetExtras(key: String, uiState: TrainPilotUiState, today
     } else if (key == "pulse") {
         val values = days.map { d -> weekly[d]?.pulse?.averageBpm }
         if (values.any { it != null }) {
+            var selectedDay by remember(today) { androidx.compose.runtime.mutableIntStateOf(days.lastIndex) }
             Text(tr(lang, "Utolsó 7 nap", "Last 7 days", "Letzte 7 Tage", "Ultimele 7 zile"), style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
             com.example.ui.components.WeeklyDayBars(days.map { java.time.LocalDate.parse(it) }, values,
                 label = { date, v -> todayTileWeekLabel("pulse", date, v, lang.name.lowercase()) }, tag = "health_today_tile_week_pulse",
-                lang = lang.name.lowercase())
+                lang = lang.name.lowercase(), onSelected = { selectedDay = it })
+            // Today's table and 24 h chart are already above; an earlier day shows the same table and a smaller chart.
+            if (selectedDay != days.lastIndex) PulseDayDetail(weekly[days[selectedDay]]?.pulse,
+                java.time.LocalDate.parse(days[selectedDay]), lang)
         }
     }
     if (key != "sleep") return
@@ -271,5 +275,52 @@ internal fun CalorieChartLegend(color: Color, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(Modifier.size(9.dp).background(color, SoftShape(2.dp)))
         Text(label, style = MaterialTheme.typography.labelSmall, color = LocalTrainPilotPalette.current.textSecondary)
+    }
+}
+
+
+/** Selected earlier day under the "Utolsó 7 nap" bars: the same four boxes as "Mai pulzus" plus a smaller 24 h chart. Missing values stay "—". */
+@Composable
+internal fun PulseDayDetail(pulse: com.repforge.app.healthreadings.PulseDayReading?, date: java.time.LocalDate, lang: com.example.model.AppLanguage) {
+    val palette = LocalTrainPilotPalette.current
+    val locale = java.util.Locale.forLanguageTag(lang.name.lowercase())
+    val dateLabel = date.format(java.time.format.DateTimeFormatter.ofPattern("MMM d.", locale))
+    fun bpm(v: Double?) = v?.let { "${kotlin.math.round(it).toInt()} bpm" } ?: "—"
+    val samples = pulse?.displayedSamples.orEmpty()
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("health_pulse_day_detail"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("$dateLabel · " + tr(lang, "pulzus", "heart rate", "Puls", "puls"), style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold, color = palette.textPrimary)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PulseInnerBox(tr(lang, "Átlagpulzus", "Avg HR", "Ø Puls", "Puls mediu"), bpm(pulse?.averageBpm), Modifier.weight(1f))
+            PulseInnerBox(tr(lang, "Nyugalmi pulzus", "Resting HR", "Ruhepuls", "Puls în repaus"), bpm(pulse?.restingBpm), Modifier.weight(1f))
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PulseInnerBox(tr(lang, "Max. pulzus", "Max HR", "Max. Puls", "Puls max."), bpm(pulse?.observedMaxBpm), Modifier.weight(1f))
+            PulseInnerBox(tr(lang, "Min. pulzus", "Min HR", "Min. Puls", "Puls min."), bpm(pulse?.observedMinBpm), Modifier.weight(1f))
+        }
+        Surface(shape = SoftShape(14.dp), color = palette.glassTile(palette.surfaceCard.copy(alpha = 0.7f)),
+            modifier = Modifier.fillMaxWidth().height(40.dp).trainPilotBorder(1.dp, palette.cardBorder.copy(alpha = 0.6f), SoftShape(14.dp))) {
+            if (samples.size < 2) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(tr(lang, "Nincs pulzus-idősor erre a napra", "No heart rate series for this day", "Keine Puls-Zeitreihe für diesen Tag", "Fără serie de puls pentru această zi"),
+                        color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+                }
+            } else androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(horizontal = 9.dp, vertical = 6.dp).testTag("health_pulse_day_chart")) {
+                val first = samples.first().at.toEpochMilli()
+                val span = (samples.last().at.toEpochMilli() - first).coerceAtLeast(1L).toFloat()
+                val low = samples.minOf { it.bpm }.toFloat()
+                val spread = (samples.maxOf { it.bpm } - samples.minOf { it.bpm }).toFloat().coerceAtLeast(1f)
+                val line = androidx.compose.ui.graphics.Path()
+                var prev: androidx.compose.ui.geometry.Offset? = null
+                samples.forEach { sample ->
+                    val x = ((sample.at.toEpochMilli() - first) / span).coerceIn(0f, 1f) * size.width
+                    val y = size.height - (sample.bpm - low) / spread * size.height
+                    val q = prev
+                    if (q == null) line.moveTo(x, y) else { val mx = (q.x + x) / 2f; line.cubicTo(mx, q.y, mx, y, x, y) }
+                    prev = androidx.compose.ui.geometry.Offset(x, y)
+                }
+                drawPath(line, color = Color(0xFFEF4444), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            }
+        }
     }
 }
