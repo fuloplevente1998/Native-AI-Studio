@@ -77,6 +77,7 @@ fun TrainPilotButton(
     interactionSource: MutableInteractionSource? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
+    @Suppress("NAME_SHADOWING") val shape = com.example.ui.components.unifiedButtonShape(shape)
     val palette = com.example.ui.theme.LocalTrainPilotPalette.current
     val paintedGlow = enabled && palette.hasGlow && colors.containerColor == palette.primary
     TrainPilotPaintedButtonSurface(modifier, paintedGlow || (enabled && palette.isLiquidGlass)) { painted ->
@@ -128,6 +129,7 @@ fun TrainPilotGlassPrimaryButton(
     pinnedChrome: Boolean = false,
     content: @Composable RowScope.() -> Unit,
 ) {
+    @Suppress("NAME_SHADOWING") val shape = com.example.ui.components.unifiedButtonShape(shape)
     val palette = LocalTrainPilotPalette.current
     val glass = useGlassPrimaryAction(palette, enabled, colors, preserveSemanticPaint)
     if (!glass) {

@@ -174,7 +174,9 @@ class ExerciseLibraryCompactRegressionTest {
                 .getUnclippedBoundsInRoot()
             val closeVisual = compose.onNodeWithTag("subscreen_back_button_visual", useUnmergedTree = true)
                 .getUnclippedBoundsInRoot()
-            plus.assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
+            // V1 icon capsule: flat themes are 58 dp wide, Liquid keeps 48 dp; the height target is 48 dp for both.
+            plus.assertWidthIsEqualTo(if (com.example.ui.theme.TrainPilotPalettes.getById(palette).isLiquidGlass) 48.dp else 58.dp)
+                .assertHeightIsEqualTo(48.dp)
             assertEquals(closeVisual.right - closeVisual.left, plusVisual.right - plusVisual.left)
             assertEquals(closeVisual.bottom - closeVisual.top, plusVisual.bottom - plusVisual.top)
         }

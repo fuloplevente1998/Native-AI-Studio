@@ -496,13 +496,13 @@ internal fun ExerciseLibraryAction(
 private fun AddLibraryExerciseButton(label: String, onClick: () -> Unit) {
     val palette = LocalTrainPilotPalette.current
     val glass = palette.isLiquidGlass
-    val shape = if (glass) RoundedCornerShape(50) else RoundedCornerShape(11.dp)
-    Box(Modifier.size(48.dp).trainPilotClickable(shape, onClick = onClick)
+    val shape = com.example.ui.components.HeaderCapsuleShape
+    Box(Modifier.size(com.example.ui.components.iconCapsuleWidth(glass), 48.dp).trainPilotClickable(shape, onClick = onClick)
         .testTag("exercise_library_add_custom_button"), contentAlignment = Alignment.Center) {
         Surface(
             shape = shape,
             color = if (glass) Color.Transparent else palette.primary,
-            modifier = Modifier.width(if (glass) 48.dp else 38.dp).height(if (glass) 28.dp else 38.dp)
+            modifier = Modifier.width(com.example.ui.components.iconCapsuleWidth(glass)).height(com.example.ui.components.iconCapsuleHeight(glass))
                 .liquidDropMaterial(palette, shape, GlassMaterialRole.Button, live = false)
                 .testTag("exercise_library_add_custom_button_visual")
         ) {

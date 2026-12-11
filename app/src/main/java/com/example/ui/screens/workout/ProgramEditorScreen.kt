@@ -492,27 +492,15 @@ internal fun EditorStepperBox(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TrainPilotIconButton(onClick = onMinus, modifier = Modifier.size(48.dp)) {
-                    Icon(
-                        imageVector = Icons.Default.Remove,
-                        contentDescription = strings.decreaseValueDesc,
-                        tint = palette.textPrimary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
+                com.example.ui.components.CapsuleStepperButton(onMinus, Icons.Default.Remove, strings.decreaseValueDesc,
+                    "editor_stepper_minus", filled = false)
                 Text(
                     text = valueText,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = palette.textPrimary
                 )
-                TrainPilotIconButton(onClick = onPlus, modifier = Modifier.size(48.dp).testTag("editor_stepper_plus")) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = strings.increaseValueDesc,
-                        tint = palette.textPrimary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
+                com.example.ui.components.CapsuleStepperButton(onPlus, Icons.Default.Add, strings.increaseValueDesc,
+                    "editor_stepper_plus", filled = true)
             }
         }
     }

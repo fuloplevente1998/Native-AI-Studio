@@ -5,7 +5,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -69,6 +75,37 @@ internal fun FlatHeaderIconButton(
                 Icon(icon, contentDescription = description,
                     tint = if (active) selection.foreground else palette.textPrimary, modifier = Modifier.size(20.dp))
             }
+        }
+    }
+}
+
+/** Every rounded-rectangle request for a button resolves to the app's one capsule form. */
+internal fun unifiedButtonShape(requested: Shape): Shape = if (requested is CornerBasedShape) HeaderCapsuleShape else requested
+
+/** V1 icon capsule: flat themes 58x40 dp, Liquid keeps its established 48x28 dp. The touch target is always >= 48 dp tall. */
+internal fun iconCapsuleWidth(glass: Boolean): Dp = if (glass) 48.dp else 58.dp
+internal fun iconCapsuleHeight(glass: Boolean): Dp = if (glass) 28.dp else 40.dp
+
+/** Framed +/- stepper button, same capsule as the close and add buttons. [filled] = primary action (the +). */
+@Composable
+internal fun CapsuleStepperButton(
+    onClick: () -> Unit,
+    icon: ImageVector,
+    description: String,
+    testTag: String,
+    filled: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalTrainPilotPalette.current
+    val glass = palette.isLiquidGlass
+    TrainPilotIconButton(onClick = onClick,
+        modifier = modifier.size(iconCapsuleWidth(glass), 48.dp).testTag(testTag)) {
+        Box(Modifier.size(iconCapsuleWidth(glass), iconCapsuleHeight(glass)).clip(HeaderCapsuleShape)
+            .background(if (filled) palette.primary else palette.surfaceElevated)
+            .border(1.5.dp, if (filled) palette.primary else palette.cardBorder, HeaderCapsuleShape),
+            contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = description,
+                tint = if (filled) palette.onPrimary else palette.textPrimary, modifier = Modifier.size(18.dp))
         }
     }
 }

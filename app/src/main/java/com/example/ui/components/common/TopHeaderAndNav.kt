@@ -563,9 +563,9 @@ fun TrainPilotRedCloseButton(
     val interaction = remember { MutableInteractionSource() }
     val pressed = if (palette.isLiquidGlass) false else interaction.collectIsPressedAsState().value
     val colors = com.repforge.app.ui.theme.TrainPilotActionAppearance
-    val shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(11.dp)
-    val width = if (palette.isLiquidGlass) size + 10.dp else size
-    val height = if (palette.isLiquidGlass) (size - 10.dp).coerceAtLeast(minOf(size, 24.dp)) else size
+    val shape = HeaderCapsuleShape
+    val width = if (palette.isLiquidGlass) size + 10.dp else iconCapsuleWidth(false)
+    val height = if (palette.isLiquidGlass) (size - 10.dp).coerceAtLeast(minOf(size, 24.dp)) else iconCapsuleHeight(false)
     val fill = lerp(colors.negativeBackground, colors.negativeForeground, if (pressed) .10f else 0f)
     val disabledAlpha = if (enabled) 1f else .5f
     // The visual capsule sits inside the same accessible hit target.
