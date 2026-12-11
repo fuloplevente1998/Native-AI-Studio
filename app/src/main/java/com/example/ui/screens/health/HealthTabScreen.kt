@@ -562,7 +562,7 @@ fun HealthTabScreen(
                 }
             }
             "weekly" -> {
-                val goalShape = SoftShape(14.dp)
+                val goalShape = SoftShape(com.repforge.app.ui.theme.TrainPilotSoftCorner)
                 Column(
                     Modifier.fillMaxWidth()
                         .trainPilotBorder(1.dp, palette.sectionBorder, goalShape)
