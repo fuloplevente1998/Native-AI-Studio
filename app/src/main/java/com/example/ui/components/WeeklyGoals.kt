@@ -135,8 +135,8 @@ fun WeeklyGoalsCompact(
                 if (expanded == null) Modifier.trainPilotClickable(shape, onClick = onOpen)
                 else Modifier.healthDetailsToggle(expanded, lang, shape, onOpen)
             )) {
-        Row(Modifier.padding(start = 12.dp, end = 6.dp, top = if (expanded == null) 6.dp else 3.dp,
-            bottom = if (expanded == null) 6.dp else 3.dp), verticalAlignment = Alignment.CenterVertically,
+        Row(Modifier.padding(start = 12.dp, end = 6.dp, top = if (expanded != true) 6.dp else 3.dp,
+            bottom = if (expanded != true) 6.dp else 3.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -147,20 +147,26 @@ fun WeeklyGoalsCompact(
                     if (expanded != null) Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null,
                         tint = p.primary, modifier = Modifier.size(18.dp))
                 }
-                if (expanded == null) {
+                if (expanded != true) {
                     val s = weeklyGoalSummary(state)
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        val period = if (s.monthly) wgTr(lang, "Edzés (hó)", "Workouts (mo)", "Trainings (Mon.)", "Antr. (lună)")
-                            else wgTr(lang, "Edzés", "Workouts", "Trainings", "Antrenamente")
+                    val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
+                    val period = if (s.monthly) wgTr(lang, "Edzés (hó)", "Workouts (mo)", "Trainings (Mon.)", "Antr. (lună)")
+                        else wgTr(lang, "Edzés", "Workouts", "Trainings", "Antrenamente")
+                    val stepsLabel = wgTr(lang, "Lépés · 7 nap", "Steps · 7 days", "Schritte · 7 Tage", "Pași · 7 zile")
+                    val stepsValue = s.stepPercent?.let { "$it%" } ?: "—"
+                    // Large font: stack the bars so neither label is cut off.
+                    if (stacked) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        WeeklyGoalBar(period, "${s.workoutsDone} / ${s.workoutsTarget}", s.workoutFraction, Modifier.fillMaxWidth().testTag("weekly_goals_workouts"))
+                        WeeklyGoalBar(stepsLabel, stepsValue, s.stepFraction, Modifier.fillMaxWidth().testTag("weekly_goals_steps"))
+                    } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         WeeklyGoalBar(period, "${s.workoutsDone} / ${s.workoutsTarget}", s.workoutFraction, Modifier.weight(1f).testTag("weekly_goals_workouts"))
-                        WeeklyGoalBar(wgTr(lang, "Lépés · 7 nap", "Steps · 7 days", "Schritte · 7 Tage", "Pași · 7 zile"),
-                            s.stepPercent?.let { "$it%" } ?: "—", s.stepFraction, Modifier.weight(1f).testTag("weekly_goals_steps"))
+                        WeeklyGoalBar(stepsLabel, stepsValue, s.stepFraction, Modifier.weight(1f).testTag("weekly_goals_steps"))
                     }
                 }
             }
             val goalControlShape = TrainPilotIconButtonShape
-            if (onGoals != null && expanded != false) Surface(shape = goalControlShape, color = p.glassStateTile(p.primary, p.primary.copy(alpha = 0.12f)),
-                modifier = Modifier.size(if (expanded == null) 44.dp else 48.dp)
+            if (onGoals != null) Surface(shape = goalControlShape, color = p.glassStateTile(p.primary, p.primary.copy(alpha = 0.12f)),
+                modifier = Modifier.size(if (expanded != true) 44.dp else 48.dp)
                     .then(if (p.isLiquidGlass) Modifier.trainPilotGlassRim(p, goalControlShape, com.example.ui.theme.GlassMaterialRole.Button) else Modifier)
                     .trainPilotBorder(1.dp, p.primary.copy(alpha = 0.5f), goalControlShape)
                     .trainPilotClickable(goalControlShape) { onGoals() }.testTag("weekly_goals_settings")) {

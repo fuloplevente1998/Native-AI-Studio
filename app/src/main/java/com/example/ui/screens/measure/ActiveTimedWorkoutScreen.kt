@@ -297,7 +297,7 @@ fun ActiveTimedWorkoutScreen(
                     Column(modifier = Modifier.padding(16.dp)) {
                         // 2775: name, target and switching live in the shared title row above; only the state stays here.
                         Surface(
-                            shape = SoftShape(8.dp),
+                            shape = SoftShape(12.dp),
                             color = if (isRunning) palette.primary.copy(alpha = 0.2f) else palette.secondary.copy(alpha = 0.18f),
                             modifier = Modifier.align(Alignment.CenterHorizontally).testTag("timed_stopwatch_state")
                         ) {

@@ -521,7 +521,7 @@ internal fun SettingsActionRowCard(
             Spacer(modifier = Modifier.width(8.dp))
             if (badgeText.isNotEmpty()) {
                 Surface(
-                    shape = SoftShape(8.dp),
+                    shape = SoftShape(12.dp),
                     color = palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.18f))
                 ) {
                     Text(

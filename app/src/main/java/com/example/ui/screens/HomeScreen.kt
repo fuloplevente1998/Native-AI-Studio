@@ -315,10 +315,10 @@ fun HomeScreen(
                                             }
 
                                             Surface(
-                                                shape = SoftShape(8.dp),
+                                                shape = SoftShape(12.dp),
                                                 color = palette.glassControlFill(palette.selectionColors().surface, GlassMaterialRole.Selection),
-                                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(8.dp), GlassMaterialRole.Selection)
-                                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(8.dp))
+                                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(12.dp), GlassMaterialRole.Selection)
+                                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(12.dp))
                                             ) {
                                                 Text(
                                                     text = if (state.isWorkoutSessionActive) {
@@ -528,7 +528,7 @@ private fun HomeCompactShortcut(modifier: Modifier, icon: androidx.compose.ui.gr
         modifier = modifier.trainPilotSoftGlow(p.primary, shape, 3.dp).trainPilotGlassMaterial(p, shape)
             .trainPilotBorder(1.dp, Brush.linearGradient(listOf(p.sectionBorder, p.cardBorder)), shape)
             .trainPilotClickable(shape, enabled = enabled, onClick = onClick)) {
-        Column(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 9.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 9.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(icon, null, tint = p.primary, modifier = Modifier.size(18.dp))
                 Text(title, color = p.textPrimary, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),

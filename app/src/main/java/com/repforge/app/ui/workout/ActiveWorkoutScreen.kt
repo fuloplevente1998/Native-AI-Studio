@@ -486,9 +486,9 @@ fun ActiveWorkoutScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(64.dp)
-                                        .clip(SoftShape(8.dp).contentSafeShape())
+                                        .clip(SoftShape(12.dp).contentSafeShape())
                                         .background(colors.card)
-                                        .trainPilotBorder(1.dp, colors.line, SoftShape(8.dp))
+                                        .trainPilotBorder(1.dp, colors.line, SoftShape(12.dp))
                                 ) {
                                     com.repforge.app.ui.theme.TrainPilotNegativeIconButton(
                                         onClick = { viewModel.deletePhoto(photo.id) },
@@ -752,7 +752,7 @@ fun ActiveWorkoutHeader(
                 // Ownership átadás / átvétel gomb
                 Box(
                     modifier = Modifier
-                        .clip(SoftShape(8.dp).contentSafeShape())
+                        .clip(SoftShape(12.dp).contentSafeShape())
                         .background(colors.card2)
                         .trainPilotClickable(SoftShape(12.dp), onClick = onOwnershipAction)
                         .padding(horizontal = 8.dp, vertical = 4.dp)

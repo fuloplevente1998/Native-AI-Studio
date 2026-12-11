@@ -218,7 +218,7 @@ fun CalendarPlannerScreen(
                         listOf("08:00", "10:00", "16:00", "18:00").forEach { tm ->
                             val isSel = timeSel == tm
                             Surface(
-                                shape = SoftShape(8.dp),
+                                shape = SoftShape(12.dp),
                                 color = if (isSel) palette.primary else palette.surfaceElevated,
                                 modifier = Modifier
                                     .weight(1f)
@@ -860,7 +860,7 @@ fun CalendarPlannerScreen(
                                     }
                                     if (isDone) {
                                         Surface(
-                                            shape = SoftShape(8.dp),
+                                            shape = SoftShape(12.dp),
                                             color = palette.primary.copy(alpha = 0.16f),
                                             modifier = Modifier
                                                 .heightIn(min = 48.dp)

@@ -95,7 +95,7 @@ private fun CoachRecommendationMetadata(
     id: String, labelColor: androidx.compose.ui.graphics.Color, label: String?, target: String, sets: Int?
 ) {
     val palette = LocalTrainPilotPalette.current
-    val chipShape = if (palette.isLiquidGlass) RoundedCornerShape(50) else SoftShape(8.dp)
+    val chipShape = if (palette.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         if (label != null) Surface(color = palette.glassStateTile(labelColor, labelColor.copy(alpha = .16f)), shape = chipShape,
             modifier = Modifier.trainPilotGlassRim(palette, chipShape, GlassMaterialRole.Tile)) {
@@ -569,7 +569,7 @@ internal fun StudioWorkoutCoachChip(exerciseId: String,
         com.example.model.AppLanguage.DE -> "Coach-Empfehlung verfügbar"
         com.example.model.AppLanguage.RO -> "Recomandare Coach disponibilă"
     }
-    val shape = SoftShape(8.dp)
+    val shape = SoftShape(12.dp)
     androidx.compose.foundation.layout.Box(modifier.heightIn(min = 48.dp).clip(shape.contentSafeShape())
         .then(if (warning || proposal) Modifier.semantics { stateDescription = adviceDescription } else Modifier)
         .trainPilotClickable(shape) { open = true }.testTag("studio_active_coach_chip"),

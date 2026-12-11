@@ -796,7 +796,7 @@ fun ActiveBilateralWorkoutScreen(
                                 color = palette.textPrimary
                             )
                             Surface(
-                                shape = SoftShape(6.dp),
+                                shape = SoftShape(12.dp),
                                 color = if (diff <= 3) palette.success.copy(alpha = 0.2f) else palette.primary.copy(alpha = 0.2f)
                             ) {
                                 Text(

@@ -106,7 +106,7 @@ internal fun StudioExerciseFeedbackReview(effort: String?, note: String, languag
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(title, modifier = Modifier.weight(1f), color = palette.textPrimary, style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.SemiBold)
-        Surface(shape = SoftShape(8.dp), color = paint?.fill ?: palette.surfaceElevated) {
+        Surface(shape = SoftShape(12.dp), color = paint?.fill ?: palette.surfaceElevated) {
             Text(feedbackSummaryLabel(effort, language), color = paint?.text ?: palette.textSecondary,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp).testTag("${tag}_answer"),
                 style = MaterialTheme.typography.labelSmall)

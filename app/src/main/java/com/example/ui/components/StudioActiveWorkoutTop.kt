@@ -139,7 +139,7 @@ internal fun StudioActiveExerciseTitleRow(
                 reservedWidth = if (coachOwner != null && !coachExerciseId.isNullOrBlank()) 212.dp else 112.dp,
             )
             if (coachOwner != null && !coachExerciseId.isNullOrBlank()) StudioWorkoutCoachChip(coachExerciseId, coachOwner)
-            val shape = SoftShape(8.dp)
+            val shape = SoftShape(12.dp)
             Box(Modifier.heightIn(min = 48.dp).clip(shape.contentSafeShape())
                 .trainPilotClickable(shape) { exerciseId?.let(onOpenDetail) }
                 .testTag("active_exercise_kind_icon"), contentAlignment = Alignment.Center) {

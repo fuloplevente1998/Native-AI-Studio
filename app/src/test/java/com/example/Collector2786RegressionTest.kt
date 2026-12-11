@@ -90,8 +90,9 @@ class Collector2786RegressionTest {
             hasAnyAncestor(hasTestTag("page_health_block_weekly")))
         compose.onNodeWithTag("health_tab_screen").performScrollToNode(hasTestTag("health_weekly_goals_compact"))
         header.assertTextContains("Heti célok")
-        compose.onNodeWithTag("weekly_goals_workouts", useUnmergedTree = true).assertDoesNotExist()
-        compose.onNodeWithTag("weekly_goals_steps", useUnmergedTree = true).assertDoesNotExist()
+        // Collapsed Health card uses the same small view as Home: both goal bars are visible.
+        compose.onNodeWithTag("weekly_goals_workouts", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("weekly_goals_steps", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("health_weekly_workouts_section").assertDoesNotExist()
         header.performClick()
         compose.runOnIdle { assertTrue(state.expandedHealthWeeklyGoals) }

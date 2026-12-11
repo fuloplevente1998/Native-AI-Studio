@@ -68,7 +68,7 @@ internal fun StudioCompactRestControls(
                 verticalAlignment = Alignment.CenterVertically) {
                 @Composable fun action(tag: String, description: String, highlighted: Boolean = false,
                     click: () -> Unit, content: @Composable () -> Unit) {
-                    val shape = SoftShape(8.dp)
+                    val shape = SoftShape(12.dp)
                     Box(Modifier.size(48.dp).testTag("compact_rest_" + tag)
                         .semantics { contentDescription = description }
                         .trainPilotClickable(shape, enabled = enabled, onClick = click),

@@ -144,7 +144,7 @@ private fun TrainPilotPanel(modifier: Modifier, fill: Color, outline: Color,
 @Composable
 fun TrainPilotStatusBadge(text: String, modifier: Modifier = Modifier) {
     val colors = LocalTrainPilotColors.current
-    Surface(modifier, shape = SoftShape(8.dp), color = colors.selectedSurface,
+    Surface(modifier, shape = SoftShape(12.dp), color = colors.selectedSurface,
         contentColor = colors.accentText, border = TrainPilotFrames.stroke(1.dp, colors.line)) {
         Text(text, Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"))

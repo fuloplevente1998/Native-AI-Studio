@@ -225,11 +225,11 @@ internal fun StudioCoachReadinessCard(
                     else -> palette.textSecondary
                 }
                 Surface(
-                    shape = SoftShape(8.dp),
+                    shape = SoftShape(12.dp),
                     color = palette.glassStateTile(statusBadgeColor, statusBadgeColor.copy(alpha = 0.16f)),
                     modifier = Modifier.then(if (palette.isLiquidGlass)
-                        Modifier.trainPilotGlassRim(palette, SoftShape(8.dp), GlassMaterialRole.Tile) else Modifier)
-                        .trainPilotFrame(1.dp, statusBadgeColor.copy(alpha = 0.5f), SoftShape(8.dp))
+                        Modifier.trainPilotGlassRim(palette, SoftShape(12.dp), GlassMaterialRole.Tile) else Modifier)
+                        .trainPilotFrame(1.dp, statusBadgeColor.copy(alpha = 0.5f), SoftShape(12.dp))
                 ) {
                     Text(
                         text = statusBadgeText,

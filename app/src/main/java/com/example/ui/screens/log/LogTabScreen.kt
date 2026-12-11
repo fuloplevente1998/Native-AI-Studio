@@ -672,7 +672,7 @@ internal fun LogWorkoutCard(
             if (entry.photoCount > 0) {
                 val lang = com.example.localization.LocalTrainPilotStrings.current.language
                 Surface(
-                    shape = SoftShape(8.dp),
+                    shape = SoftShape(12.dp),
                     color = palette.glassTile(palette.surfaceElevated, elevated = true),
                     modifier = Modifier
                         .trainPilotClickable(SoftShape(12.dp)) { onOpenDetailAlways() }
