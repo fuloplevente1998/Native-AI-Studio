@@ -354,4 +354,3 @@ private fun GoalNumberField(value: String, width: androidx.compose.ui.unit.Dp, t
     )
 }
 
-private fun Modifier.height(44.dp): Modifier = this.then(Modifier.height(44.dp))
