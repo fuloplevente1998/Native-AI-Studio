@@ -62,6 +62,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -322,7 +323,7 @@ fun ActiveWorkoutScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp)
-                        .clip(SoftShape(12.dp))
+                        .clip(SoftShape(12.dp).contentSafeShape())
                         .background(colors.card2)
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -485,7 +486,7 @@ fun ActiveWorkoutScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(64.dp)
-                                        .clip(SoftShape(8.dp))
+                                        .clip(SoftShape(8.dp).contentSafeShape())
                                         .background(colors.card)
                                         .trainPilotBorder(1.dp, colors.line, SoftShape(8.dp))
                                 ) {
@@ -751,7 +752,7 @@ fun ActiveWorkoutHeader(
                 // Ownership átadás / átvétel gomb
                 Box(
                     modifier = Modifier
-                        .clip(SoftShape(8.dp))
+                        .clip(SoftShape(8.dp).contentSafeShape())
                         .background(colors.card2)
                         .trainPilotClickable(SoftShape(8.dp), onClick = onOwnershipAction)
                         .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -1149,7 +1150,7 @@ fun RestTimerFloatingBar(
     val colors = LocalTrainPilotColors.current
     val context = LocalContext.current
     val strings = remember(context, language) { nativeResources(context, language) }
-    Column(Modifier.fillMaxWidth().clip(SoftShape(14.dp)).background(colors.card2)
+    Column(Modifier.fillMaxWidth().clip(SoftShape(14.dp).contentSafeShape()).background(colors.card2)
         .trainPilotBorder(1.dp, colors.emphasisBorder, SoftShape(14.dp)).padding(horizontal = 12.dp, vertical = 4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("⏱ ${remainingSec / 60}:${(remainingSec % 60).toString().padStart(2, '0')}",

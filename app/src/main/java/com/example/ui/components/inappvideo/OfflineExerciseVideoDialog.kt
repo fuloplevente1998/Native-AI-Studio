@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
@@ -227,7 +228,7 @@ private fun ExerciseVideoControls(playback: OfflineExercisePlayback, fullscreen:
         "Vollbild verlassen", "Ieșire din ecran complet")
         else trW(language, "Teljes képernyő", "Full screen", "Vollbild", "Ecran complet")
     val seekLabel = trW(language, "Lejátszási helyzet", "Playback position", "Wiedergabeposition", "Poziția redării")
-    Row(Modifier.fillMaxWidth().clip(SoftShape(14.dp))
+    Row(Modifier.fillMaxWidth().clip(SoftShape(14.dp).contentSafeShape())
         .background(if (fullscreen) Color(0xFF171A22) else palette.surfaceElevated), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = playback::togglePlayback, enabled = ready, modifier = Modifier.testTag("exercise_video_play_pause")) {
             Icon(if (playback.playing) Icons.Default.Pause else Icons.Default.PlayArrow, playLabel,

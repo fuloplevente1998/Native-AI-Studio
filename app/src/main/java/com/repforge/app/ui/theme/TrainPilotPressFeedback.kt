@@ -28,6 +28,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import kotlinx.coroutines.flow.collect
@@ -145,7 +147,16 @@ internal fun Modifier.trainPilotPressIndication(
     val tint = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
     val visual = if (trackDrag || domeLens) glassTouchBubble(source, enabled, shape, trackDrag = trackDrag, domeLens = domeLens)
         else glassPressMotion(source, enabled, shape, stretchOnDrag)
-    return visual.clip(shape).drawWithContent { drawContent(); if (alpha > 0f) drawRect(tint) }
+    val contentShape = shape.contentSafeShape()
+    // 1.7.4 fix: a growing soft corner must never cut the text of a padding-less row; only the press tint follows the full shape.
+    if (contentShape === shape) return visual.clip(shape).drawWithContent { drawContent(); if (alpha > 0f) drawRect(tint) }
+    return visual.drawWithContent {
+        val contentPath = androidx.compose.ui.graphics.Path().apply {
+            addOutline(contentShape.createOutline(size, layoutDirection, this@drawWithContent))
+        }
+        clipPath(contentPath) { this@drawWithContent.drawContent() }
+        if (alpha > 0f) drawOutline(shape.createOutline(size, layoutDirection, this), tint)
+    }
 }
 
 /** Legacy press paint is unchanged; Liquid buttons retain only keyboard/hover tint here. */

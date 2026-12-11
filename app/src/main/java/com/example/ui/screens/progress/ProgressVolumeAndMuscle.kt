@@ -42,6 +42,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
@@ -440,7 +441,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(SoftShape(10.dp))
+                                                                .clip(SoftShape(10.dp).contentSafeShape())
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                                                                 .testTag("stats_pr_record_row"),
@@ -489,7 +490,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(SoftShape(10.dp))
+                                                                .clip(SoftShape(10.dp).contentSafeShape())
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                                                 .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")
@@ -525,7 +526,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(SoftShape(10.dp))
+                                                                .clip(SoftShape(10.dp).contentSafeShape())
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                                                 .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")
@@ -561,7 +562,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(SoftShape(10.dp))
+                                                                .clip(SoftShape(10.dp).contentSafeShape())
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                                                 .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")

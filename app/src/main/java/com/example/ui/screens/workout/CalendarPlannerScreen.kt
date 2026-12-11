@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -834,7 +835,7 @@ fun CalendarPlannerScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(SoftShape(14.dp))
+                                    .clip(SoftShape(14.dp).contentSafeShape())
                                     .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                     .padding(12.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp)

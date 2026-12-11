@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material3.*
@@ -96,7 +97,7 @@ fun ActiveWorkoutLiveBar(
             // 2778: drawn pause icon in the theme colour (like the home card), not the orange emoji square.
             if (paused) androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Pause, contentDescription = null,
                 tint = palette.primary, modifier = Modifier.size(22.dp).testTag("live_bar_paused_icon"))
-            else Box(Modifier.size(9.dp).clip(SoftShape(5.dp)).background(palette.success))
+            else Box(Modifier.size(9.dp).clip(SoftShape(5.dp).contentSafeShape()).background(palette.success))
             Column(Modifier.weight(1f)) {
                 Text(elapsed, style = MaterialTheme.typography.titleMedium.copy(
                     fontFamily = com.repforge.app.ui.theme.TrainPilotNumericFont, fontFeatureSettings = "tnum"),
