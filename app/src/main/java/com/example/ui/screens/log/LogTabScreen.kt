@@ -313,7 +313,7 @@ fun LogTabScreen(
 
     com.example.ui.theme.GlassScrollChrome(
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette)
-            .padding(start = 6.dp, end = 6.dp, top = LocalGlassTopInset.current)
+            .padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = LocalGlassTopInset.current)
             .clipToBounds().testTag("log_fixed_chrome"),
         rootInset = 0.dp,
         localWindow = true,
@@ -327,7 +327,7 @@ fun LogTabScreen(
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)
                     .testTag("log_fixed_header")
             ) {
-                Column(Modifier.padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 6.dp)) {
+                Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
                     Box {
                         Box(Modifier.padding(bottom = TrainPilotCardSpacing.CardGap)) {
                             CompactJournalSearchField(uiState.logSearchQuery, onSearchChange, strings.logSearchHint)
@@ -488,8 +488,8 @@ fun LogTabScreen(
             LazyColumn(
                 state = logListState,
                 modifier = Modifier.fillMaxSize().then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel()).testTag("log_tab_screen"),
-                contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter,
-                    end = TrainPilotCardSpacing.ScreenGutter, top = 4.dp + topInset, bottom = 24.dp + bottomInset)
+                contentPadding = PaddingValues(start = 8.dp,
+                    end = 8.dp, top = 4.dp + topInset, bottom = 24.dp + bottomInset)
             ) {
         if (filteredLogs.isEmpty()) {
             item(key = "log_empty", contentType = "empty") {

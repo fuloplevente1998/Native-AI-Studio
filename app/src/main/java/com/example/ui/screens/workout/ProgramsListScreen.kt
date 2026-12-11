@@ -484,7 +484,7 @@ fun ProgramsListScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 6.dp)
+            .padding(horizontal = 0.dp)
             .padding(bottom = bottomInset)
     ) {
         if (state.currentSubScreen == SubScreen.PROGRAMS_LIST) {
@@ -599,7 +599,7 @@ fun ProgramsListScreen(
         Spacer(Modifier.height(4.dp))
         val listTopShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
         com.example.ui.theme.GlassScrollChrome(
-            modifier = Modifier.weight(1f).fillMaxWidth().clip(listTopShape),
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = TrainPilotCardSpacing.ScreenGutter).clip(listTopShape),
             rootInset = 0.dp,
             localWindow = true,
             panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel(),
@@ -612,11 +612,11 @@ fun ProgramsListScreen(
                         style = MaterialTheme.typography.titleMedium,
                         color = palette.textPrimary,
                         modifier = Modifier.fillMaxWidth()
-                            .padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 8.dp)
+                            .padding(horizontal = 8.dp, vertical = 8.dp)
                             .testTag("programs_fixed_list_header")
                     )
                     HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = TrainPilotCardSpacing.ScreenGutter),
+                        modifier = Modifier.padding(horizontal = 8.dp),
                         thickness = 1.dp,
                         color = palette.cardBorder.copy(alpha = .85f)
                     )
@@ -694,7 +694,7 @@ fun ProgramsListScreen(
         ) { scrollModifier, topInset, bottomBarInset ->
             Column(
                 scrollModifier.verticalScroll(programScroll).testTag("programs_list_scroll")
-                    .padding(horizontal = TrainPilotCardSpacing.ScreenGutter),
+                    .padding(horizontal = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Spacer(Modifier.height(topInset))
