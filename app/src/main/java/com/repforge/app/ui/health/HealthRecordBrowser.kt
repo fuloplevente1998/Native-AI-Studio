@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
@@ -455,7 +456,7 @@ private fun DateBoundBox(
     val colors = LocalTrainPilotColors.current
     Column(
         modifier = modifier
-            .clip(SoftShape(14.dp))
+            .clip(SoftShape(14.dp).contentSafeShape())
             .trainPilotClickable(SoftShape(14.dp), onClick = onClick)
             .padding(vertical = 4.dp, horizontal = 4.dp)
             .heightIn(min = 52.dp)
@@ -651,7 +652,7 @@ internal fun HealthRecordCard(row: HealthRecordRow, language: String, sourceName
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(SoftShape(10.dp))
+                        .clip(SoftShape(10.dp).contentSafeShape())
                         .trainPilotClickable(SoftShape(10.dp)) { expanded = !expanded }
                         .padding(vertical = 4.dp)
                         .testTag("health_record_expand_${row.id}"),
@@ -714,7 +715,7 @@ internal fun HealthRecordCard(row: HealthRecordRow, language: String, sourceName
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(SoftShape(10.dp))
+                                .clip(SoftShape(10.dp).contentSafeShape())
                                 .background(colors.card2)
                                 .testTag("health_record_series_${row.id}_${offset + index}")
                                 .padding(horizontal = 10.dp, vertical = 8.dp),

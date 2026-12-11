@@ -50,6 +50,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -500,7 +501,7 @@ internal fun SettingsActionRowCard(
         .trainPilotGlassMaterial(palette, shape)
         .trainPilotBorder(if (subtleBorder) 0.75.dp else 1.25.dp,
             if (subtleBorder) palette.cardBorder.copy(alpha = 0.45f) else palette.sectionBorder, shape)
-        .clip(shape)
+        .clip(shape.contentSafeShape())
     Surface(
         shape = shape,
         color = if (inGroup) Color.Transparent else palette.glassCardFill(palette.surfaceCard),

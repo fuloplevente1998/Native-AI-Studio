@@ -3,6 +3,7 @@ package com.repforge.app.ui.theme
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -23,10 +24,20 @@ data class SoftCorner(val base: Dp) : CornerSize {
         val short = minOf(shapeSize.width, shapeSize.height)
         if (short <= 0f) return basePx
         val wide = shapeSize.width >= shapeSize.height * 1.6f
-        val grown = if (wide) minOf(cap, short / 2f) else minOf(cap, maxOf(basePx, short * 0.3f))
+        // Small wide controls (inputs, chips) become capsules; taller rows and panels grow gently so content keeps clear of the corners.
+        val grown = if (wide && short <= with(density) { 56.dp.toPx() }) minOf(cap, short / 2f)
+            else if (wide) minOf(cap, maxOf(basePx, short * 0.25f)) else minOf(cap, maxOf(basePx, short * 0.3f))
         return maxOf(basePx, grown)
     }
     override fun toString(): String = "SoftCorner($base)"
 }
 
 fun SoftShape(base: Dp): RoundedCornerShape = RoundedCornerShape(SoftCorner(base))
+
+/** The legacy fixed-radius twin of a soft shape: what content (text, icons) may be clipped to without losing glyph edges. */
+fun Shape.contentSafeShape(): Shape {
+    if (this !is RoundedCornerShape) return this
+    if (listOf(topStart, topEnd, bottomEnd, bottomStart).none { it is SoftCorner }) return this
+    fun safe(c: CornerSize): CornerSize = (c as? SoftCorner)?.let { CornerSize(it.base) } ?: c
+    return RoundedCornerShape(safe(topStart), safe(topEnd), safe(bottomEnd), safe(bottomStart))
+}

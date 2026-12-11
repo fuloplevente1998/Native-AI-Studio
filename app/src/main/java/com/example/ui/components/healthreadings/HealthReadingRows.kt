@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -155,7 +156,7 @@ fun HealthPulseDayRow(
                     )
                     Box(
                         modifier = Modifier
-                            .clip(SoftShape(6.dp))
+                            .clip(SoftShape(6.dp).contentSafeShape())
                             .background(palette.primary.copy(alpha = 0.14f))
                             .padding(horizontal = 7.dp, vertical = 2.dp)
                     ) {

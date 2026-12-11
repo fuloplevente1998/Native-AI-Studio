@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.filled.Backup
@@ -221,7 +222,7 @@ fun StudioGoogleCloudSyncCard(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 if (!compact) Box(
-                    modifier = Modifier.size(42.dp).clip(SoftShape(12.dp)).background(palette.primary.copy(alpha = 0.16f)),
+                    modifier = Modifier.size(42.dp).clip(SoftShape(12.dp).contentSafeShape()).background(palette.primary.copy(alpha = 0.16f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(if (connected) Icons.Default.CloudDone else Icons.Default.CloudSync, null, tint = palette.primary, modifier = Modifier.size(22.dp))

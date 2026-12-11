@@ -53,6 +53,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.BluetoothSearching
@@ -871,7 +872,7 @@ fun ProviderChoiceChip(
     Box(
         modifier = modifier
             .height(42.dp)
-            .clip(SoftShape(10.dp))
+            .clip(SoftShape(10.dp).contentSafeShape())
             .background(if (isSelected) colors.accent else colors.card2)
             .trainPilotBorder(1.dp, if (isSelected) colors.accent else colors.line, SoftShape(10.dp))
             .trainPilotClickable(SoftShape(10.dp), onClick = onClick)

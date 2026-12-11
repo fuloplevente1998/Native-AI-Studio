@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -324,7 +325,7 @@ fun AnatomicalMuscleHeatmapCard(
                     modifier = Modifier
                         .weight(0.46f)
                         .height(114.dp)
-                        .clip(SoftShape(10.dp)),
+                        .clip(SoftShape(10.dp).contentSafeShape()),
                     contentAlignment = Alignment.Center
                 ) {
                     val nativeLoads = remember(muscleLoads, lang, selectedMuscleId) {
@@ -383,14 +384,14 @@ fun AnatomicalMuscleHeatmapCard(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(8.dp)
-                                    .clip(SoftShape(4.dp))
+                                    .clip(SoftShape(4.dp).contentSafeShape())
                                     .background(palette.surfaceElevated)
                             ) {
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth(m.ratio)
                                         .height(8.dp)
-                                        .clip(SoftShape(4.dp))
+                                        .clip(SoftShape(4.dp).contentSafeShape())
                                         .background(levelColor)
                                 )
                             }

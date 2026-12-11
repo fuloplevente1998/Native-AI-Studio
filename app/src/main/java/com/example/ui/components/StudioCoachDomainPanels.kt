@@ -16,6 +16,7 @@ import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.example.ui.theme.GlassScrollChrome
@@ -31,6 +32,7 @@ import com.repforge.app.ui.theme.TrainPilotButton as Button
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.Alignment
 import androidx.compose.material.icons.Icons
@@ -49,6 +51,43 @@ import com.repforge.app.ui.text.nativeResources
 import com.repforge.app.ui.theme.trainPilotBorder
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
+
+@Composable
+private fun CoachStatTile(value: String, label: String, modifier: Modifier = Modifier) {
+    val palette = LocalTrainPilotPalette.current
+    Column(modifier.background(palette.textPrimary.copy(alpha = .08f), SoftShape(20.dp)).padding(horizontal = 6.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value, color = palette.textPrimary, style = MaterialTheme.typography.titleMedium,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1)
+        Text(label, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall, maxLines = 2,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    }
+}
+
+@Composable
+private fun CoachInfoPill(text: String) {
+    val palette = LocalTrainPilotPalette.current
+    Text(text, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall,
+        modifier = Modifier.border(1.dp, palette.cardBorder.copy(alpha = .7f), RoundedCornerShape(50))
+            .padding(horizontal = 10.dp, vertical = 4.dp))
+}
+
+/** Five dots: how many matching history entries back this advice (a missing history stays empty, never a made-up value). */
+@Composable
+private fun CoachHistoryMeter(count: Int, label: String) {
+    val palette = LocalTrainPilotPalette.current
+    val filled = count.coerceIn(0, 5)
+    Row(Modifier.fillMaxWidth().semantics { contentDescription = "$label: $count" }, verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        Text(label, color = palette.textSecondary, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
+        repeat(5) { i ->
+            Box(Modifier.size(9.dp).background(if (i < filled) palette.primary else palette.textSecondary.copy(alpha = .25f),
+                androidx.compose.foundation.shape.CircleShape))
+        }
+        Text("$count", color = palette.textPrimary, style = MaterialTheme.typography.labelMedium)
+    }
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -193,21 +232,37 @@ internal fun StudioCoachRecommendations(
                                 if (row.advice.target.text.isNotBlank()) coachTargetText(row.advice.target, row.repUnit, lang) else "",
                                 row.modePreview?.workingSets)
                         }
-                        if (open) Column(Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("studio_coach_details_${row.id}"),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            if (sharedReason == null) Text(NativeCoachAdviceText.reason(text, row.advice.reason), color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
-                            Text(coachTr(lang, "Megfelelő előzmény: ${row.advice.historyCount}", "Matching history: ${row.advice.historyCount}", "Passender Verlauf: ${row.advice.historyCount}", "Istoric relevant: ${row.advice.historyCount}"),
-                                color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
-                            if (row.advice.action in setOf("increase", "reduce", "start") && row.advice.weight > 0)
-                                Text("${coachTr(lang, "Javasolt súly", "Suggested weight", "Empfohlenes Gewicht", "Greutate recomandată")}: ${row.advice.weight} kg" + when (row.loadType) {
-                                    "per_hand" -> coachTr(lang, " kézenként", " per hand", " pro Hand", " pe mână")
-                                    "total" -> coachTr(lang, " összesen", " total", " gesamt", " total")
-                                    "single_dumbbell" -> coachTr(lang, " egy súlyzóval", " single dumbbell", " mit einer Kurzhantel", " cu o ganteră")
-                                    else -> ""
-                                }, color = palette.textPrimary, style = MaterialTheme.typography.bodySmall)
+                        // 1.7.5: the details slide open slowly (the rows below glide down) and show numbers as tiles instead of sentences.
+                        androidx.compose.animation.AnimatedVisibility(visible = open,
+                            enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.tween(420)) +
+                                androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(420)),
+                            exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.tween(320)) +
+                                androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(200))) {
+                        Column(Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("studio_coach_details_${row.id}"),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            val showWeight = row.advice.action in setOf("increase", "reduce", "start") && row.advice.weight > 0
+                            val loadSuffix = when (row.loadType) {
+                                "per_hand" -> coachTr(lang, "kézenként", "per hand", "pro Hand", "pe mână")
+                                "total" -> coachTr(lang, "összesen", "total", "gesamt", "total")
+                                "single_dumbbell" -> coachTr(lang, "egy súlyzóval", "single dumbbell", "mit einer Kurzhantel", "cu o ganteră")
+                                else -> ""
+                            }
+                            val targetText = if (row.advice.target.text.isNotBlank()) coachTargetText(row.advice.target, row.repUnit, lang) else ""
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (showWeight) CoachStatTile("${row.advice.weight} kg", loadSuffix.ifBlank { coachTr(lang, "javasolt súly", "suggested weight", "empfohlenes Gewicht", "greutate recomandată") },
+                                    Modifier.weight(1f).testTag("studio_coach_tile_weight_${row.id}"))
+                                if (targetText.isNotBlank()) CoachStatTile(targetText, coachTr(lang, "ismétlés", "reps", "Wdh.", "repetări"),
+                                    Modifier.weight(1f).testTag("studio_coach_tile_reps_${row.id}"))
+                                row.modePreview?.workingSets?.let { CoachStatTile("${it}×", coachTr(lang, "munkasorozat", "working sets", "Arbeitssätze", "serii de lucru"),
+                                    Modifier.weight(1f).testTag("studio_coach_tile_sets_${row.id}")) }
+                            }
                             if (row.advice.action == "reps" && row.advice.nextReps.isNotEmpty())
-                                Text("${coachTr(lang, "Javasolt ismétlések", "Suggested reps", "Empfohlene Wdh.", "Repetări recomandate")}: ${row.advice.nextReps.joinToString(" / ")}",
-                                    color = palette.textPrimary, style = MaterialTheme.typography.bodySmall)
+                                Text(row.advice.nextReps.joinToString(" / "), color = palette.textPrimary, style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                            CoachHistoryMeter(row.advice.historyCount,
+                                coachTr(lang, "Előzmény", "History", "Verlauf", "Istoric"))
+                            if (sharedReason == null) Text(NativeCoachAdviceText.reason(text, row.advice.reason), color = palette.textSecondary,
+                                style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                             row.modePreview?.let { preview ->
                                 val style = if (preview.trainingStyle == "hit") coachTr(lang, "HIT-inspirált", "HIT-inspired", "HIT-inspiriert", "Inspirat HIT") else coachTr(lang, "Normál", "Normal", "Normal", "Normal")
                                 val mode = when (preview.mode) {
@@ -215,10 +270,12 @@ internal fun StudioCoachRecommendations(
                                     "rir" -> "RIR/Coach"
                                     else -> coachTr(lang, "Dupla progresszió", "Double progression", "Doppelte Progression", "Progresie dublă")
                                 }
-                                Text("$style / $mode • ${preview.workingSets} ${coachTr(lang, "munkasorozat", "working sets", "Arbeitssätze", "serii de lucru")}",
-                                    color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    CoachInfoPill(style); CoachInfoPill(mode)
+                                }
                             }
-                            TextButton(onClick = { onExercise(row.id) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            OutlinedButton(onClick = { onExercise(row.id) }, shape = RoundedCornerShape(50),
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                                 Text(coachTr(lang, "Gyakorlat részletei", "Exercise details", "Übungsdetails", "Detalii exercițiu"))
                             }
                             if (state.target != null && NativeCoachVariation.isApplicable(row, state.readiness)) {
@@ -230,6 +287,7 @@ internal fun StudioCoachRecommendations(
                                     "Die Empfehlung kann im aktiven eigenen Programm gespeichert werden.", "Recomandarea poate fi salvată în programul personalizat activ."),
                                     style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                             }
+                        }
                         }
                     }
             }
@@ -512,7 +570,7 @@ internal fun StudioWorkoutCoachChip(exerciseId: String,
         com.example.model.AppLanguage.RO -> "Recomandare Coach disponibilă"
     }
     val shape = SoftShape(8.dp)
-    androidx.compose.foundation.layout.Box(modifier.heightIn(min = 48.dp).clip(shape)
+    androidx.compose.foundation.layout.Box(modifier.heightIn(min = 48.dp).clip(shape.contentSafeShape())
         .then(if (warning || proposal) Modifier.semantics { stateDescription = adviceDescription } else Modifier)
         .trainPilotClickable(shape) { open = true }.testTag("studio_active_coach_chip"),
         contentAlignment = androidx.compose.ui.Alignment.Center) {

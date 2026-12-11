@@ -16,6 +16,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
@@ -110,7 +111,7 @@ internal fun StudioBilateralSetControls(item: ExerciseSetItem, selected: Boolean
             border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, if (item.completed) palette.success else palette.cardBorder)),
             modifier = Modifier.size(48.dp).liquidDropMaterial(palette, SoftShape(10.dp),
                 if (item.completed) GlassMaterialRole.Selection else GlassMaterialRole.Button,
-                accent = if (item.completed) palette.success else null, live = false).clip(SoftShape(10.dp))
+                accent = if (item.completed) palette.success else null, live = false).clip(SoftShape(10.dp).contentSafeShape())
                 .toggleable(value = item.completed, role = Role.Checkbox, onValueChange = { onToggle() }).testTag("bilateral_set_${item.setNumber}_complete")) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(Icons.Default.Check, word("Sorozat kész", "Set complete", "Satz fertig", "Serie completă"),

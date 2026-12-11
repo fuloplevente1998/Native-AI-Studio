@@ -16,6 +16,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -142,7 +143,7 @@ internal fun StudioStrengthSetCard(
                     border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, if (item.completed) p.success else p.cardBorder)),
                     modifier = Modifier.size(48.dp).liquidDropMaterial(p, toggleShape,
                         if (item.completed) GlassMaterialRole.Selection else GlassMaterialRole.Button,
-                        accent = if (item.completed) p.success else null, live = false).clip(toggleShape)
+                        accent = if (item.completed) p.success else null, live = false).clip(toggleShape.contentSafeShape())
                         .toggleable(value = item.completed, enabled = enabled, role = Role.Checkbox, onValueChange = { onToggle() })
                         .semantics { contentDescription = tr("Sorozat teljesítve", "Set completed", "Satz abgeschlossen", "Serie finalizată") }
                         .testTag("toggle_set_${item.setNumber}")
@@ -158,7 +159,7 @@ internal fun StudioStrengthSetCard(
                 var menuOpen by remember { mutableStateOf(false) }
                 LaunchedEffect(enabled) { if (!enabled) menuOpen = false }
                 Box {
-                    Box(Modifier.size(48.dp).clip(SoftShape(12.dp))
+                    Box(Modifier.size(48.dp).clip(SoftShape(12.dp).contentSafeShape())
                         .trainPilotClickable(SoftShape(12.dp), enabled = enabled) { menuOpen = true }
                         .semantics { contentDescription = tr("Sorozat műveletek", "Set actions", "Satzaktionen", "Acțiuni serie") }
                         .testTag("set_menu_${item.setNumber}"), contentAlignment = Alignment.Center) {

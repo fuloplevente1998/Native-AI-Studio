@@ -12,6 +12,7 @@ import com.example.ui.theme.glassTile
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import com.example.ui.components.trainPilotAnimatedExpansion
 import com.repforge.app.ui.theme.trainPilotClickable
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
@@ -474,7 +475,7 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
                     val date = today.minusDays((bars.lastIndex - index).toLong())
                     val label = "${chartDateLabel(date, lang.code)} · ${stepValueLabel(value)}"
                     val mark = trainPilotChartMarkColor(selected, palette.primary, palette.textSecondary)
-                    Column(Modifier.weight(1f).fillMaxHeight().clip(SoftShape(6.dp))
+                    Column(Modifier.weight(1f).fillMaxHeight().clip(SoftShape(6.dp).contentSafeShape())
                         .trainPilotClickable(SoftShape(6.dp)) { selectedBar = index }
                         .trainPilotChartSelection(selected, label)
                         .testTag("statistics_steps_column_$index"), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -494,7 +495,7 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
                 }
                 }
             }
-            Column(Modifier.fillMaxWidth().clip(SoftShape(10.dp)).background(palette.glassTile(palette.surfaceElevated, elevated = true))
+            Column(Modifier.fillMaxWidth().clip(SoftShape(10.dp).contentSafeShape()).background(palette.glassTile(palette.surfaceElevated, elevated = true))
                 .padding(horizontal = 10.dp, vertical = 6.dp).testTag("statistics_steps_selected")) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)) {

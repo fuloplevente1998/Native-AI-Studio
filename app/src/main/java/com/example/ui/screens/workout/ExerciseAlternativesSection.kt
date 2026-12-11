@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import com.example.model.AlternativeFilter
 import com.example.model.ExerciseItem
 import com.example.ui.viewmodel.TrainPilotUiState
@@ -93,7 +94,7 @@ internal fun ExerciseAlternativesSection(
                     style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(alternatives, key = { it.id }) { alt ->
-                    Row(Modifier.width(176.dp).clip(SoftShape(12.dp))
+                    Row(Modifier.width(176.dp).clip(SoftShape(12.dp).contentSafeShape())
                         .trainPilotClickable(SoftShape(12.dp)) { onPick(alt) }
                         .padding(vertical = 4.dp)
                         .testTag("exercise_alternative_${alt.id}"),

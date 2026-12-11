@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ExpandLess
@@ -612,7 +613,7 @@ fun PersonalPlannerModalDialog(
                                                     Box(
                                                         modifier = Modifier
                                                             .size(20.dp)
-                                                            .clip(SoftShape(4.dp))
+                                                            .clip(SoftShape(4.dp).contentSafeShape())
                                                             .trainPilotBorder(
                                                                 1.5.dp,
                                                                 if (isChecked) palette.primary else palette.textSecondary,
@@ -831,7 +832,7 @@ fun PersonalPlannerModalDialog(
                                                     Box(
                                                         modifier = Modifier
                                                             .size(20.dp)
-                                                            .clip(SoftShape(4.dp))
+                                                            .clip(SoftShape(4.dp).contentSafeShape())
                                                             .trainPilotBorder(
                                                                 1.5.dp,
                                                                 if (isChecked) palette.primary else palette.textSecondary,
@@ -934,7 +935,7 @@ fun PersonalPlannerModalDialog(
                                                     Box(
                                                         modifier = Modifier
                                                             .size(20.dp)
-                                                            .clip(SoftShape(4.dp))
+                                                            .clip(SoftShape(4.dp).contentSafeShape())
                                                             .trainPilotBorder(
                                                                 1.5.dp,
                                                                 if (isChecked) palette.primary else palette.textSecondary,

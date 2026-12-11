@@ -31,6 +31,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -253,7 +254,7 @@ private fun PrivateProgressPhoto(id: String, edge: Int, language: String, modifi
                 }
             } else Image(result.image,
                 strings.getString(R.string.native_progress_photo_title),
-                Modifier.fillMaxSize().clip(SoftShape(12.dp)).testTag("progress_photo_image_$id"), contentScale = ContentScale.Crop)
+                Modifier.fillMaxSize().clip(SoftShape(12.dp).contentSafeShape()).testTag("progress_photo_image_$id"), contentScale = ContentScale.Crop)
         }
     }
 }

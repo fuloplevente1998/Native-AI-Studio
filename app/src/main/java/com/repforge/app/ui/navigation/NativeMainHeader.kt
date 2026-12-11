@@ -14,6 +14,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
@@ -153,7 +154,7 @@ internal fun NativeTopNavigation(route: String, settingsOrigin: String, language
                 Column(
                     modifier = (if (scrollable) Modifier.widthIn(min = 76.dp)
                         else Modifier.weight(1f)).heightIn(min = 56.dp)
-                        .clip(shape)
+                        .clip(shape.contentSafeShape())
                         .background(if (active) colors.selectedSurface else colors.card)
                         .trainPilotBorder(if (active) 1.5.dp else 1.dp,
                             if (active) colors.accentText else colors.line, shape)

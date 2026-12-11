@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -81,7 +82,7 @@ internal fun ExerciseDetailMetadata(exercise: ExerciseItem, language: AppLanguag
                 bitmap = photo,
                 contentDescription = exercise.localizedName(language),
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.size(photoSize).clip(SoftShape(10.dp))
+                modifier = Modifier.size(photoSize).clip(SoftShape(10.dp).contentSafeShape())
                     .clickable(interactionSource = photoInteraction, indication = null, role = Role.Button) { openVideo(exercise.localizedName(language), exercise.id) }
                     .testTag("exercise_detail_movement_photo")
             )

@@ -45,6 +45,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Backup
@@ -240,7 +241,7 @@ fun BackupRestoreScreen(
                             Surface(
                                 shape = shape,
                                 color = if (palette.isLiquidGlass) background else lerp(background, palette.primary, if (pressed) 0.12f else 0f),
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 36.dp).clip(shape)
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 36.dp).clip(shape.contentSafeShape())
                                     .then(if (palette.isLiquidGlass) Modifier.trainPilotPressIndication(shape, interaction) else Modifier.indication(interaction, ripple()))
                                     .trainPilotGlassRim(palette, shape)
                                     .trainPilotBorder(1.dp, if (sel) palette.primary else palette.cardBorder, shape)

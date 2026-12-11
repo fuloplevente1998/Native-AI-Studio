@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -109,7 +110,7 @@ fun NativeWorkoutRouteMapBox(
             if (!loaded) timedOut = true
         }
     }
-    BoxWithConstraints(modifier.clip(SoftShape(24.dp)).background(palette.background)
+    BoxWithConstraints(modifier.clip(SoftShape(24.dp).contentSafeShape()).background(palette.background)
         .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(24.dp)), contentAlignment = Alignment.Center) {
         // Native Google zoom/logo controls must fit between the actual map overlays.
         // On cramped windows gesture zoom remains enabled; avoid buried +/- buttons.

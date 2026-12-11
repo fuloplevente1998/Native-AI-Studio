@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
@@ -50,7 +51,7 @@ internal fun TrainPilotDropdownMenu(
             containerColor = containerColor, border = border, content = content)
     } else {
         DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest,
-            modifier = modifier, scrollState = scrollState, border = border, content = content)
+            modifier = modifier, scrollState = scrollState, shape = shape ?: SoftShape(14.dp), border = border, content = content)
     }
 }
 
@@ -77,7 +78,8 @@ internal fun WorkoutEditorDropdownMenu(
 private val menuSelectionShape = SoftShape(10.dp)
 
 internal fun Modifier.trainPilotMenuSelection(isSelected: Boolean, selectedFill: Color): Modifier =
-    padding(horizontal = 4.dp, vertical = 2.dp)
+    // 1.7.5: the selection follows the popup's soft outer corner (concentric): inset 6 dp, capsule-like radius.
+    padding(horizontal = 6.dp, vertical = 2.dp)
         .clip(menuSelectionShape)
         .background(if (isSelected) selectedFill else Color.Transparent)
         .semantics { selected = isSelected }

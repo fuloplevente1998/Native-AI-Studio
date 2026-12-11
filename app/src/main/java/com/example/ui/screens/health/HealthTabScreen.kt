@@ -45,6 +45,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
+import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material.icons.Icons
@@ -565,7 +566,7 @@ fun HealthTabScreen(
                 Column(
                     Modifier.fillMaxWidth()
                         .trainPilotBorder(1.dp, palette.sectionBorder, goalShape)
-                        .clip(goalShape)
+                        .clip(goalShape.contentSafeShape())
                         .background(if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard)
                         .trainPilotGlassMaterial(palette, goalShape)
                 ) {
