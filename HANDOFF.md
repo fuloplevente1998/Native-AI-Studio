@@ -3,7 +3,7 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
-## Állapot: 1.7.4 beta (telefon `284900`, Wear `284902`); 1.7.3 (`284800`) korábbi
+## Állapot: 1.7.5 (a belső kód 284900 marad). Séma: Play-ig csak tesztjelölés `1.7.5-test<PR>`, verziót csak Play-feltöltéskor emelünk (telefon `284900`, Wear `284902`); 1.7.3 (`284800`) korábbi
 - 1.7.7 gyűjtő (`claude/fixes-1-7-8`): kerek ikon gombok, lágy sorok, Heti célok. [FIXES](docs/FIXES_177_gyujto.md).
 
 - Mind a 140 AI-videó kész (88 új/javított az 1.6.8 óta). [Play szöveg](docs/play-release-notes/1.7.md), [hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md).
