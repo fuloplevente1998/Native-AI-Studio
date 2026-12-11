@@ -26,7 +26,18 @@ def sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+VERSION_PATTERN = r"([0-9]+\.[0-9]+(?:\.[0-9]+)?)(-(?:test|rc)[0-9]+)?"
+
+
+def split_version(version):
+    """`1.7.5` -> ("1.7.5", ""); `1.7.5-test546` -> ("1.7.5", "-test546"). Only the Play-bound base version has notes."""
+    matched = re.fullmatch(VERSION_PATTERN, version)
+    require(matched is not None, "Artifact version names differ or are invalid")
+    return matched.group(1), matched.group(2) or ""
+
+
 def release_notes(version):
+    version = split_version(version)[0]
     notes = (NOTES_DIR / f"{version}.md").read_text(encoding="utf-8").strip()
     body = "\n".join(f"<{lang}>\n([^<>]+)\n</{lang}>" for lang in LANGUAGES)
     def section(title):
@@ -54,8 +65,8 @@ def prepare(artifacts, out, repo, source, run_id):
     signer = apk["signerSha256"]
     require(re.fullmatch(r"[a-f0-9]{64}", signer) and signer == apk["wear"]["signerSha256"], "APK signer mismatch")
     version = apk["versionName"]
-    require(re.fullmatch(r"[0-9]+\.[0-9]+(\.[0-9]+)?", version) and version == apk["wear"]["versionName"] == aab["versionName"],
-            "Artifact version names differ or are invalid")
+    split_version(version)
+    require(version == apk["wear"]["versionName"] == aab["versionName"], "Artifact version names differ or are invalid")
     phone_code = int(apk["versionCode"])
     wear_code = int(apk["wear"]["versionCode"])
     require(phone_code > 0 and phone_code % 100 == 0 and wear_code == phone_code + 2 and
@@ -77,7 +88,8 @@ def prepare(artifacts, out, repo, source, run_id):
             files[name] = digest
 
     tag = f"v{version}-{phone_code // 100}-{source[:12]}"
-    title = f"TrainPilot {version} ({phone_code // 100}) · {source[:8]}"
+    test_build = bool(split_version(version)[1])
+    title = f"TrainPilot {version} ({phone_code // 100}) · {source[:8]}" + (" · TESZT" if test_build else "")
     asset_notes = "\n".join(f"- `{name}` · SHA-256 `{digest}`" for name, digest in files.items())
     body = (
         f"Külső verzió **{version}** · telefon `{phone_code}` · Wear OS `{wear_code}`\n\n"
@@ -94,7 +106,7 @@ def gh(*arguments, input=None):
     return subprocess.run(["gh", *arguments], input=input, text=True, stdout=subprocess.PIPE, check=True).stdout
 
 
-def publish(out, repo, source, tag, title, files):
+def publish(out, repo, source, tag, title, files, test_build=False):
     def releases():
         query = f'.[] | select(.tag_name == "{tag}")'
         return [json.loads(line) for line in gh("api", "--paginate", f"repos/{repo}/releases?per_page=100",
@@ -119,6 +131,7 @@ def publish(out, repo, source, tag, title, files):
             "name": title,
             "body": (out / "release.md").read_text(encoding="utf-8"),
             "draft": True,
+            "prerelease": test_build,
         }
         release = json.loads(gh("api", "--method", "POST", f"repos/{repo}/releases", "--input", "-",
                                 input=json.dumps(request)))
@@ -144,7 +157,7 @@ def publish(out, repo, source, tag, title, files):
         # A late run can be released without superseding a newer build.
         newer_release = gh("api", f"repos/{repo}/releases?per_page=100", "--paginate", "--jq",
                            f'.[] | select(.draft == false and .prerelease == false and .tag_name != "{tag}") | .target_commitish')
-        latest = not newer_release.strip() or gh("api", f"repos/{repo}/git/ref/heads/main", "--jq", ".object.sha").strip() == source
+        latest = not test_build and (not newer_release.strip() or gh("api", f"repos/{repo}/git/ref/heads/main", "--jq", ".object.sha").strip() == source)
         published = json.loads(gh("api", "--method", "PATCH", f"repos/{repo}/releases/{release_id}",
                                       "-F", "draft=false", "-f", f"make_latest={str(latest).lower()}"))
         require(published["draft"] is False, "Release is still a draft")
@@ -164,7 +177,7 @@ def main():
         if args.verify_only:
             print(f"{tag}: verified {len(files)} release assets and eight Play notes")
         else:
-            publish(out, repo, source, tag, title, files)
+            publish(out, repo, source, tag, title, files, test_build=title.endswith(" · TESZT"))
 
 
 if __name__ == "__main__":
