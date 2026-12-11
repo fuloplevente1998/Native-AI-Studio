@@ -328,7 +328,7 @@ fun LogTabScreen(
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)
                     .testTag("log_fixed_header")
             ) {
-                Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+                Column(Modifier.padding(horizontal = 8.dp, vertical = 11.dp)) {
                     Box {
                         Box(Modifier.padding(bottom = TrainPilotCardSpacing.CardGap)) {
                             CompactJournalSearchField(uiState.logSearchQuery, onSearchChange, strings.logSearchHint)
@@ -606,7 +606,7 @@ internal fun LogWorkoutCard(
         shape = shape,
         color = Color.Transparent,
         modifier = Modifier.fillMaxWidth()
-            .trainPilotClickable(SoftShape(8.dp), stretchOnDrag = true) { onOpenDetailAlways() }
+            .trainPilotClickable(SoftShape(12.dp), stretchOnDrag = true) { onOpenDetailAlways() }
             .testTag("log_card_${entry.id}")
     ) {
         Row(
@@ -675,7 +675,7 @@ internal fun LogWorkoutCard(
                     shape = SoftShape(8.dp),
                     color = palette.glassTile(palette.surfaceElevated, elevated = true),
                     modifier = Modifier
-                        .trainPilotClickable(SoftShape(8.dp)) { onOpenDetailAlways() }
+                        .trainPilotClickable(SoftShape(12.dp)) { onOpenDetailAlways() }
                         .testTag("journal_photos_badge_${entry.id}")
                 ) {
                     Row(

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.components.WorkoutEditorDropdownMenu as DropdownMenu
 
 import com.example.ui.theme.glassCardFill
@@ -159,8 +160,8 @@ internal fun StudioStrengthSetCard(
                 var menuOpen by remember { mutableStateOf(false) }
                 LaunchedEffect(enabled) { if (!enabled) menuOpen = false }
                 Box {
-                    Box(Modifier.size(48.dp).clip(SoftShape(12.dp).contentSafeShape())
-                        .trainPilotClickable(SoftShape(12.dp), enabled = enabled) { menuOpen = true }
+                    Box(Modifier.size(48.dp).clip(TrainPilotIconButtonShape)
+                        .trainPilotClickable(TrainPilotIconButtonShape, enabled = enabled) { menuOpen = true }
                         .semantics { contentDescription = tr("Sorozat műveletek", "Set actions", "Satzaktionen", "Acțiuni serie") }
                         .testTag("set_menu_${item.setNumber}"), contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.MoreVert, null, tint = p.textSecondary.copy(alpha = if (enabled) 1f else 0.5f),

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.trainPilotGlassRim
 
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -153,7 +154,7 @@ fun ExerciseDetailScreen(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(48.dp)
-                            .trainPilotClickable(SoftShape(12.dp), enabled = !state.libraryMutationBusy) { onToggleFavorite(exercise.id) }
+                            .trainPilotClickable(TrainPilotIconButtonShape, enabled = !state.libraryMutationBusy) { onToggleFavorite(exercise.id) }
                             .semantics { contentDescription = favoriteLabel }
                             .testTag("studio_exercise_favorite")
                     ) {

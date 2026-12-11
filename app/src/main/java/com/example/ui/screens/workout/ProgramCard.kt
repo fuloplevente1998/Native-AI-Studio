@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.liquidDropMaterial
 
 import com.example.ui.theme.glassTile
@@ -173,7 +174,7 @@ internal fun ProgramCardContent(
                 contentAlignment = Alignment.CenterEnd,
                 modifier = Modifier
                     .size(48.dp)
-                    .trainPilotClickable(SoftShape(10.dp)) { onOpenMoreActions() }
+                    .trainPilotClickable(TrainPilotIconButtonShape) { onOpenMoreActions() }
                     .semantics {
                         contentDescription = trW(
                             language,

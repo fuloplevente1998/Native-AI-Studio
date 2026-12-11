@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.repforge.app.ui.theme.TrainPilotFrames
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.ui.platform.testTag
@@ -64,7 +65,7 @@ fun WorkoutRouteMapDialog(route: RouteCoordinatesUiModel, onDismiss: () -> Unit,
                     if (com.example.ui.theme.LocalTrainPilotPalette.current.isLiquidGlass) {
                         com.example.ui.components.TrainPilotRedCloseButton(onClick = onDismiss, testTag = "route_close", closeDescription = text.getString(com.repforge.app.R.string.journal_close))
                     } else IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)
-                        .testTag("route_close").clip(SoftShape(12.dp).contentSafeShape()).background(colors.danger)) {
+                        .testTag("route_close").clip(TrainPilotIconButtonShape).background(colors.danger)) {
                         Icon(Icons.Default.Close, text.getString(com.repforge.app.R.string.journal_close), tint = colors.dangerText)
                     }
                 }

@@ -333,7 +333,7 @@ internal fun ProgramEditorContent(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                .trainPilotClickable(SoftShape(8.dp)) { onOpenExerciseDetail(ex.id) }
+                                .trainPilotClickable(SoftShape(12.dp)) { onOpenExerciseDetail(ex.id) }
                                 .semantics { contentDescription = "${strings.detailsAction}: ${ex.localizedName(state.language)}" }
                                 .testTag("editor_exercise_details_${ex.id}")
                         ) {

@@ -562,7 +562,7 @@ fun HealthTabScreen(
                 }
             }
             "weekly" -> {
-                val goalShape = SoftShape(14.dp)
+                val goalShape = SoftShape(com.repforge.app.ui.theme.TrainPilotSoftCorner)
                 Column(
                     Modifier.fillMaxWidth()
                         .trainPilotBorder(1.dp, palette.sectionBorder, goalShape)
@@ -592,7 +592,7 @@ fun HealthTabScreen(
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, shape).trainPilotBorder(1.dp, palette.cardBorder, shape)
                 ) {
-                    Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    Box(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
                         StudioBodyFitnessTiles(uiState, layout) { key, reading ->
                             selectedFitnessReading = reading
                             expandedTodayTileKey = key

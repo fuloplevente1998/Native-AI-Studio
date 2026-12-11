@@ -119,7 +119,7 @@ internal fun HomeCoachAdviceCard(state: TrainPilotUiState, strings: LocalizedStr
                         color = p.primary)
                 }
             }
-            Surface(color = p.glassTile(p.surfaceElevated, elevated = true), shape = SoftShape(8.dp), modifier = Modifier.fillMaxWidth()) {
+            Surface(color = p.glassTile(p.surfaceElevated, elevated = true), shape = SoftShape(12.dp), modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(horizontal = 8.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(strings.readinessTodayLabel, color = p.textSecondary, style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
                     Text(score?.let { "$it/100" } ?: "—", color = p.textPrimary,

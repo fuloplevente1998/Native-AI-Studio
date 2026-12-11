@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
 import androidx.compose.ui.graphics.Color
@@ -107,11 +108,11 @@ internal fun StudioBilateralSetControls(item: ExerciseSetItem, selected: Boolean
         }
     }
     val toggle: @Composable () -> Unit = {
-        Surface(shape = SoftShape(10.dp), color = if (palette.isLiquidGlass) Color.Transparent else if (item.completed) palette.success else palette.surfaceCard,
+        Surface(shape = TrainPilotIconButtonShape, color = if (palette.isLiquidGlass) Color.Transparent else if (item.completed) palette.success else palette.surfaceCard,
             border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, if (item.completed) palette.success else palette.cardBorder)),
-            modifier = Modifier.size(48.dp).liquidDropMaterial(palette, SoftShape(10.dp),
+            modifier = Modifier.size(48.dp).liquidDropMaterial(palette, TrainPilotIconButtonShape,
                 if (item.completed) GlassMaterialRole.Selection else GlassMaterialRole.Button,
-                accent = if (item.completed) palette.success else null, live = false).clip(SoftShape(10.dp).contentSafeShape())
+                accent = if (item.completed) palette.success else null, live = false).clip(TrainPilotIconButtonShape)
                 .toggleable(value = item.completed, role = Role.Checkbox, onValueChange = { onToggle() }).testTag("bilateral_set_${item.setNumber}_complete")) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(Icons.Default.Check, word("Sorozat kész", "Set complete", "Satz fertig", "Serie completă"),

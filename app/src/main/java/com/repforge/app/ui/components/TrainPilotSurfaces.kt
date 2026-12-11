@@ -1,5 +1,6 @@
 package com.repforge.app.ui.components
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.repforge.app.ui.theme.TrainPilotFrames
 
 import androidx.compose.foundation.BorderStroke
@@ -64,7 +65,7 @@ fun TrainPilotSectionHeader(title: String, modifier: Modifier = Modifier, icon: 
 @Composable
 fun TrainPilotIconBadge(icon: ImageVector, modifier: Modifier = Modifier) {
     val colors = LocalTrainPilotColors.current
-    Surface(modifier.size(36.dp), shape = SoftShape(10.dp),
+    Surface(modifier.size(36.dp), shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
         color = colors.selectedSurface, contentColor = colors.accentText,
         border = TrainPilotFrames.stroke(1.dp, colors.line)) {
         Box(contentAlignment = Alignment.Center) {

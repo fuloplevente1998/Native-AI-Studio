@@ -271,7 +271,7 @@ fun WorkoutTabScreen(
                                 Row(
                                     modifier = Modifier
                                         .heightIn(min = 48.dp)
-                                        .trainPilotClickable(SoftShape(8.dp)) { onOpenProgramsList() }
+                                        .trainPilotClickable(SoftShape(12.dp)) { onOpenProgramsList() }
                                         .padding(horizontal = 8.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {

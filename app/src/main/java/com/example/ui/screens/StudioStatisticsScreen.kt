@@ -189,7 +189,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                         Surface(shape = MaterialTheme.shapes.large, color = androidx.compose.ui.graphics.Color.Transparent,
                             modifier = Modifier.fillMaxWidth()
                                 .trainPilotAnimatedExpansion().testTag("statistics_record_${record.exerciseId}")) {
-                            Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Column(Modifier.padding(horizontal = 10.dp, vertical = 11.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(SoftShape(14.dp), stretchOnDrag = true) {
                                     selectedRecord = if (expanded) null else record.exerciseId
                                     if (!expanded) onExercise(record.exerciseId)

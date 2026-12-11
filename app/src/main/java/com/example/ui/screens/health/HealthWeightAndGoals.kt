@@ -139,7 +139,7 @@ internal fun HealthWeeklyGoalsPanel(uiState: TrainPilotUiState) {
         Surface(shape = SoftShape(18.dp), color = palette.glassTile(palette.background.copy(alpha = 0.55f)),
             modifier = Modifier.fillMaxWidth().trainPilotGlassRim(palette, SoftShape(18.dp), GlassMaterialRole.Tile)
                 .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp)).testTag(tag)) {
-            Column(Modifier.padding(horizontal = 12.dp, vertical = if (expanded) 8.dp else 4.dp),
+            Column(Modifier.padding(horizontal = 12.dp, vertical = if (expanded) 8.dp else 6.dp),
                 verticalArrangement = Arrangement.spacedBy(if (expanded) 4.dp else 0.dp)) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     .healthDetailsToggle(expanded, lang, SoftShape(10.dp)) { expanded = !expanded }

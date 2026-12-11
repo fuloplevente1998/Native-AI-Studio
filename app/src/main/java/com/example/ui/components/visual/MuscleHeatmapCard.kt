@@ -265,7 +265,7 @@ fun AnatomicalMuscleHeatmapCard(
             .trainPilotAnimatedExpansion()
             .testTag("anatomical_muscle_heatmap_card")
     ) {
-        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 9.dp)) {
             // Compact header: 41dp visual period pill, but a 48dp tap target.
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -290,12 +290,12 @@ fun AnatomicalMuscleHeatmapCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Surface(
-                            shape = SoftShape(10.dp),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
                             color = palette.glassTile(palette.surfaceElevated, elevated = true),
                             modifier = Modifier.size(41.dp)
-                                .trainPilotGlassRim(palette, SoftShape(10.dp), GlassMaterialRole.Button)
-                                .trainPilotPressIndication(SoftShape(10.dp), periodInteraction)
-                                .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
+                                .trainPilotGlassRim(palette, androidx.compose.foundation.shape.RoundedCornerShape(16.dp), GlassMaterialRole.Button)
+                                .trainPilotPressIndication(androidx.compose.foundation.shape.RoundedCornerShape(16.dp), periodInteraction)
+                                .trainPilotBorder(1.dp, palette.cardBorder, androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                                 .testTag("muscle_heatmap_period_visual")
                         ) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -362,7 +362,7 @@ fun AnatomicalMuscleHeatmapCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(if (isSel) palette.primary.copy(alpha = 0.13f) else Color.Transparent, SoftShape(6.dp))
-                                .trainPilotClickable(SoftShape(6.dp)) {
+                                .trainPilotClickable(SoftShape(12.dp)) {
                                     selectedMuscleId = if (selectedMuscleId == m.id) "all" else m.id
                                 }
                                 .trainPilotChartSelection(isSel, "${m.localizedName(lang)} · ${m.percentage}% · $level")
@@ -436,7 +436,7 @@ fun AnatomicalMuscleHeatmapCard(
             // Keep the safety caveat visible; put the longer explanation behind a tap.
             Text(
                 text = explanationToggleLabel,
-                modifier = Modifier.trainPilotClickable(SoftShape(8.dp)) { showExplanation = !showExplanation }
+                modifier = Modifier.trainPilotClickable(SoftShape(12.dp)) { showExplanation = !showExplanation }
                     .testTag("muscle_explanation_toggle"),
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
@@ -498,7 +498,7 @@ fun AnatomicalMuscleHeatmapCard(
                                     color = palette.primary,
                                     modifier = Modifier.heightIn(min = 48.dp).wrapContentHeight()
                                         .testTag("muscle_open_workouts")
-                                        .trainPilotClickable(SoftShape(8.dp)) { showWorkoutRows = true }
+                                        .trainPilotClickable(SoftShape(12.dp)) { showWorkoutRows = true }
                                 )
                             } else {
                                 Text(
@@ -559,7 +559,7 @@ fun AnatomicalMuscleHeatmapCard(
                         }
                         Column(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                             .testTag("muscle_workout_${entry.workoutId}")
-                            .trainPilotClickable(SoftShape(8.dp)) {
+                            .trainPilotClickable(SoftShape(12.dp)) {
                                 showWorkoutRows = false
                                 onOpenWorkout(entry.workoutId)
                             }.padding(8.dp)) {

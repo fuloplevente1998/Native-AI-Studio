@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -123,9 +124,10 @@ fun WeeklyGoalsCompact(
     val p = LocalTrainPilotPalette.current
     val lang = state.language
     val monthly = state.workoutGoalPeriod == WorkoutGoalPeriod.MONTHLY
-    val shape = SoftShape(if (framed) 16.dp else 12.dp)
+    val shape = SoftShape(if (framed || expanded != null) com.repforge.app.ui.theme.TrainPilotSoftCorner else 12.dp)
     // 2810/2: framed = its own glass card over the page backdrop; inline = an inner glass tile.
-    Surface(shape = shape, color = if (framed) p.glassCardFill(p.surface) else p.glassTile(p.surfaceElevated.copy(alpha = 0.6f), elevated = true),
+    Surface(shape = shape, color = if (framed) p.glassCardFill(p.surface) else if (expanded != null) androidx.compose.ui.graphics.Color.Transparent
+        else p.glassTile(p.surfaceElevated.copy(alpha = 0.6f), elevated = true),
         modifier = modifier.fillMaxWidth().heightIn(min = 48.dp)
             .then(if (framed) Modifier.trainPilotGlassMaterial(p, shape) else Modifier)
             .then(if (framed) Modifier.trainPilotBorder(1.dp, p.cardBorder, shape) else Modifier)
@@ -156,7 +158,7 @@ fun WeeklyGoalsCompact(
                     }
                 }
             }
-            val goalControlShape = if (p.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp)
+            val goalControlShape = TrainPilotIconButtonShape
             if (onGoals != null && expanded != false) Surface(shape = goalControlShape, color = p.glassStateTile(p.primary, p.primary.copy(alpha = 0.12f)),
                 modifier = Modifier.size(if (expanded == null) 44.dp else 48.dp)
                     .then(if (p.isLiquidGlass) Modifier.trainPilotGlassRim(p, goalControlShape, com.example.ui.theme.GlassMaterialRole.Button) else Modifier)

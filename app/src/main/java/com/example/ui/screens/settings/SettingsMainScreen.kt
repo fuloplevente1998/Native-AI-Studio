@@ -287,7 +287,7 @@ fun SettingsMainScreen(
                         com.example.ui.components.CustomThemeSection(uiState.language)
                     }
                     if (expandedMainThemesSection) {
-                        Column(Modifier.padding(horizontal = 6.dp, vertical = 4.dp).testTag("settings_nav_position"),
+                        Column(Modifier.padding(horizontal = 6.dp, vertical = 8.dp).testTag("settings_nav_position"),
                             verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(tr(uiState.language, "Fő navigáció helye", "Main navigation position", "Position der Hauptnavigation", "Poziția navigației principale"),
                                 style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = palette.textPrimary)
