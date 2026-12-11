@@ -684,62 +684,50 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     ) {
                                         val lowMuscle = uiState.realMuscleLoads.minByOrNull { it.percentage }
                                         val latestPr = prRecords.firstOrNull()
+                                        val lang = uiState.language
                                         Column(
                                             modifier = Modifier
                                                 .fillMaxWidth()
+                                                .heightIn(min = 380.dp)
                                                 .verticalScroll(rememberScrollState())
                                                 .padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, bottom = 16.dp),
-                                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                                            verticalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
-                                            HorizontalDivider(color = palette.cardBorder)
-                                            Text(
-                                                text = if (lowMuscle != null && periodWorkouts.isNotEmpty()) {
-                                                    val lowName = lowMuscle.localizedName(uiState.language)
-                                                    val lowSets = lowMuscle.localizedSetsText(uiState.language)
-                                                    trL(
-                                                        uiState.language,
-                                                        "• Egyensúly javaslat: A(z) $lowName ($lowSets) terhelését érdemes +2 munkasorozattal növelni a következő héten.",
-                                                        "• Balance tip: Consider adding +2 working sets for $lowName ($lowSets) next week.",
-                                                        "• Balance-Tipp: Erhöhe die Belastung für $lowName ($lowSets) nächste Woche um +2 Arbeitssätze.",
-                                                        "• Recomandare echilibru: Crește încărcarea pentru $lowName ($lowSets) cu +2 serii săptămâna viitoare."
-                                                    )
-                                                } else {
-                                                    trL(
-                                                        uiState.language,
-                                                        "• Egyensúly javaslat: Még nincs rögzített izomcsoport-terhelés az elmúlt időszakban.",
-                                                        "• Balance tip: No muscle group load logged in the recent period yet.",
-                                                        "• Balance-Tipp: Noch keine Muskelgruppenbelastung im letzten Zeitraum erfasst.",
-                                                        "• Recomandare echilibru: Nu există încă încărcare pe grupe musculare în perioada recentă."
-                                                    )
-                                                },
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = palette.textPrimary
-                                            )
-                                            Text(
-                                                text = if (latestPr != null) {
-                                                    val prExName = latestPr.localizedExerciseName(uiState.language, uiState.exercises)
-                                                    val prNewLbl = latestPr.localizedNewLabel(uiState.language)
-                                                    val prTypeLbl = latestPr.localizedTypeLabel(uiState.language)
-                                                    trL(
-                                                        uiState.language,
-                                                        "• Legutóbbi csúcsteljesítmény: $prExName ($prNewLbl • $prTypeLbl).",
-                                                        "• Latest personal best: $prExName ($prNewLbl • $prTypeLbl).",
-                                                        "• Letzte Bestleistung: $prExName ($prNewLbl • $prTypeLbl).",
-                                                        "• Ultima performanță de vârf: $prExName ($prNewLbl • $prTypeLbl)."
-                                                    )
-                                                } else {
-                                                    trL(
-                                                        uiState.language,
-                                                        "• Progresszió: A rögzített sorozatok után itt jelenik meg a következő súlyemelési javaslat.",
-                                                        "• Progression: Your next weight progression suggestion will appear here after logged sets.",
-                                                        "• Progression: Nach erfassten Sätzen erscheint hier die nächste Gewichtserhöhungsempfehlung.",
-                                                        "• Progresie: După seriile înregistrate, aici va apărea următoarea recomandare de creștere a greutății."
-                                                    )
-                                                },
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = palette.primary,
-                                                fontWeight = FontWeight.SemiBold
-                                            )
+                                            Text(strings.progressAdviceTitle, style = MaterialTheme.typography.titleMedium,
+                                                fontWeight = FontWeight.Bold, color = palette.textPrimary)
+                                            val balanceBody = if (lowMuscle != null && periodWorkouts.isNotEmpty()) {
+                                                val lowName = lowMuscle.localizedName(lang)
+                                                val lowSets = lowMuscle.localizedSetsText(lang)
+                                                trL(lang,
+                                                    "A(z) $lowName ($lowSets) terhelését érdemes +2 munkasorozattal növelni a következő héten.",
+                                                    "Consider adding +2 working sets for $lowName ($lowSets) next week.",
+                                                    "Erhöhe die Belastung für $lowName ($lowSets) nächste Woche um +2 Arbeitssätze.",
+                                                    "Crește încărcarea pentru $lowName ($lowSets) cu +2 serii săptămâna viitoare.")
+                                            } else trL(lang,
+                                                "Még nincs rögzített izomcsoport-terhelés az elmúlt időszakban.",
+                                                "No muscle group load logged in the recent period yet.",
+                                                "Noch keine Muskelgruppenbelastung im letzten Zeitraum erfasst.",
+                                                "Nu există încă încărcare pe grupe musculare în perioada recentă.")
+                                            AdviceSheetRow(Icons.Default.AutoAwesome,
+                                                trL(lang, "Egyensúly", "Balance", "Balance", "Echilibru"), balanceBody, palette.primary)
+                                            AdviceSheetRow(Icons.AutoMirrored.Filled.TrendingUp,
+                                                trL(lang, "Progresszió", "Progression", "Progression", "Progresie"),
+                                                trL(lang,
+                                                    "A rögzített sorozatok után itt jelenik meg a következő súlyemelési javaslat.",
+                                                    "Your next weight progression suggestion will appear here after logged sets.",
+                                                    "Nach erfassten Sätzen erscheint hier die nächste Gewichtserhöhungsempfehlung.",
+                                                    "După seriile înregistrate, aici va apărea următoarea recomandare de creștere a greutății."),
+                                                palette.primary)
+                                            AdviceSheetRow(Icons.Default.EmojiEvents,
+                                                trL(lang, "Legutóbbi csúcs", "Latest personal best", "Letzte Bestleistung", "Ultimul record"),
+                                                if (latestPr != null) {
+                                                    val prExName = latestPr.localizedExerciseName(lang, uiState.exercises)
+                                                    val prNewLbl = latestPr.localizedNewLabel(lang)
+                                                    val prTypeLbl = latestPr.localizedTypeLabel(lang)
+                                                    "$prExName ($prNewLbl • $prTypeLbl)"
+                                                } else trL(lang, "Még nincs rögzített csúcsteljesítmény.", "No personal best logged yet.",
+                                                    "Noch keine Bestleistung erfasst.", "Nu există încă un record înregistrat."),
+                                                palette.primary)
                                         }
                                     }
                                 }
@@ -748,6 +736,21 @@ internal fun MainProgressVolumeAndMuscleSection(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun AdviceSheetRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, body: String, accent: androidx.compose.ui.graphics.Color) {
+    val palette = LocalTrainPilotPalette.current
+    Row(Modifier.fillMaxWidth().background(palette.textPrimary.copy(alpha = 0.08f), SoftShape(18.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+        Box(Modifier.size(32.dp).clip(CircleShape).background(accent.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = palette.textPrimary)
+            Text(body, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
         }
     }
 }
