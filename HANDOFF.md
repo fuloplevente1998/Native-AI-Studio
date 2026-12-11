@@ -35,6 +35,6 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Felszerelés chip egy sor, Alternatívák a részleteken, sorozatsor oszlopfejléc, képernyőkatalógus, fejléc ✎ testreszabás, fő nav felül/alul (Beállítások). [FIXES](docs/FIXES_172_gyujto.md), [Play szöveg](docs/play-release-notes/1.7.2.md).
 - Készüléken nem ellenőrzött: a liquid alsó fülsáv és a ✎ kinézete. Napló/Coach dock nincs jóváhagyva.
 
-## 1.7.3 gyűjtő (`claude/fixes-1-7-3`, draft PR, CI vár)
+## 1.7.3 gyűjtő (`claude/fixes-1-7-3`, draft PR, CI zöld `b0e0ac04`)
 
-- Csempe-hézag javítás, „Téma és testreszabás” kártya, kapszula fejlécgombok. [FIXES](docs/FIXES_173_gyujto.md). Nyitott: egységes gombcsalád (m17), téves 1.7.1 release (`v1.7.1-2846-1d6af58e97a0`) kézi törlése.
+- Csempe-hézag javítás, „Téma és testreszabás” kártya, kapszula fejlécgombok. [FIXES](docs/FIXES_173_gyujto.md). Egységes kapszula gombcsalád kész. Nyitott: készülékteszt; merge/1.7.3 verzió csak engedéllyel. A téves 1.7.1 release törölve (felhasználó).
