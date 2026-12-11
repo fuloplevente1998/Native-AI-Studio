@@ -135,8 +135,8 @@ fun WeeklyGoalsCompact(
                 if (expanded == null) Modifier.trainPilotClickable(shape, onClick = onOpen)
                 else Modifier.healthDetailsToggle(expanded, lang, shape, onOpen)
             )) {
-        Row(Modifier.padding(start = 12.dp, end = 6.dp, top = if (expanded == null) 6.dp else 3.dp,
-            bottom = if (expanded == null) 6.dp else 3.dp), verticalAlignment = Alignment.CenterVertically,
+        Row(Modifier.padding(start = 12.dp, end = 6.dp, top = if (expanded != true) 6.dp else 3.dp,
+            bottom = if (expanded != true) 6.dp else 3.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -147,7 +147,7 @@ fun WeeklyGoalsCompact(
                     if (expanded != null) Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null,
                         tint = p.primary, modifier = Modifier.size(18.dp))
                 }
-                if (expanded == null) {
+                if (expanded != true) {
                     val s = weeklyGoalSummary(state)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         val period = if (s.monthly) wgTr(lang, "Edzés (hó)", "Workouts (mo)", "Trainings (Mon.)", "Antr. (lună)")
@@ -159,8 +159,8 @@ fun WeeklyGoalsCompact(
                 }
             }
             val goalControlShape = TrainPilotIconButtonShape
-            if (onGoals != null && expanded != false) Surface(shape = goalControlShape, color = p.glassStateTile(p.primary, p.primary.copy(alpha = 0.12f)),
-                modifier = Modifier.size(if (expanded == null) 44.dp else 48.dp)
+            if (onGoals != null) Surface(shape = goalControlShape, color = p.glassStateTile(p.primary, p.primary.copy(alpha = 0.12f)),
+                modifier = Modifier.size(if (expanded != true) 44.dp else 48.dp)
                     .then(if (p.isLiquidGlass) Modifier.trainPilotGlassRim(p, goalControlShape, com.example.ui.theme.GlassMaterialRole.Button) else Modifier)
                     .trainPilotBorder(1.dp, p.primary.copy(alpha = 0.5f), goalControlShape)
                     .trainPilotClickable(goalControlShape) { onGoals() }.testTag("weekly_goals_settings")) {
