@@ -115,7 +115,7 @@ internal fun StudioStrengthSetCard(
         modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(p, shape).testTag("active_strength_set_${item.setNumber}")
     ) {
         Column {
-        BoxWithConstraints(Modifier.padding(if (columnarLabels) 4.dp else 6.dp)) {
+        BoxWithConstraints(Modifier.padding(if (columnarLabels) 10.dp else 8.dp)) {
             val availableWidth = maxWidth
             val singleRow = setRowsSingleLine(maxWidth + 12.dp, LocalDensity.current.fontScale)
             val hideLabels = columnarLabels && singleRow
@@ -235,7 +235,7 @@ private fun WorkoutSetValuePicker(
                     .trainPilotClickable(SoftShape(10.dp), enabled = enabled) { custom = false; expanded = true }
                     .then(if (showLabel) Modifier else Modifier.semantics { contentDescription = label })
                     .testTag(tag)) {
-                Row(Modifier.padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
                         if (showLabel) Text(label, color = p.textSecondary, style = MaterialTheme.typography.labelSmall,
                             maxLines = 1)
