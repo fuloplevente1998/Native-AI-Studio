@@ -37,4 +37,4 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 ## 1.7.3 kiadva (`v1.7.3-2848-3bf9e316342a`, telefon `284800`, Wear `284802`); 1.7.4 gyűjtő (`claude/fixes-1-7-4`)
 
 - 1.7.3: kapszula gombcsalád, „Téma és testreszabás”, csempe-hézag. Készüléken nem ellenőrzött. [FIXES](docs/FIXES_173_gyujto.md).
-- 1.7.4 kiadva (`v1.7.4-2849-8a1694414bd2`). 1.7.5 gyűjtő (draft #542): a lágy sarok levágta a Coach sorok betűit, javítás úton. [FIXES](docs/FIXES_175_gyujto.md).
+- 1.7.4 kiadva (`v1.7.4-2849-8a1694414bd2`). Verzióemelés nélküli új build a #542-ből (Coach sorok betűi, Fejlődési javaslat lap, Coach csempék, menü 26 dp, 1.7.5 gyűjtő). [FIXES](docs/FIXES_175_gyujto.md). Készüléken nem ellenőrzött: Liquid kinézet, lebegő javaslat-lap nincs.
