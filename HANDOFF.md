@@ -3,7 +3,7 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
-## Állapot: 1.7.3 beta (telefon `284800`, Wear `284802`); 1.7.2 (`284700`) korábbi
+## Állapot: 1.7.4 beta (telefon `284900`, Wear `284902`); 1.7.3 (`284800`) korábbi
 
 - Mind a 140 AI-videó kész (88 új/javított az 1.6.8 óta). [Play szöveg](docs/play-release-notes/1.7.md), [hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md).
 - Play Console jelenlegi verzió: 1.6.7 (`284200`, a felhasználó megerősítette). Az 1.7 Play-jegyzet az 1.6.7 óta minden újítást tartalmaz (74 videó, alternatívák, Felszerelésem, Folytatás a kártyán).
@@ -37,4 +37,4 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 ## 1.7.3 kiadva (`v1.7.3-2848-3bf9e316342a`, telefon `284800`, Wear `284802`); 1.7.4 gyűjtő (`claude/fixes-1-7-4`)
 
 - 1.7.3: kapszula gombcsalád, „Téma és testreszabás”, csempe-hézag. Készüléken nem ellenőrzött. [FIXES](docs/FIXES_173_gyujto.md).
-- 1.7.4 (draft PR #541, CI vár): 26 dp lágy sarok, óra jobbra, egységes 12 dp oldalperem. [FIXES](docs/FIXES_174_lagy_sarok.md). Verzióemelés/merge csak engedéllyel.
+- 1.7.4 (#541, CI zöld `785560d5`, verzióemelés kész): 26 dp lágy sarok, óra jobbra, egységes 12 dp oldalperem. [FIXES](docs/FIXES_174_lagy_sarok.md). Verzióemelés/merge csak engedéllyel.
