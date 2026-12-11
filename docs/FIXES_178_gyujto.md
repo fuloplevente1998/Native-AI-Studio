@@ -5,3 +5,4 @@ Visszajelzés az 1.7.5 APK-ról (Egészség, Heti célok):
 - **A. Heti célok szekciók:** a cím feljebb, a cél-vonal nem lóg a keret aljára (alsó térköz 14 dp, a sáv 6 dp-vel beljebb).
 - **B. Célok beállítása:** a heti edzésszám és napi lépéscél mezője kompakt (44 dp magas, 52/72 dp széles) a 56 dp-s Material mező helyett (`GoalNumberField`, tagek változatlanok).
 - Teszt: helyben nincs fordítás; CI-ban kell. Készüléken nem ellenőrzött.
+- **C. Gyakorlat részletek (mockup m28):** a név a fejlécben (nincs külön „Részletek” sor), kép 84/96 dp, Fő és Másodlagos izom egy sorban, „Alternatívák” rövid cím. Teszt: DeviceFollowup fejléc a gyakorlat nevére igazítva.
