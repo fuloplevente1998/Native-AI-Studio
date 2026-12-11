@@ -57,7 +57,9 @@ class RoundedPressFeedbackRegressionTest {
         val canvas = compose.onNodeWithTag("canvas")
         val canvasBounds = canvas.fetchSemanticsNode().boundsInRoot
         val painted = compose.onNodeWithTag("close_visual", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
-        assertTrue(painted.width < target.fetchSemanticsNode().boundsInRoot.width)
+        // Flat capsule: 58x40 visual inside a 58x48 hit target (the margin is vertical only).
+        val hit = target.fetchSemanticsNode().boundsInRoot
+        assertTrue(painted.width <= hit.width && painted.height < hit.height)
         // Draw the actual Compose host synchronously: PixelCopy's forceRedraw callback does
         // not run reliably on a paused Robolectric window. Pixel boundary checks are unchanged.
         fun capturePixels() = compose.runOnIdle {

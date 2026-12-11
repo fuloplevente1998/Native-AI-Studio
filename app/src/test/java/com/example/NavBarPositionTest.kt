@@ -103,4 +103,19 @@ class NavBarPositionTest {
         compose.runOnIdle { request.request("workout") }
         compose.onNodeWithTag("page_layout_editor_workout").assertExists()
     }
+
+    @Test fun flatHeaderCapsulesAreShorterThanTheirTouchTargets() {
+        assertEquals(46.dp, com.example.ui.components.HeaderCapsuleHeight)
+        val strings = TrainPilotStrings.forLanguage(AppLanguage.HU)
+        compose.setContent { TrainPilotTheme {
+            TrainPilotGlobalTopHeaderAndNav(MainTab.CALENDAR, SubScreen.NONE, AppLanguage.HU, 1, strings,
+                {}, { _, _ -> }, {}, {}, {}, onCustomize = {})
+        } }
+        listOf("top_bar_customize_button", "top_bar_calendar_button", "top_bar_settings_button").forEach {
+            compose.onNodeWithTag(it).assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
+        }
+        listOf("top_bar_coach_button", "top_bar_journal_button", "top_nav_home", "top_nav_workout", "top_nav_health").forEach {
+            compose.onNodeWithTag(it).assertHeightIsAtLeast(48.dp)
+        }
+    }
 }

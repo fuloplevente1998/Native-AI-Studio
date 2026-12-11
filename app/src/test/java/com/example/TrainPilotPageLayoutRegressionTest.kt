@@ -3,10 +3,14 @@ package com.example
 import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.PageLayoutBlock
 import com.example.ui.components.PageLayoutFrame
@@ -224,5 +228,41 @@ class TrainPilotPageLayoutRegressionTest {
             assertEquals(listOf("program", "profile"), prefs.getString("home", "")!!.split(',').take(2))
             assertEquals("sources,today", prefs.getString("health", ""))
         }
+    }
+
+    @Test fun headerCustomizeLetsHomeTilesFlowFromTheTopInsteadOfPinningTheLastTileToTheBottom() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        context.getSharedPreferences("trainpilot-page-layout", Context.MODE_PRIVATE).edit().remove("home").apply()
+        var withHeaderButton by androidx.compose.runtime.mutableStateOf(true)
+        compose.setContent {
+            TrainPilotTheme {
+                androidx.compose.runtime.CompositionLocalProvider(
+                    com.example.ui.components.LocalPageLayoutRequest provides
+                        (if (withHeaderButton) com.example.ui.components.PageLayoutRequest() else null)
+                ) {
+                    // requiredHeight + unclipped bounds: the window is only 900 dp; a plain height is clamped to it and
+                    // clipped bounds can never exceed it, so the test would pass or fail vacuously.
+                    Box(Modifier.requiredHeight(2400.dp).testTag("home_host")) {
+                        HomeScreen(TrainPilotUiState(), TrainPilotStrings.forLanguage(AppLanguage.HU),
+                            onStartOrContinueWorkout = {}, onOpenProgramDayDetails = {},
+                            onOpenQuickWorkout = {}, onOpenWatchAndSync = {},
+                            onOpenCoachReadiness = {}, onOpenGoalsDialog = {}, onOpenPersonalPlanner = {})
+                    }
+                }
+            }
+        }
+        // The 2400 dp host is wider than the 900 dp window and is centred, so measure inside the host.
+        val hostTop = { compose.onNodeWithTag("home_host").getUnclippedBoundsInRoot().top }
+        val lastBottom = { compose.onNodeWithTag("page_home_block_weekly").getUnclippedBoundsInRoot().bottom - hostTop() }
+        assertTrue("with the header ✎ the last tile must follow the others, not sit at the screen bottom",
+            lastBottom() < 1800.dp)
+        compose.runOnIdle { withHeaderButton = false }
+        compose.waitForIdle()
+        val footerBottom = compose.onNodeWithTag("page_customize_home").getUnclippedBoundsInRoot().bottom - hostTop()
+        val weeklyBottom = lastBottom()
+        assertTrue("without the header button the in-page footer is pinned to the bottom (footer=$footerBottom, last tile=$weeklyBottom)",
+            footerBottom > 2300.dp)
+        assertTrue("the last tile keeps following the other tiles above the footer (footer=$footerBottom, last tile=$weeklyBottom)",
+            weeklyBottom < 1800.dp)
     }
 }

@@ -13,6 +13,7 @@ import com.example.ui.theme.glassHeaderMaterial
 import com.example.ui.components.PageLayoutBlock
 import com.example.ui.components.PageLayoutFrame
 import com.example.ui.components.PageLayoutFooter
+import com.example.ui.components.footerShown
 import com.example.ui.components.pageFooterArrangement
 import com.example.ui.components.rememberPageLayout
 import androidx.compose.runtime.key
@@ -222,7 +223,7 @@ fun ProgressTabScreen(
                     state = overviewListState,
                     modifier = scrollModifier.testTag("progress_overview_list"),
                     contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = topInset, bottom = 10.dp + bottomInset),
-                    verticalArrangement = remember(layout.draft == null) { pageFooterArrangement(2.dp, layout.draft == null) }
+                    verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(2.dp, shown) } }
                 ) {
                     item(key = "progress_overview", contentType = "overview") {
                         MainProgressVolumeAndMuscleSection(

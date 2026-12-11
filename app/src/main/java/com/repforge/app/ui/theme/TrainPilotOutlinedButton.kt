@@ -34,6 +34,7 @@ fun TrainPilotOutlinedButton(
     interactionSource: MutableInteractionSource? = null,
     content: @Composable RowScope.() -> Unit
 ) {
+    @Suppress("NAME_SHADOWING") val shape = com.example.ui.components.unifiedButtonShape(shape)
     // 2808 #13: glass palettes drop neutral hairline outlines; semantic (accent/danger/success/warning) stay.
     val effectiveBorder = trainPilotFrameStroke(border)
     val palette = LocalTrainPilotPalette.current

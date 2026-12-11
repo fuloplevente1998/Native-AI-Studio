@@ -77,7 +77,7 @@ fun TrainPilotFilterChip(
     horizontalPadding: androidx.compose.ui.unit.Dp = 12.dp
 ) {
     val p = LocalTrainPilotPalette.current
-    val shape = if (p.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(14.dp)
+    val shape = HeaderCapsuleShape
     val selection = remember(p) { p.selectionColors() }
     val content = when {
         !enabled -> p.textSecondary.copy(alpha = 0.5f)
@@ -232,7 +232,7 @@ fun TrainPilotTextField(
 fun TrainPilotPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val p = LocalTrainPilotPalette.current
     val glass = enabled && p.isLiquidGlass
-    val shape = if (p.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(14.dp)
+    val shape = HeaderCapsuleShape
     Surface(shape = shape, color = if (glass) Color.Transparent else if (enabled) p.primary else p.primary.copy(alpha = 0.4f),
         border = if (glass) BorderStroke(1.dp, p.selectionColors().border) else null,
         modifier = modifier.heightIn(min = 48.dp)
@@ -251,7 +251,7 @@ fun TrainPilotPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifie
 fun TrainPilotSecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val p = LocalTrainPilotPalette.current
     val glass = enabled && p.isLiquidGlass
-    val shape = if (p.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(14.dp)
+    val shape = HeaderCapsuleShape
     Surface(shape = shape, color = if (glass) Color.Transparent else p.surfaceElevated, border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, p.cardBorder)),
         modifier = modifier.heightIn(min = 48.dp)
             .then(if (glass) Modifier.liquidDropMaterial(p, shape, GlassMaterialRole.Button) else Modifier)

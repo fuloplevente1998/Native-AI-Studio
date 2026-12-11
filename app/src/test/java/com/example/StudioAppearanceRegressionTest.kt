@@ -42,9 +42,10 @@ class StudioAppearanceRegressionTest {
                 }
             }
         }
-        compose.onNodeWithTag("close_fixture").assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp).performClick()
+        // V1 icon capsule (flat themes): 58x40 dp visible, 58x48 dp touch target.
+        compose.onNodeWithTag("close_fixture").assertWidthIsEqualTo(58.dp).assertHeightIsEqualTo(48.dp).performClick()
         compose.onNodeWithTag("close_fixture_visual", useUnmergedTree = true)
-            .assertWidthIsEqualTo(38.dp).assertHeightIsEqualTo(38.dp)
+            .assertWidthIsEqualTo(58.dp).assertHeightIsEqualTo(40.dp)
         assertEquals(1, closed)
         val heading = compose.onNodeWithText("Beállítások").getUnclippedBoundsInRoot()
         assertTrue(heading.bottom - heading.top <= 24.dp)

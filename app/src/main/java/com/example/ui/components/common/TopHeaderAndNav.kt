@@ -231,28 +231,33 @@ fun TrainPilotGlobalTopHeaderAndNav(
                 }
 
                 if (onCustomize != null) {
-                    val editShape = if (palette.isLiquidGlass) liquidTopShortcutShape else RoundedCornerShape(10.dp)
                     val editLabel = when (currentLanguage) {
                         AppLanguage.HU -> "Oldal testreszabása"; AppLanguage.EN -> "Customize page"
                         AppLanguage.DE -> "Seite anpassen"; AppLanguage.RO -> "Personalizează pagina"
                     }
-                    Surface(
-                        shape = editShape,
-                        color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .alpha(if (customizeEnabled) 1f else 0.4f)
-                            .then(if (palette.isLiquidGlass) Modifier.glassHeaderControl(palette, editShape, GlassMaterialRole.Button) else Modifier)
-                            .trainPilotClickable(editShape) { onCustomize() }
-                            .semantics { contentDescription = editLabel }
-                            .testTag("top_bar_customize_button")
-                            .trainPilotBorder(1.dp, palette.cardBorder, editShape)
-                            .clip(editShape)
-                    ) {
-                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Default.Edit, contentDescription = null, tint = palette.textPrimary,
-                                modifier = Modifier.size(20.dp))
+                    if (palette.isLiquidGlass) {
+                        val editShape = liquidTopShortcutShape
+                        Surface(
+                            shape = editShape,
+                            color = Color.Transparent,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .alpha(if (customizeEnabled) 1f else 0.4f)
+                                .glassHeaderControl(palette, editShape, GlassMaterialRole.Button)
+                                .trainPilotClickable(editShape) { onCustomize() }
+                                .semantics { contentDescription = editLabel }
+                                .testTag("top_bar_customize_button")
+                                .trainPilotBorder(1.dp, palette.cardBorder, editShape)
+                                .clip(editShape)
+                        ) {
+                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                Icon(Icons.Default.Edit, contentDescription = null, tint = palette.textPrimary,
+                                    modifier = Modifier.size(20.dp))
+                            }
                         }
+                    } else {
+                        FlatHeaderIconButton(Icons.Default.Edit, editLabel, active = false, onClick = { onCustomize() },
+                            testTag = "top_bar_customize_button", dimmed = !customizeEnabled)
                     }
                     Spacer(Modifier.width(4.dp))
                 }
@@ -309,57 +314,10 @@ fun TrainPilotGlobalTopHeaderAndNav(
                         compact = true
                     )
 
-                    val iconShortcutShape = if (palette.isLiquidGlass) liquidTopShortcutShape else RoundedCornerShape(10.dp)
-                    Surface(
-                        shape = iconShortcutShape,
-                        color = if (palette.isLiquidGlass) Color.Transparent else if (isCalendarActive) selection.surface else palette.surfaceElevated,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .then(if (palette.isLiquidGlass) Modifier.glassHeaderControl(palette, iconShortcutShape,
-                                if (isCalendarActive) GlassMaterialRole.Selection else GlassMaterialRole.Button) else Modifier)
-                            .trainPilotClickable(iconShortcutShape) { onSelectTab(MainTab.CALENDAR) }
-                            .testTag("top_bar_calendar_button")
-                            .trainPilotBorder(1.dp, if (isCalendarActive) selection.border else palette.cardBorder, iconShortcutShape)
-                            .clip(iconShortcutShape)
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CalendarMonth,
-                                contentDescription = strings.navCalendar,
-                                tint = if (isCalendarActive) selection.foreground else palette.textPrimary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
-
-                    // 3. Beállítások (Settings) Icon Button
-                    Surface(
-                        shape = iconShortcutShape,
-                        color = if (palette.isLiquidGlass) Color.Transparent else if (isSettingsActive) selection.surface else palette.surfaceElevated,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .then(if (palette.isLiquidGlass) Modifier.glassHeaderControl(palette, iconShortcutShape,
-                                if (isSettingsActive) GlassMaterialRole.Selection else GlassMaterialRole.Button) else Modifier)
-                            .trainPilotClickable(iconShortcutShape) { onOpenSettings() }
-                            .testTag("top_bar_settings_button")
-                            .trainPilotBorder(1.dp, if (isSettingsActive) selection.border else palette.cardBorder, iconShortcutShape)
-                            .clip(iconShortcutShape)
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Settings,
-                                contentDescription = strings.settingsTitle,
-                                tint = if (isSettingsActive) selection.foreground else palette.textPrimary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
+                    FlatHeaderIconButton(Icons.Default.CalendarMonth, strings.navCalendar, isCalendarActive,
+                        { onSelectTab(MainTab.CALENDAR) }, "top_bar_calendar_button")
+                    FlatHeaderIconButton(Icons.Default.Settings, strings.settingsTitle, isSettingsActive,
+                        onOpenSettings, "top_bar_settings_button")
                 }
             }
 
@@ -524,10 +482,11 @@ internal fun TopNavPillItem(
     // Material family is independent from the expensive optics gate (active measurement).
     val glass = palette.isLiquidGlass
     val hosted = glass && pillTrack != null
-    val legacyShape = RoundedCornerShape(12.dp)
+    val legacyShape = HeaderCapsuleShape
     val itemShape = if (glass) liquidTopShortcutShape else legacyShape
     val glowModifier = if (selected && !glass) Modifier.trainPilotSoftGlow(palette.primary, legacyShape) else Modifier
-    val fill = if (glass) Color.Transparent else if (selected) selection.surface else palette.surface
+    val fill = if (glass || selected) Color.Transparent else palette.surface
+    val activeBackground = if (!glass && selected) Modifier.background(activeCapsuleBrush(selection)) else Modifier
     val source = remember { MutableInteractionSource() }
     val ownGlass = !hosted && (selected || (compact && !sharedGlassRow))
     val observeDrag = if (hosted && selected && rememberGlassMotionEnabled()) pillTrack?.drag?.observe() ?: Modifier else Modifier
@@ -543,16 +502,22 @@ internal fun TopNavPillItem(
         color = fill,
         modifier = modifier
             .glassPillSlot(if (hosted) pillTrack else null, pillIndex)
-            .then(glowModifier)
             .heightIn(min = 48.dp)
+            // Flat themes: the touch target (selectable + tag) keeps the full 48 dp, the capsule is 1 dp
+            // shorter on each side (46 dp visible, 5% lower); Liquid keeps its own geometry.
+            .then(if (glass) Modifier else Modifier.clip(itemShape).then(selectedModifier)
+                .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
+                .padding(vertical = (48.dp - HeaderCapsuleHeight) / 2))
+            .then(glowModifier)
             .then(if (glass) Modifier else Modifier.trainPilotBorder(
                 width = if (selected) 2.dp else 1.dp,
-                color = if (selected) selection.border else palette.cardBorder.copy(alpha = if (glass) .45f else palette.cardBorder.alpha),
+                color = if (selected) selection.border else palette.cardBorder,
                 shape = itemShape
             ))
             .clip(itemShape)
-            .then(selectedModifier)
-            .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
+            .then(activeBackground)
+            .then(if (glass) selectedModifier else Modifier)
+            .then(if (glass && testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
     ) {
         Column(
             modifier = Modifier.padding(
@@ -598,9 +563,9 @@ fun TrainPilotRedCloseButton(
     val interaction = remember { MutableInteractionSource() }
     val pressed = if (palette.isLiquidGlass) false else interaction.collectIsPressedAsState().value
     val colors = com.repforge.app.ui.theme.TrainPilotActionAppearance
-    val shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(11.dp)
-    val width = if (palette.isLiquidGlass) size + 10.dp else size
-    val height = if (palette.isLiquidGlass) (size - 10.dp).coerceAtLeast(minOf(size, 24.dp)) else size
+    val shape = HeaderCapsuleShape
+    val width = if (palette.isLiquidGlass) size + 10.dp else iconCapsuleWidth(false)
+    val height = if (palette.isLiquidGlass) (size - 10.dp).coerceAtLeast(minOf(size, 24.dp)) else iconCapsuleHeight(false)
     val fill = lerp(colors.negativeBackground, colors.negativeForeground, if (pressed) .10f else 0f)
     val disabledAlpha = if (enabled) 1f else .5f
     // The visual capsule sits inside the same accessible hit target.

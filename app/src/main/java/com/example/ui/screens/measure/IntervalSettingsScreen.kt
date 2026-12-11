@@ -206,26 +206,10 @@ internal fun IntervalStepperCard(
                 Text(valueText, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = palette.textPrimary)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TrainPilotIconButton(
-                    onClick = onMinus,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("${testTagPrefix}_minus")
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(palette.glassTile(palette.surfaceElevated))
-                ) {
-                    Icon(imageVector = Icons.Default.Remove, contentDescription = strings.decreaseValueDesc, tint = palette.textPrimary)
-                }
-                TrainPilotIconButton(
-                    onClick = onPlus,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("${testTagPrefix}_plus")
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(palette.primary)
-                ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = strings.increaseValueDesc, tint = palette.onPrimary)
-                }
+                com.example.ui.components.CapsuleStepperButton(onMinus, Icons.Default.Remove, strings.decreaseValueDesc,
+                    "${testTagPrefix}_minus", filled = false)
+                com.example.ui.components.CapsuleStepperButton(onPlus, Icons.Default.Add, strings.increaseValueDesc,
+                    "${testTagPrefix}_plus", filled = true)
             }
         }
     }
