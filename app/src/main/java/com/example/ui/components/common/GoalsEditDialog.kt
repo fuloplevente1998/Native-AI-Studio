@@ -353,4 +353,3 @@ private fun GoalNumberField(value: String, width: androidx.compose.ui.unit.Dp, t
         decorationBox = { inner -> Box(Modifier.padding(horizontal = 6.dp), contentAlignment = Alignment.Center) { inner() } }
     )
 }
-
