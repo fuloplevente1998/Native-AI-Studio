@@ -199,9 +199,9 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 val measurer = androidx.compose.ui.text.rememberTextMeasurer()
                 val density = LocalDensity.current
                 val timeSize = measurer.measure(elapsedText, style = timeStyle, maxLines = 1).size
-                // 1.7.4: the handover tile keeps the compact geometry; the larger elapsed time sits at the right end of the band.
-                val frameWidth = 72.dp
-                val frameHeight = 40.dp
+                // 1.7.8 (mockup m29): the [phone | watch] capsule is longer with a clear gap between the two buttons; the elapsed time sits at the right end.
+                val frameWidth = 136.dp
+                val frameHeight = 52.dp
                 val timeWidth = maxOf(116.dp, with(density) { timeSize.width.toDp() } + 28.dp)
                 val timeHeight = maxOf(48.dp, with(density) { timeSize.height.toDp() } + 10.dp)
                 val elapsedFrame: @Composable () -> Unit = {
@@ -228,8 +228,8 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                                     modifier = Modifier.size(frameWidth, frameHeight)
                                         .trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance)
                                         .testTag("workout_handover_frame")) {
-                                    Row(Modifier.padding(3.dp), verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         val dim = palette.textSecondary.copy(alpha = if (enabled) 0.65f else 0.4f)
                                         listOf(true to Icons.Default.PhoneAndroid, false to Icons.Default.Watch).forEach { (isPhone, icon) ->
                                             val active = state.phoneControlsWorkout == isPhone
