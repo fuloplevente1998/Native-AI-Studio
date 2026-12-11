@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -96,7 +97,7 @@ internal fun StudioStrengthSetCard(
         ((0..80).map { it / 2f } + listOf(50f, 60f, 70f, 80f, 100f, 120f, 150f, 200f, item.weightKg))
             .distinct().sorted().map { it.toString() }
     }
-    val shape = RoundedCornerShape(14.dp)
+    val shape = SoftShape(14.dp)
     Surface(
         // 2775: a completed set reads green at a glance.
         // 2810/3: Liquid Glass rows are glass over the workout backdrop (the green state is the frame).
@@ -134,7 +135,7 @@ internal fun StudioStrengthSetCard(
 
             val actions: @Composable () -> Unit = {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                val toggleShape = RoundedCornerShape(12.dp)
+                val toggleShape = SoftShape(12.dp)
                 Surface(
                     shape = toggleShape,
                     color = if (p.isLiquidGlass) Color.Transparent else if (item.completed) p.success else p.glassTile(p.surface),
@@ -157,8 +158,8 @@ internal fun StudioStrengthSetCard(
                 var menuOpen by remember { mutableStateOf(false) }
                 LaunchedEffect(enabled) { if (!enabled) menuOpen = false }
                 Box {
-                    Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))
-                        .trainPilotClickable(RoundedCornerShape(12.dp), enabled = enabled) { menuOpen = true }
+                    Box(Modifier.size(48.dp).clip(SoftShape(12.dp))
+                        .trainPilotClickable(SoftShape(12.dp), enabled = enabled) { menuOpen = true }
                         .semantics { contentDescription = tr("Sorozat műveletek", "Set actions", "Satzaktionen", "Acțiuni serie") }
                         .testTag("set_menu_${item.setNumber}"), contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.MoreVert, null, tint = p.textSecondary.copy(alpha = if (enabled) 1f else 0.5f),
@@ -225,11 +226,11 @@ private fun WorkoutSetValuePicker(
     val valid = customValid?.invoke(canonical) == true
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(Modifier.fillMaxWidth()) {
-            Surface(color = if (p.isLiquidGlass) Color.Transparent else p.glassTile(p.surface), shape = RoundedCornerShape(10.dp),
+            Surface(color = if (p.isLiquidGlass) Color.Transparent else p.glassTile(p.surface), shape = SoftShape(10.dp),
                 border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(0.5.dp, outline)),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    .liquidDropMaterial(p, RoundedCornerShape(10.dp), GlassMaterialRole.Input, live = false)
-                    .trainPilotClickable(RoundedCornerShape(10.dp), enabled = enabled) { custom = false; expanded = true }
+                    .liquidDropMaterial(p, SoftShape(10.dp), GlassMaterialRole.Input, live = false)
+                    .trainPilotClickable(SoftShape(10.dp), enabled = enabled) { custom = false; expanded = true }
                     .then(if (showLabel) Modifier else Modifier.semantics { contentDescription = label })
                     .testTag(tag)) {
                 Row(Modifier.padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

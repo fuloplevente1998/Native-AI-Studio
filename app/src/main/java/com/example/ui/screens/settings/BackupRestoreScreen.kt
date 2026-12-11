@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Backup
@@ -226,7 +227,7 @@ fun BackupRestoreScreen(
                         val sel = uiState.selectedBackupFormat == fmt
                         val interaction = remember(fmt) { MutableInteractionSource() }
                         val pressed = if (palette.isLiquidGlass) false else interaction.collectIsPressedAsState().value
-                        val shape = RoundedCornerShape(10.dp)
+                        val shape = SoftShape(10.dp)
                         val background = if (sel) palette.glassStateTile(palette.primary, palette.primary, strong = true)
                             else palette.glassTile(palette.surfaceCard)
                         Box(
@@ -263,11 +264,11 @@ fun BackupRestoreScreen(
             }
             item(key = "contents") {
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = SoftShape(18.dp),
                     color = palette.glassTile(palette.surfaceCard),
-                    modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(18.dp))
+                    modifier = Modifier.trainPilotGlassRim(palette, SoftShape(18.dp))
                         .fillMaxWidth()
-                        .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                        .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
                 ) {
                     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(tr(uiState.language, "Mentés tartalma", "Backup contents", "Sicherungsinhalt", "Conținut backup"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
@@ -303,7 +304,7 @@ fun BackupRestoreScreen(
                         }
                     },
                     enabled = if (drive) driveBlock == null else localStatus?.busy != true && !cloudBusy,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 50.dp)
@@ -335,7 +336,7 @@ fun BackupRestoreScreen(
                         pickerMessage = null
                         importLauncher.launch(arrayOf("application/json", "application/zip", "application/octet-stream", "*/*"))
                     },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     enabled = localStatus?.busy != true && !cloudBusy && !replacementBusy &&
                         !maintenanceBusy && !uiState.isWorkoutSessionActive,
                     modifier = Modifier
@@ -374,7 +375,7 @@ fun BackupRestoreScreen(
                 else -> OperationFeedbackKind.INFORMATION
             }
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = SoftShape(12.dp),
                 color = palette.glassTile(palette.surfaceElevated, elevated = true),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 6.dp)
                     .testTag("backup_operation_status").semantics { liveRegion = LiveRegionMode.Polite }

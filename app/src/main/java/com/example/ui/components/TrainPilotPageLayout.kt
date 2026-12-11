@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.DragIndicator
@@ -306,7 +307,7 @@ internal fun PageLayoutGrid(
                             if (editor == null || layout == null) tileContent(id, cell)
                             else {
                                 val index = ids.indexOf(id)
-                                val shape = RoundedCornerShape(12.dp)
+                                val shape = SoftShape(12.dp)
                                 val color = if (destination == id && dragged != id) palette.primary
                                     else if (dragged == id) palette.primary.copy(alpha = .5f) else null
                                 Box(

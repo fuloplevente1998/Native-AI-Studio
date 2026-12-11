@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -65,8 +66,8 @@ internal fun CustomThemePreviewDialog(resolved: ResolvedCustomTheme, language: A
                             }
                             PreviewCard(p, word("Heti célok", "Weekly goals", "Wochenziele", "Obiective săptămânale")) {
                                 Text("3 / 5", style = MaterialTheme.typography.headlineMedium, color = p.primary, fontWeight = FontWeight.Bold)
-                                Box(Modifier.fillMaxWidth().height(10.dp).background(p.surfaceElevated, RoundedCornerShape(5.dp))) {
-                                    Box(Modifier.fillMaxWidth(.6f).fillMaxHeight().background(p.primary, RoundedCornerShape(5.dp)))
+                                Box(Modifier.fillMaxWidth().height(10.dp).background(p.surfaceElevated, SoftShape(5.dp))) {
+                                    Box(Modifier.fillMaxWidth(.6f).fillMaxHeight().background(p.primary, SoftShape(5.dp)))
                                 }
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     PreviewLabel("7 240", p.surfaceElevated, p.textPrimary, p.fieldOutline(), Modifier.weight(1f))
@@ -78,7 +79,7 @@ internal fun CustomThemePreviewDialog(resolved: ResolvedCustomTheme, language: A
                                     verticalAlignment = Alignment.Bottom) {
                                     listOf(.35f, .65f, .45f, .85f, .55f, 1f, .75f).forEachIndexed { index, fraction ->
                                         Box(Modifier.weight(1f).fillMaxHeight(fraction)
-                                            .background(if (index == 5) p.primary else p.secondary, RoundedCornerShape(5.dp)))
+                                            .background(if (index == 5) p.primary else p.secondary, SoftShape(5.dp)))
                                     }
                                 }
                                 Text(word("Minta – heti edzésvolumen", "Sample – weekly volume", "Beispiel – Wochenvolumen",
@@ -121,7 +122,7 @@ internal fun CustomThemePreviewDialog(resolved: ResolvedCustomTheme, language: A
 
 @Composable
 private fun PreviewCard(p: TrainPilotPalette, title: String, content: @Composable ColumnScope.() -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     Surface(shape = shape, color = p.surfaceCard, modifier = Modifier.fillMaxWidth()
         .border(TrainPilotFrames.page(p.sectionBorder, p.primary), shape)) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -133,7 +134,7 @@ private fun PreviewCard(p: TrainPilotPalette, title: String, content: @Composabl
 
 @Composable
 private fun PreviewLabel(text: String, background: Color, foreground: Color, border: Color, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = SoftShape(10.dp)
     Box(modifier.background(background, shape).border(1.dp, border, shape).padding(12.dp),
         contentAlignment = Alignment.Center) {
         Text(text, color = foreground, style = MaterialTheme.typography.labelLarge,

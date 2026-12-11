@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -73,7 +74,7 @@ fun QuickWorkoutHubSheet(
                 qw(language, "Időzített", "Timed", "Zeit", "Cronometrat"),
                 qw(language, "Kültéri", "Outdoor", "Outdoor", "Exterior")
             )
-            val segShape = RoundedCornerShape(14.dp)
+            val segShape = SoftShape(14.dp)
             BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
                 .testTag("quick_workout_header")) {
                 val inline = maxWidth >= 344.dp && LocalDensity.current.fontScale <= 1.2f
@@ -90,7 +91,7 @@ fun QuickWorkoutHubSheet(
                         Row(Modifier.padding(2.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                             tabs.forEachIndexed { i, label ->
                                 val selected = i == tab
-                                val shape = RoundedCornerShape(11.dp)
+                                val shape = SoftShape(11.dp)
                                 Surface(
                                     shape = shape,
                                     color = if (selected) palette.glassStateTile(palette.primary, palette.primary, strong = true)
@@ -169,7 +170,7 @@ private fun QuickOutdoorTab(language: AppLanguage, onStartOutdoor: (String) -> U
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 pair.forEach { (label, name) ->
                     val on = name == selected
-                    val shape = RoundedCornerShape(14.dp)
+                    val shape = SoftShape(14.dp)
                     Surface(shape = shape, color = if (on) palette.glassStateTile(palette.primary, palette.primary, strong = true) else palette.glassTile(palette.surfaceCard),
                         modifier = Modifier.weight(1f).heightIn(min = 52.dp)
                             .trainPilotGlassRim(palette, shape)

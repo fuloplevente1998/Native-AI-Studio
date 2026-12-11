@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -120,10 +121,10 @@ internal fun TodayTileSheetExtras(key: String, uiState: TrainPilotUiState, today
         language = lang
     )
     if (key == "steps" || key == "workout") {
-        Surface(shape = RoundedCornerShape(10.dp), color = palette.glassTile(palette.surfaceCard),
+        Surface(shape = SoftShape(10.dp), color = palette.glassTile(palette.surfaceCard),
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
-                .trainPilotClickable(RoundedCornerShape(10.dp)) { onOpenWeekly() }.testTag("health_today_tile_open_weekly_$key")) {
+                .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), SoftShape(10.dp))
+                .trainPilotClickable(SoftShape(10.dp)) { onOpenWeekly() }.testTag("health_today_tile_open_weekly_$key")) {
             Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (key == "steps") tr(lang, "Heti lépések és előzmények", "Weekly steps and history", "Wochenschritte und Verlauf", "Pașii săptămânii și istoric")
                     else tr(lang, "Heti edzések és előzmények", "Weekly workouts and history", "Wochentrainings und Verlauf", "Antrenamentele săptămânii și istoric"),
@@ -158,7 +159,7 @@ internal fun TodayTileSheetExtras(key: String, uiState: TrainPilotUiState, today
                     val label = calorieDayLabel(java.time.LocalDate.parse(days[i]), total, active, langCode, sameSources[i])
                     Box(
                         Modifier.weight(1f).fillMaxHeight()
-                            .trainPilotClickable(RoundedCornerShape(6.dp)) { sel = i }
+                            .trainPilotClickable(SoftShape(6.dp)) { sel = i }
                             .trainPilotChartSelection(selected, label)
                             .testTag("health_today_tile_week_calories_$i"),
                         contentAlignment = Alignment.BottomCenter
@@ -194,7 +195,7 @@ internal fun TodayTileSheetExtras(key: String, uiState: TrainPilotUiState, today
                         "gesamt (ohne Aufteilung)", "total (fără defalcare)"))
                 }
             }
-            val summaryShape = RoundedCornerShape(10.dp)
+            val summaryShape = SoftShape(10.dp)
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                 shape = summaryShape,
@@ -268,7 +269,7 @@ internal fun TodayTileSheetExtras(key: String, uiState: TrainPilotUiState, today
 @Composable
 internal fun CalorieChartLegend(color: Color, label: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Box(Modifier.size(9.dp).background(color, RoundedCornerShape(2.dp)))
+        Box(Modifier.size(9.dp).background(color, SoftShape(2.dp)))
         Text(label, style = MaterialTheme.typography.labelSmall, color = LocalTrainPilotPalette.current.textSecondary)
     }
 }

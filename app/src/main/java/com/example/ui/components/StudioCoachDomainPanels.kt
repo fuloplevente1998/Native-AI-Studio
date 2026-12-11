@@ -48,6 +48,7 @@ import com.repforge.app.ui.coach.*
 import com.repforge.app.ui.text.nativeResources
 import com.repforge.app.ui.theme.trainPilotBorder
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -55,7 +56,7 @@ private fun CoachRecommendationMetadata(
     id: String, labelColor: androidx.compose.ui.graphics.Color, label: String?, target: String, sets: Int?
 ) {
     val palette = LocalTrainPilotPalette.current
-    val chipShape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(8.dp)
+    val chipShape = if (palette.isLiquidGlass) RoundedCornerShape(50) else SoftShape(8.dp)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         if (label != null) Surface(color = palette.glassStateTile(labelColor, labelColor.copy(alpha = .16f)), shape = chipShape,
             modifier = Modifier.trainPilotGlassRim(palette, chipShape, GlassMaterialRole.Tile)) {
@@ -147,7 +148,7 @@ internal fun StudioCoachRecommendations(
                 else null
             }
             var openRow by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
-            val listShape = RoundedCornerShape(16.dp)
+            val listShape = SoftShape(16.dp)
             val heading: @Composable () -> Unit = {
                 Text(coachTr(lang, "Mai javaslat gyakorlatonként", "Today's advice per exercise", "Heutige Empfehlung je Übung", "Recomandarea de azi pe exerciții"),
                     style = MaterialTheme.typography.titleSmall, color = palette.textPrimary,
@@ -161,7 +162,7 @@ internal fun StudioCoachRecommendations(
                 )
             }
             val adviceReason: @Composable () -> Unit = {
-                    if (sharedReason != null) Surface(color = palette.glassStateTile(palette.warning, palette.warning.copy(alpha = 0.14f)), shape = RoundedCornerShape(10.dp),
+                    if (sharedReason != null) Surface(color = palette.glassStateTile(palette.warning, palette.warning.copy(alpha = 0.14f)), shape = SoftShape(10.dp),
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).testTag("studio_coach_shared_reason")) {
                         Text(sharedReason, color = palette.textPrimary, style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
@@ -178,7 +179,7 @@ internal fun StudioCoachRecommendations(
                         }
                         androidx.compose.material3.HorizontalDivider(thickness = 1.dp, color = palette.coachAdviceDividerColor())
                         Column(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .trainPilotClickable(RoundedCornerShape(10.dp)) { openRow = if (open) null else row.id }
+                            .trainPilotClickable(SoftShape(10.dp)) { openRow = if (open) null else row.id }
                             .testTag("studio_coach_advice_${row.id}").padding(vertical = 5.dp),
                             verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -305,7 +306,7 @@ internal fun StudioCoachNextTrainingCard(
     }
     val letterDay = titleLetter ?: dayTitle.takeIf { it.length in 1..2 }
         ?: target.dayId.uppercase().takeIf { it in setOf("A", "B", "C", "D") }
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     Surface(color = palette.glassCardFill(palette.tintedSurface(0.12f)), shape = shape,
         modifier = Modifier.fillMaxWidth().testTag("studio_coach_target")
             .trainPilotGlassMaterial(palette, shape)
@@ -314,7 +315,7 @@ internal fun StudioCoachNextTrainingCard(
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween) {
-                val badgeShape = RoundedCornerShape(50.dp)
+                val badgeShape = SoftShape(50.dp)
                 Surface(color = palette.glassStateTile(palette.primary, palette.tintedSurface(0.20f)), shape = badgeShape,
                     modifier = if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, badgeShape, GlassMaterialRole.Tile) else Modifier) {
                     Text(coachTr(lang, "KÖVETKEZŐ EDZÉSNAP", "NEXT WORKOUT DAY", "NÄCHSTER TRAININGSTAG", "URMĂTOAREA ZI DE ANTRENAMENT"), color = palette.primary,
@@ -347,11 +348,11 @@ internal fun StudioCoachNextTrainingCard(
                 }
                 if (letterDay != null) {
                     Surface(color = palette.glassStateTile(palette.primary, palette.tintedSurface(0.16f)),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = SoftShape(16.dp),
                         modifier = Modifier.then(if (palette.isLiquidGlass)
-                            Modifier.trainPilotGlassRim(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Tile) else Modifier)
+                            Modifier.trainPilotGlassRim(palette, SoftShape(16.dp), GlassMaterialRole.Tile) else Modifier)
                             .trainPilotBorder(1.25.dp, palette.primary,
-                            RoundedCornerShape(16.dp)).testTag("studio_coach_day_badge")) {
+                            SoftShape(16.dp)).testTag("studio_coach_day_badge")) {
                         Box(Modifier.sizeIn(minWidth = 46.dp, minHeight = 46.dp).padding(5.dp),
                             contentAlignment = androidx.compose.ui.Alignment.Center) {
                             Text(letterDay, style = MaterialTheme.typography.headlineMedium,
@@ -456,9 +457,9 @@ internal fun StudioWorkoutCoachPanel(exerciseId: String,
         confirmButton = { TextButton(onClick = model::approveTrainingModeWeight, enabled = !state.modeProposalLoading,
             modifier = Modifier.testTag("studio_active_coach_approve")) { Text(coachTr(lang, "Alkalmazás", "Apply", "Anwenden", "Aplică")) } },
         dismissButton = { TextButton(onClick = model::cancelTrainingModeReview) { Text(coachTr(lang, "Mégse", "Cancel", "Abbrechen", "Anulează")) } })
-    Surface(color = palette.glassTile(palette.surfaceCard), shape = RoundedCornerShape(18.dp),
-        modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(18.dp)).fillMaxWidth().testTag("studio_active_coach_panel")
-            .trainPilotBorder(1.dp, palette.sectionBorder, RoundedCornerShape(18.dp))) {
+    Surface(color = palette.glassTile(palette.surfaceCard), shape = SoftShape(18.dp),
+        modifier = Modifier.trainPilotGlassRim(palette, SoftShape(18.dp)).fillMaxWidth().testTag("studio_active_coach_panel")
+            .trainPilotBorder(1.dp, palette.sectionBorder, SoftShape(18.dp))) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("TrainPilot Coach", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
             StudioWorkoutCoachAdvice(if (adviceState.exerciseId == exerciseId) adviceState else WorkoutCoachAdviceState(exerciseId), adviceModel::reload)
@@ -510,7 +511,7 @@ internal fun StudioWorkoutCoachChip(exerciseId: String,
         com.example.model.AppLanguage.DE -> "Coach-Empfehlung verfügbar"
         com.example.model.AppLanguage.RO -> "Recomandare Coach disponibilă"
     }
-    val shape = RoundedCornerShape(8.dp)
+    val shape = SoftShape(8.dp)
     androidx.compose.foundation.layout.Box(modifier.heightIn(min = 48.dp).clip(shape)
         .then(if (warning || proposal) Modifier.semantics { stateDescription = adviceDescription } else Modifier)
         .trainPilotClickable(shape) { open = true }.testTag("studio_active_coach_chip"),

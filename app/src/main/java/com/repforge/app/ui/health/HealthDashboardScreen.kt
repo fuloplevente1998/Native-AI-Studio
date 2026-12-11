@@ -52,6 +52,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.BluetoothSearching
@@ -667,7 +668,7 @@ fun BleDiscoveryTabContent(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.card),
                 border = TrainPilotFrames.stroke(1.dp, colors.line)
             ) {
@@ -720,7 +721,7 @@ fun BleDiscoveryTabContent(
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SoftShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = colors.card2),
                     border = TrainPilotFrames.stroke(1.dp, colors.accent.copy(alpha = 0.5f))
                 ) {
@@ -738,7 +739,7 @@ fun BleDiscoveryTabContent(
                         Spacer(Modifier.height(10.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             // 0x2A37 Élő Pulzus
-                            Card(modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = colors.card)) {
+                            Card(modifier = Modifier.weight(1f), shape = SoftShape(12.dp), colors = CardDefaults.cardColors(containerColor = colors.card)) {
                                 Column(modifier = Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(strings.getString(R.string.native_health_ble_heart_rate), color = colors.muted, fontSize = 10.sp)
                                     Spacer(Modifier.height(4.dp))
@@ -752,7 +753,7 @@ fun BleDiscoveryTabContent(
                                 }
                             }
                             // RDFit Lépés & Akkumulátor
-                            Card(modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = colors.card)) {
+                            Card(modifier = Modifier.weight(1f), shape = SoftShape(12.dp), colors = CardDefaults.cardColors(containerColor = colors.card)) {
                                 Column(modifier = Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(strings.getString(R.string.native_health_ble_rd_fit), color = colors.muted, fontSize = 10.sp)
                                     Spacer(Modifier.height(4.dp))
@@ -793,7 +794,7 @@ fun BleDiscoveryTabContent(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = SoftShape(14.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.card2)
             ) {
                 Row(
@@ -828,8 +829,8 @@ fun BleDiscoveryTabContent(
         }
         items(ble.devices, key = { it.id }) { dev ->
             Card(
-                modifier = Modifier.fillMaxWidth().trainPilotClickable(RoundedCornerShape(12.dp)) { bleRepo.connect(dev.id) },
-                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth().trainPilotClickable(SoftShape(12.dp)) { bleRepo.connect(dev.id) },
+                shape = SoftShape(12.dp),
                 colors = CardDefaults.cardColors(containerColor = colors.card),
                 border = TrainPilotFrames.stroke(1.dp, if (dev.remembered) colors.accent else colors.line)
             ) {
@@ -870,10 +871,10 @@ fun ProviderChoiceChip(
     Box(
         modifier = modifier
             .height(42.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(SoftShape(10.dp))
             .background(if (isSelected) colors.accent else colors.card2)
-            .trainPilotBorder(1.dp, if (isSelected) colors.accent else colors.line, RoundedCornerShape(10.dp))
-            .trainPilotClickable(RoundedCornerShape(10.dp), onClick = onClick)
+            .trainPilotBorder(1.dp, if (isSelected) colors.accent else colors.line, SoftShape(10.dp))
+            .trainPilotClickable(SoftShape(10.dp), onClick = onClick)
             .padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center
     ) {

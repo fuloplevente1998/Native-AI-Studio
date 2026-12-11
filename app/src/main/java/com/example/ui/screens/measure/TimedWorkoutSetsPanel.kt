@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -47,7 +48,7 @@ internal fun TimedWorkoutSetsPanel(
     editable: Boolean, onAdd: () -> Unit, onEdit: (String) -> Unit, onDelete: (String) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     val editLabel = tr(language, "Idő módosítása", "Edit duration", "Zeit ändern", "Modifică durata")
     val deleteLabel = tr(language, "Sorozat törlése", "Delete set", "Satz löschen", "Șterge seria")
 

@@ -30,6 +30,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -240,7 +241,7 @@ private fun PrivateProgressPhoto(id: String, edge: Int, language: String, modifi
                     val ratio = result.image.width.toFloat() / result.image.height.coerceAtLeast(1)
                     val photoWidth = minOf(maxWidth, maxHeight * ratio)
                     val photoHeight = photoWidth / ratio
-                    val photoShape = RoundedCornerShape(24.dp)
+                    val photoShape = SoftShape(24.dp)
                     Image(
                         result.image,
                         strings.getString(R.string.native_progress_photo_title),
@@ -252,7 +253,7 @@ private fun PrivateProgressPhoto(id: String, edge: Int, language: String, modifi
                 }
             } else Image(result.image,
                 strings.getString(R.string.native_progress_photo_title),
-                Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)).testTag("progress_photo_image_$id"), contentScale = ContentScale.Crop)
+                Modifier.fillMaxSize().clip(SoftShape(12.dp)).testTag("progress_photo_image_$id"), contentScale = ContentScale.Crop)
         }
     }
 }
@@ -268,7 +269,7 @@ internal fun NativeProgressPhotoGallery(
     pinnedFooter: (@Composable () -> Unit)? = null
 ) {
     val colors = LocalTrainPilotColors.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     val context = LocalContext.current
     val strings = remember(context, state.language) { nativeResources(context, state.language) }
     val locale = remember(state.language) { Locale.forLanguageTag(state.language) }
@@ -302,7 +303,7 @@ internal fun NativeProgressPhotoGallery(
                                 TrainPilotListDivider()
                             }
                             Row(
-                                modifier = Modifier.fillMaxWidth().trainPilotClickable(RoundedCornerShape(12.dp), stretchOnDrag = true) { open(photo.galleryKey) }
+                                modifier = Modifier.fillMaxWidth().trainPilotClickable(SoftShape(12.dp), stretchOnDrag = true) { open(photo.galleryKey) }
                                     .testTag("progress_photo_${photo.id}").padding(vertical = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 verticalAlignment = Alignment.CenterVertically
@@ -361,7 +362,7 @@ internal fun NativeProgressPhotoGallery(
                     ) {
                         items(state.progressPhotos, key = { it.galleryKey }) { photo ->
                             Column(
-                                modifier = Modifier.trainPilotClickable(RoundedCornerShape(12.dp)) { open(photo.galleryKey) }
+                                modifier = Modifier.trainPilotClickable(SoftShape(12.dp)) { open(photo.galleryKey) }
                                     .testTag("progress_photo_${photo.id}").size(140.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
@@ -399,7 +400,7 @@ internal fun NativeProgressPhotoGallery(
     if (startIndex >= 0) {
         Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             val palette = LocalTrainPilotPalette.current
-            val frameShape = RoundedCornerShape(28.dp)
+            val frameShape = SoftShape(28.dp)
             val pager = rememberPagerState(initialPage = startIndex) { orderedPhotos.size }
             val scope = rememberCoroutineScope()
             val index = pager.currentPage.coerceIn(0, orderedPhotos.lastIndex)
@@ -416,8 +417,8 @@ internal fun NativeProgressPhotoGallery(
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Column(
-                        Modifier.weight(1f).background(colors.card2.copy(alpha = 0.6f), RoundedCornerShape(18.dp))
-                            .trainPilotBorder(1.dp, colors.line, RoundedCornerShape(18.dp))
+                        Modifier.weight(1f).background(colors.card2.copy(alpha = 0.6f), SoftShape(18.dp))
+                            .trainPilotBorder(1.dp, colors.line, SoftShape(18.dp))
                             .padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -445,7 +446,7 @@ internal fun NativeProgressPhotoGallery(
                         com.example.ui.components.TrainPilotRedCloseButton(onClick = close, testTag = "progress_photo_close")
                     } else {
                         TrainPilotIconButton(onClick = close, modifier = Modifier.size(48.dp)
-                            .trainPilotBorder(1.dp, colors.line, RoundedCornerShape(24.dp))
+                            .trainPilotBorder(1.dp, colors.line, SoftShape(24.dp))
                             .testTag("progress_photo_close")) {
                             Icon(Icons.Default.Close,
                                 contentDescription = strings.getString(R.string.native_progress_photo_close),

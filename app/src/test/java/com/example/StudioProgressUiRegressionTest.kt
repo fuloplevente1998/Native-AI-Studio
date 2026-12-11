@@ -338,9 +338,11 @@ class StudioProgressUiRegressionTest {
         action.assertContentDescriptionEquals(strings.handoverToWatchAction).assertHeightIsAtLeast(48.dp)
         val time = compose.onNodeWithTag("active_workout_elapsed").getUnclippedBoundsInRoot()
         val frame = compose.onNodeWithTag("workout_handover_frame", useUnmergedTree = true).getUnclippedBoundsInRoot()
-        assertEquals(time.right - time.left, frame.right - frame.left)
-        assertEquals(time.top, frame.top)
-        assertEquals(time.bottom, frame.bottom)
+        // 1.7.4: the elapsed time is larger than the handover tile, sits to its right, and both share one vertical centre.
+        assertTrue(time.right - time.left > frame.right - frame.left)
+        assertTrue(time.bottom - time.top > frame.bottom - frame.top)
+        assertTrue(time.left >= frame.right)
+        assertTrue(kotlin.math.abs(((time.top + time.bottom) / 2 - (frame.top + frame.bottom) / 2).value) < 1f)
         action.performClick()
         assertEquals(1, calls)
         compose.runOnIdle { state = state.copy(watchControlPending = true) }

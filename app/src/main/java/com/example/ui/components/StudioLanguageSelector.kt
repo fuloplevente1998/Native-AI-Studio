@@ -2,6 +2,7 @@ package com.example.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,16 +34,16 @@ internal fun StudioLanguageSelector(language: AppLanguage, onSelectLanguage: (Ap
         AppLanguage.entries.forEach { lang ->
             val selected = language == lang
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = SoftShape(10.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else if (selected) palette.primary else palette.surfaceElevated,
                 border = if (palette.isLiquidGlass && selected) BorderStroke(1.dp, palette.primary) else null,
                 modifier = Modifier
                     .weight(1f)
-                    .liquidDropMaterial(palette, RoundedCornerShape(10.dp), if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Button,
+                    .liquidDropMaterial(palette, SoftShape(10.dp), if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Button,
                         accent = if (selected) palette.primary else null, live = selected)
                     .semantics { this.selected = selected }
                     .testTag("${tag}_${lang.code}")
-                    .trainPilotClickable(RoundedCornerShape(10.dp)) { if (enabled) onSelectLanguage(lang) }
+                    .trainPilotClickable(SoftShape(10.dp)) { if (enabled) onSelectLanguage(lang) }
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
                     Text(

@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -193,11 +194,11 @@ internal fun StudioCoachReadinessCard(
     val samsungScore = readiness?.samsungScore?.roundToInt()?.coerceIn(0, 100) ?: 0
     val ownReadinessScore = readiness?.trainpilotScore ?: 0
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = SoftShape(22.dp),
         color = palette.glassCardFill(palette.surfaceCard),
         modifier = Modifier
-            .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(22.dp))
-            .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(22.dp))
+            .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(22.dp))
+            .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(22.dp))
     ) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             FlowRow(
@@ -224,11 +225,11 @@ internal fun StudioCoachReadinessCard(
                     else -> palette.textSecondary
                 }
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = SoftShape(8.dp),
                     color = palette.glassStateTile(statusBadgeColor, statusBadgeColor.copy(alpha = 0.16f)),
                     modifier = Modifier.then(if (palette.isLiquidGlass)
-                        Modifier.trainPilotGlassRim(palette, RoundedCornerShape(8.dp), GlassMaterialRole.Tile) else Modifier)
-                        .trainPilotFrame(1.dp, statusBadgeColor.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
+                        Modifier.trainPilotGlassRim(palette, SoftShape(8.dp), GlassMaterialRole.Tile) else Modifier)
+                        .trainPilotFrame(1.dp, statusBadgeColor.copy(alpha = 0.5f), SoftShape(8.dp))
                 ) {
                     Text(
                         text = statusBadgeText,
@@ -264,12 +265,12 @@ internal fun StudioCoachReadinessCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                     modifier = Modifier
                         .weight(1f)
-                        .liquidDropMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Tile, live = false)
-                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+                        .liquidDropMaterial(palette, SoftShape(14.dp), GlassMaterialRole.Tile, live = false)
+                        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
                 ) {
                     Column(modifier = Modifier.padding(10.dp)) {
                         Text("Samsung Energy", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -287,12 +288,12 @@ internal fun StudioCoachReadinessCard(
                     }
                 }
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                     modifier = Modifier
                         .weight(1f)
-                        .liquidDropMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Tile, live = false)
-                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+                        .liquidDropMaterial(palette, SoftShape(14.dp), GlassMaterialRole.Tile, live = false)
+                        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
                 ) {
                     Column(modifier = Modifier.padding(10.dp)) {
                         Text("TrainPilot", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -307,12 +308,12 @@ internal fun StudioCoachReadinessCard(
                     }
                 }
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                     modifier = Modifier
                         .weight(1f)
-                        .liquidDropMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Tile, live = false)
-                        .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+                        .liquidDropMaterial(palette, SoftShape(14.dp), GlassMaterialRole.Tile, live = false)
+                        .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), SoftShape(14.dp))
                 ) {
                     Column(modifier = Modifier.padding(10.dp)) {
                         Text(tr(uiState.language, "Végső Coach", "Final Coach", "Finaler Coach", "Coach final"), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -342,12 +343,12 @@ internal fun CoachExerciseAdviceRow(
 ) {
     val palette = LocalTrainPilotPalette.current
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = SoftShape(12.dp),
         color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
         modifier = Modifier
             .fillMaxWidth()
-            .liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Button)
-            .trainPilotClickable(RoundedCornerShape(12.dp)) { onClick() }
+            .liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Button)
+            .trainPilotClickable(SoftShape(12.dp)) { onClick() }
     ) {
         Row(
             modifier = Modifier.padding(12.dp),

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -83,7 +84,7 @@ fun AddCustomExerciseModalDialog(
         onDismiss = onDismiss,
         title = trW(lang, "Új gyakorlat", "New exercise", "Neue Übung", "Exercițiu nou"),
         content = {
-            val panelShape = RoundedCornerShape(14.dp)
+            val panelShape = SoftShape(14.dp)
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
                 Surface(
                     shape = panelShape,
@@ -129,7 +130,7 @@ fun AddCustomExerciseModalDialog(
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
-                        val controlShape = RoundedCornerShape(12.dp)
+                        val controlShape = SoftShape(12.dp)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -161,7 +162,7 @@ fun AddCustomExerciseModalDialog(
         },
         confirmButton = {
             TrainPilotSaveButton(
-                shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(12.dp),
+                shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp),
                 onClick = {
                     onSaveCustomExercise(
                         nameHu,
@@ -192,7 +193,7 @@ private fun <T> CustomExerciseDropdown(
 ) {
     val palette = LocalTrainPilotPalette.current
     val selection = palette.selectionColors()
-    val shape = RoundedCornerShape(12.dp)
+    val shape = SoftShape(12.dp)
     var expanded by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxWidth()) {
         Surface(

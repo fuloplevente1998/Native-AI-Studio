@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
@@ -544,7 +545,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     .fillMaxSize()
                     .widthIn(max = contentMaxWidth)
                     .padding(4.dp)
-                    .trainPilotFrame(TrainPilotFrames.page(palette.cardBorder, palette.primary), RoundedCornerShape(24.dp))
+                    .trainPilotFrame(TrainPilotFrames.page(palette.cardBorder, palette.primary), SoftShape(24.dp))
                     .padding(1.dp)
             ) {
                 // #347: same host rule, so Next keeps working and its state survives an open sheet.
@@ -1332,15 +1333,15 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SoftShape(16.dp),
                     color = palette.glassOverlayFill(palette.surfaceElevated),
                     tonalElevation = if (palette.isLiquidGlass) 0.dp else 8.dp,
                     modifier = Modifier
                         .heightIn(min = 48.dp)
-                        .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Overlay)
-                            else Modifier.trainPilotBorder(1.5.dp, palette.primary, RoundedCornerShape(16.dp)))
+                        .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, SoftShape(16.dp), GlassMaterialRole.Overlay)
+                            else Modifier.trainPilotBorder(1.5.dp, palette.primary, SoftShape(16.dp)))
                         .semantics { liveRegion = LiveRegionMode.Polite }
-                        .trainPilotClickable(RoundedCornerShape(16.dp)) { viewModel.clearBannerMessage() }
+                        .trainPilotClickable(SoftShape(16.dp)) { viewModel.clearBannerMessage() }
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),

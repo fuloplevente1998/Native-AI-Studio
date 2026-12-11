@@ -49,6 +49,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -150,7 +151,7 @@ fun SettingsMainScreen(
             confirmButton = {
                 com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                     onClick = { showPrivacyPolicyDialog = false },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary)
                 ) {
                     Text(strings.closeAction, fontWeight = FontWeight.Bold)
@@ -236,18 +237,18 @@ fun SettingsMainScreen(
             else tr(uiState.language, "navigáció felül", "navigation at the top", "Navigation oben", "navigație sus")
             val toggleThemesHint = "$themeName • $navSummary"
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = SoftShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
-                    .trainPilotBorder(TrainPilotFrames.page(palette.sectionBorder, palette.primary), RoundedCornerShape(18.dp))
+                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                    .trainPilotBorder(TrainPilotFrames.page(palette.sectionBorder, palette.primary), SoftShape(18.dp))
                     .trainPilotAnimatedExpansion()
                     .testTag("settings_themes_group")
             ) {
                 Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         color = Color.Transparent,
-                        modifier = Modifier.fillMaxWidth().trainPilotClickable(RoundedCornerShape(14.dp)) {
+                        modifier = Modifier.fillMaxWidth().trainPilotClickable(SoftShape(14.dp)) {
                             themePanelState.expanded = !expandedMainThemesSection
                             if (!themePanelState.expanded) themePanelState.revealId = null
                         }.testTag("settings_open_palettes_row")
@@ -306,11 +307,11 @@ fun SettingsMainScreen(
 
         item(key = "settings_language", contentType = "section") {
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = SoftShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                 modifier = Modifier
-                    .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                    .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(strings.languageTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
@@ -322,13 +323,13 @@ fun SettingsMainScreen(
 
         item(key = "settings_workout", contentType = "section") {
             Surface(
-                shape = RoundedCornerShape(22.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(22.dp)).testTag("settings_workout_group")
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(22.dp))
+                shape = SoftShape(22.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
+                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(22.dp)).testTag("settings_workout_group")
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(22.dp))
             ) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(
-                        Modifier.fillMaxWidth().trainPilotClickable(RoundedCornerShape(12.dp), enabled = !uiState.progressionModeBusy) {
+                        Modifier.fillMaxWidth().trainPilotClickable(SoftShape(12.dp), enabled = !uiState.progressionModeBusy) {
                                 onToggleProgressionModal(!uiState.showProgressionModal)
                             }.testTag("settings_workout_toggle").padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -359,7 +360,7 @@ fun SettingsMainScreen(
                     }
                     var showMyEquipment by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
                     Row(
-                        Modifier.fillMaxWidth().trainPilotClickable(RoundedCornerShape(12.dp)) { showMyEquipment = true }
+                        Modifier.fillMaxWidth().trainPilotClickable(SoftShape(12.dp)) { showMyEquipment = true }
                             .testTag("settings_my_equipment").padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -390,7 +391,7 @@ fun SettingsMainScreen(
         }
 
         item(key = "settings_devices_actions", contentType = "action_group") {
-            val shape = RoundedCornerShape(18.dp)
+            val shape = SoftShape(18.dp)
             Surface(
                 shape = shape,
                 color = palette.glassCardFill(palette.surfaceCard),
@@ -494,7 +495,7 @@ internal fun SettingsActionRowCard(
     inGroup: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(if (inGroup) 8.dp else 18.dp)
+    val shape = SoftShape(if (inGroup) 8.dp else 18.dp)
     val panel = if (inGroup) Modifier else Modifier
         .trainPilotGlassMaterial(palette, shape)
         .trainPilotBorder(if (subtleBorder) 0.75.dp else 1.25.dp,
@@ -519,7 +520,7 @@ internal fun SettingsActionRowCard(
             Spacer(modifier = Modifier.width(8.dp))
             if (badgeText.isNotEmpty()) {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = SoftShape(8.dp),
                     color = palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.18f))
                 ) {
                     Text(

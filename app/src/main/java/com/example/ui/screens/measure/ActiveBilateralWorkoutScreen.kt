@@ -49,6 +49,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -286,12 +287,12 @@ fun ActiveBilateralWorkoutScreen(
 
         // Fixed Sticky Bottom Area: Rest Timer Dock + Előző / Következő Navigation
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = SoftShape(18.dp),
             color = palette.glassCardFill(palette.background), // 2776 (A): darker dock; 2810/3: glass bar in Liquid Glass
             modifier = Modifier
                 .fillMaxWidth()
                 .activeWorkoutDockFrame(palette.background, palette.primary, 18.dp, glass = palette.isLiquidGlass)
-                .paletteGradientChrome(palette, RoundedCornerShape(18.dp))
+                .paletteGradientChrome(palette, SoftShape(18.dp))
         ) {
             Column(
                 modifier = Modifier
@@ -364,15 +365,15 @@ fun ActiveBilateralWorkoutScreen(
                 val targetSetObj = uiState.activeSets.find { it.setNumber == selectedTargetSetNumber }
                 val isLeftRecordedInTarget = targetSetObj?.leftRecorded == true || targetSetObj?.completed == true
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = SoftShape(20.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .liquidDropMaterial(palette, RoundedCornerShape(20.dp), GlassMaterialRole.Panel, live = false)
+                        .liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)
                         .trainPilotBorder(
                             width = if (leftRunning) 2.dp else 1.dp,
                             color = if (leftRunning) palette.primary else palette.cardBorder,
-                            shape = RoundedCornerShape(20.dp)
+                            shape = SoftShape(20.dp)
                         )
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
@@ -441,10 +442,10 @@ fun ActiveBilateralWorkoutScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             // Reserve the readout before measuring the side description.
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = SoftShape(10.dp),
                                 color = palette.surfaceElevated,
-                                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(10.dp), GlassMaterialRole.Input)
-                                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(10.dp))
+                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(10.dp), GlassMaterialRole.Input)
+                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
                             ) {
                                 StudioTimerReadout(
                                     seconds = leftSec,
@@ -465,7 +466,7 @@ fun ActiveBilateralWorkoutScreen(
                             TrainPilotGlassPrimaryButton(
                                 onClick = { target?.let { if (leftRunning) nativeModel.pauseSetStopwatch(it) else nativeModel.startSetStopwatch(it, "left") } },
                             enabled = target != null,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = palette.primary, // 2775
                                     contentColor = palette.onPrimary
@@ -490,7 +491,7 @@ fun ActiveBilateralWorkoutScreen(
                                     target?.let { nativeModel.recordSetStopwatch(it, "left") }
                                 },
                                 enabled = target != null && native.stopwatchSetId == nativeSet?.setId && native.stopwatchSide == "left" && native.stopwatchSeconds > 0 && nativeSet?.isCompleted == false,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 44.dp)
@@ -527,15 +528,15 @@ fun ActiveBilateralWorkoutScreen(
                 val targetSetObj = uiState.activeSets.find { it.setNumber == selectedTargetSetNumber }
                 val isRightRecordedInTarget = targetSetObj?.rightRecorded == true || targetSetObj?.completed == true
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = SoftShape(20.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .liquidDropMaterial(palette, RoundedCornerShape(20.dp), GlassMaterialRole.Panel, live = false)
+                        .liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)
                         .trainPilotBorder(
                             width = if (rightRunning) 2.dp else 1.dp,
                             color = if (rightRunning) palette.primary else palette.cardBorder,
-                            shape = RoundedCornerShape(20.dp)
+                            shape = SoftShape(20.dp)
                         )
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
@@ -604,10 +605,10 @@ fun ActiveBilateralWorkoutScreen(
                             Spacer(modifier = Modifier.width(8.dp))
                             // Reserve the readout before measuring the side description.
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = SoftShape(10.dp),
                                 color = palette.surfaceElevated,
-                                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(10.dp), GlassMaterialRole.Input)
-                                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(10.dp))
+                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(10.dp), GlassMaterialRole.Input)
+                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
                             ) {
                                 StudioTimerReadout(
                                     seconds = rightSec,
@@ -628,7 +629,7 @@ fun ActiveBilateralWorkoutScreen(
                             TrainPilotGlassPrimaryButton(
                                 onClick = { target?.let { if (rightRunning) nativeModel.pauseSetStopwatch(it) else nativeModel.startSetStopwatch(it, "right") } },
                             enabled = target != null,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = palette.primary, // 2775
                                     contentColor = palette.onPrimary
@@ -653,7 +654,7 @@ fun ActiveBilateralWorkoutScreen(
                                     target?.let { nativeModel.recordSetStopwatch(it, "right") }
                                 },
                                 enabled = target != null && native.stopwatchSetId == nativeSet?.setId && native.stopwatchSide == "right" && native.stopwatchSeconds > 0 && nativeSet?.isCompleted == false,
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 44.dp)
@@ -688,12 +689,12 @@ fun ActiveBilateralWorkoutScreen(
             // 3. SOROZATOK – KÉTOLDALI ADATRÖGZÍTŐ ABLAK (Sets table with separate Left & Right recording windows)
             item {
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = SoftShape(20.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .liquidDropMaterial(palette, RoundedCornerShape(20.dp), GlassMaterialRole.Panel, live = false)
-                        .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(20.dp))
+                        .liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)
+                        .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(20.dp))
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
@@ -714,10 +715,10 @@ fun ActiveBilateralWorkoutScreen(
                             }
                             Spacer(modifier = Modifier.width(8.dp))
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = SoftShape(10.dp),
                                 color = palette.primary.copy(alpha = 0.16f),
                                 modifier = Modifier
-                                    .trainPilotClickable(RoundedCornerShape(10.dp)) { onAddSet() }
+                                    .trainPilotClickable(SoftShape(10.dp)) { onAddSet() }
                             ) {
                                 Text(
                                     text = tr(lang, "+ Sorozat", "+ Set", "+ Satz", "+ Serie"),
@@ -732,7 +733,7 @@ fun ActiveBilateralWorkoutScreen(
                         uiState.activeSets.forEach { setItem ->
                             val isSelectedTarget = setItem.setNumber == selectedTargetSetNumber
                             Surface(
-                                shape = RoundedCornerShape(14.dp),
+                                shape = SoftShape(14.dp),
                                 color = when {
                                     setItem.completed -> palette.success.copy(alpha = 0.10f)
                                     isSelectedTarget -> palette.primary.copy(alpha = 0.10f)
@@ -740,7 +741,7 @@ fun ActiveBilateralWorkoutScreen(
                                 },
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .trainPilotClickable(RoundedCornerShape(14.dp)) { selectedTargetSetNumber = setItem.setNumber }
+                                    .trainPilotClickable(SoftShape(14.dp)) { selectedTargetSetNumber = setItem.setNumber }
                                     .trainPilotBorder(
                                         width = if (isSelectedTarget) 1.5.dp else 1.dp,
                                         color = when {
@@ -748,7 +749,7 @@ fun ActiveBilateralWorkoutScreen(
                                             isSelectedTarget -> palette.primary
                                             else -> palette.cardBorder
                                         },
-                                        shape = RoundedCornerShape(14.dp)
+                                        shape = SoftShape(14.dp)
                                     )
                             ) {
                                 StudioBilateralSetControls(setItem, isSelectedTarget, lang,
@@ -768,12 +769,12 @@ fun ActiveBilateralWorkoutScreen(
                 val compareRight = if (rightSec > 0) rightSec else (targetSetObj?.rightSec ?: 0)
                 val diff = kotlin.math.abs(compareLeft - compareRight)
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = SoftShape(18.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .liquidDropMaterial(palette, RoundedCornerShape(18.dp), GlassMaterialRole.Panel, live = false)
-                        .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                        .liquidDropMaterial(palette, SoftShape(18.dp), GlassMaterialRole.Panel, live = false)
+                        .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
                 ) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(
@@ -794,7 +795,7 @@ fun ActiveBilateralWorkoutScreen(
                                 color = palette.textPrimary
                             )
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = SoftShape(6.dp),
                                 color = if (diff <= 3) palette.success.copy(alpha = 0.2f) else palette.primary.copy(alpha = 0.2f)
                             ) {
                                 Text(

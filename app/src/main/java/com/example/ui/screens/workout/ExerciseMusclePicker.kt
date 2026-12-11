@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.padding
@@ -92,7 +93,7 @@ internal fun ExerciseEquipmentPicker(
         )
         TrainPilotDropdownMenu(
             expanded, onDismissRequest = { expanded = false },
-            shape = RoundedCornerShape(if (palette.isLiquidGlass) 18.dp else 14.dp),
+            shape = SoftShape(if (palette.isLiquidGlass) 18.dp else 14.dp),
             containerColor = palette.surfaceCard,
             border = BorderStroke(1.dp, palette.cardBorder)
         ) {
@@ -114,7 +115,7 @@ internal fun ExerciseEquipmentPicker(
                     trailingIcon = {
                         if (myEquipment.configured) Text(trW(language, "Szerkesztés", "Edit", "Bearbeiten", "Editează"),
                             color = palette.primary, style = MaterialTheme.typography.labelMedium,
-                            modifier = Modifier.heightIn(min = 48.dp).trainPilotClickable(RoundedCornerShape(10.dp)) { expanded = false; myEquipment.onEdit() }
+                            modifier = Modifier.heightIn(min = 48.dp).trainPilotClickable(SoftShape(10.dp)) { expanded = false; myEquipment.onEdit() }
                                 .padding(horizontal = 4.dp).wrapContentHeight().testTag("exercise_equipment_MINE_edit"))
                         else if (myEquipment.selected) Icon(Icons.Default.Check, null, tint = tint)
                     }
@@ -129,7 +130,7 @@ internal fun ExerciseEquipmentPicker(
                     onClick = { onSelect(option); expanded = false },
                     modifier = Modifier.trainPilotMenuSelection(isSelected, selection.surface)
                         .then(if (isSelected && palette.isLiquidGlass)
-                            Modifier.trainPilotFrame(1.5.dp, selection.border, RoundedCornerShape(10.dp)) else Modifier)
+                            Modifier.trainPilotFrame(1.5.dp, selection.border, SoftShape(10.dp)) else Modifier)
                         .testTag("exercise_equipment_${option?.name ?: "ALL"}"),
                     trailingIcon = if (isSelected) {{ Icon(Icons.Default.Check, null, tint = tint) }} else null
                 )

@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -127,11 +128,11 @@ fun WatchAndSyncScreen(
         // Section 2: Aktív edzés vezérlése (Mockup 4/4 #2 side-by-side mode cards + gold button + bullets)
         if (uiState.isWorkoutSessionActive && uiState.showWatchWorkoutControls) item(key = "workout-control") {
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = SoftShape(22.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-                modifier = Modifier.liquidDropMaterial(palette, RoundedCornerShape(22.dp), GlassMaterialRole.Tile, live = false)
+                modifier = Modifier.liquidDropMaterial(palette, SoftShape(22.dp), GlassMaterialRole.Tile, live = false)
                     .fillMaxWidth()
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(22.dp))
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(22.dp))
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp),
@@ -151,16 +152,16 @@ fun WatchAndSyncScreen(
                     ) {
                         val phoneSelected = uiState.phoneControlsWorkout && !uiState.watchControlPending
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SoftShape(16.dp),
                             color = if (phoneSelected) palette.primary.copy(alpha = 0.16f) else palette.surfaceElevated,
                             modifier = Modifier
                                 .weight(1f)
                                 .trainPilotBorder(
                                     width = if (phoneSelected) 1.5.dp else 1.dp,
                                     color = if (phoneSelected) palette.primary else palette.cardBorder,
-                                    shape = RoundedCornerShape(16.dp)
+                                    shape = SoftShape(16.dp)
                                 )
-                                .trainPilotClickable(RoundedCornerShape(16.dp)) {
+                                .trainPilotClickable(SoftShape(16.dp)) {
                                     if (!phoneSelected && !uiState.watchControlPending) onToggleControlMode()
                                 }
                                 .testTag("watch_mode_phone_card")
@@ -199,16 +200,16 @@ fun WatchAndSyncScreen(
 
                         val watchSelected = !uiState.phoneControlsWorkout && !uiState.watchControlPending
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SoftShape(16.dp),
                             color = if (watchSelected) palette.primary.copy(alpha = 0.16f) else palette.surfaceElevated,
                             modifier = Modifier
                                 .weight(1f)
                                 .trainPilotBorder(
                                     width = if (watchSelected) 1.5.dp else 1.dp,
                                     color = if (watchSelected) palette.primary else palette.cardBorder,
-                                    shape = RoundedCornerShape(16.dp)
+                                    shape = SoftShape(16.dp)
                                 )
-                                .trainPilotClickable(RoundedCornerShape(16.dp)) {
+                                .trainPilotClickable(SoftShape(16.dp)) {
                                     if (!watchSelected && !uiState.watchControlPending) onToggleControlMode()
                                 }
                                 .testTag("watch_mode_watch_card")
@@ -249,7 +250,7 @@ fun WatchAndSyncScreen(
                     Button(
                         onClick = onToggleControlMode,
                         enabled = uiState.watchAppAvailable && !uiState.watchControlPending && !uiState.isSavingWorkout,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = palette.primary,
                             contentColor = palette.onPrimary
@@ -345,12 +346,12 @@ fun WatchAndSyncScreen(
 
         item(key = "health-connect") {
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = SoftShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-                modifier = Modifier.liquidDropMaterial(palette, RoundedCornerShape(18.dp), GlassMaterialRole.Tile, live = false)
+                modifier = Modifier.liquidDropMaterial(palette, SoftShape(18.dp), GlassMaterialRole.Tile, live = false)
                     .fillMaxWidth()
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
-                    .trainPilotClickable(RoundedCornerShape(18.dp), enabled = !uiState.healthSyncBusy) { onRequestPermission("hc") }
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
+                    .trainPilotClickable(SoftShape(18.dp), enabled = !uiState.healthSyncBusy) { onRequestPermission("hc") }
                     .testTag("connected_health_hc_sync")
             ) {
                 Row(
@@ -400,12 +401,12 @@ fun WatchAndSyncScreen(
 
         if (uiState.permissionSamsungHealthEnabled) item(key = "samsung") {
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = SoftShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-                modifier = Modifier.liquidDropMaterial(palette, RoundedCornerShape(18.dp), GlassMaterialRole.Tile, live = false)
+                modifier = Modifier.liquidDropMaterial(palette, SoftShape(18.dp), GlassMaterialRole.Tile, live = false)
                     .fillMaxWidth()
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
-                    .trainPilotClickable(RoundedCornerShape(18.dp), enabled = !uiState.healthSyncBusy) { onRequestPermission("samsung") }
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
+                    .trainPilotClickable(SoftShape(18.dp), enabled = !uiState.healthSyncBusy) { onRequestPermission("samsung") }
                     .testTag("connected_health_samsung_sync")
             ) {
                 Row(
@@ -414,11 +415,11 @@ fun WatchAndSyncScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         color = palette.glassStateTile(Color(0xFF14B8A6), Color(0xFF14B8A6).copy(alpha = 0.16f)),
                         modifier = Modifier
                             .size(46.dp)
-                            .border(1.dp, Color(0xFF14B8A6).copy(alpha = 0.45f), RoundedCornerShape(14.dp))
+                            .border(1.dp, Color(0xFF14B8A6).copy(alpha = 0.45f), SoftShape(14.dp))
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(

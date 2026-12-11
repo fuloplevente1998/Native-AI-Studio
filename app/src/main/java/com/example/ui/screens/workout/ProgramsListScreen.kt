@@ -46,6 +46,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -204,7 +205,7 @@ fun ProgramsListScreen(
                     value = newName,
                     onValueChange = { newName = it },
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     modifier = Modifier.fillMaxWidth().testTag("program_rename_field")
                 )
             },
@@ -289,7 +290,7 @@ fun ProgramsListScreen(
                             requestInlineEditor(targetId, activeHost, toggle = false)
                         },
                         enabled = !state.libraryMutationBusy,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = SoftShape(12.dp),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("program_action_edit")
                     ) {
                         Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -303,7 +304,7 @@ fun ProgramsListScreen(
                         renameTarget = targetId to targetName
                     },
                     enabled = !state.libraryMutationBusy && liveProgram != null,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
@@ -324,7 +325,7 @@ fun ProgramsListScreen(
                         onCopyProgram(targetId)
                     },
                     enabled = !state.libraryMutationBusy,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
@@ -514,12 +515,12 @@ fun ProgramsListScreen(
                     com.example.ui.components.TrainPilotFitText(label)
                 }
             } else Surface(
-                shape = RoundedCornerShape(24.dp),
+                shape = SoftShape(24.dp),
                 color = palette.glassTile(palette.surface),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .trainPilotGlassRim(palette, RoundedCornerShape(24.dp), GlassMaterialRole.Panel)
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(24.dp))
+                    .trainPilotGlassRim(palette, SoftShape(24.dp), GlassMaterialRole.Panel)
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(24.dp))
             ) {
                 Row(modifier = Modifier.padding(2.dp)) {
                     val builtinCount = remember(state.programs) { state.programs.count { !it.isCustom } }
@@ -531,13 +532,13 @@ fun ProgramsListScreen(
                     tabs.forEach { (isCustom, label) ->
                         val selected = state.programsTabCustomOnly == isCustom
                         Surface(
-                            shape = RoundedCornerShape(20.dp),
+                            shape = SoftShape(20.dp),
                             color = if (selected) palette.glassControlFill(palette.primary, GlassMaterialRole.Selection) else Color.Transparent,
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 48.dp)
-                                .then(if (selected) Modifier.trainPilotGlassRim(palette, RoundedCornerShape(20.dp), GlassMaterialRole.Selection) else Modifier)
-                                .trainPilotClickable(RoundedCornerShape(20.dp)) { onToggleCustomTab(isCustom) }
+                                .then(if (selected) Modifier.trainPilotGlassRim(palette, SoftShape(20.dp), GlassMaterialRole.Selection) else Modifier)
+                                .trainPilotClickable(SoftShape(20.dp)) { onToggleCustomTab(isCustom) }
                                 .testTag(if (isCustom) "programs_tab_custom" else "programs_tab_builtin")
                         ) {
                             Box(
@@ -560,12 +561,12 @@ fun ProgramsListScreen(
                 val activeName = activeProgram.localizedName(state.language)
                 val activeExpanded = isInlineOpen(activeProgram.id, activeHost)
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SoftShape(16.dp),
                     color = palette.glassTile(palette.surface, elevated = activeExpanded),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .trainPilotGlassRim(palette, RoundedCornerShape(16.dp), GlassMaterialRole.Panel)
-                        .trainPilotBorder(1.5.dp, palette.primary, RoundedCornerShape(16.dp))
+                        .trainPilotGlassRim(palette, SoftShape(16.dp), GlassMaterialRole.Panel)
+                        .trainPilotBorder(1.5.dp, palette.primary, SoftShape(16.dp))
                         .testTag("programs_active_program_card")
                 ) {
                     ProgramCardContent(
@@ -581,7 +582,7 @@ fun ProgramsListScreen(
                             actionSheetProgramId = activeProgram.id
                         },
                         headerModifier = Modifier.trainPilotCombinedClickable(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SoftShape(16.dp),
                             onLongClickLabel = trW(state.language, "Program műveletek: $activeName", "Program actions: $activeName", "Programmaktionen: $activeName", "Acțiuni program: $activeName"),
                             onLongClick = {
                                 actionSheetSnapshot = activeProgram
@@ -596,12 +597,12 @@ fun ProgramsListScreen(
         }
 
         Spacer(Modifier.height(4.dp))
-        val listTopShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+        val listTopShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
         com.example.ui.theme.GlassScrollChrome(
             modifier = Modifier.weight(1f).fillMaxWidth().clip(listTopShape),
             rootInset = 0.dp,
             localWindow = true,
-            panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp)) else Modifier.trainPilotListPanel(),
+            panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel(),
             top = {
                 Column(
                     Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, listTopShape)
@@ -623,7 +624,7 @@ fun ProgramsListScreen(
             },
             bottom = {
         val singleGlassAction = palette.isLiquidGlass && !state.programsTabCustomOnly
-        val actionBarShape = RoundedCornerShape(18.dp)
+        val actionBarShape = SoftShape(18.dp)
         Column(Modifier.fillMaxWidth().padding(top = if (palette.isLiquidGlass) 2.dp else 4.dp)
             .then(when {
                 singleGlassAction -> Modifier
@@ -645,7 +646,7 @@ fun ProgramsListScreen(
                     // A lone action owns the pinned material itself. A group uses one rimless backing.
                     liveMaterial = false,
                     pinnedChrome = singleGlassAction,
-                    shape = if (singleGlassAction) actionBarShape else RoundedCornerShape(14.dp),
+                    shape = if (singleGlassAction) actionBarShape else SoftShape(14.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = palette.primary,
                         contentColor = palette.onPrimary
@@ -662,7 +663,7 @@ fun ProgramsListScreen(
 
                 if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
                     onClick = onOpenAddCustomExercise,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 50.dp)
@@ -676,7 +677,7 @@ fun ProgramsListScreen(
 
             if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
                 onClick = onOpenExerciseLibrary,
-                shape = RoundedCornerShape(14.dp),
+                shape = SoftShape(14.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
@@ -706,12 +707,12 @@ fun ProgramsListScreen(
 
                 if (filteredPrograms.isEmpty() && state.programsTabCustomOnly) {
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = SoftShape(16.dp),
                         color = palette.glassCardFill(palette.surface),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .trainPilotGlassMaterial(palette, RoundedCornerShape(16.dp))
-                            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+                            .trainPilotGlassMaterial(palette, SoftShape(16.dp))
+                            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
                     ) {
                         Column(
                             modifier = Modifier.padding(18.dp),
@@ -738,7 +739,7 @@ fun ProgramsListScreen(
                             TrainPilotGlassPrimaryButton(
                                 onClick = onOpenPersonalPlanner,
                                 colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = SoftShape(12.dp)
                             ) {
                                 Text(trW(state.language, "Kezdőprofil és egyéni terv (A01)", "Starter profile & custom plan (A01)", "Startprofil & eigener Plan (A01)", "Profil de bază și plan propriu (A01)"), fontWeight = FontWeight.Bold)
                             }
@@ -754,7 +755,7 @@ fun ProgramsListScreen(
                         val isExpanded = isInlineOpen(program.id, INLINE_EDITOR_HOST_PROGRAMS)
                         if (index > 0) TrainPilotListDivider()
                         Surface(
-                            shape = RoundedCornerShape(14.dp),
+                            shape = SoftShape(14.dp),
                             color = if (program.isActive || isExpanded)
                                 palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .09f)) else Color.Transparent,
                             modifier = Modifier.fillMaxWidth()
@@ -774,7 +775,7 @@ fun ProgramsListScreen(
                                     actionSheetProgramId = program.id
                                 },
                                 headerModifier = Modifier.trainPilotCombinedClickable(
-                                    shape = RoundedCornerShape(14.dp),
+                                    shape = SoftShape(14.dp),
                                     onLongClickLabel = trW(state.language, "Program műveletek: $progName", "Program actions: $progName", "Programmaktionen: $progName", "Acțiuni program: $progName"),
                                     onLongClick = {
                                         actionSheetSnapshot = program

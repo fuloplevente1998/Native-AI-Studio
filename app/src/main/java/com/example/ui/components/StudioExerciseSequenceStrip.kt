@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -53,7 +54,7 @@ internal fun StudioExerciseSequenceStrip(
                 val current = index == selected
                 val done = exerciseFullyCompleted(
                     if (current) state.activeSets else state.activeSetsByExerciseId[exercise.id])
-                val shape = RoundedCornerShape(12.dp)
+                val shape = SoftShape(12.dp)
                 val border = when { current -> palette.primary; done -> palette.success; else -> palette.cardBorder }
                 Surface(
                     shape = shape,

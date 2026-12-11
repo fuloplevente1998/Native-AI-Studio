@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Watch
@@ -60,7 +61,7 @@ fun StudioWatchInformationCard(
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }
-    val shape = RoundedCornerShape(20.dp)
+    val shape = SoftShape(20.dp)
     Surface(
         modifier = modifier.fillMaxWidth()
             .trainPilotFrame(TrainPilotFrames.page(palette.sectionBorder, palette.primary), shape)
@@ -159,7 +160,7 @@ fun StudioWatchInformationCard(
 @Composable
 private fun WatchInfoPanel(title: String, tag: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(12.dp)
+    val shape = SoftShape(12.dp)
     Column(
         modifier.fillMaxWidth()
             .trainPilotFrame(TrainPilotFrames.stroke(TrainPilotFrames.panelWidth, palette.sectionBorder), shape)

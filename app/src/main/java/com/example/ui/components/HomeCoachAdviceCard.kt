@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -86,7 +87,7 @@ internal fun HomeCoachAdviceCard(state: TrainPilotUiState, strings: LocalizedStr
     // 2779: not reset when the advice text changes (that hid the button for a frame and made the card jump);
     // every layout recomputes it.
     var summaryOverflow by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(18.dp)
+    val shape = SoftShape(18.dp)
     // 2810/2: Liquid Glass = the page-backdrop glass card (its own rim), no opaque inner gradient.
     Surface(shape = shape, color = p.glassCardFill(p.surface),
         modifier = Modifier.fillMaxWidth().trainPilotSoftGlow(p.primary, shape)
@@ -118,7 +119,7 @@ internal fun HomeCoachAdviceCard(state: TrainPilotUiState, strings: LocalizedStr
                         color = p.primary)
                 }
             }
-            Surface(color = p.glassTile(p.surfaceElevated, elevated = true), shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
+            Surface(color = p.glassTile(p.surfaceElevated, elevated = true), shape = SoftShape(8.dp), modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(horizontal = 8.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(strings.readinessTodayLabel, color = p.textSecondary, style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
                     Text(score?.let { "$it/100" } ?: "—", color = p.textPrimary,

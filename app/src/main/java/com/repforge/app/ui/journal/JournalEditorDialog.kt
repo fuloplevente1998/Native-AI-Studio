@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -113,7 +114,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                     label = { Text(when (language) {
                                         "en" -> "Workout name"; "de" -> "Trainingsname"; "ro" -> "Numele antrenamentului"; else -> "Edzés neve"
                                     }) }, enabled = !state.saving, singleLine = true,
-                                    shape = RoundedCornerShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
+                                    shape = SoftShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
                                     colors = journalEditorFieldColors(),
                                     modifier = Modifier.fillMaxWidth().testTag("journal_editor_title"))
                             }
@@ -144,7 +145,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                     label = { Text(when (language) {
                                         "en" -> "Workout note"; "de" -> "Trainingsnotiz"; "ro" -> "Notiță antrenament"; else -> "Edzésjegyzet"
                                     }) }, enabled = !state.saving, minLines = 1, maxLines = 3,
-                                    shape = RoundedCornerShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
+                                    shape = SoftShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
                                     colors = journalEditorFieldColors(),
                                     modifier = Modifier.fillMaxWidth().testTag("journal_editor_note"))
                             }
@@ -255,7 +256,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                             invalid = false
                             onSave(draft.copy(started = started, finished = finished))
                         }
-                    }, enabled = !state.saving, shape = RoundedCornerShape(14.dp),
+                    }, enabled = !state.saving, shape = SoftShape(14.dp),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("journal_editor_save")) {
                         if (state.saving) {
                             OperationFeedbackMark(OperationFeedbackKind.RUNNING)
@@ -342,7 +343,7 @@ private fun JournalSetCompletionChip(
     completed: Boolean, enabled: Boolean, label: String, tag: String, onChange: (Boolean) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(8.dp)
+    val shape = SoftShape(8.dp)
     val color = (if (completed) palette.textPrimary else palette.textSecondary)
         .copy(alpha = if (enabled) 1f else .56f)
     Box(

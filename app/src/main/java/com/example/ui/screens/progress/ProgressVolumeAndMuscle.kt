@@ -41,6 +41,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
@@ -129,16 +130,16 @@ internal fun MainProgressVolumeAndMuscleSection(
                         "volume" -> {
                             // 1. EDZÉSVOLUMEN: compact trend + one-row periods; full trend expands in place.
                             Surface(
-                                shape = RoundedCornerShape(18.dp),
+                                shape = SoftShape(18.dp),
                                 color = palette.glassCardFill(palette.surfaceCard),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .trainPilotAnimatedExpansion()
-                                    .trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
+                                    .trainPilotGlassMaterial(palette, SoftShape(18.dp))
                                     // 2810/4: decorative accent frame; Liquid Glass uses the rim instead.
-                                    .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.65f), RoundedCornerShape(18.dp)))
+                                    .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.65f), SoftShape(18.dp)))
                                     .testTag("progress_total_volume_card")
-                                    .trainPilotSoftGlow(palette.primary, RoundedCornerShape(18.dp), 3.dp)
+                                    .trainPilotSoftGlow(palette.primary, SoftShape(18.dp), 3.dp)
                             ) {
                                 Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
                                     // Header row (clickable to expand/collapse between compact & Screenshot 6 large Volumen trend)
@@ -146,7 +147,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .testTag("progress_volume_expand")
-                                            .trainPilotClickable(RoundedCornerShape(10.dp)) { expandedVolumeDetails = !expandedVolumeDetails }
+                                            .trainPilotClickable(SoftShape(10.dp)) { expandedVolumeDetails = !expandedVolumeDetails }
                                             .testTag("progress_total_volume_header"),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.Top
@@ -238,7 +239,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     ) {
                                         rangeLabels.forEachIndexed { index, label ->
                                             val selected = uiState.selectedProgressRangeIndex == index
-                                            val shape = RoundedCornerShape(10.dp)
+                                            val shape = SoftShape(10.dp)
                                             val role = if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Button
                                             val fill = palette.glassControlFill(
                                                 if (selected) palette.primary else palette.surfaceElevated, role
@@ -288,9 +289,9 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                 color = palette.textPrimary
                                             )
                                             Surface(
-                                                shape = RoundedCornerShape(12.dp),
+                                                shape = SoftShape(12.dp),
                                                 color = palette.glassTile(palette.surfaceElevated, elevated = true),
-                                                modifier = Modifier.trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(12.dp))
+                                                modifier = Modifier.trainPilotBorder(1.dp, palette.cardBorder, SoftShape(12.dp))
                                             ) {
                                                 Text(
                                                     text = if (isWeeklyBucket) trL(uiState.language, "Heti bontás", "Weekly breakdown", "Wöchentlich", "Săptămânal") else trL(uiState.language, "Napi bontás", "Daily breakdown", "Täglich", "Zilnic"),
@@ -389,14 +390,14 @@ internal fun MainProgressVolumeAndMuscleSection(
                                 val prPanelMaxHeight = minOf(420.dp,
                                     (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.66f).dp)
                                 Surface(
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = SoftShape(18.dp),
                                     color = palette.glassCardFill(palette.surfaceCard),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
                                             bottom = if (compactPrPanel) 8.dp else 16.dp)
-                                        .trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
-                                        .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), RoundedCornerShape(18.dp)))
+                                        .trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                                        .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), SoftShape(18.dp)))
                                 ) {
                                     Column(
                                         modifier = Modifier
@@ -421,7 +422,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         modifier = Modifier
                                                             .widthIn(min = 48.dp).heightIn(min = 48.dp)
                                                             .testTag("stats_pr_close")
-                                                            .trainPilotClickable(RoundedCornerShape(8.dp)) { onSelectExpandedStatsCard(0) }
+                                                            .trainPilotClickable(SoftShape(8.dp)) { onSelectExpandedStatsCard(0) }
                                                     ) {
                                                         Text(trL(uiState.language, "Bezárás", "Close", "Schließen", "Închide"), style = MaterialTheme.typography.labelSmall, color = palette.primary)
                                                         Icon(imageVector = Icons.Default.ExpandLess, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
@@ -439,7 +440,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(RoundedCornerShape(10.dp))
+                                                                .clip(SoftShape(10.dp))
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                                                                 .testTag("stats_pr_record_row"),
@@ -471,7 +472,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                     Row(
                                                         verticalAlignment = Alignment.CenterVertically,
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                        modifier = Modifier.trainPilotClickable(RoundedCornerShape(8.dp)) { onSelectExpandedStatsCard(1) }
+                                                        modifier = Modifier.trainPilotClickable(SoftShape(8.dp)) { onSelectExpandedStatsCard(1) }
                                                     ) {
                                                         Text(trL(uiState.language, "Bezárás", "Close", "Schließen", "Închide"), style = MaterialTheme.typography.labelSmall, color = palette.primary)
                                                         Icon(imageVector = Icons.Default.ExpandLess, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
@@ -488,9 +489,9 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(RoundedCornerShape(10.dp))
+                                                                .clip(SoftShape(10.dp))
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
-                                                                .trainPilotClickable(RoundedCornerShape(10.dp)) { onOpenWorkoutDetail(w.id) }
+                                                                .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")
                                                                 .padding(8.dp),
                                                             horizontalArrangement = Arrangement.SpaceBetween
@@ -511,7 +512,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                     Row(
                                                         verticalAlignment = Alignment.CenterVertically,
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                        modifier = Modifier.trainPilotClickable(RoundedCornerShape(8.dp)) { onSelectExpandedStatsCard(2) }
+                                                        modifier = Modifier.trainPilotClickable(SoftShape(8.dp)) { onSelectExpandedStatsCard(2) }
                                                     ) {
                                                         Text(trL(uiState.language, "Bezárás", "Close", "Schließen", "Închide"), style = MaterialTheme.typography.labelSmall, color = palette.primary)
                                                         Icon(imageVector = Icons.Default.ExpandLess, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
@@ -524,9 +525,9 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(RoundedCornerShape(10.dp))
+                                                                .clip(SoftShape(10.dp))
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
-                                                                .trainPilotClickable(RoundedCornerShape(10.dp)) { onOpenWorkoutDetail(w.id) }
+                                                                .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")
                                                                 .padding(8.dp),
                                                             horizontalArrangement = Arrangement.SpaceBetween
@@ -547,7 +548,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                     Row(
                                                         verticalAlignment = Alignment.CenterVertically,
                                                         horizontalArrangement = Arrangement.spacedBy(2.dp),
-                                                        modifier = Modifier.trainPilotClickable(RoundedCornerShape(8.dp)) { onSelectExpandedStatsCard(3) }
+                                                        modifier = Modifier.trainPilotClickable(SoftShape(8.dp)) { onSelectExpandedStatsCard(3) }
                                                     ) {
                                                         Text(trL(uiState.language, "Bezárás", "Close", "Schließen", "Închide"), style = MaterialTheme.typography.labelSmall, color = palette.primary)
                                                         Icon(imageVector = Icons.Default.ExpandLess, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
@@ -560,9 +561,9 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(RoundedCornerShape(10.dp))
+                                                                .clip(SoftShape(10.dp))
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
-                                                                .trainPilotClickable(RoundedCornerShape(10.dp)) { onOpenWorkoutDetail(w.id) }
+                                                                .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")
                                                                 .padding(8.dp),
                                                             horizontalArrangement = Arrangement.SpaceBetween
@@ -600,18 +601,18 @@ internal fun MainProgressVolumeAndMuscleSection(
                         "advice" -> {
                             // 4. COMPACT EXPANDABLE "Fejlődési javaslat" CARD AT BOTTOM (`Screenshot_2026-10-27-15-00-06-481_com.repforge.app.jpg`)
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = SoftShape(16.dp),
                                 color = palette.glassCardFill(palette.surfaceCard),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .trainPilotGlassMaterial(palette, RoundedCornerShape(16.dp))
+                                    .trainPilotGlassMaterial(palette, SoftShape(16.dp))
                                     .trainPilotBorder(
                                         width = 1.dp,
                                         color = if (expandedAdviceDetails) palette.primary else palette.cardBorder,
-                                        shape = RoundedCornerShape(16.dp)
+                                        shape = SoftShape(16.dp)
                                     )
                                     .trainPilotAnimatedExpansion()
-                                    .trainPilotClickable(RoundedCornerShape(16.dp)) { expandedAdviceDetails = !expandedAdviceDetails }
+                                    .trainPilotClickable(SoftShape(16.dp)) { expandedAdviceDetails = !expandedAdviceDetails }
                                     .testTag("progress_advice_card")
                             ) {
                                 Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)) {
@@ -763,15 +764,15 @@ internal fun ExpandableStatSummaryTile(
 ) {
     val palette = LocalTrainPilotPalette.current
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = SoftShape(14.dp),
         color = palette.glassTile(palette.surfaceCard),
         modifier = modifier
             .trainPilotBorder(
                 width = if (selected) 1.5.dp else 1.dp,
                 color = if (selected) palette.primary else palette.cardBorder,
-                shape = RoundedCornerShape(14.dp)
+                shape = SoftShape(14.dp)
             )
-            .trainPilotClickable(RoundedCornerShape(14.dp)) { onClick() }
+            .trainPilotClickable(SoftShape(14.dp)) { onClick() }
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),

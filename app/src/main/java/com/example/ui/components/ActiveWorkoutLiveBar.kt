@@ -9,6 +9,7 @@ import com.example.ui.theme.GlassMaterialRole
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material3.*
@@ -81,7 +82,7 @@ fun ActiveWorkoutLiveBar(
     val enabled = !state.isSavingWorkout && !state.watchControlPending && state.phoneControlsWorkout
     val day = state.activeWorkoutExercises.takeIf { it.isNotEmpty() }
         ?.let { "${state.activeExerciseIndex + 1}/${it.size}" }.orEmpty()
-    val shape = RoundedCornerShape(16.dp)
+    val shape = SoftShape(16.dp)
     Surface(
         shape = shape,
         color = palette.glassCardFill(palette.surfaceElevated.copy(alpha = 0.98f)),
@@ -95,7 +96,7 @@ fun ActiveWorkoutLiveBar(
             // 2778: drawn pause icon in the theme colour (like the home card), not the orange emoji square.
             if (paused) androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Pause, contentDescription = null,
                 tint = palette.primary, modifier = Modifier.size(22.dp).testTag("live_bar_paused_icon"))
-            else Box(Modifier.size(9.dp).clip(RoundedCornerShape(5.dp)).background(palette.success))
+            else Box(Modifier.size(9.dp).clip(SoftShape(5.dp)).background(palette.success))
             Column(Modifier.weight(1f)) {
                 Text(elapsed, style = MaterialTheme.typography.titleMedium.copy(
                     fontFamily = com.repforge.app.ui.theme.TrainPilotNumericFont, fontFeatureSettings = "tnum"),
@@ -106,7 +107,7 @@ fun ActiveWorkoutLiveBar(
                     style = MaterialTheme.typography.labelSmall, color = if (paused) palette.primary else palette.textSecondary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("live_bar_status"))
             }
-            val small = RoundedCornerShape(12.dp)
+            val small = SoftShape(12.dp)
             Surface(shape = small, color = palette.glassTile(palette.surfaceCard), modifier = Modifier.heightIn(min = if (palette.isLiquidGlass) 48.dp else 44.dp)
                 .alpha(if (enabled) 1f else 0.45f)
                 .trainPilotGlassRim(palette, small, GlassMaterialRole.Button)

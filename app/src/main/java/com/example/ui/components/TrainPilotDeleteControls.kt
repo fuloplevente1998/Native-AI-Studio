@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
@@ -30,7 +31,7 @@ internal fun TrainPilotDeleteButton(onClick: () -> Unit, enabled: Boolean, modif
         com.example.model.AppLanguage.RO -> "Șterge antrenamentul"
     }
     com.repforge.app.ui.theme.TrainPilotNegativeButton(onClick, modifier.heightIn(min = 48.dp), enabled = enabled,
-        shape = RoundedCornerShape(11.dp)) {
+        shape = SoftShape(11.dp)) {
         Icon(Icons.Default.Delete, null, Modifier.size(18.dp))
         Text(" $resolvedLabel")
     }
@@ -42,7 +43,7 @@ internal fun TrainPilotDeleteIcon(onClick: () -> Unit, enabled: Boolean, tag: St
     val palette = LocalTrainPilotPalette.current
     val foreground = com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground
     val interaction = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(8.dp)
+    val shape = SoftShape(8.dp)
     Box(
         Modifier.size(48.dp).testTag(tag)
             .clickable(enabled = enabled, interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),

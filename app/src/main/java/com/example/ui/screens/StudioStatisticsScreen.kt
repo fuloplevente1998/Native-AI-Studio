@@ -11,6 +11,7 @@ import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassTile
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import com.example.ui.components.trainPilotAnimatedExpansion
 import com.repforge.app.ui.theme.trainPilotClickable
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
@@ -188,7 +189,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                             modifier = Modifier.fillMaxWidth()
                                 .trainPilotAnimatedExpansion().testTag("statistics_record_${record.exerciseId}")) {
                             Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(RoundedCornerShape(14.dp), stretchOnDrag = true) {
+                                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(SoftShape(14.dp), stretchOnDrag = true) {
                                     selectedRecord = if (expanded) null else record.exerciseId
                                     if (!expanded) onExercise(record.exerciseId)
                                 }, verticalAlignment = Alignment.CenterVertically) {
@@ -473,13 +474,13 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
                     val date = today.minusDays((bars.lastIndex - index).toLong())
                     val label = "${chartDateLabel(date, lang.code)} · ${stepValueLabel(value)}"
                     val mark = trainPilotChartMarkColor(selected, palette.primary, palette.textSecondary)
-                    Column(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(6.dp))
-                        .trainPilotClickable(RoundedCornerShape(6.dp)) { selectedBar = index }
+                    Column(Modifier.weight(1f).fillMaxHeight().clip(SoftShape(6.dp))
+                        .trainPilotClickable(SoftShape(6.dp)) { selectedBar = index }
                         .trainPilotChartSelection(selected, label)
                         .testTag("statistics_steps_column_$index"), horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.BottomCenter) {
                             if (value == null) Box(Modifier.fillMaxWidth().height(2.dp)
-                                .background(mark, RoundedCornerShape(1.dp))
+                                .background(mark, SoftShape(1.dp))
                                 .testTag("statistics_steps_bar_missing_$index"))
                             else Box(Modifier.fillMaxWidth().fillMaxHeight((value.toFloat() / scaleMax).coerceIn(0.04f, 1f))
                                 .background(mark, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
@@ -493,7 +494,7 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
                 }
                 }
             }
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(palette.glassTile(palette.surfaceElevated, elevated = true))
+            Column(Modifier.fillMaxWidth().clip(SoftShape(10.dp)).background(palette.glassTile(palette.surfaceElevated, elevated = true))
                 .padding(horizontal = 10.dp, vertical = 6.dp).testTag("statistics_steps_selected")) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -548,7 +549,7 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
                             HorizontalDivider(color = palette.cardBorder)
                             Row(Modifier.fillMaxWidth()
                                 .background(if (day.dateIso == selectedDate.toString()) palette.primary.copy(alpha = 0.12f)
-                                    else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(8.dp))
+                                    else androidx.compose.ui.graphics.Color.Transparent, SoftShape(8.dp))
                                 .testTag("statistics_steps_row_${day.dateIso}"),
                                 verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {

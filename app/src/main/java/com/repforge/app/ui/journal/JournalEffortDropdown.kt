@@ -11,6 +11,7 @@ import com.example.ui.components.TrainPilotDropdownMenu as DropdownMenu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ExpandMore
@@ -41,7 +42,7 @@ internal fun JournalEffortDropdown(selected: String?, choices: List<Pair<String,
     }
     Box(Modifier.fillMaxWidth()) {
         Surface(onClick = { expanded = true }, enabled = enabled,
-            shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(12.dp),
+            shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp),
             color = if (palette.isLiquidGlass) Color.Transparent else if (answer != null) selectedFill else colors.card2,
             border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.control(if (answer != null) colors.accent else colors.line, selected = answer != null)),
             modifier = Modifier.fillMaxWidth().then(if (palette.isLiquidGlass)

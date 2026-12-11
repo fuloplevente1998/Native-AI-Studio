@@ -5,6 +5,7 @@ import com.repforge.app.ui.theme.TrainPilotFrames
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotButton as Button
 import androidx.compose.material.icons.Icons
@@ -34,7 +35,7 @@ fun TrainPilotSurfaceCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colors = LocalTrainPilotColors.current
-    val shape = RoundedCornerShape(TrainPilotDimensions.CardRadius)
+    val shape = SoftShape(TrainPilotDimensions.CardRadius)
     val border = TrainPilotFrames.stroke(if (selected) 2.dp else 1.dp,
         if (selected) colors.selectedBorder else colors.line)
     val cardModifier = if (selected) modifier.semantics { this.selected = true } else modifier
@@ -63,7 +64,7 @@ fun TrainPilotSectionHeader(title: String, modifier: Modifier = Modifier, icon: 
 @Composable
 fun TrainPilotIconBadge(icon: ImageVector, modifier: Modifier = Modifier) {
     val colors = LocalTrainPilotColors.current
-    Surface(modifier.size(36.dp), shape = RoundedCornerShape(10.dp),
+    Surface(modifier.size(36.dp), shape = SoftShape(10.dp),
         color = colors.selectedSurface, contentColor = colors.accentText,
         border = TrainPilotFrames.stroke(1.dp, colors.line)) {
         Box(contentAlignment = Alignment.Center) {
@@ -87,7 +88,7 @@ fun trainPilotMetricIcon(key: String): ImageVector = when (key) {
 @Composable
 fun TrainPilotMetricSurface(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val colors = LocalTrainPilotColors.current
-    Surface(modifier, shape = RoundedCornerShape(14.dp), color = colors.card2,
+    Surface(modifier, shape = SoftShape(14.dp), color = colors.card2,
         contentColor = colors.text, border = TrainPilotFrames.stroke(1.dp, colors.line)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp), content = content)
     }
@@ -142,7 +143,7 @@ private fun TrainPilotPanel(modifier: Modifier, fill: Color, outline: Color,
 @Composable
 fun TrainPilotStatusBadge(text: String, modifier: Modifier = Modifier) {
     val colors = LocalTrainPilotColors.current
-    Surface(modifier, shape = RoundedCornerShape(8.dp), color = colors.selectedSurface,
+    Surface(modifier, shape = SoftShape(8.dp), color = colors.selectedSurface,
         contentColor = colors.accentText, border = TrainPilotFrames.stroke(1.dp, colors.line)) {
         Text(text, Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
             style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"))
@@ -154,7 +155,7 @@ fun TrainPilotPrimaryButton(text: String, onClick: () -> Unit,
     modifier: Modifier = Modifier, enabled: Boolean = true) {
     val colors = LocalTrainPilotColors.current
     Button(onClick, modifier.heightIn(min = TrainPilotDimensions.PrimaryAction), enabled = enabled,
-        shape = RoundedCornerShape(12.dp),
+        shape = SoftShape(12.dp),
         colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent)) {
         Text(text, style = MaterialTheme.typography.labelLarge)
     }

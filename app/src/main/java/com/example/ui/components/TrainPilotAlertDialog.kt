@@ -12,6 +12,7 @@ import com.example.ui.theme.LocalGlassPowerSave
 import com.repforge.app.ui.theme.trainPilotFrame
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -39,7 +40,7 @@ internal fun TrainPilotAlertDialog(
     icon: (@Composable () -> Unit)? = null,
     title: (@Composable () -> Unit)? = null,
     text: (@Composable () -> Unit)? = null,
-    shape: Shape = RoundedCornerShape(20.dp),
+    shape: Shape = SoftShape(20.dp),
     containerColor: Color = Color.Unspecified,
     iconContentColor: Color = Color.Unspecified,
     titleContentColor: Color = Color.Unspecified,

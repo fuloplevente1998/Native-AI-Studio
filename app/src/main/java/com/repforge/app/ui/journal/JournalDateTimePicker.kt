@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Schedule
@@ -74,7 +75,7 @@ internal fun JournalDateTimeField(value: String, zone: ZoneId, language: String,
     val dateTime = Instant.parse(value).atZone(zone)
     val dateLabel = DateTimeFormatter.ofPattern("yyyy. MM. dd.", locale(language)).format(dateTime)
     val timeLabel = DateTimeFormatter.ofPattern("HH:mm", locale(language)).format(dateTime)
-    val shape = if (p.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(12.dp)
+    val shape = if (p.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp)
     Column(Modifier.fillMaxWidth().testTag(tag), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(label, style = MaterialTheme.typography.labelMedium, color = p.textSecondary)
         Surface(shape = shape, color = if (p.isLiquidGlass) Color.Transparent else p.surfaceElevated,
@@ -90,7 +91,7 @@ internal fun JournalDateTimeField(value: String, zone: ZoneId, language: String,
                         tint = p.primary, modifier = Modifier.size(18.dp))
                     TrainPilotFitText(dateLabel, color = p.textPrimary, modifier = Modifier.weight(1f))
                 }
-                Box(Modifier.width(1.dp).height(28.dp).trainPilotBorder(1.dp, p.cardBorder, RoundedCornerShape(1.dp)))
+                Box(Modifier.width(1.dp).height(28.dp).trainPilotBorder(1.dp, p.cardBorder, SoftShape(1.dp)))
                 Row(Modifier.weight(.68f).heightIn(min = 48.dp).testTag("${tag}_time")
                     .trainPilotClickable(shape, enabled = enabled, onClick = onTime)
                     .padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically,
@@ -221,7 +222,7 @@ private fun JournalTimeWheel(label: String, count: Int, state: androidx.compose.
     value: Int, modifier: Modifier, tag: String) {
     val p = LocalTrainPilotPalette.current
     val scope = rememberCoroutineScope()
-    val shape = RoundedCornerShape(if (p.isLiquidGlass) 24.dp else 14.dp)
+    val shape = SoftShape(if (p.isLiquidGlass) 24.dp else 14.dp)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(label, color = p.textPrimary, fontWeight = FontWeight.Bold)
         Surface(shape = shape, color = if (p.isLiquidGlass) p.glassTile(p.surfaceCard) else p.surfaceCard,
@@ -237,7 +238,7 @@ private fun JournalTimeWheel(label: String, count: Int, state: androidx.compose.
                 items(count * 101) { index ->
                     val n = index % count
                     val active = n == value
-                    val itemShape = if (p.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(12.dp)
+                    val itemShape = if (p.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp)
                     Box(Modifier.fillMaxWidth().height(rowHeight).padding(horizontal = 5.dp)
                         .then(if (active && p.isLiquidGlass)
                             Modifier.liquidDropMaterial(p, itemShape, GlassMaterialRole.Selection, accent = p.primary)

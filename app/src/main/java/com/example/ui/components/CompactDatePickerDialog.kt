@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
 import androidx.compose.runtime.*
@@ -91,7 +92,7 @@ internal fun CompactDatePickerDialog(
                     else {
                         val date = month.atDay(number)
                         val chosen = date == selected
-                        val shape = RoundedCornerShape(10.dp)
+                        val shape = SoftShape(10.dp)
                         Surface(onClick = { selectedIso = date.toString() }, shape = shape,
                             color = if (chosen) palette.primary.copy(alpha = 0.16f) else palette.surface,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp)

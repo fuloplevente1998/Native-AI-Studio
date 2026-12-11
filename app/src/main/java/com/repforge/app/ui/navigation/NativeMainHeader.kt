@@ -13,6 +13,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
@@ -58,7 +59,7 @@ internal fun NativeMainHeader(route: String, language: String, enabled: Boolean,
             val mainPage = route in NativeMainMenu.routes
             if (mainPage) Row(
                 Modifier.weight(1f).heightIn(min = TrainPilotDimensions.Control)
-                    .trainPilotClickable(RoundedCornerShape(12.dp), enabled = enabled && onHome != null) { onHome?.invoke() }
+                    .trainPilotClickable(SoftShape(12.dp), enabled = enabled && onHome != null) { onHome?.invoke() }
                     .semantics { contentDescription = NativeMainMenu.title("home", language) }
                     .testTag("header_home"), verticalAlignment = Alignment.CenterVertically) {
                 NativeStudioBrand(Modifier.size(26.dp, 18.dp))
@@ -148,7 +149,7 @@ internal fun NativeTopNavigation(route: String, settingsOrigin: String, language
                     "progress" -> Icons.Default.TrendingUp
                     else -> if (active) Icons.Default.Favorite else Icons.Default.FavoriteBorder
                 }
-                val shape = RoundedCornerShape(12.dp)
+                val shape = SoftShape(12.dp)
                 Column(
                     modifier = (if (scrollable) Modifier.widthIn(min = 76.dp)
                         else Modifier.weight(1f)).heightIn(min = 56.dp)

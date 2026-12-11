@@ -3,6 +3,7 @@ package com.example.ui.components
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
@@ -46,7 +47,7 @@ internal val LocalOpenWorkoutHealth = staticCompositionLocalOf<() -> Unit> { {} 
         com.example.model.AppLanguage.RO -> ro
     }
     TrainPilotIconButton(onClick = open, modifier = Modifier.size(48.dp)
-        .liquidDropMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Button, live = false)
+        .liquidDropMaterial(palette, SoftShape(14.dp), GlassMaterialRole.Button, live = false)
         .testTag("workout_read_health")) {
         Icon(Icons.Default.FavoriteBorder, contentDescription = word(
             "Edzés egészségadatainak lekérése",

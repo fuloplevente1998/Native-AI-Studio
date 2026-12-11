@@ -1,6 +1,7 @@
 package com.repforge.app.ui.home
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import com.repforge.app.ui.theme.trainPilotClickable
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
@@ -151,7 +152,7 @@ internal fun QuickWorkoutScreen(outdoorOnly: Boolean, starting: Boolean,
                     if (demoOpenFailed) Text(demoWords[3], color = colors.danger)
                 }
                 if (NativeOutdoorStart.eligible(ex.id, ex.measurementType, ex.repUnit)) {
-                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(RoundedCornerShape(12.dp), enabled = !starting) { recordRoute = !recordRoute },
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(SoftShape(12.dp), enabled = !starting) { recordRoute = !recordRoute },
                         verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = recordRoute, onCheckedChange = { recordRoute = it }, enabled = !starting)
                         Text(text[7])

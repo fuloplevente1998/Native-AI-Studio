@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.PhotoLibrary
@@ -94,8 +95,8 @@ fun ProgressTabScreen(
     val activeSection = if (uiState.progressMainSection == 2) 2 else 0
     val selection = remember(palette) { palette.selectionColors() }
     val exerciseStatistics = activeSection == 2 && uiState.statsSubTab == 0
-    val selectorShape = RoundedCornerShape(if (palette.isLiquidGlass) 24.dp else 14.dp)
-    val tabShape = RoundedCornerShape(if (palette.isLiquidGlass) 20.dp else 10.dp)
+    val selectorShape = SoftShape(if (palette.isLiquidGlass) 24.dp else 14.dp)
+    val tabShape = SoftShape(if (palette.isLiquidGlass) 20.dp else 10.dp)
 
     val layoutBlocks = remember(uiState.language, strings, statisticsLabel) { listOf(
         PageLayoutBlock("photos", trL(uiState.language, "Fotógaléria", "Photo gallery", "Fotogalerie", "Galerie foto")),
@@ -235,13 +236,13 @@ fun ProgressTabScreen(
                             layout = layout,
                             photoBlock = {
                                 Surface(
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = SoftShape(16.dp),
                                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                                     modifier = Modifier
-                                        .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(16.dp))
+                                        .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(16.dp))
                                         .heightIn(min = 48.dp)
-                                        .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), RoundedCornerShape(16.dp))
-                                        .trainPilotClickable(RoundedCornerShape(16.dp)) { onOpenPhotos() }
+                                        .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), SoftShape(16.dp))
+                                        .trainPilotClickable(SoftShape(16.dp)) { onOpenPhotos() }
                                         .testTag("progress_open_private_photos")
                                 ) {
                                     Row(

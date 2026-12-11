@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.filled.Backup
@@ -170,8 +171,8 @@ fun StudioGoogleCloudSyncCard(
         }
     }
     @Composable fun ServiceBox(title: String, st: CloudSyncStatus, lastIso: String, extra: String, tag: String, failMessage: String?) {
-        Surface(shape = RoundedCornerShape(12.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true),
-            modifier = Modifier.fillMaxWidth().trainPilotGlassRim(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Tile).testTag(tag)) {
+        Surface(shape = SoftShape(12.dp), color = palette.glassTile(palette.surfaceElevated, elevated = true),
+            modifier = Modifier.fillMaxWidth().trainPilotGlassRim(palette, SoftShape(12.dp), GlassMaterialRole.Tile).testTag(tag)) {
             Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = palette.textPrimary, modifier = Modifier.weight(1f))
@@ -194,12 +195,12 @@ fun StudioGoogleCloudSyncCard(
     }
 
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = SoftShape(20.dp),
         color = palette.glassCardFill(palette.surfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .trainPilotGlassMaterial(palette, RoundedCornerShape(20.dp))
-            .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(20.dp))
+            .trainPilotGlassMaterial(palette, SoftShape(20.dp))
+            .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(20.dp))
             .trainPilotAnimatedExpansion()
             .testTag("studio_google_cloud_card")
     ) {
@@ -213,14 +214,14 @@ fun StudioGoogleCloudSyncCard(
             // #352: one row – icon, title, a small status mark and the arrow; the whole row toggles.
                 Row(
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                    .testTag("settings_google_expand").trainPilotClickable(RoundedCornerShape(10.dp)) { cloudExpanded = !cloudExpanded }
+                    .testTag("settings_google_expand").trainPilotClickable(SoftShape(10.dp)) { cloudExpanded = !cloudExpanded }
                     .semantics { stateDescription = if (cloudExpanded) tr(lang, "Lenyitva", "Expanded", "Aufgeklappt", "Extins")
                         else tr(lang, "Összecsukva", "Collapsed", "Zugeklappt", "Restrâns") },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 if (!compact) Box(
-                    modifier = Modifier.size(42.dp).clip(RoundedCornerShape(12.dp)).background(palette.primary.copy(alpha = 0.16f)),
+                    modifier = Modifier.size(42.dp).clip(SoftShape(12.dp)).background(palette.primary.copy(alpha = 0.16f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(if (connected) Icons.Default.CloudDone else Icons.Default.CloudSync, null, tint = palette.primary, modifier = Modifier.size(22.dp))
@@ -285,7 +286,7 @@ fun StudioGoogleCloudSyncCard(
                 if (headerStatus == CloudSyncStatus.ERROR) TrainPilotOutlinedButton(
                     onClick = { activity?.let { settingsViewModel.connectGoogle(it) } },
                     enabled = !busyAny && activity != null,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(containerColor = palette.danger.copy(alpha = 0.16f)),
                     border = BorderStroke(1.dp, palette.danger),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_google_reconnect_btn")
@@ -297,7 +298,7 @@ fun StudioGoogleCloudSyncCard(
                 // 2806: simplified – one automatic switch (Drive + Calendar), Wi-Fi option, one sync button, one disconnect.
                 @Composable fun AutoRow(label: String, checked: Boolean, tag: String, onChange: (Boolean) -> Unit) {
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                        .trainPilotClickable(RoundedCornerShape(10.dp)) { onChange(!checked) }
+                        .trainPilotClickable(SoftShape(10.dp)) { onChange(!checked) }
                         .semantics { stateDescription = if (checked) tr(lang, "Be", "On", "An", "Pornit") else tr(lang, "Ki", "Off", "Aus", "Oprit") }
                         .testTag(tag), verticalAlignment = Alignment.CenterVertically) {
                         Text(label, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.weight(1f))
@@ -311,7 +312,7 @@ fun StudioGoogleCloudSyncCard(
                 com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                     onClick = syncCloudNow,
                     enabled = !busyAny && activity != null,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_google_sync_now_btn")
                 ) {
@@ -322,7 +323,7 @@ fun StudioGoogleCloudSyncCard(
                 TrainPilotOutlinedButton(
                     onClick = { showDisconnectSheet = true },
                     enabled = !busyAny,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(containerColor = palette.surfaceElevated),
                     border = BorderStroke(1.dp, palette.danger),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_google_disconnect_btn")
@@ -343,7 +344,7 @@ fun StudioGoogleCloudSyncCard(
                 com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                     onClick = { activity?.let { settingsViewModel.connectGoogle(it) } },
                     enabled = !busyAny && activity != null,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("settings_google_login_btn")
                 ) {
@@ -355,14 +356,14 @@ fun StudioGoogleCloudSyncCard(
 
             if (!compact) Text(driveHealthBackupSummary(lang), style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             if (!compact && gs.isBusy && gs.stageMessage.isNotBlank()) {
-                Surface(shape = RoundedCornerShape(10.dp), color = palette.primary.copy(alpha = 0.14f),
+                Surface(shape = SoftShape(10.dp), color = palette.primary.copy(alpha = 0.14f),
                     modifier = Modifier.fillMaxWidth().testTag("settings_google_sync_loading")) {
                     OperationFeedbackLine(OperationFeedbackKind.RUNNING, gs.stageMessage,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
                 }
             }
             if (!compact && !gs.isBusy && feedback == null && !gs.errorMessage.isNullOrBlank()) {
-                Surface(shape = RoundedCornerShape(10.dp), color = palette.danger.copy(alpha = 0.14f),
+                Surface(shape = SoftShape(10.dp), color = palette.danger.copy(alpha = 0.14f),
                     modifier = Modifier.fillMaxWidth().testTag("settings_google_sync_error")) {
                     OperationFeedbackLine(OperationFeedbackKind.FAILED, gs.errorMessage,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
@@ -447,7 +448,7 @@ internal fun GoogleDisconnectSheet(language: AppLanguage, onDismiss: () -> Unit,
                 "Deine gespeicherten Trainings bleiben auf dem Telefon.", "Antrenamentele salvate rămân pe telefon."),
                 style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             @Composable fun Option(title: String, detail: String, checked: Boolean, tag: String, onChange: (Boolean) -> Unit) {
-                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(RoundedCornerShape(10.dp)) { onChange(!checked) }
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).trainPilotClickable(SoftShape(10.dp)) { onChange(!checked) }
                     .testTag(tag), verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = checked, onCheckedChange = onChange, colors = CheckboxDefaults.colors(checkedColor = palette.primary))
                     Column(Modifier.weight(1f)) {
@@ -468,12 +469,12 @@ internal fun GoogleDisconnectSheet(language: AppLanguage, onDismiss: () -> Unit,
                     "Șterge backup-urile Drive și calendarul TrainPilot. Ireversibil."),
                 deleteData, "settings_google_disconnect_delete") { deleteData = it }
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TrainPilotOutlinedButton(onClick = onDismiss, shape = RoundedCornerShape(12.dp),
+                TrainPilotOutlinedButton(onClick = onDismiss, shape = SoftShape(12.dp),
                     border = com.repforge.app.ui.theme.trainPilotFrameStroke(BorderStroke(1.dp, palette.cardBorder)),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("settings_google_disconnect_cancel")) {
                     Text(tr(language, "Mégse", "Cancel", "Abbrechen", "Anulează"), color = palette.textPrimary, fontWeight = FontWeight.Bold)
                 }
-                TrainPilotOutlinedButton(onClick = { onConfirm(revoke, deleteData) }, shape = RoundedCornerShape(12.dp),
+                TrainPilotOutlinedButton(onClick = { onConfirm(revoke, deleteData) }, shape = SoftShape(12.dp),
                     border = BorderStroke(1.dp, palette.danger),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("settings_google_disconnect_confirm")) {
                     Text(tr(language, "Leválasztás", "Disconnect", "Trennen", "Deconectează"), color = palette.danger, fontWeight = FontWeight.Bold)

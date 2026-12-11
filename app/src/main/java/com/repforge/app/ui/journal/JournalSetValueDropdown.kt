@@ -12,6 +12,7 @@ import com.example.ui.components.TrainPilotDropdownMenu as DropdownMenu
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -32,7 +33,7 @@ internal fun JournalSetValueDropdown(value: String, label: String, tag: String, 
     choices: List<String>, customLabel: String, onChange: (String) -> Unit) {
     val colors = LocalTrainPilotColors.current
     val palette = LocalTrainPilotPalette.current
-    val shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else RoundedCornerShape(8.dp)
+    val shape = if (palette.isLiquidGlass) RoundedCornerShape(50) else SoftShape(8.dp)
     val fill = if (palette.isLiquidGlass) Color.Transparent else colors.card
     val material = if (palette.isLiquidGlass) Modifier.liquidDropMaterial(palette, shape, GlassMaterialRole.Input) else Modifier
     var expanded by remember(tag, enabled) { mutableStateOf(false) }

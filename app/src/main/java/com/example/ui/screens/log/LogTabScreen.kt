@@ -47,6 +47,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -317,7 +318,7 @@ fun LogTabScreen(
         rootInset = 0.dp,
         localWindow = true,
         top = {
-            val shape = RoundedCornerShape(18.dp)
+            val shape = SoftShape(18.dp)
             Surface(
                 shape = shape,
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
@@ -364,14 +365,14 @@ fun LogTabScreen(
                                 }
                             }
                             Surface(
-                                shape = RoundedCornerShape(14.dp),
+                                shape = SoftShape(14.dp),
                                 color = palette.glassTintedTile(palette.surfaceCard),
                                 modifier = Modifier
                                     .weight(1f)
                                     .padding(horizontal = 10.dp)
-                                    .trainPilotGlassRim(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Input)
-                                    .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
-                                    .trainPilotClickable(RoundedCornerShape(14.dp)) { showInlineCalendar = !showInlineCalendar }
+                                    .trainPilotGlassRim(palette, SoftShape(14.dp), GlassMaterialRole.Input)
+                                    .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.5f), SoftShape(14.dp))
+                                    .trainPilotClickable(SoftShape(14.dp)) { showInlineCalendar = !showInlineCalendar }
                                     .testTag("log_month_picker_button")
                             ) {
                                 Row(
@@ -451,12 +452,12 @@ fun LogTabScreen(
                             // 2779: one tap back to the whole list, without opening the calendar (also after a month change).
                             if (!filterAllMonths) {
                                 Surface(
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = SoftShape(10.dp),
                                     color = palette.glassTile(palette.surfaceCard),
                                     modifier = Modifier
                                         .padding(end = 6.dp)
-                                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(10.dp))
-                                        .trainPilotClickable(RoundedCornerShape(10.dp)) {
+                                        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
+                                        .trainPilotClickable(SoftShape(10.dp)) {
                                             intervalStartDay = null
                                             intervalEndDay = null
                                             filterAllMonths = true
@@ -486,7 +487,7 @@ fun LogTabScreen(
         ) {
             LazyColumn(
                 state = logListState,
-                modifier = Modifier.fillMaxSize().then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp)) else Modifier.trainPilotListPanel()).testTag("log_tab_screen"),
+                modifier = Modifier.fillMaxSize().then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel()).testTag("log_tab_screen"),
                 contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter,
                     end = TrainPilotCardSpacing.ScreenGutter, top = 4.dp + topInset, bottom = 24.dp + bottomInset)
             ) {
@@ -538,7 +539,7 @@ internal fun CompactJournalSearchField(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = SoftShape(14.dp)
     var focused by remember { mutableStateOf(false) }
     val edge = remember(palette.cardBorder, focused) {
         Brush.verticalGradient(listOf(
@@ -596,7 +597,7 @@ internal fun LogWorkoutCard(
     exercises: List<com.example.model.ExerciseItem> = emptyList()
 ) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(16.dp)
+    val shape = SoftShape(16.dp)
     val external = entry.originDevice == "external"
     val iconTint = if (!external && entry.isOutdoorRun) palette.success else palette.primary
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
@@ -604,7 +605,7 @@ internal fun LogWorkoutCard(
         shape = shape,
         color = Color.Transparent,
         modifier = Modifier.fillMaxWidth()
-            .trainPilotClickable(RoundedCornerShape(8.dp), stretchOnDrag = true) { onOpenDetailAlways() }
+            .trainPilotClickable(SoftShape(8.dp), stretchOnDrag = true) { onOpenDetailAlways() }
             .testTag("log_card_${entry.id}")
     ) {
         Row(
@@ -670,10 +671,10 @@ internal fun LogWorkoutCard(
             if (entry.photoCount > 0) {
                 val lang = com.example.localization.LocalTrainPilotStrings.current.language
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = SoftShape(8.dp),
                     color = palette.glassTile(palette.surfaceElevated, elevated = true),
                     modifier = Modifier
-                        .trainPilotClickable(RoundedCornerShape(8.dp)) { onOpenDetailAlways() }
+                        .trainPilotClickable(SoftShape(8.dp)) { onOpenDetailAlways() }
                         .testTag("journal_photos_badge_${entry.id}")
                 ) {
                     Row(

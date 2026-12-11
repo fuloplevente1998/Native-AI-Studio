@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.DropdownMenu
@@ -73,7 +74,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-internal val calendarDayShape = RoundedCornerShape(10.dp)
+internal val calendarDayShape = SoftShape(10.dp)
 internal val calendarDayColumnGap = 4.dp
 internal val calendarDayRowGap = 2.dp
 
@@ -160,12 +161,12 @@ internal fun CalendarActionChip(
     negative: Boolean = false
 ) {
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = SoftShape(10.dp),
         color = if (negative) com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeBackground else color.copy(alpha = 0.14f),
         modifier = modifier
             .heightIn(min = 48.dp)
-            .trainPilotFrame(1.dp, if (negative) com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeOutline.copy(alpha = 0.7f) else color.copy(alpha = 0.45f), RoundedCornerShape(10.dp))
-            .trainPilotClickable(RoundedCornerShape(10.dp)) { onClick() }
+            .trainPilotFrame(1.dp, if (negative) com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeOutline.copy(alpha = 0.7f) else color.copy(alpha = 0.45f), SoftShape(10.dp))
+            .trainPilotClickable(SoftShape(10.dp)) { onClick() }
     ) {
         Box(
             contentAlignment = Alignment.Center,
@@ -204,17 +205,17 @@ internal fun PlannerFieldTile(
         )
         Box(modifier = Modifier.fillMaxWidth()) {
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = SoftShape(14.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .liquidDropMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Input)
+                    .liquidDropMaterial(palette, SoftShape(14.dp), GlassMaterialRole.Input)
                     .trainPilotBorder(
                         1.dp,
                         if (expanded) palette.primary else palette.cardBorder,
-                        RoundedCornerShape(14.dp)
+                        SoftShape(14.dp)
                     )
-                    .trainPilotClickable(RoundedCornerShape(14.dp)) {
+                    .trainPilotClickable(SoftShape(14.dp)) {
                         if (!dropdownOptions.isNullOrEmpty() && onSelectOption != null) {
                             expanded = !expanded
                         } else {
@@ -267,7 +268,7 @@ internal fun PlannerFieldTile(
                     expanded = expanded,
                     onDismissRequest = { expanded = false },
                     containerColor = palette.surfaceCard,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     border = TrainPilotFrames.stroke(1.dp, palette.primary.copy(alpha = 0.7f)),
                     modifier = Modifier
                         .heightIn(max = 260.dp)
@@ -314,7 +315,7 @@ internal fun PlannerFieldTile(
 @Composable
 internal fun CalendarReplanSurface(content: @Composable () -> Unit) {
     val palette = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(24.dp)
+    val shape = SoftShape(24.dp)
     val panel: @Composable (Color) -> Unit = { fill ->
         Surface(
             shape = shape,

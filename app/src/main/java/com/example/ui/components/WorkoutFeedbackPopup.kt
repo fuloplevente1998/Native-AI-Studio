@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -52,7 +53,7 @@ internal fun WorkoutFeedbackPopup(
                         keys.forEach { key ->
                             val chosen = selected == key
                             val paint = workoutFeedbackPaint(p, key, chosen)
-                            val shape = RoundedCornerShape(12.dp)
+                            val shape = SoftShape(12.dp)
                             Surface(shape = shape, color = paint.fill, border = BorderStroke(1.dp, paint.border),
                                 modifier = Modifier.weight(1f).heightIn(min = 54.dp)
                                     .trainPilotGlassRim(p, shape, if (chosen) GlassMaterialRole.Selection else GlassMaterialRole.Button)
@@ -103,7 +104,7 @@ internal fun feedbackSummaryLabel(effort: String?, language: String): String =
 internal fun WorkoutFeedbackAction(text: String, primary: Boolean, enabled: Boolean,
     modifier: Modifier = Modifier, onClick: () -> Unit) {
     val p = LocalTrainPilotPalette.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = SoftShape(14.dp)
     val fill = if (primary) {
         if (p.isLiquidGlass) p.glassStateTile(p.primary, p.primary, strong = true) else p.primary
     } else p.glassTile(p.surfaceElevated, elevated = true)

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
@@ -62,7 +63,7 @@ fun WorkoutRouteMapDialog(route: RouteCoordinatesUiModel, onDismiss: () -> Unit,
                     if (com.example.ui.theme.LocalTrainPilotPalette.current.isLiquidGlass) {
                         com.example.ui.components.TrainPilotRedCloseButton(onClick = onDismiss, testTag = "route_close", closeDescription = text.getString(com.repforge.app.R.string.journal_close))
                     } else IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)
-                        .testTag("route_close").clip(RoundedCornerShape(12.dp)).background(colors.danger)) {
+                        .testTag("route_close").clip(SoftShape(12.dp)).background(colors.danger)) {
                         Icon(Icons.Default.Close, text.getString(com.repforge.app.R.string.journal_close), tint = colors.dangerText)
                     }
                 }
@@ -77,7 +78,7 @@ fun WorkoutRouteMapDialog(route: RouteCoordinatesUiModel, onDismiss: () -> Unit,
                 }
                 androidx.compose.material3.Surface(
                     modifier = Modifier.fillMaxWidth().weight(1f).testTag("route_map_canvas"),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = SoftShape(20.dp),
                     color = colors.card2,
                     border = TrainPilotFrames.stroke(1.dp, colors.selectedBorder)
                 ) {

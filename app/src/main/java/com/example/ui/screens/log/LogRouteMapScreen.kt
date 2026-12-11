@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material3.HorizontalDivider
@@ -78,12 +79,12 @@ fun LogRouteMapScreen(
         )
 
         Surface(
-            shape = RoundedCornerShape(22.dp),
+            shape = SoftShape(22.dp),
             color = palette.glassTile(palette.surfaceCard),
             modifier = Modifier
                 .fillMaxWidth()
-                .trainPilotGlassRim(palette, RoundedCornerShape(22.dp))
-                .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(22.dp))
+                .trainPilotGlassRim(palette, SoftShape(22.dp))
+                .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(22.dp))
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
@@ -107,7 +108,7 @@ fun LogRouteMapScreen(
                         )
                     }
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = SoftShape(10.dp),
                         color = palette.success.copy(alpha = 0.16f)
                     ) {
                         Text(

@@ -34,6 +34,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Timer
@@ -141,12 +142,12 @@ fun ActiveStrengthWorkoutScreen(
         // 1) Sticky Rest Timer above Previous/Next (Compact flat mode by default; transitions to Large mode when scrolling down or swiping/tapping)
         // 2) Sticky < Előző | Következő > buttons
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = SoftShape(20.dp),
             color = palette.glassCardFill(palette.background), // 2776 (A): darker dock; 2810/3: glass bar in Liquid Glass
             modifier = Modifier
                 .fillMaxWidth()
                 .activeWorkoutDockFrame(palette.background, palette.primary, 20.dp, glass = palette.isLiquidGlass)
-                .paletteGradientChrome(palette, RoundedCornerShape(20.dp))
+                .paletteGradientChrome(palette, SoftShape(20.dp))
                 .pointerInput(restVisible, isRestTimerLargeMode) {
                     if (!restVisible) return@pointerInput
                     detectVerticalDragGestures { _, dragAmount ->
@@ -257,7 +258,7 @@ fun ActiveStrengthWorkoutScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp),
-                shape = RoundedCornerShape(12.dp)
+                shape = SoftShape(12.dp)
             ) {
                 Icon(Icons.Default.Add, contentDescription = null, tint = palette.primary, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
@@ -286,16 +287,16 @@ internal fun SetValuePill(
 ) {
     val palette = LocalTrainPilotPalette.current
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = SoftShape(10.dp),
         color = palette.background.copy(alpha = 0.65f),
         modifier = Modifier
             .width(64.dp)
             .trainPilotBorder(
                 width = 1.dp,
                 color = if (highlighted) palette.primary else palette.cardBorder,
-                shape = RoundedCornerShape(10.dp)
+                shape = SoftShape(10.dp)
             )
-            .trainPilotClickable(RoundedCornerShape(10.dp)) { onClick() }
+            .trainPilotClickable(SoftShape(10.dp)) { onClick() }
     ) {
         Text(
             text = valueText,

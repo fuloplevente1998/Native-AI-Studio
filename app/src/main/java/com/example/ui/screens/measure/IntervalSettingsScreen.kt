@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
@@ -126,11 +127,11 @@ fun IntervalSettingsScreen(
         }
         item {
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = SoftShape(18.dp),
                 color = palette.glassTile(palette.surfaceCard),
-                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(18.dp))
+                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(18.dp))
                     .fillMaxWidth()
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(
@@ -163,7 +164,7 @@ fun IntervalSettingsScreen(
                 onClick = {
                     onSaveAndStartIntervals(workSec, restSec, rounds, sound, vibration, autoStep)
                 },
-                shape = RoundedCornerShape(14.dp),
+                shape = SoftShape(14.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("studio_interval_save_start")
@@ -188,11 +189,11 @@ internal fun IntervalStepperCard(
     val palette = LocalTrainPilotPalette.current
     val strings = com.example.localization.LocalTrainPilotStrings.current
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = SoftShape(18.dp),
         color = palette.glassTile(palette.surfaceCard),
-        modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(18.dp))
+        modifier = Modifier.trainPilotGlassRim(palette, SoftShape(18.dp))
             .fillMaxWidth()
-            .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(18.dp))
+            .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
     ) {
         Row(
             modifier = Modifier

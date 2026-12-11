@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
@@ -233,7 +234,7 @@ internal fun HealthRecordBrowser(day: String, channel: String, type: String, lan
 
             // Unified Elevated Filter Card (Kezdőnap -> Zárónap + Source Pills)
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = SoftShape(22.dp),
                 color = colors.card,
                 border = BorderStroke(1.dp, colors.line),
                 modifier = Modifier.fillMaxWidth()
@@ -374,7 +375,7 @@ internal fun HealthRecordBrowser(day: String, channel: String, type: String, lan
                         if (current.rows.isEmpty()) {
                             item {
                                 Surface(
-                                    shape = RoundedCornerShape(18.dp),
+                                    shape = SoftShape(18.dp),
                                     color = colors.card,
                                     border = BorderStroke(1.dp, colors.line),
                                     modifier = Modifier.fillMaxWidth()
@@ -454,8 +455,8 @@ private fun DateBoundBox(
     val colors = LocalTrainPilotColors.current
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
-            .trainPilotClickable(RoundedCornerShape(14.dp), onClick = onClick)
+            .clip(SoftShape(14.dp))
+            .trainPilotClickable(SoftShape(14.dp), onClick = onClick)
             .padding(vertical = 4.dp, horizontal = 4.dp)
             .heightIn(min = 52.dp)
             .testTag(testTag),
@@ -490,7 +491,7 @@ private fun SourceFilterPill(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalTrainPilotColors.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = SoftShape(14.dp)
     if (selected) {
         Button(
             onClick = onClick,
@@ -557,9 +558,9 @@ internal fun HealthRecordCard(row: HealthRecordRow, language: String, sourceName
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .border(com.repforge.app.ui.theme.TrainPilotFrames.stroke(1.dp, colors.line), RoundedCornerShape(22.dp))
+            .border(com.repforge.app.ui.theme.TrainPilotFrames.stroke(1.dp, colors.line), SoftShape(22.dp))
             .testTag(tag),
-        shape = RoundedCornerShape(22.dp),
+        shape = SoftShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = colors.card)
     ) {
         Column(
@@ -650,8 +651,8 @@ internal fun HealthRecordCard(row: HealthRecordRow, language: String, sourceName
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .trainPilotClickable(RoundedCornerShape(10.dp)) { expanded = !expanded }
+                        .clip(SoftShape(10.dp))
+                        .trainPilotClickable(SoftShape(10.dp)) { expanded = !expanded }
                         .padding(vertical = 4.dp)
                         .testTag("health_record_expand_${row.id}"),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -713,7 +714,7 @@ internal fun HealthRecordCard(row: HealthRecordRow, language: String, sourceName
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(SoftShape(10.dp))
                                 .background(colors.card2)
                                 .testTag("health_record_series_${row.id}_${offset + index}")
                                 .padding(horizontal = 10.dp, vertical = 8.dp),

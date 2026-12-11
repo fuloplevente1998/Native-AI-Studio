@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LocalContentColor
@@ -178,8 +179,8 @@ fun TrainPilotTextField(
     val p = LocalTrainPilotPalette.current
     // Single-line Liquid controls are capsules; multiline fields keep readable corner space.
     val fieldShape = if (p.isLiquidGlass) {
-        if (singleLine) RoundedCornerShape(50) else RoundedCornerShape(20.dp)
-    } else RoundedCornerShape(14.dp)
+        if (singleLine) RoundedCornerShape(50) else SoftShape(20.dp)
+    } else SoftShape(14.dp)
     OutlinedTextField(value = value, onValueChange = onValueChange, modifier = modifier, enabled = enabled,
         readOnly = readOnly, textStyle = textStyle, label = label, placeholder = placeholder, leadingIcon = leadingIcon,
         trailingIcon = trailingIcon, prefix = prefix, suffix = suffix, supportingText = supportingText, isError = isError,
@@ -217,8 +218,8 @@ fun TrainPilotTextField(
     val p = LocalTrainPilotPalette.current
     // Single-line Liquid controls are capsules; multiline fields keep readable corner space.
     val fieldShape = if (p.isLiquidGlass) {
-        if (singleLine) RoundedCornerShape(50) else RoundedCornerShape(20.dp)
-    } else RoundedCornerShape(14.dp)
+        if (singleLine) RoundedCornerShape(50) else SoftShape(20.dp)
+    } else SoftShape(14.dp)
     OutlinedTextField(value = value, onValueChange = onValueChange, modifier = modifier, enabled = enabled,
         readOnly = readOnly, textStyle = textStyle, label = label, placeholder = placeholder, leadingIcon = leadingIcon,
         trailingIcon = trailingIcon, prefix = prefix, suffix = suffix, supportingText = supportingText, isError = isError,

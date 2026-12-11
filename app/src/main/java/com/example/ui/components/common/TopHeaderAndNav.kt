@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
@@ -176,7 +177,7 @@ fun TrainPilotGlobalTopHeaderAndNav(
                     startY = fadeStart, endY = size.height
                 ), blendMode = BlendMode.DstIn)
             }
-            .glassHeaderMaterial(palette, RoundedCornerShape(0.dp), preserveOriginalMaterial = true)
+            .glassHeaderMaterial(palette, SoftShape(0.dp), preserveOriginalMaterial = true)
             .testTag("top_header_glass_background"))
     }
     if (pillTrack != null) {
@@ -205,7 +206,7 @@ fun TrainPilotGlobalTopHeaderAndNav(
             ) {
                 BoxWithConstraints(
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                        .trainPilotClickable(RoundedCornerShape(10.dp)) { onSelectTab(MainTab.HOME) }
+                        .trainPilotClickable(SoftShape(10.dp)) { onSelectTab(MainTab.HOME) }
                         .padding(horizontal = 4.dp)
                         .testTag("top_bar_brand_home"),
                     contentAlignment = Alignment.CenterStart
@@ -641,7 +642,7 @@ fun TrainPilotBottomNavigationBar(
         tonalElevation = if (palette.isLiquidGlass) 0.dp else 8.dp,
         modifier = Modifier
             .fillMaxWidth()
-            .trainPilotGlassMaterial(palette, RoundedCornerShape(0.dp))
+            .trainPilotGlassMaterial(palette, SoftShape(0.dp))
             .trainPilotBorder(width = 1.dp, color = palette.cardBorder.copy(alpha = 0.6f))
     ) {
         Row(
@@ -671,7 +672,7 @@ fun TrainPilotBottomNavigationBar(
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .background(if (isSelected) selection.surface else Color.Transparent, RoundedCornerShape(12.dp))
+                        .background(if (isSelected) selection.surface else Color.Transparent, SoftShape(12.dp))
                         .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelectTab(tab) })
                         .padding(vertical = 6.dp)
                         .testTag("bottom_nav_${tab.name.lowercase()}"),

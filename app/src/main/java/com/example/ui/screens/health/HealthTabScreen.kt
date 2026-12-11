@@ -44,6 +44,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.Watch
 import androidx.compose.material.icons.Icons
@@ -265,7 +266,7 @@ fun HealthTabScreen(
                             trailingIcon = { Icon(Icons.Default.DateRange, contentDescription = null) }
                         )
                         Box(Modifier.matchParentSize().padding(top = 8.dp)
-                            .trainPilotClickable(RoundedCornerShape(14.dp)) { datePickerOpen = true }
+                            .trainPilotClickable(SoftShape(14.dp)) { datePickerOpen = true }
                             .testTag("health_weight_date_field"))
                     }
                     if (datePickerOpen) com.example.ui.components.CompactDatePickerDialog(pickedDate, uiState.language.name.lowercase(),
@@ -390,7 +391,7 @@ fun HealthTabScreen(
                                 }
                             },
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("health_weight_photo_camera"),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = SoftShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = palette.surfaceElevated, contentColor = palette.textPrimary)
                         ) {
                             Icon(Icons.Default.PhotoCamera, contentDescription = null, tint = palette.primary)
@@ -409,7 +410,7 @@ fun HealthTabScreen(
                                 }
                             },
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("health_weight_photo_gallery"),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = SoftShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = palette.surfaceElevated, contentColor = palette.textPrimary)
                         ) {
                             Icon(Icons.Default.PhotoLibrary, contentDescription = null, tint = palette.primary)
@@ -478,11 +479,11 @@ fun HealthTabScreen(
         when (id) {
             "today" -> {
                 Surface(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = SoftShape(24.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier
-                        .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(24.dp))
-                        .trainPilotBorder(1.2.dp, palette.primary.copy(alpha = 0.55f), RoundedCornerShape(24.dp))
+                        .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(24.dp))
+                        .trainPilotBorder(1.2.dp, palette.primary.copy(alpha = 0.55f), SoftShape(24.dp))
                 ) {
                     Column(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -495,12 +496,12 @@ fun HealthTabScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(14.dp),
+                                shape = SoftShape(14.dp),
                                 color = palette.glassControlFill(palette.selectionColors().surface, GlassMaterialRole.Selection),
                                 modifier = Modifier
                                     .size(38.dp)
-                                    .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Selection) else Modifier)
-                                    .trainPilotBorder(1.dp, palette.selectionColors().border, RoundedCornerShape(14.dp))
+                                    .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, SoftShape(14.dp), GlassMaterialRole.Selection) else Modifier)
+                                    .trainPilotBorder(1.dp, palette.selectionColors().border, SoftShape(14.dp))
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
@@ -560,7 +561,7 @@ fun HealthTabScreen(
                 }
             }
             "weekly" -> {
-                val goalShape = RoundedCornerShape(14.dp)
+                val goalShape = SoftShape(14.dp)
                 Column(
                     Modifier.fillMaxWidth()
                         .trainPilotBorder(1.dp, palette.sectionBorder, goalShape)
@@ -584,7 +585,7 @@ fun HealthTabScreen(
                 }
             }
             "body_fitness" -> {
-                val shape = RoundedCornerShape(20.dp)
+                val shape = SoftShape(20.dp)
                 Surface(
                     shape = shape,
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
@@ -600,15 +601,15 @@ fun HealthTabScreen(
             }
             "weight" -> {
                 Surface(
-                    shape = RoundedCornerShape(20.dp),
+                    shape = SoftShape(20.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier
-                        .fillMaxWidth().trainPilotGlassMaterial(palette, RoundedCornerShape(20.dp))
+                        .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(20.dp))
                         .testTag("health_weight_card")
                         .trainPilotBorder(
                             width = 1.dp,
                             color = if (uiState.expandedHealthWeightLog) palette.selectionColors().border else palette.cardBorder,
-                            shape = RoundedCornerShape(20.dp)
+                            shape = SoftShape(20.dp)
                         )
                 ) {
                     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -616,7 +617,7 @@ fun HealthTabScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 48.dp)
-                                .healthDetailsToggle(uiState.expandedHealthWeightLog, uiState.language, RoundedCornerShape(14.dp)) {
+                                .healthDetailsToggle(uiState.expandedHealthWeightLog, uiState.language, SoftShape(14.dp)) {
                                     onToggleHealthSection("weight")
                                 }
                                 .testTag("health_weight_log_header"),

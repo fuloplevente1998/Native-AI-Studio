@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -131,9 +132,9 @@ fun ExerciseDetailScreen(
                         reservedWidth = 184.dp,
                     )
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = SoftShape(12.dp),
                         color = palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.18f)),
-                        modifier = Modifier.trainPilotBorder(1.dp, palette.primary, RoundedCornerShape(12.dp))
+                        modifier = Modifier.trainPilotBorder(1.dp, palette.primary, SoftShape(12.dp))
                     ) {
                         Text(
                             text = exercise.category.localized(state.language),
@@ -152,7 +153,7 @@ fun ExerciseDetailScreen(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(48.dp)
-                            .trainPilotClickable(RoundedCornerShape(12.dp), enabled = !state.libraryMutationBusy) { onToggleFavorite(exercise.id) }
+                            .trainPilotClickable(SoftShape(12.dp), enabled = !state.libraryMutationBusy) { onToggleFavorite(exercise.id) }
                             .semantics { contentDescription = favoriteLabel }
                             .testTag("studio_exercise_favorite")
                     ) {
@@ -169,11 +170,11 @@ fun ExerciseDetailScreen(
 
             // Metadata table: Eszköz, Fő izmok, Másodlagos izmok
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 color = palette.glassTile(palette.surface),
-                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(16.dp))
+                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(16.dp))
                     .fillMaxWidth()
-                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
                     .testTag("exercise_detail_metadata_card")
             ) {
                 ExerciseDetailMetadata(exercise, state.language)
@@ -184,10 +185,10 @@ fun ExerciseDetailScreen(
                 androidx.compose.runtime.mutableStateOf(AlternativeFilter.SAME_MUSCLE) }
             val altPool = remember(state.exercises) { quickWorkoutExercisePool(state.exercises, false) }
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = SoftShape(16.dp),
                 color = palette.glassTile(palette.surface),
                 modifier = Modifier.fillMaxWidth()
-                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(16.dp))
+                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
                     .testTag("exercise_detail_alternatives_card")
             ) {
                 ExerciseAlternativesSection(state, exercise, altPool, detailAltFilter, { detailAltFilter = it },
@@ -314,7 +315,7 @@ fun ExerciseDetailScreen(
             ) {
                 if (!state.exerciseSwapMode) TrainPilotOutlinedButton(
                     onClick = { onAddExerciseToWorkout(exercise) },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 50.dp)
@@ -325,7 +326,7 @@ fun ExerciseDetailScreen(
                 }
                 Button(
                     onClick = { onStartDemoWithExercise() },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = SoftShape(14.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = palette.primary,
                         contentColor = palette.onPrimary

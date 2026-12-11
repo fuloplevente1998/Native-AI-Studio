@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import com.example.model.AlternativeFilter
 import com.example.model.ExerciseItem
 import com.example.ui.viewmodel.TrainPilotUiState
@@ -58,7 +59,7 @@ internal fun ExerciseAlternativesSection(
     var expanded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(startExpanded) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).testTag("exercise_alternatives")) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            .trainPilotClickable(RoundedCornerShape(12.dp)) { expanded = !expanded }
+            .trainPilotClickable(SoftShape(12.dp)) { expanded = !expanded }
             .testTag("exercise_alternatives_toggle"), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text(trW(state.language, "Alternatívák ehhez: ${selectedActive.localizedName(state.language)}",
                 "Alternatives to ${selectedActive.localizedName(state.language)}",
@@ -92,8 +93,8 @@ internal fun ExerciseAlternativesSection(
                     style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(alternatives, key = { it.id }) { alt ->
-                    Row(Modifier.width(176.dp).clip(RoundedCornerShape(12.dp))
-                        .trainPilotClickable(RoundedCornerShape(12.dp)) { onPick(alt) }
+                    Row(Modifier.width(176.dp).clip(SoftShape(12.dp))
+                        .trainPilotClickable(SoftShape(12.dp)) { onPick(alt) }
                         .padding(vertical = 4.dp)
                         .testTag("exercise_alternative_${alt.id}"),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,

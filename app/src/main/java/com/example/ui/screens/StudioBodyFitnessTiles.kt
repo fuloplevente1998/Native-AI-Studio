@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -141,7 +142,7 @@ internal fun StudioBodyFitnessTiles(state: TrainPilotUiState, layout: PageLayout
             val timestamp = reading?.let {
                 Instant.ofEpochMilli(it.atMs).atZone(zone).format(DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.SHORT).withLocale(Locale.forLanguageTag(state.language.code)))
             }
-            val shape = RoundedCornerShape(12.dp)
+            val shape = SoftShape(12.dp)
             Surface(
                 shape = shape,
                 // 2811/G4: inner tile of the "Test és fittség" panel = translucent tile + Tile rim (no own lens).

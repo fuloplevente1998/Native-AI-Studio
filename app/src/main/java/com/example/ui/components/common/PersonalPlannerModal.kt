@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ExpandLess
@@ -65,11 +66,11 @@ import com.example.localization.LocalTrainPilotStrings
 /** No backdrop per form field: reuse the shared bounded glass control and rim. */
 @Composable
 private fun Modifier.plannerGlassField(palette: TrainPilotPalette): Modifier =
-    liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Input, live = false)
+    liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Input, live = false)
 
 @Composable
 private fun Modifier.plannerGlassSection(palette: TrainPilotPalette): Modifier =
-    if (palette.isLiquidGlass) liquidDropMaterial(palette, RoundedCornerShape(14.dp), GlassMaterialRole.Tile, live = false) else this
+    if (palette.isLiquidGlass) liquidDropMaterial(palette, SoftShape(14.dp), GlassMaterialRole.Tile, live = false) else this
 
 @Composable
 fun PersonalPlannerModalDialog(
@@ -266,7 +267,7 @@ fun PersonalPlannerModalDialog(
         val isOpen = openDropdownKey == dropdownKey
         Box(modifier = modifier) {
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = SoftShape(12.dp),
                 color = if (palette.isLiquidGlass) Color.Transparent else palette.surface,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -274,9 +275,9 @@ fun PersonalPlannerModalDialog(
                     .trainPilotBorder(
                         1.dp,
                         if (isOpen) palette.primary else palette.cardBorder,
-                        RoundedCornerShape(12.dp)
+                        SoftShape(12.dp)
                     )
-                    .trainPilotClickable(RoundedCornerShape(12.dp)) {
+                    .trainPilotClickable(SoftShape(12.dp)) {
                         openDropdownKey = if (isOpen) null else dropdownKey
                     }
                     .let { if (testTag.isNotEmpty()) it.testTag(testTag) else it }
@@ -317,7 +318,7 @@ fun PersonalPlannerModalDialog(
                 expanded = isOpen,
                 onDismissRequest = { openDropdownKey = null },
                 containerColor = palette.background,
-                shape = RoundedCornerShape(12.dp),
+                shape = SoftShape(12.dp),
                 border = TrainPilotFrames.stroke(1.dp, palette.primary.copy(alpha = 0.7f)),
                 modifier = Modifier
                     .widthIn(min = 210.dp, max = 290.dp)
@@ -411,12 +412,12 @@ fun PersonalPlannerModalDialog(
                 item(key = "goal", contentType = "section") {
                     // 1. Cél és edzettség
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,
                         modifier = Modifier
                             .fillMaxWidth()
                             .plannerGlassSection(palette)
-                            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+                            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
                     ) {
                         Column(
                             modifier = Modifier.padding(12.dp),
@@ -472,11 +473,11 @@ fun PersonalPlannerModalDialog(
                     val progressionLabels = progressions.map { it?.let { code -> labels.progressionName(lang, code) } ?: defaultChoice }
 
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,
                         modifier = Modifier.fillMaxWidth()
                         .plannerGlassSection(palette)
-                            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+                            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
                     ) {
                         Column(
                             modifier = Modifier.padding(12.dp),
@@ -510,12 +511,12 @@ fun PersonalPlannerModalDialog(
                 item(key = "equipment", contentType = "section") {
                     // 2. Felszerelés (Több opció egyidejű kijelölése)
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,
                         modifier = Modifier
                             .fillMaxWidth()
                             .plannerGlassSection(palette)
-                            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+                            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
                     ) {
                         Column(
                             modifier = Modifier.padding(12.dp),
@@ -545,7 +546,7 @@ fun PersonalPlannerModalDialog(
                             val isEquipmentOpen = openDropdownKey == "equipment"
                             Box(modifier = Modifier.fillMaxWidth()) {
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = SoftShape(12.dp),
                                     color = if (palette.isLiquidGlass) Color.Transparent else palette.surface,
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -553,9 +554,9 @@ fun PersonalPlannerModalDialog(
                                         .trainPilotBorder(
                                             1.dp,
                                             if (isEquipmentOpen) palette.primary else palette.cardBorder,
-                                            RoundedCornerShape(12.dp)
+                                            SoftShape(12.dp)
                                         )
-                                        .trainPilotClickable(RoundedCornerShape(12.dp)) {
+                                        .trainPilotClickable(SoftShape(12.dp)) {
                                             openDropdownKey = if (isEquipmentOpen) null else "equipment"
                                         }
                                         .testTag("profile_equipment_box")
@@ -594,7 +595,7 @@ fun PersonalPlannerModalDialog(
                                     expanded = isEquipmentOpen,
                                     onDismissRequest = { openDropdownKey = null },
                                     containerColor = palette.background,
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = SoftShape(12.dp),
                                     border = TrainPilotFrames.stroke(1.dp, palette.primary.copy(alpha = 0.7f)),
                                     modifier = Modifier
                                         .widthIn(min = 250.dp, max = 320.dp)
@@ -611,11 +612,11 @@ fun PersonalPlannerModalDialog(
                                                     Box(
                                                         modifier = Modifier
                                                             .size(20.dp)
-                                                            .clip(RoundedCornerShape(4.dp))
+                                                            .clip(SoftShape(4.dp))
                                                             .trainPilotBorder(
                                                                 1.5.dp,
                                                                 if (isChecked) palette.primary else palette.textSecondary,
-                                                                RoundedCornerShape(4.dp)
+                                                                SoftShape(4.dp)
                                                             )
                                                             .background(if (isChecked) palette.primary else Color.Transparent),
                                                         contentAlignment = Alignment.Center
@@ -662,12 +663,12 @@ fun PersonalPlannerModalDialog(
                 item(key = "schedule", contentType = "section") {
                     // 3. Edzésbeosztás
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,
                         modifier = Modifier
                             .fillMaxWidth()
                             .plannerGlassSection(palette)
-                            .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+                            .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
                     ) {
                         Column(
                             modifier = Modifier.padding(12.dp),
@@ -724,12 +725,12 @@ fun PersonalPlannerModalDialog(
                 item(key = "restrictions", contentType = "section") {
                     // 4. Korlátozások (Piros kiemeléssel, fölé nyíló legördülő menükkel)
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = SoftShape(14.dp),
                         color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,
                         modifier = Modifier
                             .fillMaxWidth()
                             .plannerGlassSection(palette)
-                            .trainPilotFrame(1.dp, palette.cardBorder, RoundedCornerShape(14.dp))
+                            .trainPilotFrame(1.dp, palette.cardBorder, SoftShape(14.dp))
                     ) {
                         Column(
                             modifier = Modifier.padding(12.dp),
@@ -759,7 +760,7 @@ fun PersonalPlannerModalDialog(
                             val isMusclesOpen = openDropdownKey == "excluded_muscles"
                             Box(modifier = Modifier.fillMaxWidth()) {
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = SoftShape(12.dp),
                                     color = if (palette.isLiquidGlass) Color.Transparent else palette.surface,
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -767,9 +768,9 @@ fun PersonalPlannerModalDialog(
                                         .border(
                                             1.dp,
                                             if (isMusclesOpen) Color(0xFFFF6E6E) else Color(0xFF7A1B28),
-                                            RoundedCornerShape(12.dp)
+                                            SoftShape(12.dp)
                                         )
-                                        .trainPilotClickable(RoundedCornerShape(12.dp)) {
+                                        .trainPilotClickable(SoftShape(12.dp)) {
                                             openDropdownKey = if (isMusclesOpen) null else "excluded_muscles"
                                         }
                                         .testTag("profile_excluded_muscles_box")
@@ -813,7 +814,7 @@ fun PersonalPlannerModalDialog(
                                     expanded = isMusclesOpen,
                                     onDismissRequest = { openDropdownKey = null },
                                     containerColor = palette.surface,
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = SoftShape(12.dp),
                                     border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFF6E6E)),
                                     modifier = Modifier
                                         .widthIn(min = 240.dp, max = 300.dp)
@@ -830,11 +831,11 @@ fun PersonalPlannerModalDialog(
                                                     Box(
                                                         modifier = Modifier
                                                             .size(20.dp)
-                                                            .clip(RoundedCornerShape(4.dp))
+                                                            .clip(SoftShape(4.dp))
                                                             .trainPilotBorder(
                                                                 1.5.dp,
                                                                 if (isChecked) palette.primary else palette.textSecondary,
-                                                                RoundedCornerShape(4.dp)
+                                                                SoftShape(4.dp)
                                                             )
                                                             .background(if (isChecked) palette.primary else Color.Transparent),
                                                         contentAlignment = Alignment.Center
@@ -862,7 +863,7 @@ fun PersonalPlannerModalDialog(
                             val isExercisesOpen = openDropdownKey == "excluded_exercises"
                             Box(modifier = Modifier.fillMaxWidth()) {
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = SoftShape(12.dp),
                                     color = if (palette.isLiquidGlass) Color.Transparent else palette.surface,
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -870,9 +871,9 @@ fun PersonalPlannerModalDialog(
                                         .border(
                                             1.dp,
                                             if (isExercisesOpen) Color(0xFFFF6E6E) else Color(0xFF7A1B28),
-                                            RoundedCornerShape(12.dp)
+                                            SoftShape(12.dp)
                                         )
-                                        .trainPilotClickable(RoundedCornerShape(12.dp)) {
+                                        .trainPilotClickable(SoftShape(12.dp)) {
                                             openDropdownKey = if (isExercisesOpen) null else "excluded_exercises"
                                         }
                                         .testTag("profile_excluded_exercises_box")
@@ -916,7 +917,7 @@ fun PersonalPlannerModalDialog(
                                     expanded = isExercisesOpen,
                                     onDismissRequest = { openDropdownKey = null },
                                     containerColor = palette.surface,
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = SoftShape(12.dp),
                                     border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFF6E6E)),
                                     modifier = Modifier
                                         .widthIn(min = 250.dp, max = 310.dp)
@@ -933,11 +934,11 @@ fun PersonalPlannerModalDialog(
                                                     Box(
                                                         modifier = Modifier
                                                             .size(20.dp)
-                                                            .clip(RoundedCornerShape(4.dp))
+                                                            .clip(SoftShape(4.dp))
                                                             .trainPilotBorder(
                                                                 1.5.dp,
                                                                 if (isChecked) palette.primary else palette.textSecondary,
-                                                                RoundedCornerShape(4.dp)
+                                                                SoftShape(4.dp)
                                                             )
                                                             .background(if (isChecked) palette.primary else Color.Transparent),
                                                         contentAlignment = Alignment.Center
@@ -1028,7 +1029,7 @@ fun PersonalPlannerModalDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp).testTag("planner_save_button"),
-                shape = RoundedCornerShape(12.dp)
+                shape = SoftShape(12.dp)
             ) {
                 Text(
                     tr(

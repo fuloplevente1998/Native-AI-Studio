@@ -43,6 +43,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -191,12 +192,12 @@ fun CalendarPlannerScreen(
                         listOf("A", "B").forEach { sp ->
                             val isSel = splitSel == sp
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = SoftShape(10.dp),
                                 color = if (isSel) palette.primary else palette.surfaceElevated,
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
-                                    .trainPilotClickable(RoundedCornerShape(10.dp)) { splitSel = sp }
+                                    .trainPilotClickable(SoftShape(10.dp)) { splitSel = sp }
                             ) {
                                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 10.dp)) {
                                     Text(trW(state.language, "Alap $sp", "Day $sp", "Tag $sp", "Ziua $sp"), fontWeight = FontWeight.Bold, color = if (isSel) palette.onPrimary else palette.textPrimary)
@@ -215,12 +216,12 @@ fun CalendarPlannerScreen(
                         listOf("08:00", "10:00", "16:00", "18:00").forEach { tm ->
                             val isSel = timeSel == tm
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = SoftShape(8.dp),
                                 color = if (isSel) palette.primary else palette.surfaceElevated,
                                 modifier = Modifier
                                     .weight(1f)
                                     .heightIn(min = 48.dp)
-                                    .trainPilotClickable(RoundedCornerShape(8.dp)) { timeSel = tm }
+                                    .trainPilotClickable(SoftShape(8.dp)) { timeSel = tm }
                             ) {
                                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 8.dp)) {
                                     Text(tm, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = if (isSel) palette.onPrimary else palette.textPrimary)
@@ -284,12 +285,12 @@ fun CalendarPlannerScreen(
                         onPlus = { targetDay = (targetDay + 1).coerceAtMost(displayedYearMonth.lengthOfMonth()) }
                     )
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = SoftShape(10.dp),
                         color = palette.glassTile(palette.surfaceElevated, elevated = true),
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp)
-                            .trainPilotClickable(RoundedCornerShape(10.dp)) { shiftAllFollowing = !shiftAllFollowing }
+                            .trainPilotClickable(SoftShape(10.dp)) { shiftAllFollowing = !shiftAllFollowing }
                     ) {
                         Row(
                             modifier = Modifier.padding(10.dp),
@@ -374,12 +375,12 @@ fun CalendarPlannerScreen(
                 ) {
                     options.forEach { (canonicalVal, displayLabel) ->
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = SoftShape(10.dp),
                             color = palette.glassTile(palette.surfaceElevated, elevated = true),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 48.dp)
-                                .trainPilotClickable(RoundedCornerShape(10.dp)) {
+                                .trainPilotClickable(SoftShape(10.dp)) {
                                     when (fieldKey) {
                                         "cadence" -> onUpdatePlanningParams(canonicalVal, state.planningFirstDayHu, state.planningStartDate, state.planningTime, state.planningDurationMin, state.planningWeeksCount)
                                         "firstDay" -> onUpdatePlanningParams(state.planningCadenceHu, canonicalVal, state.planningStartDate, state.planningTime, state.planningDurationMin, state.planningWeeksCount)
@@ -430,12 +431,12 @@ fun CalendarPlannerScreen(
           ) {
             // 1. EXACT SCREENSHOT 7 CALENDAR CARD
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = SoftShape(22.dp),
                 color = palette.glassCardFill(palette.surfaceCard),
                 modifier = Modifier
                     .fillMaxWidth().testTag("calendar_month_panel")
-                    .trainPilotGlassMaterial(palette, RoundedCornerShape(22.dp))
-                    .trainPilotBorder(1.25.dp, palette.sectionBorder, RoundedCornerShape(22.dp))
+                    .trainPilotGlassMaterial(palette, SoftShape(22.dp))
+                    .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(22.dp))
                     // Horizontal swipe changes month (left = next, right = previous); the arrows stay.
                     // Only horizontal drags past the touch slop are consumed: day taps and vertical
                     // page scrolling keep working.
@@ -470,13 +471,13 @@ fun CalendarPlannerScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = SoftShape(12.dp),
                             color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                             modifier = Modifier
                                 .size(if (palette.isLiquidGlass) 48.dp else 36.dp)
-                                .liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Button)
-                                .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(10.dp))
-                                .trainPilotClickable(RoundedCornerShape(10.dp)) { openedDay = null; onSelectMonth(displayedYearMonth.minusMonths(1).toString()) }
+                                .liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Button)
+                                .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
+                                .trainPilotClickable(SoftShape(10.dp)) { openedDay = null; onSelectMonth(displayedYearMonth.minusMonths(1).toString()) }
                                 .testTag("calendar_prev_month")
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -496,13 +497,13 @@ fun CalendarPlannerScreen(
 
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = SoftShape(12.dp),
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceElevated,
                                 modifier = Modifier
                                     .size(if (palette.isLiquidGlass) 48.dp else 36.dp)
-                                .liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Button)
-                                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(10.dp))
-                                    .trainPilotClickable(RoundedCornerShape(10.dp)) { openedDay = null; onSelectMonth(displayedYearMonth.plusMonths(1).toString()) }
+                                .liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Button)
+                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
+                                    .trainPilotClickable(SoftShape(10.dp)) { openedDay = null; onSelectMonth(displayedYearMonth.plusMonths(1).toString()) }
                                     .testTag("calendar_next_month")
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
@@ -516,12 +517,12 @@ fun CalendarPlannerScreen(
 
                             if (state.currentSubScreen == SubScreen.CALENDAR_PLANNER) {
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = SoftShape(12.dp),
                                     color = palette.danger.copy(alpha = 0.12f),
                                     modifier = Modifier
                                         .size(48.dp)
-                                        .border(1.dp, palette.danger.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
-                                        .trainPilotClickable(RoundedCornerShape(12.dp)) { onBack() }
+                                        .border(1.dp, palette.danger.copy(alpha = 0.5f), SoftShape(12.dp))
+                                        .trainPilotClickable(SoftShape(12.dp)) { onBack() }
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Text(
@@ -635,14 +636,14 @@ fun CalendarPlannerScreen(
             }
             // The planner follows the month panel and scrolls with it on short windows.
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = SoftShape(22.dp),
                 color = palette.glassCardFill(palette.surfaceCard),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = if (palette.isLiquidGlass) 0.dp else 4.dp)
                     .testTag("calendar_planning_block")
-                    .trainPilotGlassMaterial(palette, RoundedCornerShape(22.dp))
-                    .trainPilotBorder(TrainPilotFrames.panelWidth, palette.cardBorder, RoundedCornerShape(22.dp))
+                    .trainPilotGlassMaterial(palette, SoftShape(22.dp))
+                    .trainPilotBorder(TrainPilotFrames.panelWidth, palette.cardBorder, SoftShape(22.dp))
             ) {
                 Column(
                     modifier = Modifier.padding(6.dp),
@@ -670,7 +671,7 @@ fun CalendarPlannerScreen(
                         CalendarPrimaryGlassButton(
                             onClick = { onOpenReplanModal(true) },
                             modifier = Modifier.heightIn(min = 48.dp).testTag("calendar_replan_action"),
-                            shape = RoundedCornerShape(14.dp)
+                            shape = SoftShape(14.dp)
                         ) {
                             Text(
                                 text = trW(state.language, "Újratervezés", "Replan", "Neu planen", "Replanificare"),
@@ -764,12 +765,12 @@ fun CalendarPlannerScreen(
                         com.repforge.app.ui.theme.TrainPilotNegativeButton(
                             onClick = onRequestClearCalendar, enabled = !state.calendarClearBusy,
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                .trainPilotGlassRim(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Button)
+                                .trainPilotGlassRim(palette, SoftShape(12.dp), GlassMaterialRole.Button)
                                 .semantics { contentDescription = trW(state.language, "Naptár ürítése", "Clear calendar", "Kalender leeren", "Șterge calendarul") }.testTag("calendar_clear_action")) {
                             Text(trW(state.language, "Ürítés", "Clear", "Leeren", "Șterge"), maxLines = 1)
                         }
                         CalendarPrimaryGlassButton(onClick = onPlanMonthlyWorkouts, enabled = !state.calendarClearBusy,
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SoftShape(16.dp),
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("calendar_plan_action")) {
                             Text(trW(state.language, "Tervezés", "Plan workouts", "Trainings planen", "Planifică"), fontWeight = FontWeight.Bold)
                         }
@@ -804,12 +805,12 @@ fun CalendarPlannerScreen(
         ) {
             // 2. INTERACTIVE DAY ACTIONS CARD (Módosítás, Áthelyezés, Törlés, Visszavonás)
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = SoftShape(18.dp),
                 color = palette.glassCardFill(palette.surfaceCard),
                 modifier = Modifier
                     .fillMaxWidth().testTag("calendar_day_actions")
-                    .trainPilotGlassMaterial(palette, RoundedCornerShape(18.dp))
-                    .trainPilotBorder(TrainPilotFrames.panelWidth, palette.cardBorder, RoundedCornerShape(18.dp))
+                    .trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                    .trainPilotBorder(TrainPilotFrames.panelWidth, palette.cardBorder, SoftShape(18.dp))
             ) {
                 Column(
                     modifier = Modifier.padding(8.dp),
@@ -833,7 +834,7 @@ fun CalendarPlannerScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(14.dp))
+                                    .clip(SoftShape(14.dp))
                                     .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                     .padding(12.dp),
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -857,11 +858,11 @@ fun CalendarPlannerScreen(
                                     }
                                     if (isDone) {
                                         Surface(
-                                            shape = RoundedCornerShape(8.dp),
+                                            shape = SoftShape(8.dp),
                                             color = palette.primary.copy(alpha = 0.16f),
                                             modifier = Modifier
                                                 .heightIn(min = 48.dp)
-                                                .trainPilotClickable(RoundedCornerShape(8.dp)) {
+                                                .trainPilotClickable(SoftShape(8.dp)) {
                                                     openedDay = null
                                                     onOpenWorkoutDetail(ev.id)
                                                 }
@@ -884,7 +885,7 @@ fun CalendarPlannerScreen(
                                             onStartPlannedWorkout(ev.id)
                                         },
                                         enabled = !state.isWorkoutSessionActive && !state.isSavingWorkout,
-                                        shape = RoundedCornerShape(14.dp),
+                                        shape = SoftShape(14.dp),
                                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                             .testTag("calendar_start_planned_${ev.id}")
                                     ) {
@@ -1043,7 +1044,7 @@ fun CalendarPlannerScreen(
                     TrainPilotGlassPrimaryButton(
                         onClick = { onApplyReplan(selectedNewStartDate, selectedFirstDay, selectedProgObj?.id ?: "") },
                         enabled = selectedProgObj != null && !state.libraryMutationBusy,
-                        shape = RoundedCornerShape(16.dp),
+                        shape = SoftShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = palette.primary,
                             contentColor = palette.onPrimary

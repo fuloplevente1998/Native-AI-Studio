@@ -61,6 +61,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -321,7 +322,7 @@ fun ActiveWorkoutScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(SoftShape(12.dp))
                         .background(colors.card2)
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -352,7 +353,7 @@ fun ActiveWorkoutScreen(
                     enabled = selectedIndex > 0 && state.timerOwner == "phone" && !state.isFinishing,
                     colors = WorkoutControlAppearance.secondaryColors(),
                     border = WorkoutControlAppearance.secondaryBorder(selectedIndex > 0 && state.timerOwner == "phone" && !state.isFinishing),
-                    shape = RoundedCornerShape(12.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                    shape = SoftShape(12.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Text(strings.getString(R.string.native_workout_previous))
                 }
                 Text("${if (state.exercises.isEmpty()) 0 else selectedIndex + 1} / ${state.exercises.size}", color = colors.muted)
@@ -465,7 +466,7 @@ fun ActiveWorkoutScreen(
                     Button(
                         onClick = { viewModel.openExercisePicker() },
                         modifier = Modifier.fillMaxWidth().height(48.dp),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = SoftShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = colors.card2)
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, tint = colors.accent)
@@ -484,9 +485,9 @@ fun ActiveWorkoutScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(64.dp)
-                                        .clip(RoundedCornerShape(8.dp))
+                                        .clip(SoftShape(8.dp))
                                         .background(colors.card)
-                                        .trainPilotBorder(1.dp, colors.line, RoundedCornerShape(8.dp))
+                                        .trainPilotBorder(1.dp, colors.line, SoftShape(8.dp))
                                 ) {
                                     com.repforge.app.ui.theme.TrainPilotNegativeIconButton(
                                         onClick = { viewModel.deletePhoto(photo.id) },
@@ -552,7 +553,7 @@ fun ActiveWorkoutScreen(
                 com.repforge.app.ui.theme.TrainPilotSaveButton(
                     onClick = { viewModel.openFinishModal() },
                     modifier = Modifier.weight(1f).height(48.dp),
-                    shape = RoundedCornerShape(12.dp)) {
+                    shape = SoftShape(12.dp)) {
                     Icon(Icons.Default.Check, contentDescription = null, tint = androidx.compose.material3.LocalContentColor.current)
                     Spacer(Modifier.width(6.dp))
                     Text(strings.getString(R.string.native_workout_finish), color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.Bold)
@@ -561,7 +562,7 @@ fun ActiveWorkoutScreen(
                 com.repforge.app.ui.theme.TrainPilotNegativeButton(
                     onClick = { viewModel.openDiscardModal() },
                     modifier = Modifier.height(48.dp).testTag("workout_discard"),
-                    shape = RoundedCornerShape(12.dp)) {
+                    shape = SoftShape(12.dp)) {
                     Text("✕", color = androidx.compose.material3.LocalContentColor.current, fontWeight = FontWeight.Bold)
                 }
             }
@@ -589,7 +590,7 @@ fun ActiveWorkoutScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .trainPilotClickable(RoundedCornerShape(12.dp)) { viewModel.addExerciseToWorkout(libEx) }
+                                .trainPilotClickable(SoftShape(12.dp)) { viewModel.addExerciseToWorkout(libEx) }
                                 .padding(vertical = 10.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
@@ -690,7 +691,7 @@ fun ActiveWorkoutHeader(
     val strings = remember(context, language) { nativeResources(context, language) }
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
-        shape = RoundedCornerShape(16.dp),
+        shape = SoftShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = colors.card)
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
@@ -750,9 +751,9 @@ fun ActiveWorkoutHeader(
                 // Ownership átadás / átvétel gomb
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(SoftShape(8.dp))
                         .background(colors.card2)
-                        .trainPilotClickable(RoundedCornerShape(8.dp), onClick = onOwnershipAction)
+                        .trainPilotClickable(SoftShape(8.dp), onClick = onOwnershipAction)
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -790,7 +791,7 @@ fun ExerciseCardItem(
     var manualDistance by remember(exercise.sets.firstOrNull()?.setId) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = SoftShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = colors.card),
         border = TrainPilotFrames.stroke(1.dp, colors.line)
     ) {
@@ -1148,8 +1149,8 @@ fun RestTimerFloatingBar(
     val colors = LocalTrainPilotColors.current
     val context = LocalContext.current
     val strings = remember(context, language) { nativeResources(context, language) }
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colors.card2)
-        .trainPilotBorder(1.dp, colors.emphasisBorder, RoundedCornerShape(14.dp)).padding(horizontal = 12.dp, vertical = 4.dp)) {
+    Column(Modifier.fillMaxWidth().clip(SoftShape(14.dp)).background(colors.card2)
+        .trainPilotBorder(1.dp, colors.emphasisBorder, SoftShape(14.dp)).padding(horizontal = 12.dp, vertical = 4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("⏱ ${remainingSec / 60}:${(remainingSec % 60).toString().padStart(2, '0')}",
                 color = colors.accentText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
@@ -1167,7 +1168,7 @@ fun RestTimerFloatingBar(
             TextButton(onClick = { onAdjust(-15) }, enabled = canAdjust) { Text("-15s", color = colors.text, fontSize = 11.sp) }
             TextButton(onClick = { onAdjust(15) }, enabled = canAdjust) { Text("+15s", color = colors.text, fontSize = 11.sp) }
             Button(onClick = onSkip, enabled = canAdjust, modifier = Modifier.testTag("workout_rest_skip"),
-                shape = RoundedCornerShape(8.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.accent)) {
+                shape = SoftShape(8.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.accent)) {
                 Text(strings.getString(R.string.native_workout_component_skip), color = colors.onAccent,
                     fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
@@ -1205,7 +1206,7 @@ fun FinishWorkoutDialog(
                     com.repforge.app.ui.theme.TrainPilotSaveButton(
                         onClick = { onConfirm(key) },
                         modifier = Modifier.fillMaxWidth().height(42.dp),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = SoftShape(10.dp)
                     ) {
                         Text(label, color = androidx.compose.material3.LocalContentColor.current, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                     }
@@ -1213,7 +1214,7 @@ fun FinishWorkoutDialog(
                 com.repforge.app.ui.theme.TrainPilotNegativeButton(
                     onClick = { onConfirm("pain") },
                     modifier = Modifier.fillMaxWidth().height(42.dp),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = SoftShape(10.dp)
                 ) {
                     Text(strings.getString(R.string.native_workout_feedback_pain), color = androidx.compose.material3.LocalContentColor.current, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }

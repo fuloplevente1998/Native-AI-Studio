@@ -38,6 +38,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.ExpandLess
@@ -337,7 +338,7 @@ fun WorkoutSummaryScreen(
 
 
         item(key = "summary_stats") {
-            val shape = RoundedCornerShape(16.dp)
+            val shape = SoftShape(16.dp)
             Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
                 modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).trainPilotGlassRim(palette, shape)
                     .testTag("workout_summary_stats")) {
@@ -366,7 +367,7 @@ fun WorkoutSummaryScreen(
         }
 
         if (uiState.activeWorkoutExercises.isNotEmpty()) item(key = "exercise_feedback_heading") {
-            val shape = RoundedCornerShape(16.dp)
+            val shape = SoftShape(16.dp)
             Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
                 modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).trainPilotGlassRim(palette, shape)) {
                 Column(Modifier.padding(horizontal = 10.dp)) {
@@ -418,11 +419,11 @@ fun WorkoutSummaryScreen(
         }
         if (photosExpanded) item(key = "summary_photos") {
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = SoftShape(20.dp),
                 color = palette.glassTile(palette.surfaceCard),
-                modifier = Modifier.trainPilotGlassRim(palette, RoundedCornerShape(20.dp))
+                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(20.dp))
                     .fillMaxWidth()
-                    .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(20.dp))
+                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(20.dp))
                     .testTag("workout_summary_photos_card")
             ) {
                 Column(
@@ -447,11 +448,11 @@ fun WorkoutSummaryScreen(
                         categories.forEach { (catKey, catLabel) ->
                             val isSelected = selectedPhotoCategory == catKey
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = SoftShape(10.dp),
                                 color = if (isSelected) palette.primary else palette.surfaceElevated,
                                 modifier = Modifier
                                     .weight(1f)
-                                    .trainPilotClickable(RoundedCornerShape(10.dp)) { selectedPhotoCategory = catKey }
+                                    .trainPilotClickable(SoftShape(10.dp)) { selectedPhotoCategory = catKey }
                                     .testTag("summary_photo_cat_$catKey")
                             ) {
                                 Box(
@@ -489,7 +490,7 @@ fun WorkoutSummaryScreen(
                                 }
                             },
                             enabled = !uiState.isSavingWorkout && !photoBusy,
-                            shape = RoundedCornerShape(12.dp),
+                            shape = SoftShape(12.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = palette.surfaceElevated,
                                 contentColor = palette.textPrimary
@@ -519,7 +520,7 @@ fun WorkoutSummaryScreen(
                                 }
                             },
                             enabled = !uiState.isSavingWorkout && !photoBusy,
-                            shape = RoundedCornerShape(12.dp),
+                            shape = SoftShape(12.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = palette.surfaceElevated,
                                 contentColor = palette.textPrimary
@@ -568,11 +569,11 @@ fun WorkoutSummaryScreen(
                                 }
 
                                 Surface(
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = SoftShape(12.dp),
                                     color = palette.glassTile(palette.surfaceElevated, elevated = true),
                                     modifier = Modifier
                                         .size(width = 96.dp, height = 120.dp)
-                                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(12.dp))
+                                        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(12.dp))
                                 ) {
                                     Box(modifier = Modifier.fillMaxSize()) {
                                         if (bitmap != null) {
@@ -673,7 +674,7 @@ fun WorkoutSummaryScreen(
         item(key = "summary_exit_actions") {
             TrainPilotOutlinedButton(
                 onClick = onPauseAndExit,
-                shape = RoundedCornerShape(14.dp),
+                shape = SoftShape(14.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp)
@@ -685,7 +686,7 @@ fun WorkoutSummaryScreen(
             Spacer(modifier = Modifier.height(8.dp))
             com.repforge.app.ui.theme.TrainPilotNegativeButton(
                 onClick = onDiscardWorkout,
-                shape = RoundedCornerShape(14.dp),
+                shape = SoftShape(14.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
@@ -699,7 +700,7 @@ fun WorkoutSummaryScreen(
 }
     com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
         onClick = onSaveWorkout, enabled = !uiState.isSavingWorkout && !photoBusy,
-        shape = RoundedCornerShape(14.dp), liveMaterial = false,
+        shape = SoftShape(14.dp), liveMaterial = false,
         modifier = Modifier.fillMaxWidth().padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 8.dp)
             .heightIn(min = 50.dp).testTag("save_workout_summary_button")) {
         Text(tr(lang, "Mentés a naplóba", "Save to journal", "Im Protokoll speichern", "Salvează în jurnal"),

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import com.example.ui.components.TrainPilotDropdownMenu as DropdownMenu
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,7 +41,7 @@ internal fun MapAppearanceSelector(
     val palette = LocalTrainPilotPalette.current
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     var expanded by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(12.dp)
+    val shape = SoftShape(12.dp)
     val useMapLiquidPaint = outdoorLiquidControls && palette.isLiquidGlass
     fun labelFor(choice: MapAppearance): String = when (choice) {
         MapAppearance.FOLLOW_APP -> when (lang) {

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreVert
@@ -124,13 +125,13 @@ internal fun ProgramCardContent(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                            .trainPilotClickable(RoundedCornerShape(12.dp)) { onActivateProgram() }
+                            .trainPilotClickable(SoftShape(12.dp)) { onActivateProgram() }
                             .testTag("${tagPrefix}program_activate_button_${program.id}")
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = SoftShape(12.dp),
                             color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.primary,
-                            modifier = Modifier.liquidDropMaterial(palette, RoundedCornerShape(12.dp), GlassMaterialRole.Button,
+                            modifier = Modifier.liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Button,
                                 live = false)
                                 .testTag("${tagPrefix}program_activate_visual_${program.id}")
                         ) {
@@ -146,7 +147,7 @@ internal fun ProgramCardContent(
                     }
                 } else {
                     Surface(
-                        shape = RoundedCornerShape(if (emphasizeActiveBadge) 14.dp else 10.dp),
+                        shape = SoftShape(if (emphasizeActiveBadge) 14.dp else 10.dp),
                         color = palette.primary,
                         modifier = Modifier
                             .padding(vertical = 4.dp)
@@ -172,7 +173,7 @@ internal fun ProgramCardContent(
                 contentAlignment = Alignment.CenterEnd,
                 modifier = Modifier
                     .size(48.dp)
-                    .trainPilotClickable(RoundedCornerShape(10.dp)) { onOpenMoreActions() }
+                    .trainPilotClickable(SoftShape(10.dp)) { onOpenMoreActions() }
                     .semantics {
                         contentDescription = trW(
                             language,

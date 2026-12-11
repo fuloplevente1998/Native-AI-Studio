@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -272,11 +273,11 @@ fun ExerciseLibraryScreen(
             localWindow = true,
             top = {
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = SoftShape(18.dp),
                     color = if (palette.isLiquidGlass) Color.Transparent else palette.surface,
                     modifier = Modifier.fillMaxWidth()
-                        .pinnedListGlassMaterial(palette, RoundedCornerShape(18.dp))
-                        .trainPilotBorder(1.dp, palette.cardBorder, RoundedCornerShape(18.dp))
+                        .pinnedListGlassMaterial(palette, SoftShape(18.dp))
+                        .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(18.dp))
                 ) {
                     Column(Modifier.padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         val addLabel = trW(state.language, "Új gyakorlat", "New exercise", "Neue Übung", "Exercițiu nou")
@@ -289,7 +290,7 @@ fun ExerciseLibraryScreen(
                                     if (state.exerciseSwapMode) {
                                         if (canRemove) {
                                             Box(Modifier.size(48.dp)
-                                                .trainPilotClickable(RoundedCornerShape(12.dp)) { confirmRemove = true }
+                                                .trainPilotClickable(SoftShape(12.dp)) { confirmRemove = true }
                                                 .testTag("exercise_library_remove_active"), contentAlignment = Alignment.Center) {
                                                 Icon(Icons.Default.DeleteOutline, removeLabel, tint = palette.danger)
                                             }
@@ -379,12 +380,12 @@ fun ExerciseLibraryScreen(
             bottom = {
         if (!state.exerciseSwapMode && state.quickWorkoutQueue.isNotEmpty()) {
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = SoftShape(14.dp),
                 color = if (palette.isLiquidGlass) Color.Transparent else palette.glassStateTile(palette.primary, palette.primary.copy(alpha = 0.14f)),
                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
-                    .pinnedListGlassMaterial(palette, RoundedCornerShape(14.dp))
+                    .pinnedListGlassMaterial(palette, SoftShape(14.dp))
                     .testTag("exercise_library_fixed_queue")
-                    .trainPilotBorder(1.5.dp, palette.primary, RoundedCornerShape(14.dp))
+                    .trainPilotBorder(1.5.dp, palette.primary, SoftShape(14.dp))
             ) {
                 Row(
                     modifier = Modifier
@@ -405,7 +406,7 @@ fun ExerciseLibraryScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
                         onClick = onStartQueuedWorkout,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = SoftShape(10.dp),
                         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = palette.glassControlFill(palette.primary, GlassMaterialRole.Selection),
@@ -424,7 +425,7 @@ fun ExerciseLibraryScreen(
         ) { scrollModifier, topInset, bottomInset ->
         LazyColumn(
             modifier = scrollModifier.padding(top = 4.dp)
-                .then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, RoundedCornerShape(24.dp))
+                .then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp))
                     else Modifier.trainPilotListPanel())
                 .testTag("exercise_library_scroll"),
             contentPadding = PaddingValues(top = topInset, bottom = bottomInset)

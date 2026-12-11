@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
@@ -38,7 +39,7 @@ internal fun TrainPilotDropdownMenu(
     if (p.isLiquidGlass) {
         DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest,
             modifier = modifier, scrollState = scrollState,
-            shape = shape ?: RoundedCornerShape(12.dp),
+            shape = shape ?: SoftShape(12.dp),
             containerColor = p.glassOverlayFill(p.surfaceCard), tonalElevation = 0.dp,
             border = border ?: BorderStroke(1.dp, p.cardBorder.copy(alpha = .60f))) {
             CompositionLocalProvider(LocalContentColor provides p.textPrimary) { content() }
@@ -66,14 +67,14 @@ internal fun WorkoutEditorDropdownMenu(
     val p = LocalTrainPilotPalette.current
     DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest,
         modifier = modifier, scrollState = scrollState,
-        shape = RoundedCornerShape(14.dp),
+        shape = SoftShape(14.dp),
         containerColor = workoutEditorFill(p, p.surfaceElevated), tonalElevation = 0.dp,
         border = workoutEditorFrame(p)) {
         CompositionLocalProvider(LocalContentColor provides p.textPrimary) { content() }
     }
 }
 
-private val menuSelectionShape = RoundedCornerShape(10.dp)
+private val menuSelectionShape = SoftShape(10.dp)
 
 internal fun Modifier.trainPilotMenuSelection(isSelected: Boolean, selectedFill: Color): Modifier =
     padding(horizontal = 4.dp, vertical = 2.dp)

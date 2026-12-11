@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.MaterialTheme
 import com.example.ui.components.TrainPilotSlider as Slider
 import androidx.compose.material3.SliderDefaults
@@ -112,13 +113,13 @@ fun GoalsEditDialog(
                     val isWeekly = period == com.example.model.WorkoutGoalPeriod.WEEKLY
                     val isMonthly = period == com.example.model.WorkoutGoalPeriod.MONTHLY
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = SoftShape(12.dp),
                         color = if (isWeekly) palette.primary else palette.surfaceCard,
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 44.dp)
-                            .trainPilotBorder(1.dp, if (isWeekly) palette.primary else palette.cardBorder, RoundedCornerShape(12.dp))
-                            .trainPilotClickable(RoundedCornerShape(12.dp)) { period = com.example.model.WorkoutGoalPeriod.WEEKLY }
+                            .trainPilotBorder(1.dp, if (isWeekly) palette.primary else palette.cardBorder, SoftShape(12.dp))
+                            .trainPilotClickable(SoftShape(12.dp)) { period = com.example.model.WorkoutGoalPeriod.WEEKLY }
                             .testTag("goal_period_weekly_btn")
                     ) {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp)) {
@@ -138,13 +139,13 @@ fun GoalsEditDialog(
                         }
                     }
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = SoftShape(12.dp),
                         color = if (isMonthly) palette.primary else palette.surfaceCard,
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 44.dp)
-                            .trainPilotBorder(1.dp, if (isMonthly) palette.primary else palette.cardBorder, RoundedCornerShape(12.dp))
-                            .trainPilotClickable(RoundedCornerShape(12.dp)) { period = com.example.model.WorkoutGoalPeriod.MONTHLY }
+                            .trainPilotBorder(1.dp, if (isMonthly) palette.primary else palette.cardBorder, SoftShape(12.dp))
+                            .trainPilotClickable(SoftShape(12.dp)) { period = com.example.model.WorkoutGoalPeriod.MONTHLY }
                             .testTag("goal_period_monthly_btn")
                     ) {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp)) {
@@ -167,9 +168,9 @@ fun GoalsEditDialog(
 
                 // 2. Dynamic summary card
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = SoftShape(12.dp),
                     color = palette.primary.copy(alpha = 0.12f),
-                    modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.35f), RoundedCornerShape(12.dp))
+                    modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.35f), SoftShape(12.dp))
                 ) {
                     Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(

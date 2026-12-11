@@ -51,7 +51,7 @@ object TrainPilotActionAppearance {
 /** For a confirmation dialog whose committed action can be either save or delete. */
 @Composable
 fun TrainPilotActionButton(positive: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier,
-    enabled: Boolean = true, shape: Shape = RoundedCornerShape(12.dp),
+    enabled: Boolean = true, shape: Shape = SoftShape(12.dp),
     contentPadding: PaddingValues = TrainPilotButtonLayout.ContentPadding, content: @Composable RowScope.() -> Unit) {
     val colors = if (positive) TrainPilotActionAppearance.saveColors() else TrainPilotActionAppearance.negativeColors()
     TrainPilotPressFeedback(colors, enabled, null) { feedbackColors, source ->
@@ -66,7 +66,7 @@ fun TrainPilotActionButton(positive: Boolean, onClick: () -> Unit, modifier: Mod
 
 @Composable
 fun TrainPilotSaveButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
-    shape: Shape = RoundedCornerShape(12.dp), contentPadding: PaddingValues = TrainPilotButtonLayout.ContentPadding,
+    shape: Shape = SoftShape(12.dp), contentPadding: PaddingValues = TrainPilotButtonLayout.ContentPadding,
     interactionSource: MutableInteractionSource? = null, content: @Composable RowScope.() -> Unit) {
     TrainPilotPressFeedback(TrainPilotActionAppearance.saveColors(), enabled, interactionSource) { feedbackColors, source ->
     OutlinedButton(onClick, modifier.heightIn(min = 48.dp)
@@ -79,7 +79,7 @@ fun TrainPilotSaveButton(onClick: () -> Unit, modifier: Modifier = Modifier, ena
 
 @Composable
 fun TrainPilotNegativeButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
-    shape: Shape = RoundedCornerShape(12.dp), contentPadding: PaddingValues = TrainPilotButtonLayout.ContentPadding,
+    shape: Shape = SoftShape(12.dp), contentPadding: PaddingValues = TrainPilotButtonLayout.ContentPadding,
     interactionSource: MutableInteractionSource? = null, content: @Composable RowScope.() -> Unit) {
     TrainPilotPressFeedback(TrainPilotActionAppearance.negativeColors(), enabled, interactionSource) { feedbackColors, source ->
     OutlinedButton(onClick, modifier.heightIn(min = 48.dp)
