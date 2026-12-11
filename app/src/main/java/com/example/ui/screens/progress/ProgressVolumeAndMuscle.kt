@@ -680,7 +680,8 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     // 2771: tip details open from the bottom instead of pushing the page down.
                                     if (expandedAdviceDetails) com.example.ui.components.TrainPilotScreenSheet(
                                         onDismiss = { expandedAdviceDetails = false },
-                                        testTag = "advice_details_sheet"
+                                        testTag = "advice_details_sheet",
+                                        floating = true
                                     ) {
                                         val lowMuscle = uiState.realMuscleLoads.minByOrNull { it.percentage }
                                         val latestPr = prRecords.firstOrNull()
