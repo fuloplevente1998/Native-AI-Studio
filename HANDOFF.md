@@ -33,7 +33,6 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 ## 1.7.2 kész (#537/#538 mainen, release `v1.7.2-2847-72e54f5531b2`)
 
 - Felszerelés chip egy sor, Alternatívák a részleteken, sorozatsor oszlopfejléc, képernyőkatalógus, fejléc ✎ testreszabás, fő nav felül/alul (Beállítások). [FIXES](docs/FIXES_172_gyujto.md), [Play szöveg](docs/play-release-notes/1.7.2.md).
-- Készüléken nem ellenőrzött: a liquid alsó fülsáv és a ✎ kinézete. Napló/Coach dock nincs jóváhagyva.
 
 ## 1.7.3 kiadva (`v1.7.3-2848-3bf9e316342a`, telefon `284800`, Wear `284802`); 1.7.4 gyűjtő (`claude/fixes-1-7-4`)
 
