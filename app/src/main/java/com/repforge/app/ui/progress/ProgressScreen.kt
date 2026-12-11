@@ -216,9 +216,9 @@ fun ProgressScreen(
                             val isSelected = ex.id == state.selectedExerciseId
                             Box(
                                 modifier = Modifier
-                                    .clip(SoftShape(8.dp).contentSafeShape())
+                                    .clip(SoftShape(12.dp).contentSafeShape())
                                     .background(if (isSelected) colors.accent else colors.card2)
-                                    .trainPilotClickable(SoftShape(8.dp)) { viewModel.selectExercise(ex.id) }
+                                    .trainPilotClickable(SoftShape(12.dp)) { viewModel.selectExercise(ex.id) }
                                     .testTag("progress_exercise_${ex.id}")
                                     .padding(horizontal = 10.dp, vertical = 6.dp)
                             ) {

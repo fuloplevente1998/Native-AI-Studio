@@ -315,10 +315,10 @@ fun HomeScreen(
                                             }
 
                                             Surface(
-                                                shape = SoftShape(8.dp),
+                                                shape = SoftShape(12.dp),
                                                 color = palette.glassControlFill(palette.selectionColors().surface, GlassMaterialRole.Selection),
-                                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(8.dp), GlassMaterialRole.Selection)
-                                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(8.dp))
+                                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(12.dp), GlassMaterialRole.Selection)
+                                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(12.dp))
                                             ) {
                                                 Text(
                                                     text = if (state.isWorkoutSessionActive) {

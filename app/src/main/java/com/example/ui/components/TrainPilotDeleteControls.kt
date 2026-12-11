@@ -43,7 +43,7 @@ internal fun TrainPilotDeleteIcon(onClick: () -> Unit, enabled: Boolean, tag: St
     val palette = LocalTrainPilotPalette.current
     val foreground = com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground
     val interaction = remember { MutableInteractionSource() }
-    val shape = SoftShape(8.dp)
+    val shape = SoftShape(12.dp)
     Box(
         Modifier.size(48.dp).testTag(tag)
             .clickable(enabled = enabled, interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),

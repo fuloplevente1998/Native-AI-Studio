@@ -343,7 +343,7 @@ private fun JournalSetCompletionChip(
     completed: Boolean, enabled: Boolean, label: String, tag: String, onChange: (Boolean) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
-    val shape = SoftShape(8.dp)
+    val shape = SoftShape(12.dp)
     val color = (if (completed) palette.textPrimary else palette.textSecondary)
         .copy(alpha = if (enabled) 1f else .56f)
     Box(

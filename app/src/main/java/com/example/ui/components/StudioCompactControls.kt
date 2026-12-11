@@ -99,8 +99,8 @@ internal fun StudioBilateralSetControls(item: ExerciseSetItem, selected: Boolean
             color = if (selected) palette.primary else palette.textPrimary)
     }
     val rir: @Composable () -> Unit = {
-        Surface(shape = SoftShape(8.dp), color = palette.glassTile(palette.surfaceCard),
-            modifier = Modifier.trainPilotGlassRim(palette, SoftShape(8.dp)).heightIn(min = 48.dp).trainPilotClickable(SoftShape(8.dp), onClick = onRir).testTag("bilateral_set_${item.setNumber}_rir")) {
+        Surface(shape = SoftShape(12.dp), color = palette.glassTile(palette.surfaceCard),
+            modifier = Modifier.trainPilotGlassRim(palette, SoftShape(12.dp)).heightIn(min = 48.dp).trainPilotClickable(SoftShape(12.dp), onClick = onRir).testTag("bilateral_set_${item.setNumber}_rir")) {
             Box(Modifier.padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
                 Text(if (item.actualRirProvided) "RIR ${item.rir}" else "RIR —",
                     style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, softWrap = false)

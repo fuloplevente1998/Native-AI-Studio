@@ -125,15 +125,15 @@ private fun ExerciseVideoPill(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-            .clip(SoftShape(8.dp).contentSafeShape())
+            .clip(SoftShape(12.dp).contentSafeShape())
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .semantics { contentDescription = "$label: $exerciseName" }
             .testTag("exercise_${if (youtube) "youtube" else "video"}_btn_${exerciseName.hashCode()}")
     ) {
         Surface(
-            shape = SoftShape(8.dp),
+            shape = SoftShape(12.dp),
             color = if (youtube) Color.Transparent else Color(0xFFE53935).copy(alpha = if (pressed) 0.85f else 1f),
-            modifier = Modifier.clip(SoftShape(8.dp).contentSafeShape()).then(if (palette.isLiquidGlass) Modifier.trainPilotPressIndication(SoftShape(8.dp), interaction) else Modifier.indication(interaction, ripple())).border(1.dp, Color(0xFFE53935).copy(alpha = if (youtube) 0.45f else 0f), SoftShape(8.dp))
+            modifier = Modifier.clip(SoftShape(12.dp).contentSafeShape()).then(if (palette.isLiquidGlass) Modifier.trainPilotPressIndication(SoftShape(12.dp), interaction) else Modifier.indication(interaction, ripple())).border(1.dp, Color(0xFFE53935).copy(alpha = if (youtube) 0.45f else 0f), SoftShape(12.dp))
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = if (compactIconOnly) 8.dp else 10.dp, vertical = 6.dp),
