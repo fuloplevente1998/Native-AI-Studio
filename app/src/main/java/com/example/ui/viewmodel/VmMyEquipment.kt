@@ -1,6 +1,5 @@
 package com.example.ui.viewmodel
 
-import com.example.model.MyEquipment
 import com.repforge.app.NativeDataReplacement
 import com.repforge.app.NativeTrainingProfile
 import kotlinx.coroutines.Dispatchers
@@ -20,11 +19,15 @@ internal fun TrainPilotViewModel.saveMyEquipment(location: String, gearLabels: L
     val context = nativeContext
     val scope = nativeScope
     if (store == null || context == null || scope == null) { onResult?.invoke(false); return }
+    // Capture before dispatch: a queued save must never target a newly restored profile.
+    val ticket = try { NativeDataReplacement.continuationForCurrentData(context) }
+        catch (_: IllegalStateException) { onResult?.invoke(false); return }
     val gear = gearLabels.map(String::trim).filter(String::isNotBlank).distinct()
     scope.launch {
         val saved = try {
             withContext(Dispatchers.IO) {
                 NativeDataReplacement.mutate(context) {
+                    ticket.requireCurrent(context)
                     val revised = NativeTrainingProfile.edit(JSONObject(store.current().profileJson),
                         buildMap {
                             put("gear", gear.joinToString(","))
@@ -34,6 +37,7 @@ internal fun TrainPilotViewModel.saveMyEquipment(location: String, gearLabels: L
                     store.saveTrainingProfile(revised)
                 }
             }
+            ticket.requireCurrent(context)
             true
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { false }

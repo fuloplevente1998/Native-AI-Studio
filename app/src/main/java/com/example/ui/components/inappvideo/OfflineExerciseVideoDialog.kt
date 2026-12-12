@@ -7,6 +7,13 @@ import android.view.TextureView
 import android.view.View
 import android.view.ViewOutlineProvider
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import com.example.model.AppLanguage
+import com.repforge.app.ui.theme.trainPilotPressIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -212,6 +219,34 @@ private fun ColumnScope.BundledExerciseVideoContent(
         }
     }
     ExerciseVideoControls(playback, fullscreen, toggleFullscreen)
+    ExerciseSpeedSelector(playback, fullscreen)
+}
+
+@Composable
+private fun ExerciseSpeedSelector(playback: OfflineExercisePlayback, fullscreen: Boolean) {
+    val palette = LocalTrainPilotPalette.current
+    val english = LocalTrainPilotStrings.current.language == AppLanguage.EN
+    val foreground = if (fullscreen) Color.White else palette.textPrimary
+    val shape = RoundedCornerShape(50)
+    val ready = playback.durationMs > 0
+    Row(Modifier.fillMaxWidth().clip(shape).selectableGroup()
+        .background(if (fullscreen) Color(0xFF171A22) else palette.surfaceElevated)
+        .border(1.dp, foreground.copy(alpha = .45f), shape).padding(2.dp)) {
+        ExercisePlaybackSpeed.entries.forEach { rate ->
+            val selected = playback.speed == rate
+            val source = remember { MutableInteractionSource() }
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(shape)
+                .background(if (selected) palette.primary else Color.Transparent)
+                .trainPilotPressIndication(shape, source, ready)
+                .selectable(selected, interactionSource = source, indication = null, enabled = ready,
+                    role = Role.RadioButton, onClick = { playback.selectSpeed(rate) })
+                .testTag("exercise_video_speed_${rate.name}"),
+                contentAlignment = Alignment.Center) {
+                Text(rate.label(english), style = MaterialTheme.typography.labelLarge,
+                    color = if (selected) palette.onPrimary else foreground, maxLines = 1)
+            }
+        }
+    }
 }
 
 @Composable

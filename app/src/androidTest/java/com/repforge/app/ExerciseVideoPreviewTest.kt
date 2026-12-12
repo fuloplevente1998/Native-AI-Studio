@@ -18,6 +18,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -88,11 +90,22 @@ class ExerciseVideoPreviewTest {
                     .config[SemanticsProperties.ProgressBarRangeInfo]
                 range.current > 0f
             }
+            val normal = compose.onNodeWithTag("exercise_video_speed_NORMAL")
+            val slower = compose.onNodeWithTag("exercise_video_speed_THREE_QUARTERS")
+            val half = compose.onNodeWithTag("exercise_video_speed_HALF")
+            normal.assertIsSelected()
+            playPause.performClick()
+            slower.performClick().assertIsSelected()
+            playPause.assertContentDescriptionEquals("Lejátszás").performClick()
             capture("exercise-video-$theme")
             compose.onNodeWithTag("exercise_video_expand").performClick()
             compose.onNodeWithTag("exercise_video_fullscreen").assertIsDisplayed()
             compose.onNodeWithTag("exercise_video_rendered").assertIsDisplayed()
+            slower.assertIsSelected()
+            half.performClick().assertIsSelected()
+            playPause.assertContentDescriptionEquals("Szünet")
             capture("exercise-video-$theme-fullscreen")
+            normal.performClick().assertIsSelected()
             compose.onNodeWithTag("exercise_video_expand").performClick()
             compose.onNodeWithTag("exercise_video_rounded").assertIsDisplayed()
             compose.onNodeWithTag("exercise_video_close").performClick()

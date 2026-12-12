@@ -1,5 +1,6 @@
 package com.example.followup.inappvideo
 
+import com.example.ui.components.inappvideo.ExercisePlaybackSpeed
 import com.example.ui.components.inappvideo.ExerciseVideoLoad
 import com.example.ui.components.inappvideo.EXERCISE_VIDEO_ORIGIN
 import com.example.ui.components.inappvideo.exerciseVideoPlayerEvent
@@ -14,6 +15,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class InAppVideoPolicyTest {
+    @Test fun offlineSpeedChoicesMatchTheirLocalizedRates() {
+        val rates = ExercisePlaybackSpeed.entries
+        assertEquals(listOf(.5f, .75f, 1f), rates.map { it.factor })
+        assertEquals(listOf("0,5×", "0,75×", "1×"), rates.map { it.label(false) })
+        assertEquals(listOf("0.5×", "0.75×", "1×"), rates.map { it.label(true) })
+    }
+
     private val selected = "MeIiIdhvXT4"
 
     @Test fun embedUsesOnlyTheSelectedVerifiedId() {
