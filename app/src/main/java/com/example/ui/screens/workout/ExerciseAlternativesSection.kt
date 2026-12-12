@@ -96,7 +96,7 @@ internal fun ExerciseAlternativesSection(
                     style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
             } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(alternatives, key = { it.id }) { alt ->
-                    Row(Modifier.width(176.dp).clip(SoftShape(12.dp).contentSafeShape())
+                    Row(Modifier.width(224.dp).clip(SoftShape(12.dp).contentSafeShape())
                         .trainPilotClickable(SoftShape(12.dp)) { onPick(alt) }
                         .padding(vertical = 4.dp)
                         .testTag("exercise_alternative_${alt.id}"),
@@ -109,6 +109,9 @@ internal fun ExerciseAlternativesSection(
                             Text(alt.localizedEquipment(state.language), style = MaterialTheme.typography.labelSmall,
                                 color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
+                        // Video without leaving the swap list; the rest of the card still asks for the swap.
+                        com.example.ui.components.SmallExerciseVideoButton(exerciseName = alt.localizedName(state.language),
+                            exerciseId = alt.id, compactIconOnly = true)
                     }
                 }
             }

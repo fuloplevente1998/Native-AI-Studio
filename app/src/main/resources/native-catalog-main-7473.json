@@ -6002,7 +6002,7 @@
     {
       "raw": {
         "id": "barbell-good-morning",
-        "hu": "Jó reggelt gyakorlat – rúddal",
+        "hu": "Csípőhajlítás rúddal (Good morning)",
         "en": "Barbell Good Morning",
         "equipment": "kétkezes rúd + biztonságos állvány",
         "target": "Combhajlító",
@@ -6034,7 +6034,7 @@
         "media": null
       },
       "names": {
-        "hu": "Jó reggelt gyakorlat – rúddal",
+        "hu": "Csípőhajlítás rúddal (Good morning)",
         "en": "Barbell Good Morning",
         "de": "Good Mornings mit Langhantel",
         "ro": "Aplecări „Good Morning” cu bara"
