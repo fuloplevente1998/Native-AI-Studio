@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
+## #468 · 12 offline videó cseréje (2026-12-12, fix/offline-clips-550)
+- A 0bf1e3fa alapján hat elfogadott klip és két korábbi vágás (farmer-carry, kb-reverse-lunge), továbbá négy új klip, poszterek és manifest. A farmer sétánál enyhe fényváltás maradhat.
+- Nullától számított zárt tartományok: lateral-lunge 60–193, leg-curl 8–142, arnold-press 50–124 (640-es kivágás), bird-dog 23–45 majd 44–24. A kettlebelles kitörésnél is fordított a visszaút.
+- A dead-bug azonos oldali mozgása és a leg-press-calf térdhajlítása miatt ezekből a korábbi klip maradt. Helyben 140 egyedi videó és 140 poszter mérete és SHA-256 értéke, a 12 csere dekódolása rendben. Telefonos próba hátravan.
+
 ## #468 · Videóvágás (2026-12-11, fix/video-loop-cuts)
 - A b59db76c alapon öt offline klip, poszter és manifest frissült. Nullától számozott, zárt tartományok: pullup 1–69, hanging-leg-raise 15–87, t-bar-row 12–75.
 - bench-press 13–48, reverse-crunch 10–36, majd visszafelé a köztes képek. Az irányváltásnál nincs ismételt végkocka.
