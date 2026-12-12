@@ -2,6 +2,7 @@ package com.repforge.app
 
 import com.repforge.app.data.db.ExerciseLibraryEntity
 import com.repforge.app.data.db.ProgramWithDays
+import com.example.model.MyEquipment
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -43,11 +44,14 @@ internal object NativeProfileProgramPreview {
 
     private fun available(ex: ExerciseLibraryEntity, gear: Set<String>) = NativePlannerPolicy.available(ex, gear)
 
+    private fun isBeginner(profile: JSONObject) =
+        profile.optString("experience") in setOf("beginner", "Kezdő", "Újrakezdő")
+
     internal fun variationRejection(ex: ExerciseLibraryEntity, profile: JSONObject): String = when {
         ex.id in keys(profile, "excluded") -> "excluded"
         NativePlannerPolicy.avoided(ex, avoidedMuscles(keys(profile, "avoidAreas"))) -> "avoid-area"
-        profile.optString("experience") == "beginner" && !NativePlannerPolicy.metadata(ex).optBoolean("beginnerSafe", true) -> "experience"
-        !available(ex, keys(profile, "gear")) -> "equipment"
+        isBeginner(profile) && !NativePlannerPolicy.metadata(ex).optBoolean("beginnerSafe", true) -> "experience"
+        !available(ex, MyEquipment.profileGearKeys(profile)) -> "equipment"
         else -> ""
     }
 
@@ -65,10 +69,10 @@ internal object NativeProfileProgramPreview {
             "Set available equipment in Training profile first"
         }
         val minutes = profile.getInt("minutes")
-        val gear = keys(profile, "gear")
+        val gear = MyEquipment.profileGearKeys(profile)
         val excluded = keys(profile, "excluded")
         val areas = avoidedMuscles(keys(profile, "avoidAreas"))
-        val beginner = profile.optString("experience") == "beginner"
+        val beginner = isBeginner(profile)
         val catalogById = catalog.associateBy { it.id }
         // Final main validateProfile rejects unknown exclusion IDs before generating a plan.
         // Never silently ignore a typo/removed exercise and prescribe a substitute instead.

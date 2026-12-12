@@ -20,6 +20,7 @@ internal fun exerciseAlternatives(
     limit: Int = 8,
     myGearText: String = ""
 ): List<ExerciseItem> {
+    val gear = if (filter == AlternativeFilter.MY_EQUIPMENT) MyEquipment.gearKeys(myGearText) else emptySet()
     val key = current.primaryKey()
     val currentKeys = current.catalogMuscleKeys.map { it.lowercase() }.toSet()
     fun sameEquipment(ex: ExerciseItem) = ex.equipmentHu.trim().equals(current.equipmentHu.trim(), ignoreCase = true)
@@ -32,7 +33,7 @@ internal fun exerciseAlternatives(
                 AlternativeFilter.NO_EQUIPMENT -> ExerciseEquipmentFilter.BODYWEIGHT.matches(it.equipmentHu)
                 AlternativeFilter.SAME_EQUIPMENT -> sameEquipment(it)
                 // Unknown equipment is kept (never guessed away); only a known mismatch is dropped.
-                AlternativeFilter.MY_EQUIPMENT -> MyEquipment.fit(it.id, it.isCustom, myGearText) != EquipmentFit.NO
+                AlternativeFilter.MY_EQUIPMENT -> MyEquipment.fit(it.id, it.isCustom, gear) != EquipmentFit.NO
             }
         }
         .sortedWith(
