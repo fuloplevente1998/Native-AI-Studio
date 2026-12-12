@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
+## #468 · Videóvágás (2026-12-11, fix/video-loop-cuts)
+- A b59db76c alapon öt offline klip, poszter és manifest frissült. Nullától számozott, zárt tartományok: pullup 1–69, hanging-leg-raise 15–87, t-bar-row 12–75.
+- bench-press 13–48, reverse-crunch 10–36, majd visszafelé a köztes képek. Az irányváltásnál nincs ismételt végkocka.
+- Helyben 140 médiaazonosító, méret és SHA-256, öt dekódolás, képminták rendben. Ellenőrizendő telefonon a visszaút és az ismétlés. A bird-dog és single-leg-seated-curl új felvételt igényel.
+
 ## Állapot: 1.7.5 kiadva; tesztbuild 1.7.5-test549 (belső kód 284900 marad). Séma: Play-ig csak tesztjelölés `1.7.5-test<PR>`, verziót csak Play-feltöltéskor emelünk (telefon `284900`, Wear `284902`); 1.7.3 (`284800`) korábbi
 - 1.7.7 gyűjtő (`claude/fixes-1-7-8`): kerek ikon gombok, lágy sorok, Heti célok. [FIXES](docs/FIXES_177_gyujto.md).
 
