@@ -143,6 +143,19 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                     "Uhrmessung: keine aktuelle Bestätigung", "Măsurare ceas: fără confirmare recentă")
             else -> null
         }
+    // 0 none, 1 all fine (green dot), 2 waiting/paused/pending (amber dot), 3 needs attention (full text line).
+    val measurementLevel = run {
+        val ind = if (measurement != null && state.watchConnected) com.repforge.app.PhoneMeasurementReconnect351.indicator(
+            measurement, currentSnapshot?.optBoolean("workoutPaused") == true, currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow) else null
+        val I = com.repforge.app.PhoneMeasurementReconnect351.Indicator
+        when {
+            measurementStatus == null -> 0
+            ind == I.ACTIVE_DATA -> 1
+            ind == I.AWAITING_DATA || ind == I.PAUSED || ind == I.RESUMING -> 2
+            ind == I.OTHER && measurement?.optString("state") in setOf("starting", "reconnecting", "ending") -> 2
+            else -> 3
+        }
+    }
     var now by remember(state.activeWorkoutId) { mutableStateOf(Instant.now()) }
     val paused = currentSnapshot?.optBoolean("workoutPaused") == true
     LaunchedEffect(state.activeWorkoutId, paused, state.isWorkoutSessionActive) {
@@ -172,7 +185,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
             .testTag("workout_sticky_handover")) {
         Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (state.isWorkoutSessionActive) {
-                val statusContent: @Composable () -> Unit = {
+                val statusContent: @Composable (Boolean) -> Unit = { indicatorInRow ->
                     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                         // The owner is shown inside the handover tile; without watch controls it keeps its own label.
                         if (!state.showWatchWorkoutControls) Row(verticalAlignment = Alignment.CenterVertically,
@@ -182,10 +195,12 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                             Icon(if (state.phoneControlsWorkout) Icons.Default.PhoneAndroid else Icons.Default.Watch,
                                 contentDescription = ownerLabel, tint = palette.primary, modifier = Modifier.size(18.dp).testTag("workout_control_owner"))
                         }
-                        if (state.showWatchWorkoutControls) measurementStatus?.let {
-                            Text(it, color = palette.textSecondary, style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.testTag("watch_measurement_status"))
-                        }
+                        // Only a problem (or a narrow layout without the in-row dot) shows the full status line.
+                        if (state.showWatchWorkoutControls && (measurementLevel == 3 || (!indicatorInRow && measurementLevel != 0)))
+                            measurementStatus?.let {
+                                Text(it, color = if (measurementLevel == 3) palette.warning else palette.textSecondary,
+                                    style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("watch_measurement_status"))
+                            }
                         if (state.watchControlPending) Text(actionLabel, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
                         if (!state.showConnectedWatch && !state.phoneControlsWorkout && !state.watchControlPending)
                             Text(word("Óravezérlés nem elérhető", "Watch control unavailable", "Uhrsteuerung nicht verfügbar", "Control ceas indisponibil"),
@@ -248,21 +263,41 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 }
                 // Approved layout: [phone | watch] tile, elapsed time and the explicit Continue on one row,
                 // the measurement status in one long line below. Narrow or large-text screens wrap the row.
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        val framesWidth = (if (state.showWatchWorkoutControls) frameWidth else 0.dp) + timeWidth
-                        if (fontScale > 1.3f || maxWidth < framesWidth + 6.dp) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val framesWidth = (if (state.showWatchWorkoutControls) frameWidth else 0.dp) + timeWidth
+                    val inRow = !(fontScale > 1.3f || maxWidth < framesWidth + 6.dp)
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        if (!inRow) {
                             androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 transferFrame(); elapsedFrame()
                             }
-                        } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            transferFrame(); androidx.compose.foundation.layout.Spacer(Modifier.weight(1f)); elapsedFrame()
+                        } else {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                transferFrame()
+                                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                    if (state.showWatchWorkoutControls && measurementLevel in 1..3) {
+                                        val dot = when (measurementLevel) { 1 -> palette.success; 2 -> palette.warning; else -> palette.danger }
+                                        val short = when (measurementLevel) {
+                                            1 -> word("Óra mér", "Watch on", "Uhr misst", "Ceas măsoară")
+                                            2 -> word("Óra vár", "Watch wait", "Uhr wartet", "Ceas așteaptă")
+                                            else -> word("Óra!", "Watch!", "Uhr!", "Ceas!")
+                                        }
+                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                            modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = measurementStatus ?: short }
+                                                .testTag("watch_measurement_dot")) {
+                                            Box(Modifier.size(10.dp).background(dot, androidx.compose.foundation.shape.CircleShape))
+                                            Text(short, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1)
+                                        }
+                                    }
+                                }
+                                elapsedFrame()
+                            }
                         }
+                        statusContent(inRow)
                     }
-                    statusContent()
                 }
             }
             // FIXES_handover_resume A: the only place the banner shows on a workout screen; errors stay red,

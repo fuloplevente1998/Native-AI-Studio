@@ -6,3 +6,4 @@
 - Nincs adat-, szinkron- vagy aláírás-változás.
 - Kompakt vezérlők (StudioCompactControls) oldaltere marad 6 dp: a 260 dp/2× betű teszt szűk mezői ezt igénylik.
 - D. Aktív edzés fejléc kompaktabb: keretpadding 10→8 dp, sorközök 10→6 dp (három edzéstípus). Gombok/sorok változatlanok.
+- E. Órás mérés jelzése: normál esetben pötty + rövid felirat a kapcsoló és az idő között (zöld: mér, sárga: vár/szünet/folyamatban); a teljes szöveg csak hibánál (piros pötty + sor) vagy szűk/nagybetűs elrendezésben jelenik meg. A teljes szöveg a képernyőolvasónak megmarad.
