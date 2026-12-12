@@ -49,3 +49,15 @@ Nehéz lépés után térj vissza alacsonyabb szintre, ahol ez lehetséges.
 Független reviewernek csak a követelmény, diff, releváns szerződés és bizonyíték kell.
 Ha támogatott, használj minimális kontextust (például `fork_turns="none"`).
 A modellpreferenciák nem modell-ID-k. Ténylegesen igazolható kiosztást jelents, ne ígértet.
+
+## Tokentakarékos alapbeállítás (2026-12-12)
+
+Részletek és minta `~/.codex/config.toml`: [docs/CODEX_TOKEN_SAVING.md](docs/CODEX_TOKEN_SAVING.md).
+
+- Alapértelmezett effort **Medium**, Low egyszerű dokumentáció/keresés esetén; High csak a fenti táblázat
+  nehéz sorainál, és a feladat után vissza lejjebb.
+- Nagy fájlt ne olvass végig: `docs/CODEMAP.md` (~42 KB) és `docs/AGENT_WORKFLOW.md` (~20 KB) esetén
+  `rg -n` és csak a releváns szakasz. A HANDOFF.md-ből az aktuális állapot elég.
+- Válasz: Módosítva / Teszt / GitHub / Következő lépés, néhány sor. Nincs bevezető, nincs kérés-visszaismétlés.
+- Hosszú terminálkimenet: `| tail -n 30`; hibás tesztet külön futtass újra.
+- Új feladat új munkamenetben; hosszúra nőtt munkamenetnél `/compact`, a folytatási pont a HANDOFF.md.
