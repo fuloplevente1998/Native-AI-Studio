@@ -105,7 +105,9 @@ data class NavViewState(
     val editingDayIndex: Int,
     val programsTabCustomOnly: Boolean = false,
     val calendarYearMonth: String = "",
-    val selectedCalendarDay: Int = 0
+    val selectedCalendarDay: Int = 0,
+    /** Quick workout tab to reopen on return; -1 = the sheet was not open (Gyors edzés lap, mint kiindulópont). */
+    val quickWorkoutTab: Int = -1
 )
 
 internal fun TrainPilotUiState.navigationRoute() = NavRoute(currentTab, currentSubScreen,
@@ -130,7 +132,10 @@ internal fun TrainPilotUiState.restoreNavigation(route: NavRoute): TrainPilotUiS
         editingDayIndex = origin?.editingDayIndex ?: editingDayIndex,
         programsTabCustomOnly = if (keepCustomTabFromNewCopy) true else origin?.programsTabCustomOnly ?: programsTabCustomOnly,
         calendarYearMonth = origin?.calendarYearMonth?.takeIf { it.isNotBlank() } ?: calendarYearMonth,
-        selectedCalendarDay = origin?.selectedCalendarDay?.takeIf { it > 0 } ?: selectedCalendarDay)
+        selectedCalendarDay = origin?.selectedCalendarDay?.takeIf { it > 0 } ?: selectedCalendarDay,
+        // A route that was left from the open Quick workout sheet reopens that sheet, not just its host tab.
+        showQuickWorkoutSheet = if (origin != null && origin.quickWorkoutTab >= 0) true else showQuickWorkoutSheet,
+        quickWorkoutTab = origin?.quickWorkoutTab?.takeIf { it >= 0 } ?: quickWorkoutTab)
 }
 
 data class WeeklyHealthDaySummary(

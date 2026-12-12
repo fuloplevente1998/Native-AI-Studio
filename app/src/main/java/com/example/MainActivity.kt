@@ -446,8 +446,9 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     onSearchQueryChange = { viewModel.updateExerciseSearch(it) },
                     onSelectCategory = { viewModel.selectExerciseCategory(it) },
                     onSelectExercise = { exId ->
-                        viewModel.toggleQuickWorkoutSheet(false)
+                        // Detail first: it records the open Quick workout sheet as the place to return to.
                         viewModel.openExerciseDetail(exId)
+                        viewModel.toggleQuickWorkoutSheet(false)
                     },
                     onOpenAddCustomExercise = { viewModel.toggleAddCustomExerciseDialog(true) },
                     onStartExerciseNow = { ex -> viewModel.toggleQuickWorkoutSheet(false); viewModel.selectLibraryExercise(ex) },

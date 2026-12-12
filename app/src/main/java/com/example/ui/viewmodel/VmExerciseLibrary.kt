@@ -205,7 +205,11 @@ fun TrainPilotViewModel.openExerciseDetail(exerciseId: String) {
     if (_uiState.value.currentSubScreen == SubScreen.EXERCISE_DETAIL &&
         _uiState.value.selectedExerciseId == exerciseId) return
     _uiState.update {
-        val back = (it.backStack + it.navigationRoute()).takeLast(16)
+        // Opened from the Quick workout sheet: remember it so closing the detail returns there, not to the host tab.
+        val origin = it.navigationRoute().let { route ->
+            if (it.showQuickWorkoutSheet) route.copy(view = route.view?.copy(quickWorkoutTab = it.quickWorkoutTab)) else route
+        }
+        val back = (it.backStack + origin).takeLast(16)
         it.copy(
             selectedExerciseId = exerciseId,
             currentSubScreen = SubScreen.EXERCISE_DETAIL,
