@@ -11,6 +11,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.io.IOException
 
+internal enum class ExercisePlaybackSpeed(val factor: Float) {
+    NORMAL(1f), THREE_QUARTERS(.75f), HALF(.5f);
+
+    fun next() = entries[(ordinal + 1) % entries.size]
+}
+
 /** Owns one decoder for the open dialog, including both window sizes. Called on the main thread. */
 internal class OfflineExercisePlayback(
     private val assets: AssetManager,
@@ -22,6 +28,10 @@ internal class OfflineExercisePlayback(
     private var startWhenPrepared = autoplay
     private var foreground = false
     private var disposed = false
+
+    var speed by mutableStateOf(ExercisePlaybackSpeed.NORMAL)
+        private set
+    private var appliedSpeed = ExercisePlaybackSpeed.NORMAL
 
     var failed by mutableStateOf(false)
         private set
@@ -54,6 +64,25 @@ internal class OfflineExercisePlayback(
         } else play()
     }
 
+    fun cycleSpeed() {
+        val player = decoder ?: return
+        if (durationMs <= 0) return
+        speed = speed.next()
+        // MediaPlayer resumes when nonzero playback params are set. Defer while paused.
+        if (playing) applySpeed(player)
+    }
+
+    private fun applySpeed(player: MediaPlayer) {
+        if (speed == appliedSpeed) return
+        try {
+            player.playbackParams = player.playbackParams.setSpeed(speed.factor)
+            appliedSpeed = speed
+        } catch (_: RuntimeException) {
+            // Some vendor decoders reject rate changes. Keep the last working rate.
+            speed = appliedSpeed
+        }
+    }
+
     fun seekTo(ms: Int) {
         if (durationMs <= 0) return
         positionMs = ms.coerceIn(0, durationMs - 1)
@@ -66,8 +95,10 @@ internal class OfflineExercisePlayback(
 
     private fun play() {
         if (!foreground || surface == null) return
-        decoder?.start()
-        playing = decoder != null
+        val player = decoder ?: return
+        player.start()
+        applySpeed(player)
+        playing = true
         startWhenPrepared = false
     }
 

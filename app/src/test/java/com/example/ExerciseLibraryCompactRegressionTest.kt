@@ -2,6 +2,9 @@ package com.example
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.compose.ui.graphics.asImageBitmap
+import com.example.ui.components.ExerciseThumbCache
+import com.example.ui.components.rememberExercisePoster
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
@@ -45,6 +48,32 @@ import com.example.ui.viewmodel.selectLanguage
 @LooperMode(LooperMode.Mode.PAUSED)
 class ExerciseLibraryCompactRegressionTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test fun posterCacheEvictsByAllocatedBytesAndKeepsVisibleImagesUsable() {
+        val small = Bitmap.createBitmap(160, 160, Bitmap.Config.ARGB_8888)
+        val large = Bitmap.createBitmap(320, 320, Bitmap.Config.ARGB_8888)
+        val cache = ExerciseThumbCache(large.allocationByteCount)
+        cache.put("list", small.asImageBitmap())
+        cache.put("grid", large.asImageBitmap())
+        assertNull(cache.get("list"))
+        assertFalse(small.isRecycled)
+        assertEquals(large.allocationByteCount, cache.size())
+    }
+
+    @Test fun reusedPosterSlotChangesResolutionAndClearsForCustomExercise() {
+        var sample by mutableIntStateOf(4)
+        var path by mutableStateOf<String?>("exercise-videos/bench-press/poster.webp")
+        var width = 0
+        compose.setContent {
+            val image = rememberExercisePoster(path, sample)
+            SideEffect { width = image?.width ?: 0 }
+        }
+        compose.waitUntil(5000) { width == 160 }
+        compose.runOnIdle { sample = 2 }
+        compose.waitUntil(5000) { width == 320 }
+        compose.runOnIdle { path = null }
+        compose.runOnIdle { assertEquals(0, width) }
+    }
 
     @Test fun equipmentFilterFollowsTheSaveResultEvenWhenGearTextStaysTheSame() {
         var complete: ((Boolean) -> Unit)? = null

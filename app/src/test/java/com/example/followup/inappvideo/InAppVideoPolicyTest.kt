@@ -1,5 +1,6 @@
 package com.example.followup.inappvideo
 
+import com.example.ui.components.inappvideo.ExercisePlaybackSpeed
 import com.example.ui.components.inappvideo.ExerciseVideoLoad
 import com.example.ui.components.inappvideo.EXERCISE_VIDEO_ORIGIN
 import com.example.ui.components.inappvideo.exerciseVideoPlayerEvent
@@ -14,6 +15,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class InAppVideoPolicyTest {
+    @Test fun offlineSpeedReturnsToNormalAfterBothSlowRates() {
+        val rates = generateSequence(ExercisePlaybackSpeed.NORMAL) { it.next() }.take(4)
+        assertEquals(listOf(1f, .75f, .5f, 1f), rates.map { it.factor }.toList())
+    }
+
     private val selected = "MeIiIdhvXT4"
 
     @Test fun embedUsesOnlyTheSelectedVerifiedId() {

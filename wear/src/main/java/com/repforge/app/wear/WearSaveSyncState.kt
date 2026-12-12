@@ -15,6 +15,19 @@ object WearSaveSyncModel {
     fun tracked(command: JSONObject)=command.optString("action") in tracked &&
         command.optString("commandId").length in 1..128 && command.optString("workoutId").length in 1..(if(command.optString("action")=="gpsRouteChunk193")512 else 96)
 
+    /** Retry and wire copies must retain command identity until the matching phone receipt. */
+    fun clearDeliveryAttempt(command: JSONObject) {
+        command.remove("_sent191")
+        command.remove("_error191")
+        command.remove("_attempt191")
+    }
+
+    fun prepareRetry(rows: JSONArray, workoutId: String) {
+        for (i in 0 until rows.length()) {
+            rows.optJSONObject(i)?.takeIf { it.optString("workoutId") == workoutId }?.let(::clearDeliveryAttempt)
+        }
+    }
+
     fun view(pending: JSONArray, results: JSONArray, workoutId: String, now: Long): WearSaveSyncState? {
         val rows=(0 until pending.length()).mapNotNull { pending.optJSONObject(it) }
             .filter { tracked(it)&&it.optString("workoutId")==workoutId }

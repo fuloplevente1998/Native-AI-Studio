@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
+## 1.7.6 után · fix/trainpilot-four
+- c2f2aa99 alapon felszerelésmentés adatcsere-védelemmel, WearCommandOutbox újrapróbálás és nyugták tesztje, posztercsere és 8 MiB gyorsítótár, offline videó sebességkezelése.
+- Készüléken ellenőrizendő a Bluetooth-kiesés, a listagörgetés memóriaigénye és a lejátszás. Nincs verzióemelés.
+
 ## #468 · Videóvágás (2026-12-11, fix/video-loop-cuts)
 - A b59db76c alapon öt offline klip, poszter és manifest frissült. Nullától számozott, zárt tartományok: pullup 1–69, hanging-leg-raise 15–87, t-bar-row 12–75.
 - bench-press 13–48, reverse-crunch 10–36, majd visszafelé a köztes képek. Az irányváltásnál nincs ismételt végkocka.

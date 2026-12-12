@@ -96,7 +96,7 @@ object WearCommandOutbox {
         for(command in failures)enqueue(context,command)
         synchronized(this) {
         val rows=try { read(context,"pending") } catch(_:Exception) { return };val before=rows.toString()
-        for(i in 0 until rows.length())rows.optJSONObject(i)?.takeIf { it.optString("workoutId")==workoutId }?.apply { remove("_sent191");remove("_error191");remove("_attempt191") }
+        WearSaveSyncModel.prepareRetry(rows, workoutId)
         if(prefs(context).edit().putString("pending",rows.toString()).commit())flush(context,true,workoutId)
         else prefs(context).edit().putString("pending",before).commit()
         }
@@ -145,7 +145,7 @@ object WearCommandOutbox {
             if(sending[id]?.let { attempt-it<30000 }==true)continue
             if(!force&&command.optLong("_attempt191",command.optLong("_sent191"))>0&&now-command.optLong("_attempt191",command.optLong("_sent191"))<60000)continue
             val path=if(command.optString("action")=="watchAutomationState")"/trainpilot/watch-automatic" else "${WearDataListenerService.COMMAND_PATH_PREFIX}$id"
-            val payload=JSONObject(command.toString());payload.remove("_sent191");payload.remove("_error191");payload.remove("_attempt191")
+            val payload = JSONObject(command.toString()).also(WearSaveSyncModel::clearDeliveryAttempt)
             sending[id]=attempt
             try { WearGps193.attach(context,payload) }catch(_:Exception){finishSend(context,id,false,attempt);continue}
             val map=PutDataMapRequest.create(path);map.dataMap.putString("command",payload.toString());map.dataMap.putLong("createdAt",command.optLong("createdAt"))

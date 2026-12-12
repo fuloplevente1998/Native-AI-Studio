@@ -13,6 +13,34 @@ class WearSaveSyncTest {
         .put("schema",1).put("commandId",command.getString("commandId")).put("workoutId",command.getString("workoutId"))
         .put("action",command.getString("action")).put("sequence",command.getLong("sequence"))
         .put("status",status).put("receivedAt",9000)
+    @Test fun reconnectAfterRestartRetriesOnlyThisWorkoutAndWaitsForBothPhoneReceipts() {
+        val first = command("set", 10).put("_sent191", 1000)
+        val second = command("next", 11).put("_attempt191", 2000).put("_error191", "transport")
+        val foreign = command("other", 12, "another").put("_attempt191", 3000)
+        val rows = JSONArray(JSONArray().put(first).put(second).put(foreign).toString())
+        val receipts = JSONArray()
+        fun state() = WearSaveSyncModel.view(rows, receipts, "workout", 70000)!!
+        assertEquals("transport", state().reason)
+        WearSaveSyncModel.prepareRetry(rows, "workout")
+        assertEquals(WearSavePhase.LOCAL, state().phase)
+        assertEquals(3000L, rows.getJSONObject(2).getLong("_attempt191"))
+        for (i in 0..1) {
+            val row = rows.getJSONObject(i)
+            assertFalse(row.has("_attempt191"))
+            assertFalse(row.has("_sent191"))
+            assertEquals("10", row.getString("reps"))
+            row.put("_sent191", 69000)
+        }
+        assertEquals(WearSavePhase.WAITING, state().phase)
+        val (pending, saved) = WearSaveSyncModel.accept(rows, receipts, receipt(second))!!
+        assertEquals(1, WearSaveSyncModel.view(pending, saved, "workout", 70000)!!.pending)
+        assertNull(WearSaveSyncModel.accept(pending, saved, receipt(second)))
+        val (remaining, done) = WearSaveSyncModel.accept(pending, saved, receipt(first))!!
+        assertEquals(WearSavePhase.SYNCED, WearSaveSyncModel.view(remaining, done, "workout", 70000)!!.phase)
+        assertEquals(2, done.length())
+        assertEquals("other", remaining.getJSONObject(0).getString("commandId"))
+    }
+
     @Test fun transportSuccessNeverMeansPhoneSavedAndSurvivesReload() {
         val pending=JSONArray().put(command())
         assertEquals(WearSavePhase.LOCAL,WearSaveSyncModel.view(pending,JSONArray(),"workout",10000)!!.phase)
