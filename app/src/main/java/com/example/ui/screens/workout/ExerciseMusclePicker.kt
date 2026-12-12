@@ -116,7 +116,7 @@ internal fun ExerciseEquipmentPicker(
                         if (myEquipment.configured) Text(trW(language, "Szerkesztés", "Edit", "Bearbeiten", "Editează"),
                             color = palette.primary, style = MaterialTheme.typography.labelMedium,
                             modifier = Modifier.heightIn(min = 48.dp).trainPilotClickable(SoftShape(10.dp)) { expanded = false; myEquipment.onEdit() }
-                                .padding(horizontal = 4.dp).wrapContentHeight().testTag("exercise_equipment_MINE_edit"))
+                                .padding(horizontal = 8.dp).wrapContentHeight().testTag("exercise_equipment_MINE_edit"))
                         else if (myEquipment.selected) Icon(Icons.Default.Check, null, tint = tint)
                     }
                 )

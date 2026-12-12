@@ -93,8 +93,9 @@ internal fun Modifier.activeWorkoutFrame(): Modifier {
     val shape = SoftShape(26.dp)
     return this.fillMaxWidth()
         .background(palette.glassTile(palette.surface), shape)
+        .trainPilotGlassMaterial(palette, shape, GlassMaterialRole.Tile) // Liquid: visible rim like other cards
         .trainPilotBorder(1.dp, palette.cardBorder, shape)
-        .padding(horizontal = 12.dp, vertical = 10.dp)
+        .padding(horizontal = 12.dp, vertical = 8.dp)
 }
 
 /**

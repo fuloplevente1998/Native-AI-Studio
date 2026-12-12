@@ -60,7 +60,7 @@ internal fun StudioActiveWorkoutHeaderSequence(
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().testTag("active_workout_header_sequence"),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Box(Modifier.testTag("active_workout_large_header")) { header() }
         if (sessionTrailing == null) StudioActiveWorkoutSessionInfo(state)
