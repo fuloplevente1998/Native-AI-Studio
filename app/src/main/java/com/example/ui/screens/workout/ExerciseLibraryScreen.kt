@@ -126,7 +126,7 @@ fun ExerciseLibraryScreen(
     onDeleteCustomExercise: ((String) -> Unit)? = null,
     onRemoveActiveExercise: (() -> Unit)? = null,
     /** Saves "Az eszközeim" (location + gear) into the training profile; null hides the entry. */
-    onSaveMyEquipment: ((String, List<String>) -> Unit)? = null
+    onSaveMyEquipment: ((String, List<String>, (Boolean) -> Unit) -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
@@ -205,18 +205,28 @@ fun ExerciseLibraryScreen(
         .collectAsState(initial = ExerciseLibraryViewMode.LIST)
     val viewScope = androidx.compose.runtime.rememberCoroutineScope()
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-    var applyMineAfterSave by remember { mutableStateOf(false) }
+    var pendingGearSave by remember(timedOnly) { mutableStateOf<Any?>(null) }
     val mineActive = mineOnly && state.userGearConfigured
     if (myEquipmentSheet && onSaveMyEquipment != null) {
         MyEquipmentSheet(state.language, state.userWorkoutLocationHu,
             state.userSelectedEquipmentHu.takeIf { state.userGearConfigured }.orEmpty(),
             state.userGearConfigured,
             onDismiss = { myEquipmentSheet = false },
-            onSave = { place, items -> onSaveMyEquipment(place, items); applyMineAfterSave = true; myEquipmentSheet = false })
-    }
-    // Applied only once the profile really holds the gear (a failed save never narrows the list).
-    androidx.compose.runtime.LaunchedEffect(state.userSelectedEquipmentHu, state.userGearConfigured) {
-        if (applyMineAfterSave && state.userGearConfigured) { mineOnly = true; equipment = null; applyMineAfterSave = false }
+            onSave = { place, items ->
+                val request = Any()
+                pendingGearSave = request
+                myEquipmentSheet = false
+                // A location-only save need not change the gear text. Respect later filter choices.
+                onSaveMyEquipment(place, items) { saved ->
+                    if (pendingGearSave === request) {
+                        pendingGearSave = null
+                        if (saved) {
+                            mineOnly = true
+                            equipment = null
+                        }
+                    }
+                }
+            })
     }
     val activeRegion = region ?: ExerciseMuscleRegion.forCategory(state.selectedExerciseCategory)
     if (musclePickerOpen) {
@@ -237,9 +247,12 @@ fun ExerciseLibraryScreen(
             onCancel = { pendingDelete = null }
         )
     }
+    val gear = remember(mineActive, state.userSelectedEquipmentHu) {
+        if (mineActive) MyEquipment.gearKeys(state.userSelectedEquipmentHu) else emptySet()
+    }
     val filtered = remember(pool, state.selectedExerciseCategory, state.exerciseSearchQuery, state.language, ownOnly,
         state.favoriteExercisesOnly, state.favoriteExerciseIds, region, selectedEquipment, mineActive,
-        state.userSelectedEquipmentHu) { pool.filter { ex ->
+        gear) { pool.filter { ex ->
         val matchesCategory = state.selectedExerciseCategory == ExerciseCategory.ALL || ex.category == state.selectedExerciseCategory
         val matchesSearch = state.exerciseSearchQuery.isBlank() ||
             ex.nameHu.contains(state.exerciseSearchQuery, ignoreCase = true) ||
@@ -256,7 +269,7 @@ fun ExerciseLibraryScreen(
         matchesCategory && matchesSearch && (region?.matches(ex) != false) &&
             (selectedEquipment?.matches(ex.equipmentHu) != false) && (!ownOnly || ex.isCustom) &&
             // "Az eszközeim": only a known mismatch is hidden, unknown equipment stays visible.
-            (!mineActive || MyEquipment.fit(ex.id, ex.isCustom, state.userSelectedEquipmentHu) != EquipmentFit.NO) &&
+            (!mineActive || MyEquipment.fit(ex.id, ex.isCustom, gear) != EquipmentFit.NO) &&
             (!state.favoriteExercisesOnly || ex.id in state.favoriteExerciseIds)
     } }
 
@@ -367,9 +380,9 @@ fun ExerciseLibraryScreen(
                                         MyEquipmentPickerState(state.userGearConfigured, mineActive,
                                             myEquipmentSummary(state.language, state.userWorkoutLocationHu,
                                                 state.userSelectedEquipmentHu, state.userGearConfigured),
-                                            onSelect = { mineOnly = true; equipment = null },
-                                            onEdit = { myEquipmentSheet = true })
-                                    }) { mineOnly = false; equipment = it }
+                                            onSelect = { pendingGearSave = null; mineOnly = true; equipment = null },
+                                            onEdit = { pendingGearSave = null; myEquipmentSheet = true })
+                                    }) { pendingGearSave = null; mineOnly = false; equipment = it }
                             }
                             ExerciseViewModeToggle(viewMode, state.language) { mode ->
                                 viewScope.launch { saveLibraryViewMode(viewStore, mode) }

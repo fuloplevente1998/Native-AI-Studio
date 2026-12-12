@@ -86,4 +86,49 @@ class MyEquipmentTest {
         compose.onNodeWithTag("my_equipment_save").performScrollTo().performClick()
         compose.runOnIdle { assertEquals("Edzőterem" to listOf("Saját testsúly", "Kettlebell"), saved) }
     }
+
+    @Test fun legacyPresetsRoundTripWithoutHiddenOrDuplicateEquipment() {
+        assertEquals(MyEquipment.presetGym, MyEquipment.selectedLabels("Teljes edzőterem, rack"))
+        assertEquals(MyEquipment.presetHome, MyEquipment.selectedLabels("Otthoni alap"))
+        assertEquals(setOf("machines"), MyEquipment.gearKeys("machines"))
+        assertEquals(setOf("machines"), MyEquipment.gearKeys("Teljes edzőtermi géppark"))
+        assertEquals(listOf("Alacsony stabil rúd", "future-device"),
+            MyEquipment.selectedLabels("Alacsony, stabil rúd, low-bar, future-device"))
+        assertEquals(MyEquipment.labels, MyEquipment.selectedLabels(gym))
+        assertEquals("Stable low bar", com.example.localization.StudioProfileOptionLabels.label(
+            "Alacsony stabil rúd", AppLanguage.EN))
+    }
+
+    @Test fun filtersAndProgramPlanningRequireTheSpecificBenchAndRack() {
+        val flat = "dumbbells, lifting-bench"
+        val adjustable = "dumbbells, incline-bench"
+        for (id in listOf("incline-db-press", "single-arm-incline-press", "chest-supported-db-row")) {
+            assertEquals(id, EquipmentFit.NO, MyEquipment.fit(id, false, home))
+            assertEquals(id, EquipmentFit.NO, MyEquipment.fit(id, false, flat))
+            assertEquals(id, EquipmentFit.YES, MyEquipment.fit(id, false, adjustable))
+        }
+        for (id in listOf("barbell-front-squat", "barbell-back-squat", "barbell-good-morning")) {
+            assertEquals(id, EquipmentFit.NO, MyEquipment.fit(id, false, "barbell"))
+            assertEquals(id, EquipmentFit.YES, MyEquipment.fit(id, false, "barbell, rack"))
+        }
+        assertEquals(EquipmentFit.NO, MyEquipment.fit("db-chest-fly", false, home))
+        assertEquals(EquipmentFit.YES, MyEquipment.fit("db-chest-fly", false, flat))
+        assertEquals(EquipmentFit.NO, MyEquipment.fit("lying-barbell-triceps-extension", false, "barbell, bench"))
+        assertEquals(EquipmentFit.YES, MyEquipment.fit("lying-barbell-triceps-extension", false, "barbell, lifting-bench"))
+    }
+
+    @Test fun nativePreviewUsesHungarianGearAndKeepsCustomRequirements() {
+        val saved = com.repforge.app.NativeTrainingProfile.edit(JSONObject(),
+            mapOf("gear" to "Kézisúlyzó pár (2 db),Állítható fekvenyomó pad,future-device"))
+        val keys = MyEquipment.profileGearKeys(saved)
+        assertTrue(keys.containsAll(setOf("dumbbell", "dumbbells", "lifting-bench", "incline-bench", "future-device")))
+        val ex = com.repforge.app.data.db.TrainPilotDatabase.defaultExercises().first { it.id == "incline-db-press" }
+        assertEquals("", com.repforge.app.NativeProfileProgramPreview.variationRejection(ex, saved))
+        for (level in listOf("Kezdő", "Újrakezdő", "beginner")) {
+            assertEquals("experience", com.repforge.app.NativeProfileProgramPreview.variationRejection(ex,
+                JSONObject(saved.toString()).put("experience", level)))
+        }
+        assertEquals("equipment", com.repforge.app.NativeProfileProgramPreview.variationRejection(ex,
+            com.repforge.app.NativeTrainingProfile.edit(saved, mapOf("gear" to home))))
+    }
 }

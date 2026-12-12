@@ -1,9 +1,16 @@
-# TrainPilot – aktuális átadás (2026-12-09)
+# TrainPilot – aktuális átadás (2026-12-12)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
-## Állapot: 1.7.5 kiadva; tesztbuild 1.7.5-test549 (belső kód 284900 marad). Séma: Play-ig csak tesztjelölés `1.7.5-test<PR>`, verziót csak Play-feltöltéskor emelünk (telefon `284900`, Wear `284902`); 1.7.3 (`284800`) korábbi
+## #468 · Videóvágás (2026-12-11, fix/video-loop-cuts)
+- A b59db76c alapon öt offline klip, poszter és manifest frissült. Nullától számozott, zárt tartományok: pullup 1–69, hanging-leg-raise 15–87, t-bar-row 12–75.
+- bench-press 13–48, reverse-crunch 10–36, majd visszafelé a köztes képek. Az irányváltásnál nincs ismételt végkocka.
+- Helyben 140 médiaazonosító, méret és SHA-256, öt dekódolás, képminták rendben. Ellenőrizendő telefonon a visszaút és az ismétlés. A bird-dog és single-leg-seated-curl új felvételt igényel.
+
+## Állapot – 1.7.6 (release/trainpilot-1.7.6)
+- Közös alap b59db76c, #550 (10dd94e4), #551 (292b21f0), #552 (77ecf245). Egyenként zöld CI, a közös állapotot az Actions mutatja. [Kiadási szöveg](docs/play-release-notes/1.7.6.md).
+- Az 1.7.5-test549 után a telefon 284900, a Wear 284902 marad. Play-feltöltés külön engedéllyel és belső kódemeléssel. A kézi ellenőrzés még nyitott.
 - 1.7.7 gyűjtő (`claude/fixes-1-7-8`): kerek ikon gombok, lágy sorok, Heti célok. [FIXES](docs/FIXES_177_gyujto.md).
 
 - Mind a 140 AI-videó kész (88 új/javított az 1.6.8 óta). [Play szöveg](docs/play-release-notes/1.7.md), [hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md).
@@ -13,7 +20,8 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 - Csere módban alternatívák (kép, szűrők), csere előtt megerősítés; gyakorlatlistában poszter-bélyegkép (csak ha elfér). Részletek: [FIXES](docs/FIXES_alternativak.md).
 - „Az eszközeim”: Beállítások → „Felszerelésem” lap és a Gyakorlatkönyvtár „Felszerelés” gomb első opciója; az edzésprofil `gear`/`location` mezőjét írja (nincs új tábla). Csak az ismert eltérést rejti, ismeretlent nem.
-- Független átnézés lefutott, 4 hiba javítva. Nyitott: a régi mentett tokenek (pl. „Teljes edzőterem”) chip nélkül szűrnek; a tervező még vesszős címkét ír.
+- Független átnézés lefutott, 4 hiba javítva. A régi felszereléscímkék és a vesszős rúd hibáját a fix/profile-gear-consistency ág kezeli (b59db76c, 2026-12-12).
+- Közös címkék a tervezőben, előnézetben és szűrőkben. Állvány, ferdepad és súlyzós pad külön ellenőrzéssel. Mentési visszajelzés után aktiválódik a szűrő. Fizikai próba szükséges régi profillal és csak helyszínt módosító mentéssel.
 - Fizikai ellenőrzés kell: 140 poszter görgetése, a lap 48 dp-s célok és a „Szerkesztés” a menüben.
 
 ## Gyakorlatlista átalakítás (#535, mainen)
@@ -21,6 +29,10 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Lista/rács váltó (DataStore `exercise_library_view`), kapszula Indítás/Csere gomb (liquid: üveg, máshol lapos), 56 dp kép mindenhol, kompakt alternatívák, edzéskártyán [📱|⌚] csempe, alul Folytatás szünetben; értesítésben Szünet gomb, a Leállítás az appban a befejezés lapot nyitja. [FIXES](docs/FIXES_gyakorlatlista.md).
 - Helyben nincs build; a CI-ban kell a fordítás és a tesztek. Fizikai ellenőrzés kell (liquid kinézet, rács, célméret).
 - 1.7.1: csak a verziónév nő, a belső kód a következő sorszám. [Play szöveg](docs/play-release-notes/1.7.1.md).
+
+## Programaktiválás – fix/program-activation-only (b59db76c, 2026-12-12)
+- Aktiváláskor csak a kiválasztott azonosító mentődik, az előző írás befejezése után. A listasorrend csak a sorszámot módosítja. Gyakorlatsorrend és egyedi beállítás a meglévő natív szerkesztőn át mentődik. A hiányzó célprogram egyetlen sikertelen eredményt ad.
+- EditedProgramSaveRegressionTest ellenőrzi a megőrzött adatokat, hiányzó programot és gyors váltást. Készüléken még ellenőrizendő az aktiválás utáni azonnali indítás.
 
 ## Nyitott / következő
 

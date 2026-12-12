@@ -458,7 +458,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     onToggleFavoritesOnly = viewModel::toggleFavoriteExercisesOnly,
                     onToggleFavorite = viewModel::toggleExerciseFavorite,
                     onDeleteCustomExercise = viewModel::deleteStudioCustomExercise,
-                    onSaveMyEquipment = { place, items -> viewModel.saveMyEquipment(place, items) },
+                    onSaveMyEquipment = { place, items, done -> viewModel.saveMyEquipment(place, items, done) },
                     embedded = true,
                     timedOnly = timed
                 )
@@ -696,7 +696,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onToggleFavorite = viewModel::toggleExerciseFavorite,
                             onDeleteCustomExercise = viewModel::deleteStudioCustomExercise,
                             onRemoveActiveExercise = viewModel::removeCurrentExerciseFromWorkout,
-                            onSaveMyEquipment = { place, items -> viewModel.saveMyEquipment(place, items) }
+                            onSaveMyEquipment = { place, items, done -> viewModel.saveMyEquipment(place, items, done) }
                         )
                     }
 

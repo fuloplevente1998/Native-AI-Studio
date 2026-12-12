@@ -42,6 +42,7 @@ fun TrainPilotViewModel.saveInitialProfileAndPlan(
     onSaveResult: ((Boolean) -> Unit)? = null
 ) {
     val state = _uiState.value
+    val gearLabels = com.example.model.MyEquipment.selectedLabels(equipmentHu)
     val planner = starterPlan(equipmentHu, locationHu, experienceHu, durationMin, excludedMuscles, excludedExercises,
         gentlerStart = com.example.model.suggestGentlerStarterPlan(state.todayRecoveryReading))
     val recommended = if (useRecommendedProgram) planner.recommend(state.programs, goalHu, daysPerWeek) else null
@@ -53,7 +54,7 @@ fun TrainPilotViewModel.saveInitialProfileAndPlan(
         val planned = draft ?: run { onSaveResult?.invoke(false); return }
         val source = state.programs.firstOrNull { it.id == planned.sourceId }
         val generatedProgramId = "custom_plan_" + java.util.UUID.randomUUID()
-        val gearSummaryTokens = equipmentHu.split(',').map { it.trim() }.filter { it.isNotBlank() }
+        val gearSummaryTokens = gearLabels
         val shortGearTag = when {
             gearSummaryTokens.size > 2 -> "${gearSummaryTokens.take(2).joinToString(" + ")} (+${gearSummaryTokens.size - 2})"
             gearSummaryTokens.isNotEmpty() -> gearSummaryTokens.joinToString(" + ")
@@ -111,7 +112,7 @@ fun TrainPilotViewModel.saveInitialProfileAndPlan(
     persistProgramsToRoomAsync(JSONObject()
         .put("height", heightCm).put("weight", weightKg.toDouble())
         .put("goal", goalHu).put("experience", experienceHu).put("location", locationHu)
-        .put("gear", JSONArray(equipmentHu.split(',').map(String::trim).filter(String::isNotBlank)))
+        .put("gear", JSONArray(gearLabels))
         .put("daysPerWeek", daysPerWeek).put("minutes", durationMin)
         .put("avoidAreas", JSONArray(excludedMuscles.toList()))
         .put("excluded", JSONArray(excludedExercises.toList())),
@@ -125,7 +126,7 @@ fun TrainPilotViewModel.saveInitialProfileAndPlan(
             if (success) _uiState.update {
                 it.copy(userHeightCm = heightCm, userWeightKg = weightKg, userFitnessGoalHu = goalHu,
                     userExperienceLevelHu = experienceHu, userWorkoutLocationHu = locationHu,
-                    userSelectedEquipmentHu = equipmentHu, userGearConfigured = equipmentHu.isNotBlank(),
+                    userSelectedEquipmentHu = gearLabels.joinToString(", "), userGearConfigured = gearLabels.isNotEmpty(),
                     userScheduleDaysPerWeek = daysPerWeek,
                     userWorkoutDurationMin = durationMin, userExcludedMusclesHu = excludedMuscles,
                     userExcludedExercisesHu = excludedExercises,

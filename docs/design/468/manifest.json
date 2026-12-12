@@ -1156,16 +1156,16 @@
       "equipment": "húzódzkodórúd",
       "sha256": "318157404aaa83703b97dd84f6e3dd8433d6f1417ddaa786202882ba179b7e8a",
       "offlineVideo": {
-        "frames": 85,
+        "frames": 69,
         "clip": {
           "asset": "exercise-videos/pullup/clip.mp4",
-          "sha256": "684fd822deabd679c9029f78facf52376ce65320349aee745ed284a8fc34818a",
-          "bytes": 80984
+          "sha256": "48ebbd49d5092969eec488f98cfba5c6a71fef00bcd164fe4a35a309b9c11c09",
+          "bytes": 104312
         },
         "poster": {
           "asset": "exercise-videos/pullup/poster.webp",
-          "sha256": "34a0ad2bb03d1c9b400273bfd7873f06c71773544b89847e46dbeef33e1ab256",
-          "bytes": 11382
+          "sha256": "6255e1dd462f6333aabe597ff5a51c2997e6f5a0f28d9d4bd02b1cbf32664c89",
+          "bytes": 11394
         }
       }
     },
@@ -1353,16 +1353,16 @@
       "equipment": "húzódzkodórúd",
       "sha256": "802b5352bb336441fad76c2c162cf023c7862d541019224d29490ef6d04bead5",
       "offlineVideo": {
-        "frames": 97,
+        "frames": 73,
         "clip": {
           "asset": "exercise-videos/hanging-leg-raise/clip.mp4",
-          "sha256": "4437ac94ca45888b9cfb8b921d228ccc22ee3a5b88d345191a50c40a017b8c5b",
-          "bytes": 97405
+          "sha256": "34072371e7b7a29ecac4c1064702af2e26ffb659ae43347c28fe4550a57f9e59",
+          "bytes": 113381
         },
         "poster": {
           "asset": "exercise-videos/hanging-leg-raise/poster.webp",
-          "sha256": "96b4a43525c0e602dd08a523e65ba20a6f6645b1d700781320975e476064f5d6",
-          "bytes": 11632
+          "sha256": "e9f8de69f85299db79d0ea53d8650ea689a90cd5efd0dc1c8ea4ac7d4099c89e",
+          "bytes": 12564
         }
       }
     },
@@ -1771,16 +1771,16 @@
       "equipment": "kétkezes rúd + pad",
       "sha256": "eaa206a70c76e8395d789a165d04e22874300f3ba0c14e7726e641e508bc1313",
       "offlineVideo": {
-        "frames": 72,
+        "frames": 70,
         "clip": {
           "asset": "exercise-videos/bench-press/clip.mp4",
-          "sha256": "22666347fd04c815f9951da8c00cca09a06bcc3461877fecedbdfa9368bde144",
-          "bytes": 95297
+          "sha256": "3de4a24d98625ee37d3ab6c33e16e950f5b542fbbdd25696a337308cb8f84c8a",
+          "bytes": 158895
         },
         "poster": {
           "asset": "exercise-videos/bench-press/poster.webp",
-          "sha256": "106eb853a16d6f9257dfb68288a5158e3a36c41dcbb53065337cc4891cf48a6c",
-          "bytes": 16662
+          "sha256": "39685e62b626de66d63f7c7acc75299a59481b16a4107c647711956d941f22d7",
+          "bytes": 17896
         }
       }
     },
@@ -2329,16 +2329,16 @@
       "equipment": "testsúly",
       "sha256": "2b6cc444f2910d774636ad7d5103d6590dd6bbaae8d62be97f0d6084ed32e86d",
       "offlineVideo": {
-        "frames": 49,
+        "frames": 52,
         "clip": {
           "asset": "exercise-videos/reverse-crunch/clip.mp4",
-          "sha256": "a6acc292c133c5dc73e7f6bb8f0ba371b2ebbc4d06fc7a4ada03725b3a92f874",
-          "bytes": 57423
+          "sha256": "60279002b569fa2c55c242a13746cd0bb9f49775336533da65e5ec24ae882710",
+          "bytes": 100490
         },
         "poster": {
           "asset": "exercise-videos/reverse-crunch/poster.webp",
-          "sha256": "a0f65c6d64c0b4780af8ece3cb6c041ee7cd8e229cc7344fbe0880e34e4e27f5",
-          "bytes": 8816
+          "sha256": "2f72b7ca385c2f9a5112bda43f2c8295de61c9324faa9d4f5820471ab0b1e71f",
+          "bytes": 9410
         }
       }
     },
@@ -2481,16 +2481,16 @@
       "equipment": "T-rúd / landmine",
       "sha256": "f1632f12f515d1f301edbfa68e9d7a203860b97a60fcd89c97e759d35e49124e",
       "offlineVideo": {
-        "frames": 85,
+        "frames": 64,
         "clip": {
           "asset": "exercise-videos/t-bar-row/clip.mp4",
-          "sha256": "37a02a1d6ac9d30e217b241eb2e0a58ecc5ac756a64b5807da9304f992650a76",
-          "bytes": 113772
+          "sha256": "333b9c40a5bbff21cc9976098695816c93d3bccf215ff508fb0a8e80ed1f88d3",
+          "bytes": 139033
         },
         "poster": {
           "asset": "exercise-videos/t-bar-row/poster.webp",
-          "sha256": "70926fe148cbf4aa66b5f43d090889339711388ba2a22286fa09cd85754c0278",
-          "bytes": 14476
+          "sha256": "5dab7bc135207d5c4853b4967cca73f93e8ff70163becfd903a0c1fbc16fc3e5",
+          "bytes": 14724
         }
       }
     },

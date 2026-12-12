@@ -4,6 +4,9 @@ import com.example.model.AppLanguage
 import com.example.model.ExerciseItem
 import com.example.model.MainTab
 import com.example.model.SubScreen
+import com.example.model.StudioProgramPrescriptionDraft
+import com.repforge.app.NativeProgramEditor
+import com.repforge.app.StudioProgramSave
 import kotlinx.coroutines.flow.update
 import com.repforge.app.NativeDataReplacement
 import kotlinx.coroutines.flow.map
@@ -83,42 +86,18 @@ fun TrainPilotViewModel.updateProgramExercisePrescription(
     restSec: Int
 ) {
     if (_uiState.value.libraryMutationBusy) return
-    _uiState.update { state ->
-        val updatedPrograms = state.programs.map { prog ->
-            if (prog.id != state.editingProgramId) prog
-            else {
-                val updatedDays = prog.days.mapIndexed { idx, day ->
-                    if (idx != state.editingDayIndex) day
-                    else {
-                        day.copy(
-                            exercises = day.exercises.map { ex ->
-                                if (ex.id != exerciseId) ex
-                                else ex.copy(
-                                    defaultSets = sets.coerceIn(1, 10),
-                                    defaultReps = reps.coerceIn(1, 50), targetRepsText = reps.coerceIn(1, 50).toString(),
-                                    defaultWeightKg = weightKg.coerceAtLeast(0f),
-                                    defaultRestSec = restSec.coerceIn(15, 300)
-                                )
-                            }
-                        )
-                    }
-                }
-                prog.copy(days = updatedDays)
-            }
+    editStudioProgram(tr("Gyakorlat beállításai elmentve", "Exercise settings saved",
+        "Übungseinstellungen gespeichert", "Setările exercițiului au fost salvate")) { draft, dayId ->
+        val day = draft.days.single { it.id == dayId }
+        val edit = StudioProgramPrescriptionDraft(day.id, exerciseId, sets.coerceIn(1, 10),
+            reps.coerceIn(1, 50), weightKg.coerceAtLeast(0f), restSec.coerceIn(15, 300))
+        require(day.entries.any { NativeProgramEditor.exerciseId(it) == exerciseId })
+        val entries = day.entries.map { entry ->
+            if (NativeProgramEditor.exerciseId(entry) == exerciseId) StudioProgramSave.editEntry(entry, edit)
+            else entry
         }
-        state.copy(
-            programs = updatedPrograms,
-            expandedEditorExerciseId = null,
-            statusBannerMessage = tr(
-                "Gyakorlat beállításai elmentve",
-                "Exercise settings saved",
-                "Übungseinstellungen gespeichert",
-                "Setările exercițiului au fost salvate",
-                state.language
-            )
-        )
+        draft.copy(days = draft.days.map { if (it.id == dayId) day.copy(entries = entries) else it })
     }
-    persistProgramsToRoomAsync()
 }
 
 fun TrainPilotViewModel.openExerciseLibraryForProgramDay() {
@@ -145,36 +124,18 @@ fun TrainPilotViewModel.addExerciseToActiveProgramDay(exercise: ExerciseItem) {
 
 fun TrainPilotViewModel.moveEditorExercise(fromIndex: Int, toIndex: Int) {
     if (_uiState.value.libraryMutationBusy) return
-    _uiState.update { state ->
-        val updatedPrograms = state.programs.map { prog ->
-            if (prog.id != state.editingProgramId) prog
-            else {
-                val updatedDays = prog.days.mapIndexed { idx, day ->
-                    if (idx != state.editingDayIndex) day
-                    else {
-                        val list = day.exercises.toMutableList()
-                        if (fromIndex in list.indices && toIndex in list.indices && fromIndex != toIndex) {
-                            val moved = list.removeAt(fromIndex)
-                            list.add(toIndex, moved)
-                        }
-                        day.copy(exercises = list)
-                    }
-                }
-                prog.copy(days = updatedDays)
-            }
-        }
-        state.copy(
-            programs = updatedPrograms,
-            statusBannerMessage = tr(
-                "Gyakorlatsorrend frissítve",
-                "Exercise order updated",
-                "Übungsreihenfolge aktualisiert",
-                "Ordinea exercițiilor a fost actualizată",
-                state.language
-            )
-        )
+    val state = _uiState.value
+    val visible = state.programs.firstOrNull { it.id == state.editingProgramId }?.days
+        ?.getOrNull(state.editingDayIndex)?.exercises?.map { it.id } ?: return
+    if (fromIndex !in visible.indices || toIndex !in visible.indices || fromIndex == toIndex) return
+    editStudioProgram(tr("Gyakorlatsorrend frissítve", "Exercise order updated",
+        "Übungsreihenfolge aktualisiert", "Ordinea exercițiilor a fost actualizată")) { draft, dayId ->
+        val day = draft.days.single { it.id == dayId }
+        // Never apply screen indices to a stale or partially resolved day.
+        check(day.entries.map { NativeProgramEditor.exerciseId(it) } == visible)
+        val moved = NativeProgramEditor.move(day.entries, fromIndex, toIndex - fromIndex)
+        draft.copy(days = draft.days.map { if (it.id == dayId) day.copy(entries = moved) else it })
     }
-    persistProgramsToRoomAsync()
 }
 
 fun TrainPilotViewModel.moveProgramOrder(fromIndex: Int, toIndex: Int) {
