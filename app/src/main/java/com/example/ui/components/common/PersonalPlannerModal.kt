@@ -124,93 +124,14 @@ fun PersonalPlannerModalDialog(
         "Gumiszalag / Ellenállás-szalag" to "Gumiszalagos evezések, lehúzások és izolációk",
         "Kettlebell" to "Kettlebell swing, goblet guggolás és nyomás",
         "Edzőtermi gépek / Csigás gépek" to "Lábtoló, hátlehúzó, csigás és vezetett gépek",
-        "Alacsony, stabil rúd" to "Fordított evezéshez használható fix rúd",
+        "Alacsony stabil rúd" to "Fordított evezéshez használható fix rúd",
         "Biztonságos szalagrögzítő" to "Stabil pont a gumiszalagos húzó és nyomó gyakorlatokhoz"
     ) }
-    val equipments = remember(equipmentCatalog) { equipmentCatalog.map { it.first }.toSet() }
-
-    fun parseInitialEquipments(raw: String): Set<String> {
-        val tokens = raw.split(',').map { it.trim() }.filter { it.isNotBlank() }
-        val result = linkedSetOf<String>()
-        for (token in tokens) {
-            val lower = token.lowercase()
-            when {
-                token in equipments -> result.add(token)
-                lower == "csak saját testsúly" || lower.contains("saját testsúly") || lower == "bodyweight" -> {
-                    result.add("Saját testsúly")
-                }
-                lower == "kézisúlyzó és pad" -> {
-                    result.add("Saját testsúly")
-                    result.add("Egykezes kézisúlyzó (1 db)")
-                    result.add("Kézisúlyzó pár (2 db)")
-                    result.add("Pad / Szék / Kanapé")
-                    result.add("Stabil támaszték / Fal / Szék")
-                }
-                lower == "kézisúlyzó (pad nélkül)" -> {
-                    result.add("Saját testsúly")
-                    result.add("Egykezes kézisúlyzó (1 db)")
-                    result.add("Kézisúlyzó pár (2 db)")
-                }
-                lower == "teljes edzőtermi géppark" || lower == "machines" -> {
-                    result.addAll(equipments)
-                }
-                lower == "gumiszalag és rúd" -> {
-                    result.add("Saját testsúly")
-                    result.add("Gumiszalag / Ellenállás-szalag")
-                    result.add("Húzódzkodó rúd")
-                    result.add("Kétkezes rúd (Súlyzórúd)")
-                }
-                lower == "kettlebell és saját testsúly" || lower == "kettlebell" -> {
-                    result.add("Saját testsúly")
-                    result.add("Kettlebell")
-                }
-                lower == "dumbbell" || lower.contains("1 kézisúlyzó") || lower.contains("egykezes") -> {
-                    result.add("Egykezes kézisúlyzó (1 db)")
-                }
-                lower == "dumbbells" || lower.contains("kézisúlyzó") -> {
-                    result.add("Egykezes kézisúlyzó (1 db)")
-                    result.add("Kézisúlyzó pár (2 db)")
-                }
-                lower == "barbell" || lower.contains("kétkezes") || lower.contains("súlyzórúd") -> {
-                    result.add("Kétkezes rúd (Súlyzórúd)")
-                }
-                lower == "lifting-bench" -> result.add("Fekvenyomó pad")
-                lower == "incline-bench" -> result.add("Állítható fekvenyomó pad")
-                lower == "rack" -> result.add("Biztonsági állvány")
-                lower == "low-bar" -> result.add("Alacsony, stabil rúd")
-                lower == "band-anchor" -> result.add("Biztonságos szalagrögzítő")
-                lower == "bench" || lower.contains("pad") || lower.contains("kanapé") -> {
-                    result.add("Pad / Szék / Kanapé")
-                }
-                lower == "support" || lower.contains("támasz") || lower.contains("szék") -> {
-                    result.add("Stabil támaszték / Fal / Szék")
-                }
-                lower == "step" || lower.contains("fellépő") || lower.contains("lépcső") -> {
-                    result.add("Fellépő / Doboz / Lépcső")
-                }
-                lower == "pullupbar" || lower.contains("húzódzkodó") -> {
-                    result.add("Húzódzkodó rúd")
-                }
-                lower == "dipbars" || lower.contains("tolódzkodó") -> {
-                    result.add("Tolódzkodó korlát")
-                }
-                lower == "bands" || lower.contains("gumiszalag") -> {
-                    result.add("Gumiszalag / Ellenállás-szalag")
-                }
-                else -> result.add(token)
-            }
-        }
-        if (result.isEmpty()) {
-            result.add("Saját testsúly")
-            result.add("Egykezes kézisúlyzó (1 db)")
-            result.add("Kézisúlyzó pár (2 db)")
-            result.add("Pad / Szék / Kanapé")
-        }
-        return result
-    }
-
     var selectedEquipments by remember(initialEquipmentHu) {
-        mutableStateOf(parseInitialEquipments(initialEquipmentHu))
+        val saved = com.example.model.MyEquipment.selectedLabels(initialEquipmentHu)
+        mutableStateOf(saved.ifEmpty {
+            listOf("Saját testsúly", "Egykezes kézisúlyzó (1 db)", "Kézisúlyzó pár (2 db)", "Pad / Szék / Kanapé")
+        }.toSet())
     }
     val selectedEquipment = remember(selectedEquipments) {
         selectedEquipments.joinToString(", ").ifBlank { "Saját testsúly" }

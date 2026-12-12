@@ -46,6 +46,34 @@ import com.example.ui.viewmodel.selectLanguage
 class ExerciseLibraryCompactRegressionTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
+    @Test fun equipmentFilterFollowsTheSaveResultEvenWhenGearTextStaysTheSame() {
+        var complete: ((Boolean) -> Unit)? = null
+        val state = TrainPilotUiState(language = AppLanguage.HU, userGearConfigured = true,
+            userSelectedEquipmentHu = "Saját testsúly",
+            exercises = listOf(ExerciseItem(id = "pushup", nameHu = "Fekvőtámasz", equipmentHu = "testsúly"),
+                ExerciseItem(id = "leg-press", nameHu = "Lábtoló", equipmentHu = "gép")))
+        compose.setContent {
+            TrainPilotTheme {
+                ExerciseLibraryScreen(state, onBack = {}, onOpenSettings = {}, onSearchQueryChange = {},
+                    onSelectCategory = {}, onSelectExercise = {}, onSaveMyEquipment = { _, _, done -> complete = done })
+            }
+        }
+        fun save(success: Boolean) {
+            compose.onNodeWithTag("exercise_equipment_filter").performClick()
+            compose.onNodeWithTag("exercise_equipment_MINE_edit", useUnmergedTree = true).performClick()
+            compose.onNodeWithTag("my_equipment_location_Edzőterem").performScrollTo().performClick()
+            compose.onNodeWithTag("my_equipment_save").performScrollTo().performClick()
+            compose.runOnIdle { requireNotNull(complete)(success); complete = null }
+        }
+        save(false)
+        compose.onNodeWithTag("exercise_equipment_filter").assertIsNotSelected()
+        compose.onNodeWithTag("exercise_library_row_leg-press").assertIsDisplayed()
+        save(true)
+        compose.onNodeWithTag("exercise_equipment_filter").assertIsSelected()
+        compose.onNodeWithTag("exercise_library_row_pushup").assertIsDisplayed()
+        compose.onNodeWithTag("exercise_library_row_leg-press").assertDoesNotExist()
+    }
+
     @Test fun abdominalSelectionShowsBundledCrunchAndKeepsTheBroaderCoreFilter() {
         val model = TrainPilotViewModel()
         val catalog = com.repforge.app.data.db.TrainPilotDatabase.defaultExercises()

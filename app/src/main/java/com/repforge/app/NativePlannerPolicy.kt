@@ -40,14 +40,17 @@ internal object NativePlannerPolicy {
         "band-triceps-pushdown", "band-pallof-press")
     private val rackPresses = setOf("bench-press", "incline-bench-press", "close-grip-bench")
 
+    private val rackLifts = setOf("barbell-back-squat", "barbell-front-squat", "barbell-good-morning")
+    private val inclineLifts = setOf("incline-bench-press", "incline-db-press", "single-arm-incline-press", "chest-supported-db-row")
+    private val benchLifts = setOf("db-bench-press", "single-arm-db-press", "db-chest-fly", "lying-barbell-triceps-extension")
+
     fun hasEquipment(id: String, needs: List<String>, gear: Set<String>): Boolean {
         if (id in anchoredBands && "band-anchor" !in gear) return false
         if (id == "inverted-row") return "low-bar" in gear
-        if (id == "barbell-back-squat" && "rack" !in gear) return false
-        if (id in setOf("db-bench-press", "single-arm-db-press", "chest-supported-db-row") &&
-            "lifting-bench" !in gear) return false
+        if (id in rackLifts && "rack" !in gear) return false
+        if (id in benchLifts && "lifting-bench" !in gear) return false
         if (id in rackPresses && ("rack" !in gear || "lifting-bench" !in gear)) return false
-        if (id == "incline-bench-press" && "incline-bench" !in gear) return false
+        if (id in inclineLifts && "incline-bench" !in gear) return false
         if (id == "incline-pushup" && "support" !in gear) return false
         return needs.all { it in gear || (it == "dumbbell" && "dumbbells" in gear) ||
             (id == "decline-pushup" && it == "bench" && "step" in gear) }

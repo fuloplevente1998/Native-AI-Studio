@@ -18,7 +18,8 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 - Csere módban alternatívák (kép, szűrők), csere előtt megerősítés; gyakorlatlistában poszter-bélyegkép (csak ha elfér). Részletek: [FIXES](docs/FIXES_alternativak.md).
 - „Az eszközeim”: Beállítások → „Felszerelésem” lap és a Gyakorlatkönyvtár „Felszerelés” gomb első opciója; az edzésprofil `gear`/`location` mezőjét írja (nincs új tábla). Csak az ismert eltérést rejti, ismeretlent nem.
-- Független átnézés lefutott, 4 hiba javítva. Nyitott: a régi mentett tokenek (pl. „Teljes edzőterem”) chip nélkül szűrnek; a tervező még vesszős címkét ír.
+- Független átnézés lefutott, 4 hiba javítva. A régi felszereléscímkék és a vesszős rúd hibáját a fix/profile-gear-consistency ág kezeli (b59db76c, 2026-12-12).
+- Közös címkék a tervezőben, előnézetben és szűrőkben. Állvány, ferdepad és súlyzós pad külön ellenőrzéssel. Mentési visszajelzés után aktiválódik a szűrő. Fizikai próba szükséges régi profillal és csak helyszínt módosító mentéssel.
 - Fizikai ellenőrzés kell: 140 poszter görgetése, a lap 48 dp-s célok és a „Szerkesztés” a menüben.
 
 ## Gyakorlatlista átalakítás (#535, mainen)

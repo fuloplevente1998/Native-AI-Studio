@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.example.model.MyEquipment
 import org.json.JSONObject
 
 /** Canonical recipe from main 7473b30 tp128Rx and generatePersonalProgram Level2 overrides. */
@@ -23,8 +24,7 @@ internal object NativeTrainingPrescription {
 
     fun level2(library: JSONObject, profile: JSONObject): JSONObject {
         val rx = create(library, profile, true)
-        val gear = profile.optJSONArray("gear")
-        val dumbbell = (0 until (gear?.length() ?: 0)).any { gear?.optString(it) in setOf("dumbbell", "dumbbells") }
+        val dumbbell = "dumbbell" in MyEquipment.profileGearKeys(profile)
         if (library.getString("id") in setOf("side-plank", "crunch") && dumbbell)
             rx.put("variation", "weighted").put("loadType", "single_dumbbell").put("progressionLevel", 2)
         if (library.getString("id") == "pushup") rx.put("variation", "paused").put("progressionLevel", 1)
