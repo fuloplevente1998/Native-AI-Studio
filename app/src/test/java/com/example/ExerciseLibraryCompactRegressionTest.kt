@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
@@ -63,16 +64,22 @@ class ExerciseLibraryCompactRegressionTest {
     @Test fun reusedPosterSlotChangesResolutionAndClearsForCustomExercise() {
         var sample by mutableIntStateOf(4)
         var path by mutableStateOf<String?>("exercise-videos/bench-press/poster.webp")
-        var width = 0
+        fun awaitWidth(width: Int) {
+            // Read the committed semantics tree so Robolectric drains the paused UI looper
+            // after both the sample change and the asynchronous decode.
+            compose.waitUntil(5000) {
+                compose.onAllNodesWithTag("poster-$width").fetchSemanticsNodes().size == 1
+            }
+        }
         compose.setContent {
             val image = rememberExercisePoster(path, sample)
-            SideEffect { width = image?.width ?: 0 }
+            Box(Modifier.testTag("poster-${image?.width ?: 0}"))
         }
-        compose.waitUntil(5000) { width == 160 }
+        awaitWidth(160)
         compose.runOnIdle { sample = 2 }
-        compose.waitUntil(5000) { width == 320 }
+        awaitWidth(320)
         compose.runOnIdle { path = null }
-        compose.runOnIdle { assertEquals(0, width) }
+        awaitWidth(0)
     }
 
     @Test fun equipmentFilterFollowsTheSaveResultEvenWhenGearTextStaysTheSame() {
