@@ -28,6 +28,10 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 - Helyben nincs build; a CI-ban kell a fordítás és a tesztek. Fizikai ellenőrzés kell (liquid kinézet, rács, célméret).
 - 1.7.1: csak a verziónév nő, a belső kód a következő sorszám. [Play szöveg](docs/play-release-notes/1.7.1.md).
 
+## Programaktiválás – fix/program-activation-only (b59db76c, 2026-12-12)
+- Aktiváláskor csak a kiválasztott azonosító mentődik, az előző írás befejezése után. A listasorrend csak a sorszámot módosítja. Gyakorlatsorrend és egyedi beállítás a meglévő natív szerkesztőn át mentődik. A hiányzó célprogram egyetlen sikertelen eredményt ad.
+- EditedProgramSaveRegressionTest ellenőrzi a megőrzött adatokat, hiányzó programot és gyors váltást. Készüléken még ellenőrizendő az aktiválás utáni azonnali indítás.
+
 ## Nyitott / következő
 
 - CI zöld → merge main → aláírt APK+AAB (`build_aab=true`) csak kifejezett engedéllyel; 4 fájl ellenőrzése

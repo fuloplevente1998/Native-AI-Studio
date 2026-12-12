@@ -155,8 +155,10 @@ class TrainPilotViewModel : ViewModel() {
             return
         }
         val nowMs = System.currentTimeMillis()
-        val revision = ++programWriteRevision
-        programWriteError = null
+        // Activation and sorting are independent partial writes. Neither can replace the other.
+        val previousWrite = if (profile == null) programWriteJob else null
+        val revision = if (profile == null) programWriteRevision else ++programWriteRevision
+        if (previousWrite?.isActive != true) programWriteError = null
         val context = nativeContext ?: run { onSaveResult?.invoke(false); return }
         val ticket = try { com.repforge.app.NativeDataReplacement.continuationForCurrentData(context) }
             catch (error: Exception) {
@@ -166,6 +168,7 @@ class TrainPilotViewModel : ViewModel() {
                 return
             }
         programWriteJob = scope.launch(Dispatchers.IO) {
+            previousWrite?.join()
             programWriteMutex.withLock {
             if (revision != programWriteRevision) {
                 onSaveResult?.invoke(false)
@@ -192,8 +195,26 @@ class TrainPilotViewModel : ViewModel() {
                             )
                         )
                     }
-                    onSaveResult?.invoke(false)
-                    return@mutate
+                    return@mutate false
+                }
+                if (activatedProgramId != null) {
+                    // Room owns complete prescriptions and future fields absent from UI models.
+                    check(programWriteError == null) { "Previous program write failed" }
+                    checkNotNull(nativeSettingsStore).setActiveProgramId(activatedProgramId)
+                    return@mutate true
+                }
+                if (profile == null) {
+                    // Program list drag only changes ordering. Never rebuild days from UI data.
+                    db.withTransaction {
+                        val dao = db.programDao()
+                        val stored = dao.getProgramRowsForSnapshot().associateBy { it.id }
+                        check(stored.keys == currentPrograms.map { it.id }.toSet()) { "Program list changed" }
+                        currentPrograms.forEachIndexed { index, program ->
+                            val row = stored.getValue(program.id)
+                            if (row.sortOrder != index) dao.updateProgram(row.copy(sortOrder = index))
+                        }
+                    }
+                    return@mutate true
                 }
                 val modeUpdate = if (trainingStyle != null || progressionMode != null) {
                     checkNotNull(nativeSettingsStore).prepareStarterProgramModes(
@@ -203,7 +224,7 @@ class TrainPilotViewModel : ViewModel() {
                 val builtinCatalogMeta = runCatching { TrainPilotDatabase.defaultPrograms().first.associateBy { it.id } }
                     .getOrDefault(emptyMap())
                 currentPrograms.forEachIndexed { pIdx, prog ->
-                    if (proposedPrograms != null && prog.id != profileProgramToWrite) return@forEachIndexed
+                    if (prog.id != profileProgramToWrite) return@forEachIndexed
                     val existing = db.programDao().getProgramWithDaysById(prog.id)?.program
                     val persistedDesc = if (!prog.isCustom) {
                         existing?.description.orEmpty()
@@ -224,12 +245,10 @@ class TrainPilotViewModel : ViewModel() {
                         nameEn = prog.nameEn,
                         nameDe = prog.nameDe.ifBlank { prog.nameEn.ifBlank { prog.nameHu } },
                         nameRo = prog.nameRo.ifBlank { prog.nameEn.ifBlank { prog.nameHu } },
-                        location = profile?.takeIf { prog.id == profileProgramToWrite || prog.id.startsWith("custom_plan_") }
-                            ?.optString("location")?.takeIf(String::isNotBlank)
+                        location = profile.optString("location")?.takeIf(String::isNotBlank)
                             ?: builtinCatalogMeta[prog.id]?.location?.takeIf(String::isNotBlank)
                             ?: prog.tagsHu.firstOrNull() ?: "Otthon / Edzőterem",
-                        level = profile?.takeIf { prog.id == profileProgramToWrite || prog.id.startsWith("custom_plan_") }
-                            ?.optString("experience")?.takeIf(String::isNotBlank)
+                        level = profile.optString("experience")?.takeIf(String::isNotBlank)
                             ?: builtinCatalogMeta[prog.id]?.level?.takeIf(String::isNotBlank)
                             ?: prog.tagsHu.getOrNull(1) ?: "Kezdő",
                         description = persistedDesc,
@@ -264,7 +283,7 @@ class TrainPilotViewModel : ViewModel() {
                                     put("sets", ex.defaultSets)
                                     put("reps", ex.targetRepsText.ifBlank { ex.defaultReps.toString() })
                                     put("weight", ex.defaultWeightKg.toDouble())
-                                    if (proposedPrograms != null && ex.defaultWeightKg == 0f &&
+                                    if (ex.defaultWeightKg == 0f &&
                                         com.repforge.app.NativeProgramPrescription.allowsTrial(ex.loadType)) put("trial", true)
                                     put("rest", ex.defaultRestSec)
                                 }
@@ -284,25 +303,23 @@ class TrainPilotViewModel : ViewModel() {
                     }
                     db.programDao().saveProgramWithDays(progEntity, progDays)
                 }
-                if (profile == null) currentPrograms.firstOrNull { it.isActive }?.let { nativeSettingsStore?.setActiveProgramId(it.id) }
-                if (profile != null) {
-                    val store = checkNotNull(nativeSettingsStore)
-                    val merged = JSONObject(store.current().profileJson)
-                    profile.keys().forEach { key -> merged.put(key, profile.get(key)) }
-                    val active = currentPrograms.first { it.isActive }
-                    check(db.programDao().getProgramWithDaysById(active.id)?.days?.isNotEmpty() == true)
-                    store.saveStarterProfileAndActivate(merged, active.id, completeOnboarding, ticket, modeUpdate)
-                    _uiState.update { it.copy(profileComplete = true, showPersonalPlannerModal = false,
-                        statusBannerMessage = tr(
-                            "Profil mentve, a terv aktív.",
-                            "Profile saved and plan activated.",
-                            "Profil gespeichert und Plan aktiviert.",
-                            "Profil salvat și plan activat.",
-                            it.language
-                        )) }
+                val store = checkNotNull(nativeSettingsStore)
+                val merged = JSONObject(store.current().profileJson)
+                profile.keys().forEach { key -> merged.put(key, profile.get(key)) }
+                val active = currentPrograms.first { it.isActive }
+                check(db.programDao().getProgramWithDaysById(active.id)?.days?.isNotEmpty() == true)
+                store.saveStarterProfileAndActivate(merged, active.id, completeOnboarding, ticket, modeUpdate)
+                _uiState.update { it.copy(profileComplete = true, showPersonalPlannerModal = false,
+                    statusBannerMessage = tr(
+                        "Profil mentve, a terv aktív.",
+                        "Profile saved and plan activated.",
+                        "Profil gespeichert und Plan aktiviert.",
+                        "Profil salvat și plan activat.",
+                        it.language
+                    )) }
+                true
                 }
-                }
-            }.onSuccess { onSaveResult?.invoke(true) }
+            }.onSuccess { saved -> onSaveResult?.invoke(saved) }
             .onFailure { failure ->
                 if (failure is kotlinx.coroutines.CancellationException) throw failure
                 onSaveResult?.invoke(false)
