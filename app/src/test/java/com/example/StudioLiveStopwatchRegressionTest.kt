@@ -233,8 +233,11 @@ class StudioLiveStopwatchRegressionTest {
             render(studio, bilateral = true)
             for ((side, seconds) in listOf("left" to 2, "right" to 3)) {
                 // One shared stopwatch: the user picks the side chip, then starts the single clock.
-                compose.onNodeWithTag("bilateral_side_$side").performScrollTo().performClick()
-                compose.onNodeWithTag("bilateral_${side}_start_pause_btn").performScrollTo().performClick()
+                compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("bilateral_side_$side"))
+                compose.onNodeWithTag("bilateral_side_$side").performClick()
+                compose.waitForIdle()
+                compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("bilateral_${side}_start_pause_btn"))
+                compose.onNodeWithTag("bilateral_${side}_start_pause_btn").performClick()
                 await { measurement.uiState.value.stopwatchRunning && measurement.uiState.value.stopwatchSide == side ||
                     measurement.uiState.value.statusMessage != null }
                 assertTrue("Start $side: ${measurement.uiState.value.statusMessage}, frame=${ActiveWorkoutStore.current(context)}, modelApplication=${measurement.getApplication<Application>() === app}", measurement.uiState.value.stopwatchRunning)
