@@ -147,12 +147,11 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val measurementLevel = run {
         val ind = if (measurement != null && state.watchConnected) com.repforge.app.PhoneMeasurementReconnect351.indicator(
             measurement, currentSnapshot?.optBoolean("workoutPaused") == true, currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow) else null
-        val I = com.repforge.app.PhoneMeasurementReconnect351.Indicator
         when {
             measurementStatus == null -> 0
-            ind == I.ACTIVE_DATA -> 1
-            ind == I.AWAITING_DATA || ind == I.PAUSED || ind == I.RESUMING -> 2
-            ind == I.OTHER && measurement?.optString("state") in setOf("starting", "reconnecting", "ending") -> 2
+            ind == com.repforge.app.PhoneMeasurementReconnect351.Indicator.ACTIVE_DATA -> 1
+            ind == com.repforge.app.PhoneMeasurementReconnect351.Indicator.AWAITING_DATA || ind == com.repforge.app.PhoneMeasurementReconnect351.Indicator.PAUSED || ind == com.repforge.app.PhoneMeasurementReconnect351.Indicator.RESUMING -> 2
+            ind == com.repforge.app.PhoneMeasurementReconnect351.Indicator.OTHER && measurement?.optString("state") in setOf("starting", "reconnecting", "ending") -> 2
             else -> 3
         }
     }
