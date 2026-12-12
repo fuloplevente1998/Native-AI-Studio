@@ -27,7 +27,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 ## Állapot – 1.7.6 (release/trainpilot-1.7.6)
 - Közös alap b59db76c, #550 (10dd94e4), #551 (292b21f0), #552 (77ecf245). Egyenként zöld CI, a közös állapotot az Actions mutatja. [Kiadási szöveg](docs/play-release-notes/1.7.6.md).
-- Az 1.7.5-test549 után a telefon 284900, a Wear 284902 marad. Play-feltöltés külön engedéllyel és belső kódemeléssel. A kézi ellenőrzés még nyitott.
+- Az 1.7.5-test559 után a telefon 284900, a Wear 284902 marad. Play-feltöltés külön engedéllyel és belső kódemeléssel. A kézi ellenőrzés még nyitott.
 - 1.7.7 gyűjtő (`claude/fixes-1-7-8`): kerek ikon gombok, lágy sorok, Heti célok. [FIXES](docs/FIXES_177_gyujto.md).
 
 - Mind a 140 AI-videó kész (88 új/javított az 1.6.8 óta). [Play szöveg](docs/play-release-notes/1.7.md), [hibapontok](docs/FIXES_468_AI_VIDEOS_batch3.md).
