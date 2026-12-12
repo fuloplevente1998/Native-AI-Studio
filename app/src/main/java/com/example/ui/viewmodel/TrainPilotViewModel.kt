@@ -49,6 +49,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.launch
+import androidx.lifecycle.viewModelScope
 import android.content.Context
 import com.repforge.app.ActiveWorkoutStore
 import com.repforge.app.HealthBackgroundJob
@@ -655,9 +656,26 @@ class TrainPilotViewModel : ViewModel() {
         }
     }
 
-    internal fun pauseWhenLeavingMeasurement(): Boolean =
-        if (_uiState.value.currentSubScreen in setOf(SubScreen.ACTIVE_STRENGTH, SubScreen.ACTIVE_TIMED, SubScreen.ACTIVE_BILATERAL, SubScreen.ACTIVE_OUTDOOR_GPS))
-            pauseActiveWorkout() else true
+    private var deferredPauseJob: kotlinx.coroutines.Job? = null
+    private val LOOK_AROUND_PAUSE_GRACE_MS = 60_000L
+
+    /**
+     * Leaving a measurement screen pauses the workout at once, except for a quick look at the exercise library/details
+     * (swap, video): [lookAround] gives a grace period, then the same pause runs if the user is still off the measurement screen.
+     */
+    internal fun pauseWhenLeavingMeasurement(lookAround: Boolean = false): Boolean {
+        val measurement = setOf(SubScreen.ACTIVE_STRENGTH, SubScreen.ACTIVE_TIMED, SubScreen.ACTIVE_BILATERAL, SubScreen.ACTIVE_OUTDOOR_GPS)
+        if (_uiState.value.currentSubScreen !in measurement) return true
+        if (!lookAround || _uiState.value.currentSubScreen == SubScreen.ACTIVE_OUTDOOR_GPS || !_uiState.value.isWorkoutSessionActive)
+            return pauseActiveWorkout()
+        deferredPauseJob?.cancel()
+        deferredPauseJob = viewModelScope.launch {
+            kotlinx.coroutines.delay(LOOK_AROUND_PAUSE_GRACE_MS)
+            val state = _uiState.value
+            if (state.isWorkoutSessionActive && state.currentSubScreen !in measurement) pauseActiveWorkout()
+        }
+        return true
+    }
 
     init {
         val catalogTraceStarted = runCatching { android.os.Trace.beginSection("TrainPilot.catalogProjection"); true }.getOrDefault(false)

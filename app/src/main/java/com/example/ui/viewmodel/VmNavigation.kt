@@ -44,7 +44,8 @@ fun TrainPilotViewModel.navigateToSubScreen(subScreen: SubScreen, targetTab: Mai
     if (subScreen !in setOf(SubScreen.EXERCISE_LIBRARY, SubScreen.EXERCISE_DETAIL)) exerciseSelection = null
     // 2779: a library opened from anywhere else never writes into a program day.
     if (subScreen != SubScreen.EXERCISE_DETAIL) libraryAddsToProgramDay = false
-    if (subScreen != _uiState.value.currentSubScreen && !pauseWhenLeavingMeasurement()) return
+    if (subScreen != _uiState.value.currentSubScreen &&
+        !pauseWhenLeavingMeasurement(lookAround = subScreen == SubScreen.EXERCISE_LIBRARY || subScreen == SubScreen.EXERCISE_DETAIL)) return
     val isActiveMeasurement = subScreen == SubScreen.ACTIVE_STRENGTH ||
         subScreen == SubScreen.ACTIVE_TIMED ||
         subScreen == SubScreen.ACTIVE_BILATERAL ||
