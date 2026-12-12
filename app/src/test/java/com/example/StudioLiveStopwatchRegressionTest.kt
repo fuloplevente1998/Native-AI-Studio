@@ -232,6 +232,8 @@ class StudioLiveStopwatchRegressionTest {
             arm(controller.get(), frame)
             render(studio, bilateral = true)
             for ((side, seconds) in listOf("left" to 2, "right" to 3)) {
+                // One shared stopwatch: the user picks the side chip, then starts the single clock.
+                compose.onNodeWithTag("bilateral_side_$side").performScrollTo().performClick()
                 compose.onNodeWithTag("bilateral_${side}_start_pause_btn").performScrollTo().performClick()
                 await { measurement.uiState.value.stopwatchRunning && measurement.uiState.value.stopwatchSide == side ||
                     measurement.uiState.value.statusMessage != null }
