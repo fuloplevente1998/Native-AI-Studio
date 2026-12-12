@@ -465,7 +465,7 @@ fun ExerciseLibraryScreen(
             if (gridColumns > 0) {
                 val chunks = filtered.chunked(gridColumns)
                 items(chunks, key = { chunk -> "grid_${chunk.first().id}" }, contentType = { "exercise_grid" }) { chunk ->
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         chunk.forEach { ex ->
                             ExerciseGridCard(ex, state, ex.id in queueIds, ex.id in state.favoriteExerciseIds, rowActions,

@@ -112,7 +112,7 @@ internal fun WorkoutModeTile(
             Surface(shape = SoftShape(12.dp), color = tint.copy(alpha = 0.16f)) {
                 com.example.ui.components.TrainPilotFitText(badge, style = MaterialTheme.typography.labelSmall,
                     color = tint, fontWeight = FontWeight.Bold, minSize = 9.sp,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 3.dp).testTag("${testTag}_badge"))
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp).testTag("${testTag}_badge"))
             }
         }
     }

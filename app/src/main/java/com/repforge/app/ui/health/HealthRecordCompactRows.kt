@@ -82,7 +82,7 @@ internal fun HealthRecordCompactRow(group: List<HealthRecordRow>, language: Stri
     val text = nativeResources(LocalContext.current, language)
     val head = group.first()
     Column(Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(horizontal = 4.dp, vertical = 6.dp)
+        Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(horizontal = 8.dp, vertical = 6.dp)
             .testTag("health_record_${head.id}"), verticalAlignment = Alignment.CenterVertically) {
             Text(compactWindow(head.startMs, head.endMs), color = colors.muted, fontSize = 12.sp,
                 modifier = Modifier.width(88.dp))

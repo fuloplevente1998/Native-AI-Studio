@@ -612,7 +612,7 @@ fun WorkoutSummaryScreen(
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = palette.textPrimary,
                                                 fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
                                             )
                                         }
 

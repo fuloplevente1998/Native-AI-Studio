@@ -170,7 +170,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
             .paletteGradientChrome(palette, SoftShape(14.dp))
             .testTag("workout_sticky_handover")) {
-        Column(Modifier.padding(horizontal = 10.dp, vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (state.isWorkoutSessionActive) {
                 val statusContent: @Composable () -> Unit = {
                     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {

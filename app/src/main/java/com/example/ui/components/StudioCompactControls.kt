@@ -101,7 +101,7 @@ internal fun StudioBilateralSetControls(item: ExerciseSetItem, selected: Boolean
     val rir: @Composable () -> Unit = {
         Surface(shape = SoftShape(12.dp), color = palette.glassTile(palette.surfaceCard),
             modifier = Modifier.trainPilotGlassRim(palette, SoftShape(12.dp)).heightIn(min = 48.dp).trainPilotClickable(SoftShape(12.dp), onClick = onRir).testTag("bilateral_set_${item.setNumber}_rir")) {
-            Box(Modifier.padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
                 Text(if (item.actualRirProvided) "RIR ${item.rir}" else "RIR —",
                     style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, softWrap = false)
             }
@@ -135,7 +135,7 @@ internal fun StudioBilateralSetControls(item: ExerciseSetItem, selected: Boolean
                     .trainPilotClickable(shape, onClick = onEdit)
                     .semantics { contentDescription = "$full: $seconds $unit" }
                     .testTag("bilateral_set_${item.setNumber}_${if (left) "left" else "right"}_value")) {
-                Column(Modifier.padding(horizontal = 6.dp, vertical = 5.dp),
+                Column(Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                     verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(title, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold,
                         color = if (recorded) palette.success else palette.textSecondary, maxLines = 1, softWrap = false)

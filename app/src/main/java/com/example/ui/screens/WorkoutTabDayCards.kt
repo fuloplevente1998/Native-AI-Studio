@@ -228,7 +228,7 @@ private fun WorkoutDayCard(
                     program.tagsHu.firstOrNull().orEmpty(), language),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), color = palette.primary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp))
             }
             Text(trW(language, "${day.exercises.size} gyak. • ~${day.durationMinutes} p",
                 "${day.exercises.size} ex. • ~${day.durationMinutes} min",
