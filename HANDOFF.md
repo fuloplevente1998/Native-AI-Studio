@@ -4,7 +4,7 @@
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
 ## 1.7.6 után · fix/trainpilot-four
-- c2f2aa99 alapon felszerelésmentés adatcsere-védelemmel, WearCommandOutbox újrapróbálás és nyugták tesztje, posztercsere és 8 MiB gyorsítótár, offline videó sebességkezelése.
+- c2f2aa99 alapon felszerelésmentés adatcsere-védelemmel, WearCommandOutbox újrapróbálás és nyugták tesztje, posztercsere és 8 MiB gyorsítótár, offline videó 0,5×, 0,75× és 1× gombokkal a csúszka alatt.
 - Készüléken ellenőrizendő a Bluetooth-kiesés, a listagörgetés memóriaigénye és a lejátszás. Nincs verzióemelés.
 
 ## #468 · Videóvágás (2026-12-11, fix/video-loop-cuts)

@@ -15,9 +15,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class InAppVideoPolicyTest {
-    @Test fun offlineSpeedReturnsToNormalAfterBothSlowRates() {
-        val rates = generateSequence(ExercisePlaybackSpeed.NORMAL) { it.next() }.take(4)
-        assertEquals(listOf(1f, .75f, .5f, 1f), rates.map { it.factor }.toList())
+    @Test fun offlineSpeedChoicesMatchTheirLocalizedRates() {
+        val rates = ExercisePlaybackSpeed.entries
+        assertEquals(listOf(.5f, .75f, 1f), rates.map { it.factor })
+        assertEquals(listOf("0,5×", "0,75×", "1×"), rates.map { it.label(false) })
+        assertEquals(listOf("0.5×", "0.75×", "1×"), rates.map { it.label(true) })
     }
 
     private val selected = "MeIiIdhvXT4"

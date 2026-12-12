@@ -12,9 +12,12 @@ import androidx.compose.runtime.setValue
 import java.io.IOException
 
 internal enum class ExercisePlaybackSpeed(val factor: Float) {
-    NORMAL(1f), THREE_QUARTERS(.75f), HALF(.5f);
+    HALF(.5f), THREE_QUARTERS(.75f), NORMAL(1f);
 
-    fun next() = entries[(ordinal + 1) % entries.size]
+    fun label(english: Boolean): String {
+        val number = factor.toString().removeSuffix(".0")
+        return (if (english) number else number.replace('.', ',')) + "×"
+    }
 }
 
 /** Owns one decoder for the open dialog, including both window sizes. Called on the main thread. */
@@ -64,10 +67,10 @@ internal class OfflineExercisePlayback(
         } else play()
     }
 
-    fun cycleSpeed() {
+    fun selectSpeed(rate: ExercisePlaybackSpeed) {
         val player = decoder ?: return
         if (durationMs <= 0) return
-        speed = speed.next()
+        speed = rate
         // MediaPlayer resumes when nonzero playback params are set. Defer while paused.
         if (playing) applySpeed(player)
     }
