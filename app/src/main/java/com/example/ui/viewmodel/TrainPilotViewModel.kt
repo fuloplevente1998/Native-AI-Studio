@@ -155,8 +155,11 @@ class TrainPilotViewModel : ViewModel() {
             return
         }
         val nowMs = System.currentTimeMillis()
-        val revision = ++programWriteRevision
-        programWriteError = null
+        // Selection does not carry pending editor changes, so it must wait for them instead
+        // of superseding their revision. A later selection also waits for this one.
+        val previousWrite = if (activatedProgramId != null) programWriteJob else null
+        val revision = if (activatedProgramId != null) programWriteRevision else ++programWriteRevision
+        if (previousWrite?.isActive != true) programWriteError = null
         val context = nativeContext ?: run { onSaveResult?.invoke(false); return }
         val ticket = try { com.repforge.app.NativeDataReplacement.continuationForCurrentData(context) }
             catch (error: Exception) {
@@ -166,6 +169,7 @@ class TrainPilotViewModel : ViewModel() {
                 return
             }
         programWriteJob = scope.launch(Dispatchers.IO) {
+            previousWrite?.join()
             programWriteMutex.withLock {
             if (revision != programWriteRevision) {
                 onSaveResult?.invoke(false)
@@ -192,8 +196,13 @@ class TrainPilotViewModel : ViewModel() {
                             )
                         )
                     }
-                    onSaveResult?.invoke(false)
-                    return@mutate
+                    return@mutate false
+                }
+                if (activatedProgramId != null) {
+                    // Room owns complete prescriptions and future fields absent from UI models.
+                    check(programWriteError == null) { "Previous program write failed" }
+                    checkNotNull(nativeSettingsStore).setActiveProgramId(activatedProgramId)
+                    return@mutate true
                 }
                 val modeUpdate = if (trainingStyle != null || progressionMode != null) {
                     checkNotNull(nativeSettingsStore).prepareStarterProgramModes(
@@ -301,8 +310,9 @@ class TrainPilotViewModel : ViewModel() {
                             it.language
                         )) }
                 }
+                true
                 }
-            }.onSuccess { onSaveResult?.invoke(true) }
+            }.onSuccess { saved -> onSaveResult?.invoke(saved) }
             .onFailure { failure ->
                 if (failure is kotlinx.coroutines.CancellationException) throw failure
                 onSaveResult?.invoke(false)

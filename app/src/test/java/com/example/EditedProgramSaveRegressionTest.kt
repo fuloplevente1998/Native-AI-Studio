@@ -26,6 +26,7 @@ import java.time.ZoneId
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
+import com.example.ui.viewmodel.activateProgram
 import com.example.ui.viewmodel.clearBannerMessage
 import com.example.ui.viewmodel.copyEditorProgram
 import com.example.ui.viewmodel.openPlannedProgramDetails
@@ -188,6 +189,52 @@ class EditedProgramSaveRegressionTest {
         assertEquals(originalIds.dropLast(3), exerciseIds(program(id).days.first().exercisesJson))
         assertEquals(10, originalIds.size)
         assertEquals(repairedStock, program("home-basic"))
+    }
+
+    @Test fun activationChangesOnlyTheSelectedIdAndKeepsCompletePrescriptions() {
+        val vm = model()
+        val target = program("gym-ab")
+        val edited = target.days.mapIndexed { index, day ->
+            if (index != 0) day else {
+                val rows = JSONArray(day.exercisesJson)
+                val entry = rows.optJSONObject(0) ?: JSONObject().put("id", rows.getString(0))
+                rows.put(0, entry.put("rirMin", 1).put("trial", true).put("futureField", "keep"))
+                day.copy(exercisesJson = rows.toString())
+            }
+        }
+        native { db.programDao().saveProgramWithDays(target.program, edited) }
+        val before = program("gym-ab")
+        val other = program("home-basic")
+        vm.activateProgram("gym-ab")
+        native { requireNotNull(vm.programWriteJob).join() }
+        assertEquals("gym-ab", native { settings.current().activeProgramId })
+        assertEquals(before, program("gym-ab"))
+        assertEquals(other, program("home-basic"))
+    }
+
+    @Test fun missingActivationReportsFailureOnlyOnce() {
+        val vm = model()
+        val results = mutableListOf<Boolean>()
+        vm.persistProgramsToRoomAsync(activatedProgramId = "removed-program", onSaveResult = { results.add(it) })
+        native { requireNotNull(vm.programWriteJob).join() }
+        assertEquals(listOf(false), results)
+        assertEquals("home-basic", native { settings.current().activeProgramId })
+    }
+
+    @Test fun activationWaitsForPendingEditorSaveAndLastSelectionWins() {
+        val vm = model()
+        val committed = mutableListOf<Boolean>()
+        assertTrue(vm.programWriteMutex.tryLock())
+        try {
+            vm.persistProgramsToRoomAsync(onSaveResult = { committed.add(it) })
+            vm.activateProgram("gym-ab")
+            vm.activateProgram("home-basic")
+        } finally {
+            vm.programWriteMutex.unlock()
+        }
+        native { requireNotNull(vm.programWriteJob).join() }
+        assertEquals(listOf(true), committed)
+        assertEquals("home-basic", native { settings.current().activeProgramId })
     }
 
     @Test fun explicitCopyStillRequiresExplicitActivation() {

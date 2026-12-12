@@ -54,6 +54,7 @@ nagy fájlok sorai frissülnek.
 | Funkció | Fájl |
 |---|---|
 | Edzés fül, módcsempék és Liquid következő nap | `ex/ui/screens/workout/WorkoutTabScreen.kt`, `ex/ui/screens/WorkoutTabDayCards.kt` |
+| Aktiválás, függő szerkesztés, aktív azonosító mentése | `ex/ui/viewmodel/VmPrograms.kt`, `ex/ui/viewmodel/TrainPilotViewModel.kt` (persistProgramsToRoomAsync), `EditedProgramSaveRegressionTest.kt` |
 | Programlista, programkártya, szerkesztő | `ex/ui/screens/workout/ProgramsListScreen.kt`, `ex/ui/screens/workout/ProgramCard.kt`, `ex/ui/screens/workout/ProgramEditorScreen.kt`; mentés `rf/StudioProgramSave.kt`, `rf/NativeProgramEditor.kt` |
 | Naptár tervező és tartalomhoz igazodó Liquid hónaprács | `ex/ui/screens/workout/CalendarPlannerScreen.kt`, `ex/ui/screens/workout/PlannerControls.kt` (előnézet és vezérlők); logika `ex/model/StudioCalendarPlanning.kt`, `rf/ui/calendar/*` |
 | Újratervezési előnézet és mentés közös számítása | `ex/model/StudioCalendarPlanning.kt`, `ex/ui/screens/workout/CalendarPlannerScreen.kt`, `ex/ui/viewmodel/VmCalendar.kt`; `StudioCalendarPlanningRegressionTest.kt` |
