@@ -270,7 +270,7 @@ fun ActiveTimedWorkoutScreen(
             }
             item {
                 // 2775: same header as the strength screen + shared exercise title row.
-                Column(modifier = Modifier.activeWorkoutFrame(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(modifier = Modifier.activeWorkoutFrame(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     com.example.ui.components.StudioActiveWorkoutTop(uiState, workoutExercises, currentIdx,
                         onBack, onOpenSettings, onSwitchExercise)
                     com.example.ui.components.StudioActiveExerciseTitleRow(uiState.language, exerciseNameHu,

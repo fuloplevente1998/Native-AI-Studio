@@ -5,3 +5,4 @@
 - C. Teljes app átnézés: kis oldaltér (4–6 dp) a címkékben/jelvényekben/listasorokban 8–10 dp-re (Edzés napkártya jelvény, Napló, Program szerkesztő, Edzés-összegző, Beállítások nav, Könyvtár, Izomválasztó, Egészség rekordsorok, kompakt vezérlők).
 - Nincs adat-, szinkron- vagy aláírás-változás.
 - Kompakt vezérlők (StudioCompactControls) oldaltere marad 6 dp: a 260 dp/2× betű teszt szűk mezői ezt igénylik.
+- D. Aktív edzés fejléc kompaktabb: keretpadding 10→8 dp, sorközök 10→6 dp (három edzéstípus). Gombok/sorok változatlanok.
