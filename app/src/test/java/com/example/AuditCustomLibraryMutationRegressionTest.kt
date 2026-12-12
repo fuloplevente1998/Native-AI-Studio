@@ -1,5 +1,7 @@
 package com.example
 
+import com.example.ui.viewmodel.TrainPilotViewModel
+import com.example.ui.viewmodel.saveMyEquipment
 import android.content.Context
 import android.os.Looper
 import androidx.room.Room
@@ -61,6 +63,34 @@ class AuditCustomLibraryMutationRegressionTest {
         } finally { future.cancel(true); worker.shutdownNow() }
     }
     private fun ticket() = NativeDataReplacement.continuationForCurrentData(context)
+
+    @Test fun equipmentSaveQueuedBeforeRestoreCannotEditRestoredProfile() {
+        val vm = TrainPilotViewModel().apply {
+            nativeContext = context
+            nativeSettingsStore = settings
+        }
+        val original = vm.uiState.value.userSelectedEquipmentHu
+        val restored = JSONObject().put("gear", JSONArray().put("Pad")).put("future", "keep")
+        var saved: Boolean? = null
+        // runBlocking's child launch waits until this block yields. Drive the restore separately.
+        runBlocking {
+            vm.nativeScope = this
+            vm.saveMyEquipment("Otthon", listOf("Rúd")) { saved = it }
+            assertNull(saved)
+            native { NativeDataReplacement.exclusively(context) { settings.saveTrainingProfile(restored) } }
+        }
+        assertEquals(false, saved)
+        assertEquals(original, vm.uiState.value.userSelectedEquipmentHu)
+        assertEquals("Pad", JSONObject(native { settings.current().profileJson }).getJSONArray("gear").getString(0))
+        runBlocking {
+            vm.nativeScope = this
+            vm.saveMyEquipment("Otthon", listOf("Rúd")) { saved = it }
+        }
+        assertEquals(true, saved)
+        val updated = JSONObject(native { settings.current().profileJson })
+        assertEquals("Rúd", updated.getJSONArray("gear").getString(0))
+        assertEquals("keep", updated.getString("future"))
+    }
 
     @Test fun addsRowAndLinkWithoutChangingInlinePrescription() {
         val before = native { db.programDao().getProgramWithDaysById("test-program")!! }

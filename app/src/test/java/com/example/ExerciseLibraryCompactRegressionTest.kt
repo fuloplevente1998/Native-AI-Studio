@@ -2,6 +2,9 @@ package com.example
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.compose.ui.graphics.asImageBitmap
+import com.example.ui.components.ExerciseThumbCache
+import com.example.ui.components.rememberExercisePoster
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
@@ -10,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
@@ -45,6 +49,38 @@ import com.example.ui.viewmodel.selectLanguage
 @LooperMode(LooperMode.Mode.PAUSED)
 class ExerciseLibraryCompactRegressionTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test fun posterCacheEvictsByAllocatedBytesAndKeepsVisibleImagesUsable() {
+        val small = Bitmap.createBitmap(160, 160, Bitmap.Config.ARGB_8888)
+        val large = Bitmap.createBitmap(320, 320, Bitmap.Config.ARGB_8888)
+        val cache = ExerciseThumbCache(large.allocationByteCount)
+        cache.put("list", small.asImageBitmap())
+        cache.put("grid", large.asImageBitmap())
+        assertNull(cache.get("list"))
+        assertFalse(small.isRecycled)
+        assertEquals(large.allocationByteCount, cache.size())
+    }
+
+    @Test fun reusedPosterSlotChangesResolutionAndClearsForCustomExercise() {
+        var sample by mutableIntStateOf(4)
+        var path by mutableStateOf<String?>("exercise-videos/bench-press/poster.webp")
+        fun awaitWidth(width: Int) {
+            // Read the committed semantics tree so Robolectric drains the paused UI looper
+            // after both the sample change and the asynchronous decode.
+            compose.waitUntil(5000) {
+                compose.onAllNodesWithTag("poster-$width").fetchSemanticsNodes().size == 1
+            }
+        }
+        compose.setContent {
+            val image = rememberExercisePoster(path, sample)
+            Box(Modifier.testTag("poster-${image?.width ?: 0}"))
+        }
+        awaitWidth(160)
+        compose.runOnIdle { sample = 2 }
+        awaitWidth(320)
+        compose.runOnIdle { path = null }
+        awaitWidth(0)
+    }
 
     @Test fun equipmentFilterFollowsTheSaveResultEvenWhenGearTextStaysTheSame() {
         var complete: ((Boolean) -> Unit)? = null
