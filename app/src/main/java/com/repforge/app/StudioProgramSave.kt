@@ -20,13 +20,19 @@ internal object StudioProgramSave {
             day.copy(entries = day.entries.map { entry ->
                 val id = NativeProgramEditor.exerciseId(entry)
                 val edit = pending[id] ?: return@map entry
-                require(edit.sets in 1..10 && edit.reps in 1..50 && edit.restSec in 15..300 &&
-                    edit.weightKg.isFinite() && edit.weightKg in 0f..10000f)
-                val value = JSONTokener(entry).nextValue()
-                val row = if (value is JSONObject) JSONObject(value.toString()) else JSONObject().put("id", id)
-                row.put("sets", edit.sets).put("reps", edit.reps.toString())
-                    .put("weight", edit.weightKg.toDouble()).put("rest", edit.restSec).toString()
+                editEntry(entry, edit)
             })
         })
+    }
+
+    fun editEntry(entry: String, edit: StudioProgramPrescriptionDraft): String {
+        val id = NativeProgramEditor.exerciseId(entry)
+        require(edit.exerciseId == id)
+        require(edit.sets in 1..10 && edit.reps in 1..50 && edit.restSec in 15..300 &&
+            edit.weightKg.isFinite() && edit.weightKg in 0f..10000f)
+        val value = JSONTokener(entry).nextValue()
+        val row = if (value is JSONObject) JSONObject(value.toString()) else JSONObject().put("id", id)
+        return row.put("sets", edit.sets).put("reps", edit.reps.toString())
+            .put("weight", edit.weightKg.toDouble()).put("rest", edit.restSec).toString()
     }
 }

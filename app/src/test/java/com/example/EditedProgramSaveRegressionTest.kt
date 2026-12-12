@@ -27,6 +27,9 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import com.example.ui.viewmodel.activateProgram
+import com.example.ui.viewmodel.moveProgramOrder
+import com.example.ui.viewmodel.moveEditorExercise
+import com.example.ui.viewmodel.updateProgramExercisePrescription
 import com.example.ui.viewmodel.clearBannerMessage
 import com.example.ui.viewmodel.copyEditorProgram
 import com.example.ui.viewmodel.openPlannedProgramDetails
@@ -235,6 +238,41 @@ class EditedProgramSaveRegressionTest {
         native { requireNotNull(vm.programWriteJob).join() }
         assertEquals(listOf(true), committed)
         assertEquals("home-basic", native { settings.current().activeProgramId })
+    }
+
+    @Test fun sortingAfterActivationOnlyChangesRowOrder() {
+        val vm = model()
+        val before = native { db.programDao().getProgramDaysForSnapshot() }
+        val visible = vm.uiState.value.programs.filterNot { it.isCustom }
+        val target = visible[1].id
+        assertTrue(vm.programWriteMutex.tryLock())
+        try {
+            vm.activateProgram(target)
+            vm.moveProgramOrder(0, 1)
+        } finally {
+            vm.programWriteMutex.unlock()
+        }
+        native { requireNotNull(vm.programWriteJob).join() }
+        assertEquals(target, native { settings.current().activeProgramId })
+        assertEquals(target, native { db.programDao().getProgramRowsForSnapshot().first { it.builtin }.id })
+        assertEquals(before, native { db.programDao().getProgramDaysForSnapshot() })
+    }
+
+    @Test fun individualPrescriptionAndExerciseOrderKeepTheTemplateAndOtherProgramsIntact() {
+        val vm = model()
+        val template = program("home-basic")
+        val unrelated = program("gym-ab")
+        val ids = exerciseIds(template.days.first().exercisesJson)
+        vm.openProgramEditor("home-basic")
+        mutate(vm) { vm.updateProgramExercisePrescription(ids.first(), 4, 9, 0f, 90) }
+        val copy = vm.uiState.value.editingProgramId
+        assertNotEquals("home-basic", copy)
+        mutate(vm) { vm.moveEditorExercise(0, 1) }
+        val saved = program(copy).days.first().exercisesJson
+        assertEquals(ids.first(), exerciseIds(saved)[1])
+        assertEquals(4, JSONArray(saved).getJSONObject(1).getInt("sets"))
+        assertEquals(template, program("home-basic"))
+        assertEquals(unrelated, program("gym-ab"))
     }
 
     @Test fun explicitCopyStillRequiresExplicitActivation() {
