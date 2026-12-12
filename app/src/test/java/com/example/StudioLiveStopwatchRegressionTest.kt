@@ -298,6 +298,10 @@ class StudioLiveStopwatchRegressionTest {
             compose.onNodeWithTag("active_exercise_title").assertIsDisplayed().assertHasClickAction()
             inspect("bilateral_left_start_pause_btn")
             inspect("bilateral_left_stop_record_btn")
+            // One shared stopwatch: the right side only gets its own controls after the left side is recorded; auto switch is opt-in.
+            compose.onNodeWithTag("bilateral_right_start_pause_btn").assertDoesNotExist()
+            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("bilateral_auto_switch"))
+            compose.onNodeWithTag("bilateral_auto_switch").assertIsOff()
             inspect("bilateral_set_1_left_value")
             val left=compose.onNodeWithTag("bilateral_set_1_left_value").fetchSemanticsNode().boundsInRoot
             val right=compose.onNodeWithTag("bilateral_set_1_right_value").fetchSemanticsNode().boundsInRoot
