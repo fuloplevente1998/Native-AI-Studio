@@ -275,7 +275,6 @@ internal fun ProgramEditorContent(
                 modifier = Modifier.trainPilotGlassRim(palette, SoftShape(16.dp))
                     .fillMaxWidth()
                     .trainPilotReorderItem(exerciseReorder, ex.id, index, layerWhenIdle = false)
-                    .trainPilotAnimatedExpansion()
                     .trainPilotBorder(
                         width = if (isExpanded) 1.5.dp else 1.dp,
                         color = if (isExpanded) palette.primary else palette.cardBorder,
@@ -341,7 +340,7 @@ internal fun ProgramEditorContent(
                         }
                     }
 
-                    AnimatedVisibility(visible = isExpanded) {
+                    com.example.ui.components.TrainPilotAnimatedDisclosure(visible = isExpanded) {
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()

@@ -760,7 +760,6 @@ fun ProgramsListScreen(
                                 palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .09f)) else Color.Transparent,
                             modifier = Modifier.fillMaxWidth()
                                 .trainPilotReorderItem(programReorder, program.id, index, layerWhenIdle = false)
-                                .trainPilotAnimatedExpansion()
                                 .testTag("program_card_${program.id}")
                         ) {
                             ProgramCardContent(
