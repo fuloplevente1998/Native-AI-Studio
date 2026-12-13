@@ -211,7 +211,8 @@ internal fun ProgramEditorContent(
         ) {
             itemsIndexed(program.days, key = { _, day -> day.id }, contentType = { _, _ -> "program_day" }) { idx, d ->
                 val selected = idx == dayIndex
-                val shape = SoftShape(12.dp)
+                // Capsule like the Alap/Saját programok tabs; a squarish SoftShape(12) looked boxy next to them.
+                val shape = RoundedCornerShape(percent = 50)
                 val role = programDayGlassRole(selected)
                 Surface(
                     shape = shape,
@@ -222,7 +223,7 @@ internal fun ProgramEditorContent(
                         else palette.textPrimary.copy(alpha = .16f)
                     ) else null,
                     modifier = Modifier
-                        .widthIn(min = 76.dp)
+                        .widthIn(min = 88.dp)
                         .heightIn(min = 48.dp)
                         .then(if (palette.isLiquidGlass) Modifier
                             .programDaySelectionGlow(palette, selected, shape)
