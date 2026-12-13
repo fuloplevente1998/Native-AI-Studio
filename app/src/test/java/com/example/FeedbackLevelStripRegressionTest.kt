@@ -45,17 +45,17 @@ class FeedbackLevelStripRegressionTest {
             FeedbackSummaryHeader("Edzés visszajelzés", effort.value, "hu", open.value, { open.value = !open.value }, "fbh")
             if (open.value) FeedbackLevelStrip(effort.value, "hu", true, { effort.value = it }, "fb", toggleClear = true)
         } } }
-        compose.onNodeWithTag("fbh_summary").assertTextEquals("—")
+        compose.onNodeWithTag("fbh_summary", useUnmergedTree = true).assertTextEquals("—")
         compose.onNodeWithTag("fb_hard").assertDoesNotExist()
         compose.onNodeWithTag("fbh_toggle").performClick()
         compose.onNodeWithTag("fb_hard").performClick()
         compose.runOnIdle { assertEquals("hard", effort.value) }
-        compose.onNodeWithTag("fbh_summary").assertTextEquals("Túl nehéz")
+        compose.onNodeWithTag("fbh_summary", useUnmergedTree = true).assertTextEquals("Túl nehéz")
         compose.onNodeWithTag("fb_pain").performClick()
-        compose.onNodeWithTag("fbh_summary").assertTextEquals("Fájdalom")
+        compose.onNodeWithTag("fbh_summary", useUnmergedTree = true).assertTextEquals("Fájdalom")
         compose.onNodeWithTag("fb_pain").performClick()
         compose.runOnIdle { assertNull(effort.value) }
-        compose.onNodeWithTag("fbh_summary").assertTextEquals("—")
+        compose.onNodeWithTag("fbh_summary", useUnmergedTree = true).assertTextEquals("—")
         compose.onNodeWithTag("fbh_toggle").performClick()
         compose.onNodeWithTag("fb_hard").assertDoesNotExist()
     }
