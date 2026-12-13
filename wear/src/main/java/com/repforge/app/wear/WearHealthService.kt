@@ -64,6 +64,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
                 onFailure = ::pauseFailed,
                 onSuccess = {
                     pauseInFlight=false;pauseRetries=0;appliedPause=desired
+                    if(desired)releaseStartWake("paused") // A paused recording sends no first sample.
                     data.put("workoutPauseApplied201",desired).put("state",if(desired)"paused" else "active");persist()
                     syncWorkoutPause() // A newer explicit continuation may have arrived during the future.
                 }
@@ -84,6 +85,9 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
     private val handler=Handler(Looper.getMainLooper())
     private val liveGate=WearLivePublishGate()
     private var lastUpdateReceivedAt=0L
+    /** FIXES 184/A: token of the bounded CPU hold this instance armed for a background start (0: none). */
+    private var startWakeToken=0L
+    private fun releaseStartWake(reason: String) { WearMeasurementStartWake.releaseService(startWakeToken,reason) }
     private fun scheduleSensorWatchdog() {
         if(destroyed || lifecycle?.finished==true)return
         sensorWatchdog?.let { handler.removeCallbacks(it) }
@@ -124,18 +128,23 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
     override fun onBind(intent: Intent?) = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if(intent?.action==STOP) { end();return START_NOT_STICKY }
+        // FIXES 184/A: a phone-requested start that begins no new recording drops its request-owned hold.
+        val requested=intent?.getBooleanExtra("backgroundStart351",false)==true
+        fun noStart(reason: String) { if(requested)WearMeasurementStartWake.releaseRequest(reason) }
         val id=intent?.getStringExtra("workoutId") ?: WearHealthStore.active(this)
-        if(id.isBlank()) { stopSelf();return START_NOT_STICKY }
-        if(summary?.optString("workoutId")==id){syncWorkoutPause();checkSensorHealth(force=true);return START_STICKY}
-        if(summary!=null) { end();return START_STICKY }
-        backgroundStart=intent?.getBooleanExtra("backgroundStart351",false)==true
+        if(id.isBlank()) { noStart("serviceNoWorkout");stopSelf();return START_NOT_STICKY }
+        if(summary?.optString("workoutId")==id){noStart("serviceRunning");syncWorkoutPause();checkSensorHealth(force=true);return START_STICKY}
+        if(summary!=null) { noStart("serviceBusy");end();return START_STICKY }
+        backgroundStart=requested
         val oldId=WearHealthStore.active(this)
         val closePrevious=oldId.isNotBlank() && oldId!=id
         val recoveringExisting=oldId.isNotBlank()
         summary=WearHealthStore.begin(this,if(closePrevious)oldId else id)
         liveRecording=summary!!.optString("workoutId")
+        // FIXES 184/A: a phone-requested start re-arms the bounded CPU hold until its first newer sample.
+        if(backgroundStart)startWakeToken=WearMeasurementStartWake.holdForService(this,summary!!.optLong("lastSampleAt"))
         WearDiagnostics510.log("serviceStart",if(backgroundStart)"background" else "visible",if(recoveringExisting)"recovering" else "new")
-        if(summary!!.optString("state") in listOf("ended","error")) { stopSelf();return START_NOT_STICKY }
+        if(summary!!.optString("state") in listOf("ended","error")) { releaseStartWake("serviceEnded");stopSelf();return START_NOT_STICKY }
         appliedPause=summary!!.optBoolean("workoutPauseApplied201",summary!!.optString("state")=="paused")
         val session=WearRecordingLifecycle(summary!!).also { lifecycle=it }
         val request=WearRecordingRequest.restore(summary!!,intent?.getStringExtra("exerciseType"),
@@ -182,7 +191,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
             if(backgroundStart && error is SecurityException && !registered && lifecycle?.owned!=true) {
                 // A rejected promotion is not a failed workout and must not poison the visible retry.
                 WearLiveHealth.publish(this,id,"foregroundRequired","Az órás méréshez nyisd meg a TrainPilotot.")
-                stopSelf();return START_NOT_STICKY
+                releaseStartWake("foregroundRequired");stopSelf();return START_NOT_STICKY
             }
             fail("A mérés nem indítható: ${error.message ?: "ellenőrizd az engedélyeket"}")
         }
@@ -295,6 +304,8 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
     }
     private fun persist() { summary?.let {
         WearHealthStore.save(this,it);WearSurfaces.refresh(this)
+        // FIXES 184/A: the first persisted heart-rate sample after the start ends the CPU hold.
+        WearMeasurementStartWake.sample(it.optLong("lastSampleAt"))
         val now=SystemClock.elapsedRealtime();val state=it.optString("state")
         // The first heart-rate sample after a start/state change bypasses the 5 s throttle (phone ACTIVE_DATA).
         if(liveGate.shouldPublish(it.optString("workoutId"),state,it.optLong("lastSampleAt"),now)) {
@@ -305,6 +316,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         summary?.put("partial",true);finish()
     }
     private fun finish() {
+        releaseStartWake("finish")
         if(lifecycle?.finish()!=true)return
         watchdog?.let { handler.removeCallbacks(it) };watchdog=null
         sensorWatchdog?.let { handler.removeCallbacks(it) };sensorWatchdog=null
@@ -312,6 +324,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         persist();summary?.let { WearHealthStore.publish(this,it) };stopSelf()
     }
     private fun fail(message: String, blockedAccess: WearRecordingAccess?=null) {
+        releaseStartWake("fail")
         if(lifecycle?.finished==true)return
         lifecycle?.finish()
         val locationMissing=WearHealthFutures.isMissingLocationError(message)
@@ -326,6 +339,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         stopSelf()
     }
     private fun end() {
+        releaseStartWake("end")
         val session=lifecycle ?: return
         session.requestStop();persist()
         // Do not end a foreign exercise while the ownership check/start future is still pending.
@@ -343,6 +357,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
     }
     override fun onDestroy() {
         destroyed=true;afterRegistration=null;liveRecording=""
+        releaseStartWake("destroy")
         try { unregisterReceiver(stopReceiver) }catch(_:Exception){};watchdog?.let { handler.removeCallbacks(it) }
         sensorWatchdog?.let { handler.removeCallbacks(it) };sensorWatchdog=null
         handler.removeCallbacks(reconnectRunnable)

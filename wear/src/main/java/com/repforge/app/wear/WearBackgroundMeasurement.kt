@@ -25,6 +25,8 @@ internal object WearBackgroundMeasurement {
         if(source.isBlank()) { skip(null,"noSource");return }
         if(!request.fresh(System.currentTimeMillis())) { skip(null,"expired");return }
         if(WearClosureStore.isClosed(context,request.workoutId)) { skip(null,"closed");return }
+        // FIXES 184/A: keep the CPU awake (bounded) through the async start chain with the screen off.
+        WearMeasurementStartWake.holdForRequest(context)
         pending=Pending(source,request)
         drain(context)
     }
@@ -35,7 +37,9 @@ internal object WearBackgroundMeasurement {
         val data=try { JSONObject(raw) }catch(_:Exception){return}
         val current=WorkoutSnapshotStore.load(context)
         if(!data.optBoolean("active",true)) {
-            if(current==null && pending?.request?.workoutId==data.optString("workoutId"))pending=null
+            if(current==null && pending?.request?.workoutId==data.optString("workoutId")) {
+                pending=null;WearMeasurementStartWake.releaseRequest("inactive")
+            }
             if(current==null)origin=null
             return
         }
@@ -48,12 +52,16 @@ internal object WearBackgroundMeasurement {
         drain(context)
     }
 
+    /** FIXES 184/A: a request that will not start a recording must not keep the CPU awake. */
+    private fun noStart(reason: String) = WearMeasurementStartWake.releaseRequest(reason)
+
+    /** Waiting exits (no snapshot/origin yet) keep the bounded hold; every final no-start exit releases it. */
     private fun drain(context: Context) {
         val entry=pending ?: return
         val request=entry.request
         val now=System.currentTimeMillis()
         if(!request.fresh(now) || WearClosureStore.isClosed(context,request.workoutId)) {
-            skip(entry,if(request.fresh(now))"closed" else "expired");pending=null;return
+            skip(entry,if(request.fresh(now))"closed" else "expired");pending=null;noStart("requestDropped");return
         }
         val workout=WorkoutSnapshotStore.load(context) ?: run { skip(entry,"noSnapshot");return }
         val id=workout.workoutId
@@ -72,11 +80,13 @@ internal object WearBackgroundMeasurement {
         }
         pending=null
         if(workout.timerOwner!="phone" || workout.workoutPaused || WearOwnership193.pending(workout)) {
-            skip(entry,if(workout.timerOwner!="phone")"notPhoneOwned" else if(workout.workoutPaused)"paused" else "handoffPending");return
+            skip(entry,if(workout.timerOwner!="phone")"notPhoneOwned" else if(workout.workoutPaused)"paused" else "handoffPending")
+            noStart("notStartable");return
         }
         when(wearActiveRecordingAction(WearHealthStore.active(context),WearHealthService.liveRecording,id)) {
-            WearActiveRecordingAction.SKIP -> { WearDiagnostics510.log("request","otherRecording");return }
-            WearActiveRecordingAction.REFRESH -> { WearHealthService.refreshConfirmation(context);return }
+            WearActiveRecordingAction.SKIP -> { WearDiagnostics510.log("request","otherRecording");noStart("otherRecording");return }
+            // A running start window keeps its own hold; only a request-owned hold is released.
+            WearActiveRecordingAction.REFRESH -> { WearHealthService.refreshConfirmation(context);noStart("refresh");return }
             WearActiveRecordingAction.RECOVER -> WearDiagnostics510.log("request","recoverDeadRecorder")
             WearActiveRecordingAction.NONE -> Unit
         }
@@ -91,15 +101,20 @@ internal object WearBackgroundMeasurement {
         if (saved != null && state in setOf("ended", "error", "ending") && !retryWanted) {
             // Confirm the recorder's actual state without restarting it or refreshing the saved measurements.
             runCatching { WearLiveHealth.publish(context, id, state, saved.optString("message"), saved) }
+            noStart("terminalState")
             return
         }
         val previous=lastAttempt
         if(previous?.source==entry.source && previous.request.workoutId==id &&
-            previous.request.epoch==request.epoch && previous.request.fresh(now)) { skip(entry,"duplicate");return }
+            previous.request.epoch==request.epoch && previous.request.fresh(now)) {
+            // The earlier fresh attempt may still be between startForegroundService and onStartCommand:
+            // its (re-armed, bounded) hold stays until the service takes it over or the timeout ends it.
+            skip(entry,"duplicate");return
+        }
         lastAttempt=entry
-        fun foreground() { WearDiagnostics510.log("request","foregroundRequired");WearLiveHealth.publish(context,id,"foregroundRequired","Az órás méréshez nyisd meg a TrainPilotot.") }
+        fun foreground() { WearDiagnostics510.log("request","foregroundRequired");noStart("foregroundRequired");WearLiveHealth.publish(context,id,"foregroundRequired","Az órás méréshez nyisd meg a TrainPilotot.") }
         if(!WearHealthStore.enabled(context)) {
-            skip(entry,"disabled")
+            skip(entry,"disabled");noStart("disabled")
             WearLiveHealth.publish(context,id,"disabled","Órás mérés kikapcsolva.")
             return
         }
