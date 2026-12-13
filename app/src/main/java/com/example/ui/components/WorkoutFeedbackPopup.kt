@@ -40,40 +40,7 @@ internal fun WorkoutFeedbackPopup(
             fontWeight = FontWeight.SemiBold)
         Text(feedbackText(language, "Milyen volt a gyakorlat?", "How was the exercise?", "Wie war die Übung?", "Cum a fost exercițiul?"),
             color = p.textPrimary, style = MaterialTheme.typography.bodyMedium)
-        BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
-            val fontScale = LocalDensity.current.fontScale
-            val columns = when {
-                maxWidth >= 300.dp && fontScale <= 1.3f -> 3
-                maxWidth >= 200.dp && fontScale <= 1.7f -> 2
-                else -> 1
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                StudioWorkoutFeedback.efforts.chunked(columns).forEach { keys ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        keys.forEach { key ->
-                            val chosen = selected == key
-                            val paint = workoutFeedbackPaint(p, key, chosen)
-                            val shape = SoftShape(12.dp)
-                            Surface(shape = shape, color = paint.fill, border = BorderStroke(1.dp, paint.border),
-                                modifier = Modifier.weight(1f).heightIn(min = 54.dp)
-                                    .trainPilotGlassRim(p, shape, if (chosen) GlassMaterialRole.Selection else GlassMaterialRole.Button)
-                                    .trainPilotSelectable(chosen, shape, enabled = enabled, role = Role.RadioButton, onClick = { onEffort(key) })
-                                    .testTag("${tag}_$key")) {
-                                Row(Modifier.padding(horizontal = 5.dp, vertical = 8.dp),
-                                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                                    Text(if (summaryEditor) feedbackSummaryLabel(key, language) else feedbackChoiceLabel(key, language), color = paint.text,
-                                        style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
-                                        textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
-                                    if (chosen) Icon(Icons.Default.Check, contentDescription = null,
-                                        tint = paint.text, modifier = Modifier.size(14.dp))
-                                }
-                            }
-                        }
-                        repeat(columns - keys.size) { Spacer(Modifier.weight(1f)) }
-                    }
-                }
-            }
-        }
+        FeedbackLevelStrip(effort, language, enabled, onEffort, tag)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(feedbackText(language, "Megjegyzés (opcionális)", "Note (optional)", "Notiz (optional)", "Notiță (opțional)"),
                 color = p.textSecondary, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
@@ -95,10 +62,7 @@ internal fun WorkoutFeedbackPopup(
     }
 }
 
-internal fun feedbackSummaryLabel(effort: String?, language: String): String =
-    feedbackChoiceLabel(effort, language).let {
-        if (effort == "good" || effort in StudioWorkoutFeedback.efforts) it.substringAfter(' ') else it
-    }
+internal fun feedbackSummaryLabel(effort: String?, language: String): String = feedbackPlainLabel(effort, language)
 
 @Composable
 internal fun WorkoutFeedbackAction(text: String, primary: Boolean, enabled: Boolean,

@@ -72,6 +72,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -86,7 +87,7 @@ import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.viewmodel.TrainPilotUiState
 
 /**
- * 3. KÉTOLDALI MÉRÉS (2 STOPPER OLDALANKÉNT: Bal és Jobb oldal külön-külön stopperrel + oldalankénti sorozat-adatrögzítő)
+ * 3. KÉTOLDALI MÉRÉS (1 stopper: előbb bal, majd jobb oldal, opcionális automata oldalváltással + oldalankénti sorozat-adatrögzítő)
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -361,10 +362,50 @@ fun ActiveBilateralWorkoutScreen(
                 }
             }
 
-            // 1. BAL OLDAL STOPPER (Left Side Stopwatch)
+            // 1. ONE STOPWATCH FOR BOTH SIDES (A+C): left first, then right; optional automatic side switch.
             item {
                 val targetSetObj = uiState.activeSets.find { it.setNumber == selectedTargetSetNumber }
-                val isLeftRecordedInTarget = targetSetObj?.leftRecorded == true || targetSetObj?.completed == true
+                val leftDone = targetSetObj?.leftRecorded == true || targetSetObj?.completed == true || (nativeSet?.leftSeconds ?: 0) > 0
+                val rightDone = targetSetObj?.rightRecorded == true || targetSetObj?.completed == true || (nativeSet?.rightSeconds ?: 0) > 0
+                var manualSide by remember(selectedTargetSetNumber, nativeSet?.setId) { mutableStateOf<String?>(null) }
+                // A recorded side keeps its finished clock in the frame; that must not lock the side selector.
+                val clockOnThisSet = native.stopwatchSetId == nativeSet?.setId && native.stopwatchSeconds > 0 &&
+                    !((if (native.stopwatchSide == "left") leftDone else rightDone) && !native.stopwatchRunning)
+                val side = when {
+                    leftRunning -> "left"
+                    rightRunning -> "right"
+                    clockOnThisSet && native.stopwatchSide.isNotBlank() -> native.stopwatchSide
+                    manualSide != null -> manualSide!!
+                    !leftDone -> "left"
+                    else -> "right"
+                }
+                val sideRunning = if (side == "left") leftRunning else rightRunning
+                val sideSec = if (side == "left") leftSec else rightSec
+                val sideRecorded = if (side == "left") leftDone else rightDone
+                val sideRecordedSec = if (side == "left") targetSetObj?.leftSec else targetSetObj?.rightSec
+                var autoSwitch by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+                var countdown by remember(selectedTargetSetNumber, nativeSet?.setId) { mutableStateOf<Int?>(null) }
+                var autoJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+                val scope = androidx.compose.runtime.rememberCoroutineScope()
+                val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+                // Automatic mode: when the running side reaches the target, record it, then (after left) wait 5 s and start the right side.
+                // It runs in its own scope job so the state change after recording does not cancel the countdown.
+                LaunchedEffect(autoSwitch, sideRunning, sideSec >= defaultTargetSec, side, target) {
+                    val t = target ?: return@LaunchedEffect
+                    if (autoSwitch && sideRunning && sideSec >= defaultTargetSec && autoJob?.isActive != true &&
+                        uiState.phoneControlsWorkout && !native.isPaused) {
+                        val doneSide = side
+                        autoJob = scope.launch {
+                            nativeModel.recordSetStopwatch(t, doneSide)
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                            if (doneSide == "left") {
+                                for (i in 5 downTo 1) { countdown = i; kotlinx.coroutines.delay(1000) }
+                                countdown = null
+                                nativeModel.startSetStopwatch(t, "right")
+                            }
+                        }
+                    }
+                }
                 Surface(
                     shape = SoftShape(20.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
@@ -372,320 +413,127 @@ fun ActiveBilateralWorkoutScreen(
                         .fillMaxWidth()
                         .liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)
                         .trainPilotBorder(
-                            width = if (leftRunning) 2.dp else 1.dp,
-                            color = if (leftRunning) palette.primary else palette.cardBorder,
+                            width = if (sideRunning) 2.dp else 1.dp,
+                            color = if (sideRunning) palette.primary else palette.cardBorder,
                             shape = SoftShape(20.dp)
                         )
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // Side selector: shows what is already recorded; switching is blocked while the clock runs.
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf("left" to leftDone, "right" to rightDone).forEach { (s, done) ->
+                                val selected = s == side
+                                val recSec = if (s == "left") targetSetObj?.leftSec else targetSetObj?.rightSec
+                                val name = if (s == "left") tr(lang, "Bal", "Left", "Links", "Stânga") else tr(lang, "Jobb", "Right", "Rechts", "Dreapta")
                                 Surface(
-                                    shape = CircleShape,
-                                    color = if (leftRunning) palette.primary else palette.surfaceElevated,
-                                    modifier = Modifier.size(30.dp)
+                                    shape = SoftShape(18.dp),
+                                    color = when { selected -> palette.primary; done -> palette.success.copy(alpha = 0.18f); else -> palette.surfaceElevated },
+                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                        .trainPilotBorder(1.dp, if (done && !selected) palette.success else palette.cardBorder, SoftShape(18.dp))
+                                        .trainPilotClickable(SoftShape(18.dp), enabled = !sideRunning && !clockOnThisSet) { manualSide = s }
+                                        .testTag("bilateral_side_$s")
                                 ) {
-                                    Box(contentAlignment = Alignment.Center) {
+                                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
                                         Text(
-                                            text = tr(lang, "B", "L", "L", "S"),
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (leftRunning) palette.onPrimary else palette.textPrimary,
-                                            style = MaterialTheme.typography.labelMedium
+                                            text = name + if (done) " ✓ ${recSec ?: 0} $secWord" else "",
+                                            fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge, maxLines = 1,
+                                            color = if (selected) palette.onPrimary else if (done) palette.success else palette.textPrimary
                                         )
                                     }
                                 }
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = tr(lang, "Bal oldal stopper", "Left side stopwatch", "Stoppuhr linke Seite", "Cronometru partea stângă"),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = palette.textPrimary
-                                    )
-                                    Text(
-                                        text = when {
-                                            leftRunning -> tr(
-                                                lang,
-                                                "Mérés folyamatban ●",
-                                                "Measuring ●",
-                                                "Messung läuft ●",
-                                                "Măsurare în curs ●"
-                                            )
-                                            isLeftRecordedInTarget -> tr(
-                                                lang,
-                                                "${selectedTargetSetNumber}. sorozat Bal oldal rögzítve (${targetSetObj?.leftSec ?: defaultTargetSec} mp) ✓",
-                                                "Set #${selectedTargetSetNumber} Left side recorded (${targetSetObj?.leftSec ?: defaultTargetSec} s) ✓",
-                                                "${selectedTargetSetNumber}. Satz Linke Seite erfasst (${targetSetObj?.leftSec ?: defaultTargetSec} Sek.) ✓",
-                                                "Seria #${selectedTargetSetNumber} Partea stângă salvată (${targetSetObj?.leftSec ?: defaultTargetSec} sec) ✓"
-                                            )
-                                            else -> tr(
-                                                lang,
-                                                "Cél: ${selectedTargetSetNumber}. sorozat Bal oldal (${defaultTargetSec} mp)",
-                                                "Target: Set #${selectedTargetSetNumber} Left side (${defaultTargetSec} s)",
-                                                "Ziel: ${selectedTargetSetNumber}. Satz Linke Seite (${defaultTargetSec} Sek.)",
-                                                "Țintă: Seria #${selectedTargetSetNumber} Partea stângă (${defaultTargetSec} sec)"
-                                            )
-                                        },
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = when {
-                                            leftRunning -> palette.primary
-                                            isLeftRecordedInTarget -> palette.success
-                                            else -> palette.textSecondary
-                                        }
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.width(8.dp))
-                            // Reserve the readout before measuring the side description.
-                            Surface(
-                                shape = SoftShape(10.dp),
-                                color = palette.surfaceElevated,
-                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(10.dp), GlassMaterialRole.Input)
-                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
-                            ) {
-                                StudioTimerReadout(
-                                    seconds = leftSec,
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (leftRunning) palette.primary else palette.textPrimary,
-                                    modifier = Modifier.widthIn(min = 98.dp, max = 112.dp)
-                                        .padding(horizontal = 8.dp, vertical = 6.dp)
-                                        .wrapContentWidth(Alignment.CenterHorizontally).testTag("bilateral_left_live_readout")
-                                )
                             }
                         }
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            StudioTimerReadout(
+                                seconds = sideSec,
+                                style = MaterialTheme.typography.displaySmall,
+                                fontWeight = FontWeight.Bold,
+                                color = if (sideRunning) palette.primary else palette.textPrimary,
+                                modifier = Modifier.padding(vertical = 4.dp).testTag("bilateral_${side}_live_readout")
+                            )
+                        }
+                        val sideWord = if (side == "left") tr(lang, "Bal oldal", "Left side", "Linke Seite", "Partea stângă")
+                            else tr(lang, "Jobb oldal", "Right side", "Rechte Seite", "Partea dreaptă")
+                        Text(
+                            text = when {
+                                countdown != null -> tr(lang, "Jobb oldal indul: ${countdown} mp", "Right side starts in ${countdown} s",
+                                    "Rechte Seite startet in ${countdown} Sek.", "Partea dreaptă începe în ${countdown} sec")
+                                sideRunning -> tr(lang, "$sideWord • mérés folyamatban ●", "$sideWord • measuring ●", "$sideWord • Messung läuft ●", "$sideWord • măsurare în curs ●")
+                                sideRecorded -> tr(lang, "$sideWord rögzítve (${sideRecordedSec ?: defaultTargetSec} mp) ✓", "$sideWord recorded (${sideRecordedSec ?: defaultTargetSec} s) ✓",
+                                    "$sideWord erfasst (${sideRecordedSec ?: defaultTargetSec} Sek.) ✓", "$sideWord salvată (${sideRecordedSec ?: defaultTargetSec} sec) ✓")
+                                else -> tr(lang, "Cél: ${selectedTargetSetNumber}. sorozat $sideWord ($defaultTargetSec mp)",
+                                    "Target: set #${selectedTargetSetNumber} $sideWord ($defaultTargetSec s)",
+                                    "Ziel: ${selectedTargetSetNumber}. Satz $sideWord ($defaultTargetSec Sek.)",
+                                    "Țintă: seria #${selectedTargetSetNumber} $sideWord ($defaultTargetSec sec)")
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (sideRunning || countdown != null) palette.primary else if (sideRecorded) palette.success else palette.textSecondary
+                        )
 
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        // Left stopwatch controls
                         StudioAdaptiveControlRow {
                             TrainPilotGlassPrimaryButton(
-                                onClick = { target?.let { if (leftRunning) nativeModel.pauseSetStopwatch(it) else nativeModel.startSetStopwatch(it, "left") } },
-                            enabled = target != null,
+                                onClick = {
+                                    autoJob?.cancel(); autoJob = null; countdown = null
+                                    target?.let { if (sideRunning) nativeModel.pauseSetStopwatch(it) else nativeModel.startSetStopwatch(it, side) }
+                                },
+                                enabled = target != null,
                                 shape = SoftShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = palette.primary, // 2775
-                                    contentColor = palette.onPrimary
-                                ),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 44.dp)
-                                    .testTag("bilateral_left_start_pause_btn")
+                                colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
+                                modifier = Modifier.weight(1f).heightIn(min = 44.dp).testTag("bilateral_${side}_start_pause_btn")
                             ) {
-                                Icon(
-                                    imageVector = if (leftRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp)
-                                )
+                                Icon(imageVector = if (sideRunning) Icons.Default.Pause else Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text(if (leftRunning) tr(lang, "Szünet", "Pause", "Pause", "Pauză") else tr(lang, "Indítás", "Start", "Starten", "Pornește"), fontWeight = FontWeight.Bold)
+                                Text(if (sideRunning) tr(lang, "Szünet", "Pause", "Pause", "Pauză") else tr(lang, "Indítás", "Start", "Starten", "Pornește"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium, maxLines = 1)
                             }
-
-                            // Leállítás és rögzítés button -> writes directly into selectedTargetSetNumber's Left slot!
                             com.repforge.app.ui.theme.TrainPilotSaveButton(
                                 onClick = {
-                                    target?.let { nativeModel.recordSetStopwatch(it, "left") }
+                                    autoJob?.cancel(); autoJob = null; countdown = null
+                                    target?.let { nativeModel.recordSetStopwatch(it, side) }
                                 },
-                                enabled = target != null && native.stopwatchSetId == nativeSet?.setId && native.stopwatchSide == "left" && native.stopwatchSeconds > 0 && nativeSet?.isCompleted == false,
+                                enabled = target != null && native.stopwatchSetId == nativeSet?.setId && native.stopwatchSide == side && native.stopwatchSeconds > 0 && nativeSet?.isCompleted == false,
                                 shape = SoftShape(12.dp),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 44.dp)
+                                modifier = Modifier.weight(1f).heightIn(min = 44.dp)
                                     .semantics { contentDescription = tr(lang, "Leállítás és rögzítés", "Stop and record", "Stoppen & speichern", "Oprește și înregistrează") }
-                                    .testTag("bilateral_left_stop_record_btn")
+                                    .testTag("bilateral_${side}_stop_record_btn")
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
+                                Icon(imageVector = Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = tr(lang, "Rögzítés", "Record", "Speichern", "Salvează"),
-                                    fontWeight = FontWeight.Bold,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    maxLines = 1
-                                )
+                                Text(text = tr(lang, "Rögzítés", "Record", "Speichern", "Salvează"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium, maxLines = 1)
                             }
                         }
-
-                        Spacer(modifier = Modifier.height(6.dp))
                         StudioCompactActionRow(listOf(
-                            StudioCompactAction(tr(lang, "Nulláz", "Reset", "Reset", "Reset"), target != null) { target?.let(nativeModel::resetSetStopwatch) },
-                            StudioCompactAction("+5 $secWord", target != null) { target?.let { nativeModel.adjustSetStopwatch(it, "left", 5) } },
-                            StudioCompactAction("+15 $secWord", target != null) { target?.let { nativeModel.adjustSetStopwatch(it, "left", 15) } }
+                            StudioCompactAction(tr(lang, "Nulláz", "Reset", "Reset", "Reset"), target != null) { autoJob?.cancel(); autoJob = null; countdown = null; target?.let(nativeModel::resetSetStopwatch) },
+                            StudioCompactAction("+5 $secWord", target != null) { target?.let { nativeModel.adjustSetStopwatch(it, side, 5) } },
+                            StudioCompactAction("+15 $secWord", target != null) { target?.let { nativeModel.adjustSetStopwatch(it, side, 15) } }
                         ))
+                        // Optional hands-free mode (off by default): record at the target time, 5 s changeover, then the right side.
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(tr(lang, "Automata oldalváltás", "Automatic side switch", "Automatischer Seitenwechsel", "Schimbare automată a părții"),
+                                    style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = palette.textPrimary)
+                                Text(tr(lang, "A cél ($defaultTargetSec mp) elérésekor rögzít, 5 mp átállás, majd jobb oldal",
+                                    "Records at the target ($defaultTargetSec s), 5 s changeover, then the right side",
+                                    "Speichert beim Ziel ($defaultTargetSec Sek.), 5 Sek. Wechsel, dann rechts",
+                                    "Salvează la țintă ($defaultTargetSec sec), 5 sec pauză, apoi dreapta"),
+                                    style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                            }
+                            if (countdown != null) androidx.compose.material3.TextButton(onClick = {
+                                autoJob?.cancel(); autoJob = null; countdown = null
+                                target?.let { nativeModel.startSetStopwatch(it, "right") }
+                            }, modifier = Modifier.testTag("bilateral_switch_now")) {
+                                Text(tr(lang, "Váltás most", "Switch now", "Jetzt wechseln", "Schimbă acum"))
+                            }
+                            androidx.compose.material3.Switch(checked = autoSwitch, onCheckedChange = {
+                                autoSwitch = it
+                                if (!it) { autoJob?.cancel(); autoJob = null; countdown = null }
+                            }, modifier = Modifier.testTag("bilateral_auto_switch"))
+                        }
                     }
                 }
             }
 
-            // 2. JOBB OLDAL STOPPER (Right Side Stopwatch)
-            item {
-                val targetSetObj = uiState.activeSets.find { it.setNumber == selectedTargetSetNumber }
-                val isRightRecordedInTarget = targetSetObj?.rightRecorded == true || targetSetObj?.completed == true
-                Surface(
-                    shape = SoftShape(20.dp),
-                    color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)
-                        .trainPilotBorder(
-                            width = if (rightRunning) 2.dp else 1.dp,
-                            color = if (rightRunning) palette.primary else palette.cardBorder,
-                            shape = SoftShape(20.dp)
-                        )
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                                Surface(
-                                    shape = CircleShape,
-                                    color = if (rightRunning) palette.primary else palette.surfaceElevated,
-                                    modifier = Modifier.size(30.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Text(
-                                            text = tr(lang, "J", "R", "R", "D"),
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (rightRunning) palette.onPrimary else palette.textPrimary,
-                                            style = MaterialTheme.typography.labelMedium
-                                        )
-                                    }
-                                }
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = tr(lang, "Jobb oldal stopper", "Right side stopwatch", "Stoppuhr rechte Seite", "Cronometru partea dreaptă"),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = palette.textPrimary
-                                    )
-                                    Text(
-                                        text = when {
-                                            rightRunning -> tr(
-                                                lang,
-                                                "Mérés folyamatban ●",
-                                                "Measuring ●",
-                                                "Messung läuft ●",
-                                                "Măsurare în curs ●"
-                                            )
-                                            isRightRecordedInTarget -> tr(
-                                                lang,
-                                                "${selectedTargetSetNumber}. sorozat Jobb oldal rögzítve (${targetSetObj?.rightSec ?: defaultTargetSec} mp) ✓",
-                                                "Set #${selectedTargetSetNumber} Right side recorded (${targetSetObj?.rightSec ?: defaultTargetSec} s) ✓",
-                                                "${selectedTargetSetNumber}. Satz Rechte Seite erfasst (${targetSetObj?.rightSec ?: defaultTargetSec} Sek.) ✓",
-                                                "Seria #${selectedTargetSetNumber} Partea dreaptă salvată (${targetSetObj?.rightSec ?: defaultTargetSec} sec) ✓"
-                                            )
-                                            else -> tr(
-                                                lang,
-                                                "Cél: ${selectedTargetSetNumber}. sorozat Jobb oldal (${defaultTargetSec} mp)",
-                                                "Target: Set #${selectedTargetSetNumber} Right side (${defaultTargetSec} s)",
-                                                "Ziel: ${selectedTargetSetNumber}. Satz Rechte Seite (${defaultTargetSec} Sek.)",
-                                                "Țintă: Seria #${selectedTargetSetNumber} Partea dreaptă (${defaultTargetSec} sec)"
-                                            )
-                                        },
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = when {
-                                            rightRunning -> palette.primary
-                                            isRightRecordedInTarget -> palette.success
-                                            else -> palette.textSecondary
-                                        }
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.width(8.dp))
-                            // Reserve the readout before measuring the side description.
-                            Surface(
-                                shape = SoftShape(10.dp),
-                                color = palette.surfaceElevated,
-                                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(10.dp), GlassMaterialRole.Input)
-                                    .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
-                            ) {
-                                StudioTimerReadout(
-                                    seconds = rightSec,
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (rightRunning) palette.primary else palette.textPrimary,
-                                    modifier = Modifier.widthIn(min = 98.dp, max = 112.dp)
-                                        .padding(horizontal = 8.dp, vertical = 6.dp)
-                                        .wrapContentWidth(Alignment.CenterHorizontally).testTag("bilateral_right_live_readout")
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        // Right stopwatch controls
-                        StudioAdaptiveControlRow {
-                            TrainPilotGlassPrimaryButton(
-                                onClick = { target?.let { if (rightRunning) nativeModel.pauseSetStopwatch(it) else nativeModel.startSetStopwatch(it, "right") } },
-                            enabled = target != null,
-                                shape = SoftShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = palette.primary, // 2775
-                                    contentColor = palette.onPrimary
-                                ),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 44.dp)
-                                    .testTag("bilateral_right_start_pause_btn")
-                            ) {
-                                Icon(
-                                    imageVector = if (rightRunning) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(if (rightRunning) tr(lang, "Szünet", "Pause", "Pause", "Pauză") else tr(lang, "Indítás", "Start", "Starten", "Pornește"), fontWeight = FontWeight.Bold)
-                            }
-
-                            // Leállítás és rögzítés button -> writes directly into selectedTargetSetNumber's Right slot!
-                            com.repforge.app.ui.theme.TrainPilotSaveButton(
-                                onClick = {
-                                    target?.let { nativeModel.recordSetStopwatch(it, "right") }
-                                },
-                                enabled = target != null && native.stopwatchSetId == nativeSet?.setId && native.stopwatchSide == "right" && native.stopwatchSeconds > 0 && nativeSet?.isCompleted == false,
-                                shape = SoftShape(12.dp),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 44.dp)
-                                    .semantics { contentDescription = tr(lang, "Leállítás és rögzítés", "Stop and record", "Stoppen & speichern", "Oprește și înregistrează") }
-                                    .testTag("bilateral_right_stop_record_btn")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = tr(lang, "Rögzítés", "Record", "Speichern", "Salvează"),
-                                    fontWeight = FontWeight.Bold,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    maxLines = 1
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(6.dp))
-                        StudioCompactActionRow(listOf(
-                            StudioCompactAction(tr(lang, "Nulláz", "Reset", "Reset", "Reset"), target != null) { target?.let(nativeModel::resetSetStopwatch) },
-                            StudioCompactAction("+5 $secWord", target != null) { target?.let { nativeModel.adjustSetStopwatch(it, "right", 5) } },
-                            StudioCompactAction("+15 $secWord", target != null) { target?.let { nativeModel.adjustSetStopwatch(it, "right", 15) } }
-                        ))
-                    }
-                }
-            }
 
             // 3. SOROZATOK – KÉTOLDALI ADATRÖGZÍTŐ ABLAK (Sets table with separate Left & Right recording windows)
             item {
