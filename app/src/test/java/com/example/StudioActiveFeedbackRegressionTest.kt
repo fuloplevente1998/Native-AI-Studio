@@ -250,7 +250,7 @@ class StudioActiveFeedbackRegressionTest {
 
     private fun tap(tag: String) {
         compose.onNodeWithTag(tag).performClick()
-        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeBy(100) // a few frames: the dialog window composes after the click
     }
 
     @Test fun choosingALevelMovesOnAfterTheGraceAndAnotherTapRestartsIt() {
