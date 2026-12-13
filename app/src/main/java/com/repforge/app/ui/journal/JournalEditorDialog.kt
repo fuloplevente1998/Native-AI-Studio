@@ -179,11 +179,11 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                     effortLocked = feedbackLocked || source?.optJSONObject("feedback")?.optBoolean("applied") == true,
                                     title = text.getString(R.string.journal_edit_exercise_feedback),
                                     tag = "journal_exercise_feedback_$e", useGlassTile = true)
-                                }
-                            }
+                                // One frame per exercise: its sets are rows inside it, separated by hairlines.
                             exercise.sets.forEachIndexed { s, set ->
-                                item {
-                                    JournalEditorPanel(modifier = Modifier.testTag("journal_editor_set_${e}_$s")) {
+                                    Column(Modifier.fillMaxWidth().padding(top = 4.dp).testTag("journal_editor_set_${e}_$s"),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        HorizontalDivider(color = colors.line)
                                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                             Text(
                                                 text.getString(R.string.journal_edit_set_number, s + 1),
@@ -226,13 +226,12 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                             listOf("") + (0..10).map(Int::toString), customLabel) { editSet(e, s, set.copy(rir = it)) } }
                                         JournalSetValueGrid(values)
                                     }
-                                }
                             }
-                            item {
                                 TrainPilotOutlinedButton(onClick = { replaceExercise(e, exercise.copy(sets = exercise.sets +
                                     NativeJournalEditor.Set(null, exercise.sets.lastOrNull()?.weight ?: "0", "", false))) },
                                     enabled = !state.saving && exercise.sets.size < 500,
                                     modifier = Modifier.fillMaxWidth().testTag("journal_editor_add_set_$e")) { Text(text.getString(R.string.journal_edit_add_set)) }
+                                }
                             }
                         }
                         item {
