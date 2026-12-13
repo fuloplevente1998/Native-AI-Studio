@@ -57,7 +57,7 @@ internal fun FeedbackLevelBars(level: Int, modifier: Modifier = Modifier, on: Co
  */
 @Composable
 internal fun FeedbackLevelStrip(effort: String?, language: String, enabled: Boolean,
-    onEffort: (String?) -> Unit, tag: String, modifier: Modifier = Modifier) {
+    onEffort: (String?) -> Unit, tag: String, modifier: Modifier = Modifier, toggleClear: Boolean = false) {
     val p = LocalTrainPilotPalette.current
     val selected = if (effort == "good") "right" else effort
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -72,7 +72,7 @@ internal fun FeedbackLevelStrip(effort: String?, language: String, enabled: Bool
                 Surface(shape = shape, color = paint.fill, border = BorderStroke(if (chosen) 2.dp else 1.dp, paint.border),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .trainPilotGlassRim(p, shape, if (chosen) GlassMaterialRole.Selection else GlassMaterialRole.Button)
-                        .trainPilotSelectable(chosen, shape, enabled = enabled, role = Role.RadioButton, onClick = { onEffort(key) })
+                        .trainPilotSelectable(chosen, shape, enabled = enabled, role = Role.RadioButton, onClick = { onEffort(if (toggleClear && chosen) null else key) })
                         .semantics { contentDescription = feedbackPlainLabel(key, language) }
                         .testTag("${tag}_$key")) {
                     Box(Modifier.fillMaxSize().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {

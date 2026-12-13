@@ -55,11 +55,8 @@ internal fun ExerciseFeedbackControl(effort: String?, note: String, language: St
             }
             if (expanded) {
                 if (effortLocked) Text(text.getString(R.string.journal_feedback_locked), style = MaterialTheme.typography.bodySmall)
-                com.repforge.app.ui.journal.JournalEffortDropdown(
-                    selected = effort, choices = labels.mapIndexed { index, label ->
-                        StudioWorkoutFeedback.efforts[index] to text.getString(label) },
-                    prompt = text.getString(R.string.journal_feedback), enabled = enabled && !effortLocked,
-                    onSelect = { onEffort(it) }, tag = "${tag}_selector", optionTagPrefix = tag)
+                // Same shared level strip as the active workout; tapping the chosen level again clears it.
+                FeedbackLevelStrip(effort, language, enabled && !effortLocked, onEffort, "${tag}_selector", toggleClear = true)
                 com.repforge.app.ui.theme.TrainPilotNegativeButton(onClick = { onEffort(null) }, enabled = enabled && !effortLocked && effort != null,
                     modifier = Modifier.testTag("${tag}_clear")) {
                     Text(when (language) { "en" -> "Clear answer"; "de" -> "Antwort löschen"; "ro" -> "Șterge răspunsul"; else -> "Válasz törlése" })

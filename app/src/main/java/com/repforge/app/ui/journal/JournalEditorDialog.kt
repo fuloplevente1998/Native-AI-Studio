@@ -138,13 +138,8 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                             JournalEditorPanel {
                                 Text(text.getString(R.string.journal_edit_workout_feedback), style = MaterialTheme.typography.titleSmall)
                                 if (feedbackLocked) Text(text.getString(R.string.journal_feedback_locked), color = colors.muted)
-                                val choices = listOf("easy" to R.string.journal_effort_easy, "light" to R.string.journal_effort_light,
-                                    "good" to R.string.journal_effort_good, "challenging" to R.string.journal_effort_challenging,
-                                    "hard" to R.string.journal_effort_hard, "pain" to R.string.journal_effort_pain)
-                                JournalEffortDropdown(draft.feedbackEffort,
-                                    choices.map { (key, label) -> key to text.getString(label) },
-                                    text.getString(R.string.journal_feedback), !state.saving && !feedbackLocked,
-                                    onSelect = { onChange(draft.copy(feedbackEffort = it)) })
+                                com.example.ui.components.FeedbackLevelStrip(draft.feedbackEffort, language, !state.saving && !feedbackLocked,
+                                    { onChange(draft.copy(feedbackEffort = it)) }, "journal_editor_feedback", toggleClear = true)
                                 com.example.ui.components.TrainPilotTextField(draft.note, { onChange(draft.copy(note = it)) },
                                     label = { Text(when (language) {
                                         "en" -> "Workout note"; "de" -> "Trainingsnotiz"; "ro" -> "Notiță antrenament"; else -> "Edzésjegyzet"
