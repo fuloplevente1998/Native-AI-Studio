@@ -6,4 +6,4 @@
 - D. Fejlődés oldal: három fül (Fejlődés | Fotók | Statisztika; EN Progress/Photos/Stats, DE Fortschritt/Fotos/Statistik, RO Progres/Foto/Statistici). A Fotók fül a meglévő fotógalériát nyitja; a Fotógaléria sor kikerült a Fejlődés oldalról (az oldal-testreszabás régi „photos” blokkja eltűnik). Fül-animáció (Liquid is) változatlan.
 - E. Rövidebb címek: Izomterhelés / Muscle Load / Muskelbelastung / Încărcare musculară, „Átl. volumen”, rövidebb „Terhelés, nem fáradtság · Részletek” (a „nem fáradtság” kitétel marad, mind a 4 nyelven).
 - F. Gyakorlat-részletek, izom-összegzés (A): egy sor „Kar · 3 sorozat”, nincs ismételt gyakorlatlista; a Statisztikán a teljes panel marad.
-- G. Naplózott edzés szerkesztése: egy gyakorlat = egy keret (fejléc, visszajelzés, sorozatok vékony elválasztóval, + Sorozat); a mezők, mentés és adatmodell változatlan.
+- G. Naplózott edzés szerkesztése (jóváhagyott mockup): egy gyakorlat = egy keret, a fejlécre koppintva összecsukható; a sorozat egy sűrű sor (szám, súly/ism./RIR, ✓ teljesítve, törlés), keskeny kijelzőn vagy nagy betűnél a régi kétsoros elrendezés. A mentés és az adatmodell változatlan.
