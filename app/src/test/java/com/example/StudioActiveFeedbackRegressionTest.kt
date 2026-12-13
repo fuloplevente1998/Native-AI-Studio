@@ -233,4 +233,67 @@ class StudioActiveFeedbackRegressionTest {
         compose.onNodeWithTag("active_feedback_prompt").assertDoesNotExist()
         compose.runOnIdle { assertEquals(1, next); assertEquals("press", answer?.first) }
     }
+
+    private fun withGraceHarness(onNext: () -> Unit): MutableState<TrainPilotUiState> {
+        val state = mutableStateOf(initial())
+        compose.setContent { TrainPilotTheme {
+            val action = rememberExerciseFeedbackNext(state.value, onNext,
+                { id, effort -> state.value = state.value.copy(exerciseFeedbackWorkoutId = "session",
+                    exerciseFeedbackChoices = mapOf(id to effort)) },
+                { id, note -> state.value = state.value.copy(exerciseFeedbackWorkoutId = "session",
+                    exerciseFeedbackNotes = mapOf(id to note)) })
+            Button(action, Modifier.testTag("next_trigger")) { Text("Next") }
+        } }
+        compose.mainClock.autoAdvance = false // manual clock: the grace countdown is driven by advanceTimeBy
+        return state
+    }
+
+    private fun tap(tag: String) {
+        compose.onNodeWithTag(tag).performClick()
+        compose.mainClock.advanceTimeBy(100) // a few frames: the dialog window composes after the click
+    }
+
+    @Test fun choosingALevelMovesOnAfterTheGraceAndAnotherTapRestartsIt() {
+        var next = 0
+        withGraceHarness { next++ }
+        tap("next_trigger")
+        tap("active_feedback_session_press_hard")
+        compose.mainClock.advanceTimeBy(1500)
+        compose.runOnIdle { assertEquals(0, next) }
+        // Without a restart the first countdown would end ~3 s after "hard" (≈1.5 s from here); with a
+        // restart the new one ends ~3 s after "light". The wide gaps absorb the click gestures' clock use.
+        tap("active_feedback_session_press_light")
+        compose.mainClock.advanceTimeBy(2000)
+        compose.runOnIdle { assertEquals("a váltás újraindítja a várakozást", 0, next) }
+        compose.mainClock.advanceTimeBy(2000)
+        compose.runOnIdle { assertEquals(1, next) }
+        compose.onNodeWithTag("active_feedback_prompt").assertDoesNotExist()
+    }
+
+    @Test fun noteOrClearCancelsTheGraceAndTheButtonStillMovesOnOnce() {
+        var next = 0
+        val state = withGraceHarness { next++ }
+        tap("next_trigger")
+        tap("active_feedback_session_press_hard")
+        compose.mainClock.advanceTimeBy(500)
+        compose.runOnIdle { state.value = state.value.copy(exerciseFeedbackNotes = mapOf("press" to "Stabil")) }
+        compose.mainClock.advanceTimeBy(6000)
+        compose.runOnIdle { assertEquals(0, next) }
+        compose.onNodeWithTag("active_feedback_prompt").assertExists()
+        tap("active_feedback_next")
+        compose.mainClock.advanceTimeBy(6000)
+        compose.runOnIdle { assertEquals(1, next) }
+    }
+
+    @Test fun nextButtonDuringTheGraceMovesOnAtOnceWithoutADoubleAdvance() {
+        var next = 0
+        withGraceHarness { next++ }
+        tap("next_trigger")
+        tap("active_feedback_session_press_right")
+        compose.mainClock.advanceTimeBy(300)
+        tap("active_feedback_next")
+        compose.mainClock.advanceTimeBy(6000)
+        compose.runOnIdle { assertEquals(1, next) }
+        compose.onNodeWithTag("active_feedback_prompt").assertDoesNotExist()
+    }
 }

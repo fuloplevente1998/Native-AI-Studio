@@ -3,7 +3,9 @@ package com.example
 import androidx.compose.runtime.*
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.foundation.layout.Column
 import com.example.ui.components.FeedbackLevelStrip
+import com.example.ui.components.FeedbackSummaryHeader
 import com.example.ui.components.feedbackLevel
 import com.example.ui.theme.TrainPilotTheme
 import org.junit.Assert.*
@@ -34,5 +36,27 @@ class FeedbackLevelStripRegressionTest {
         compose.onNodeWithTag("fb_pain").performClick()
         compose.runOnIdle { assertEquals("pain", effort.value) }
         compose.onNodeWithTag("fb_selected_label").assertTextEquals("Fájdalom")
+    }
+
+    @Test fun collapsedHeaderShowsDashUntilAnsweredThenNameAndOpensTheStrip() {
+        val effort = mutableStateOf<String?>(null)
+        val open = mutableStateOf(false)
+        compose.setContent { TrainPilotTheme { Column {
+            FeedbackSummaryHeader("Edzés visszajelzés", effort.value, "hu", open.value, { open.value = !open.value }, "fbh")
+            if (open.value) FeedbackLevelStrip(effort.value, "hu", true, { effort.value = it }, "fb", toggleClear = true)
+        } } }
+        compose.onNodeWithTag("fbh_summary", useUnmergedTree = true).assertTextEquals("—")
+        compose.onNodeWithTag("fb_hard").assertDoesNotExist()
+        compose.onNodeWithTag("fbh_toggle").performClick()
+        compose.onNodeWithTag("fb_hard").performClick()
+        compose.runOnIdle { assertEquals("hard", effort.value) }
+        compose.onNodeWithTag("fbh_summary", useUnmergedTree = true).assertTextEquals("Túl nehéz")
+        compose.onNodeWithTag("fb_pain").performClick()
+        compose.onNodeWithTag("fbh_summary", useUnmergedTree = true).assertTextEquals("Fájdalom")
+        compose.onNodeWithTag("fb_pain").performClick()
+        compose.runOnIdle { assertNull(effort.value) }
+        compose.onNodeWithTag("fbh_summary", useUnmergedTree = true).assertTextEquals("—")
+        compose.onNodeWithTag("fbh_toggle").performClick()
+        compose.onNodeWithTag("fb_hard").assertDoesNotExist()
     }
 }

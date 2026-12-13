@@ -4,6 +4,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -57,7 +62,7 @@ internal fun FeedbackLevelBars(level: Int, modifier: Modifier = Modifier, on: Co
  */
 @Composable
 internal fun FeedbackLevelStrip(effort: String?, language: String, enabled: Boolean,
-    onEffort: (String?) -> Unit, tag: String, modifier: Modifier = Modifier) {
+    onEffort: (String?) -> Unit, tag: String, modifier: Modifier = Modifier, toggleClear: Boolean = false) {
     val p = LocalTrainPilotPalette.current
     val selected = if (effort == "good") "right" else effort
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -72,7 +77,7 @@ internal fun FeedbackLevelStrip(effort: String?, language: String, enabled: Bool
                 Surface(shape = shape, color = paint.fill, border = BorderStroke(if (chosen) 2.dp else 1.dp, paint.border),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .trainPilotGlassRim(p, shape, if (chosen) GlassMaterialRole.Selection else GlassMaterialRole.Button)
-                        .trainPilotSelectable(chosen, shape, enabled = enabled, role = Role.RadioButton, onClick = { onEffort(key) })
+                        .trainPilotSelectable(chosen, shape, enabled = enabled, role = Role.RadioButton, onClick = { onEffort(if (toggleClear && chosen) null else key) })
                         .semantics { contentDescription = feedbackPlainLabel(key, language) }
                         .testTag("${tag}_$key")) {
                     Box(Modifier.fillMaxSize().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
@@ -88,5 +93,32 @@ internal fun FeedbackLevelStrip(effort: String?, language: String, enabled: Bool
             color = if (selected == null) p.textSecondary else p.primary,
             style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    }
+}
+
+/**
+ * Collapsed one-line feedback header: [title] over mini bars (⚠️ for pain) + the plain level name, with a
+ * chevron. Tapping it toggles the full [FeedbackLevelStrip]. An unanswered level reads "—", never a value.
+ */
+@Composable
+internal fun FeedbackSummaryHeader(title: String, effort: String?, language: String, expanded: Boolean,
+    onToggle: () -> Unit, tag: String, modifier: Modifier = Modifier) {
+    val p = LocalTrainPilotPalette.current
+    val level = feedbackLevel(effort)
+    Row(modifier.fillMaxWidth().heightIn(min = 48.dp)
+        .toggleable(expanded, role = Role.Button, onValueChange = { onToggle() }).testTag("${tag}_toggle"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.labelMedium, color = p.textSecondary)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (effort == "pain") Text("⚠️", style = MaterialTheme.typography.bodyMedium)
+                else if (level > 0) FeedbackLevelBars(level, height = 18.dp)
+                Text(if (effort == null) "—" else feedbackPlainLabel(effort, language),
+                    modifier = Modifier.testTag("${tag}_summary"), style = MaterialTheme.typography.bodyMedium,
+                    color = if (effort == null) p.textSecondary else p.primary, fontWeight = FontWeight.SemiBold)
+            }
+        }
+        Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null,
+            tint = p.primary, modifier = Modifier.size(22.dp))
     }
 }

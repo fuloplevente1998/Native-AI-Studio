@@ -90,6 +90,8 @@ internal fun StudioActiveExerciseFeedback(state: TrainPilotUiState,
         tag = "active_feedback_${state.activeWorkoutId}_${exercise.id}", modifier = modifier)
 }
 
+private const val FEEDBACK_AUTO_NEXT_SECONDS = 3
+
 /** The dialog belongs to this exact session/selection; a remote selection dismisses it. */
 @Composable
 internal fun rememberExerciseFeedbackNext(state: TrainPilotUiState, onNext: () -> Unit,
@@ -97,6 +99,21 @@ internal fun rememberExerciseFeedbackNext(state: TrainPilotUiState, onNext: () -
     val exerciseId = state.activeWorkoutExercises.getOrNull(state.activeExerciseIndex)?.id
     var pending by remember(state.activeWorkoutId, state.activeWorkoutGeneration, exerciseId,
         state.currentSubScreen, state.isWorkoutSessionActive) { mutableStateOf(false) }
+    // Tapping a level stores it, then moves on after a short grace so the choice can still be changed;
+    // typing a note or clearing the answer cancels the countdown (the button still moves on at once).
+    var secondsLeft by remember { mutableIntStateOf(0) }
+    val goNext by rememberUpdatedState { if (pending) { pending = false; onNext() } }
+    val storedChoice = if (state.exerciseFeedbackWorkoutId == state.activeWorkoutId && exerciseId != null)
+        state.exerciseFeedbackChoices[exerciseId] else null
+    val noteBlank = exerciseId == null || state.exerciseFeedbackNotes[exerciseId].orEmpty().isBlank()
+    LaunchedEffect(pending, storedChoice, noteBlank, state.isSavingWorkout) {
+        secondsLeft = 0
+        if (pending && storedChoice != null && noteBlank && !state.isSavingWorkout) {
+            for (s in FEEDBACK_AUTO_NEXT_SECONDS downTo 1) { secondsLeft = s; delay(1000) }
+            secondsLeft = 0
+            goNext()
+        }
+    }
     if (pending) TrainPilotAlertDialog(onDismissRequest = { pending = false },
         modifier = Modifier.testTag("active_feedback_prompt"),
         workoutEditor = true,
@@ -117,7 +134,8 @@ internal fun rememberExerciseFeedbackNext(state: TrainPilotUiState, onNext: () -
                 modifier = Modifier.verticalScroll(rememberScrollState()))
         },
         confirmButton = { WorkoutFeedbackAction(
-            text = feedbackWord(state, "Tovább", "Continue", "Weiter", "Continuă"),
+            text = feedbackWord(state, "Tovább", "Continue", "Weiter", "Continuă") +
+                if (secondsLeft > 0) " · $secondsLeft" else "",
             primary = true, enabled = !state.isSavingWorkout,
             modifier = Modifier.testTag("active_feedback_next"),
             onClick = { if (pending) { pending = false; onNext() } }) },
