@@ -82,8 +82,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         }
     }
     private val handler=Handler(Looper.getMainLooper())
-    private var lastLiveAt=0L
-    private var lastLiveState=""
+    private val liveGate=WearLivePublishGate()
     private var lastUpdateReceivedAt=0L
     private fun scheduleSensorWatchdog() {
         if(destroyed || lifecycle?.finished==true)return
@@ -297,8 +296,8 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
     private fun persist() { summary?.let {
         WearHealthStore.save(this,it);WearSurfaces.refresh(this)
         val now=SystemClock.elapsedRealtime();val state=it.optString("state")
-        if(state!=lastLiveState || now-lastLiveAt>=5000L) {
-            lastLiveAt=now;lastLiveState=state
+        // The first heart-rate sample after a start/state change bypasses the 5 s throttle (phone ACTIVE_DATA).
+        if(liveGate.shouldPublish(it.optString("workoutId"),state,it.optLong("lastSampleAt"),now)) {
             WearLiveHealth.publish(this,it.optString("workoutId"),state,it.optString("message"),it)
         }
     } }
