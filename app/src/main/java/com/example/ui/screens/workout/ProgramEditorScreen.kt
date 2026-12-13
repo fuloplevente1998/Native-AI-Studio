@@ -26,7 +26,8 @@ import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 
 import com.repforge.app.ui.theme.trainPilotBorder
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.selection.selectableGroup
+import com.example.ui.components.trainPilotSelectable
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Arrangement
@@ -325,6 +326,12 @@ internal fun ProgramEditorContent(
                                 maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
+                            if (isExpanded) Text(
+                                text = ex.localizedEquipment(state.language),
+                                style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
+                                color = palette.textSecondary, maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                            )
                         }
                         SmallExerciseVideoButton(exerciseName = ex.localizedName(state.language), exerciseId = ex.id, chooseSource = true)
                         Spacer(modifier = Modifier.width(4.dp))
@@ -347,65 +354,56 @@ internal fun ProgramEditorContent(
                                 .padding(top = 12.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                EditorStepperBox(
-                                    modifier = Modifier.weight(1f).testTag("editor_sets_${ex.id}"),
-                                    label = strings.setsLabel,
-                                    valueText = "$sets",
-                                    onMinus = { editPrescription { it.copy(sets = (it.sets - 1).coerceAtLeast(1)) } },
-                                    onPlus = { editPrescription { it.copy(sets = (it.sets + 1).coerceAtMost(10)) } }
-                                )
-                                EditorStepperBox(
-                                    modifier = Modifier.weight(1f),
-                                    label = strings.repsLabel,
-                                    valueText = "$reps",
-                                    onMinus = { editPrescription { it.copy(reps = (it.reps - 1).coerceAtLeast(1)) } },
-                                    onPlus = { editPrescription { it.copy(reps = (it.reps + 1).coerceAtMost(50)) } }
-                                )
+                            // Compact: four value fields in one row; the selected field gets one shared stepper below.
+                            var activeField by androidx.compose.runtime.saveable.rememberSaveable(ex.id) { mutableStateOf("sets") }
+                            val fieldLabels = listOf(
+                                Triple("sets", strings.setsLabel, "$sets"),
+                                Triple("reps", strings.repsLabel, "$reps"),
+                                Triple("weight", "${strings.weightLabel} (kg)", "${weight.toInt()}"),
+                                Triple("rest", "${strings.restLabel} (s)", "$restSec"))
+                            Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                fieldLabels.forEach { (key, label, value) ->
+                                    val chosen = activeField == key
+                                    val shape = SoftShape(12.dp)
+                                    Surface(shape = shape,
+                                        color = if (chosen) palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .18f), strong = true)
+                                            else palette.glassTile(palette.surfaceElevated, elevated = true),
+                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                            .trainPilotBorder(if (chosen) 1.5.dp else 1.dp, if (chosen) palette.primary else palette.cardBorder, shape)
+                                            .trainPilotSelectable(chosen, shape, role = androidx.compose.ui.semantics.Role.RadioButton) { activeField = key }
+                                            .testTag("editor_field_${key}_${ex.id}")) {
+                                        Column(Modifier.padding(horizontal = 6.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                                            verticalArrangement = Arrangement.Center) {
+                                            Text(label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
+                                                maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                            Text(value, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                                color = palette.textPrimary, maxLines = 1)
+                                        }
+                                    }
+                                }
                             }
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                EditorStepperBox(
-                                    modifier = Modifier.weight(1f),
-                                    label = "${strings.weightLabel} (kg)",
-                                    valueText = "${weight.toInt()}",
-                                    onMinus = { editPrescription { it.copy(weightKg = (it.weightKg - 2f).coerceAtLeast(0f)) } },
-                                    onPlus = { editPrescription { it.copy(weightKg = it.weightKg + 2f) } }
-                                )
-                                EditorStepperBox(
-                                    modifier = Modifier.weight(1f),
-                                    label = "${strings.restLabel} (s)",
-                                    valueText = "$restSec",
-                                    onMinus = { editPrescription { it.copy(restSec = (it.restSec - 15).coerceAtLeast(15)) } },
-                                    onPlus = { editPrescription { it.copy(restSec = (it.restSec + 15).coerceAtMost(300)) } }
-                                )
-                            }
-
-                            com.example.ui.components.StudioRemoveProgramExerciseButton(
-                                ex.id, ex.localizedName(state.language), state.libraryMutationBusy, onRemoveExercise)
-
-                            Surface(
-                                shape = SoftShape(10.dp),
-                                color = palette.glassTile(palette.surfaceElevated, elevated = true),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(
-                                    text = ex.localizedEquipment(state.language),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = palette.textPrimary,
-                                    modifier = Modifier.padding(10.dp)
-                                )
+                            when (activeField) {
+                                "reps" -> EditorStepperBox(Modifier.testTag("editor_reps_${ex.id}"), strings.repsLabel, "$reps",
+                                    { editPrescription { it.copy(reps = (it.reps - 1).coerceAtLeast(1)) } },
+                                    { editPrescription { it.copy(reps = (it.reps + 1).coerceAtMost(50)) } })
+                                "weight" -> EditorStepperBox(Modifier.testTag("editor_weight_${ex.id}"), "${strings.weightLabel} (kg)", "${weight.toInt()}",
+                                    { editPrescription { it.copy(weightKg = (it.weightKg - 2f).coerceAtLeast(0f)) } },
+                                    { editPrescription { it.copy(weightKg = it.weightKg + 2f) } })
+                                "rest" -> EditorStepperBox(Modifier.testTag("editor_rest_${ex.id}"), "${strings.restLabel} (s)", "$restSec",
+                                    { editPrescription { it.copy(restSec = (it.restSec - 15).coerceAtLeast(15)) } },
+                                    { editPrescription { it.copy(restSec = (it.restSec + 15).coerceAtMost(300)) } })
+                                else -> EditorStepperBox(Modifier.testTag("editor_sets_${ex.id}"), strings.setsLabel, "$sets",
+                                    { editPrescription { it.copy(sets = (it.sets - 1).coerceAtLeast(1)) } },
+                                    { editPrescription { it.copy(sets = (it.sets + 1).coerceAtMost(10)) } })
                             }
 
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
+                                com.example.ui.components.StudioRemoveProgramExerciseButton(
+                                    ex.id, ex.localizedName(state.language), state.libraryMutationBusy, onRemoveExercise, compact = true)
                                 TrainPilotOutlinedButton(
                                     onClick = { pendingPrescriptions.remove(draftKey); onToggleExpandExercise(ex.id) },
                                     modifier = Modifier
