@@ -705,7 +705,7 @@ data class LocalizedStrings(
 
     val avgVolumeTitle: String
         get() = when (language) {
-            AppLanguage.HU -> "Átlagos volumen"
+            AppLanguage.HU -> "Átl. volumen"
             AppLanguage.EN -> "Avg Volume"
             AppLanguage.DE -> "Ø Volumen"
             AppLanguage.RO -> "Volum mediu"
@@ -721,10 +721,10 @@ data class LocalizedStrings(
 
     val muscleLoadTitle: String
         get() = when (language) {
-            AppLanguage.HU -> "Izomcsoport-terhelés"
-            AppLanguage.EN -> "Muscle Group Load"
-            AppLanguage.DE -> "Muskelgruppen-Belastung"
-            AppLanguage.RO -> "Încărcare grupe musculare"
+            AppLanguage.HU -> "Izomterhelés"
+            AppLanguage.EN -> "Muscle Load"
+            AppLanguage.DE -> "Muskelbelastung"
+            AppLanguage.RO -> "Încărcare musculară"
         }
 
     val progressAdviceTitle: String
