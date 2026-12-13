@@ -8,6 +8,7 @@ import com.example.ui.theme.glassTile
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.programDayGlassRole
 import com.example.ui.theme.programDayFill
+import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.programDayTextColor
 import com.example.ui.theme.programDaySelectionAccent
 import com.example.ui.theme.programDaySelectionGlow
