@@ -1,13 +1,13 @@
-# TrainPilot – aktuális átadás (2026-12-12)
+# TrainPilot – aktuális átadás (2026-12-13)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
-## 1.7.8 Play-jelölt (2026-12-13; #560 + #561 + kiadási commit)
-- Verzió: 1.7.8, telefon 286000, Wear OS 286002 (a felhasználó döntése; az 1.7.7 bizonytalan, ezért kódemelés). Tiszta `versionName`, nem előzetes kiadás. [Play-szöveg](docs/play-release-notes/1.7.8.md). A feltöltést a felhasználó végzi. Az előző teszt-build: `v1.7.7-test561-2850-29206a2f34b0`.
-- Új: kompakt aktív edzés fejléc, óra-státusz pont, késleltetett szünet (60 mp), ▶ videó a cserénél, kétoldali stopper (1 óra, opcionális automata oldalváltás), térerő-sávos visszajelzés (`FeedbackLevelStrip`), program/gyakorlat lenyitás egy animációval, kompakt program-szerkesztő, napválasztó kapszula, Fejlődés | Fotók | Statisztika fülek, rövidebb címek, egysoros izom-összegzés (részletek), napló-szerkesztő egy keret/gyakorlat sűrű sorokkal.
-- Részletek: docs/FIXES_179…182_gyujto.md. Készüléken NEM ellenőrzött: Liquid megjelenés, sűrű napló-sorok, automata oldalváltás haptikája, 60 mp-es szünet lejárta, „Good morning” névváltás meglévő telepítésen.
-- Nyitott: hosszú címek teljes-app átnézése telefonképekből; a régi `v1.7.7-2850-6d00c10f71ff` nem előzetes kiadás hibásan jelölt (törlés csak a felhasználótól, GitHub felületen).
+## 1.7.8 Play-jelölt (2026-12-13; #560 + #561 + #562 + #563)
+- Verzió: 1.7.8, telefon 286000, Wear OS 286002 (a felhasználó döntése; az 1.7.8-at még nem töltötte fel a Playbe, ezért a kód marad). Tiszta `versionName`, nem előzetes kiadás. [Play-szöveg](docs/play-release-notes/1.7.8.md). A feltöltést a felhasználó végzi. A #563 merge-éből készülő kiadás (`v1.7.8-2860-<sha12>`) váltja a korábbi `v1.7.8-2860-df048c114695`-öt: az régebbi tartalmú, azonos kóddal; csak az újat töltse fel (a régit a felhasználó törli a GitHub felületen).
+- Új: kompakt aktív edzés fejléc, óra-státusz pont, késleltetett szünet (60 mp), ▶ videó a cserénél, kétoldali stopper, térerő-sávos visszajelzés (`FeedbackLevelStrip`; edzés közben szint után 3 mp-pel automatikus tovább, `rememberExerciseFeedbackNext`), program/gyakorlat lenyitás egy animációval, kompakt program-szerkesztő, Fejlődés | Fotók | Statisztika fülek, egysoros izom-összegzés, napló-szerkesztő sűrű sorokkal és összecsukott visszajelzés-sorral (`FeedbackSummaryHeader`), óra: első pulzusminta azonnal az élő nyugtába (`WearLivePublishGate`, #510 kiegészítés).
+- Részletek: docs/FIXES_179…183_gyujto.md. Készüléken NEM ellenőrzött: Liquid megjelenés, sűrű napló-sorok és összecsukott visszajelzés, 3 mp-es automatikus tovább, automata oldalváltás haptikája, 60 mp-es szünet lejárta, „Good morning” névváltás, és hogy az órás mérés zöld jelzése valóban hamarabb jön-e (a 7. mp körüli késés oka: a nyugta 5 mp-es fojtása; mérés nem készült).
+- Nyitott: a régi `v1.7.7-2850-6d00c10f71ff` nem előzetes kiadás hibásan jelölt (törlés csak a felhasználótól, GitHub felületen).
 
 
 
