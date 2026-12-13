@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
 import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -92,7 +93,7 @@ internal fun StudioProgramManagementControls(
 }
 
 @Composable
-internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: Boolean, onRemove: (String) -> Unit) {
+internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: Boolean, onRemove: (String) -> Unit, compact: Boolean = false) {
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     fun word(hu: String, en: String, de: String, ro: String) = when (lang) {
         com.example.model.AppLanguage.HU -> hu
@@ -101,9 +102,13 @@ internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: B
         com.example.model.AppLanguage.RO -> ro
     }
     var confirm by remember(id) { mutableStateOf(false) }
-    TrainPilotDeleteButton(onClick = { confirm = true }, enabled = !busy,
+    val removeLabel = word("Eltávolítás az edzésnapból", "Remove from workout day", "Aus dem Trainingstag entfernen", "Elimină din ziua de antrenament")
+    if (compact) TrainPilotIconButton(onClick = { confirm = true }, enabled = !busy,
+        modifier = Modifier.testTag("studio_program_remove_exercise_$id")) {
+        Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel, tint = com.example.ui.theme.LocalTrainPilotPalette.current.danger)
+    } else TrainPilotDeleteButton(onClick = { confirm = true }, enabled = !busy,
         modifier = Modifier.fillMaxWidth().testTag("studio_program_remove_exercise_$id"),
-        label = word("Eltávolítás az edzésnapból", "Remove from workout day", "Aus dem Trainingstag entfernen", "Elimină din ziua de antrenament"))
+        label = removeLabel)
     if (confirm) AlertDialog(onDismissRequest = { confirm = false },
         title = { Text(word("Gyakorlat eltávolítása?", "Remove exercise?", "Übung entfernen?", "Elimini exercițiul?")) },
         text = { Text(word(

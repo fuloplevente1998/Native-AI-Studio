@@ -160,23 +160,25 @@ data class MuscleLoadItem(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AnatomicalMuscleHeatmapCard(
-    title: String = "Izomcsoport-terhelés",
+    title: String = "Izomterhelés",
     subtitle: String = "A színek és arányok az időszak legterheltebb izomcsoportjához viszonyítanak, nem fáradtságot mérnek.",
     highlightedMuscleId: String? = null,
     realMuscleLoads: List<MuscleLoadItem> = emptyList(),
     onPeriodSelected: ((Int) -> Unit)? = null,
     periodDays: Int? = 90,
-    onOpenWorkout: ((String) -> Unit)? = null
+    onOpenWorkout: ((String) -> Unit)? = null,
+    /** Single-exercise pages: the tapped muscle gets one line (name · sets), no repeated exercise list. */
+    compactSummary: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
     val lang = strings.language
     val resolvedTitle = remember(title, lang) {
-        if (lang == AppLanguage.HU || title != "Izomcsoport-terhelés") title
+        if (lang == AppLanguage.HU || title != "Izomterhelés") title
         else when (lang) {
-            AppLanguage.EN -> "Muscle Group Load"
-            AppLanguage.DE -> "Muskelgruppen-Belastung"
-            AppLanguage.RO -> "Încărcare grupe musculare"
+            AppLanguage.EN -> "Muscle Load"
+            AppLanguage.DE -> "Muskelbelastung"
+            AppLanguage.RO -> "Încărcare musculară"
             AppLanguage.HU -> title
         }
     }
@@ -427,10 +429,10 @@ fun AnatomicalMuscleHeatmapCard(
             Spacer(modifier = Modifier.height(2.dp))
 
             val explanationToggleLabel = when (lang) {
-                AppLanguage.HU -> "Relatív sorozatterhelés, nem fáradtság · Részletek"
-                AppLanguage.EN -> "Relative set volume, not fatigue · Details"
-                AppLanguage.DE -> "Relatives Satzvolumen, keine Ermüdung · Details"
-                AppLanguage.RO -> "Volum relativ de serii, nu oboseală · Detalii"
+                AppLanguage.HU -> "Terhelés, nem fáradtság · Részletek"
+                AppLanguage.EN -> "Set load, not fatigue · Details"
+                AppLanguage.DE -> "Satzlast, keine Ermüdung · Details"
+                AppLanguage.RO -> "Încărcare, nu oboseală · Detalii"
             }
 
             // Keep the safety caveat visible; put the longer explanation behind a tap.
@@ -484,7 +486,8 @@ fun AnatomicalMuscleHeatmapCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "${selectedMuscleObj.localizedName(lang)} • ${selectedMuscleObj.localizedSetsText(lang)} (${selectedMuscleObj.percentage}%)",
+                                text = if (compactSummary) "${selectedMuscleObj.localizedName(lang)} · ${selectedMuscleObj.localizedSetsText(lang)}"
+                                    else "${selectedMuscleObj.localizedName(lang)} • ${selectedMuscleObj.localizedSetsText(lang)} (${selectedMuscleObj.percentage}%)",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = palette.primary,
@@ -508,8 +511,8 @@ fun AnatomicalMuscleHeatmapCard(
                                 )
                             }
                         }
-                        if (selectedMuscleObj.topExercisesHu.isNotEmpty()) HorizontalDivider(color = palette.cardBorder)
-                        selectedMuscleObj.topExercisesHu.forEach { (exName, exLoad) ->
+                        if (!compactSummary && selectedMuscleObj.topExercisesHu.isNotEmpty()) HorizontalDivider(color = palette.cardBorder)
+                        if (!compactSummary) selectedMuscleObj.topExercisesHu.forEach { (exName, exLoad) ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween

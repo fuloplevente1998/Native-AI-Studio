@@ -10,6 +10,8 @@ import com.example.ui.components.trainPilotSheetTopSafeArea
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
 import androidx.compose.foundation.border
 import com.example.ui.theme.LocalTrainPilotPalette
@@ -33,6 +35,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -163,15 +167,22 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                             val bodyweight = (source?.optString("loadType") ?: library?.loadType) == "bodyweight"
                             item {
                                 JournalEditorPanel {
+                                    var open by androidx.compose.runtime.saveable.rememberSaveable(e) { mutableStateOf(true) }
                                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                        Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                                        Row(Modifier.weight(1f).heightIn(min = 48.dp).toggleable(open, role = Role.Button,
+                                            onValueChange = { open = it }).testTag("journal_editor_exercise_toggle_$e"),
+                                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            Text(name, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
+                                            if (!open) Text("· ${exercise.sets.size}", color = colors.muted, style = MaterialTheme.typography.labelLarge)
+                                            Icon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null, tint = colors.accentText)
+                                        }
                                         com.example.ui.components.TrainPilotDeleteIcon(
                                             onClick = { onChange(draft.copy(exercises = draft.exercises.filterIndexed { i, _ -> i != e })) },
                                             enabled = !state.saving && draft.exercises.size > 1,
                                             tag = "journal_editor_remove_exercise_$e",
                                             description = text.getString(R.string.journal_edit_remove_exercise))
                                 }
-                                com.example.ui.components.ExerciseFeedbackControl(
+                                if (open) com.example.ui.components.ExerciseFeedbackControl(
                                     effort = exercise.effort, note = exercise.note, language = language,
                                     onEffort = { replaceExercise(e, exercise.copy(effort = it)) },
                                     onNote = { replaceExercise(e, exercise.copy(note = it)) },
@@ -179,30 +190,12 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                     effortLocked = feedbackLocked || source?.optJSONObject("feedback")?.optBoolean("applied") == true,
                                     title = text.getString(R.string.journal_edit_exercise_feedback),
                                     tag = "journal_exercise_feedback_$e", useGlassTile = true)
-                                }
-                            }
+                                if (open) {
+                                // One frame per exercise: its sets are rows inside it, separated by hairlines.
                             exercise.sets.forEachIndexed { s, set ->
-                                item {
-                                    JournalEditorPanel(modifier = Modifier.testTag("journal_editor_set_${e}_$s")) {
-                                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                            Text(
-                                                text.getString(R.string.journal_edit_set_number, s + 1),
-                                                modifier = Modifier.weight(1f).testTag("journal_editor_set_title_${e}_$s"),
-                                                style = MaterialTheme.typography.labelLarge,
-                                                color = colors.accentText
-                                            )
-                                            JournalSetCompletionChip(
-                                                completed = set.done, enabled = !state.saving,
-                                                label = text.getString(R.string.journal_edit_done),
-                                                tag = "journal_editor_done_${e}_$s",
-                                                onChange = { editSet(e, s, set.copy(done = it)) }
-                                            )
-                                            com.example.ui.components.TrainPilotDeleteIcon(
-                                                onClick = { replaceExercise(e, exercise.copy(sets = exercise.sets.filterIndexed { i, _ -> i != s })) },
-                                                enabled = !state.saving && exercise.sets.size > 1,
-                                                tag = "journal_editor_remove_set_${e}_$s",
-                                                description = text.getString(R.string.journal_edit_remove_set))
-                                        }
+                                    Column(Modifier.fillMaxWidth().padding(top = 4.dp).testTag("journal_editor_set_${e}_$s"),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        HorizontalDivider(color = colors.line)
                                         fun shortLabel(hu: String, en: String, de: String, ro: String) = when (language) { "en" -> en; "de" -> de; "ro" -> ro; else -> hu }
                                         val customLabel = when (language) { "en" -> "Custom"; "de" -> "Eigener Wert"; "ro" -> "Personalizat"; else -> "Egyéni" }
                                         val values = mutableListOf<@Composable () -> Unit>()
@@ -224,15 +217,53 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                             (0..20).map(Int::toString), customLabel) { editSet(e, s, set.copy(distance = it)) } }
                                         values.add { JournalSetValueDropdown(set.rir, "RIR", "journal_editor_rir_${e}_$s", !state.saving,
                                             listOf("") + (0..10).map(Int::toString), customLabel) { editSet(e, s, set.copy(rir = it)) } }
-                                        JournalSetValueGrid(values)
+                                        val doneChip: @Composable () -> Unit = {
+                                            JournalSetCompletionChip(
+                                                completed = set.done, enabled = !state.saving,
+                                                label = text.getString(R.string.journal_edit_done),
+                                                tag = "journal_editor_done_${e}_$s",
+                                                onChange = { editSet(e, s, set.copy(done = it)) }
+                                            )
+                                        }
+                                        val removeSet: @Composable () -> Unit = {
+                                            com.example.ui.components.TrainPilotDeleteIcon(
+                                                onClick = { replaceExercise(e, exercise.copy(sets = exercise.sets.filterIndexed { i, _ -> i != s })) },
+                                                enabled = !state.saving && exercise.sets.size > 1,
+                                                tag = "journal_editor_remove_set_${e}_$s",
+                                                description = text.getString(R.string.journal_edit_remove_set))
+                                        }
+                                        val setTitle: @Composable (Modifier) -> Unit = { m ->
+                                            Text(
+                                                text.getString(R.string.journal_edit_set_number, s + 1),
+                                                modifier = m.testTag("journal_editor_set_title_${e}_$s"),
+                                                style = MaterialTheme.typography.labelLarge,
+                                                color = colors.accentText
+                                            )
+                                        }
+                                        // Dense one-line set (title, values, done, remove) on normal phones;
+                                        // narrow widths or large text keep the roomy two-part layout.
+                                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                                            val dense = maxWidth >= 320.dp && LocalDensity.current.fontScale <= 1.15f && values.size <= 3
+                                            if (dense) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                setTitle(Modifier.width(34.dp))
+                                                values.forEach { v -> Box(Modifier.weight(1f)) { v() } }
+                                                doneChip(); removeSet()
+                                            } else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                                    setTitle(Modifier.weight(1f)); doneChip(); removeSet()
+                                                }
+                                                JournalSetValueGrid(values)
+                                            }
+                                        }
                                     }
-                                }
                             }
-                            item {
                                 TrainPilotOutlinedButton(onClick = { replaceExercise(e, exercise.copy(sets = exercise.sets +
                                     NativeJournalEditor.Set(null, exercise.sets.lastOrNull()?.weight ?: "0", "", false))) },
                                     enabled = !state.saving && exercise.sets.size < 500,
                                     modifier = Modifier.fillMaxWidth().testTag("journal_editor_add_set_$e")) { Text(text.getString(R.string.journal_edit_add_set)) }
+                                }
+                                }
                             }
                         }
                         item {
@@ -347,10 +378,11 @@ private fun JournalSetCompletionChip(
     val color = (if (completed) palette.textPrimary else palette.textSecondary)
         .copy(alpha = if (enabled) 1f else .56f)
     Box(
-        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp, max = 156.dp)
+        Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
             .toggleable(completed, enabled = enabled, role = Role.Checkbox, onValueChange = onChange)
+            .semantics { contentDescription = label }
             .testTag(tag),
-        contentAlignment = Alignment.CenterEnd
+        contentAlignment = Alignment.Center
     ) {
         Row(
             Modifier.background(
@@ -362,8 +394,7 @@ private fun JournalSetCompletionChip(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Icon(if (completed) Icons.Default.Check else Icons.Default.CheckBoxOutlineBlank,
-                contentDescription = null, tint = color, modifier = Modifier.size(15.dp))
-            Text(label, color = color, style = MaterialTheme.typography.labelMedium)
+                contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
         }
     }
 }

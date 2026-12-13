@@ -91,7 +91,12 @@ fun ProgressTabScreen(
     val palette = LocalTrainPilotPalette.current
     val statisticsLabel = com.repforge.app.ui.text.nativeResources(androidx.compose.ui.platform.LocalContext.current,
         uiState.language.name.lowercase()).getString(com.repforge.app.R.string.journal_statistics)
-    val sections = remember(strings.navProgress, statisticsLabel) { listOf(0 to strings.navProgress, 2 to statisticsLabel) }
+    // Short tab titles fit every language; Fotók (id 1) opens the gallery instead of switching the page.
+    val sections = remember(strings.navProgress, uiState.language) { listOf(
+        0 to strings.navProgress,
+        1 to trL(uiState.language, "Fotók", "Photos", "Fotos", "Foto"),
+        2 to trL(uiState.language, "Statisztika", "Stats", "Statistik", "Statistici")) }
+    val selectSection: (Int) -> Unit = { id -> if (id == 1) onOpenPhotos() else onSelectMainSection(id) }
     val activeSection = if (uiState.progressMainSection == 2) 2 else 0
     val selection = remember(palette) { palette.selectionColors() }
     val exerciseStatistics = activeSection == 2 && uiState.statsSubTab == 0
@@ -99,7 +104,6 @@ fun ProgressTabScreen(
     val tabShape = SoftShape(if (palette.isLiquidGlass) 20.dp else 10.dp)
 
     val layoutBlocks = remember(uiState.language, strings, statisticsLabel) { listOf(
-        PageLayoutBlock("photos", trL(uiState.language, "Fotógaléria", "Photo gallery", "Fotogalerie", "Galerie foto")),
         PageLayoutBlock("volume", strings.totalVolumeTitle),
         PageLayoutBlock("metrics", statisticsLabel),
         PageLayoutBlock("muscles", strings.muscleLoadTitle),
@@ -125,7 +129,7 @@ fun ProgressTabScreen(
             com.example.ui.components.LiquidSegmentedTabs(
                 labels = sections.map { it.second },
                 selectedIndex = sections.indexOfFirst { it.first == activeSection },
-                onSelect = { onSelectMainSection(sections[it].first) },
+                onSelect = { selectSection(sections[it].first) },
                 tag = "progress_section_track",
                 sharedTrack = sectionTrack,
                 domeLens = true,
@@ -134,7 +138,7 @@ fun ProgressTabScreen(
             ) { index, label, selected ->
                 val idx = sections[index].first
                 val tint = if (selected) selection.foreground else palette.textSecondary
-                Icon(if (idx == 0) Icons.AutoMirrored.Filled.TrendingUp else Icons.Default.BarChart,
+                Icon(when (idx) { 0 -> Icons.AutoMirrored.Filled.TrendingUp; 1 -> Icons.Default.PhotoLibrary; else -> Icons.Default.BarChart },
                     contentDescription = null, tint = tint,
                     modifier = Modifier.size(18.dp).testTag("progress_section_icon_$idx"))
                 com.example.ui.components.TrainPilotFitText(label, color = tint,
@@ -167,7 +171,7 @@ fun ProgressTabScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
-                            .trainPilotClickable(tabShape) { onSelectMainSection(idx) }
+                            .trainPilotClickable(tabShape) { selectSection(idx) }
                             .then(Modifier.trainPilotChartSelection(selected, label))
                             .testTag("progress_section_tab_$idx"),
                         contentAlignment = Alignment.Center
@@ -196,7 +200,7 @@ fun ProgressTabScreen(
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (idx == 0) Icons.AutoMirrored.Filled.TrendingUp else Icons.Default.BarChart,
+                                    imageVector = when (idx) { 0 -> Icons.AutoMirrored.Filled.TrendingUp; 1 -> Icons.Default.PhotoLibrary; else -> Icons.Default.BarChart },
                                     contentDescription = null,
                                     tint = if (selected) selection.foreground else palette.textSecondary,
                                     modifier = Modifier.size(18.dp).testTag("progress_section_icon_$idx")
@@ -233,42 +237,7 @@ fun ProgressTabScreen(
                             onSelectVolumeBar = onSelectVolumeBar,
                             onSelectExpandedStatsCard = onSelectExpandedStatsCard,
                             onOpenWorkoutDetail = onOpenWorkoutDetail,
-                            layout = layout,
-                            photoBlock = {
-                                Surface(
-                                    shape = SoftShape(16.dp),
-                                    color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                                    modifier = Modifier
-                                        .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(16.dp))
-                                        .heightIn(min = 48.dp)
-                                        .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.55f), SoftShape(16.dp))
-                                        .trainPilotClickable(SoftShape(16.dp)) { onOpenPhotos() }
-                                        .testTag("progress_open_private_photos")
-                                ) {
-                                    Row(
-                                        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                    ) {
-                                        Icon(Icons.Default.PhotoLibrary, contentDescription = null, tint = palette.primary, modifier = Modifier.size(20.dp))
-                                        Column(Modifier.weight(1f)) {
-                                            Text(
-                                                trL(uiState.language, "Fotógaléria", "Photo gallery", "Fotogalerie", "Galerie foto"),
-                                                style = MaterialTheme.typography.titleSmall,
-                                                fontWeight = FontWeight.Bold,
-                                                color = palette.textPrimary
-                                            )
-                                        }
-                                        Text(
-                                            "${uiState.privatePhotoCount}",
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = palette.primary,
-                                            modifier = Modifier.testTag("progress_private_photos_count")
-                                        )
-                                    }
-                                }
-                            }
+                            layout = layout
                         )
                     }
                     if (layout.draft == null) item(key = "customize", contentType = "footer") {

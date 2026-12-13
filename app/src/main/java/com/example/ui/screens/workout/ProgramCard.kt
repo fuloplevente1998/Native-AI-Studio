@@ -195,7 +195,9 @@ internal fun ProgramCardContent(
             }
         }
 
-        if (isExpanded && expandedContent != null) {
+        // One animator per disclosure (no animateContentSize on the host card): the card follows the
+        // layout every frame instead of chasing the nested exercise animation.
+        if (expandedContent != null) com.example.ui.components.TrainPilotAnimatedDisclosure(visible = isExpanded) {
             ProgramCardEditorContent(program, language, tagPrefix, expandedContent)
         }
     }

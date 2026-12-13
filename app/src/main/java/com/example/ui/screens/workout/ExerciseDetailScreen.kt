@@ -261,7 +261,8 @@ fun ExerciseDetailScreen(
                 }
             }
             AnatomicalMuscleHeatmapCard(
-                title = "${strings.muscleLoadTitle} (${exercise.localizedName(state.language)})",
+                title = strings.muscleLoadTitle,
+                compactSummary = true,
                 subtitle = "${exercise.localizedPrimaryMuscles(state.language)} • ${exercise.localizedSecondaryMuscles(state.language)}",
                 highlightedMuscleId = mappedMuscleId,
                 realMuscleLoads = exerciseMuscleLoads,
