@@ -365,10 +365,12 @@ fun ActiveBilateralWorkoutScreen(
             // 1. ONE STOPWATCH FOR BOTH SIDES (A+C): left first, then right; optional automatic side switch.
             item {
                 val targetSetObj = uiState.activeSets.find { it.setNumber == selectedTargetSetNumber }
-                val leftDone = targetSetObj?.leftRecorded == true || targetSetObj?.completed == true
-                val rightDone = targetSetObj?.rightRecorded == true || targetSetObj?.completed == true
+                val leftDone = targetSetObj?.leftRecorded == true || targetSetObj?.completed == true || (nativeSet?.leftSeconds ?: 0) > 0
+                val rightDone = targetSetObj?.rightRecorded == true || targetSetObj?.completed == true || (nativeSet?.rightSeconds ?: 0) > 0
                 var manualSide by remember(selectedTargetSetNumber, nativeSet?.setId) { mutableStateOf<String?>(null) }
-                val clockOnThisSet = native.stopwatchSetId == nativeSet?.setId && native.stopwatchSeconds > 0
+                // A recorded side keeps its finished clock in the frame; that must not lock the side selector.
+                val clockOnThisSet = native.stopwatchSetId == nativeSet?.setId && native.stopwatchSeconds > 0 &&
+                    !((if (native.stopwatchSide == "left") leftDone else rightDone) && !native.stopwatchRunning)
                 val side = when {
                     leftRunning -> "left"
                     rightRunning -> "right"
