@@ -136,10 +136,14 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                         }
                         item {
                             JournalEditorPanel {
-                                Text(text.getString(R.string.journal_edit_workout_feedback), style = MaterialTheme.typography.titleSmall)
-                                if (feedbackLocked) Text(text.getString(R.string.journal_feedback_locked), color = colors.muted)
-                                com.example.ui.components.FeedbackLevelStrip(draft.feedbackEffort, language, !state.saving && !feedbackLocked,
-                                    { onChange(draft.copy(feedbackEffort = it)) }, "journal_editor_feedback", toggleClear = true)
+                                var feedbackOpen by rememberSaveable { mutableStateOf(false) }
+                                com.example.ui.components.FeedbackSummaryHeader(text.getString(R.string.journal_edit_workout_feedback),
+                                    draft.feedbackEffort, language, feedbackOpen, { feedbackOpen = !feedbackOpen }, "journal_editor_feedback_header")
+                                if (feedbackOpen) {
+                                    if (feedbackLocked) Text(text.getString(R.string.journal_feedback_locked), color = colors.muted)
+                                    com.example.ui.components.FeedbackLevelStrip(draft.feedbackEffort, language, !state.saving && !feedbackLocked,
+                                        { onChange(draft.copy(feedbackEffort = it)) }, "journal_editor_feedback", toggleClear = true)
+                                }
                                 com.example.ui.components.TrainPilotTextField(draft.note, { onChange(draft.copy(note = it)) },
                                     label = { Text(when (language) {
                                         "en" -> "Workout note"; "de" -> "Trainingsnotiz"; "ro" -> "Notiță antrenament"; else -> "Edzésjegyzet"
