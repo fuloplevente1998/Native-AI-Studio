@@ -258,12 +258,14 @@ class StudioActiveFeedbackRegressionTest {
         withGraceHarness { next++ }
         tap("next_trigger")
         tap("active_feedback_session_press_hard")
-        compose.mainClock.advanceTimeBy(2100)
+        compose.mainClock.advanceTimeBy(1500)
         compose.runOnIdle { assertEquals(0, next) }
+        // Without a restart the first countdown would end ~3 s after "hard" (≈1.5 s from here); with a
+        // restart the new one ends ~3 s after "light". The wide gaps absorb the click gestures' clock use.
         tap("active_feedback_session_press_light")
-        compose.mainClock.advanceTimeBy(2600)
+        compose.mainClock.advanceTimeBy(2000)
         compose.runOnIdle { assertEquals("a váltás újraindítja a várakozást", 0, next) }
-        compose.mainClock.advanceTimeBy(1000)
+        compose.mainClock.advanceTimeBy(2000)
         compose.runOnIdle { assertEquals(1, next) }
         compose.onNodeWithTag("active_feedback_prompt").assertDoesNotExist()
     }
