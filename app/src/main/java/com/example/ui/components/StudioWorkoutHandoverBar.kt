@@ -174,6 +174,10 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val actionLabel = if (state.watchControlPending) word("Átadás folyamatban", "Transfer in progress", "Übergabe läuft", "Transfer în curs")
         else if (state.phoneControlsWorkout) strings.handoverToWatchAction else strings.reclaimToPhoneAction
     val liveChrome = LocalGlassChromeUnderlap.current && palette.isLiquidGlass
+    // The [phone | watch] tile stays with the watch feature on; an unreachable watch (phone controls) greys its half out.
+    val tile = state.showWatchHandoverTile
+    val watchUnavailable = tile && !state.showWatchWorkoutControls
+    val watchUnavailableLabel = word("Óra nem elérhető", "Watch unavailable", "Uhr nicht verfügbar", "Ceas indisponibil")
     val shape = SoftShape(26.dp)
     val fill = if (palette.isLiquidGlass) palette.glassTintedTile(selection.surface) else selection.surface
     val foreground = if (palette.isLiquidGlass) palette.textPrimary else selection.foreground
@@ -187,7 +191,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 val statusContent: @Composable (Boolean) -> Unit = { indicatorInRow ->
                     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                         // The owner is shown inside the handover tile; without watch controls it keeps its own label.
-                        if (!state.showWatchWorkoutControls) Row(verticalAlignment = Alignment.CenterVertically,
+                        if (!tile) Row(verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(word("Vezérlés:", "Control:", "Steuerung:", "Control:"),
                                 style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
@@ -229,13 +233,13 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                         }
                 }
                 val transferFrame: @Composable () -> Unit = {
-                        if (state.showWatchWorkoutControls) Box {
+                        if (tile) Box {
                             // The owner's description lives on its own node: inside the clickable it would merge into the
                             // action label and the action would announce two descriptions.
                             Box(Modifier.size(1.dp).semantics { contentDescription = ownerLabel }.testTag("workout_control_owner"))
                             Box(Modifier.width(frameWidth).heightIn(min = maxOf(48.dp, frameHeight))
                                 .trainPilotClickable(shape, enabled = enabled, onClick = onToggle)
-                                .semantics { contentDescription = actionLabel }
+                                .semantics { contentDescription = if (watchUnavailable) watchUnavailableLabel else actionLabel }
                                 .testTag("workout_handover_action"), contentAlignment = Alignment.Center) {
                                 Surface(shape = shape, color = if (enabled) fill else palette.glassTile(palette.surfaceElevated, elevated = true),
                                     border = TrainPilotFrames.stroke(1.dp, if (enabled) selection.border else palette.cardBorder),
@@ -263,7 +267,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 // Approved layout: [phone | watch] tile, elapsed time and the explicit Continue on one row,
                 // the measurement status in one long line below. Narrow or large-text screens wrap the row.
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    val framesWidth = (if (state.showWatchWorkoutControls) frameWidth else 0.dp) + timeWidth
+                    val framesWidth = (if (tile) frameWidth else 0.dp) + timeWidth
                     val inRow = !(fontScale > 1.3f || maxWidth < framesWidth + 6.dp)
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         if (!inRow) {
@@ -290,6 +294,10 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                                             Box(Modifier.size(10.dp).background(dot, androidx.compose.foundation.shape.CircleShape))
                                             Text(short, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1)
                                         }
+                                    } else if (watchUnavailable) {
+                                        Text(watchUnavailableLabel, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
+                                            maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                            modifier = Modifier.testTag("watch_unavailable_label"))
                                     }
                                 }
                                 elapsedFrame()

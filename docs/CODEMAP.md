@@ -70,7 +70,7 @@ nagy fájlok sorai frissülnek.
 | Funkció | Fájl |
 |---|---|
 | Erő / időzített / kétoldalas / kültéri GPS képernyő | `ex/ui/screens/measure/Active{Strength,Timed,Bilateral}WorkoutScreen.kt`, `ex/ui/screens/measure/ActiveOutdoorGpsScreen.kt`, közös: `ex/ui/screens/measure/MeasurementShared.kt` |
-| Felső sáv, „Legutóbb” sor | `ex/ui/components/StudioActiveWorkoutTop.kt`, `StudioWorkoutHandoverBar.kt` |
+| Felső sáv, „Legutóbb” sor; [📱\|⌚] váltó marad nem elérhető órával is (szürke óra-fél, `TrainPilotUiState.showWatchHandoverTile`, FIXES 186/A) | `ex/ui/components/StudioActiveWorkoutTop.kt`, `StudioWorkoutHandoverBar.kt`; teszt `StudioProgressUiRegressionTest` (`stickyHandoverUsesRealDirectionAndDisablesPendingCommands`, `unreachableWatchKeepsTheHandoverTileInOneRowAndWithoutTheWatchFeatureOnlyTheShortLabelStays`) |
 | Pihenő dokk / kompakt pihenő | `ex/ui/components/StudioRestTimerDock.kt`, `StudioCompactRestControls.kt`, `rf/StudioRestTimer.kt`; görgetésfüggő nagy/kompakt (csak felhasználói görgetés): `ex/ui/components/RestDockScrollSizing.kt` |
 | Sorozatkártya (oszlopfejléc egyszer: `StudioStrengthSetHeader`, egysoros sorok `setRowsSingleLine`) | `ex/ui/components/StudioStrengthSetCard.kt`, `ex/ui/screens/measure/ActiveStrengthWorkoutScreen.kt`; teszt `StudioStrengthSetCardRegressionTest` |
 | Intervallum | `ex/ui/screens/measure/IntervalSettingsScreen.kt`, `rf/IntervalTimerService.kt` |

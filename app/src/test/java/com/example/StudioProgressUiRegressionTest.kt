@@ -351,8 +351,14 @@ class StudioProgressUiRegressionTest {
         compose.onNodeWithTag("workout_control_owner", useUnmergedTree = true).assertContentDescriptionEquals("Óra")
         compose.onNodeWithTag("workout_handover_action").assertContentDescriptionEquals(strings.reclaimToPhoneAction).assertIsEnabled().performClick()
         assertEquals(2, calls)
+        // 1.7.8 design change (approved mockup): with the watch feature on, an unreachable watch no longer removes the
+        // [phone | watch] tile; the phone stays the owner and the watch half is greyed out and cannot be tapped.
         compose.runOnIdle { state = state.copy(phoneControlsWorkout = true, watchAppAvailable = false) }
-        compose.onNodeWithTag("workout_handover_action").assertDoesNotExist()
+        compose.onNodeWithTag("workout_handover_action").assertExists().assertIsNotEnabled()
+            .assertContentDescriptionEquals("Óra nem elérhető").performClick()
+        assertEquals(2, calls)
+        compose.onNodeWithTag("workout_control_owner", useUnmergedTree = true).assertContentDescriptionEquals("Telefon")
+        compose.onNodeWithTag("watch_unavailable_label").assertTextEquals("Óra nem elérhető")
         compose.onNodeWithTag("active_workout_elapsed").assertExists()
         compose.runOnIdle { state = state.copy(watchAppAvailable = true, isSavingWorkout = true) }
         compose.onNodeWithTag("workout_handover_action").assertIsNotEnabled()
@@ -361,6 +367,37 @@ class StudioProgressUiRegressionTest {
         compose.onNodeWithTag("workout_inline_status").assertTextEquals("Mentési hiba")
         compose.runOnIdle { state = state.copy(statusBannerMessage = null) }
         compose.onNodeWithTag("workout_sticky_handover").assertDoesNotExist()
+    }
+    @Test fun unreachableWatchKeepsTheHandoverTileInOneRowAndWithoutTheWatchFeatureOnlyTheShortLabelStays() {
+        var calls = 0
+        var state by mutableStateOf(TrainPilotUiState(isWorkoutSessionActive = true, watchAppAvailable = true, watchConnected = false,
+            permissionAccess = com.example.ui.viewmodel.StudioPermissionAccess(trainPilotWearEnabled = true)))
+        compose.setContent { TrainPilotTheme { StudioWorkoutHandoverBar(state, TrainPilotStrings.forLanguage(AppLanguage.HU)) { calls++ } } }
+        // Watch feature on, watch unreachable (dead battery / out of range): the tile stays, the phone owns, one row.
+        compose.onNodeWithTag("workout_handover_action").assertIsNotEnabled().assertContentDescriptionEquals("Óra nem elérhető")
+        compose.onNodeWithTag("workout_control_owner", useUnmergedTree = true).assertContentDescriptionEquals("Telefon")
+        compose.onNodeWithTag("watch_unavailable_label").assertExists()
+        compose.onNodeWithTag("watch_measurement_dot").assertDoesNotExist()
+        val time = compose.onNodeWithTag("active_workout_elapsed").getUnclippedBoundsInRoot()
+        val frame = compose.onNodeWithTag("workout_handover_frame", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertEquals(136.dp, frame.right - frame.left)
+        assertEquals(52.dp, frame.bottom - frame.top)
+        assertTrue(time.left >= frame.right)
+        assertTrue(kotlin.math.abs(((time.top + time.bottom) / 2 - (frame.top + frame.bottom) / 2).value) < 1f)
+        compose.onNodeWithTag("workout_handover_action").performClick()
+        assertEquals(0, calls)
+        // The watch comes back: the same tile becomes tappable and the unavailable label is gone.
+        compose.runOnIdle { state = state.copy(watchConnected = true) }
+        compose.onNodeWithTag("workout_handover_action").assertIsEnabled()
+        compose.onNodeWithTag("watch_unavailable_label").assertDoesNotExist()
+        // Watch feature off: no tile and no grey watch, the short "Vezérlés" label with the phone stays.
+        compose.runOnIdle { state = state.copy(watchConnected = false,
+            permissionAccess = com.example.ui.viewmodel.StudioPermissionAccess(trainPilotWearEnabled = false)) }
+        compose.onNodeWithTag("workout_handover_action").assertDoesNotExist()
+        compose.onNodeWithTag("watch_unavailable_label").assertDoesNotExist()
+        compose.onNodeWithText("Vezérlés:").assertExists()
+        compose.onNodeWithTag("workout_control_owner", useUnmergedTree = true).assertContentDescriptionEquals("Telefon")
+        compose.onNodeWithTag("active_workout_elapsed").assertExists()
     }
     @Test fun handoverAtLargeFontSizeKeepsItsActionInsideTheFrame() {
         var calls = 0
