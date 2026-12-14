@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.model.MainTab
+import com.example.ui.theme.LocalGlassBottomInset
 import com.example.ui.theme.LocalTrainPilotPalette
 
 import androidx.compose.ui.semantics.contentDescription
@@ -86,7 +87,7 @@ fun TrainPilotScrollableBox(
             visible = canScrollForward,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = indicatorBottomPadding)
+                .padding(bottom = indicatorBottomPadding + LocalGlassBottomInset.current)
         )
     }
 }
@@ -116,7 +117,7 @@ fun TrainPilotScrollableListBox(
             visible = canScrollForward,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = indicatorBottomPadding)
+                .padding(bottom = indicatorBottomPadding + LocalGlassBottomInset.current)
         )
     }
 }
