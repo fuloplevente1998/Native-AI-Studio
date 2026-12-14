@@ -6,10 +6,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -32,8 +36,21 @@ internal data class MarkedSelectionPaint(
     val rim: Color,
     val halo: Color,
     /** Label / icon colour on the fill. */
-    val onFill: Color
+    val onFill: Color,
+    val style: MarkedSelectionStyle = MarkedSelectionStyle.Deep,
+    val glassTop: Color = top,
+    val glassBottom: Color = bottom,
+    val glow: Color = halo,
+    val glossRim: Color = rim,
+    val badgeDisc: Color = onFill,
+    val badgeCheck: Color = bottom
 )
+
+/** PREVIEW ONLY (FIXES 191 comparison): the look of a selected Liquid control. */
+internal enum class MarkedSelectionStyle { Deep, Glass, Glossy }
+
+/** PREVIEW ONLY hook; production code never writes it. */
+@Volatile internal var markedSelectionStyle: MarkedSelectionStyle = MarkedSelectionStyle.Deep
 
 private const val MARKED_MIN_CONTRAST = 4.5f
 private const val MARKED_TOP_LIFT = .05f
@@ -120,7 +137,17 @@ internal fun TrainPilotPalette.markedSelectionPaint(): MarkedSelectionPaint {
     val seed = markedSeed()
     val (base, text) = if (isDark) deepenedForWhiteLabel(seed) to Color.White else lightPaletteFill(seed)
     val rim = if (isDark) Color.White.copy(alpha = .92f) else Color.Black.copy(alpha = .72f)
-    return MarkedSelectionPaint(markedTop(base), base, rim, base.copy(alpha = .38f), text)
+    val style = if (isDark) markedSelectionStyle else MarkedSelectionStyle.Deep
+    val lifted = lerp(seed, Color.White, .30f)
+    return MarkedSelectionPaint(
+        top = markedTop(base), bottom = base,
+        rim = if (style == MarkedSelectionStyle.Glass) lifted else rim,
+        halo = base.copy(alpha = .38f), onFill = text, style = style,
+        glassTop = base.copy(alpha = .62f), glassBottom = base.copy(alpha = .46f), glow = seed.copy(alpha = .50f),
+        glossRim = lerp(seed, Color.White, .55f),
+        badgeDisc = if (style == MarkedSelectionStyle.Glass) lifted else text,
+        badgeCheck = if (style == MarkedSelectionStyle.Glass) Color(0xFF0B1020) else base
+    )
 }
 
 /** A soft ring outside the control; drawn behind, so the control's own fill stays crisp. */
@@ -131,9 +158,41 @@ internal fun Modifier.markedSelectionHalo(color: Color, shape: Shape, width: Dp 
         onDrawBehind { drawOutline(outline, color, style = stroke) }
     }
 
+private fun Outline.toPath(): Path = when (this) {
+    is Outline.Rectangle -> Path().apply { addRect(rect) }
+    is Outline.Rounded -> Path().apply { addRoundRect(roundRect) }
+    is Outline.Generic -> path
+}
+
+/** A glow that is drawn only outside the control, so a translucent fill is not tinted by it. */
+internal fun Modifier.markedSelectionGlow(color: Color, shape: Shape, width: Dp = 3.dp): Modifier =
+    drawWithCache {
+        val outline = shape.createOutline(size, layoutDirection, this)
+        val path = outline.toPath()
+        val outer = Stroke(width.toPx() * 4f)
+        val inner = Stroke(width.toPx() * 2f)
+        onDrawBehind {
+            clipPath(path, ClipOp.Difference) {
+                drawOutline(outline, color.copy(alpha = color.alpha * .35f), style = outer)
+                drawOutline(outline, color, style = inner)
+            }
+        }
+    }
+
 /** Fill, bright rim and halo of a selected Liquid tile/tab/chip. The caller sets the label colour from the paint. */
 internal fun Modifier.markedSelectionSurface(paint: MarkedSelectionPaint, shape: Shape, rimWidth: Dp = 2.dp): Modifier =
-    markedSelectionHalo(paint.halo, shape)
-        .clip(shape)
-        .background(Brush.verticalGradient(listOf(paint.top, paint.bottom)), shape)
-        .border(rimWidth, paint.rim, shape)
+    when (paint.style) {
+        MarkedSelectionStyle.Glass -> markedSelectionGlow(paint.glow, shape)
+            .clip(shape)
+            .background(Color.White.copy(alpha = .06f), shape)
+            .background(Brush.verticalGradient(listOf(paint.glassTop, paint.glassBottom)), shape)
+            .border((rimWidth.value * .9f).dp, paint.rim, shape)
+        MarkedSelectionStyle.Glossy -> markedSelectionHalo(paint.halo, shape)
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(paint.top, paint.bottom)), shape)
+            .border(rimWidth, Brush.linearGradient(listOf(Color.White, paint.glossRim, Color.White)), shape)
+        MarkedSelectionStyle.Deep -> markedSelectionHalo(paint.halo, shape)
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(paint.top, paint.bottom)), shape)
+            .border(rimWidth, paint.rim, shape)
+    }

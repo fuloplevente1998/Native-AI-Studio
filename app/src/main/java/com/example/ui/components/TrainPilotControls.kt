@@ -138,8 +138,8 @@ internal const val CHIP_SELECTION_CHECK_TAG = "chip_selection_check"
 /** The non-colour cue of a selected text chip: a filled disc with a check, in the label colours. */
 @Composable
 private fun SelectionCheckBadge(paint: MarkedSelectionPaint) {
-    Box(Modifier.size(18.dp).background(paint.onFill, CircleShape).testTag(CHIP_SELECTION_CHECK_TAG), contentAlignment = Alignment.Center) {
-        Icon(Icons.Default.Check, contentDescription = null, tint = paint.bottom, modifier = Modifier.size(13.dp))
+    Box(Modifier.size(18.dp).background(paint.badgeDisc, CircleShape).testTag(CHIP_SELECTION_CHECK_TAG), contentAlignment = Alignment.Center) {
+        Icon(Icons.Default.Check, contentDescription = null, tint = paint.badgeCheck, modifier = Modifier.size(13.dp))
     }
 }
 

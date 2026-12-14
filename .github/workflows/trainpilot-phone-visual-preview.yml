@@ -53,7 +53,7 @@ jobs:
           fi
 
       - name: Render phone screens (Robolectric)
-        run: gradle :app:testDebugUnitTest --tests com.example.Fixes190VisualPreviewJvmTest --tests com.example.Fixes190VisualPreview2JvmTest --stacktrace
+        run: gradle :app:testDebugUnitTest --tests com.example.Fixes191VisualPreviewJvmTest --stacktrace
 
       - name: Collect PNGs and manifest
         if: always()
@@ -64,6 +64,7 @@ jobs:
           mkdir -p phone-visual-preview/jvm
           if [[ -d app/build/phone-visual-preview-jvm ]]; then cp -R app/build/phone-visual-preview-jvm/. phone-visual-preview/jvm/; fi
           cp app/build/test-results/testDebugUnitTest/TEST-com.example.PhoneVisualPreviewJvmTest.xml phone-visual-preview/ 2>/dev/null || true
+          cp app/build/test-results/testDebugUnitTest/TEST-com.example.Fixes191VisualPreviewJvmTest.xml phone-visual-preview/ 2>/dev/null || true
           cp app/build/test-results/testDebugUnitTest/TEST-com.example.Fixes190VisualPreview2JvmTest.xml phone-visual-preview/ 2>/dev/null || true
           cp app/build/test-results/testDebugUnitTest/TEST-com.example.Fixes190VisualPreviewJvmTest.xml phone-visual-preview/ 2>/dev/null || true
           cp app/build/test-results/testDebugUnitTest/TEST-com.example.PhoneScreenCatalogJvmTest.xml phone-visual-preview/ 2>/dev/null || true
