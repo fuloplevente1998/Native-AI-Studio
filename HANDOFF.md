@@ -3,7 +3,9 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
-## FIXES 190 · fixes-1-7-23 (2026-12-14, draft PR, verzióemelés nélkül)
+## 1.7.10 · 287500 Play-jelölt (2026-12-14; #570, FIXES 190)
+- Verzió (1.7.10, felhasználói döntés): `versionName` 1.7.10, belső kód: telefon 287500, Wear OS 287502; kiadás-tag `v1.7.10-2875-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.10.md). A feltöltést a felhasználó végzi. Az 1.7.9 / 287400 a kiadásban van (`v1.7.9-2874-7fb169625156`).
+## FIXES 190 · fixes-1-7-23 (2026-12-14, #570 → 1.7.10)
 - Felhasználói jelzés: a Felszerelésem lapon Liquid témán alig látszik a kijelölés, a lap monoton (cím és szekciók keret nélkül); „Teljes appra mehet”. Új közös jelölt festék (`MarkedSelection.kt`: a téma élénk akcentje – `LiquidGlassPalettes.swatchColor`, nem a fehér felé tolt `primary` –, fényes perem, halo, ≥ 4,5:1 címke) a `TrainPilotFilterChip`-en (~40 hely), a programlista fülpáron, a könyvtár nézet-váltón és az edzésmód-választón; ✓ jel a Felszerelésem chipjein; keretes fejléc + szekció-kártyák (`TrainPilotSheetSections.kt`), `TrainPilotFormSheet` címe Liquidben keretes. [FIXES 190](docs/FIXES_190_gyujto.md). Jóváhagyott mockup (A/B kép). CI zöld (`15aa1a36`, nyers XML: phone-a 792, phone-b 557, wear-shared 360, 0 hiba; `Fixes190RegressionTest` 6/6). Készüléken NEM ellenőrzött; JVM-előnézet (Robolectric, nem készülék) a `trainpilot-phone-visual-preview` workflow-val, eldobható `claude/fixes-190-preview*` ágakon (a Programok fülpár és a Témák-választó élő lencséje JVM-en nem rajzolható).
 - A saját címsorú lapok (Egészség, Statisztika, Naptár, Programok, Haladás tanács, Edzés befejezése, Témák stb.) címe Liquidben ugyanazt a keretet kapja (`TrainPilotSheetTitleFrame`, más témán változatlan).
 - Hátra: ✓ további chip-soroknál (készülék-teszt után); kiadás/verzió a felhasználó döntése.
