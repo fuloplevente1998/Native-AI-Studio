@@ -33,9 +33,19 @@ internal data class MarkedSelectionPaint(
 )
 
 private const val MARKED_MIN_CONTRAST = 4.5f
-private const val MARKED_TOP_LIFT = .22f
-/** Dark palettes may deepen the accent by at most this fraction to keep light text; beyond it dark text is used. */
-private const val MARKED_MAX_DEEPENING_STEPS = 45
+private const val MARKED_TOP_LIFT = .08f
+/**
+ * A dark palette may deepen its accent by at most this share to keep light text; beyond it the accent stays vivid and the
+ * label turns dark (a mid accent turned into a dull dark fill read worse than a bright one with dark text).
+ */
+private const val MARKED_MAX_DEEPENING_STEPS = 18
+
+/**
+ * The seed is the theme's vivid accent. A Liquid palette's [TrainPilotPalette.primary] is lifted towards white for small
+ * text, so using it made every selected chip an almost white pill (device-independent preview, FIXES 190).
+ */
+private fun TrainPilotPalette.markedSeed(): Color =
+    (if (isLiquidGlass) LiquidGlassPalettes.swatchColor(id) else null) ?: primary.copy(alpha = 1f)
 
 private fun markedTop(base: Color): Color = lerp(base, Color.White, MARKED_TOP_LIFT)
 
@@ -43,7 +53,7 @@ private fun markedWorstContrast(text: Color, base: Color): Float =
     minOf(NativeThemeTokens.contrast(text, base), NativeThemeTokens.contrast(text, markedTop(base)))
 
 internal fun TrainPilotPalette.markedSelectionPaint(): MarkedSelectionPaint {
-    val seed = primary.copy(alpha = 1f)
+    val seed = markedSeed()
     val preferred = if (isDark) Color.White else Color.Black
     val other = if (isDark) Color.Black else Color.White
     var base = seed
@@ -55,7 +65,7 @@ internal fun TrainPilotPalette.markedSelectionPaint(): MarkedSelectionPaint {
         if (markedWorstContrast(preferred, candidate) >= MARKED_MIN_CONTRAST) { base = candidate; found = true; break }
     }
     if (!found) {
-        // A light accent (Gold, Graphite, Aurora): keep it light and switch the label to the opposite side.
+        // A bright accent (Gold, Turquoise, Emerald…): keep it vivid and switch the label to the opposite side.
         text = other
         base = seed
         for (step in 0..100) {

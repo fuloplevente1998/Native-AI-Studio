@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,10 +56,11 @@ internal fun TrainPilotSheetPill(text: String, modifier: Modifier = Modifier) {
     val p = LocalTrainPilotPalette.current
     val paint = remember(p) { p.markedSelectionPaint() }
     val selection = remember(p) { p.selectionColors() }
-    val fill = if (p.isLiquidGlass) paint.bottom.copy(alpha = .45f) else selection.surface
+    // Liquid: the same accent fill and label colour as a selected chip, so the pill is readable over any scene.
+    val fill = if (p.isLiquidGlass) Brush.verticalGradient(listOf(paint.top, paint.bottom)) else SolidColor(selection.surface)
     Box(modifier.background(fill, CircleShape).padding(horizontal = 10.dp, vertical = 4.dp)) {
         Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
-            color = if (p.isLiquidGlass) p.textPrimary else selection.foreground, maxLines = 1)
+            color = if (p.isLiquidGlass) paint.onFill else selection.foreground, maxLines = 1)
     }
 }
 
