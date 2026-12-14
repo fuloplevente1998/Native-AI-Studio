@@ -492,6 +492,8 @@ data class TrainPilotUiState(
     val trainPilotWearEnabled: Boolean get() = permissionAccess.trainPilotWearEnabled
     val showConnectedWatch: Boolean get() = trainPilotWearEnabled && watchAppAvailable && watchConnected
     val showWatchWorkoutControls: Boolean get() = showConnectedWatch || watchControlPending || !phoneControlsWorkout
+    /** 1.7.8: with the watch feature on, the [phone | watch] tile stays visible; an unreachable watch half is greyed out. */
+    val showWatchHandoverTile: Boolean get() = showWatchWorkoutControls || trainPilotWearEnabled
     val permissionSamsungHealthEnabled: Boolean get() = permissionAccess.samsungHealthEnabled
     val permissionSamsungHealthGranted: Boolean get() = permissionAccess.samsungHealthGranted
 }
