@@ -59,10 +59,14 @@ class Fixes190RegressionTest {
             assertTrue("$name label on bottom $onBottom", onBottom >= 4.5f)
             // What an unselected chip looks like: the tile paint over the page.
             val unselected = p.glassTile(p.surfaceElevated, elevated = true).compositeOver(p.background)
-            val fill = NativeThemeTokens.contrast(paint.bottom, unselected)
-            assertTrue("$name selected fill vs unselected chip $fill", fill >= 2f)
+            // FIXES 191: the selected fill is glass (translucent) over the page, so its distance to the unselected chip is
+            // lower than the opaque fill's was (was >= 2:1); the glossy accent rim carries the rest (>= 3:1 to the chip).
+            val fill = NativeThemeTokens.contrast(paint.glassBottom.compositeOver(p.background), unselected)
+            assertTrue("$name selected glass fill vs unselected chip $fill", fill >= 1.5f)
             val rim = NativeThemeTokens.contrast(paint.rim, p.background)
             assertTrue("$name rim vs page $rim", rim >= 3f)
+            val rimOnChip = NativeThemeTokens.contrast(paint.rim, unselected)
+            assertTrue("$name rim vs unselected chip $rimOnChip", rimOnChip >= 3f)
         }
     }
 

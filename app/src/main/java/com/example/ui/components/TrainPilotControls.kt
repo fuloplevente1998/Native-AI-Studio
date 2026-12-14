@@ -138,8 +138,8 @@ internal const val CHIP_SELECTION_CHECK_TAG = "chip_selection_check"
 /** The non-colour cue of a selected text chip: a filled disc with a check, in the label colours. */
 @Composable
 private fun SelectionCheckBadge(paint: MarkedSelectionPaint) {
-    Box(Modifier.size(18.dp).background(paint.onFill, CircleShape).testTag(CHIP_SELECTION_CHECK_TAG), contentAlignment = Alignment.Center) {
-        Icon(Icons.Default.Check, contentDescription = null, tint = paint.bottom, modifier = Modifier.size(13.dp))
+    Box(Modifier.size(18.dp).background(paint.badgeDisc, CircleShape).testTag(CHIP_SELECTION_CHECK_TAG), contentAlignment = Alignment.Center) {
+        Icon(Icons.Default.Check, contentDescription = null, tint = paint.badgeCheck, modifier = Modifier.size(13.dp))
     }
 }
 
@@ -297,10 +297,13 @@ internal fun TrainPilotSwitch(
     colors: androidx.compose.material3.SwitchColors = androidx.compose.material3.SwitchDefaults.colors()
 ) {
     val p = LocalTrainPilotPalette.current
+    val marked = remember(p) { p.markedSelectionPaint() }
+    // FIXES 191: a switched-on Liquid switch is the same marked paint as a selected chip: deep glass track in the theme's
+    // colour, glossy accent rim, white thumb.
     val glassColors = if (p.isLiquidGlass) androidx.compose.material3.SwitchDefaults.colors(
-        checkedThumbColor = p.primary,
-        checkedTrackColor = p.glassControlFill(p.surfaceElevated, GlassMaterialRole.Selection),
-        checkedBorderColor = p.primary,
+        checkedThumbColor = marked.onFill,
+        checkedTrackColor = marked.glassTop,
+        checkedBorderColor = marked.rim,
         uncheckedThumbColor = p.textSecondary,
         uncheckedTrackColor = p.glassTile(p.surfaceElevated),
         uncheckedBorderColor = p.cardBorder

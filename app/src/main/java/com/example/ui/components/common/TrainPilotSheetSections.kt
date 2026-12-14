@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +29,7 @@ import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.LocalGlassOverlay
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.TrainPilotPalette
-import com.example.ui.theme.markedSelectionHalo
+import com.example.ui.theme.markedSelectionSurface
 import com.example.ui.theme.markedSelectionPaint
 import com.example.ui.theme.overlayRoleRim
 import com.example.ui.theme.selectionColors
@@ -57,8 +58,9 @@ internal fun TrainPilotSheetPill(text: String, modifier: Modifier = Modifier) {
     val paint = remember(p) { p.markedSelectionPaint() }
     val selection = remember(p) { p.selectionColors() }
     // Liquid: the same accent fill and label colour as a selected chip, so the pill is readable over any scene.
-    val fill = if (p.isLiquidGlass) Brush.verticalGradient(listOf(paint.top, paint.bottom)) else SolidColor(selection.surface)
-    Box(modifier.background(fill, CircleShape).padding(horizontal = 10.dp, vertical = 4.dp)) {
+    val fill = if (p.isLiquidGlass) Brush.verticalGradient(listOf(paint.glassTop, paint.glassBottom)) else SolidColor(selection.surface)
+    Box(modifier.background(fill, CircleShape).then(if (p.isLiquidGlass) Modifier.border(1.dp, paint.rim, CircleShape) else Modifier)
+        .padding(horizontal = 10.dp, vertical = 4.dp)) {
         Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold,
             color = if (p.isLiquidGlass) paint.onFill else selection.foreground, maxLines = 1)
     }
@@ -73,9 +75,8 @@ internal fun TrainPilotSheetHeader(title: String, modifier: Modifier = Modifier,
     Row(modifier.fillMaxWidth().sheetPanel(p, shape, GlassMaterialRole.Button, strong = true).padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         if (icon != null) {
-            val badgeFill = if (p.isLiquidGlass) paint.bottom else p.primary
-            Box(Modifier.size(42.dp).then(if (p.isLiquidGlass) Modifier.markedSelectionHalo(paint.halo, CircleShape) else Modifier)
-                .background(badgeFill, CircleShape), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(42.dp).then(if (p.isLiquidGlass) Modifier.markedSelectionSurface(paint, CircleShape)
+                else Modifier.background(p.primary, CircleShape)), contentAlignment = Alignment.Center) {
                 Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp),
                     tint = if (p.isLiquidGlass) paint.onFill else p.onPrimary)
             }

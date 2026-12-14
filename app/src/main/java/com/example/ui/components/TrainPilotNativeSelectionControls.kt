@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.markedSelectionPaint
 import com.repforge.app.ui.theme.trainPilotPressIndication
 
 /** Native selectable semantics, including radio buttons and disabled state. */
@@ -60,21 +61,26 @@ internal fun TrainPilotSlider(
     }
 }
 
-/** Non-interactive checkbox children of clickable rows must not create another feedback owner. */
+/** Non-interactive checkbox children of clickable rows must not create another feedback owner.
+ * FIXES 191: a checked Liquid checkbox is the deep accent of the marked paint with a white check. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TrainPilotCheckbox(
     checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier: Modifier = Modifier,
     enabled: Boolean = true, colors: CheckboxColors = CheckboxDefaults.colors(),
 ) {
-    if (!LocalTrainPilotPalette.current.isLiquidGlass || onCheckedChange == null) {
-        Checkbox(checked, onCheckedChange, modifier, enabled, colors)
+    val p = LocalTrainPilotPalette.current
+    val marked = remember(p) { p.markedSelectionPaint() }
+    val boxColors = if (p.isLiquidGlass) CheckboxDefaults.colors(
+        checkedColor = marked.bottom, uncheckedColor = p.textSecondary, checkmarkColor = marked.onFill) else colors
+    if (!p.isLiquidGlass || onCheckedChange == null) {
+        Checkbox(checked, onCheckedChange, modifier, enabled, boxColors)
         return
     }
     val source = remember { MutableInteractionSource() }
     CompositionLocalProvider(LocalRippleConfiguration provides null) {
         Checkbox(checked, onCheckedChange,
             modifier.trainPilotPressIndication(SoftShape(12.dp), source, enabled),
-            enabled, colors, interactionSource = source)
+            enabled, boxColors, interactionSource = source)
     }
 }

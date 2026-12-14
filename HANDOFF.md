@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
+## 1.7.11 · 287600 Play-jelölt (2026-12-14; #571, FIXES 191)
+- Verzió (1.7.11, felhasználói döntés): `versionName` 1.7.11, belső kód: telefon 287600, Wear OS 287602; kiadás-tag `v1.7.11-2876-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.11.md). A feltöltést a felhasználó végzi. Az 1.7.10 / 287500 a kiadásban van (`v1.7.10-2875-b329163d7c2a`).
+- FIXES 191 (fixes-1-7-24): a kijelölés minden Liquid témán a saját színében (mély üveg, fehér címke ≥ 4,5:1, fényes akcentus-perem, kívüli izzás; felhasználói választás „B+”) az app egészén: chip, fülpár, nézet-váltó, edzésmód, pirula, fejléc-jelvény, kapcsoló (`TrainPilotSwitch`), jelölőnégyzet (`TrainPilotCheckbox`). A `Fixes190RegressionTest` kitöltés-küszöbe szándékosan 2 → 1,5:1 (üveg), új perem-sor. [FIXES 191](docs/FIXES_191_gyujto.md). Készüléken NEM ellenőrzött (a felhasználó az APK-ból nézi); JVM-előnézet (nem készülék) eldobható `claude/fixes-191-preview*` ágakon. Nyers `Checkbox` hívások (Beállítások, Google, edzés-sorok) és a Coach-csempék változatlanok.
+
 ## 1.7.10 · 287500 Play-jelölt (2026-12-14; #570, FIXES 190)
 - Verzió (1.7.10, felhasználói döntés): `versionName` 1.7.10, belső kód: telefon 287500, Wear OS 287502; kiadás-tag `v1.7.10-2875-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.10.md). A feltöltést a felhasználó végzi. Az 1.7.9 / 287400 a kiadásban van (`v1.7.9-2874-7fb169625156`).
 ## FIXES 190 · fixes-1-7-23 (2026-12-14, #570 → 1.7.10)
