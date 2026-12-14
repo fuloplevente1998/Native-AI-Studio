@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.graphics.Color
 
 import com.example.ui.theme.trainPilotGlassRim
 
@@ -16,6 +17,8 @@ import com.example.ui.theme.glassControlFill
 import com.example.ui.theme.LocalGlassOverlay
 import com.example.ui.theme.overlayRoleFill
 import com.example.ui.theme.overlayRoleRim
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 
 import com.repforge.app.ui.theme.trainPilotClickable
 import androidx.compose.foundation.clickable
@@ -99,18 +102,21 @@ private fun ModeOption(label: String, selected: Boolean, tag: String, onClick: (
     val role = if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Tile
     val overlay = p.isLiquidGlass && LocalGlassOverlay.current
     val shape = SoftShape(12.dp)
+    val marked = selected && p.isLiquidGlass
+    val markedPaint = androidx.compose.runtime.remember(p) { p.markedSelectionPaint() }
     Surface(
         shape = shape,
-        color = p.overlayRoleFill(
+        color = if (marked) Color.Transparent else p.overlayRoleFill(
             if (selected) p.glassControlFill(p.primary, GlassMaterialRole.Selection) else p.glassTile(p.surfaceElevated), role),
-        border = if (p.isLiquidGlass && selected && !overlay) BorderStroke(1.dp, p.primary) else null,
+        border = null,
         modifier = Modifier.fillMaxWidth().then(
-            if (overlay) Modifier.overlayRoleRim(p, shape, role) else Modifier.trainPilotGlassRim(p, shape))
+            if (marked) Modifier.markedSelectionSurface(markedPaint, shape)
+            else if (overlay) Modifier.overlayRoleRim(p, shape, role) else Modifier.trainPilotGlassRim(p, shape))
             .semantics { this.selected = selected }
             .trainPilotClickable(SoftShape(12.dp), onClick = onClick).testTag(tag)
     ) {
         Text(label, fontWeight = FontWeight.SemiBold,
-            color = if (selected && !p.isLiquidGlass) p.onPrimary else p.textPrimary,
+            color = if (marked) markedPaint.onFill else if (selected && !p.isLiquidGlass) p.onPrimary else p.textPrimary,
             modifier = Modifier.padding(horizontal = 13.dp, vertical = 12.dp))
     }
 }

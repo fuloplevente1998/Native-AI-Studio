@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,6 +26,8 @@ import com.example.model.AppLanguage
 import com.example.model.MyEquipment
 import com.example.ui.components.TrainPilotFilterChip
 import com.example.ui.components.TrainPilotRouteSheet
+import com.example.ui.components.TrainPilotSheetHeader
+import com.example.ui.components.TrainPilotSheetSection
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 
@@ -45,39 +49,45 @@ internal fun MyEquipmentSheet(
         Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState())
             .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(trW(language, "Felszerelésem", "My equipment", "Meine Ausrüstung", "Echipamentul meu"),
-                style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
-            Text(trW(language, "Hol edzel?", "Where do you train?", "Wo trainierst du?", "Unde te antrenezi?"),
-                style = MaterialTheme.typography.labelLarge, color = palette.textSecondary)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                MyEquipment.locations.forEach { option ->
-                    TrainPilotFilterChip(selected = location == option, onClick = { location = option },
-                        label = { Text(StudioProfileOptionLabels.label(option, language)) },
-                        modifier = Modifier.testTag("my_equipment_location_$option"))
+            TrainPilotSheetHeader(trW(language, "Felszerelésem", "My equipment", "Meine Ausrüstung", "Echipamentul meu"),
+                modifier = Modifier.testTag("my_equipment_header"),
+                subtitle = equipmentSubtitle(language, location, gear.size), icon = Icons.Default.FitnessCenter)
+            TrainPilotSheetSection(trW(language, "Hol edzel?", "Where do you train?", "Wo trainierst du?", "Unde te antrenezi?"),
+                modifier = Modifier.testTag("my_equipment_section_location"),
+                pill = location.takeIf { it.isNotEmpty() }?.let { StudioProfileOptionLabels.label(it, language) }) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    MyEquipment.locations.forEach { option ->
+                        TrainPilotFilterChip(selected = location == option, onClick = { location = option },
+                            label = { Text(StudioProfileOptionLabels.label(option, language)) }, selectionCheck = true,
+                            modifier = Modifier.testTag("my_equipment_location_$option"))
+                    }
                 }
             }
-            Text(trW(language, "Gyors választás", "Quick presets", "Schnellauswahl", "Presetări rapide"),
-                style = MaterialTheme.typography.labelLarge, color = palette.textSecondary)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(
-                    Triple("bodyweight", MyEquipment.presetBodyweight,
-                        trW(language, "Csak testsúly", "Bodyweight only", "Nur Körpergewicht", "Doar greutate corporală")),
-                    Triple("home", MyEquipment.presetHome,
-                        trW(language, "Otthoni alap", "Home basics", "Heim-Basis", "Bază acasă")),
-                    Triple("gym", MyEquipment.presetGym,
-                        trW(language, "Teljes edzőterem", "Full gym", "Komplettes Studio", "Sală completă"))
-                ).forEach { (key, items, text) ->
-                    TrainPilotFilterChip(selected = gear.toSet() == items.toSet(), onClick = { gear = items },
-                        label = { Text(text) }, modifier = Modifier.testTag("my_equipment_preset_$key"))
+            TrainPilotSheetSection(trW(language, "Gyors választás", "Quick presets", "Schnellauswahl", "Presetări rapide"),
+                modifier = Modifier.testTag("my_equipment_section_presets")) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(
+                        Triple("bodyweight", MyEquipment.presetBodyweight,
+                            trW(language, "Csak testsúly", "Bodyweight only", "Nur Körpergewicht", "Doar greutate corporală")),
+                        Triple("home", MyEquipment.presetHome,
+                            trW(language, "Otthoni alap", "Home basics", "Heim-Basis", "Bază acasă")),
+                        Triple("gym", MyEquipment.presetGym,
+                            trW(language, "Teljes edzőterem", "Full gym", "Komplettes Studio", "Sală completă"))
+                    ).forEach { (key, items, text) ->
+                        TrainPilotFilterChip(selected = gear.toSet() == items.toSet(), onClick = { gear = items },
+                            label = { Text(text) }, selectionCheck = true, modifier = Modifier.testTag("my_equipment_preset_$key"))
+                    }
                 }
             }
-            Text(trW(language, "Eszközök (koppintással)", "Equipment (tap to toggle)", "Geräte (antippen)", "Echipament (atinge)"),
-                style = MaterialTheme.typography.labelLarge, color = palette.textSecondary)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                MyEquipment.labels.forEach { label ->
-                    TrainPilotFilterChip(selected = label in gear, onClick = { gear = MyEquipment.toggled(gear, label) },
-                        label = { Text(StudioProfileOptionLabels.label(label, language)) },
-                        modifier = Modifier.testTag("my_equipment_item_$label"))
+            TrainPilotSheetSection(trW(language, "Eszközök (koppintással)", "Equipment (tap to toggle)", "Geräte (antippen)", "Echipament (atinge)"),
+                modifier = Modifier.testTag("my_equipment_section_items"),
+                pill = "${gear.size} / ${MyEquipment.labels.size}") {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    MyEquipment.labels.forEach { label ->
+                        TrainPilotFilterChip(selected = label in gear, onClick = { gear = MyEquipment.toggled(gear, label) },
+                            label = { Text(StudioProfileOptionLabels.label(label, language)) }, selectionCheck = true,
+                            modifier = Modifier.testTag("my_equipment_item_$label"))
+                    }
                 }
             }
             Text(trW(language,
@@ -89,16 +99,24 @@ internal fun MyEquipmentSheet(
             TrainPilotOutlinedButton(onClick = { onSave(location, gear) },
                 enabled = gear.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("my_equipment_save")) {
-                Text(trW(language, "Mentés", "Save", "Speichern", "Salvează"))
+                Text(trW(language, "Mentés", "Save", "Speichern", "Salvează") + " · " + itemsText(language, gear.size))
             }
         }
     }
 }
+
+private fun itemsText(language: AppLanguage, count: Int): String =
+    trW(language, "$count eszköz", "$count items", "$count Geräte", "$count articole")
+
+/** Live subtitle of the header: place and item count, or the not-set text before a place is chosen. */
+private fun equipmentSubtitle(language: AppLanguage, location: String, count: Int): String =
+    if (location.isEmpty()) trW(language, "Még nincs beállítva", "Not set yet", "Noch nicht eingerichtet", "Încă nesetat")
+    else StudioProfileOptionLabels.label(location, language) + " • " + itemsText(language, count)
 
 /** One-line summary used by the Settings row and the library picker, e.g. "Otthon • 6 eszköz". */
 internal fun myEquipmentSummary(language: AppLanguage, location: String, gearText: String, configured: Boolean): String {
     if (!configured) return trW(language, "Még nincs beállítva", "Not set yet", "Noch nicht eingerichtet", "Încă nesetat")
     val count = MyEquipment.selectedLabels(gearText).size
     val place = StudioProfileOptionLabels.label(location, language)
-    return place + " • " + trW(language, "$count eszköz", "$count items", "$count Geräte", "$count articole")
+    return place + " • " + itemsText(language, count)
 }

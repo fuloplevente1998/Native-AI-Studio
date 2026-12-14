@@ -13,6 +13,8 @@ import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.glassTile
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 
@@ -249,36 +251,38 @@ fun ProgramsListScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = targetName,
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            modifier = Modifier.testTag("program_action_sheet_title")
-                        )
-                        val typeLabel = when {
-                            targetProgram == null -> trW(state.language, "A kiválasztott program már nem található", "Selected program was not found", "Ausgewähltes Programm nicht gefunden", "Programul selectat nu a mai fost găsit")
-                            targetProgram.isActive && targetProgram.isCustom -> trW(state.language, "Jelenleg aktív • Saját program", "Currently active • Custom program", "Aktuell aktiv • Eigenes Programm", "Activ acum • Program propriu")
-                            targetProgram.isActive -> trW(state.language, "Jelenleg aktív • Alap program", "Currently active • Built-in program", "Aktuell aktiv • Standardprogramm", "Activ acum • Program de bază")
-                            targetProgram.isCustom -> trW(state.language, "Saját program", "Custom program", "Eigenes Programm", "Program propriu")
-                            else -> trW(state.language, "Alap program", "Built-in program", "Standardprogramm", "Program de bază")
+                com.example.ui.components.TrainPilotSheetTitleFrame {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = targetName,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary,
+                                modifier = Modifier.testTag("program_action_sheet_title")
+                            )
+                            val typeLabel = when {
+                                targetProgram == null -> trW(state.language, "A kiválasztott program már nem található", "Selected program was not found", "Ausgewähltes Programm nicht gefunden", "Programul selectat nu a mai fost găsit")
+                                targetProgram.isActive && targetProgram.isCustom -> trW(state.language, "Jelenleg aktív • Saját program", "Currently active • Custom program", "Aktuell aktiv • Eigenes Programm", "Activ acum • Program propriu")
+                                targetProgram.isActive -> trW(state.language, "Jelenleg aktív • Alap program", "Currently active • Built-in program", "Aktuell aktiv • Standardprogramm", "Activ acum • Program de bază")
+                                targetProgram.isCustom -> trW(state.language, "Saját program", "Custom program", "Eigenes Programm", "Program propriu")
+                                else -> trW(state.language, "Alap program", "Built-in program", "Standardprogramm", "Program de bază")
+                            }
+                            Text(
+                                text = typeLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
                         }
-                        Text(
-                            text = typeLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary
+                        TrainPilotRedCloseButton(
+                            onClick = { if (!state.libraryMutationBusy) actionSheetProgramId = null },
+                            testTag = "program_action_sheet_close",
+                            enabled = !state.libraryMutationBusy
                         )
                     }
-                    TrainPilotRedCloseButton(
-                        onClick = { if (!state.libraryMutationBusy) actionSheetProgramId = null },
-                        testTag = "program_action_sheet_close",
-                        enabled = !state.libraryMutationBusy
-                    )
                 }
 
                 HorizontalDivider(color = palette.cardBorder)
@@ -529,15 +533,18 @@ fun ProgramsListScreen(
                         false to trW(state.language, "Alap programok ($builtinCount)", "Built-in programs ($builtinCount)", "Standardprogramme ($builtinCount)", "Programe de bază ($builtinCount)"),
                         true to trW(state.language, "Saját programok ($customCount)", "Custom programs ($customCount)", "Eigene Programme ($customCount)", "Programe proprii ($customCount)")
                     ) }
+                    val markedPaint = remember(palette) { palette.markedSelectionPaint() }
                     tabs.forEach { (isCustom, label) ->
                         val selected = state.programsTabCustomOnly == isCustom
+                        val marked = selected && palette.isLiquidGlass
                         Surface(
                             shape = SoftShape(20.dp),
-                            color = if (selected) palette.glassControlFill(palette.primary, GlassMaterialRole.Selection) else Color.Transparent,
+                            color = if (selected && !marked) palette.glassControlFill(palette.primary, GlassMaterialRole.Selection) else Color.Transparent,
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 48.dp)
-                                .then(if (selected) Modifier.trainPilotGlassRim(palette, SoftShape(20.dp), GlassMaterialRole.Selection) else Modifier)
+                                .then(if (marked) Modifier.markedSelectionSurface(markedPaint, SoftShape(20.dp))
+                                    else if (selected) Modifier.trainPilotGlassRim(palette, SoftShape(20.dp), GlassMaterialRole.Selection) else Modifier)
                                 .trainPilotClickable(SoftShape(20.dp)) { onToggleCustomTab(isCustom) }
                                 .testTag(if (isCustom) "programs_tab_custom" else "programs_tab_builtin")
                         ) {
@@ -548,7 +555,7 @@ fun ProgramsListScreen(
                                 Text(
                                     text = label,
                                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = if (selected) (if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary) else palette.textSecondary,
+                                    color = if (marked) markedPaint.onFill else if (selected) palette.onPrimary else palette.textSecondary,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
                             }

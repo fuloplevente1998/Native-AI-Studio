@@ -239,14 +239,16 @@ internal fun HealthWeeklyGoalsPanel(uiState: TrainPilotUiState) {
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (historySheet == "workouts") tr(lang, "Edzéselőzmények", "Workout history", "Trainingsverlauf", "Istoric antrenamente")
-                    else tr(lang, "Napi lépések", "Daily steps", "Tagesschritte", "Pași zilnici"),
-                    style = MaterialTheme.typography.titleMedium, color = palette.textPrimary, modifier = Modifier.weight(1f))
-                if (palette.isLiquidGlass) {
-                    com.example.ui.components.TrainPilotRedCloseButton(onClick = { historySheet = null }, testTag = "health_weekly_history_close")
-                } else TrainPilotIconButton(onClick = { historySheet = null }, modifier = Modifier.testTag("health_weekly_history_close")) {
-                    Icon(Icons.Default.Close, contentDescription = tr(lang, "Bezárás", "Close", "Schließen", "Închide"), tint = palette.textPrimary)
+            com.example.ui.components.TrainPilotSheetTitleFrame {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (historySheet == "workouts") tr(lang, "Edzéselőzmények", "Workout history", "Trainingsverlauf", "Istoric antrenamente")
+                        else tr(lang, "Napi lépések", "Daily steps", "Tagesschritte", "Pași zilnici"),
+                        style = MaterialTheme.typography.titleMedium, color = palette.textPrimary, modifier = Modifier.weight(1f))
+                    if (palette.isLiquidGlass) {
+                        com.example.ui.components.TrainPilotRedCloseButton(onClick = { historySheet = null }, testTag = "health_weekly_history_close")
+                    } else TrainPilotIconButton(onClick = { historySheet = null }, modifier = Modifier.testTag("health_weekly_history_close")) {
+                        Icon(Icons.Default.Close, contentDescription = tr(lang, "Bezárás", "Close", "Schließen", "Închide"), tint = palette.textPrimary)
+                    }
                 }
             }
             if (historySheet == "workouts") {

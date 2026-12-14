@@ -694,8 +694,10 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                 .padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, bottom = 16.dp),
                                             verticalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
-                                            Text(strings.progressAdviceTitle, style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.Bold, color = palette.textPrimary)
+                                            com.example.ui.components.TrainPilotSheetTitleFrame {
+                                                Text(strings.progressAdviceTitle, style = MaterialTheme.typography.titleMedium,
+                                                        fontWeight = FontWeight.Bold, color = palette.textPrimary)
+                                            }
                                             val balanceBody = if (lowMuscle != null && periodWorkouts.isNotEmpty()) {
                                                 val lowName = lowMuscle.localizedName(lang)
                                                 val lowSets = lowMuscle.localizedSetsText(lang)

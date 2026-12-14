@@ -443,8 +443,10 @@ internal fun GoogleDisconnectSheet(language: AppLanguage, onDismiss: () -> Unit,
     ) {
         Column(Modifier.padding(horizontal = 18.dp).padding(bottom = 18.dp).testTag("settings_google_disconnect_sheet"),
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(tr(language, "Google-fiók leválasztása", "Disconnect Google account", "Google-Konto trennen", "Deconectează contul Google"),
-                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
+            com.example.ui.components.TrainPilotSheetTitleFrame {
+                Text(tr(language, "Google-fiók leválasztása", "Disconnect Google account", "Google-Konto trennen", "Deconectează contul Google"),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
+            }
             Text(tr(language, "A mentett edzéseid a telefonon megmaradnak.", "Your saved workouts stay on this phone.",
                 "Deine gespeicherten Trainings bleiben auf dem Telefon.", "Antrenamentele salvate rămân pe telefon."),
                 style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)

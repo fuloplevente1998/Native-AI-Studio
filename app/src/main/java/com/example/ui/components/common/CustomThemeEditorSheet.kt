@@ -56,8 +56,10 @@ internal fun CustomThemeEditorSheet(
         Column(Modifier.fillMaxWidth().heightIn(max = maxHeight).navigationBarsPadding().imePadding()
             .padding(horizontal = 16.dp, vertical = 8.dp).testTag("custom_theme_editor"),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(word("Saját téma", "Custom theme", "Eigenes Design", "Temă personalizată"),
-                style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
+            com.example.ui.components.TrainPilotSheetTitleFrame {
+                Text(word("Saját téma", "Custom theme", "Eigenes Design", "Temă personalizată"),
+                    style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
+            }
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(word("Alapstílus (a színek visszaállnak)", "Base style (resets colors)",

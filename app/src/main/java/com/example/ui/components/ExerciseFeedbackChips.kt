@@ -111,14 +111,16 @@ internal fun StudioExerciseFeedbackReview(effort: String?, note: String, languag
         TrainPilotScreenSheet(onDismiss = { editing = false }, testTag = "${tag}_sheet") {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 14.dp, end = 14.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(feedbackText(language, "Gyakorlat visszajelzése", "Exercise feedback", "Übungsfeedback", "Feedback exercițiu"),
-                            color = palette.textPrimary, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text(title, color = palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                com.example.ui.components.TrainPilotSheetTitleFrame {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(feedbackText(language, "Gyakorlat visszajelzése", "Exercise feedback", "Übungsfeedback", "Feedback exercițiu"),
+                                color = palette.textPrimary, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(title, color = palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                        }
+                        TrainPilotRedCloseButton(onClick = { editing = false }, testTag = "${tag}_close",
+                            closeDescription = feedbackText(language, "Bezárás", "Close", "Schließen", "Închide"))
                     }
-                    TrainPilotRedCloseButton(onClick = { editing = false }, testTag = "${tag}_close",
-                        closeDescription = feedbackText(language, "Bezárás", "Close", "Schließen", "Închide"))
                 }
                 WorkoutFeedbackPopup("", draftEffort, draftNote, language, enabled, { draftEffort = it }, { draftNote = it },
                     tag = "${tag}_editor", summaryEditor = true)

@@ -21,6 +21,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.glassControlFill
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 import com.example.ui.theme.trainPilotGlassRim
 import com.repforge.app.ui.theme.trainPilotClickable
 
@@ -55,6 +57,7 @@ internal fun ExerciseViewModeToggle(
 ) {
     val palette = com.example.ui.theme.LocalTrainPilotPalette.current
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(50)
+    val markedPaint = androidx.compose.runtime.remember(palette) { palette.markedSelectionPaint() }
     androidx.compose.foundation.layout.Row(
         androidx.compose.ui.Modifier.height(48.dp).testTag("exercise_library_view_toggle"),
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
@@ -73,15 +76,17 @@ internal fun ExerciseViewModeToggle(
                     .testTag("exercise_library_view_${option.name.lowercase()}"),
                 contentAlignment = androidx.compose.ui.Alignment.Center
             ) {
+                val marked = selected && palette.isLiquidGlass
                 androidx.compose.foundation.layout.Box(
-                    androidx.compose.ui.Modifier.size(40.dp, 32.dp).clip(shape)
-                        .then(if (selected) androidx.compose.ui.Modifier.background(
-                            palette.glassControlFill(palette.primary, GlassMaterialRole.Selection)) else androidx.compose.ui.Modifier)
-                        .then(if (selected && palette.isLiquidGlass) androidx.compose.ui.Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Selection) else androidx.compose.ui.Modifier),
+                    androidx.compose.ui.Modifier.size(40.dp, 32.dp)
+                        .then(if (marked) androidx.compose.ui.Modifier.markedSelectionSurface(markedPaint, shape, rimWidth = 1.5.dp)
+                            else androidx.compose.ui.Modifier.clip(shape))
+                        .then(if (selected && !marked) androidx.compose.ui.Modifier.background(
+                            palette.glassControlFill(palette.primary, GlassMaterialRole.Selection)) else androidx.compose.ui.Modifier),
                     contentAlignment = androidx.compose.ui.Alignment.Center
                 ) {
                     androidx.compose.material3.Icon(icon, contentDescription = null, modifier = androidx.compose.ui.Modifier.size(20.dp),
-                        tint = if (selected) (if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary) else palette.textSecondary)
+                        tint = if (marked) markedPaint.onFill else if (selected) palette.onPrimary else palette.textSecondary)
                 }
             }
         }
