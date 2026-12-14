@@ -3,6 +3,9 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
 
+## FIXES 191 · fixes-1-7-24 (2026-12-14, nincs merge/verzió; a main az 1.7.10: `b329163d`)
+- Felhasználói jelzés az 1.7.10 előnézetére: a kijelölés ne csak a Zafíron legyen mély kék + fehér szöveg, hanem minden Liquid témán a saját színében (mockup-állapot). `MarkedSelection.kt`: az akcentus Oklab-mélyítése (fényesség teljesen, króma 35%), fehér címke ≥ 4,5:1, átmenet-teteje +5%. Jóváhagyott mockup (Most vs. Javaslat). [FIXES 191](docs/FIXES_191_gyujto.md), teszt `Fixes191RegressionTest`.
+- Készüléken NEM ellenőrzött; JVM-előnézet a `trainpilot-phone-visual-preview` workflow-val eldobható ágon. Merge/1.7.11 a felhasználó döntése.
 ## 1.7.10 · 287500 Play-jelölt (2026-12-14; #570, FIXES 190)
 - Verzió (1.7.10, felhasználói döntés): `versionName` 1.7.10, belső kód: telefon 287500, Wear OS 287502; kiadás-tag `v1.7.10-2875-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.10.md). A feltöltést a felhasználó végzi. Az 1.7.9 / 287400 a kiadásban van (`v1.7.9-2874-7fb169625156`).
 ## FIXES 190 · fixes-1-7-23 (2026-12-14, #570 → 1.7.10)
