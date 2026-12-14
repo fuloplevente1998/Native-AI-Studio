@@ -205,7 +205,7 @@ fun SettingsMainScreen(
                 .trainPilotPageBackdrop(palette)
                 .testTag("settings_main_screen"),
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
-                top = 6.dp + LocalGlassTopInset.current, bottom = 6.dp),
+                top = 6.dp + LocalGlassTopInset.current, bottom = 6.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
         item(key = "settings_header", contentType = "section") {

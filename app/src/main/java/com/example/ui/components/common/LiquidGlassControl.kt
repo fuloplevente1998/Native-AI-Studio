@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -27,13 +28,7 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 internal data class GlassThemeAccess(
     val clarity: Int,
     val preview: (Int) -> Unit,
-    val commit: (Int) -> Unit,
-    /** 2809/1 B: relative private path of the background image ("" = living backdrop). */
-    val backdropImage: String = "",
-    val backdropBusy: Boolean = false,
-    val backdropFailed: Boolean = false,
-    val pickBackdrop: (android.net.Uri) -> Unit = {},
-    val clearBackdrop: () -> Unit = {}
+    val commit: (Int) -> Unit
 )
 internal val LocalGlassThemeAccess = staticCompositionLocalOf<GlassThemeAccess?> { null }
 
@@ -70,47 +65,6 @@ internal fun LiquidGlassControl(language: AppLanguage, selectedId: Int) {
             Text("Clear Liquid", color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
         }
         LiquidGlassMaterialPreview(candidate, language)
-        if (access != null && androidx.activity.compose.LocalActivityResultRegistryOwner.current != null)
-            LiquidGlassBackdropPicker(access, language)
-    }
-}
-
-/**
- * 2809/1 B: optional background image for the glass family. The system photo picker (falls back to
- * the document picker on older devices) needs no storage permission; the copy lives in private storage.
- */
-@Composable
-private fun LiquidGlassBackdropPicker(access: GlassThemeAccess, language: AppLanguage) {
-    val palette = LocalTrainPilotPalette.current
-    val picker = androidx.activity.compose.rememberLauncherForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) access.pickBackdrop(uri)
-    }
-    val hasImage = access.backdropImage.isNotEmpty()
-    Column(Modifier.fillMaxWidth().testTag("liquid_glass_backdrop"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(customThemeText(language, "Háttér", "Background", "Hintergrund", "Fundal"),
-            color = palette.textPrimary, style = MaterialTheme.typography.labelLarge)
-        Text(if (hasImage) customThemeText(language, "Saját háttérkép (a szöveg olvashatósága miatt sötétítve)",
-                "Own background image (dimmed to keep text readable)", "Eigenes Hintergrundbild (für Lesbarkeit abgedunkelt)",
-                "Imagine de fundal proprie (întunecată pentru lizibilitate)")
-            else customThemeText(language, "Élő színfoltok a téma színeiből", "Living colour blobs from the theme",
-                "Lebendige Farbflächen aus dem Thema", "Pete de culoare animate din temă"),
-            color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
-        if (access.backdropFailed) Text(customThemeText(language, "A kép nem menthető. Próbáld újra.",
-            "The image could not be saved. Try again.", "Das Bild konnte nicht gespeichert werden.", "Imaginea nu a putut fi salvată."),
-            color = palette.danger, style = MaterialTheme.typography.labelSmall)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            com.repforge.app.ui.theme.TrainPilotOutlinedButton(enabled = !access.backdropBusy, modifier = Modifier.weight(1f)
-                .heightIn(min = 48.dp).testTag("liquid_glass_backdrop_pick"), onClick = {
-                picker.launch(androidx.activity.result.PickVisualMediaRequest(
-                    androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
-            }) { Text(customThemeText(language, "Háttérkép választása", "Choose image", "Bild wählen", "Alege imaginea"), maxLines = 1) }
-            if (hasImage) com.repforge.app.ui.theme.TrainPilotOutlinedButton(enabled = !access.backdropBusy,
-                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("liquid_glass_backdrop_remove"),
-                onClick = access.clearBackdrop) {
-                Text(customThemeText(language, "Eltávolítás", "Remove", "Entfernen", "Elimină"), maxLines = 1)
-            }
-        }
     }
 }
 
@@ -122,7 +76,12 @@ private fun LiquidGlassMaterialPreview(p: TrainPilotPalette, language: AppLangua
     val previewScene = kyantLayer?.let { rememberKyantScene(it, samplesContent = true) }
     val compatibilityLayer = if (kyant) null else rememberGlassBackdrop()
     val scroll = androidx.compose.foundation.rememberScrollState()
-    Box(Modifier.fillMaxWidth().height(164.dp).clip(shape.contentSafeShape()).testTag("liquid_glass_preview")) {
+    // FIXES 189: compact preview (92 dp instead of 164 dp, two text lines); the drag hint is a short arrow with the full
+    // text kept as the accessibility description.
+    val hint = customThemeText(language, "Húzd oldalra a hátteret", "Drag the background sideways",
+        "Hintergrund seitlich ziehen", "Trage fundalul lateral")
+    Box(Modifier.fillMaxWidth().height(92.dp).clip(shape.contentSafeShape()).testTag("liquid_glass_preview")
+        .semantics { contentDescription = hint }) {
         val capture = when {
             kyantLayer != null -> Modifier.layerBackdrop(kyantLayer)
             compatibilityLayer != null -> Modifier.captureGlassBackdrop(compatibilityLayer)
@@ -133,7 +92,7 @@ private fun LiquidGlassMaterialPreview(p: TrainPilotPalette, language: AppLangua
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically) {
             repeat(12) { i ->
-                Box(Modifier.width(34.dp).height((44 + (i * 37 % 104)).dp)
+                Box(Modifier.width(30.dp).height((26 + (i * 37 % 46)).dp)
                     .background(if (i % 2 == 0) p.primary else p.secondary.copy(alpha = .65f), SoftShape(12.dp)))
             }
         }
@@ -142,16 +101,17 @@ private fun LiquidGlassMaterialPreview(p: TrainPilotPalette, language: AppLangua
             compatibilityLayer != null -> Modifier.clip(shape.contentSafeShape()).liveGlassLens(compatibilityLayer, p, shape)
             else -> Modifier
         }
-        Column(Modifier.align(Alignment.Center).fillMaxWidth(.82f).then(glass).padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(customThemeText(language, "Élő üvegelőnézet", "Live glass preview",
-                "Live-Glasvorschau", "Previzualizare sticlă"), color = Color.White,
-                style = MaterialTheme.typography.labelMedium)
+        Column(Modifier.align(Alignment.Center).fillMaxWidth(.82f).then(glass).padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(customThemeText(language, "Élő üvegelőnézet", "Live glass preview",
+                    "Live-Glasvorschau", "Previzualizare sticlă"), color = Color.White,
+                    style = MaterialTheme.typography.labelMedium)
+                Text("↔", color = Color.White, style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.clearAndSetSemantics {})
+            }
             Text(customThemeText(language, "Aktív program", "Active program", "Aktives Programm", "Program activ"),
                 color = Color.White, style = MaterialTheme.typography.titleMedium)
-            Text(customThemeText(language, "Húzd oldalra a hátteret", "Drag the background sideways",
-                "Hintergrund seitlich ziehen", "Trage fundalul lateral"), color = Color.White,
-                style = MaterialTheme.typography.labelSmall)
         }
     }
 }

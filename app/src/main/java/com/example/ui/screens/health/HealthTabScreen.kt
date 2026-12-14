@@ -738,7 +738,7 @@ fun HealthTabScreen(
                 .fillMaxSize()
                 .trainPilotPageBackdrop(palette)
                 .testTag("health_tab_screen"),
-            contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = com.example.ui.theme.MainTabContentGap + LocalGlassTopInset.current, bottom = 28.dp),
+            contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = com.example.ui.theme.MainTabContentGap + LocalGlassTopInset.current, bottom = 28.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
         if (layout.draft == null) {

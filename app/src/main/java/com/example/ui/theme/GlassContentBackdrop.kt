@@ -37,6 +37,8 @@ internal class GlassBackdrop internal constructor(internal val layer: GraphicsLa
 
 internal val LocalGlassHeaderBackdrop = staticCompositionLocalOf<GlassBackdrop?> { null }
 internal val LocalGlassTopInset = compositionLocalOf { 0.dp }
+/** Height of the bottom navigation bar when the route's scrolling content runs under it, else 0 (FIXES 189). */
+internal val LocalGlassBottomInset = compositionLocalOf { 0.dp }
 
 /** Frosted chrome obscures more of the scrolling body; clear chrome reveals a little more.
  * Use a colored, luminance-bounded coat instead of multiplying the lens by black.

@@ -443,6 +443,21 @@ fun TrainPilotBottomTabBar(
     val pillTrack = if (glassNav) remember { GlassPillTrack(commonCoordinates = true) } else null
     val trackShape = RoundedCornerShape(50)
     Box(Modifier.fillMaxWidth().glassPillHost(pillTrack).testTag("bottom_tab_bar")) {
+        if (palette.isLiquidGlass) {
+            // FIXES 189: the same optical band as the header, feathered on its TOP edge instead of the bottom one, so the
+            // page content runs under a slightly transparent bar instead of stopping at a solid strip.
+            Box(Modifier.matchParentSize()
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    val fadeEnd = 8.dp.toPx().coerceAtMost(size.height)
+                    drawRect(Brush.verticalGradient(
+                        colors = listOf(Color.Transparent, Color.Black), startY = 0f, endY = fadeEnd
+                    ), blendMode = BlendMode.DstIn)
+                }
+                .glassHeaderMaterial(palette, SoftShape(0.dp), preserveOriginalMaterial = true)
+                .testTag("bottom_bar_glass_background"))
+        }
         if (pillTrack != null) {
             GlassPillRowBackground(pillTrack, 0, trackShape, palette)
             GlassSelectionPill(pillTrack, tabSelected.indexOf(true), trackShape, palette, selection.border)

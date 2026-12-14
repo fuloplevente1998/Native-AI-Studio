@@ -205,7 +205,7 @@ class LiquidGlass2810Test {
         assertTrue(root.substring(capture, host).contains("CompositionLocalProvider(LocalGlassTopInset provides glassTopInset)"))
         val scaffold = src("ui/theme/GlassAwareScaffold.kt")
         assertTrue(scaffold.contains("glassUnderlapRoute(glassHost.currentTab, glassHost.currentSubScreen)"))
-        assertTrue(scaffold.contains("bottom = innerPadding.calculateBottomPadding()"))
+        assertTrue(scaffold.contains("bottom = if (bottomUnderlap) 0.dp else innerPadding.calculateBottomPadding()"))
         assertFalse("no per-tab allow-list left", scaffold.contains("setOf(MainTab.HOME, MainTab.HEALTH)"))
     }
 

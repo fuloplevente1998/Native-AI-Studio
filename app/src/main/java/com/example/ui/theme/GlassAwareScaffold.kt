@@ -34,7 +34,9 @@ internal fun GlassAwareScaffold(
     topBar: @Composable () -> Unit,
     /** Optional bottom tab bar (user setting); empty by default, so the top-only layout is unchanged. */
     bottomBar: @Composable () -> Unit = {},
-    content: @Composable (PaddingValues, Modifier, Dp) -> Unit
+    /** True while the bottom tab bar is shown, so scrolling content may run under its glass (FIXES 189). */
+    bottomBarShown: Boolean = false,
+    content: @Composable (PaddingValues, Modifier, Dp, Dp) -> Unit
 ) {
     // Only routes with an explicit in-scroll safe-area spacer can extend under glass navigation.
     // 2812: the five primary tabs plus Coach and Journal scroll under the header, so the
@@ -46,6 +48,10 @@ internal fun GlassAwareScaffold(
         glassMeasurementChromeRoute(glassHost.currentSubScreen) && !LocalGlassPowerSave.current
     val glassUnderlap = measurementChrome || (palette.glassEffectsActive(LocalGlassOpticsEnabled.current) &&
         Build.VERSION.SDK_INT >= 31 && glassUnderlapRoute(glassHost.currentTab, glassHost.currentSubScreen))
+    // The bottom bar gets the header's glass; the content runs under it only on routes that reserve the bar's
+    // height at the end of their scroll ([LocalGlassBottomInset]). Every other route keeps the padded body.
+    val bottomUnderlap = bottomBarShown && glassUnderlap && !measurementChrome &&
+        glassBottomUnderlapRoute(glassHost.currentTab, glassHost.currentSubScreen)
     val kyant = KyantGlass.active(palette) && (LocalGlassOpticsEnabled.current || measurementChrome)
     val headerBackdrop = if (glassUnderlap && !kyant) rememberGlassBackdrop() else null
     val sceneLayer = if (kyant) rememberKyantSceneBackdrop(palette) else null
@@ -67,13 +73,19 @@ internal fun GlassAwareScaffold(
                     topBar()
                 }
             },
-            bottomBar = bottomBar
+            bottomBar = {
+                CompositionLocalProvider(LocalGlassHeaderBackdrop provides headerBackdrop,
+                    LocalKyantScene provides kyantScene, LocalKyantHeader provides kyantHeader,
+                    LocalGlassChromeUnderlap provides glassUnderlap) {
+                    bottomBar()
+                }
+            }
         ) { innerPadding ->
             val direction = LocalLayoutDirection.current
             val bodyPadding = if (glassUnderlap) PaddingValues(
                 start = innerPadding.calculateStartPadding(direction),
                 end = innerPadding.calculateEndPadding(direction),
-                bottom = innerPadding.calculateBottomPadding()
+                bottom = if (bottomUnderlap) 0.dp else innerPadding.calculateBottomPadding()
             ) else innerPadding
             val capture = when {
                 contentLayer != null -> Modifier.layerBackdrop(contentLayer)
@@ -87,7 +99,8 @@ internal fun GlassAwareScaffold(
                 LocalKyantScene provides kyantScene, LocalKyantHeader provides null,
                 LocalGlassChromeUnderlap provides glassUnderlap) {
                 content(bodyPadding, capture,
-                    if (glassUnderlap) innerPadding.calculateTopPadding() else 0.dp)
+                    if (glassUnderlap) innerPadding.calculateTopPadding() else 0.dp,
+                    if (bottomUnderlap) innerPadding.calculateBottomPadding() else 0.dp)
             }
         }
     }
@@ -103,6 +116,14 @@ internal val GlassUnderlapTabs: Set<MainTab> = setOf(MainTab.HOME, MainTab.PROGR
 internal fun glassUnderlapRoute(tab: MainTab, subScreen: SubScreen): Boolean =
     subScreen == SubScreen.SETTINGS_MAIN || subScreen == SubScreen.COACH_DETAIL ||
         (subScreen == SubScreen.NONE && tab in GlassUnderlapTabs)
+
+/** Tabs whose scroll reserves [LocalGlassBottomInset] at its end, so the bottom bar's glass sits over their content.
+ * Journal and Progress keep a padded body (their list chrome is local); Programs and Calendar stay padded. */
+internal val GlassBottomUnderlapTabs: Set<MainTab> = setOf(MainTab.HOME, MainTab.WORKOUT, MainTab.HEALTH, MainTab.COACH)
+
+internal fun glassBottomUnderlapRoute(tab: MainTab, subScreen: SubScreen): Boolean =
+    subScreen == SubScreen.SETTINGS_MAIN || subScreen == SubScreen.COACH_DETAIL ||
+        (subScreen == SubScreen.NONE && tab in GlassBottomUnderlapTabs)
 
 /** Scrolling workout routes only; the outdoor map keeps its existing protected layout. */
 internal fun glassMeasurementChromeRoute(screen: SubScreen): Boolean = screen == SubScreen.ACTIVE_STRENGTH ||

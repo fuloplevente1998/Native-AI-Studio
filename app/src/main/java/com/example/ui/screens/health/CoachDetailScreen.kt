@@ -155,15 +155,16 @@ internal fun CoachPageLayout(
     recommendations: @Composable (Boolean, Modifier) -> Unit
 ) {
     val inset = LocalGlassTopInset.current
+    val bottomInset = com.example.ui.theme.LocalGlassBottomInset.current
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     BoxWithConstraints(modifier) {
-        val usable = maxHeight - inset
+        val usable = maxHeight - inset - bottomInset
         val pinned = usable >= 420.dp && maxWidth >= 320.dp && fontScale <= 1.3f
         if (!pinned) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize().testTag("coach_fallback_scroll"),
                 contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter,
-                    end = TrainPilotCardSpacing.ScreenGutter, top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp),
+                    end = TrainPilotCardSpacing.ScreenGutter, top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp + bottomInset),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 item(key = "coach_upper", contentType = "summary") { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { upper() } }
@@ -171,7 +172,7 @@ internal fun CoachPageLayout(
             }
         } else {
             Column(Modifier.fillMaxSize().padding(horizontal = TrainPilotCardSpacing.ScreenGutter)
-                .padding(top = inset + 6.dp, bottom = 6.dp),
+                .padding(top = inset + 6.dp, bottom = 6.dp + bottomInset),
                 verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Column(Modifier.fillMaxWidth().heightIn(max = (usable - 112.dp).coerceAtLeast(1.dp))
                     .verticalScroll(rememberScrollState()).testTag("studio_coach_fixed_upper"),

@@ -102,6 +102,7 @@ import com.example.ui.screens.WorkoutSummaryScreen
 import com.example.ui.screens.WorkoutTabScreen
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.GlassAwareScaffold
+import com.example.ui.theme.LocalGlassBottomInset
 import com.example.ui.theme.LocalGlassTopInset
 import com.example.ui.theme.TrainPilotPalettes
 import com.example.ui.theme.TrainPilotTheme
@@ -504,6 +505,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                         onSelectTab = { tab -> viewModel.selectTab(tab) }
                     )
             },
+            bottomBarShown = chrome.navAtBottom,
             topBar = {
                 Column {
                 TrainPilotGlobalTopHeaderAndNav(
@@ -530,7 +532,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     }
                 }
             }
-        ) { bodyPadding, glassCapture, glassTopInset ->
+        ) { bodyPadding, glassCapture, glassTopInset, glassBottomInset ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -1277,7 +1279,9 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                 }
                 }
                 CompositionLocalProvider(LocalGlassTopInset provides glassTopInset) {
-                    com.example.ui.components.TrainPilotRouteContent(routeHostState) { renderRoute(routeHostState) }
+                    CompositionLocalProvider(LocalGlassBottomInset provides glassBottomInset) {
+                        com.example.ui.components.TrainPilotRouteContent(routeHostState) { renderRoute(routeHostState) }
+                    }
                 }
                 if (sheetRouteActive) {
                     val sheetRoute = uiState.currentSubScreen
@@ -1310,7 +1314,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     .padding(
                         start = 16.dp,
                         end = 16.dp,
-                        bottom = if (uiState.statusBannerMessage != null) 66.dp else 14.dp
+                        bottom = (if (uiState.statusBannerMessage != null) 66.dp else 14.dp) + glassBottomInset
                     )
             ) {
                 // 2774: one compact bar over every page: elapsed time, running/paused, Finish, Continue.
@@ -1332,6 +1336,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(bottom = glassBottomInset)
             ) {
                 Surface(
                     shape = SoftShape(16.dp),

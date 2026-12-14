@@ -173,7 +173,7 @@ fun WorkoutTabScreen(
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(horizontal = TrainPilotCardSpacing.ScreenGutter)
-                .padding(top = com.example.ui.theme.MainTabContentGap + com.example.ui.theme.LocalGlassTopInset.current, bottom = 12.dp),
+                .padding(top = com.example.ui.theme.MainTabContentGap + com.example.ui.theme.LocalGlassTopInset.current, bottom = 12.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(TrainPilotCardSpacing.CardGap, shown) } }
         ) {
         layout.order.forEach { id ->
