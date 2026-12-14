@@ -1,0 +1,4 @@
+# FIXES 188 – gyűjtő
+
+- A. Teszt-időzítés (a #567 main CI-jén egyszer elhasalt): `ProgramCalendarRemovalRegressionTest.editingOneSchedulePreservesOtherRowsAndRejectsAStaleProjectionAfterRestore` a módosított naptársor megjelenésére várt, majd azonnal `NativeDataReplacement.exclusively`-t hívott. A sor a tranzakció lezárultakor már látszik, de a naptár-író még röviden tartja az adatzárat (`NativeDataReplacement.mutate`), az adatcsere pedig szándékosan azonnal hibázik foglalt zárnál („Már folyamatban van egy adat-visszaállítás vagy törlés.”). A teszt most megvárja az író munkát (`calendarWriteJob`), mielőtt adatcserét indít. Termékkód, védelem és állítás változatlan; ugyanaz a fájl más tesztjei nem érintettek.
+- B. Kiadás: tartalom azonos a #567-tel (287300 / Wear 287302, `versionName` 1.7.8); a #567 main-futásán az aláírás és a kiadás a hibás teszt miatt kimaradt, ezért a 287300 kiadás ennek a javításnak a merge-éből készül.
