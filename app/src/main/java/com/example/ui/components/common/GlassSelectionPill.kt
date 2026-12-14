@@ -113,7 +113,7 @@ internal fun BoxScope.GlassPillRowBackground(
         layout(constraints.maxWidth, constraints.maxHeight) {
             p.place((rect.left - track.origin.x).roundToInt(), (rect.top - track.origin.y).roundToInt())
         }
-    }.glassHeaderControl(palette, shape, GlassMaterialRole.Navigation))
+    }.glassHeaderControl(palette, shape, GlassMaterialRole.Navigation).testTag("glass_pill_row_background_$row"))
 }
 
 /** Own the travel coroutine at the same lifetime as the retained track, not a subcomposed header. */

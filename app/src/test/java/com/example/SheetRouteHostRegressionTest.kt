@@ -35,6 +35,9 @@ class SheetRouteHostRegressionTest {
         assertEquals(SubScreen.SETTINGS_MAIN, host.currentSubScreen)
         assertEquals(MainTab.HOME, host.currentTab)
         assertEquals(state.backStack, host.backStack)
+        // FIXES 187: the host under the sheet reports which sheet is open; a page is returned unchanged.
+        assertEquals(SubScreen.WATCH_AND_SYNC, host.openSheetRoute)
+        assertEquals(null, state.copy(currentSubScreen = SubScreen.SETTINGS_MAIN).sheetHostState().openSheetRoute)
     }
 
     @Test fun nestedSheetsUseTheLatestFullScreenAndPagesAreUnchanged() {

@@ -26,6 +26,6 @@ internal val TrainPilotSheetRoutes: Set<SubScreen> = setOf(
 internal fun TrainPilotUiState.sheetHostState(): TrainPilotUiState {
     if (currentSubScreen !in TrainPilotSheetRoutes) return this
     val host = backStack.lastOrNull { it.subScreen !in TrainPilotSheetRoutes } ?: NavRoute(currentTab)
-    return restoreNavigation(host)
+    return restoreNavigation(host).copy(openSheetRoute = currentSubScreen)
 }
 
