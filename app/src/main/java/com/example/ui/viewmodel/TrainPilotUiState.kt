@@ -219,6 +219,8 @@ data class TrainPilotUiState(
     // Navigation & Backstack
     val currentTab: MainTab = MainTab.HOME,
     val currentSubScreen: SubScreen = SubScreen.NONE,
+    /** Set only on the host state rendered under an open sheet route (see sheetHostState): the sheet that is open. */
+    val openSheetRoute: SubScreen? = null,
     val backStack: List<NavRoute> = emptyList(),
 
     // Home Screen State (Mockup 1/4 #1 + main Home)

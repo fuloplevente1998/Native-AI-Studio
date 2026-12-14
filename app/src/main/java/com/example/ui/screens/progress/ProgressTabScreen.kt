@@ -64,7 +64,16 @@ import com.example.localization.LocalizedStrings
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.selectionColors
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import com.example.ui.viewmodel.TrainPilotUiState
+
+/** A Fotók press that does not open the gallery within this time releases the drop back to the active tab. */
+private const val PHOTOS_DROP_GRACE_MS = 1000L
 
 /**
  * 4. FEJLŐDÉS – natív fejlődés, napló és statisztikák
@@ -96,8 +105,19 @@ fun ProgressTabScreen(
         0 to strings.navProgress,
         1 to trL(uiState.language, "Fotók", "Photos", "Fotos", "Foto"),
         2 to trL(uiState.language, "Statisztika", "Stats", "Statistik", "Statistici")) }
-    val selectSection: (Int) -> Unit = { id -> if (id == 1) onOpenPhotos() else onSelectMainSection(id) }
     val activeSection = if (uiState.progressMainSection == 2) 2 else 0
+    // FIXES 187: in Liquid, Fotók (opens the gallery sheet, no page switch) gets the same liquid drop as the real tabs:
+    // the drop stretches over to it on the press, rests there while the gallery is open and travels back when it closes.
+    var photosPressed by remember { mutableStateOf(false) }
+    // The host screen under a sheet route keeps its own route; the open sheet is reported in openSheetRoute.
+    val photosOpen = uiState.openSheetRoute == com.example.model.SubScreen.PRIVATE_PHOTOS
+    val photosOpenNow by rememberUpdatedState(photosOpen)
+    LaunchedEffect(photosOpen) { if (!photosOpen) photosPressed = false }
+    // A press that never opens the gallery must not leave the drop parked on Fotók.
+    LaunchedEffect(photosPressed) { if (photosPressed) { delay(PHOTOS_DROP_GRACE_MS); if (!photosOpenNow) photosPressed = false } }
+    val shownIndex = if (palette.isLiquidGlass && (photosPressed || photosOpen)) 1
+        else sections.indexOfFirst { it.first == activeSection }
+    val selectSection: (Int) -> Unit = { id -> if (id == 1) { photosPressed = true; onOpenPhotos() } else onSelectMainSection(id) }
     val selection = remember(palette) { palette.selectionColors() }
     val exerciseStatistics = activeSection == 2 && uiState.statsSubTab == 0
     val selectorShape = SoftShape(if (palette.isLiquidGlass) 24.dp else 14.dp)
@@ -115,7 +135,7 @@ fun ProgressTabScreen(
     // Keep the outer selector's spring above the disposable page/header content.
     val sectionTrack = if (palette.isLiquidGlass) remember { GlassPillTrack() } else null
     if (sectionTrack != null && layout.draft == null) {
-        GlassPillTrackMotion(sectionTrack, sections.indexOfFirst { it.first == activeSection })
+        GlassPillTrackMotion(sectionTrack, shownIndex)
     }
     PageLayoutFrame(layout, uiState.language, layoutBlocks, overviewListState, 3.dp) {
     GlassScrollChrome(
@@ -128,7 +148,7 @@ fun ProgressTabScreen(
         if (layout.draft == null && palette.isLiquidGlass) {
             com.example.ui.components.LiquidSegmentedTabs(
                 labels = sections.map { it.second },
-                selectedIndex = sections.indexOfFirst { it.first == activeSection },
+                selectedIndex = shownIndex,
                 onSelect = { selectSection(sections[it].first) },
                 tag = "progress_section_track",
                 sharedTrack = sectionTrack,

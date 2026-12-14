@@ -60,6 +60,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -181,8 +182,11 @@ fun TrainPilotGlobalTopHeaderAndNav(
             .testTag("top_header_glass_background"))
     }
     if (pillTrack != null) {
+        // FIXES 187/B: the nav row's frame exists only while the row is in the header; with the tabs at the bottom its
+        // last reported bounds must not keep painting an empty capsule over the page.
+        LaunchedEffect(navAtBottom, pillTrack) { if (navAtBottom) pillTrack.rowBounds.remove(1) }
         GlassPillRowBackground(pillTrack, 0, trackShape, palette)
-        GlassPillRowBackground(pillTrack, 1, trackShape, palette)
+        if (!navAtBottom) GlassPillRowBackground(pillTrack, 1, trackShape, palette)
         GlassSelectionPill(pillTrack, destination, trackShape, palette, selection.border)
     }
     Surface(
