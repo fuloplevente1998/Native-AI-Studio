@@ -45,7 +45,7 @@ import java.io.File
 class Fixes190RegressionTest {
     @get:Rule val compose = createComposeRule()
 
-    private val liquidPalettes = TrainPilotPalettes.allPalettes.filter { it.isLiquidGlass }
+    private val liquidPalettes = TrainPilotPalettes.selectablePalettes.filter { it.isLiquidGlass }
 
     @Test fun markedSelectionIsReadableAndClearlyDistinctOnEveryLiquidPaletteAndClarity() {
         assertTrue("expected the eight built-in Liquid palettes", liquidPalettes.size >= 8)
@@ -53,12 +53,16 @@ class Fixes190RegressionTest {
             val p = base.withGlassClarity(clarity)
             val paint = p.markedSelectionPaint()
             val name = "${p.key}@$clarity"
-            assertTrue("$name label on top", NativeThemeTokens.contrast(paint.onFill, paint.top) >= 4.5f)
-            assertTrue("$name label on bottom", NativeThemeTokens.contrast(paint.onFill, paint.bottom) >= 4.5f)
+            val onTop = NativeThemeTokens.contrast(paint.onFill, paint.top)
+            val onBottom = NativeThemeTokens.contrast(paint.onFill, paint.bottom)
+            assertTrue("$name label on top $onTop", onTop >= 4.5f)
+            assertTrue("$name label on bottom $onBottom", onBottom >= 4.5f)
             // What an unselected chip looks like: the tile paint over the page.
             val unselected = p.glassTile(p.surfaceElevated, elevated = true).compositeOver(p.background)
-            assertTrue("$name selected fill vs unselected chip", NativeThemeTokens.contrast(paint.bottom, unselected) >= 2f)
-            assertTrue("$name rim vs page", NativeThemeTokens.contrast(paint.rim, p.background) >= 3f)
+            val fill = NativeThemeTokens.contrast(paint.bottom, unselected)
+            assertTrue("$name selected fill vs unselected chip $fill", fill >= 2f)
+            val rim = NativeThemeTokens.contrast(paint.rim, p.background)
+            assertTrue("$name rim vs page $rim", rim >= 3f)
         }
     }
 
@@ -107,8 +111,8 @@ class Fixes190RegressionTest {
         val total = MyEquipment.labels.size
         compose.onNodeWithText("Otthon • 1 eszköz").assertExists()
         compose.onNodeWithText("1 / $total").assertExists()
-        // Selected place + selected item carry the check.
-        compose.onAllNodesWithTag(CHIP_SELECTION_CHECK_TAG, useUnmergedTree = true).assertCountEquals(2)
+        // Selected place, the matching "Csak testsúly" preset and the one selected item carry the check.
+        compose.onAllNodesWithTag(CHIP_SELECTION_CHECK_TAG, useUnmergedTree = true).assertCountEquals(3)
         compose.onNodeWithTag("my_equipment_item_Kettlebell").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Otthon • 2 eszköz").assertExists()

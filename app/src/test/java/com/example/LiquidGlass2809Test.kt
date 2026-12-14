@@ -189,7 +189,8 @@ class LiquidGlass2809Test {
         assertFalse("nav pill uses rim light", src("com/example/ui/components/common/GlassSelectionPill.kt").contains(".border("))
         val controls = src("com/example/ui/components/TrainPilotControls.kt")
         assertTrue(controls.contains("trainPilotFrameStroke(BorderStroke(1.dp, if (selected) selection.border else p.cardBorder))"))
-        assertTrue(controls.contains("trainPilotFrameStroke(BorderStroke(2.dp, selection.border))"))
+        // FIXES 190: a selected Liquid chip no longer has a 2 dp frame stroke; its rim is part of the marked paint.
+        assertTrue(controls.contains("Modifier.markedSelectionSurface(paint, shape)"))
         assertTrue("search row", src("com/example/ui/screens/log/LogTabScreen.kt").contains(".trainPilotFrame(1.dp, palette.cardBorder, shape)"))
     }
 
