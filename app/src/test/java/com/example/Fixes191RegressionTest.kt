@@ -1,6 +1,7 @@
 package com.example
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import com.example.ui.theme.LiquidGlassPalettes
 import com.example.ui.theme.TrainPilotPalettes
@@ -12,14 +13,15 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.File
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
 /**
- * FIXES 191: every Liquid theme's selected chip / tab / tile has the Sapphire look in its own colour: a deep, saturated
- * version of the theme accent, a white label, a white rim and an accent halo (the 1.7.10 paint went bright with a black
- * label on seven of the eight themes).
+ * FIXES 191: every Liquid theme's selected chip / tab / tile / switch has the approved glass look in its own colour: a deep,
+ * saturated version of the theme accent as glass, a white label, a glossy accent rim and an outer glow (the 1.7.10 paint
+ * went bright with a black label on seven of the eight themes).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -77,5 +79,30 @@ class Fixes191RegressionTest {
             // Dark themes (all Liquid ones) always carry the white label; a light theme keeps a dark one.
             if (p.isDark) assertEquals("${p.key} dark theme label", Color.White, paint.onFill)
         }
+    }
+
+    @Test fun theGlassFillKeepsTheWhiteLabelOverAnyCard() {
+        // Glass cards are capped at a luminance of about .12; a mid grey is a safe stand-in for the lightest one.
+        val underlays = listOf(Color(0xFF666666), Color(0xFF000000))
+        for (p in TrainPilotPalettes.selectablePalettes) {
+            val paint = p.markedSelectionPaint()
+            for (under in underlays + p.background) for ((name, fill) in listOf("top" to paint.glassTop, "bottom" to paint.glassBottom)) {
+                val onGlass = NativeThemeTokens.contrast(paint.onFill, fill.compositeOver(under))
+                assertTrue("${p.key} label on glass $name over $under: $onGlass", onGlass >= 4.5f)
+            }
+            // The glossy rim is the lifted accent: clearly lighter than the deep fill it frames (Liquid themes).
+            if (p.isLiquidGlass) assertTrue("${p.key} rim vs fill", NativeThemeTokens.contrast(paint.rim, paint.bottom) >= 2f)
+        }
+    }
+
+    @Test fun switchCheckboxPillAndBadgeUseTheSameMarkedPaint() {
+        fun src(path: String) = File("src/main/java/com/example/$path").readText()
+        val controls = src("ui/components/TrainPilotControls.kt")
+        assertTrue(controls.contains("checkedTrackColor = marked.glassTop"))
+        assertTrue(controls.contains("checkedBorderColor = marked.rim"))
+        assertTrue(src("ui/components/TrainPilotNativeSelectionControls.kt").contains("checkedColor = marked.bottom"))
+        val sections = src("ui/components/common/TrainPilotSheetSections.kt")
+        assertTrue(sections.contains("Brush.verticalGradient(listOf(paint.glassTop, paint.glassBottom))"))
+        assertTrue(sections.contains("Modifier.markedSelectionSurface(paint, CircleShape)"))
     }
 }

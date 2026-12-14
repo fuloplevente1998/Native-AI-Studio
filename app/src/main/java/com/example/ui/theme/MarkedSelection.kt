@@ -6,10 +6,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -17,26 +21,42 @@ import com.repforge.app.ui.theme.NativeThemeTokens
 import kotlin.math.pow
 
 /**
- * FIXES 190/191: the selected state of a Liquid selector (chip, tab, mode tile). The earlier Selection paint was the
+ * FIXES 190/191: the selected state of a Liquid selector (chip, tab, mode tile, switch). The earlier Selection paint was the
  * background-derived dark tint at a slightly higher alpha, which disappeared on saturated scenes and inside sheets
- * (separate windows, no lens). The marked paint is the palette's own colour, a bright rim and a halo; static vector
- * paint only, so it is safe in any window and adds no capture layer.
+ * (separate windows, no lens). The marked paint is the palette's own colour as glass, a glossy accent rim and an outer
+ * glow; static vector paint only, so it is safe in any window and adds no capture layer.
  *
- * Every dark (Liquid) theme gets the look of the Sapphire one: a deep, saturated version of its own accent with a white
- * label, a white rim and a halo in the accent. The label colour is chosen with the fill, so it stays at 4.5:1 on both
- * ends of the gradient on every palette.
+ * Every dark (Liquid) theme gets the same look in its own colour: a deep, saturated version of its accent (90% -> 76% glass
+ * over the card), a white label, a rim in the accent lifted towards white and a glow in the accent. The label colour is
+ * chosen with the opaque fill, so it stays at 4.5:1 on both ends of the gradient on every palette, and a glass fill over
+ * any card (never lighter than the opaque fill) keeps it.
  */
 internal data class MarkedSelectionPaint(
+    /** Opaque deep fill, light end (the label contrast is guaranteed on it). */
     val top: Color,
+    /** Opaque deep fill, base. */
     val bottom: Color,
+    /** Glossy rim: the accent lifted towards white (a light palette: dark rim). */
     val rim: Color,
-    val halo: Color,
+    /** Outer glow, drawn outside the control only. */
+    val glow: Color,
     /** Label / icon colour on the fill. */
-    val onFill: Color
+    val onFill: Color,
+    /** The fill as glass (translucent), light end. */
+    val glassTop: Color,
+    /** The fill as glass (translucent), base. */
+    val glassBottom: Color,
+    /** Disc of the selection check badge. */
+    val badgeDisc: Color,
+    /** Check glyph on [badgeDisc]. */
+    val badgeCheck: Color
 )
 
 private const val MARKED_MIN_CONTRAST = 4.5f
 private const val MARKED_TOP_LIFT = .05f
+private const val MARKED_GLASS_TOP_ALPHA = .90f
+private const val MARKED_GLASS_BOTTOM_ALPHA = .76f
+private const val MARKED_RIM_LIFT = .42f
 /**
  * Deepening an accent for a white label lowers its lightness (Oklab) fully but its chroma only by this share, so the
  * fill stays a rich jewel tone of the theme's own hue instead of turning into a dull grey-brown.
@@ -119,21 +139,45 @@ private fun lightPaletteFill(seed: Color): Pair<Color, Color> {
 internal fun TrainPilotPalette.markedSelectionPaint(): MarkedSelectionPaint {
     val seed = markedSeed()
     val (base, text) = if (isDark) deepenedForWhiteLabel(seed) to Color.White else lightPaletteFill(seed)
-    val rim = if (isDark) Color.White.copy(alpha = .92f) else Color.Black.copy(alpha = .72f)
-    return MarkedSelectionPaint(markedTop(base), base, rim, base.copy(alpha = .38f), text)
+    val top = markedTop(base)
+    if (!isDark) {
+        // No light Liquid palette exists; a light palette keeps an opaque fill and a dark rim.
+        return MarkedSelectionPaint(top, base, Color.Black.copy(alpha = .72f), base.copy(alpha = .38f), text,
+            top, base, text, base)
+    }
+    val lifted = lerp(seed, Color.White, MARKED_RIM_LIFT)
+    return MarkedSelectionPaint(
+        top = top, bottom = base, rim = lifted, glow = seed.copy(alpha = .50f), onFill = text,
+        glassTop = base.copy(alpha = MARKED_GLASS_TOP_ALPHA), glassBottom = base.copy(alpha = MARKED_GLASS_BOTTOM_ALPHA),
+        badgeDisc = lifted, badgeCheck = Color(0xFF0B1020)
+    )
 }
 
-/** A soft ring outside the control; drawn behind, so the control's own fill stays crisp. */
-internal fun Modifier.markedSelectionHalo(color: Color, shape: Shape, width: Dp = 3.dp): Modifier =
+private fun Outline.toPath(): Path = when (this) {
+    is Outline.Rectangle -> Path().apply { addRect(rect) }
+    is Outline.Rounded -> Path().apply { addRoundRect(roundRect) }
+    is Outline.Generic -> path
+}
+
+/** A glow drawn only outside the control, so a translucent fill is not tinted by it. */
+internal fun Modifier.markedSelectionGlow(color: Color, shape: Shape, width: Dp = 3.dp): Modifier =
     drawWithCache {
         val outline = shape.createOutline(size, layoutDirection, this)
-        val stroke = Stroke(width.toPx() * 2f)
-        onDrawBehind { drawOutline(outline, color, style = stroke) }
+        val path = outline.toPath()
+        val outer = Stroke(width.toPx() * 4f)
+        val inner = Stroke(width.toPx() * 2f)
+        onDrawBehind {
+            clipPath(path, ClipOp.Difference) {
+                drawOutline(outline, color.copy(alpha = color.alpha * .35f), style = outer)
+                drawOutline(outline, color, style = inner)
+            }
+        }
     }
 
-/** Fill, bright rim and halo of a selected Liquid tile/tab/chip. The caller sets the label colour from the paint. */
+/** Glass fill, glossy accent rim and outer glow of a selected Liquid tile/tab/chip. The caller sets the label colour from the paint. */
 internal fun Modifier.markedSelectionSurface(paint: MarkedSelectionPaint, shape: Shape, rimWidth: Dp = 2.dp): Modifier =
-    markedSelectionHalo(paint.halo, shape)
+    markedSelectionGlow(paint.glow, shape)
         .clip(shape)
-        .background(Brush.verticalGradient(listOf(paint.top, paint.bottom)), shape)
-        .border(rimWidth, paint.rim, shape)
+        .background(Color.White.copy(alpha = .06f), shape)
+        .background(Brush.verticalGradient(listOf(paint.glassTop, paint.glassBottom)), shape)
+        .border((rimWidth.value * .9f).dp, paint.rim, shape)
