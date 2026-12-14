@@ -2,6 +2,9 @@ package com.example
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -107,7 +110,7 @@ class Fixes189RegressionTest {
     }
 
     @Test fun liquidBottomBarPaintsTheHeaderGlassBandAndFlatThemesDoNot() {
-        var palette by androidx.compose.runtime.mutableStateOf(35)
+        var palette by mutableStateOf(35)
         compose.setContent {
             TrainPilotTheme(palette = TrainPilotPalettes.getById(palette)) {
                 Box(Modifier.width(400.dp)) { TrainPilotBottomTabBar(MainTab.HOME, SubScreen.NONE, strings) {} }
