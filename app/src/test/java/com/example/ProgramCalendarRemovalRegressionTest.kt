@@ -175,6 +175,9 @@ class ProgramCalendarRemovalRegressionTest {
         val vm = model()
         vm.modifyCalendarEvent(edited.id, "Updated", "A", "19:30", 60)
         await { native { (db.calendarScheduleDao().getEntry(edited.id)?.updatedAt ?: 0) > edited.updatedAt } }
+        // The row is visible once its transaction commits, but the writer still holds the data lock for a moment;
+        // a replacement fails fast on a held lock, so wait for the write job to finish before starting it.
+        native { vm.calendarWriteJob?.join() }
         assertEquals(untouched, native { db.calendarScheduleDao().getEntry(untouched.id) })
 
         native { NativeDataReplacement.exclusively(context) {} }
