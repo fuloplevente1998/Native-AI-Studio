@@ -56,23 +56,38 @@ class Fixes189RegressionTest {
     private val barHeight = 70.dp
 
     private class Measured(var bodyBottom: Dp = (-1).dp, var inset: Dp = (-1).dp)
+    private class Route(val tab: MainTab, val sub: SubScreen, val barShown: Boolean)
 
+    private val route = mutableStateOf(Route(MainTab.HOME, SubScreen.NONE, false))
+    private val live = Measured()
+    private var scaffoldShown = false
+
+    /** setContent runs once per test; later routes are switched through state and re-measured. */
     private fun scaffold(tab: MainTab, sub: SubScreen, bottomBarShown: Boolean): Measured {
-        val measured = Measured()
-        compose.setContent {
-            TrainPilotTheme(palette = TrainPilotPalettes.getById(35)) {
-                GlassAwareScaffold(TrainPilotUiState(currentTab = tab, currentSubScreen = sub), LocalTrainPilotPalette.current,
-                    topBar = { Box(Modifier.fillMaxWidth().height(80.dp)) },
-                    bottomBar = { Box(Modifier.fillMaxWidth().height(barHeight).testTag("fixture_bottom_bar")) },
-                    bottomBarShown = bottomBarShown) { padding, _, _, bottomInset ->
-                    measured.bodyBottom = padding.calculateBottomPadding()
-                    measured.inset = bottomInset
-                    Box(Modifier.fillMaxSize().testTag("fixture_body"))
+        live.bodyBottom = (-1).dp
+        live.inset = (-1).dp
+        if (!scaffoldShown) {
+            scaffoldShown = true
+            route.value = Route(tab, sub, bottomBarShown)
+            compose.setContent {
+                TrainPilotTheme(palette = TrainPilotPalettes.getById(35)) {
+                    val current = route.value
+                    GlassAwareScaffold(TrainPilotUiState(currentTab = current.tab, currentSubScreen = current.sub),
+                        LocalTrainPilotPalette.current,
+                        topBar = { Box(Modifier.fillMaxWidth().height(80.dp)) },
+                        bottomBar = { Box(Modifier.fillMaxWidth().height(barHeight).testTag("fixture_bottom_bar")) },
+                        bottomBarShown = current.barShown) { padding, _, _, bottomInset ->
+                        live.bodyBottom = padding.calculateBottomPadding()
+                        live.inset = bottomInset
+                        Box(Modifier.fillMaxSize().testTag("fixture_body"))
+                    }
                 }
             }
+        } else {
+            compose.runOnIdle { route.value = Route(tab, sub, bottomBarShown) }
         }
         compose.waitForIdle()
-        return measured
+        return Measured(live.bodyBottom, live.inset)
     }
 
     @Test fun onlyRoutesThatReserveTheBarHeightRunUnderTheBottomBar() {
