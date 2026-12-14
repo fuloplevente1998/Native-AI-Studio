@@ -107,10 +107,12 @@ fun TrainPilotRangeCalendarSheet(
                 .testTag("${tagPrefix}_calendar_swipe_area"),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(Modifier.fillMaxWidth().testTag("${tagPrefix}_interval_calendar_header")) {
-                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
-                Text(monthTitle, style = MaterialTheme.typography.labelLarge, color = palette.textPrimary)
-                Text(hint, style = MaterialTheme.typography.labelSmall, color = palette.primary)
+            com.example.ui.components.TrainPilotSheetTitleFrame {
+                Column(Modifier.fillMaxWidth().testTag("${tagPrefix}_interval_calendar_header")) {
+                    Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
+                    Text(monthTitle, style = MaterialTheme.typography.labelLarge, color = palette.textPrimary)
+                    Text(hint, style = MaterialTheme.typography.labelSmall, color = palette.primary)
+                }
             }
             // Emphasized actions: Today = filled primary, Clear = red tonal (2772).
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -101,11 +101,14 @@ internal fun TrainPilotSheetSection(title: String, modifier: Modifier = Modifier
     }
 }
 
-/** Title slot of [TrainPilotFormSheet] in Liquid: the same framed capsule, without icon or subtitle. */
+/**
+ * Title of a sheet in Liquid: the same framed capsule, without icon or subtitle. Other themes get [content] untouched
+ * ([modifier] is a Liquid-only margin, so flat themes keep their exact layout).
+ */
 @Composable
-internal fun TrainPilotSheetTitleFrame(content: @Composable () -> Unit) {
+internal fun TrainPilotSheetTitleFrame(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val p = LocalTrainPilotPalette.current
     if (!p.isLiquidGlass) { content(); return }
-    Box(Modifier.fillMaxWidth().sheetPanel(p, SoftShape(22.dp), GlassMaterialRole.Button, strong = true)
+    Box(modifier.fillMaxWidth().sheetPanel(p, SoftShape(22.dp), GlassMaterialRole.Button, strong = true)
         .padding(horizontal = 16.dp, vertical = 10.dp)) { content() }
 }

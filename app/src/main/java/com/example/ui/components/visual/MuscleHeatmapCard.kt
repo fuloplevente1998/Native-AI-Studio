@@ -538,10 +538,12 @@ fun AnatomicalMuscleHeatmapCard(
         TrainPilotScreenSheet(onDismiss = { showWorkoutRows = false },
             testTag = "muscle_workouts_sheet") {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${selectedMuscleObj.localizedName(lang)} · ${periodOptions[selectedPeriodIdx]}",
-                        Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                    TrainPilotRedCloseButton(onClick = { showWorkoutRows = false })
+                com.example.ui.components.TrainPilotSheetTitleFrame(Modifier.padding(bottom = 6.dp)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text("${selectedMuscleObj.localizedName(lang)} · ${periodOptions[selectedPeriodIdx]}",
+                            Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                        TrainPilotRedCloseButton(onClick = { showWorkoutRows = false })
+                    }
                 }
                 androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false)) {
                     val rows = selectedMuscleObj.workoutRows.filter { it.workoutId.isNotBlank() }

@@ -124,12 +124,14 @@ internal fun JournalDateTimeSheet(value: String, zone: ZoneId, language: String,
     TrainPilotScreenSheet(onDismiss = onDismiss, testTag = tag) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp).padding(bottom = 14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(if (chooseDate) word(language, "Dátum kiválasztása", "Select date", "Datum auswählen", "Alege data")
-                    else word(language, "Időpont kiválasztása", "Select time", "Uhrzeit auswählen", "Alege ora"),
-                    modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.titleMedium, color = p.textPrimary)
-                TrainPilotRedCloseButton(onClick = onDismiss, testTag = "${tag}_close")
+            com.example.ui.components.TrainPilotSheetTitleFrame {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (chooseDate) word(language, "Dátum kiválasztása", "Select date", "Datum auswählen", "Alege data")
+                        else word(language, "Időpont kiválasztása", "Select time", "Uhrzeit auswählen", "Alege ora"),
+                        modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleMedium, color = p.textPrimary)
+                    TrainPilotRedCloseButton(onClick = onDismiss, testTag = "${tag}_close")
+                }
             }
             if (chooseDate) {
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),

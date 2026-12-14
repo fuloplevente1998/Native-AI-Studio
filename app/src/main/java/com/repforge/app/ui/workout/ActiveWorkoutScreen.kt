@@ -584,7 +584,9 @@ fun ActiveWorkoutScreen(
             outlineColor = colors.text
         ) {
             Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-                Text(strings.getString(R.string.native_workout_add_exercise), color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                com.example.ui.components.TrainPilotSheetTitleFrame {
+                    Text(strings.getString(R.string.native_workout_add_exercise), color = colors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                }
                 Spacer(Modifier.height(12.dp))
                 LazyColumn(modifier = Modifier.fillMaxWidth().height(400.dp)) {
                     items(state.availableLibraryExercises) { libEx ->

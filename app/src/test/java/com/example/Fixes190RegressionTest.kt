@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -126,5 +125,21 @@ class Fixes190RegressionTest {
         // The chip no longer builds a live lens for the selected state, and the form sheet frames its title.
         assertTrue(!src("ui/components/TrainPilotControls.kt").contains("live = liveGlass && selected"))
         assertTrue(src("ui/components/TrainPilotScreenSheet.kt").contains("TrainPilotSheetTitleFrame { title() }"))
+    }
+
+    @Test fun sheetsWithTheirOwnTitleUseTheLiquidTitleFrame() {
+        fun src(path: String) = File("src/main/java/com/$path").readText()
+        for (file in listOf("example/ui/screens/progress/ProgressVolumeAndMuscle.kt", "example/ui/screens/health/HealthTabScreen.kt",
+            "example/ui/screens/health/HealthWeightAndGoals.kt", "example/ui/screens/StudioStatisticsScreen.kt",
+            "example/ui/screens/workout/ProgramsListScreen.kt", "example/ui/screens/settings/GoogleCloudSyncCard.kt",
+            "example/ui/components/TrainPilotRangeCalendarSheet.kt", "example/ui/components/ActiveWorkoutBottomBar.kt",
+            "example/ui/components/CompactCalendarDialog.kt", "example/ui/components/ExerciseFeedbackChips.kt",
+            "example/ui/components/visual/MuscleHeatmapCard.kt", "example/ui/components/common/CustomThemeEditorSheet.kt",
+            "example/ui/components/common/PalettePickerSheet.kt", "repforge/app/ui/journal/JournalDateTimePicker.kt",
+            "repforge/app/ui/workout/ActiveWorkoutScreen.kt"))
+            assertTrue(file, src(file).contains("TrainPilotSheetTitleFrame"))
+        // The frame is Liquid-only: every other theme gets the content untouched.
+        val frame = src("example/ui/components/common/TrainPilotSheetSections.kt").substringAfter("fun TrainPilotSheetTitleFrame(")
+        assertTrue(frame.contains("if (!p.isLiquidGlass) { content(); return }"))
     }
 }

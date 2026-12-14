@@ -251,36 +251,38 @@ fun ProgramsListScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = targetName,
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary,
-                            modifier = Modifier.testTag("program_action_sheet_title")
-                        )
-                        val typeLabel = when {
-                            targetProgram == null -> trW(state.language, "A kiválasztott program már nem található", "Selected program was not found", "Ausgewähltes Programm nicht gefunden", "Programul selectat nu a mai fost găsit")
-                            targetProgram.isActive && targetProgram.isCustom -> trW(state.language, "Jelenleg aktív • Saját program", "Currently active • Custom program", "Aktuell aktiv • Eigenes Programm", "Activ acum • Program propriu")
-                            targetProgram.isActive -> trW(state.language, "Jelenleg aktív • Alap program", "Currently active • Built-in program", "Aktuell aktiv • Standardprogramm", "Activ acum • Program de bază")
-                            targetProgram.isCustom -> trW(state.language, "Saját program", "Custom program", "Eigenes Programm", "Program propriu")
-                            else -> trW(state.language, "Alap program", "Built-in program", "Standardprogramm", "Program de bază")
+                com.example.ui.components.TrainPilotSheetTitleFrame {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = targetName,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = palette.textPrimary,
+                                modifier = Modifier.testTag("program_action_sheet_title")
+                            )
+                            val typeLabel = when {
+                                targetProgram == null -> trW(state.language, "A kiválasztott program már nem található", "Selected program was not found", "Ausgewähltes Programm nicht gefunden", "Programul selectat nu a mai fost găsit")
+                                targetProgram.isActive && targetProgram.isCustom -> trW(state.language, "Jelenleg aktív • Saját program", "Currently active • Custom program", "Aktuell aktiv • Eigenes Programm", "Activ acum • Program propriu")
+                                targetProgram.isActive -> trW(state.language, "Jelenleg aktív • Alap program", "Currently active • Built-in program", "Aktuell aktiv • Standardprogramm", "Activ acum • Program de bază")
+                                targetProgram.isCustom -> trW(state.language, "Saját program", "Custom program", "Eigenes Programm", "Program propriu")
+                                else -> trW(state.language, "Alap program", "Built-in program", "Standardprogramm", "Program de bază")
+                            }
+                            Text(
+                                text = typeLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = palette.textSecondary
+                            )
                         }
-                        Text(
-                            text = typeLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary
+                        TrainPilotRedCloseButton(
+                            onClick = { if (!state.libraryMutationBusy) actionSheetProgramId = null },
+                            testTag = "program_action_sheet_close",
+                            enabled = !state.libraryMutationBusy
                         )
                     }
-                    TrainPilotRedCloseButton(
-                        onClick = { if (!state.libraryMutationBusy) actionSheetProgramId = null },
-                        testTag = "program_action_sheet_close",
-                        enabled = !state.libraryMutationBusy
-                    )
                 }
 
                 HorizontalDivider(color = palette.cardBorder)

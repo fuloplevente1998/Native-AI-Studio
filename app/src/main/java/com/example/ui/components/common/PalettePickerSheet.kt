@@ -85,37 +85,39 @@ fun PalettePickerBottomSheet(
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 24.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            com.example.ui.components.TrainPilotSheetTitleFrame {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Palette,
-                        contentDescription = null,
-                        tint = palette.primary
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Column {
-                        Text(
-                            text = customThemeText(currentLanguage, "Témák", "Themes", "Designs", "Teme"),
-                            style = MaterialTheme.typography.titleLarge,
-                            color = palette.textPrimary
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Palette,
+                            contentDescription = null,
+                            tint = palette.primary
                         )
-                        Text(
-                            text = strings.fontSizePreviewLabel,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.textSecondary
-                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Column {
+                            Text(
+                                text = customThemeText(currentLanguage, "Témák", "Themes", "Designs", "Teme"),
+                                style = MaterialTheme.typography.titleLarge,
+                                color = palette.textPrimary
+                            )
+                            Text(
+                                text = strings.fontSizePreviewLabel,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary
+                            )
+                        }
                     }
+                    TrainPilotRedCloseButton(
+                        onClick = onDismiss
+                    )
                 }
-                TrainPilotRedCloseButton(
-                    onClick = onDismiss
-                )
             }
 
             Spacer(modifier = Modifier.height(12.dp))

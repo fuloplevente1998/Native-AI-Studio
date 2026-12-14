@@ -530,16 +530,18 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     // Fixed header/close action above the independently scrolling daily list.
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(statsTr(lang, "Napi lista (${ordered.size})", "Daily list (${ordered.size})",
-                                "Tagesliste (${ordered.size})", "Listă zilnică (${ordered.size})"),
-                            color = palette.textPrimary, style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.weight(1f).testTag("statistics_steps_sheet_header"))
-                        if (palette.isLiquidGlass) {
-                            com.example.ui.components.TrainPilotRedCloseButton(onClick = { listOpen = false }, testTag = "statistics_steps_sheet_close")
-                        } else IconButton(onClick = { listOpen = false }, modifier = Modifier.testTag("statistics_steps_sheet_close")) {
-                            Icon(Icons.Default.Close, contentDescription = statsTr(lang, "Bezárás", "Close", "Schließen", "Închide"),
-                                tint = palette.primary)
+                    com.example.ui.components.TrainPilotSheetTitleFrame {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(statsTr(lang, "Napi lista (${ordered.size})", "Daily list (${ordered.size})",
+                                    "Tagesliste (${ordered.size})", "Listă zilnică (${ordered.size})"),
+                                color = palette.textPrimary, style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.weight(1f).testTag("statistics_steps_sheet_header"))
+                            if (palette.isLiquidGlass) {
+                                com.example.ui.components.TrainPilotRedCloseButton(onClick = { listOpen = false }, testTag = "statistics_steps_sheet_close")
+                            } else IconButton(onClick = { listOpen = false }, modifier = Modifier.testTag("statistics_steps_sheet_close")) {
+                                Icon(Icons.Default.Close, contentDescription = statsTr(lang, "Bezárás", "Close", "Schließen", "Închide"),
+                                    tint = palette.primary)
+                            }
                         }
                     }
                     Column(Modifier.fillMaxWidth()

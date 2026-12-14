@@ -75,10 +75,12 @@ private fun CompactCalendarSheet(title: String, tag: String, onClose: () -> Unit
                 .then(Modifier.navigationBarsPadding()),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, color = palette.textPrimary, style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f))
-                TrainPilotRedCloseButton(onClick = onClose, modifier = Modifier.testTag("${tag}_close"))
+            com.example.ui.components.TrainPilotSheetTitleFrame {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, color = palette.textPrimary, style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f))
+                    TrainPilotRedCloseButton(onClick = onClose, modifier = Modifier.testTag("${tag}_close"))
+                }
             }
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(6.dp)) { content() }

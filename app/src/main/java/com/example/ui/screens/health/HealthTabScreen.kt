@@ -798,22 +798,24 @@ fun HealthTabScreen(
             healthSectionState.SaveableStateProvider(healthSectionSheet) {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
                     val sectionHeader: @Composable () -> Unit = {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(
-                            text = if (journal) strings.healthJournalTitle else sourcesTitle,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = palette.textPrimary,
-                            modifier = Modifier.weight(1f)
-                        )
-                        if (palette.isLiquidGlass) {
-                            com.example.ui.components.TrainPilotRedCloseButton(onClick = closeSheet, testTag = "health_${healthSectionSheet}_close")
-                        } else IconButton(closeSheet, Modifier.size(48.dp).testTag("health_${healthSectionSheet}_close")) {
-                            Icon(Icons.Default.Close, strings.closeAction, tint = palette.danger)
+                    com.example.ui.components.TrainPilotSheetTitleFrame(Modifier.padding(bottom = 8.dp)) {
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = if (journal) strings.healthJournalTitle else sourcesTitle,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = palette.textPrimary,
+                                modifier = Modifier.weight(1f)
+                            )
+                            if (palette.isLiquidGlass) {
+                                com.example.ui.components.TrainPilotRedCloseButton(onClick = closeSheet, testTag = "health_${healthSectionSheet}_close")
+                            } else IconButton(closeSheet, Modifier.size(48.dp).testTag("health_${healthSectionSheet}_close")) {
+                                Icon(Icons.Default.Close, strings.closeAction, tint = palette.danger)
+                            }
                         }
                     }
                     if (uiState.healthSyncMessage.isNotBlank()) {

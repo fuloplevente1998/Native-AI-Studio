@@ -146,8 +146,10 @@ fun WorkoutFinishSheet(
     var confirmDiscard by rememberSaveable { mutableStateOf(false) }
     TrainPilotScreenSheet(onDismiss = onDismiss, testTag = "${tagPrefix}_finish_sheet") {
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(bb(language, "Edzés befejezése", "Finish workout", "Training beenden", "Finalizare antrenament"),
-                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
+            com.example.ui.components.TrainPilotSheetTitleFrame {
+                Text(bb(language, "Edzés befejezése", "Finish workout", "Training beenden", "Finalizare antrenament"),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
+            }
             Text((if (elapsedLabel.isBlank()) "" else "$elapsedLabel · ") + bb(language, "$completedSets / $totalSets sorozat kész", "$completedSets / $totalSets sets done",
                 "$completedSets / $totalSets Sätze erledigt", "$completedSets / $totalSets serii gata"),
                 style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
