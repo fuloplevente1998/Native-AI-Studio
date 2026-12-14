@@ -47,7 +47,7 @@ internal data class MarkedSelectionPaint(
 )
 
 /** PREVIEW ONLY (FIXES 191 comparison): the look of a selected Liquid control. */
-internal enum class MarkedSelectionStyle { Deep, Glass, Glossy }
+internal enum class MarkedSelectionStyle { Deep, Glass, Glossy, GlassPlus }
 
 /** PREVIEW ONLY hook; production code never writes it. */
 @Volatile internal var markedSelectionStyle: MarkedSelectionStyle = MarkedSelectionStyle.Deep
@@ -138,15 +138,18 @@ internal fun TrainPilotPalette.markedSelectionPaint(): MarkedSelectionPaint {
     val (base, text) = if (isDark) deepenedForWhiteLabel(seed) to Color.White else lightPaletteFill(seed)
     val rim = if (isDark) Color.White.copy(alpha = .92f) else Color.Black.copy(alpha = .72f)
     val style = if (isDark) markedSelectionStyle else MarkedSelectionStyle.Deep
-    val lifted = lerp(seed, Color.White, .30f)
+    val glassy = style == MarkedSelectionStyle.Glass || style == MarkedSelectionStyle.GlassPlus
+    val plus = style == MarkedSelectionStyle.GlassPlus
+    val lifted = lerp(seed, Color.White, if (plus) .42f else .30f)
     return MarkedSelectionPaint(
         top = markedTop(base), bottom = base,
-        rim = if (style == MarkedSelectionStyle.Glass) lifted else rim,
+        rim = if (glassy) lifted else rim,
         halo = base.copy(alpha = .38f), onFill = text, style = style,
-        glassTop = base.copy(alpha = .62f), glassBottom = base.copy(alpha = .46f), glow = seed.copy(alpha = .50f),
+        glassTop = base.copy(alpha = if (plus) .90f else .62f), glassBottom = base.copy(alpha = if (plus) .76f else .46f),
+        glow = seed.copy(alpha = .50f),
         glossRim = lerp(seed, Color.White, .55f),
-        badgeDisc = if (style == MarkedSelectionStyle.Glass) lifted else text,
-        badgeCheck = if (style == MarkedSelectionStyle.Glass) Color(0xFF0B1020) else base
+        badgeDisc = if (glassy) lifted else text,
+        badgeCheck = if (glassy) Color(0xFF0B1020) else base
     )
 }
 
@@ -182,7 +185,7 @@ internal fun Modifier.markedSelectionGlow(color: Color, shape: Shape, width: Dp 
 /** Fill, bright rim and halo of a selected Liquid tile/tab/chip. The caller sets the label colour from the paint. */
 internal fun Modifier.markedSelectionSurface(paint: MarkedSelectionPaint, shape: Shape, rimWidth: Dp = 2.dp): Modifier =
     when (paint.style) {
-        MarkedSelectionStyle.Glass -> markedSelectionGlow(paint.glow, shape)
+        MarkedSelectionStyle.Glass, MarkedSelectionStyle.GlassPlus -> markedSelectionGlow(paint.glow, shape)
             .clip(shape)
             .background(Color.White.copy(alpha = .06f), shape)
             .background(Brush.verticalGradient(listOf(paint.glassTop, paint.glassBottom)), shape)
