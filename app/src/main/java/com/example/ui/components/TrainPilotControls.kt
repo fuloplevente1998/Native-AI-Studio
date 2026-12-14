@@ -3,12 +3,18 @@ package com.example.ui.components
 import androidx.compose.foundation.layout.size
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -25,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -37,10 +44,11 @@ import com.example.ui.theme.TrainPilotPalette
 import com.example.ui.theme.selectionColors
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.glassControlFill
-import com.example.ui.theme.LocalGlassOverlay
 import com.example.ui.theme.overlayRoleFill
 import com.example.ui.theme.overlayRoleRim
-import com.example.ui.theme.glassOverlayRolePaint
+import com.example.ui.theme.MarkedSelectionPaint
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.liquidDropMaterial
@@ -71,40 +79,42 @@ fun TrainPilotFilterChip(
     @Suppress("UNUSED_PARAMETER") colors: SelectableChipColors? = null,
     @Suppress("UNUSED_PARAMETER") border: BorderStroke? = null,
     @Suppress("UNUSED_PARAMETER") interactionSource: MutableInteractionSource? = null,
-    liveGlass: Boolean = true,
-    prominentSelection: Boolean = false,
+    /** FIXES 190: kept for call sites; a selected Liquid chip is always the marked paint, never a live lens. */
+    @Suppress("UNUSED_PARAMETER") liveGlass: Boolean = true,
+    @Suppress("UNUSED_PARAMETER") prominentSelection: Boolean = false,
     /** Gap between icon and label; the library filter row narrows it so long labels stay on one line. */
     contentSpacing: androidx.compose.ui.unit.Dp = 6.dp,
-    horizontalPadding: androidx.compose.ui.unit.Dp = 12.dp
+    horizontalPadding: androidx.compose.ui.unit.Dp = 12.dp,
+    /** A ✓ before a selected text label (Liquid). Off by default: fixed-size and single-line chip rows keep their width. */
+    selectionCheck: Boolean = false
 ) {
     val p = LocalTrainPilotPalette.current
     val shape = HeaderCapsuleShape
     val selection = remember(p) { p.selectionColors() }
+    // Use bounded translucent control paint even during active measurement.
+    val glassChip = enabled && p.isLiquidGlass
+    val marked = glassChip && selected
+    val paint = remember(p) { p.markedSelectionPaint() }
     val content = when {
         !enabled -> p.textSecondary.copy(alpha = 0.5f)
+        marked -> paint.onFill
         selected -> selection.foreground
         else -> p.textPrimary
     }
-    // Use bounded translucent control paint even during active measurement.
-    val glassChip = enabled && p.isLiquidGlass
-    val markedSelection = glassChip && selected && prominentSelection
-    val overlay = glassChip && LocalGlassOverlay.current
-    val role = if (selected) GlassMaterialRole.Selection else GlassMaterialRole.Button
     Surface(
         shape = shape,
         color = when {
-            markedSelection -> glassOverlayRolePaint(p, GlassMaterialRole.Selection)
             glassChip -> Color.Transparent
             selected -> selection.surface
             else -> p.surfaceCard
         },
-        border = if (markedSelection) trainPilotFrameStroke(BorderStroke(2.dp, selection.border))
+        border = if (marked) null
             else trainPilotFrameStroke(BorderStroke(1.dp, if (selected) selection.border else p.cardBorder)),
         modifier = modifier.heightIn(min = if (p.isLiquidGlass) 48.dp else 40.dp)
             .semantics { this.selected = selected }
             .trainPilotClickable(shape, enabled = enabled, stretchOnDrag = true) { onClick() }
-            .then(if (glassChip) Modifier.liquidDropMaterial(p, shape, role,
-                accent = if (selected) p.primary else null, live = liveGlass && selected && !overlay)
+            .then(if (marked) Modifier.markedSelectionSurface(paint, shape)
+                else if (glassChip) Modifier.liquidDropMaterial(p, shape, GlassMaterialRole.Button, live = false)
                 else Modifier)
     ) {
         CompositionLocalProvider(
@@ -115,10 +125,21 @@ fun TrainPilotFilterChip(
             Row(Modifier.padding(horizontal = horizontalPadding, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(contentSpacing, Alignment.CenterHorizontally)) {
                 leadingIcon?.invoke()
+                if (marked && selectionCheck && leadingIcon == null && trailingIcon == null) SelectionCheckBadge(paint)
                 label()
                 trailingIcon?.invoke()
             }
         }
+    }
+}
+
+internal const val CHIP_SELECTION_CHECK_TAG = "chip_selection_check"
+
+/** The non-colour cue of a selected text chip: a filled disc with a check, in the label colours. */
+@Composable
+private fun SelectionCheckBadge(paint: MarkedSelectionPaint) {
+    Box(Modifier.size(18.dp).background(paint.onFill, CircleShape).testTag(CHIP_SELECTION_CHECK_TAG), contentAlignment = Alignment.Center) {
+        Icon(Icons.Default.Check, contentDescription = null, tint = paint.bottom, modifier = Modifier.size(13.dp))
     }
 }
 

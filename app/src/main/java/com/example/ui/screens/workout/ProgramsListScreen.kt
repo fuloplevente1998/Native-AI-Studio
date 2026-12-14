@@ -13,6 +13,8 @@ import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.glassTile
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 
@@ -529,15 +531,18 @@ fun ProgramsListScreen(
                         false to trW(state.language, "Alap programok ($builtinCount)", "Built-in programs ($builtinCount)", "Standardprogramme ($builtinCount)", "Programe de bază ($builtinCount)"),
                         true to trW(state.language, "Saját programok ($customCount)", "Custom programs ($customCount)", "Eigene Programme ($customCount)", "Programe proprii ($customCount)")
                     ) }
+                    val markedPaint = remember(palette) { palette.markedSelectionPaint() }
                     tabs.forEach { (isCustom, label) ->
                         val selected = state.programsTabCustomOnly == isCustom
+                        val marked = selected && palette.isLiquidGlass
                         Surface(
                             shape = SoftShape(20.dp),
-                            color = if (selected) palette.glassControlFill(palette.primary, GlassMaterialRole.Selection) else Color.Transparent,
+                            color = if (selected && !marked) palette.glassControlFill(palette.primary, GlassMaterialRole.Selection) else Color.Transparent,
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 48.dp)
-                                .then(if (selected) Modifier.trainPilotGlassRim(palette, SoftShape(20.dp), GlassMaterialRole.Selection) else Modifier)
+                                .then(if (marked) Modifier.markedSelectionSurface(markedPaint, SoftShape(20.dp))
+                                    else if (selected) Modifier.trainPilotGlassRim(palette, SoftShape(20.dp), GlassMaterialRole.Selection) else Modifier)
                                 .trainPilotClickable(SoftShape(20.dp)) { onToggleCustomTab(isCustom) }
                                 .testTag(if (isCustom) "programs_tab_custom" else "programs_tab_builtin")
                         ) {
@@ -548,7 +553,7 @@ fun ProgramsListScreen(
                                 Text(
                                     text = label,
                                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = if (selected) (if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary) else palette.textSecondary,
+                                    color = if (marked) markedPaint.onFill else if (selected) palette.onPrimary else palette.textSecondary,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                                 )
                             }

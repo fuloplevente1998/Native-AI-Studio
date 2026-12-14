@@ -1,7 +1,11 @@
-# TrainPilot – aktuális átadás (2026-12-13)
+# TrainPilot – aktuális átadás (2026-12-14)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd).
+
+## FIXES 190 · fixes-1-7-23 (2026-12-14, draft PR, verzióemelés nélkül)
+- Felhasználói jelzés: a Felszerelésem lapon Liquid témán alig látszik a kijelölés, a lap monoton (cím és szekciók keret nélkül); „Teljes appra mehet”. Új közös jelölt festék (`MarkedSelection.kt`: paletta-akcentű átmenet, fényes perem, halo, ≥ 4,5:1 címke) a `TrainPilotFilterChip`-en (~40 hely), a programlista fülpáron, a könyvtár nézet-váltón és az edzésmód-választón; ✓ jel a Felszerelésem chipjein; keretes fejléc + szekció-kártyák (`TrainPilotSheetSections.kt`), `TrainPilotFormSheet` címe Liquidben keretes. [FIXES 190](docs/FIXES_190_gyujto.md). Jóváhagyott mockup (A/B kép). Készüléken NEM ellenőrzött; a CI-t a PR hordozza.
+- Hátra: a többi saját címsorú lap (Egészség-állapot, Statisztika, Naptár-lap…) keretezése; ✓ további chip-soroknál (készülék-teszt után); kiadás/verzió a felhasználó döntése.
 
 ## 1.7.9 · 287400 Play-jelölt (2026-12-14; #560…#568 + fixes-1-7-22)
 - Verzió (1.7.9, felhasználói döntés): `versionName` 1.7.9, belső kód: telefon 287400, Wear OS 287402; kiadás-tag `v1.7.9-2874-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.9.md). Az 1.7.8 / 287300 (#567–#568) a kiadásban van (`v1.7.8-2873-2b74a301ddc4`). A feltöltést a felhasználó végzi.

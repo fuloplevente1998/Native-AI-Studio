@@ -201,7 +201,7 @@ fun TrainPilotFormSheet(
                     androidx.compose.runtime.CompositionLocalProvider(
                         androidx.compose.material3.LocalContentColor provides palette.textPrimary,
                         androidx.compose.material3.LocalTextStyle provides androidx.compose.material3.MaterialTheme.typography.titleMedium
-                    ) { title() }
+                    ) { TrainPilotSheetTitleFrame { title() } }
                 }
                 if (text != null) {
                     androidx.compose.foundation.layout.Box(
