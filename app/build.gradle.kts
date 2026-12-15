@@ -171,7 +171,6 @@ dependencies {
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
   implementation(libs.kotlinx.coroutines.play.services)
-  implementation(libs.kotlinx.serialization.json)
   implementation(libs.play.services.wearable)
   implementation(libs.play.services.maps)
   implementation("com.google.maps.android:maps-compose:4.3.0")
@@ -180,6 +179,8 @@ dependencies {
   implementation(libs.guava)
   implementation(libs.androidx.exifinterface)
   implementation(libs.androidx.work.runtime.ktx)
+  // Not used by our code, but the Samsung Health Data SDK below is a plain AAR (no POM, nothing resolves
+  // transitively) whose classes call Gson at runtime. Removing it breaks the Samsung Health read.
   implementation(libs.gson)
   implementation(files("libs/samsung-health-data-api-1.1.0.aar"))
   // Stable cross-version Health Connect client (APK on Android 9-13, platform on 14+).

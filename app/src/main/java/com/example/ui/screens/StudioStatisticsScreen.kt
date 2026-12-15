@@ -228,7 +228,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                                 modifier = Modifier.heightIn(min = 48.dp).testTag("statistics_record_period_${record.exerciseId}_$days"))
                                         }
                                     }
-                                    val today = LocalDate.now()
+                                    val today = com.example.ui.components.rememberToday()
                                     val shown = remember(trend, periodDays, today) {
                                         if (periodDays == 0) trend else trend.filter { !it.date.isBefore(today.minusDays(periodDays.toLong() - 1)) }
                                     }
@@ -237,7 +237,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                         var sel by remember(record.exerciseId, periodDays, shown) { mutableIntStateOf(shown.lastIndex) }
                                         val selectedLabel = exerciseTrendPointLabel(shown[sel], trendKind, lang.code)
                                         Box(Modifier.fillMaxWidth().height(160.dp).testTag("statistics_record_chart_${record.exerciseId}")
-                                            .trainPilotChartTap(shown, { x, w -> chartNearestIndex(x, w, shown.size) }, selectedLabel) { sel = it }) {
+                                            .trainPilotChartTap(shown, { x, w -> chartNearestIndex(x, w, shown.size) }, selectedLabel, shown.size, sel) { sel = it }) {
                                             TrendCanvas(remember(shown) { shown.map { it.value } }, sel)
                                         }
                                         TrainPilotChartInfoLine(selectedLabel,
@@ -265,7 +265,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                             val selectedLabel = "${point.date} · ${number.format(point.e1rmKg)} kg"
                                             Box(Modifier.fillMaxWidth().height(160.dp)
                                                 .testTag("statistics_record_chart_${record.exerciseId}")
-                                                .trainPilotChartTap(points, { x, w -> chartNearestIndex(x, w, points.size) }, selectedLabel) { sel = it }) {
+                                                .trainPilotChartTap(points, { x, w -> chartNearestIndex(x, w, points.size) }, selectedLabel, points.size, sel) { sel = it }) {
                                                 TrendCanvas(remember(points) { points.map { it.e1rmKg } }, sel)
                                             }
                                             TrainPilotChartInfoLine(selectedLabel,
@@ -412,7 +412,7 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
     val refresh = LocalSyncDailyHealth.current
     var explanationOpen by rememberSaveable { mutableStateOf(false) }
     var listOpen by rememberSaveable { mutableStateOf(false) }
-    val today = LocalDate.now()
+    val today = com.example.ui.components.rememberToday()
     val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
     val previous = weekStart.minusWeeks(1)
     val windowStart = minOf(previous, today.minusDays(13))

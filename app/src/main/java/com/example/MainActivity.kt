@@ -336,7 +336,6 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
     val activity = context as? android.app.Activity
     val liveWorkoutHealth = com.example.ui.components.StudioHealthRootEffects(viewModel, uiState, nativeHealth, health, activity)
     var showLiveHealth by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-
     val canNavigateBack = uiState.currentSubScreen != SubScreen.NONE ||
         uiState.currentTab != MainTab.HOME ||
         uiState.backStack.isNotEmpty()
@@ -356,6 +355,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
     val chrome = com.example.ui.components.rememberMainChrome(uiState.currentTab, uiState.sheetHostState().currentSubScreen)
     CompositionLocalProvider(
         LocalTrainPilotStrings provides strings,
+        com.example.ui.components.LocalToday provides com.example.ui.components.rememberToday(),
         com.example.ui.components.LocalPageLayoutRequest provides chrome.request,
         com.example.ui.components.LocalOpenWorkoutHealth provides { showLiveHealth = true },
         com.example.ui.components.LocalWorkoutHealthPreviews provides liveWorkoutHealth,
@@ -1358,7 +1358,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             bannerKind
                         )
                         Text(
-                            text = uiState.statusBannerMessage.orEmpty(),
+                            text = uiState.statusBannerMessage?.let { com.repforge.app.NativeStatusText.localize(it, uiState.language.code) }.orEmpty(),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = palette.textPrimary,

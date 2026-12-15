@@ -1,6 +1,7 @@
 package com.example.ui.screens
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
+import com.example.ui.theme.expandableGlassMaterial
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.glassControlFill
@@ -98,7 +99,7 @@ internal fun MainProgressVolumeAndMuscleSection(
     var expandedVolumeDetails by remember { mutableStateOf(false) }
     var expandedAdviceDetails by remember { mutableStateOf(false) }
 
-    val today = remember { java.time.LocalDate.now() }
+    val today = com.example.ui.components.rememberToday()
     val compactDateFmt = remember { java.time.format.DateTimeFormatter.ofPattern("MM.dd.") }
 
     val period = StudioProgressWindow(progressPeriodDays(uiState.selectedProgressRangeIndex), today)
@@ -116,9 +117,10 @@ internal fun MainProgressVolumeAndMuscleSection(
     }
     val prCountValue = periodPrRecords.size.toString()
     val workoutCountValue = periodWorkouts.size.toString()
-    val avgVolumeValue = if (periodWorkouts.isEmpty()) "0 kg" else
-        "${"%.1f".format(loggedTotalKg.toFloat() / periodWorkouts.size).replace('.', ',')} kg"
-    val avgDurationValue = if (periodWorkouts.isEmpty()) "0 min" else
+    // An empty period has no average: "—", never a measured-looking 0.
+    val avgVolumeValue = if (periodWorkouts.isEmpty()) "—" else
+        "${String.format(com.example.localization.StudioLocale.forLanguage(uiState.language), "%.1f", loggedTotalKg.toFloat() / periodWorkouts.size)} kg"
+    val avgDurationValue = if (periodWorkouts.isEmpty()) "—" else
         "${periodWorkouts.sumOf { it.durationMinutes } / periodWorkouts.size} min"
 
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -136,7 +138,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .trainPilotAnimatedExpansion()
-                                    .trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                                    .expandableGlassMaterial(palette, SoftShape(18.dp), expandedVolumeDetails)
                                     // 2810/4: decorative accent frame; Liquid Glass uses the rim instead.
                                     .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.65f), SoftShape(18.dp)))
                                     .testTag("progress_total_volume_card")
@@ -606,7 +608,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                 color = palette.glassCardFill(palette.surfaceCard),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .trainPilotGlassMaterial(palette, SoftShape(16.dp))
+                                    .expandableGlassMaterial(palette, SoftShape(16.dp), expandedAdviceDetails)
                                     .trainPilotBorder(
                                         width = 1.dp,
                                         color = if (expandedAdviceDetails) palette.primary else palette.cardBorder,

@@ -17,6 +17,7 @@ import com.example.ui.theme.glassControlFill
 
 import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.trainPilotGlassMaterial
+import com.example.ui.theme.expandableGlassMaterial
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.trainPilotPageBackdrop
@@ -240,7 +241,7 @@ fun SettingsMainScreen(
             Surface(
                 shape = SoftShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                modifier = Modifier.fillMaxWidth().expandableGlassMaterial(palette, SoftShape(18.dp), expandedMainThemesSection)
                     .trainPilotBorder(TrainPilotFrames.page(palette.sectionBorder, palette.primary), SoftShape(18.dp))
                     .trainPilotAnimatedExpansion()
                     .testTag("settings_themes_group")
