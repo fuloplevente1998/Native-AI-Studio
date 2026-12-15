@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.liquidDropMaterial
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.trainPilotGlassRim
@@ -23,7 +25,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -96,17 +101,28 @@ internal fun ProgramCardContent(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = progName,
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        lineHeight = 18.sp
-                    ),
-                    color = palette.textPrimary,
-                    maxLines = 2,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    modifier = Modifier.testTag("${tagPrefix}program_title_${program.id}")
-                )
+                // FIXES 192: the header tap opens/closes the editor, so the state is shown right after the title
+                // (inside the title column: the activate/more zones on the right keep their exact place and width).
+                val markedChevron = remember(palette) { palette.markedSelectionPaint() }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = progName,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            lineHeight = 18.sp
+                        ),
+                        color = palette.textPrimary,
+                        maxLines = 2,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false).testTag("${tagPrefix}program_title_${program.id}")
+                    )
+                    Icon(
+                        imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        contentDescription = null,
+                        tint = if (isExpanded) (if (palette.isLiquidGlass) markedChevron.rim else palette.primary) else palette.textSecondary,
+                        modifier = Modifier.padding(start = 2.dp).size(20.dp).testTag("${tagPrefix}program_chevron_${program.id}")
+                    )
+                }
                 Text(
                     text = remember(program, language) { programCardShortSubtitle(program, language) },
                     style = MaterialTheme.typography.labelSmall,
@@ -145,6 +161,34 @@ internal fun ProgramCardContent(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                             )
                         }
+                    }
+                } else if (palette.isLiquidGlass) {
+                    // FIXES 192: the active badge is the approved marked selection (theme glass, glossy rim, check),
+                    // not a near-white pill that looked like a button.
+                    val markedPaint = remember(palette) { palette.markedSelectionPaint() }
+                    val badgeShape = RoundedCornerShape(percent = 50)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier
+                            .padding(vertical = 4.dp)
+                            .markedSelectionSurface(markedPaint, badgeShape, 1.5.dp)
+                            .padding(
+                                horizontal = if (emphasizeActiveBadge) 12.dp else 9.dp,
+                                vertical = if (emphasizeActiveBadge) 7.dp else 4.dp
+                            )
+                            .testTag("${tagPrefix}program_active_badge_${program.id}")
+                    ) {
+                        Icon(Icons.Default.Check, contentDescription = null, tint = markedPaint.onFill,
+                            modifier = Modifier.size(if (emphasizeActiveBadge) 16.dp else 13.dp))
+                        Text(
+                            text = strings.activeBadgeLabel,
+                            style = (if (emphasizeActiveBadge) MaterialTheme.typography.labelLarge
+                                else MaterialTheme.typography.labelSmall).copy(fontWeight = FontWeight.Bold),
+                            color = markedPaint.onFill,
+                            maxLines = 1,
+                            softWrap = false
+                        )
                     }
                 } else {
                     Surface(

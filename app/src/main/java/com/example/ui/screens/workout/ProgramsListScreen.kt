@@ -7,6 +7,7 @@ import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
 import com.example.ui.theme.glassStateTile
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassControlFill
 import com.example.ui.theme.GlassMaterialRole
@@ -761,11 +762,15 @@ fun ProgramsListScreen(
                         val progName = program.localizedName(state.language)
                         val isExpanded = isInlineOpen(program.id, INLINE_EDITOR_HOST_PROGRAMS)
                         if (index > 0) TrainPilotListDivider()
+                        // FIXES 192: the open row gets the theme's glossy rim, so the opened program reads as one unit.
+                        val openRowPaint = remember(palette) { palette.markedSelectionPaint() }
                         Surface(
                             shape = SoftShape(14.dp),
                             color = if (program.isActive || isExpanded)
                                 palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .09f)) else Color.Transparent,
                             modifier = Modifier.fillMaxWidth()
+                                .then(if (isExpanded) Modifier.border(1.5.dp,
+                                    if (palette.isLiquidGlass) openRowPaint.rim else palette.primary, SoftShape(14.dp)) else Modifier)
                                 .trainPilotReorderItem(programReorder, program.id, index, layerWhenIdle = false)
                                 .testTag("program_card_${program.id}")
                         ) {

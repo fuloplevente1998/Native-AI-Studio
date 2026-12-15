@@ -6,6 +6,7 @@ import com.example.ui.theme.trainPilotGlassRim
 import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import com.repforge.app.ui.theme.trainPilotFrame
 import com.example.ui.theme.glassTile
+import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.trainPilotPageBackdrop
 import com.example.ui.theme.LocalGlassTopInset
@@ -64,6 +65,7 @@ import androidx.compose.material.icons.filled.Eco
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Pause
@@ -218,12 +220,19 @@ fun HomeScreen(
                             }
                         }
                         "program" -> {
+                            // The open inline editor makes this card as tall as the program: a live lens (backdrop
+                            // sampling + refraction) over that whole area was the Home-only expand lag. While the
+                            // editor is open the card keeps the bounded Panel paint, like the Programs list rows.
+                            val homeEditorOpen = inlineProgramEditor != null && !state.isWorkoutSessionActive &&
+                                state.inlineEditorHost == com.example.ui.viewmodel.INLINE_EDITOR_HOST_HOME && state.inlineEditorProgramId != null
                             // 3. HERO WORKOUT CARD (Mockup 1/4 #1: "Szüneteltetve • Teljes test A • 8 gyakorlat • kb. 60 perc • ▶ Folytatás")
                             Surface(
                                 shape = SoftShape(20.dp),
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                                 modifier = Modifier
-                                    .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(20.dp))
+                                    .fillMaxWidth()
+                                    .then(if (homeEditorOpen) Modifier.liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)
+                                        else Modifier.trainPilotGlassMaterial(palette, SoftShape(20.dp)))
                                     .trainPilotSoftGlow(palette.primary, SoftShape(20.dp))
                                     .trainPilotBorder(
                                         width = 1.dp,
@@ -371,7 +380,9 @@ fun HomeScreen(
                                         }
 
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                            // FIXES 192: the arrow turns down while the editor is open (the header tap closes it).
+                                            imageVector = if (homeEditorOpen) Icons.Default.KeyboardArrowDown
+                                                else Icons.AutoMirrored.Filled.KeyboardArrowRight,
                                             contentDescription = strings.detailsAction,
                                             tint = palette.textSecondary
                                         )
@@ -410,18 +421,28 @@ fun HomeScreen(
                                         )
                                     }
                                 }
-                                if (inlineProgramEditor != null && !state.isWorkoutSessionActive &&
-                                    state.inlineEditorHost == com.example.ui.viewmodel.INLINE_EDITOR_HOST_HOME && state.inlineEditorProgramId != null
-                                ) {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 10.dp)
-                                            .testTag("home_inline_program_editor"),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        androidx.compose.material3.HorizontalDivider(color = palette.cardBorder.copy(alpha = 0.65f))
-                                        inlineProgramEditor()
+                                if (homeEditorOpen && inlineProgramEditor != null) {
+                                    // Same single 220 ms disclosure as the Programs list (one animator, no host-card size animation).
+                                    var editorRevealed by remember { mutableStateOf(false) }
+                                    androidx.compose.runtime.LaunchedEffect(Unit) { editorRevealed = true }
+                                    com.example.ui.components.TrainPilotAnimatedDisclosure(visible = editorRevealed) {
+                                        // Liquid: the editor sits in its own darker inset panel (clear edge to the header above);
+                                        // every other theme keeps the divider line.
+                                        val panelShape = SoftShape(16.dp)
+                                        Column(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 10.dp)
+                                                .testTag("home_inline_program_editor")
+                                                .then(if (palette.isLiquidGlass) Modifier.clip(panelShape)
+                                                    .background(Color.Black.copy(alpha = .16f), panelShape)
+                                                    .border(1.dp, palette.textPrimary.copy(alpha = .14f), panelShape)
+                                                    .padding(8.dp) else Modifier),
+                                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            if (!palette.isLiquidGlass) androidx.compose.material3.HorizontalDivider(color = palette.cardBorder.copy(alpha = 0.65f))
+                                            inlineProgramEditor()
+                                        }
                                     }
                                 }
                               }
