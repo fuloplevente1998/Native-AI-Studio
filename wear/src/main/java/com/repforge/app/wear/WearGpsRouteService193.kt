@@ -44,7 +44,7 @@ class WearGpsRouteService193 : Service(),LocationListener {
         }
         workoutId=current.workoutId;sourceNode=intent.getStringExtra("sourceNode").orEmpty();targetNode=intent.getStringExtra("targetNode").orEmpty()
         if(!GpsRoutePacket193.id(sourceNode)||!GpsRoutePacket193.id(targetNode)||sourceNode==targetNode) { promoteBeforeRefusal();finish(true,"unavailable");return START_NOT_STICKY }
-        if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED) { finish(true,"permission");return START_NOT_STICKY }
+        if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED) { promoteBeforeRefusal();finish(true,"permission");return START_NOT_STICKY }
         try {
             promote()
             if(manager?.allProviders?.contains(LocationManager.GPS_PROVIDER)!=true) { finish(true,"unavailable");return START_NOT_STICKY }
@@ -60,10 +60,10 @@ class WearGpsRouteService193 : Service(),LocationListener {
         if(Build.VERSION.SDK_INT>=34)startForeground(193,notice,ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)else startForeground(193,notice)
         foregroundStarted=true
     }
-    /** startForegroundService obliges a fresh service to become foreground once, even when it then refuses the start. Without
-     *  the location permission the location-typed promotion is impossible, so that refusal stops as before. */
+    /** startForegroundService obliges a fresh service to become foreground once, even when it then refuses the start. From API 34
+     *  the location-typed promotion needs the location permission, so without it that refusal stops as before. */
     private fun promoteBeforeRefusal() {
-        if(foregroundStarted||checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED)return
+        if(foregroundStarted||(Build.VERSION.SDK_INT>=34&&checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED))return
         try{promote()}catch(_:Exception){}
     }
     private fun owned(w: WearWorkout)=WearGps193.owns(w)
