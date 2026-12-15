@@ -18,14 +18,18 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.localization.LocalTrainPilotStrings
+import com.example.model.AppLanguage
 import com.example.ui.theme.LocalTrainPilotPalette
 
 /** Use the active palette's contrast for a neutral measurement and its accent for selection. */
@@ -53,16 +57,37 @@ fun chartNearestByFraction(x: Float, width: Float, fractions: List<Float>): Int 
     return fractions.indices.minByOrNull { kotlin.math.abs(fractions[it] - f) } ?: 0
 }
 
-/** Tap on a line chart selects the nearest point; [nearest] maps (x, width) to an index. */
+/** The point a "previous" ([direction] -1) or "next" (+1) action selects; null when that way has no point. */
+fun chartStepTarget(count: Int, selected: Int, direction: Int): Int? {
+    if (count <= 1) return null
+    if (selected !in 0 until count) return if (direction > 0) 0 else count - 1
+    return (selected + direction).takeIf { it in 0 until count }
+}
+
+fun chartStepLabel(language: AppLanguage, next: Boolean): String = when (language) {
+    AppLanguage.HU -> if (next) "Következő pont" else "Előző pont"
+    AppLanguage.EN -> if (next) "Next point" else "Previous point"
+    AppLanguage.DE -> if (next) "Nächster Punkt" else "Vorheriger Punkt"
+    AppLanguage.RO -> if (next) "Punctul următor" else "Punctul anterior"
+}
+
+/**
+ * Tap on a line chart selects the nearest point; [nearest] maps (x, width) to an index. A tap is not the
+ * only way in: with [pointCount] and [selectedIndex] the chart also offers previous/next point actions to
+ * assistive technology (screen reader, switch access), which cannot aim at a drawn point.
+ */
 @Composable
 fun Modifier.trainPilotChartTap(
     key: Any?,
     nearest: (Float, Float) -> Int,
     selectedLabel: String? = null,
+    pointCount: Int = 0,
+    selectedIndex: Int = -1,
     onSelect: (Int) -> Unit
 ): Modifier {
     val currentNearest = rememberUpdatedState(nearest)
     val currentOnSelect = rememberUpdatedState(onSelect)
+    val language = LocalTrainPilotStrings.current.language
     val glass = LocalTrainPilotPalette.current.isLiquidGlass
     val source = if (glass) remember { MutableInteractionSource() } else null
     val visual = if (source != null) glassTouchBubble(source, true, SoftShape(6.dp)) else this
@@ -82,6 +107,14 @@ fun Modifier.trainPilotChartTap(
         }
     }.semantics {
         if (selectedLabel != null) stateDescription = selectedLabel
+        if (pointCount > 1) customActions = listOfNotNull(
+            chartStepTarget(pointCount, selectedIndex, -1)?.let { target ->
+                CustomAccessibilityAction(chartStepLabel(language, next = false)) { currentOnSelect.value(target); true }
+            },
+            chartStepTarget(pointCount, selectedIndex, 1)?.let { target ->
+                CustomAccessibilityAction(chartStepLabel(language, next = true)) { currentOnSelect.value(target); true }
+            }
+        )
     }
 }
 

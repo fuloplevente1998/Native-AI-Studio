@@ -14,8 +14,8 @@ android {
         applicationId = "com.TrainPilot.com"
         minSdk = 30
         targetSdk = 36
-        versionCode = 287602 // Play scheme: release 2876, Wear suffix 02
-        versionName = "1.7.11-test572"
+        versionCode = 287702 // Play scheme: release 2877, Wear suffix 02
+        versionName = "1.7.12"
         // Debug-only visual preview instrumentation (trainpilot-wear-visual-preview.yml); no release effect.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -51,7 +51,6 @@ android {
 dependencies {
     implementation(project(":shared"))
     implementation("androidx.activity:activity-compose:1.10.1")
-    implementation("androidx.fragment:fragment:1.8.6")
     implementation("androidx.health:health-services-client:1.1.0")
     implementation(libs.guava)
     implementation("androidx.wear.tiles:tiles:1.5.0")
@@ -59,7 +58,6 @@ dependencies {
     implementation("androidx.wear.watchface:watchface-complications-data-source:1.2.1")
     implementation(libs.androidx.wear.remote.interactions)
     implementation("androidx.wear.compose:compose-foundation:1.5.0")
-    implementation("androidx.wear.compose:compose-material:1.5.0")
     implementation("androidx.wear.compose:compose-material3:1.5.0")
     implementation(libs.play.services.wearable)
     implementation(libs.kotlinx.coroutines.android)

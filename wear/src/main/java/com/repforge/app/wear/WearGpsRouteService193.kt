@@ -21,6 +21,7 @@ class WearGpsRouteService193 : Service(),LocationListener {
     private var sampler: GpsRouteSampler193?=null
     private var listening=false
     private var stopping=false
+    private var foregroundStarted=false
     private var totalPoints=0
     private var manager: LocationManager?=null
     private val poll=object:Runnable { override fun run() { if(!stopping) { reconcile();if(!stopping)handler.postDelayed(this,1000) } } }
@@ -37,13 +38,15 @@ class WearGpsRouteService193 : Service(),LocationListener {
             try{WearGps193.arm(this,workoutId,false);finish(false,"stopped")}catch(_:Exception){finish(true,"storage")};return START_NOT_STICKY
         }
         val current=WorkoutSnapshotStore.load(this)
-        if(intent==null||current==null||current.workoutId!=intent.getStringExtra("workoutId")||!WearGps193.armed(this,current.workoutId)||!owned(current)) { if(workoutId.isEmpty())stopSelf();return START_NOT_STICKY }
+        if(intent==null||current==null||current.workoutId!=intent.getStringExtra("workoutId")||!WearGps193.armed(this,current.workoutId)||!owned(current)) {
+            if(workoutId.isEmpty()) { promoteBeforeRefusal();stopForeground(STOP_FOREGROUND_REMOVE);stopSelf() }
+            return START_NOT_STICKY
+        }
         workoutId=current.workoutId;sourceNode=intent.getStringExtra("sourceNode").orEmpty();targetNode=intent.getStringExtra("targetNode").orEmpty()
-        if(!GpsRoutePacket193.id(sourceNode)||!GpsRoutePacket193.id(targetNode)||sourceNode==targetNode) { finish(true,"unavailable");return START_NOT_STICKY }
-        if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED) { finish(true,"permission");return START_NOT_STICKY }
+        if(!GpsRoutePacket193.id(sourceNode)||!GpsRoutePacket193.id(targetNode)||sourceNode==targetNode) { promoteBeforeRefusal();finish(true,"unavailable");return START_NOT_STICKY }
+        if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED) { promoteBeforeRefusal();finish(true,"permission");return START_NOT_STICKY }
         try {
-            val notice=notification()
-            if(Build.VERSION.SDK_INT>=34)startForeground(193,notice,ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)else startForeground(193,notice)
+            promote()
             if(manager?.allProviders?.contains(LocationManager.GPS_PROVIDER)!=true) { finish(true,"unavailable");return START_NOT_STICKY }
             if(!locationAvailable()) { finish(true,"locationOff");return START_NOT_STICKY }
             if(binding.isEmpty()&&sampler==null)WearGps193.recover(this,true)
@@ -51,6 +54,17 @@ class WearGpsRouteService193 : Service(),LocationListener {
             stopping=false;handler.removeCallbacks(poll);reconcile();if(!stopping)handler.postDelayed(poll,1000)
         }catch(_:SecurityException){finish(true,"permission")}catch(_:Exception){finish(true,"storage")}
         return START_NOT_STICKY
+    }
+    private fun promote() {
+        val notice=notification()
+        if(Build.VERSION.SDK_INT>=34)startForeground(193,notice,ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)else startForeground(193,notice)
+        foregroundStarted=true
+    }
+    /** startForegroundService obliges a fresh service to become foreground once, even when it then refuses the start. From API 34
+     *  the location-typed promotion needs the location permission, so without it that refusal stops as before. */
+    private fun promoteBeforeRefusal() {
+        if(foregroundStarted||(Build.VERSION.SDK_INT>=34&&checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED))return
+        try{promote()}catch(_:Exception){}
     }
     private fun owned(w: WearWorkout)=WearGps193.owns(w)
     private fun locationAvailable()=manager?.isLocationEnabled==true&&manager?.isProviderEnabled(LocationManager.GPS_PROVIDER)==true

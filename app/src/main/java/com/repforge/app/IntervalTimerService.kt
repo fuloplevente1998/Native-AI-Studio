@@ -552,10 +552,10 @@ class IntervalTimerService : Service() {
         }
         if (ARM == intent.action) {
             val requested = intent.getStringExtra("workoutId")
-            if (!PhoneOwnership193.phoneAllowed(this, requested.orEmpty())) return START_NOT_STICKY
-            if (requested.isNullOrEmpty() || intent.getLongExtra("generation", 0L) <= 0L) return START_NOT_STICKY
+            if (!PhoneOwnership193.phoneAllowed(this, requested.orEmpty())) return refuseArm()
+            if (requested.isNullOrEmpty() || intent.getLongExtra("generation", 0L) <= 0L) return refuseArm()
             if (timeline != null && !stopped && "complete" != timeline!!.at(now()).phase && requested != workoutId) {
-                return START_NOT_STICKY
+                return refuseArm()
             }
             if (requested != armedWorkoutId) {
                 handler.removeCallbacks(expire)
@@ -569,7 +569,7 @@ class IntervalTimerService : Service() {
             handler.postDelayed(stopwatchTick, 1000L)
             language = intent.getStringExtra("language") ?: "en"
             channel()
-            startForeground(NOTIFICATION, notification())
+            startForeground(NOTIFICATION, notification()); foregroundStarted = true
             handler.removeCallbacks(workoutNotificationTick)
             handler.postDelayed(workoutNotificationTick, 1000L)
             try {
@@ -594,13 +594,29 @@ class IntervalTimerService : Service() {
             began = SystemClock.elapsedRealtime()
             running = true
             channel()
-            startForeground(NOTIFICATION, notification())
+            startForeground(NOTIFICATION, notification()); foregroundStarted = true
             acquire()
             handler.post(tick)
             save()
         } catch (_: Exception) {
             running = false
             release()
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+        }
+        return START_NOT_STICKY
+    }
+
+    private var foregroundStarted = false
+
+    /** Refused ARM (checks unchanged): startForegroundService() obliges a not yet foreground service to call startForeground() before stopping. */
+    private fun refuseArm(): Int {
+        if (!foregroundStarted) {
+            runCatching {
+                channel()
+                startForeground(NOTIFICATION, NotificationCompat.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_stat_trainpilot)
+                    .setContentTitle("TrainPilot").setOngoing(true).build())
+            }
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
         }

@@ -2,7 +2,7 @@ package com.example.ui.screens
 
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassTile
-import com.example.ui.theme.trainPilotGlassMaterial
+import com.example.ui.theme.expandableGlassMaterial
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.GlassMaterialRole
 
@@ -200,7 +200,7 @@ fun StudioGoogleCloudSyncCard(
         color = palette.glassCardFill(palette.surfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .trainPilotGlassMaterial(palette, SoftShape(20.dp))
+            .expandableGlassMaterial(palette, SoftShape(20.dp), cloudExpanded)
             .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(20.dp))
             .trainPilotAnimatedExpansion()
             .testTag("studio_google_cloud_card")

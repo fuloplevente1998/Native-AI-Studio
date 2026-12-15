@@ -28,6 +28,7 @@ internal fun StudioTodayStatusGrid(state: TrainPilotUiState, compact: Boolean = 
     }
     val pulse = state.todayPulseReading
     val recovery = state.todayRecoveryReading
+    val today = com.example.ui.components.rememberToday()
     val pulseName = when {
         pulse?.averageBpm != null -> tr("Napi átlagpulzus", "Daily Avg HR", "Ø Tagespuls", "Puls mediu zilnic")
         pulse?.lastBpm != null -> tr("Utolsó mérés", "Last Reading", "Letzte Messung", "Ultima măsurătoare")
@@ -45,7 +46,7 @@ internal fun StudioTodayStatusGrid(state: TrainPilotUiState, compact: Boolean = 
         Triple("calories", if (compact) tr("Aktív kcal", "Active kcal", "Aktive kcal", "kcal active") else tr("Aktív kalória", "Active Calories", "Aktive Kalorien", "Calorii active"), if ("activeCalories" in state.dailyHealthAvailableFields) "${state.activeCaloriesKcal} kcal" else "—"),
         Triple("pulse", pulseName, pulseValue),
         Triple("steps", tr("Lépések", "Steps", "Schritte", "Pași"), if ("steps" in state.dailyHealthAvailableFields) "${state.dailySteps}" else "—"),
-        Triple("workout", tr("Mai edzés", "Today's Workout", "Heutiges Training", "Antrenament azi"), "${state.loggedWorkouts.workoutsOn(LocalDate.now()).size}"),
+        Triple("workout", tr("Mai edzés", "Today's Workout", "Heutiges Training", "Antrenament azi"), "${state.loggedWorkouts.workoutsOn(today).size}"),
         Triple("recovery", tr("Regeneráció", "Recovery", "Erholung", "Recuperare"), recovery?.coachScore?.let { "${it.roundToInt()}/100" } ?: "—")
     )
     val icons = listOf(Icons.Default.Bedtime, Icons.Default.LocalFireDepartment, Icons.Default.Favorite,

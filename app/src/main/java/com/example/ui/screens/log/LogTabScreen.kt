@@ -122,7 +122,7 @@ fun LogTabScreen(
     )
 
     val palette = LocalTrainPilotPalette.current
-    val today = remember { java.time.LocalDate.now() }
+    val today = com.example.ui.components.rememberToday()
     var currentYearMonth by androidx.compose.runtime.saveable.rememberSaveable(
         stateSaver = androidx.compose.runtime.saveable.Saver<java.time.YearMonth, String>(
             save = { it.toString() }, restore = { java.time.YearMonth.parse(it) })
@@ -166,7 +166,8 @@ fun LogTabScreen(
         intervalStartDay != null ->
             trL(uiState.language, "Innentől: $monthPrefixDisplay ${intervalStartDay}. (válassz zárónapot)", "From: $monthPrefixDisplay ${intervalStartDay}. (select end day)", "Ab: $monthPrefixDisplay ${intervalStartDay}. (Endtag wählen)", "De la: $monthPrefixDisplay ${intervalStartDay}. (alege ziua finală)")
         filterAllMonths ->
-            trL(uiState.language, "Összes hónap (${today.year})", "All months (${today.year})", "Alle Monate (${today.year})", "Toate lunile (${today.year})")
+            // The filter lists every logged month of every year, so the label must not name only the current year.
+            trL(uiState.language, "Összes hónap", "All months", "Alle Monate", "Toate lunile")
         else ->
             monthFullHu
     }

@@ -1,6 +1,8 @@
 package com.example.ui.components
 
 import com.example.ui.theme.glassTintedTile
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.LocalGlassChromeUnderlap
@@ -201,7 +203,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                         // Only a problem (or a narrow layout without the in-row dot) shows the full status line.
                         if (state.showWatchWorkoutControls && (measurementLevel == 3 || (!indicatorInRow && measurementLevel != 0)))
                             measurementStatus?.let {
-                                Text(it, color = if (measurementLevel == 3) palette.warning else palette.textSecondary,
+                                Text(com.repforge.app.NativeStatusText.localize(it, state.language.code), color = if (measurementLevel == 3) palette.warning else palette.textSecondary,
                                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("watch_measurement_status"))
                             }
                         if (state.watchControlPending) Text(actionLabel, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
@@ -249,13 +251,17 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                                     Row(Modifier.padding(4.dp), verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         val dim = palette.textSecondary.copy(alpha = if (enabled) 0.65f else 0.4f)
+                                        // FIXES 193: in Liquid the chosen side is the approved marked selection (theme glass, glossy rim, glow).
+                                        val markedOwner = remember(palette) { palette.markedSelectionPaint() }
                                         listOf(true to Icons.Default.PhoneAndroid, false to Icons.Default.Watch).forEach { (isPhone, icon) ->
                                             val active = state.phoneControlsWorkout == isPhone
-                                            Box(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(50))
-                                                .then(if (active) Modifier.background(palette.glassControlFill(palette.primary, GlassMaterialRole.Selection)) else Modifier),
+                                            val half = RoundedCornerShape(50)
+                                            Box(Modifier.weight(1f).fillMaxHeight()
+                                                .then(if (active && palette.isLiquidGlass) Modifier.markedSelectionSurface(markedOwner, half, 1.5.dp)
+                                                    else Modifier.clip(half).then(if (active) Modifier.background(palette.glassControlFill(palette.primary, GlassMaterialRole.Selection)) else Modifier)),
                                                 contentAlignment = Alignment.Center) {
                                                 Icon(icon, contentDescription = null,
-                                                    tint = if (active) (if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary) else dim,
+                                                    tint = if (active) (if (palette.isLiquidGlass) markedOwner.onFill else palette.onPrimary) else dim,
                                                     modifier = Modifier.size(18.dp))
                                             }
                                         }

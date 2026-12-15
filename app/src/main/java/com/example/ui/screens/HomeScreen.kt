@@ -529,7 +529,7 @@ fun HomeScreen(
     }
     todayTile?.let { tile ->
         StudioTodayStatusDetailSheet(
-            state, strings, tile, java.time.LocalDate.now(),
+            state, strings, tile, com.example.ui.components.rememberToday(),
             onDismiss = { todayTile = null },
             onOpenJournal = onOpenHealthJournal,
             onTogglePulseTrend = onTogglePulseTrend,

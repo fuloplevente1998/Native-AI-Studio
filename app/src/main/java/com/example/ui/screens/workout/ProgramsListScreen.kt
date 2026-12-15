@@ -88,6 +88,9 @@ import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.viewmodel.INLINE_EDITOR_HOST_PROGRAMS
 
+/** FIXES 193: the Programs page content is as wide as the header navigation (was the 12 dp screen gutter plus inner padding). */
+private val ProgramsPageGutter = 4.dp
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProgramsListScreen(
@@ -497,13 +500,13 @@ fun ProgramsListScreen(
                 title = strings.programsShortcutTitle,
                 onBack = onBack,
                 onOpenSettings = onOpenSettings,
-                modifier = Modifier.padding(horizontal = TrainPilotCardSpacing.ScreenGutter)
+                modifier = Modifier.padding(horizontal = ProgramsPageGutter)
             )
         } else {
             Spacer(Modifier.height(com.example.ui.theme.LocalGlassTopInset.current + com.example.ui.theme.MainTabContentGap))
         }
         Column(
-            modifier = Modifier.padding(horizontal = TrainPilotCardSpacing.ScreenGutter),
+            modifier = Modifier.padding(horizontal = ProgramsPageGutter),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             // Segmented Pill: Alap programok (Left) | Saját programok (Right)
@@ -605,9 +608,10 @@ fun ProgramsListScreen(
         }
 
         Spacer(Modifier.height(4.dp))
-        val listTopShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
+        // FIXES 193: one fully rounded frame (the square bottom corners read as a white rectangle) and a gutter as narrow as the header.
+        val listTopShape = RoundedCornerShape(26.dp)
         com.example.ui.theme.GlassScrollChrome(
-            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = TrainPilotCardSpacing.ScreenGutter).clip(listTopShape),
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = ProgramsPageGutter).clip(listTopShape),
             rootInset = 0.dp,
             localWindow = true,
             panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel(),

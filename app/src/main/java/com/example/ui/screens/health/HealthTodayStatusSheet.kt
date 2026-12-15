@@ -397,7 +397,7 @@ internal fun StudioTodayStatusDetailSheet(
                                         Canvas(Modifier.fillMaxSize().padding(horizontal = 9.dp, vertical = 7.dp)
                                             .testTag("health_pulse_real_trend")
                                             .trainPilotChartTap(fractions, { x, w -> com.example.ui.components.chartNearestByFraction(x, w, fractions) },
-                                                selectedLabel = selectedLabel) { selectedPulse = it }) {
+                                                selectedLabel = selectedLabel, pointCount = fractions.size, selectedIndex = selectedPulse) { selectedPulse = it }) {
                                             val first = java.time.Instant.parse(readings.first().timeIso).toEpochMilli()
                                             val last = java.time.Instant.parse(readings.last().timeIso).toEpochMilli()
                                             val delta = (last - first).coerceAtLeast(1L).toFloat()

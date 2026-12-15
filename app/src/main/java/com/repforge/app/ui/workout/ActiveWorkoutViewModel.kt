@@ -308,7 +308,8 @@ class ActiveWorkoutViewModel(application: Application) : AndroidViewModel(applic
     private fun loadExerciseLibrary() {
         viewModelScope.launch(Dispatchers.IO) {
             val list = runCatching { database.exerciseLibraryDao().getAllExercises() }.getOrElse { emptyList() }
-            _uiState.value = _uiState.value.copy(availableLibraryExercises = list)
+            // On the IO thread: an atomic update, so a concurrent main-thread state change is never overwritten.
+            _uiState.update { it.copy(availableLibraryExercises = list) }
         }
     }
 

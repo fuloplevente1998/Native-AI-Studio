@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.model.AppLanguage
 import com.example.model.WorkoutGoalPeriod
+import com.example.model.workoutsInPeriodToDate
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.repforge.app.ui.theme.trainPilotBorder
@@ -76,8 +77,12 @@ data class WeeklyGoalSummary(
 fun weeklyGoalSummary(state: TrainPilotUiState, today: LocalDate = LocalDate.now()): WeeklyGoalSummary {
     val week = (6 downTo 0).map { today.minusDays(it.toLong()).toString() }.toSet()
     val measured = state.weeklyHealthDays.filter { it.dateIso in week && it.stepsAvailable }.distinctBy { it.dateIso }
+    // Derived from the history for the given day, never from a count stored earlier, so it rolls over at
+    // midnight. Only a state that carries no history list at all keeps the supplied number.
+    val done = if (state.loggedWorkouts.isEmpty()) state.workoutGoalCompleted
+        else state.loggedWorkouts.workoutsInPeriodToDate(state.workoutGoalPeriod, today).size
     return WeeklyGoalSummary(
-        workoutsDone = state.workoutGoalCompleted,
+        workoutsDone = done,
         workoutsTarget = state.workoutGoalTarget,
         monthly = state.workoutGoalPeriod == WorkoutGoalPeriod.MONTHLY,
         steps = measured.takeIf { it.isNotEmpty() }?.sumOf { it.steps },
@@ -148,7 +153,7 @@ fun WeeklyGoalsCompact(
                         tint = p.primary, modifier = Modifier.size(18.dp))
                 }
                 if (expanded != true) {
-                    val s = weeklyGoalSummary(state)
+                    val s = weeklyGoalSummary(state, rememberToday())
                     val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
                     val period = if (s.monthly) wgTr(lang, "Edzés (hó)", "Workouts (mo)", "Trainings (Mon.)", "Antr. (lună)")
                         else wgTr(lang, "Edzés", "Workouts", "Trainings", "Antrenamente")

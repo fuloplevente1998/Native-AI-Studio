@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.CancellationException
 import com.repforge.app.NativeDataReplacement
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -78,7 +79,7 @@ internal fun TrainPilotViewModel.parseUserEnteredDateToLocalDate(rawDate: String
  * replaced in place (same primary key), so an edit never leaves the old measurement behind.
  */
 fun TrainPilotViewModel.saveNewBodyWeight(weightKg: Float, dateStr: String = "", editingId: String? = null) {
-    if (weightKg <= 20f || weightKg >= 350f) {
+    if (!com.example.model.BodyWeightInput.isAccepted(weightKg)) {
         _uiState.update {
             it.copy(
                 statusBannerMessage = tr(
@@ -113,36 +114,40 @@ fun TrainPilotViewModel.saveNewBodyWeight(weightKg: Float, dateStr: String = "",
     }
     scope.launch(Dispatchers.IO) {
         try {
-            val repository = com.repforge.app.ui.progress.NativeWeightJournalRepository(context, db)
-            val editId = editingId?.takeIf { it.isNotBlank() }
-            if (editId == null) {
-                repository.add(weightKg.toDouble(), dayKey)
-            } else {
-                val expected = db.bodyWeightDao().getWeightById(editId)
-                    ?: throw com.repforge.app.ui.progress.NativeWeightJournalRepository.ChangedEntry()
-                repository.edit(expected, weightKg.toDouble(), dayKey)
-            }
-            val allWeights = db.bodyWeightDao().getAllWeights()
-            val mappedLogs = mapBodyWeightEntitiesToLogItems(allWeights)
-            val loosePhotoCount = com.repforge.app.NativeLoosePhotos.count(db)
-            val verified = db.bodyWeightDao().getWeightJournalSummary()
-            val latestByDayKey = mappedLogs.lastOrNull()?.kg ?: verified.currentKg?.toFloat() ?: weightKg
-            withContext(Dispatchers.Main) {
-                _uiState.update {
-                    it.copy(
-                        currentBodyWeightKg = latestByDayKey,
-                        bodyWeightLogs = mappedLogs,
-                        privatePhotoCount = it.loggedWorkouts.sumOf { workout -> workout.photoCount } +
-                            mappedLogs.sumOf { weight -> weight.photoCount } + loosePhotoCount,
-                        showAddWeightDialog = false,
-                        statusBannerMessage = tr(
-                            "Testsúlymérés sikeresen elmentve ($dayKey): $weightKg kg",
-                            "Body weight saved ($dayKey): $weightKg kg",
-                            "Körpergewicht gespeichert ($dayKey): $weightKg kg",
-                            "Greutate corporală salvată ($dayKey): $weightKg kg",
-                            it.language
+            // Durable write and state update are one unit: a configuration change cancels the Activity scope,
+            // and a write that already happened must still reach the state (else the dialog stays and a retry duplicates it).
+            withContext(NonCancellable) {
+                val repository = com.repforge.app.ui.progress.NativeWeightJournalRepository(context, db)
+                val editId = editingId?.takeIf { it.isNotBlank() }
+                if (editId == null) {
+                    repository.add(weightKg.toDouble(), dayKey)
+                } else {
+                    val expected = db.bodyWeightDao().getWeightById(editId)
+                        ?: throw com.repforge.app.ui.progress.NativeWeightJournalRepository.ChangedEntry()
+                    repository.edit(expected, weightKg.toDouble(), dayKey)
+                }
+                val allWeights = db.bodyWeightDao().getAllWeights()
+                val mappedLogs = mapBodyWeightEntitiesToLogItems(allWeights)
+                val loosePhotoCount = com.repforge.app.NativeLoosePhotos.count(db)
+                val verified = db.bodyWeightDao().getWeightJournalSummary()
+                val latestByDayKey = mappedLogs.lastOrNull()?.kg ?: verified.currentKg?.toFloat() ?: weightKg
+                withContext(Dispatchers.Main) {
+                    _uiState.update {
+                        it.copy(
+                            currentBodyWeightKg = latestByDayKey,
+                            bodyWeightLogs = mappedLogs,
+                            privatePhotoCount = it.loggedWorkouts.sumOf { workout -> workout.photoCount } +
+                                mappedLogs.sumOf { weight -> weight.photoCount } + loosePhotoCount,
+                            showAddWeightDialog = false,
+                            statusBannerMessage = tr(
+                                "Testsúlymérés sikeresen elmentve ($dayKey): $weightKg kg",
+                                "Body weight saved ($dayKey): $weightKg kg",
+                                "Körpergewicht gespeichert ($dayKey): $weightKg kg",
+                                "Greutate corporală salvată ($dayKey): $weightKg kg",
+                                it.language
+                            )
                         )
-                    )
+                    }
                 }
             }
         } catch (e: Throwable) {
@@ -183,29 +188,33 @@ fun TrainPilotViewModel.deleteBodyWeightLog(id: String) {
     }
     scope.launch(Dispatchers.IO) {
         try {
-            val expected = db.bodyWeightDao().getWeightById(id)
-                ?: throw com.repforge.app.ui.progress.NativeWeightJournalRepository.ChangedEntry()
-            com.repforge.app.ui.progress.NativeWeightJournalRepository(context, db).delete(expected)
-            val allWeights = db.bodyWeightDao().getAllWeights()
-            val mappedLogs = mapBodyWeightEntitiesToLogItems(allWeights)
-            val loosePhotoCount = com.repforge.app.NativeLoosePhotos.count(db)
-            val summary = db.bodyWeightDao().getWeightJournalSummary()
-            val latestKg = mappedLogs.lastOrNull()?.kg ?: summary.currentKg?.toFloat() ?: 0f
-            withContext(Dispatchers.Main) {
-                _uiState.update {
-                    it.copy(
-                        bodyWeightLogs = mappedLogs,
-                        currentBodyWeightKg = latestKg,
-                        privatePhotoCount = it.loggedWorkouts.sumOf { workout -> workout.photoCount } +
-                            mappedLogs.sumOf { weight -> weight.photoCount } + loosePhotoCount,
-                        statusBannerMessage = tr(
-                            "Testsúlymérés törölve.",
-                            "Body weight entry deleted.",
-                            "Körpergewichtseintrag gelöscht.",
-                            "Înregistrare greutate ștearsă.",
-                            it.language
+            // Same unit as the save: the delete is durable, so its state update must not be lost to a rotation.
+            // (The failure branch below keeps the entry in the list.)
+            withContext(NonCancellable) {
+                val expected = db.bodyWeightDao().getWeightById(id)
+                    ?: throw com.repforge.app.ui.progress.NativeWeightJournalRepository.ChangedEntry()
+                com.repforge.app.ui.progress.NativeWeightJournalRepository(context, db).delete(expected)
+                val allWeights = db.bodyWeightDao().getAllWeights()
+                val mappedLogs = mapBodyWeightEntitiesToLogItems(allWeights)
+                val loosePhotoCount = com.repforge.app.NativeLoosePhotos.count(db)
+                val summary = db.bodyWeightDao().getWeightJournalSummary()
+                val latestKg = mappedLogs.lastOrNull()?.kg ?: summary.currentKg?.toFloat() ?: 0f
+                withContext(Dispatchers.Main) {
+                    _uiState.update {
+                        it.copy(
+                            bodyWeightLogs = mappedLogs,
+                            currentBodyWeightKg = latestKg,
+                            privatePhotoCount = it.loggedWorkouts.sumOf { workout -> workout.photoCount } +
+                                mappedLogs.sumOf { weight -> weight.photoCount } + loosePhotoCount,
+                            statusBannerMessage = tr(
+                                "Testsúlymérés törölve.",
+                                "Body weight entry deleted.",
+                                "Körpergewichtseintrag gelöscht.",
+                                "Înregistrare greutate ștearsă.",
+                                it.language
+                            )
                         )
-                    )
+                    }
                 }
             }
         } catch (e: Throwable) {

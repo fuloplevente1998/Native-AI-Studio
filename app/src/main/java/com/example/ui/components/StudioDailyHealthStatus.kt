@@ -29,7 +29,7 @@ internal fun StudioDailyHealthStatus(state: TrainPilotUiState, showRefreshButton
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }
-    val current = state.dailyHealthDate == LocalDate.now().toString()
+    val current = state.dailyHealthDate == rememberToday().toString()
     val fields = if (current) state.dailyHealthAvailableFields else emptySet()
     val last = runCatching { DateTimeFormatter.ofPattern("yyyy.MM.dd. HH:mm")
         .withZone(ZoneId.systemDefault()).format(Instant.parse(state.dailyHealthLastSyncIso)) }.getOrDefault(

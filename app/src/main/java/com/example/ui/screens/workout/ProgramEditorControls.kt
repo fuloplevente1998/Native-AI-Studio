@@ -199,7 +199,7 @@ internal fun EditorStepperBox(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 com.example.ui.components.CapsuleStepperButton(onMinus, Icons.Default.Remove, strings.decreaseValueDesc,
-                    "editor_stepper_minus", filled = false)
+                    "editor_stepper_minus", filled = false, glow = prominent)
                 Text(
                     text = valueText,
                     style = (if (liquid) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleSmall)
@@ -207,7 +207,7 @@ internal fun EditorStepperBox(
                     color = palette.textPrimary
                 )
                 com.example.ui.components.CapsuleStepperButton(onPlus, Icons.Default.Add, strings.increaseValueDesc,
-                    "editor_stepper_plus", filled = true)
+                    "editor_stepper_plus", filled = true, glow = prominent)
             }
         }
     }

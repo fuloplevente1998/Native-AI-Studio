@@ -170,8 +170,14 @@ fun ActiveOutdoorGpsScreen(
     }
 
     val lang = uiState.language
+    // The GPS privacy switch is checked before any session or service start, with a readable message.
+    val gpsBlockedByPrivacy = {
+        val blocked = !com.repforge.app.NativePrivacyControls.enabled(context, com.repforge.app.NativePrivacyControls.GPS)
+        if (blocked) serviceErrorMsg = com.repforge.app.NativePrivacyControls.gpsDisabledMessage(lang.name)
+        blocked
+    }
     val startNativeGpsTracking = {
-        if (!startRequested && (!isStarted || isPaused)) {
+        if (!startRequested && (!isStarted || isPaused) && !gpsBlockedByPrivacy()) {
             startRequested = true
             serviceErrorMsg = tr(
                 lang,
@@ -516,7 +522,8 @@ fun ActiveOutdoorGpsScreen(
             if (gpsActive) {
                 hasLocationPermission = ContextCompat.checkSelfPermission(context,
                     Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                if (!hasLocationPermission) permissionLauncher.launch(arrayOf(
+                if (gpsBlockedByPrivacy()) Unit
+                else if (!hasLocationPermission) permissionLauncher.launch(arrayOf(
                     Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
                 else startNativeGpsTracking()
             } else startIndoorMeasurement()

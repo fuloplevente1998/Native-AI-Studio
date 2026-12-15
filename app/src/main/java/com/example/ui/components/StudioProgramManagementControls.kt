@@ -111,9 +111,9 @@ internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: B
         val palette = com.example.ui.theme.LocalTrainPilotPalette.current
         if (palette.isLiquidGlass) {
             // FIXES 192: a visible semantic delete tile (the glass scene made the bare red icon vanish).
-            val tile = com.repforge.app.ui.theme.SoftShape(12.dp)
+            val tile = com.repforge.app.ui.theme.SoftShape(14.dp)
             androidx.compose.foundation.layout.Box(
-                androidx.compose.ui.Modifier.size(40.dp)
+                androidx.compose.ui.Modifier.size(56.dp, 48.dp)
                     .clip(tile)
                     .background(com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeBackground.copy(alpha = .55f), tile)
                     .border(1.5.dp, com.repforge.app.ui.theme.TrainPilotActionAppearance.DARK_NEGATIVE_OUTLINE, tile),
