@@ -51,6 +51,8 @@ android {
 dependencies {
     implementation(project(":shared"))
     implementation("androidx.activity:activity-compose:1.10.1")
+    // Marad: nélküle a release lint (InvalidFragmentVersionForActivityResult) a régi tranzitív Fragmentet jelzi.
+    implementation("androidx.fragment:fragment:1.8.6")
     implementation("androidx.health:health-services-client:1.1.0")
     implementation(libs.guava)
     implementation("androidx.wear.tiles:tiles:1.5.0")

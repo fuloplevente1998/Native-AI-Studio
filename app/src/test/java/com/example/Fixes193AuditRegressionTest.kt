@@ -285,7 +285,7 @@ class Fixes193AuditRegressionTest {
         // kotlinx-serialization-json stays: dropping it broke the dependency resolution of navigation-compose in CI.
         assertTrue(appBuild.contains("libs.kotlinx.serialization.json"))
         assertTrue(catalog.contains("kotlinx-serialization-json"))
-        assertFalse(wearBuild.contains("androidx.fragment:fragment"))
+        assertTrue(wearBuild.contains("androidx.fragment:fragment:1.8.6"))
         assertFalse(wearBuild.contains("androidx.wear.compose:compose-material:"))
         assertTrue(wearBuild.contains("androidx.wear.compose:compose-material3:"))
         assertFalse(proguard.contains("androidx.wear.compose.material.**"))
