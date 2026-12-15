@@ -238,16 +238,10 @@ class DistanceTrackingService : Service(), LocationListener {
             return START_NOT_STICKY
         }
         if (active) return START_NOT_STICKY
-        if (!NativePrivacyControls.enabled(this, NativePrivacyControls.GPS)) {
-            stopSelf()
-            return START_NOT_STICKY
-        }
+        if (!NativePrivacyControls.enabled(this, NativePrivacyControls.GPS)) return refuseStart()
         val reqKey = intent.getStringExtra("key")
         val reqLang = intent.getStringExtra("language")
-        if (reqKey == null || reqLang == null) {
-            stopSelf()
-            return START_NOT_STICKY
-        }
+        if (reqKey == null || reqLang == null) return refuseStart()
         val requestedMeasurement = intent.getStringExtra("measurementId").orEmpty()
         if (requestedMeasurement.isNotEmpty()) {
             val frame = PhoneWorkoutExecution.store(this).snapshot()
@@ -259,8 +253,7 @@ class DistanceTrackingService : Service(), LocationListener {
                 frame.optBoolean("workoutPaused") || execution.restoreBlocked() || execution.commandsSuspended() ||
                 !PhoneOwnership193.phoneAllowed(this, frame.optString("workoutId")) || activeFrame?.optBoolean("finalizationPending") == true ||
                 activeFrame?.optString("workoutId") != frame.optString("workoutId")) {
-                stopSelf()
-                return START_NOT_STICKY
+                return refuseStart()
             }
             NativeGpsMeasurement.target(frame, binding).resolve(frame)
             nativeWorkoutId = frame.getString("workoutId")
@@ -286,10 +279,7 @@ class DistanceTrackingService : Service(), LocationListener {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                 throw SecurityException("location")
             }
-            if (Build.VERSION.SDK_INT >= 26) {
-                val channel = NotificationChannel(CHANNEL, "TrainPilot GPS", NotificationManager.IMPORTANCE_LOW)
-                getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
-            }
+            ensureChannel()
             if (measurementId.isNotEmpty() && locations?.isProviderEnabled(LocationManager.GPS_PROVIDER) != true) {
                 throw IllegalStateException("locationDisabled")
             }
@@ -307,9 +297,38 @@ class DistanceTrackingService : Service(), LocationListener {
                 "GPS-Messung konnte nicht starten. Genauen Standortzugriff und GPS prüfen.",
                 "Măsurarea GPS nu a pornit. Verifică permisiunea de localizare precisă și GPS."
             )
+            showRefusalNotification()
             stopMeasurement()
             stopSelf()
         }
+        return START_NOT_STICKY
+    }
+
+    private fun ensureChannel() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            val channel = NotificationChannel(CHANNEL, "TrainPilot GPS", NotificationManager.IMPORTANCE_LOW)
+            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+    }
+
+    /**
+     * ContextCompat.startForegroundService() obliges the service to call startForeground() before it
+     * stops, otherwise the system crashes the app. A refused start therefore enters the foreground
+     * once; stopForeground(REMOVE) in stopMeasurement()/refuseStart() removes the notification again.
+     */
+    private fun showRefusalNotification() {
+        try {
+            ensureChannel()
+            startForeground(NOTIFICATION, notification())
+        } catch (_: Exception) {
+            // The OS may refuse a location foreground start; nothing is running that needs cleanup.
+        }
+    }
+
+    private fun refuseStart(): Int {
+        showRefusalNotification()
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
         return START_NOT_STICKY
     }
 

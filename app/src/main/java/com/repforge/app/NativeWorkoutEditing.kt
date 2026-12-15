@@ -273,6 +273,10 @@ internal object NativeWorkoutEditing {
     fun startGps(context: Context, target: NativeWorkoutTarget): JSONObject {
         var frame = project(context)
         target.resolve(frame)
+        // The privacy switch is checked before any state change or service start.
+        check(NativePrivacyControls.enabled(context, NativePrivacyControls.GPS)) {
+            NativePrivacyControls.gpsDisabledMessage(frame.optString("language", "hu"))
+        }
         if (frame.optJSONObject(NativeGpsMeasurement.FIELD)?.optString("state") == "interrupted") frame = interruptGps(context)
         check(!NativeGpsMeasurement.busy(frame)) { "Már van befejezetlen GPS-mérés." }
         check(IntervalTimerService.armed(target.workoutId, target.generation)) { "A háttéridőzítő még nem áll készen." }
