@@ -77,7 +77,7 @@ internal fun EditorNumberBadge(number: Int, selected: Boolean, modifier: Modifie
     Box(modifier.size(28.dp).then(fill).testTag("editor_exercise_badge_$number"), contentAlignment = Alignment.Center) {
         Text(
             text = "$number",
-            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold),
+            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
             color = when {
                 selected && liquid -> marked.onFill
                 selected -> palette.onPrimary

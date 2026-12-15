@@ -101,17 +101,28 @@ internal fun ProgramCardContent(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = progName,
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        lineHeight = 18.sp
-                    ),
-                    color = palette.textPrimary,
-                    maxLines = 2,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    modifier = Modifier.testTag("${tagPrefix}program_title_${program.id}")
-                )
+                // FIXES 192: the header tap opens/closes the editor, so the state is shown right after the title
+                // (inside the title column: the activate/more zones on the right keep their exact place and width).
+                val markedChevron = remember(palette) { palette.markedSelectionPaint() }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = progName,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            lineHeight = 18.sp
+                        ),
+                        color = palette.textPrimary,
+                        maxLines = 2,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false).testTag("${tagPrefix}program_title_${program.id}")
+                    )
+                    Icon(
+                        imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        contentDescription = null,
+                        tint = if (isExpanded) (if (palette.isLiquidGlass) markedChevron.rim else palette.primary) else palette.textSecondary,
+                        modifier = Modifier.padding(start = 2.dp).size(20.dp).testTag("${tagPrefix}program_chevron_${program.id}")
+                    )
+                }
                 Text(
                     text = remember(program, language) { programCardShortSubtitle(program, language) },
                     style = MaterialTheme.typography.labelSmall,
@@ -203,14 +214,6 @@ internal fun ProgramCardContent(
                 }
             }
 
-            // FIXES 192: the header tap opens/closes the editor, so the state is shown (the row has no other cue).
-            val markedChevron = remember(palette) { palette.markedSelectionPaint() }
-            Icon(
-                imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                contentDescription = null,
-                tint = if (isExpanded) (if (palette.isLiquidGlass) markedChevron.rim else palette.primary) else palette.textSecondary,
-                modifier = Modifier.size(24.dp).testTag("${tagPrefix}program_chevron_${program.id}")
-            )
             Box(
                 contentAlignment = Alignment.CenterEnd,
                 modifier = Modifier

@@ -169,7 +169,8 @@ class Fixes192RegressionTest {
         assertTrue(list.contains("if (palette.isLiquidGlass) openRowPaint.rim else palette.primary"))
         val card = src("ui/screens/workout/ProgramCard.kt")
         assertTrue(card.contains("program_chevron_"))
-        assertTrue(card.contains("Modifier.markedSelectionSurface(markedPaint, RoundedCornerShape(percent = 50), 1.5.dp)"))
+        assertTrue(card.contains("val badgeShape = RoundedCornerShape(percent = 50)"))
+        assertTrue(card.contains(".markedSelectionSurface(markedPaint, badgeShape, 1.5.dp)"))
         // The delete tile keeps its tag and negative colour.
         val remove = src("ui/components/StudioProgramManagementControls.kt")
         assertTrue(remove.contains("studio_program_remove_exercise_\$id"))
@@ -227,7 +228,7 @@ class Fixes192RegressionTest {
             }
         }
         compose.waitForIdle()
-        compose.onNodeWithTag("editor_exercise_badge_1").assertExists()
+        compose.onNodeWithTag("editor_exercise_badge_1", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("editor_exercise_badge_2").assertExists()
         compose.onNodeWithText("1").assertExists()
         compose.onNodeWithText("2").assertExists()
@@ -308,7 +309,7 @@ class Fixes192RegressionTest {
         }
         compose.waitForIdle()
         // The "1." prefix moved into the number badge; the summary is chips ("3 × ...", load, rest).
-        compose.onNodeWithTag("editor_exercise_badge_1").assertExists()
+        compose.onNodeWithTag("editor_exercise_badge_1", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("3 ×", substring = true, useUnmergedTree = true).assertExists()
         val plus = hasTestTag("editor_stepper_plus") and hasAnyAncestor(hasTestTag("editor_sets_press"))
         compose.onNode(plus).performScrollTo().performClick()
