@@ -1,4 +1,4 @@
-# FIXES 193 – gyűjtő
+# FIXES 193 – gyűjtő: átnézői javítások (A–O)
 
 Az átnéző ügynök (csak olvasó, 20 találat) javításai; a felhasználó jóváhagyta, hogy az ügynök a saját találatait maga javítsa. Helyben nincs fordítás és nincs Gradle: a CI a bizonyíték, készüléken NEM ellenőrzött. Nem változott: verziósorok, Room-séma, Drive-összefésülés, az óra–telefon szinkron szabályai (tulajdonos / epoch / ACK / tombstone / pillanatkép-befogadás), a lezárási kerítések, mentett edzés, program, napló. A számozás az átnéző jelentésé.
 
