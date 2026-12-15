@@ -14,8 +14,8 @@ android {
         applicationId = "com.TrainPilot.com"
         minSdk = 30
         targetSdk = 36
-        versionCode = 287602 // Play scheme: release 2876, Wear suffix 02
-        versionName = "1.7.11"
+        versionCode = 287702 // Play scheme: release 2877, Wear suffix 02
+        versionName = "1.7.12"
         // Debug-only visual preview instrumentation (trainpilot-wear-visual-preview.yml); no release effect.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,6 +30,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Native crash/ANR symbolication in Play Console (see app/build.gradle.kts).
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
         }
         // Release optimizations, explicitly a test artifact signed with the existing phone debug key.
         create("optimized") {

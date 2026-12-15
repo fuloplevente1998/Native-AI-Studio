@@ -12,6 +12,9 @@ import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.programDayTextColor
 import com.example.ui.theme.programDaySelectionAccent
 import com.example.ui.theme.programDaySelectionGlow
+import com.example.ui.theme.markedSelectionGlow
+import com.example.ui.theme.markedSelectionPaint
+import androidx.compose.foundation.border
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.ui.semantics.selected
 import androidx.compose.foundation.BorderStroke
@@ -272,17 +275,26 @@ internal fun ProgramEditorContent(
                 pendingPrescriptions[draftKey] = change(pendingPrescriptions[draftKey] ?: fields)
             }
 
+            val liquid = palette.isLiquidGlass
+            val marked = remember(palette) { palette.markedSelectionPaint() }
+            val cardShape = SoftShape(16.dp)
             Surface(
-                shape = SoftShape(16.dp),
+                shape = cardShape,
                 color = palette.glassTile(palette.surface),
-                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(16.dp))
+                modifier = Modifier
+                    .then(if (isExpanded && liquid) Modifier.markedSelectionGlow(marked.glow, cardShape) else Modifier)
+                    .trainPilotGlassRim(palette, cardShape)
                     .fillMaxWidth()
                     .trainPilotReorderItem(exerciseReorder, ex.id, index, layerWhenIdle = false)
-                    .trainPilotBorder(
+                    .then(if (liquid) Modifier.border(
+                        width = if (isExpanded) 1.8.dp else 1.dp,
+                        color = if (isExpanded) marked.rim else editorTileEdge(palette.textPrimary),
+                        shape = cardShape
+                    ) else Modifier.trainPilotBorder(
                         width = if (isExpanded) 1.5.dp else 1.dp,
                         color = if (isExpanded) palette.primary else palette.cardBorder,
-                        shape = SoftShape(16.dp)
-                    )
+                        shape = cardShape
+                    ))
             ) {
                 // Compact row like the program cards: 48 dp touch height, less padding.
                 Column(modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)) {
@@ -307,10 +319,12 @@ internal fun ProgramEditorContent(
                             onMove = onMoveExercise,
                             modifier = Modifier.padding(end = 6.dp)
                         )
+                        EditorNumberBadge(index + 1, selected = isExpanded, modifier = Modifier.padding(end = 8.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "${index + 1}. ${ex.localizedName(state.language)}",
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, lineHeight = 18.sp),
+                                text = ex.localizedName(state.language),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, lineHeight = 18.sp,
+                                    fontSize = 15.sp),
                                 color = palette.textPrimary,
                                 maxLines = 2,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
@@ -321,13 +335,8 @@ internal fun ProgramEditorContent(
                                 else -> trW(state.language, "Súly nincs megadva", "Load not set", "Gewicht offen", "Greutate nesetată")
                             }
                             val reps = ex.targetRepsText.ifBlank { ex.defaultReps.toString() }
-                            Text(
-                                text = "${ex.defaultSets} × $reps • $weightLabel • ${ex.defaultRestSec} s",
-                                style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
-                                color = palette.textSecondary,
-                                maxLines = 1,
-                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                            )
+                            EditorSummaryChips(listOf("${ex.defaultSets} × $reps", weightLabel, "${ex.defaultRestSec} s"),
+                                Modifier.padding(top = 2.dp))
                             if (isExpanded) Text(
                                 text = ex.localizedEquipment(state.language),
                                 style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
@@ -365,38 +374,23 @@ internal fun ProgramEditorContent(
                                 Triple("rest", "${strings.restLabel} (s)", "$restSec"))
                             Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 fieldLabels.forEach { (key, label, value) ->
-                                    val chosen = activeField == key
-                                    val shape = SoftShape(12.dp)
-                                    Surface(shape = shape,
-                                        color = if (chosen) palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .18f), strong = true)
-                                            else palette.glassTile(palette.surfaceElevated, elevated = true),
-                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                                            .trainPilotBorder(if (chosen) 1.5.dp else 1.dp, if (chosen) palette.primary else palette.cardBorder, shape)
-                                            .trainPilotSelectable(chosen, shape, role = androidx.compose.ui.semantics.Role.RadioButton) { activeField = key }
-                                            .testTag("editor_field_${key}_${ex.id}")) {
-                                        Column(Modifier.padding(horizontal = 6.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                                            verticalArrangement = Arrangement.Center) {
-                                            Text(label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
-                                                maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                                            Text(value, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                                color = palette.textPrimary, maxLines = 1)
-                                        }
-                                    }
+                                    EditorFieldTile(label, value, chosen = activeField == key,
+                                        modifier = Modifier.weight(1f).testTag("editor_field_${key}_${ex.id}")) { activeField = key }
                                 }
                             }
                             when (activeField) {
                                 "reps" -> EditorStepperBox(Modifier.testTag("editor_reps_${ex.id}"), strings.repsLabel, "$reps",
                                     { editPrescription { it.copy(reps = (it.reps - 1).coerceAtLeast(1)) } },
-                                    { editPrescription { it.copy(reps = (it.reps + 1).coerceAtMost(50)) } })
+                                    { editPrescription { it.copy(reps = (it.reps + 1).coerceAtMost(50)) } }, prominent = true)
                                 "weight" -> EditorStepperBox(Modifier.testTag("editor_weight_${ex.id}"), "${strings.weightLabel} (kg)", "${weight.toInt()}",
                                     { editPrescription { it.copy(weightKg = (it.weightKg - 2f).coerceAtLeast(0f)) } },
-                                    { editPrescription { it.copy(weightKg = it.weightKg + 2f) } })
+                                    { editPrescription { it.copy(weightKg = it.weightKg + 2f) } }, prominent = true)
                                 "rest" -> EditorStepperBox(Modifier.testTag("editor_rest_${ex.id}"), "${strings.restLabel} (s)", "$restSec",
                                     { editPrescription { it.copy(restSec = (it.restSec - 15).coerceAtLeast(15)) } },
-                                    { editPrescription { it.copy(restSec = (it.restSec + 15).coerceAtMost(300)) } })
+                                    { editPrescription { it.copy(restSec = (it.restSec + 15).coerceAtMost(300)) } }, prominent = true)
                                 else -> EditorStepperBox(Modifier.testTag("editor_sets_${ex.id}"), strings.setsLabel, "$sets",
                                     { editPrescription { it.copy(sets = (it.sets - 1).coerceAtLeast(1)) } },
-                                    { editPrescription { it.copy(sets = (it.sets + 1).coerceAtMost(10)) } })
+                                    { editPrescription { it.copy(sets = (it.sets + 1).coerceAtMost(10)) } }, prominent = true)
                             }
 
                             Row(
@@ -406,26 +400,19 @@ internal fun ProgramEditorContent(
                             ) {
                                 com.example.ui.components.StudioRemoveProgramExerciseButton(
                                     ex.id, ex.localizedName(state.language), state.libraryMutationBusy, onRemoveExercise, compact = true)
-                                TrainPilotOutlinedButton(
+                                EditorCancelButton(
                                     onClick = { pendingPrescriptions.remove(draftKey); onToggleExpandExercise(ex.id) },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 48.dp),
-                                    shape = SoftShape(10.dp)
-                                ) {
-                                    Text(strings.cancelBtn, color = palette.textPrimary)
-                                }
-                                com.repforge.app.ui.theme.TrainPilotSaveButton(
+                                    label = strings.cancelBtn,
+                                    modifier = Modifier.weight(1f).testTag("editor_cancel_${ex.id}")
+                                )
+                                EditorSaveButton(
                                     onClick = {
                                         onSaveExercisePrescription(ex.id, sets, reps, weight, restSec)
                                         pendingPrescriptions.remove(draftKey)
                                     },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 48.dp),
-                                    shape = SoftShape(10.dp)) {
-                                    Text(strings.saveBtn, fontWeight = FontWeight.Bold)
-                                }
+                                    label = strings.saveBtn,
+                                    modifier = Modifier.weight(1.3f).testTag("editor_save_${ex.id}")
+                                )
                             }
                         }
                     }
@@ -463,45 +450,5 @@ internal fun ProgramEditorContent(
             onSave = { onSaveProgram(programName, pendingPrescriptions.values.toList()) }
         )
 
-    }
-}
-
-@Composable
-internal fun EditorStepperBox(
-    modifier: Modifier = Modifier,
-    label: String,
-    valueText: String,
-    onMinus: () -> Unit,
-    onPlus: () -> Unit
-) {
-    val palette = LocalTrainPilotPalette.current
-    val strings = LocalTrainPilotStrings.current
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(text = label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-        Surface(
-            shape = SoftShape(10.dp),
-            color = palette.glassTile(palette.surfaceElevated, elevated = true),
-            modifier = Modifier
-                .fillMaxWidth()
-                .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(10.dp))
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 2.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                com.example.ui.components.CapsuleStepperButton(onMinus, Icons.Default.Remove, strings.decreaseValueDesc,
-                    "editor_stepper_minus", filled = false)
-                Text(
-                    text = valueText,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = palette.textPrimary
-                )
-                com.example.ui.components.CapsuleStepperButton(onPlus, Icons.Default.Add, strings.increaseValueDesc,
-                    "editor_stepper_plus", filled = true)
-            }
-        }
     }
 }

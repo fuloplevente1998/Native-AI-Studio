@@ -57,6 +57,8 @@ nagy fájlok sorai frissülnek.
 | Edzés fül, módcsempék és Liquid következő nap | `ex/ui/screens/workout/WorkoutTabScreen.kt`, `ex/ui/screens/WorkoutTabDayCards.kt` |
 | Aktiválás, függő szerkesztés, aktív azonosító mentése | `ex/ui/viewmodel/VmPrograms.kt`, `ex/ui/viewmodel/TrainPilotViewModel.kt` (persistProgramsToRoomAsync), `EditedProgramSaveRegressionTest.kt` |
 | Programlista, programkártya, szerkesztő | `ex/ui/screens/workout/ProgramsListScreen.kt`, `ex/ui/screens/workout/ProgramCard.kt`, `ex/ui/screens/workout/ProgramEditorScreen.kt`; mentés `rf/StudioProgramSave.kt`, `rf/NativeProgramEditor.kt` |
+| Szerkesztő megjelenése (FIXES 192): számkorong, összefoglaló címkék, mezőcsempe, léptető (az ovális −/+ `CapsuleStepperButton` változatlan; a naptár áthelyezés párbeszéd ugyanazt a `EditorStepperBox`-ot régi külsővel használja), Mégse/Mentés; törlés-csempe | `ex/ui/screens/workout/ProgramEditorControls.kt` (+ `ProgramEditorScreen.kt`), `ex/ui/components/StudioProgramManagementControls.kt`; teszt `Fixes192RegressionTest.kt` |
+| Kezdőlap aktív-program kártya és a beágyazott szerkesztő (nyitva: korlátos festék `liquidDropMaterial(…, Panel, live = false)` + egy `TrainPilotAnimatedDisclosure`; zárva: üveg-lencse) | `ex/ui/screens/HomeScreen.kt` (`homeEditorOpen`), `ex/ui/theme/LiquidDropMaterial.kt`, `ex/ui/components/TrainPilotScreenSheet.kt`; `Fixes192RegressionTest.kt` |
 | Naptár tervező és tartalomhoz igazodó Liquid hónaprács | `ex/ui/screens/workout/CalendarPlannerScreen.kt`, `ex/ui/screens/workout/PlannerControls.kt` (előnézet és vezérlők); logika `ex/model/StudioCalendarPlanning.kt`, `rf/ui/calendar/*` |
 | Újratervezési előnézet és mentés közös számítása | `ex/model/StudioCalendarPlanning.kt`, `ex/ui/screens/workout/CalendarPlannerScreen.kt`, `ex/ui/viewmodel/VmCalendar.kt`; `StudioCalendarPlanningRegressionTest.kt` |
 | Fotónapló teljes képernyős lapozója és privát képbetöltés | `rf/ui/progress/NativeProgressPhotoGallery.kt`; `LegacyRestoreEvidenceRegressionTest.kt` |
@@ -147,7 +149,7 @@ nagy fájlok sorai frissülnek.
 | Fájlméret-őr, áthelyezés-ellenőrzés | `app/src/test/java/com/example/SourceSizeGuardTest.kt`, `scripts/verify_move.py` |
 | Opcionális Android-emulátoros vizuális előnézet (#477) | `.github/workflows/trainpilot-visual-preview.yml`, `scripts/run_visual_preview.sh`, `app/src/debug/AndroidManifest.xml`, `app/src/debug/java/com/repforge/app/VisualPreviewActivity.kt`, `app/src/androidTest/java/com/repforge/app/VisualPreviewTest.kt`; [leírás](VISUAL_PREVIEW.md) |
 | CI, aláírt kiadás, Play | `.github/workflows/trainpilot-android-ci.yml`, `trainpilot-persistent-signing.yml`, `trainpilot-play-internal-aab.yml` |
-| Verzió | `app/build.gradle.kts`, `wear/build.gradle.kts` |
+| Verzió; natív hibakeresési szimbólumok (`ndk { debugSymbolLevel }` a release típusban, FIXES 192) | `app/build.gradle.kts`, `wear/build.gradle.kts` |
 | Play áruházi adatlap és helyengedély-nyilatkozati forrás | `docs/PLAY_LISTING.md`, `docs/PLAY_HEALTH_DECLARATIONS_2026-11-13.md` |
 
 Megjegyzés: a `rf/ui/{home,journal,calendar,programs,workout,settings}/` alatti `*Screen.kt` fájlok egy része

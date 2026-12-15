@@ -8,6 +8,9 @@ import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
 import androidx.compose.runtime.*
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.model.TrainingProgramModel
@@ -105,7 +108,21 @@ internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: B
     val removeLabel = word("Eltávolítás az edzésnapból", "Remove from workout day", "Aus dem Trainingstag entfernen", "Elimină din ziua de antrenament")
     if (compact) TrainPilotIconButton(onClick = { confirm = true }, enabled = !busy,
         modifier = Modifier.testTag("studio_program_remove_exercise_$id")) {
-        Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel, tint = com.example.ui.theme.LocalTrainPilotPalette.current.danger)
+        val palette = com.example.ui.theme.LocalTrainPilotPalette.current
+        if (palette.isLiquidGlass) {
+            // FIXES 192: a visible semantic delete tile (the glass scene made the bare red icon vanish).
+            val tile = com.repforge.app.ui.theme.SoftShape(12.dp)
+            androidx.compose.foundation.layout.Box(
+                androidx.compose.ui.Modifier.size(40.dp)
+                    .clip(tile)
+                    .background(com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeBackground.copy(alpha = .55f), tile)
+                    .border(1.5.dp, com.repforge.app.ui.theme.TrainPilotActionAppearance.DARK_NEGATIVE_OUTLINE, tile),
+                contentAlignment = androidx.compose.ui.Alignment.Center
+            ) {
+                Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel,
+                    tint = com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground)
+            }
+        } else Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel, tint = palette.danger)
     } else TrainPilotDeleteButton(onClick = { confirm = true }, enabled = !busy,
         modifier = Modifier.fillMaxWidth().testTag("studio_program_remove_exercise_$id"),
         label = removeLabel)
