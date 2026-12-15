@@ -179,6 +179,8 @@ dependencies {
   implementation(libs.guava)
   implementation(libs.androidx.exifinterface)
   implementation(libs.androidx.work.runtime.ktx)
+  // Kept: navigation-compose resolves kotlinx-serialization-core through this (removing it broke dependency resolution in CI).
+  implementation(libs.kotlinx.serialization.json)
   // Not used by our code, but the Samsung Health Data SDK below is a plain AAR (no POM, nothing resolves
   // transitively) whose classes call Gson at runtime. Removing it breaks the Samsung Health read.
   implementation(libs.gson)

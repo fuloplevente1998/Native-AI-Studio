@@ -277,14 +277,14 @@ class Fixes193AuditRegressionTest {
         assertFalse("the all-months filter spans every year, the label must not name one", log.contains("Összes hónap ("))
     }
 
-    @Test fun unusedDependenciesAreRemovedAndGsonStaysForTheSamsungSdk() {
+    @Test fun unusedWearDependenciesAreRemovedAndGsonAndSerializationStay() {
         val appBuild = File("build.gradle.kts").readText()
         val wearBuild = File("../wear/build.gradle.kts").readText()
         val catalog = File("../gradle/libs.versions.toml").readText()
         val proguard = File("../wear/proguard-rules.pro").readText()
-        assertFalse(appBuild.contains("libs.kotlinx.serialization.json"))
-        assertFalse(catalog.contains("kotlinx-serialization-json"))
-        assertFalse(catalog.contains("kotlinxSerializationJson"))
+        // kotlinx-serialization-json stays: dropping it broke the dependency resolution of navigation-compose in CI.
+        assertTrue(appBuild.contains("libs.kotlinx.serialization.json"))
+        assertTrue(catalog.contains("kotlinx-serialization-json"))
         assertFalse(wearBuild.contains("androidx.fragment:fragment"))
         assertFalse(wearBuild.contains("androidx.wear.compose:compose-material:"))
         assertTrue(wearBuild.contains("androidx.wear.compose:compose-material3:"))
