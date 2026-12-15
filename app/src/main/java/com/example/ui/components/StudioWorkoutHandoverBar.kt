@@ -203,7 +203,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                         // Only a problem (or a narrow layout without the in-row dot) shows the full status line.
                         if (state.showWatchWorkoutControls && (measurementLevel == 3 || (!indicatorInRow && measurementLevel != 0)))
                             measurementStatus?.let {
-                                Text(it, color = if (measurementLevel == 3) palette.warning else palette.textSecondary,
+                                Text(com.repforge.app.NativeStatusText.localize(it, state.language.code), color = if (measurementLevel == 3) palette.warning else palette.textSecondary,
                                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("watch_measurement_status"))
                             }
                         if (state.watchControlPending) Text(actionLabel, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)

@@ -341,7 +341,7 @@ fun LogWorkoutDetailScreen(
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(trL(uiState.language, "Kültéri edzés mért adatai", "Outdoor workout measured data", "Gemessene Daten des Outdoor-Trainings", "Date măsurate ale antrenamentului exterior"), style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
                             Text("${trL(uiState.language, "Aktív idő", "Active time", "Aktive Zeit", "Timp activ")}: ${workout.workTimeLabel}", color = palette.textPrimary)
-                            val distVal = if (workout.distanceKm > 0f) "%.2f km".format(java.util.Locale.forLanguageTag("hu-HU"), workout.distanceKm) else trL(uiState.language, "Nincs GPS-adat", "No GPS data", "Keine GPS-Daten", "Fără date GPS")
+                            val distVal = if (workout.distanceKm > 0f) "%.2f km".format(com.example.localization.StudioLocale.forLanguage(uiState.language), workout.distanceKm) else trL(uiState.language, "Nincs GPS-adat", "No GPS data", "Keine GPS-Daten", "Fără date GPS")
                             Text("${strings.distanceLabel}: $distVal", color = palette.textPrimary)
                             val paceVal = workout.paceLabel.takeUnless { it.isBlank() || it == "—" } ?: trL(uiState.language, "Nincs adat", "No data", "Keine Daten", "Fără date")
                             Text("${strings.avgPaceLabel}: $paceVal", color = palette.textPrimary)

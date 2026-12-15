@@ -214,7 +214,7 @@ fun ActiveTimedWorkoutScreen(
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_timed_screen"),
         top = {
             if (!liveChrome) Column(Modifier.fillMaxWidth()) {
-        native.statusMessage?.let { Text(it, color = palette.danger) }
+        native.statusMessage?.let { Text(com.repforge.app.NativeStatusText.localize(it, uiState.language.code), color = palette.danger) }
         if (target == null) Text(waitingMessage, color = palette.textSecondary)
             }
         },
@@ -264,7 +264,7 @@ fun ActiveTimedWorkoutScreen(
         ) {
             if (liveChrome && (native.statusMessage != null || target == null)) item(key = "measurement_status") {
                 Column(Modifier.fillMaxWidth()) {
-        native.statusMessage?.let { Text(it, color = palette.danger) }
+        native.statusMessage?.let { Text(com.repforge.app.NativeStatusText.localize(it, uiState.language.code), color = palette.danger) }
         if (target == null) Text(waitingMessage, color = palette.textSecondary)
                 }
             }

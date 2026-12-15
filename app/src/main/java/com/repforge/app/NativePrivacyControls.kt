@@ -66,6 +66,15 @@ object NativePrivacyControls {
         else -> "Ez az egészségügyi adatforrás ki van kapcsolva az adatvédelmi beállításokban."
     }
 
+    /** Shown before an outdoor start, so a switched-off GPS never begins a foreground service. */
+    @JvmStatic
+    fun gpsDisabledMessage(language: String): String = when (language.lowercase(java.util.Locale.ROOT)) {
+        "en" -> "GPS tracking is switched off in privacy settings. Turn it on there to measure outdoors."
+        "de" -> "Die GPS-Messung ist in den Datenschutzeinstellungen ausgeschaltet. Dort einschalten, um im Freien zu messen."
+        "ro" -> "Măsurarea GPS este dezactivată în setările de confidențialitate. Activeaz-o acolo pentru măsurare în aer liber."
+        else -> "A GPS-mérés ki van kapcsolva az adatvédelmi beállításokban. Kapcsold be ott a kültéri méréshez."
+    }
+
     @JvmStatic
     fun backgroundPermissionMessage(language: String): String = when (language.lowercase(java.util.Locale.ROOT)) {
         "en" -> "Health Connect background access was not granted."

@@ -420,7 +420,7 @@ class GoogleSyncRepository internal constructor(
 
             val remotes = ArrayList<JSONObject>()
             for (i in currentFiles.indices) {
-                _uiState.value = _uiState.value.copy(stageMessage = "Mentések olvasása (${i + 1}/${currentFiles.size})…")
+                _uiState.update { it.copy(stageMessage = "Mentések olvasása (${i + 1}/${currentFiles.size})…") }
                 val f = currentFiles[i]
                 val snap = driveReadInternal(accessToken, f.getString("id"), owner)
                 if (snap != null) remotes.add(snap)
@@ -429,7 +429,7 @@ class GoogleSyncRepository internal constructor(
             val archives = ArrayList<JSONObject>()
             if (recoverEarlier && !silent) {
                 for (i in archiveFiles.indices) {
-                    _uiState.value = _uiState.value.copy(stageMessage = "Korábbi mentések vizsgálata (${i + 1}/${archiveFiles.size})…")
+                    _uiState.update { it.copy(stageMessage = "Korábbi mentések vizsgálata (${i + 1}/${archiveFiles.size})…") }
                     val f = archiveFiles[i]
                     val snap = try { driveReadInternal(accessToken, f.getString("id"), owner) }
                     catch (cancelled: CancellationException) { throw cancelled }
@@ -467,7 +467,7 @@ class GoogleSyncRepository internal constructor(
             NativeExerciseFavorites.decode(merged.opt(NativeExerciseFavorites.KEY))
 
             // Network work may only touch private staged files; errors must not become a successful sync.
-            _uiState.value = _uiState.value.copy(stageMessage = "Edzésfotók szinkronizálása…")
+            _uiState.update { it.copy(stageMessage = "Edzésfotók szinkronizálása…") }
             val stagedPhotos = NativeCloudPhotoStage(appContext, merged).also { photoStage = it }
             stagedPhotos.prepare(upload = { id, file -> writeDrivePhotoInternal(accessToken, id, file) },
                 download = { id, driveId, file -> readDrivePhotoInternal(accessToken, id, driveId, file) })
@@ -503,7 +503,7 @@ class GoogleSyncRepository internal constructor(
 
             // 2806: retention runs after every verified publication (it used to need the "merge earlier" box).
             run {
-                _uiState.value = _uiState.value.copy(stageMessage = "Régi mentések karbantartása…")
+                _uiState.update { it.copy(stageMessage = "Régi mentések karbantartása…") }
                 try { pruneSnapshotsInternal(accessToken, owner, deviceId) }
                 catch (cancelled: CancellationException) { throw cancelled }
                 catch (_: Exception) { /* Optional retention; the verified snapshot stays authoritative. */ }
@@ -512,10 +512,10 @@ class GoogleSyncRepository internal constructor(
             WearSyncRepository.refreshWatchHomeAsync(appContext)
             prefs().edit().putString("lastDriveSyncIso", nowIso).apply()
             NativeSyncSchedule.recordAutoResult(appContext, GoogleSyncAction.DRIVE.key, null)
-            _uiState.value = _uiState.value.copy(
+            _uiState.update { it.copy(
                 lastDriveSyncIso = nowIso,
                 errorMessage = null
-            )
+            ) }
             nowIso
         } finally { photoStage?.close() }
     }
@@ -614,11 +614,11 @@ class GoogleSyncRepository internal constructor(
             .putInt("lastCalendarSyncCount", liveEvents)
             .apply()
         NativeSyncSchedule.recordAutoResult(appContext, GoogleSyncAction.CALENDAR.key, null)
-        _uiState.value = _uiState.value.copy(
+        _uiState.update { it.copy(
             lastCalendarSyncIso = nowIso,
             lastCalendarSyncCount = liveEvents,
             errorMessage = null
-        )
+        ) }
         return count
     }
 

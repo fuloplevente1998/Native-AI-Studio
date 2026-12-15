@@ -117,7 +117,7 @@ fun CalendarPlannerScreen(
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
-    val today = remember { java.time.LocalDate.now() }
+    val today = com.example.ui.components.rememberToday()
     val displayedYearMonth = java.time.YearMonth.parse(state.calendarYearMonth)
 
     val huMonthNames = when (state.language) {

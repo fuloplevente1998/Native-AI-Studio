@@ -129,30 +129,24 @@ fun HealthTabScreen(
     onJournalFocusConsumed: () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
-    val today = remember { java.time.LocalDate.now() }
+    val today = com.example.ui.components.rememberToday()
     val todayHuLabel = remember(today) {
         today.format(java.time.format.DateTimeFormatter.ofPattern("yyyy. MMM d.", java.util.Locale("hu", "HU")))
     }
-    val todayDotLabel = remember(today) {
-        today.format(java.time.format.DateTimeFormatter.ofPattern("yyyy. MM. dd."))
-    }
     var syncDetailsExpanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    val dotFormatter = remember {
-        java.time.format.DateTimeFormatter.ofPattern("yyyy. MM. dd.")
-    }
     val shortChartDateFormatter = remember {
         java.time.format.DateTimeFormatter.ofPattern("MM.dd.")
     }
     val coroutineScope = rememberCoroutineScope()
 
-    var recentMeasurements by remember(uiState.bodyWeightLogs) {
+    var recentMeasurements by remember(uiState.bodyWeightLogs, uiState.language) {
         if (uiState.bodyWeightLogs.isNotEmpty()) {
             mutableStateOf(
                 uiState.bodyWeightLogs.map { item ->
                     val parsed = runCatching { java.time.LocalDate.parse(item.dayKey.take(10)) }.getOrElse { today }
                     WeightMeasurementEntry(
                         id = item.id,
-                        weightLabel = "${"%.1f".format(item.kg).replace('.', ',')} kg",
+                        weightLabel = "${String.format(com.example.localization.StudioLocale.forLanguage(uiState.language), "%.1f", item.kg)} kg",
                         weightValue = item.kg,
                         dateLabel = item.dateLabelHu,
                         parsedDate = parsed,
@@ -212,138 +206,21 @@ fun HealthTabScreen(
     }
 
     if (uiState.showAddWeightDialog || editingMeasurement != null) {
-        val initialVal = editingMeasurement?.weightValue?.toString()
-            ?: if (uiState.currentBodyWeightKg > 0f) uiState.currentBodyWeightKg.toString() else ""
-        var weightText by remember(editingMeasurement, uiState.showAddWeightDialog) { mutableStateOf(initialVal) }
-        var dateText by remember(editingMeasurement, uiState.showAddWeightDialog) {
-            mutableStateOf(editingMeasurement?.dateLabel ?: todayDotLabel)
-        }
-        com.example.ui.components.TrainPilotFormSheet(
-            onDismissRequest = {
+        HealthWeightEntrySheet(
+            uiState = uiState,
+            strings = strings,
+            editing = editingMeasurement,
+            today = today,
+            onDismiss = {
                 editingMeasurement = null
                 onToggleAddWeightDialog(false)
             },
-            containerColor = palette.surfaceCard,
-            titleContentColor = palette.textPrimary,
-            textContentColor = palette.textSecondary,
-            title = {
-                Text(
-                    text = if (editingMeasurement != null) {
-                        tr(uiState.language, "Mérés szerkesztése", "Edit Measurement", "Messung bearbeiten", "Editează măsurătoarea")
-                    } else {
-                        tr(uiState.language, "Új testsúlymérés", "New Weight Entry", "Neue Gewichtsmessung", "Măsurătoare nouă greutate")
-                    },
-                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        tr(
-                            uiState.language,
-                            "Testsúly (kg) és a mérés dátuma (a grafikon ezen dátum alapján rendezi):",
-                            "Body weight (kg) and measurement date (sorted chronologically on chart):",
-                            "Körpergewicht (kg) und Messdatum (im Diagramm chronologisch sortiert):",
-                            "Greutate (kg) și data măsurătorii (ordonate cronologic pe grafic):"
-                        )
-                    )
-                    com.example.ui.components.TrainPilotTextField(
-                        value = weightText,
-                        onValueChange = { weightText = it },
-                        singleLine = true,
-                        label = { Text(tr(uiState.language, "Testsúly (kg)", "Weight (kg)", "Gewicht (kg)", "Greutate (kg)")) }
-                    )
-                    // 2785: the date opens a calendar; quick chips for the usual days.
-                    var datePickerOpen by remember { mutableStateOf(false) }
-                    val pickedDate = parseWeightEntryLocalDate(dateText, today)
-                    Box(Modifier.fillMaxWidth()) {
-                        com.example.ui.components.TrainPilotTextField(
-                            value = pickedDate.format(dotFormatter),
-                            onValueChange = {},
-                            readOnly = true,
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
-                            label = { Text(tr(uiState.language, "Mérés dátuma", "Measurement date", "Messdatum", "Data măsurătorii")) },
-                            trailingIcon = { Icon(Icons.Default.DateRange, contentDescription = null) }
-                        )
-                        Box(Modifier.matchParentSize().padding(top = 8.dp)
-                            .trainPilotClickable(SoftShape(14.dp)) { datePickerOpen = true }
-                            .testTag("health_weight_date_field"))
-                    }
-                    if (datePickerOpen) com.example.ui.components.CompactDatePickerDialog(pickedDate, uiState.language.name.lowercase(),
-                        onDismiss = { datePickerOpen = false },
-                        onConfirm = { dateText = it.format(dotFormatter); datePickerOpen = false })
-                    if (palette.isLiquidGlass) {
-                        val presets = listOf(
-                            tr(uiState.language, "Ma", "Today", "Heute", "Azi") to today,
-                            tr(uiState.language, "Tegnap", "Yesterday", "Gestern", "Ieri") to today.minusDays(1),
-                            tr(uiState.language, "−3 nap", "−3 days", "−3 Tage", "−3 zile") to today.minusDays(3),
-                            tr(uiState.language, "−7 nap", "−7 days", "−7 Tage", "−7 zile") to today.minusDays(7))
-                        com.example.ui.components.LiquidSegmentedTabs(presets.map { it.first }, presets.indexOfFirst { it.second == pickedDate },
-                            { dateText = presets[it].second.format(dotFormatter) }, "health_weight_date_track",
-                            itemTag = { "health_weight_date_preset_$it" }, scrollable = true) { _, label, _ -> Text(label, maxLines = 1) }
-                    } else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf(
-                            tr(uiState.language, "Ma", "Today", "Heute", "Azi") to today,
-                            tr(uiState.language, "Tegnap", "Yesterday", "Gestern", "Ieri") to today.minusDays(1),
-                            tr(uiState.language, "−3 nap", "−3 days", "−3 Tage", "−3 zile") to today.minusDays(3),
-                            tr(uiState.language, "−7 nap", "−7 days", "−7 Tage", "−7 zile") to today.minusDays(7)
-                        ).forEachIndexed { idx, (presetTitle, presetDate) ->
-                            com.example.ui.components.TrainPilotFilterChip(selected = pickedDate == presetDate,
-                                onClick = { dateText = presetDate.format(dotFormatter) },
-                                label = { Text(presetTitle, maxLines = 1) },
-                                modifier = Modifier.heightIn(min = 48.dp).testTag("health_weight_date_preset_$idx"))
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-              // 2785: Mégse dark, Mentés in the theme accent (gold by default), both full-width halves.
-              Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                com.example.ui.components.TrainPilotSecondaryButton(strings.cancelAction, onClick = {
-                    editingMeasurement = null
-                    onToggleAddWeightDialog(false)
-                }, modifier = Modifier.weight(1f).testTag("health_weight_cancel"))
-                com.example.ui.components.TrainPilotPrimaryButton(strings.saveAction, modifier = Modifier.weight(1f).testTag("health_weight_save"),
-                    onClick = {
-                        // 2788: captured before the sheet state is cleared below.
-                        val editId = editingMeasurement?.id
-                        val parsed = weightText.replace(',', '.').toFloatOrNull() ?: uiState.currentBodyWeightKg
-                        if (parsed > 0f) {
-                            val formattedKg = if (parsed % 1f == 0f) "${parsed.toInt()} kg" else "${"%.1f".format(parsed).replace('.', ',')} kg"
-                            val entryLocalDate = parseWeightEntryLocalDate(dateText, today)
-                            val normalizedDateLabel = entryLocalDate.format(dotFormatter)
-                            if (editingMeasurement != null) {
-                                val targetId = editingMeasurement!!.id
-                                recentMeasurements = recentMeasurements.map {
-                                    if (it.id == targetId) {
-                                        it.copy(
-                                            weightLabel = formattedKg,
-                                            weightValue = parsed,
-                                            dateLabel = normalizedDateLabel,
-                                            parsedDate = entryLocalDate
-                                        )
-                                    } else it
-                                }.sortedByDescending { it.parsedDate }
-                                editingMeasurement = null
-                            } else {
-                                recentMeasurements = (recentMeasurements + WeightMeasurementEntry(
-                                    id = "w_${System.currentTimeMillis()}",
-                                    weightLabel = formattedKg,
-                                    weightValue = parsed,
-                                    dateLabel = normalizedDateLabel,
-                                    parsedDate = entryLocalDate
-                                )).sortedByDescending { it.parsedDate }
-                            }
-                            // 2788: an edit keeps its ID (no duplicate row); a new entry gets a new one.
-                            if (editId != null) onUpdateWeight(editId, parsed, normalizedDateLabel)
-                            else onSaveNewWeight(parsed, normalizedDateLabel)
-                        } else {
-                            editingMeasurement = null
-                            onToggleAddWeightDialog(false)
-                        }
-                    })
-              }
+            onSubmit = { editId, kg, dateLabel ->
+                // The list changes only after the durable write (it is derived from bodyWeightLogs); an edit
+                // closes its sheet here, a new entry closes it when the ViewModel confirms the write.
+                editingMeasurement = null
+                // 2788: an edit keeps its ID (no duplicate row); a new entry gets a new one.
+                if (editId != null) onUpdateWeight(editId, kg, dateLabel) else onSaveNewWeight(kg, dateLabel)
             }
         )
     }
@@ -692,10 +569,8 @@ fun HealthTabScreen(
                                 onAdd = { onToggleAddWeightDialog(true) },
                                 onEdit = { editingMeasurement = it },
                                 onPhoto = { photoMeasurement = it },
-                                onDelete = { entry ->
-                                    recentMeasurements = recentMeasurements.filterNot { it.id == entry.id }
-                                    onDeleteWeightLog(entry.id)
-                                }
+                                // The row disappears when bodyWeightLogs changes after the durable delete, not before.
+                                onDelete = { entry -> onDeleteWeightLog(entry.id) }
                             )
                             }
                         }

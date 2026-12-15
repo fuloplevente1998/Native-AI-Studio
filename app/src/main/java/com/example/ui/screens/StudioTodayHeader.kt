@@ -42,7 +42,7 @@ internal fun StudioTodayCompactHeader(state: TrainPilotUiState, strings: Localiz
         Column(Modifier.weight(1f)) {
             Text(strings.todayStateTitle, color = palette.textPrimary, fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.labelLarge)
-            Text(LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+            Text(com.example.ui.components.rememberToday().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
                 .withLocale(Locale.forLanguageTag(state.language.code.lowercase()))),
                 color = palette.primary, style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.testTag("home_today_date"))

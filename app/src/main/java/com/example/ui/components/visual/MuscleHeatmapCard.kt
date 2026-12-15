@@ -2,7 +2,7 @@ package com.example.ui.components
 
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassTile
-import com.example.ui.theme.trainPilotGlassMaterial
+import com.example.ui.theme.expandableGlassMaterial
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.GlassMaterialRole
 
@@ -261,7 +261,7 @@ fun AnatomicalMuscleHeatmapCard(
         color = palette.glassCardFill(palette.surfaceCard),
         modifier = Modifier
             .fillMaxWidth()
-            .trainPilotGlassMaterial(palette, SoftShape(20.dp))
+            .expandableGlassMaterial(palette, SoftShape(20.dp), showExplanation || selectedMuscleObj != null)
                 .trainPilotSoftGlow(palette.primary, SoftShape(20.dp), 3.dp)
             .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(20.dp))
             .trainPilotAnimatedExpansion()

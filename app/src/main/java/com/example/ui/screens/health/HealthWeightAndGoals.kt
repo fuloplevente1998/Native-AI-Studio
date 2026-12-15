@@ -110,7 +110,7 @@ internal fun recentWeightTrend(entries: List<WeightMeasurementEntry>): List<Weig
 internal fun HealthWeeklyGoalsPanel(uiState: TrainPilotUiState) {
     val palette = LocalTrainPilotPalette.current
   Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-    val today = java.time.LocalDate.now()
+    val today = com.example.ui.components.rememberToday()
     val cachedDays = uiState.weeklyHealthDays.associateBy { it.dateIso }
     val goalDays = (6 downTo 0).map { offset ->
         val date = today.minusDays(offset.toLong())
@@ -298,7 +298,7 @@ internal fun WeightLogBody(
 ) {
     val palette = LocalTrainPilotPalette.current
     val lang = uiState.language
-    val kg: (Float) -> String = { "${"%.1f".format(it).replace('.', ',')}" }
+    val kg: (Float) -> String = { String.format(com.example.localization.StudioLocale.forLanguage(lang), "%.1f", it) }
     Spacer(Modifier.height(8.dp))
     if (expanded) {
         val labels = listOf(tr(lang, "7 nap", "7 days", "7 Tage", "7 zile"), tr(lang, "30 nap", "30 days", "30 Tage", "30 zile"),
@@ -354,7 +354,7 @@ internal fun WeightLogBody(
                     val selectedLabel = chronological.getOrNull(selectedPoint)?.let { "${it.dateLabel} · ${it.weightLabel}" }
                     val tapModifier = if (expanded) Modifier.testTag("health_weight_chart_canvas")
                         .trainPilotChartTap(pts.size, { x, w -> com.example.ui.components.chartNearestIndex(x, w, pts.size) },
-                            selectedLabel = selectedLabel) { selectedPoint = it }
+                            selectedLabel = selectedLabel, pointCount = pts.size, selectedIndex = selectedPoint) { selectedPoint = it }
                     else Modifier
                     Canvas(
                         Modifier.weight(1f).height(if (expanded) 150.dp else 44.dp)
