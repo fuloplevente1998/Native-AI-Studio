@@ -27,6 +27,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 import com.example.ui.theme.ThemeSelectionColors
 import com.example.ui.theme.selectionColors
 import com.repforge.app.ui.theme.trainPilotBorder
@@ -94,18 +96,24 @@ internal fun CapsuleStepperButton(
     description: String,
     testTag: String,
     filled: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    glow: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
     val glass = palette.isLiquidGlass
+    // FIXES 193: the editor steppers keep the oval but get the marked glow + glossy rim in Liquid.
+    val marked = remember(palette) { palette.markedSelectionPaint() }
+    val glowing = glow && glass
     TrainPilotIconButton(onClick = onClick,
         modifier = modifier.size(iconCapsuleWidth(glass), 48.dp).testTag(testTag)) {
-        Box(Modifier.size(iconCapsuleWidth(glass), iconCapsuleHeight(glass)).clip(HeaderCapsuleShape)
-            .background(if (filled) palette.primary else palette.surfaceElevated)
-            .border(1.5.dp, if (filled) palette.primary else palette.cardBorder, HeaderCapsuleShape),
+        Box(Modifier.size(iconCapsuleWidth(glass), iconCapsuleHeight(glass))
+            .then(if (glowing) Modifier.markedSelectionSurface(marked, HeaderCapsuleShape, 1.5.dp)
+                else Modifier.clip(HeaderCapsuleShape)
+                    .background(if (filled) palette.primary else palette.surfaceElevated)
+                    .border(1.5.dp, if (filled) palette.primary else palette.cardBorder, HeaderCapsuleShape)),
             contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = description,
-                tint = if (filled) palette.onPrimary else palette.textPrimary, modifier = Modifier.size(18.dp))
+                tint = if (glowing) marked.onFill else if (filled) palette.onPrimary else palette.textPrimary, modifier = Modifier.size(18.dp))
         }
     }
 }

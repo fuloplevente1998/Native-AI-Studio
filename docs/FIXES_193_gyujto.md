@@ -1,6 +1,6 @@
 # FIXES 193 – gyűjtő (megjelenés, a #573 PR terve)
 
-Állapot: TERV, kód még nincs. UI-változás előtt jóváhagyott mockup kell (AGENTS.md); a mockup kész lesz, és jóváhagyásra vár.
+Állapot: a mockup jóváhagyva (2026-12-15), megvalósítva a #574-en; készüléken NEM ellenőrzött. Teszt: `Fixes193RegressionTest`.
 
 ## Felhasználói észrevételek (a 1.7.11-test572 APK-ból, 2026-12-15)
 1. Az ablakok/kártyák legyenek szélesebbek: az egységes alcímek és keretek tervezésekor az volt a cél, hogy olyan szélesek legyenek, mint a felső fő navigációs sáv; most két oldalt sok az üres hely.
@@ -17,3 +17,10 @@
 - E: Programok lap szögletes fehér keret: kiderítendő a forrás (a szekció-keret és a beágyazott szerkesztő panel sarkai); a sarkok és a keret egyesítése egy lekerekített kerettel.
 - Védett: a telefon–óra szinkron logikája nem változik, csak a megjelenés.
 - Nyitott, külön kör: az átnéző ügynök javításai (GPS-kapcsoló összeomlás, testsúly-dialógus, éjfél-„ma” stb.), 1.7.12 verzióemelés.
+
+## Megvalósítás
+- A: `ProgramsPageGutter = 4.dp` a Programok lapon (fül-sor, cím, lista); a lista egyetlen, teljesen lekerekített keret (a szögletes alsó sarok volt a „fehér téglalap”). Más lapok szélessége nem változott (külön kör, ha jó).
+- B: törlés-csempe 56×48 dp, 14 dp sarok, azonosító változatlan.
+- C: `CapsuleStepperButton(..., glow = true)` a szerkesztő léptetőin: ovális alak, jelölt festék (üveg, fényes perem, izzás); a naptár és a fejléc gombjai változatlanok.
+- D: `StudioWorkoutHandoverBar`: a kijelölt oldal Liquidben `markedSelectionSurface`; a tulajdonosi/ACK/parancs logika érintetlen.
+- E: lásd A.
