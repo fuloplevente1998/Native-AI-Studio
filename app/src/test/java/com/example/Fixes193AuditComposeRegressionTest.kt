@@ -55,7 +55,7 @@ import java.time.LocalDate
 @Config(sdk = [34], qualifiers = "w400dp-h900dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
-class Fixes193ComposeRegressionTest {
+class Fixes193AuditComposeRegressionTest {
     @get:Rule val compose = createComposeRule()
     private val hu = TrainPilotStrings.forLanguage(AppLanguage.HU)
     private val today = LocalDate.of(2026, 12, 15)

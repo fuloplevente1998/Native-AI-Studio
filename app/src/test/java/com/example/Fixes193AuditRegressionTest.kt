@@ -26,7 +26,7 @@ import java.time.LocalDate
  * called directly, the rest is pinned as a source contract (the page-level glass and the services cannot run here).
  * The tests run with the module directory (app/) as working directory.
  */
-class Fixes193RegressionTest {
+class Fixes193AuditRegressionTest {
     private fun app(path: String): String = File("src/main/java/$path").readText()
     private fun wear(path: String): String = File("../wear/src/main/java/$path").readText()
     private fun count(text: String, needle: String): Int = Regex(Regex.escape(needle)).findAll(text).count()

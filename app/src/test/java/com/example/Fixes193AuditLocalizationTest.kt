@@ -11,7 +11,7 @@ import java.io.File
  * screens show them through NativeStatusText. The guard below keeps that table complete: a new Hungarian sentence in
  * the engine files fails here until it has an English, German and Romanian row. Plain JVM, working directory app/.
  */
-class Fixes193LocalizationTest {
+class Fixes193AuditLocalizationTest {
     private val engineFiles = listOf(
         "com/repforge/app/NativeWorkoutEditing.kt",
         "com/repforge/app/ui/workout/ActiveWorkoutViewModel.kt"
