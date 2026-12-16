@@ -671,7 +671,7 @@ fun HealthTabScreen(
             cacheFrozenScene = journal
         ) {
             healthSectionState.SaveableStateProvider(healthSectionSheet) {
-                Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+                Column(Modifier.fillMaxWidth().padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, bottom = 12.dp)) {
                     val sectionHeader: @Composable () -> Unit = {
                     com.example.ui.components.TrainPilotSheetTitleFrame(Modifier.padding(bottom = 8.dp)) {
                         Row(

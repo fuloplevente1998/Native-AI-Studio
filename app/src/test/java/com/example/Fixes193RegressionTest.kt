@@ -67,7 +67,7 @@ class Fixes193RegressionTest {
 
     @Test fun programsPageIsAsWideAsTheHeaderAndHasOneRoundedFrame() {
         val list = src("ui/screens/workout/ProgramsListScreen.kt")
-        assertTrue(list.contains("private val ProgramsPageGutter = 4.dp"))
+        assertTrue(list.contains("private val ProgramsPageGutter = TrainPilotCardSpacing.ScreenGutter"))
         assertEquals(3, Regex("horizontal = ProgramsPageGutter").findAll(list).count())
         assertTrue(list.contains("val listTopShape = RoundedCornerShape(26.dp)"))
         assertFalse(list.contains("topStart = 26.dp, topEnd = 26.dp"))
@@ -86,5 +86,14 @@ class Fixes193RegressionTest {
         assertTrue(bar.contains("markedOwner.onFill"))
         // Ownership, ACK and command guards are untouched by this change.
         assertTrue(bar.contains("Compact presentation only. The native ownership, ACK and command guards remain unchanged."))
+    }
+
+    @Test fun allMainPagesShareOneScreenGutter() {
+        val theme = File("src/main/java/com/repforge/app/ui/theme/TrainPilotVisualSystem.kt").readText()
+        assertTrue(theme.contains("val ScreenGutter = 4.dp"))
+        val progress = File("src/main/java/com/example/ui/screens/progress/ProgressTabScreen.kt").readText()
+        assertFalse(progress.contains("start = 12.dp, end = 12.dp, top = com.example.ui.theme.MainTabContentGap"))
+        val health = File("src/main/java/com/example/ui/screens/health/HealthTabScreen.kt").readText()
+        assertFalse(health.contains("padding(start = 16.dp, end = 16.dp, bottom = 12.dp)"))
     }
 }

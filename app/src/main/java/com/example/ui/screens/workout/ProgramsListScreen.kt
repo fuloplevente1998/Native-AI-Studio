@@ -89,7 +89,7 @@ import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.viewmodel.INLINE_EDITOR_HOST_PROGRAMS
 
 /** FIXES 193: the Programs page content is as wide as the header navigation (was the 12 dp screen gutter plus inner padding). */
-private val ProgramsPageGutter = 4.dp
+private val ProgramsPageGutter = TrainPilotCardSpacing.ScreenGutter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
