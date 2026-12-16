@@ -13,6 +13,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 - FIXES 199 (#588): Liquid könyvtár vissza a könnyű vonalas listára (a soronkénti üveg Liquidon akadozott – felhasználói tapasztalat), lapos témán a kártya 4 dp margóval. A #587 utáni main-aláírást (felhasználói döntés) leállítottam, abból nem lett release; az 1.7.14 a #588 merge-éből készül.
 - FIXES 200 (#589): Programok lista és „Új program” egy panelen, közös háttérrel és kerettel, a lista alja elhalványul (készülékkép + jóváhagyott mockup alapján). Szándékos teszt-átírás: `Fixes194RegressionTest` (`bottomInPanel = true`, nincs `actionBarShape`); őr: `Fixes200RegressionTest`.
 - Nyitott: #586 (GitHub Release csak-APK futásra, merge-engedélyre vár). Készüléken NEM ellenőrzött.
+- Dizájnelem rögzítve: [szél-fade](docs/DIZAJN_SZELFADE.md) (Programok alja, adatvédelmi szöveg). 6 további jelölt, a felhasználó választására és mockupra vár; kód nem változott.
 
 ## 1.7.13 (előző) · 287800 Play-jelölt (2026-12-16; #580, #581, #582; FIXES 193 pótlás, 194, 195)
 - Verzió (felhasználói döntés): `versionName` 1.7.13, telefon 287800, Wear OS 287802; tag `v1.7.13-2878-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.13.md). A feltöltést a felhasználó végzi. A közbülső TESZT-kiadások (`1.7.12-test580/581`) nem Play.
