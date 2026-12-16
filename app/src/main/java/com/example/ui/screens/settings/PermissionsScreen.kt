@@ -247,7 +247,7 @@ internal fun PermissionToggleRow(
             if (status != null) Text(status, style = MaterialTheme.typography.bodySmall,
                 color = palette.textSecondary, modifier = Modifier.testTag("${testTag}_status"))
         }
-        com.example.ui.components.TrainPilotSwitch(checked = checked, onCheckedChange = onToggle, modifier = Modifier.testTag(testTag))
+        Switch(checked = checked, onCheckedChange = onToggle, modifier = Modifier.testTag(testTag))
     }
 }
 

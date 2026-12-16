@@ -298,8 +298,7 @@ internal fun TrainPilotSwitch(
 ) {
     val p = LocalTrainPilotPalette.current
     val marked = remember(p) { p.markedSelectionPaint() }
-    // FIXES 198: without explicit colors an off switch fell back to the Material default
-    // scheme and painted a near-white track on every theme. Both states follow the palette.
+    // FIXES 198: flat themes take both switch states from the palette, not from the Material scheme.
     val paletteColors = androidx.compose.material3.SwitchDefaults.colors(
         checkedThumbColor = p.onPrimary,
         checkedTrackColor = p.primary,
@@ -314,7 +313,8 @@ internal fun TrainPilotSwitch(
         checkedThumbColor = marked.onFill,
         checkedTrackColor = marked.glassTop,
         checkedBorderColor = marked.rim,
-        uncheckedThumbColor = p.textSecondary,
+        // FIXES 198: Liquid lifts textSecondary to near-white; the off thumb is dimmed so on/off read apart.
+        uncheckedThumbColor = p.textSecondary.copy(alpha = .62f),
         uncheckedTrackColor = p.glassTile(p.surfaceElevated),
         uncheckedBorderColor = p.cardBorder
     ) else colors ?: paletteColors
@@ -324,7 +324,8 @@ internal fun TrainPilotSwitch(
     val nativeSwitch: @Composable () -> Unit = {
     androidx.compose.material3.Switch(checked = checked, onCheckedChange = onCheckedChange,
         modifier = visual, enabled = enabled, colors = glassColors, interactionSource = source,
-        thumbContent = if (p.isLiquidGlass && enabled) ({
+        // FIXES 198: the shine only on the on thumb; with content Material keeps an off thumb full size (white disc).
+        thumbContent = if (p.isLiquidGlass && enabled && checked) ({
             // A small inset shine; the native thumb retains the checked/unchecked color.
             androidx.compose.foundation.Canvas(Modifier.size(10.dp)) {
                 drawCircle(Color.White.copy(alpha = .42f), radius = size.minDimension * .24f,
