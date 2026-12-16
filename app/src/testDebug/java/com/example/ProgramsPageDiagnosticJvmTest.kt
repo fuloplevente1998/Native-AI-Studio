@@ -13,7 +13,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.example.localization.LocalTrainPilotStrings
 import com.example.localization.TrainPilotStrings
 import com.example.model.AppLanguage
-import com.example.ui.screens.workout.ProgramsListScreen
+import com.example.ui.screens.ProgramsListScreen
 import com.example.ui.theme.LiquidGlassPalettes
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.TrainPilotPalettes
@@ -88,7 +88,7 @@ class ProgramsPageDiagnosticJvmTest(private val liquid: Boolean) {
                                 state = uiState, onBack = {}, onOpenSettings = {}, onToggleCustomTab = {},
                                 onActivateProgram = {}, onOpenProgramEditor = {}, onOpenExerciseLibrary = {},
                                 inlineEditor = { program, pending ->
-                                    com.example.ui.screens.workout.ProgramEditorContent(
+                                    com.example.ui.screens.ProgramEditorContent(
                                         state = uiState, program = program, pendingPrescriptions = pending,
                                         showNameField = false, onSelectDayIndex = {}, onToggleExpandExercise = {},
                                         onSaveExercisePrescription = { _, _, _, _, _ -> }, onOpenExerciseDetail = {},
