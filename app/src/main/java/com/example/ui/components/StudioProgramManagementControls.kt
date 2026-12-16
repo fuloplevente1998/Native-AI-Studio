@@ -11,11 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.model.TrainingProgramModel
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
+import com.repforge.app.ui.theme.trainPilotClickable
 
 /** Same native editor, explicit actions; only confirm invokes a destructive command. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -119,7 +119,7 @@ internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: B
                     .clip(tile)
                     .background(com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeBackground.copy(alpha = .55f), tile)
                     .border(1.5.dp, com.repforge.app.ui.theme.TrainPilotActionAppearance.DARK_NEGATIVE_OUTLINE, tile)
-                    .clickable(enabled = !busy, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = removeLabel) { confirm = true },
+                    .trainPilotClickable(tile, enabled = !busy) { confirm = true },
                 contentAlignment = androidx.compose.ui.Alignment.Center
             ) {
                 Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel,

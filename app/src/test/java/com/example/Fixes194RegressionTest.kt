@@ -40,7 +40,8 @@ class Fixes194RegressionTest {
         val liquid = remove.substringAfter("if (palette.isLiquidGlass) {").substringBefore("} else TrainPilotIconButton")
         assertFalse(liquid.contains("TrainPilotIconButton"))
         assertTrue(liquid.contains("Modifier.size(56.dp, 48.dp)"))
-        assertTrue(liquid.contains(".clickable(enabled = !busy, role = androidx.compose.ui.semantics.Role.Button"))
+        assertTrue(liquid.contains(".trainPilotClickable(tile, enabled = !busy)"))
+        assertFalse(liquid.contains(".clickable"))
         assertTrue(liquid.contains("studio_program_remove_exercise_\$id"))
     }
 }
