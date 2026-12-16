@@ -636,8 +636,11 @@ fun ProgramsListScreen(
             },
             bottom = {
         val singleGlassAction = palette.isLiquidGlass && !state.programsTabCustomOnly
-        val actionBarShape = SoftShape(18.dp)
-        Column(Modifier.fillMaxWidth().padding(top = if (palette.isLiquidGlass) 2.dp else 4.dp)
+        // FIXES 194 (#578, 1. változat): a lone glass action closes the list window like the header opens it:
+        // full width of the frame, flush with its bottom edge, same corner radius as the header.
+        val actionBarShape = if (singleGlassAction) RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp, bottomStart = 26.dp, bottomEnd = 26.dp)
+            else SoftShape(18.dp)
+        Column(Modifier.fillMaxWidth().padding(top = if (singleGlassAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
             .then(when {
                 singleGlassAction -> Modifier
                 palette.isLiquidGlass -> Modifier.pinnedListGlassMaterial(palette, actionBarShape, showRim = false)
@@ -665,7 +668,7 @@ fun ProgramsListScreen(
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .heightIn(min = 50.dp)
+                        .heightIn(min = if (singleGlassAction) 54.dp else 50.dp)
                         .testTag("programs_create_custom_program_button")
                 ) {
                     Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
