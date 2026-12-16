@@ -17,6 +17,8 @@ class ShardAssemblyTest(unittest.TestCase):
         self.dest = self.root.parent / "output"
         self.manifest = self.root.parent / "manifest"
         self.manifest.write_text("test.B\n")
+        self.manifest_c = self.root.parent / "manifest-c"
+        self.manifest_c.write_text("test.C\n")
 
     def shard(self, name, attempt, classes, checkout=SHA):
         folder = self.root / f"trainpilot-jvm-shard-{name}-attempt-{attempt}"
@@ -31,19 +33,20 @@ class ShardAssemblyTest(unittest.TestCase):
                 f'<testcase classname="{suite}" name="test"/></testsuite>')
         return folder
 
-    def valid(self, a="test.A", b="test.B"):
+    def valid(self, a="test.A", b="test.B", c="test.C"):
         self.shard("phone-a", 1, [("app", a)])
         self.shard("phone-b", 1, [("app", b)])
+        self.shard("phone-c", 1, [("app", c)])
         self.shard("wear-shared", 1, [("wear", "test.W"), ("shared", "test.S")])
 
     def run_assembly(self, attempt=1, targeted=False):
-        assemble(self.root, self.dest, SHA, attempt, targeted, self.manifest)
+        assemble(self.root, self.dest, SHA, attempt, targeted, self.manifest, self.manifest_c)
 
     def test_retry_uses_latest_phone_and_retains_other_modules(self):
         self.valid()
         self.shard("phone-a", 2, [("app", "test.NewA")])
         self.run_assembly(2)
-        self.assertEqual(len(list(self.dest.rglob("TEST-*.xml"))), 4)
+        self.assertEqual(len(list(self.dest.rglob("TEST-*.xml"))), 5)
         self.assertFalse(any(self.dest.rglob("TEST-test.A.xml")))
         self.assertTrue(any(self.dest.rglob("TEST-test.NewA.xml")))
         self.assertTrue(any(self.dest.rglob("TEST-test.S.xml")))
@@ -56,6 +59,11 @@ class ShardAssemblyTest(unittest.TestCase):
 
     def test_reject_missing_b_class(self):
         self.valid(b="test.Other")
+        with self.assertRaisesRegex(ValueError, "manifest mismatch"):
+            self.run_assembly()
+
+    def test_reject_missing_c_class(self):
+        self.valid(c="test.Other")
         with self.assertRaisesRegex(ValueError, "manifest mismatch"):
             self.run_assembly()
 

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 : "${SUITE:?JVM shard suite must be set}"
-case "$SUITE" in phone-a|phone-b|wear-shared) ;; *) echo "Invalid JVM shard suite: $SUITE" >&2; exit 2 ;; esac
+case "$SUITE" in phone-a|phone-b|phone-c|wear-shared) ;; *) echo "Invalid JVM shard suite: $SUITE" >&2; exit 2 ;; esac
 mkdir -p ci-jvm-results/ci-evidence
 if [[ "$SUITE" == phone-* ]]; then modules=(app); else modules=(wear shared); fi
 for module in "${modules[@]}"; do

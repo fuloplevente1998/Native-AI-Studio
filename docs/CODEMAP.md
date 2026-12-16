@@ -153,6 +153,7 @@ nagy fájlok sorai frissülnek.
 |---|---|
 | Gyűjtő regressziós tesztek | `app/src/test/java/com/example/Collector*RegressionTest.kt` |
 | FIXES 193 átnézői regressziók (GPS/előtér, testsúly, mai nap, üveg-kártyák, tartós mentés, honosítás, számformátum, függőségek, diagram-műveletek) | `app/src/test/java/com/example/Fixes193AuditRegressionTest.kt` (JVM), `Fixes193AuditComposeRegressionTest.kt` (Robolectric), `Fixes193AuditLocalizationTest.kt` (honosítási őr); leírás: `docs/FIXES_193_gyujto.md` |
+| CI és aláírás sebesség (3 telefon-shard, teszt-build AAB nélkül, nincs ismételt teszt az aláírásban) | `scripts/ci_phone_test_shard_c.txt`, `scripts/assemble_jvm_shards.py`, `.github/workflows/trainpilot-persistent-signing.yml`; leírás: `docs/CI_SEBESSEG.md` |
 | FIXES 196 regressziók (nyitott program háttérjelölés keret helyett, törlés pirula) | `app/src/test/java/com/example/Fixes196RegressionTest.kt`; leírás: `docs/FIXES_196_gyujto.md` |
 | FIXES 194/195 regressziók (Programok lista ablakzárás, törlés csempe, közös oldalszélesség) | `app/src/test/java/com/example/Fixes194RegressionTest.kt`, `Fixes193RegressionTest.kt` (`allMainPagesShareOneScreenGutter`); leírás: `docs/FIXES_194_gyujto.md` |
 | Fájlméret-őr, áthelyezés-ellenőrzés | `app/src/test/java/com/example/SourceSizeGuardTest.kt`, `scripts/verify_move.py` |
