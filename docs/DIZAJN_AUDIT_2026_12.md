@@ -65,3 +65,64 @@ Ezeket csak készüléken lehet átnézni; a fehér gombra vonatkozó észrevét
 2. Könyvtár kártyás lista (2) + levágott alcímek (5).
 3. Bedrótozott színek paletta-hűvé tétele (3).
 4. Nagy betűméret töréspontok (4).
+
+---
+
+# Liquid Glass – Smaragd, keszuleken (2026-12-16, 36 kepernyokep, 1.7.13-test583)
+
+Ezek nem renderek, hanem valodi keszulekrol kuldott kepek, igy a JVM-en nem rajzolhato Liquid
+kepernyokre is van bizonyitek.
+
+## L1. Vilagos (feher) feluletek a sotet Liquid temaban
+
+A legfeltunobb temahiba: nehany elem nem a palettat hasznalja, hanem a rendszer vagy egy rogzitett
+vilagos szint.
+
+| hely | mit latni |
+| --- | --- |
+| „Elveted a modositasokat?” parbeszed | az egesz panel halvany mentazold, sotet szoveggel – rendszer-dialogus, nem a paletta |
+| „Edzes beallitasai” → „Elonezet” gomb | feher kitoltes, sotet felirat, mellette a „Megse” csak szoveg |
+| kapcsolok kikapcsolt allapota (Csak Wi-Fi-n, Kozvetlen szinkron) | feher sin, szurke gomb |
+| „Uveghatas” csuszka | feher sav, a fogantyu a kartya szelen levagva |
+| „i” informacio ikon a mentesnel | tomor feher kor |
+| fotonezo elore/vissza gombjai | tomor fekete korok |
+
+## L2. Tartalom becsuszik a rogzitett savok ala
+
+- Programok: az utolso sor („Otthoni gyors”) a „+ Uj program” sav alatt vagodik el.
+- Nyitott program: a „• 2 edzesnap” sor a „Tovabbi programok” fejlec alatt latszik felbevagva.
+- Edzes kozben: a „+ Uj sorozat” gombot takarja az also gombsav, folotte egy teljes szelessegu,
+  eros feher vonal.
+- Privat fotogaleria: az utolso sor a „Foto hozzaadasa” sav alatt.
+- Adatvedelmi tajekoztato: a szoveg mondat kozben vagodik el a „Bezaras” gomb alatt.
+- „Edzesek ujratervezese”: a „Terv frissitese” gomb a kepernyo alja ala log.
+
+## L3. Szotores a sorozatsorban
+
+Az „Edzes szerkesztese” ablakban a sorszam-oszlop annyira keskeny, hogy a „sorozat” szo harom sorba
+torik: „1. / soro / zat”. Minden sorozatsornal.
+
+## L4. A piros „Video” gomb
+
+Programlistaban, edzes kozben es a naplo reszleteinel is a rogzitett piros (`0xFFE53935`) gomb
+ismetlodik – smaragd teman ez a legerosebb szinfolt a kepernyon, soronkent egy.
+
+## L5. Sarok-sugarak egy kepernyon belul
+
+A naptaron a napcellak kis sugaru lekerekitett negyzetek, a beallitasok sorai es a gombok viszont
+teljes pirulak. A „Milyen volt a gyakorlat?” ertekelo csempek is szogletesebbek a tobbi gombnal,
+es a hatodik csempe mas hattert kap, mint az elso ot.
+
+## L6. Sorok vonallal, nem kartyaval
+
+Nemcsak a gyakorlatkonyvtarban: „Tovabbi programok”, Coach napi javaslat, Naplo lista, adatvedelmi
+kapcsolok, fotogaleria – mindenhol hajszalvonal valasztja el a sorokat.
+
+## L7. Egyeb
+
+- Levagott feliratok keszuleken is: „Galaxy Watch7 (…”, „Kaloria / pulz…”, „2 kezisulyzo + tama…”,
+  „A legtobb sorozatterhelest ez az izomcso…”.
+- A Fejlodes csempein a szam utan ott marad egy „–” („14 –”, „44 –”, „740,5 kg –”).
+- Szines emoji keveredik a vonalas ikonokkal: futo, sziv, naptarlap.
+- A kulteri terkep folott a „Terkep: App temaja” pirula a jobb szelig er.
+- A naplo honaplepteto ket kerek gombja dombornyomottnak latszik, elter minden mas gombtol.
