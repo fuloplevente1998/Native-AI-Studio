@@ -7,7 +7,6 @@ import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
 import com.example.ui.theme.glassStateTile
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassControlFill
 import com.example.ui.theme.GlassMaterialRole
@@ -771,15 +770,17 @@ fun ProgramsListScreen(
                         val progName = program.localizedName(state.language)
                         val isExpanded = isInlineOpen(program.id, INLINE_EDITOR_HOST_PROGRAMS)
                         if (index > 0) TrainPilotListDivider()
-                        // FIXES 192: the open row gets the theme's glossy rim, so the opened program reads as one unit.
-                        val openRowPaint = remember(palette) { palette.markedSelectionPaint() }
+                        // FIXES 196 (B): no outline around the open program. Measured on 1.7.13 at 393x852 dp the
+                        // open card is 1273 dp tall inside a 674 dp window, so a frame around it can never close on
+                        // screen; it always left two cut edges. The open state is a lighter background band instead.
                         Surface(
                             shape = SoftShape(14.dp),
-                            color = if (program.isActive || isExpanded)
-                                palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .09f)) else Color.Transparent,
+                            color = when {
+                                isExpanded -> palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .16f), strong = true)
+                                program.isActive -> palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .09f))
+                                else -> Color.Transparent
+                            },
                             modifier = Modifier.fillMaxWidth()
-                                .then(if (isExpanded) Modifier.border(1.5.dp,
-                                    if (palette.isLiquidGlass) openRowPaint.rim else palette.primary, SoftShape(14.dp)) else Modifier)
                                 .trainPilotReorderItem(programReorder, program.id, index, layerWhenIdle = false)
                                 .testTag("program_card_${program.id}")
                         ) {

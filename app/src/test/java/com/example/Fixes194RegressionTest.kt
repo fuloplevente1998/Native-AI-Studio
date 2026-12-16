@@ -37,11 +37,11 @@ class Fixes194RegressionTest {
 
     @Test fun exerciseDeleteTileIsNotClippedToACircleByIconButton() {
         val remove = src("ui/components/StudioProgramManagementControls.kt")
-        val liquid = remove.substringAfter("if (palette.isLiquidGlass) {").substringBefore("} else TrainPilotIconButton")
-        assertFalse(liquid.contains("TrainPilotIconButton"))
-        assertTrue(liquid.contains("Modifier.size(56.dp, 48.dp)"))
-        assertTrue(liquid.contains(".trainPilotClickable(tile, enabled = !busy)"))
-        assertFalse(liquid.contains(".clickable"))
-        assertTrue(liquid.contains("studio_program_remove_exercise_\$id"))
+        val compact = remove.substringAfter("if (compact) {").substringBefore("} else TrainPilotDeleteButton")
+        assertFalse(compact.contains("TrainPilotIconButton"))
+        assertTrue(compact.contains("Modifier.width(56.dp).heightIn(min = 48.dp)"))
+        assertTrue(compact.contains(".trainPilotClickable(tile, enabled = !busy)"))
+        assertFalse(compact.contains(".clickable"))
+        assertTrue(compact.contains("studio_program_remove_exercise_\$id"))
     }
 }
