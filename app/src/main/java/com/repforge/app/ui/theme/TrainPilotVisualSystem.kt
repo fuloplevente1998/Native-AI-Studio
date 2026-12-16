@@ -24,7 +24,7 @@ object TrainPilotDimensions {
  * Shared by the Studio phone tabs and their detail sheets.
  */
 object TrainPilotCardSpacing {
-    val ScreenGutter = 12.dp
+    val ScreenGutter = 4.dp
     val CardGap = 6.dp
     val CardRowGap = 6.dp
 }
