@@ -56,7 +56,7 @@ android {
     minSdk = 26
     targetSdk = 36
     versionCode = 287800 // Play scheme: release 2878, mobile suffix 00
-    versionName = "1.7.13"
+    versionName = "1.7.13-test583"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     buildConfigField("String", "DEVELOPER_NAME", "\"FulTechStudios\"")
