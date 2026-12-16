@@ -115,7 +115,8 @@ class Fixes198RegressionTest {
         val screen = src("com/example/ui/screens/workout/ExerciseLibraryScreen.kt")
         val listItems = screen.substringAfter("} else itemsIndexed(filtered").substringBefore("\n        }\n")
         assertFalse("no hairline between the cards", listItems.contains("TrainPilotListDivider"))
-        assertTrue(listItems.contains("padding(horizontal = 8.dp, vertical = 4.dp)"))
+        // FIXES 199: 4 dp side margin, so a long name does not lose its second line to the card gutter.
+        assertTrue(listItems.contains("padding(horizontal = 4.dp, vertical = 4.dp)"))
     }
 
     @Test fun calendarCellsAreRounderWithACentredBadge() {

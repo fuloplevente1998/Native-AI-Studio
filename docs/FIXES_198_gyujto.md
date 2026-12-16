@@ -31,3 +31,10 @@ A Visszajelzés chipek „⚠️ Fájdalom” szövegcímkéi változatlanok.
 
 Adat, Room, DataStore, szinkron, ownership, aláíró és csomagnév érintetlen; kizárólag megjelenítés.
 Készüléken NEM ellenőrzött.
+
+## FIXES 199 – kisebb kártyamargó (a CI-render után)
+
+A lapos téma előnézetén (`trainpilot-phone-visual-preview`, 1,0×, HU) a 16 dp-vel keskenyebb kártya miatt a
+„Döntött törzsű evezés – kétkezes rúddal” név két sorban sem fért ki. A felhasználó döntése: kisebb margó.
+A könyvtár-kártya oldalmargója 8 → 4 dp (`ExerciseLibraryScreen.kt`), a 8 dp-s függőleges rés marad.
+Teszt: `Fixes198RegressionTest` (a margó-állítás 4 dp-re frissítve).
