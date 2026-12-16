@@ -28,3 +28,18 @@ A tesztcímke (`studio_program_remove_exercise_<id>`), a megerősítő párbesz�
 - `Fixes193RegressionTest`, `Fixes194RegressionTest` – a csempe méretállítása az új pirulára frissítve.
 
 Adat, szinkron, ownership, aláíró és csomagnév érintetlen; ez kizárólag megjelenítés.
+
+## FIXES 197 (B2 + D2) – a visszajelzés után
+
+A világos témán a FIXES 196 nyitott-kártya háttérsávja a két alsó saroknál kilógott, mert a záró sáv csak a
+Liquid témán olvadt a panelbe.
+
+- **B2:** a záró sáv minden témán ugyanaz az anyag, mint a rögzített „További programok” fejléc, a keret alsó
+  élével egy vonalban, teljes szélességben. Lapos palettán a sáv maga festi a panel felületét és egy felső
+  elválasztót kap (ott a chrome-modifier nem rajzol semmit). A művelet kitöltött gomb a sávon belül, 6 dp
+  belső margóval. A lista tartalma – a nyitott program világosabb sávja is – alácsúszik, így a két alsó
+  saroknál nem maradhat kilógó szín.
+- **D2:** a törlés csempe, a Mégse és a Mentés közös, ívesebb sarka 18 dp (a korábbi 10/12 dp helyett).
+
+Tesztek: `Fixes196RegressionTest` (18 dp pirula), `Fixes194RegressionTest` (`singleAction` név),
+`UiUx219RegressionTest` (a művelet a sávon belül, a sáv a teljes kereten).

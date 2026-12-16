@@ -42,12 +42,13 @@ import java.io.File
 @Config(sdk = [34], qualifiers = "w393dp-h852dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
-class ProgramsPageDiagnosticJvmTest(private val liquid: Boolean) {
+class ProgramsPageDiagnosticJvmTest(private val theme: String) {
     companion object {
         private val outDir = File("build/phone-screen-catalog-jvm").apply { mkdirs() }
 
+        // "light" is the user's own theme (palette 25): the Programs page is reviewed there too.
         @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        fun cases(): List<Array<Any>> = listOf(arrayOf(false), arrayOf(true))
+        fun cases(): List<Array<Any>> = listOf(arrayOf("flat"), arrayOf("light"), arrayOf("liquid"))
     }
 
     @get:Rule val compose = createComposeRule()
@@ -73,11 +74,16 @@ class ProgramsPageDiagnosticJvmTest(private val liquid: Boolean) {
     }.getOrNull()
 
     @Test fun renderProgramsPageWithOneOpenProgram() {
-        val name = "programs-open-${if (liquid) "liquid" else "flat"}"
-        val palette = if (liquid) LiquidGlassPalettes.all.first() else TrainPilotPalettes.allPalettes.first()
+        val liquid = theme == "liquid"
+        val name = "programs-open-$theme"
+        val palette = when (theme) {
+            "liquid" -> LiquidGlassPalettes.all.first()
+            "light" -> TrainPilotPalettes.allPalettes.first { !it.isDark && !it.isLiquidGlass }
+            else -> TrainPilotPalettes.allPalettes.first()
+        }
         val strings = TrainPilotStrings.forLanguage(AppLanguage.HU)
         val uiState = state()
-        val result = JSONObject().put("name", name).put("theme", if (liquid) "liquid" else "flat")
+        val result = JSONObject().put("name", name).put("theme", theme).put("paletteId", palette.id)
             .put("openProgramId", uiState.inlineEditorProgramId)
         try {
             compose.setContent {

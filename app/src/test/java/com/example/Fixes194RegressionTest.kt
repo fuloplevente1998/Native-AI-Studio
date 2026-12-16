@@ -12,7 +12,8 @@ class Fixes194RegressionTest {
     @Test fun lonelyNewProgramActionClosesTheListWindow() {
         val list = src("ui/screens/workout/ProgramsListScreen.kt")
         assertTrue(list.contains("RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp, bottomStart = 26.dp, bottomEnd = 26.dp)"))
-        assertTrue(list.contains("padding(top = if (singleGlassAction) 0.dp"))
+        // FIXES 197: the closing bar is no longer Liquid-only, so the flag lost its "glass" name.
+        assertTrue(list.contains("padding(top = if (singleAction) 0.dp"))
         // The header keeps the same 26 dp outer radius, so the window reads as one closed frame.
         assertTrue(list.contains("val listTopShape = RoundedCornerShape(26.dp)"))
         // Non-Liquid and grouped actions are unchanged.

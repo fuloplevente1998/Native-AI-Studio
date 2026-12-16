@@ -218,12 +218,12 @@ internal fun EditorStepperBox(
 internal fun EditorCancelButton(onClick: () -> Unit, label: String, modifier: Modifier = Modifier) {
     val palette = LocalTrainPilotPalette.current
     if (!palette.isLiquidGlass) {
-        TrainPilotOutlinedButton(onClick = onClick, modifier = modifier.heightIn(min = 48.dp), shape = SoftShape(10.dp)) {
+        TrainPilotOutlinedButton(onClick = onClick, modifier = modifier.heightIn(min = 48.dp), shape = SoftShape(18.dp)) {
             Text(label, color = palette.textPrimary)
         }
         return
     }
-    val shape = SoftShape(12.dp)
+    val shape = SoftShape(18.dp)
     Box(
         modifier.heightIn(min = 48.dp).clip(shape)
             .background(palette.textPrimary.copy(alpha = .10f), shape)
@@ -241,12 +241,12 @@ internal fun EditorCancelButton(onClick: () -> Unit, label: String, modifier: Mo
 internal fun EditorSaveButton(onClick: () -> Unit, label: String, modifier: Modifier = Modifier) {
     val palette = LocalTrainPilotPalette.current
     if (!palette.isLiquidGlass) {
-        TrainPilotSaveButton(onClick = onClick, modifier = modifier.heightIn(min = 48.dp), shape = SoftShape(10.dp)) {
+        TrainPilotSaveButton(onClick = onClick, modifier = modifier.heightIn(min = 48.dp), shape = SoftShape(18.dp)) {
             Text(label, fontWeight = FontWeight.Bold)
         }
         return
     }
-    val shape = SoftShape(12.dp)
+    val shape = SoftShape(18.dp)
     Row(
         modifier.heightIn(min = 48.dp).clip(shape)
             .background(Brush.verticalGradient(listOf(EditorSaveFillTop, EditorSaveFillBottom)), shape)

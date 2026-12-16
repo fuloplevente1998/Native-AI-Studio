@@ -634,21 +634,33 @@ fun ProgramsListScreen(
                 }
             },
             bottom = {
-        val singleGlassAction = palette.isLiquidGlass && !state.programsTabCustomOnly
-        // FIXES 194 (#578, 1. változat): a lone glass action closes the list window like the header opens it:
-        // full width of the frame, flush with its bottom edge, same corner radius as the header.
-        val actionBarShape = if (singleGlassAction) RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp, bottomStart = 26.dp, bottomEnd = 26.dp)
+        // FIXES 197 (B2): the closing bar is the same material as the pinned header, on every theme, flush
+        // with the frame's bottom edge. The list content - the open program's lighter band included - slides
+        // under it exactly as it slides under the title, so no colour can show at the two bottom corners.
+        val singleAction = !state.programsTabCustomOnly
+        val actionBarShape = if (singleAction) RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp, bottomStart = 26.dp, bottomEnd = 26.dp)
             else SoftShape(18.dp)
-        Column(Modifier.fillMaxWidth().padding(top = if (singleGlassAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
+        Column(Modifier.fillMaxWidth().padding(top = if (singleAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
             .then(when {
-                singleGlassAction -> Modifier
+                singleAction && palette.isLiquidGlass ->
+                    Modifier.pinnedListGlassMaterial(palette, actionBarShape, showRim = false)
+                // A flat palette draws no chrome material, so the bar paints the panel surface itself.
+                singleAction -> Modifier.background(palette.surface, actionBarShape)
                 palette.isLiquidGlass -> Modifier.pinnedListGlassMaterial(palette, actionBarShape, showRim = false)
                 else -> Modifier.trainPilotBorder(1.dp, palette.cardBorder, actionBarShape)
                     .background(palette.surface, actionBarShape)
             })
-            .padding(horizontal = if (singleGlassAction) 0.dp else 8.dp,
-                vertical = if (singleGlassAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
             .testTag("programs_fixed_actions"),
+            verticalArrangement = Arrangement.spacedBy(0.dp)
+        ) {
+        if (singleAction && !palette.isLiquidGlass) HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 8.dp),
+            thickness = 1.dp,
+            color = palette.cardBorder.copy(alpha = .85f)
+        )
+        Column(Modifier.fillMaxWidth()
+            .padding(horizontal = if (singleAction) 6.dp else 8.dp,
+                vertical = if (singleAction) 6.dp else if (palette.isLiquidGlass) 2.dp else 4.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Row(
@@ -657,17 +669,17 @@ fun ProgramsListScreen(
             ) {
                 TrainPilotGlassPrimaryButton(
                     onClick = { showCreateCustomProgramDialog = true },
-                    // A lone action owns the pinned material itself. A group uses one rimless backing.
+                    // The bar owns the material; the action is a filled button inside it (FIXES 197, B2).
                     liveMaterial = false,
-                    pinnedChrome = singleGlassAction,
-                    shape = if (singleGlassAction) actionBarShape else SoftShape(14.dp),
+                    pinnedChrome = false,
+                    shape = SoftShape(18.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = palette.primary,
                         contentColor = palette.onPrimary
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .heightIn(min = if (singleGlassAction) 54.dp else 50.dp)
+                        .heightIn(min = 50.dp)
                         .testTag("programs_create_custom_program_button")
                 ) {
                     Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -703,6 +715,7 @@ fun ProgramsListScreen(
                     color = palette.textPrimary
                 )
             }
+        }
         }
             }
         ) { scrollModifier, topInset, bottomBarInset ->
