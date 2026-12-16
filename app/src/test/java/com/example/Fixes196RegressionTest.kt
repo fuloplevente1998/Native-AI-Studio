@@ -29,7 +29,8 @@ class Fixes196RegressionTest {
         val compact = remove.substringAfter("if (compact) {").substringBefore("} else TrainPilotDeleteButton")
         // Same minimum height as EditorCancelButton / EditorSaveButton, only narrower.
         assertTrue(compact.contains("Modifier.width(56.dp).heightIn(min = 48.dp)"))
-        assertTrue(compact.contains("SoftShape(if (palette.isLiquidGlass) 12.dp else 10.dp)"))
+        // FIXES 197 (D2): one rounder pill radius (18 dp) for the whole action row.
+        assertTrue(compact.contains("SoftShape(18.dp)"))
         val controls = src("ui/screens/workout/ProgramEditorControls.kt")
         assertSharedPillMetrics(controls)
         // Both themes now use the pill: no Material IconButton circle on the flat theme either.
@@ -43,8 +44,9 @@ class Fixes196RegressionTest {
     }
 
     private fun assertSharedPillMetrics(controls: String) {
-        assertTrue(controls.contains("val shape = SoftShape(12.dp)"))
+        // FIXES 197 (D2): Cancel and Save carry the same 18 dp pill radius in both themes.
+        assertTrue(controls.contains("val shape = SoftShape(18.dp)"))
         assertTrue(controls.contains("heightIn(min = 48.dp)"))
-        assertTrue(controls.contains("shape = SoftShape(10.dp)"))
+        assertTrue(controls.contains("modifier.heightIn(min = 48.dp), shape = SoftShape(18.dp)"))
     }
 }

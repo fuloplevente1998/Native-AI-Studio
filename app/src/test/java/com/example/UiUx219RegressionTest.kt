@@ -274,8 +274,10 @@ class UiUx219RegressionTest {
         compose.runOnIdle { currentPalette = com.example.ui.theme.LiquidGlassPalettes.all.first() }
         val singleAction = compose.onNodeWithTag("programs_create_custom_program_button").getUnclippedBoundsInRoot()
         val footer = compose.onNodeWithTag("programs_fixed_actions").getUnclippedBoundsInRoot()
-        assertEquals("Single Liquid action must span the footer without a nested frame inset", footer.left, singleAction.left)
-        assertEquals(footer.right, singleAction.right)
+        // FIXES 197 (B2): the closing bar is the frame's own material and the action is a filled button
+        // inside it, inset by the bar's 6 dp padding - the bar itself still spans the whole frame.
+        assertEquals("The action must sit inside the closing bar", footer.left + 6.dp, singleAction.left)
+        assertEquals(footer.right - 6.dp, singleAction.right)
         compose.runOnIdle { currentPalette = previousPalette }
 
         val fixedActions = compose.onNodeWithTag("programs_fixed_actions")

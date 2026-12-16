@@ -111,7 +111,7 @@ internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: B
         val palette = com.example.ui.theme.LocalTrainPilotPalette.current
         // FIXES 196 (D): the same pill height and shape as the Cancel/Save buttons beside it, only narrower and
         // red. It must not sit inside Material's IconButton, which clips its content to a 40 dp circle.
-        val tile = com.repforge.app.ui.theme.SoftShape(if (palette.isLiquidGlass) 12.dp else 10.dp)
+        val tile = com.repforge.app.ui.theme.SoftShape(18.dp)
         val tileFill = if (palette.isLiquidGlass)
             com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeBackground.copy(alpha = .55f)
         else palette.danger.copy(alpha = .12f)
