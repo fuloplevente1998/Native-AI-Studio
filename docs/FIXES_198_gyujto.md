@@ -37,7 +37,7 @@ Készüléken NEM ellenőrzött.
 - **Liquid:** a felhasználó készülékes tapasztalata szerint a soronkénti üveg-kártya a Liquid listákon akadozott
   (emiatt lettek korábban egy panelre, vonallal elválasztva átalakítva). A Liquid könyvtár ezért visszakapja a
   bevált könnyű listát: átlátszó sorok, köztük hajszálvonal, soronként nincs csempe, perem vagy keret.
-  Az 1.7.14 (#587) még a soronkénti kártyát tartalmazza Liquidon is.
+  A #587 utáni aláírás leállt (felhasználói döntés), így az 1.7.14 már ezzel a javítással készül.
 - **Lapos témák:** a kártya marad (`surfaceCard`, 22 dp, 1 dp keret), de az oldalmargó 8 → 4 dp: a CI-renderen
   (`trainpilot-phone-visual-preview`, HU, 1,0×) a „Döntött törzsű evezés – kétkezes rúddal” két sorban sem fért ki.
 - Mindkét változatban marad a kétsoros alcím. Teszt: `Fixes198RegressionTest`

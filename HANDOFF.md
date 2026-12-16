@@ -3,14 +3,14 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## 1.7.14 · 287900 Play-jelölt (2026-12-16; #583, #585, #587; FIXES 196–198)
+## 1.7.14 · 287900 Play-jelölt (2026-12-16; #583, #585, #587, #588; FIXES 196–199)
 - Verzió (felhasználói döntés): `versionName` 1.7.14, telefon 287900, Wear OS 287902; tag `v1.7.14-2879-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.14.md). A feltöltést a felhasználó végzi. A `1.7.13-test583` TESZT-kiadás nem Play.
 - FIXES 196/197 ([gyűjtő](docs/FIXES_196_gyujto.md)): nyitott program háttérsávval, záró sáv a fejléc anyagából, 18 dp-s törlés/Mégse/Mentés pirula.
 - FIXES 198 forrása: a felhasználó smaragd Liquid készülékképei (1.7.13-test583) + [audit](docs/DIZAJN_AUDIT_2026_12.md) (L1 helyesbítve: az elvetés-párbeszéd sötét, nem hiba). Mind a 12 pont mockupon jóváhagyva; részletek: [gyűjtő](docs/FIXES_198_gyujto.md).
 - Javítva: Liquid fehér elsődleges gombok (12 hely → `TrainPilotGlassPrimaryButton`), kikapcsolt kapcsoló, sorozat-címke, „Folytatom”, Fejlődés „–”, emoji → vonalas ikon, „Galaxy Watch7”/„Kalória/pulzus”, dokk-vonal csak lapos témán, adatvédelmi szöveg halványítása, kártyás könyvtár, naptárcella.
 - Nem változott: piros „Videó” gomb (felhasználói döntés); Programok fejléc/galéria halványítás (ütközne a #585 szabállyal); sugár-skála, további bedrótozott színek, 1,6× töréspontok (audit 1., 3., 4.).
 - Szándékos teszt-frissítés: a 📅 a dátumszövegből ikonná vált (`HomePlannedTodayUntilMidnight…`, `Collector2779/2772…`). Őr: `Fixes198RegressionTest` – minden `primary` kitöltésű gomb üveg gomb.
-- FIXES 199 (#588): Liquid könyvtár vissza a könnyű vonalas listára (a soronkénti üveg Liquidon akadozott – felhasználói tapasztalat), lapos témán a kártya 4 dp margóval. Az 1.7.14 Liquidon még kártyás.
+- FIXES 199 (#588): Liquid könyvtár vissza a könnyű vonalas listára (a soronkénti üveg Liquidon akadozott – felhasználói tapasztalat), lapos témán a kártya 4 dp margóval. A #587 utáni main-aláírást (felhasználói döntés) leállítottam, abból nem lett release; az 1.7.14 a #588 merge-éből készül.
 - Nyitott: #586 (GitHub Release csak-APK futásra, merge-engedélyre vár). Készüléken NEM ellenőrzött.
 
 ## 1.7.13 (előző) · 287800 Play-jelölt (2026-12-16; #580, #581, #582; FIXES 193 pótlás, 194, 195)
