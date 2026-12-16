@@ -7,3 +7,8 @@ Forrás: felhasználói képernyőkép a 1.7.12-test580-ról (a kinyitott progra
 - C. „Gyakorlat hozzáadása": a gomb ikonja mellett a szövegből kikerült a „+" (HU/EN/DE/RO), nem duplázódik.
 - Teszt: `Fixes194RegressionTest` (forrás-szerződés). A `UiUx219RegressionTest` lábléc-szélesség állítása változatlan marad.
 - Készüléken NEM ellenőrzött: a keret eltűnik-e a gomb alatt minden Liquid témán és betűméretnél; ha a keret még látszik, a gomb mögé tömör alap kell (külön döntés).
+
+## Pótlás a test581 visszajelzés után (FIXES 195, külön PR)
+- D. A kinyitott program kerete a test581-en is az „Új program" sáv alá lógott: az átlátszó üvegsáv alatt a görgethető test teljes magasságú. Javítás: a görgetési ablak az alsó sáv tetejénél véget ér (`padding(bottom = bottomBarInset)`), a keret laposan, a sávnál vágódik. A végi `Spacer(bottomBarInset)` kicserélve 4 dp-re.
+- E. A törlés (kuka) gomb a szerkesztőben kerek maradt: az 56×48-as csempét a Material `IconButton` 40 dp-s körre vágta (a FIXES 192/193 csempéje így sosem látszott teljes alakban). Javítás: Liquid témán közvetlen, kattintható csempe (`SoftShape(14.dp)`, `Role.Button`, ugyanaz a teszt-azonosító), `IconButton` nélkül.
+- Teszt: `Fixes194RegressionTest` két új állítása. Készüléken NEM ellenőrzött.

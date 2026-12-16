@@ -28,4 +28,19 @@ class Fixes194RegressionTest {
         assertTrue(block.contains("\"Übung hinzufügen\""))
         assertTrue(block.contains("\"Adaugă exercițiu\""))
     }
+
+    @Test fun programsScrollViewportEndsAtTheClosingBarSoTheOpenFrameIsCutFlush() {
+        val list = src("ui/screens/workout/ProgramsListScreen.kt")
+        assertTrue(list.contains("scrollModifier.padding(bottom = bottomBarInset).verticalScroll(programScroll)"))
+        assertFalse(list.contains("Spacer(Modifier.height(bottomBarInset))"))
+    }
+
+    @Test fun exerciseDeleteTileIsNotClippedToACircleByIconButton() {
+        val remove = src("ui/components/StudioProgramManagementControls.kt")
+        val liquid = remove.substringAfter("if (palette.isLiquidGlass) {").substringBefore("} else TrainPilotIconButton")
+        assertFalse(liquid.contains("TrainPilotIconButton"))
+        assertTrue(liquid.contains("Modifier.size(56.dp, 48.dp)"))
+        assertTrue(liquid.contains(".clickable(enabled = !busy, role = androidx.compose.ui.semantics.Role.Button"))
+        assertTrue(liquid.contains("studio_program_remove_exercise_\$id"))
+    }
 }
