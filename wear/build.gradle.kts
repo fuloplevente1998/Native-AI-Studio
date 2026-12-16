@@ -14,7 +14,7 @@ android {
         applicationId = "com.TrainPilot.com"
         minSdk = 30
         targetSdk = 36
-        versionCode = 287902 // Play scheme: release 2879, Wear suffix 02
+        versionCode = 288002 // Play scheme: release 2880, Wear suffix 02 (second 1.7.14 build, above 287902)
         versionName = "1.7.14"
         // Debug-only visual preview instrumentation (trainpilot-wear-visual-preview.yml); no release effect.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
