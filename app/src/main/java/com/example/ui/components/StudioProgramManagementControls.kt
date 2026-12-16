@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.model.TrainingProgramModel
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
+import com.repforge.app.ui.theme.trainPilotClickable
 
 /** Same native editor, explicit actions; only confirm invokes a destructive command. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -106,23 +107,28 @@ internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: B
     }
     var confirm by remember(id) { mutableStateOf(false) }
     val removeLabel = word("Eltávolítás az edzésnapból", "Remove from workout day", "Aus dem Trainingstag entfernen", "Elimină din ziua de antrenament")
-    if (compact) TrainPilotIconButton(onClick = { confirm = true }, enabled = !busy,
-        modifier = Modifier.testTag("studio_program_remove_exercise_$id")) {
+    if (compact) {
         val palette = com.example.ui.theme.LocalTrainPilotPalette.current
         if (palette.isLiquidGlass) {
-            // FIXES 192: a visible semantic delete tile (the glass scene made the bare red icon vanish).
+            // FIXES 195: a rounded-rectangle tile like the Cancel/Save pills. It must not sit inside Material's
+            // IconButton, which clips its content to a 40 dp circle (the tile read as a round dot).
             val tile = com.repforge.app.ui.theme.SoftShape(14.dp)
             androidx.compose.foundation.layout.Box(
                 androidx.compose.ui.Modifier.size(56.dp, 48.dp)
+                    .testTag("studio_program_remove_exercise_$id")
                     .clip(tile)
                     .background(com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeBackground.copy(alpha = .55f), tile)
-                    .border(1.5.dp, com.repforge.app.ui.theme.TrainPilotActionAppearance.DARK_NEGATIVE_OUTLINE, tile),
+                    .border(1.5.dp, com.repforge.app.ui.theme.TrainPilotActionAppearance.DARK_NEGATIVE_OUTLINE, tile)
+                    .trainPilotClickable(tile, enabled = !busy) { confirm = true },
                 contentAlignment = androidx.compose.ui.Alignment.Center
             ) {
                 Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel,
-                    tint = com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground)
+                    tint = com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground.copy(alpha = if (busy) .38f else 1f))
             }
-        } else Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel, tint = palette.danger)
+        } else TrainPilotIconButton(onClick = { confirm = true }, enabled = !busy,
+            modifier = Modifier.testTag("studio_program_remove_exercise_$id")) {
+            Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel, tint = palette.danger)
+        }
     } else TrainPilotDeleteButton(onClick = { confirm = true }, enabled = !busy,
         modifier = Modifier.fillMaxWidth().testTag("studio_program_remove_exercise_$id"),
         label = removeLabel)
