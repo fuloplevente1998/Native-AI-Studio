@@ -5,9 +5,11 @@ import re
 import shutil
 import xml.etree.ElementTree as ET
 
-ARTIFACT = re.compile(r"trainpilot-jvm-shard-(phone-a|phone-b|wear-shared)-attempt-([1-9][0-9]*)$")
+ARTIFACT = re.compile(r"trainpilot-jvm-shard-(phone-a|phone-b|phone-c|wear-shared)-attempt-([1-9][0-9]*)$")
 MANIFEST = pathlib.Path(__file__).with_name("ci_phone_test_shard_b.txt")
-MODULES = {"phone-a": ("app",), "phone-b": ("app",), "wear-shared": ("wear", "shared")}
+MANIFEST_C = pathlib.Path(__file__).with_name("ci_phone_test_shard_c.txt")
+MODULES = {"phone-a": ("app",), "phone-b": ("app",), "phone-c": ("app",),
+           "wear-shared": ("wear", "shared")}
 XML_DIR = pathlib.Path("build/test-results/testDebugUnitTest")
 
 
@@ -16,7 +18,8 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def assemble(root, destination, checkout, attempt, targeted=False, manifest=MANIFEST):
+def assemble(root, destination, checkout, attempt, targeted=False, manifest=MANIFEST,
+             manifest_c=MANIFEST_C):
     """Use latest available artifact per suite, including retained jobs on retry.
 
     The workflow independently requires all job conclusions to be success. A stale
@@ -38,9 +41,13 @@ def assemble(root, destination, checkout, attempt, targeted=False, manifest=MANI
     expected_b = {line.strip() for line in manifest.read_text().splitlines()
                   if line.strip() and not line.startswith("#")}
     require(bool(expected_b), "Empty phone shard B manifest")
+    expected_c = {line.strip() for line in manifest_c.read_text().splitlines()
+                  if line.strip() and not line.startswith("#")}
+    require(bool(expected_c), "Empty phone shard C manifest")
+    require(not expected_b & expected_c, "Phone shard B and C manifests overlap")
 
     seen_suites, seen_cases, seen_paths = set(), set(), set()
-    phone = {"phone-a": set(), "phone-b": set()}
+    phone = {"phone-a": set(), "phone-b": set(), "phone-c": set()}
     copies = []
     for suite in required:
         n, folder = latest[suite]
@@ -76,7 +83,11 @@ def assemble(root, destination, checkout, attempt, targeted=False, manifest=MANI
         require(phone["phone-b"] == expected_b,
                 f"Phone B manifest mismatch: missing={expected_b - phone['phone-b']}, "
                 f"unexpected={phone['phone-b'] - expected_b}")
-        require(not phone["phone-a"] & expected_b, "Phone A unexpectedly contains B test classes")
+        require(phone["phone-c"] == expected_c,
+                f"Phone C manifest mismatch: missing={expected_c - phone['phone-c']}, "
+                f"unexpected={phone['phone-c'] - expected_c}")
+        require(not phone["phone-a"] & (expected_b | expected_c),
+                "Phone A unexpectedly contains B or C test classes")
     # Validate everything before creating canonical copies. The existing all-module
     # verifier subsequently checks counts, zero errors/failures and zero full-run skips.
     for source, relative in copies:

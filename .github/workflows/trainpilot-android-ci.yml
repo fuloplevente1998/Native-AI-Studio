@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: ${{ fromJSON((github.event_name == 'workflow_dispatch' && (inputs.wear_closure_regressions || inputs.targeted_regressions)) && '["phone-a","wear-shared"]' || '["phone-a","phone-b","wear-shared"]') }}
+        suite: ${{ fromJSON((github.event_name == 'workflow_dispatch' && (inputs.wear_closure_regressions || inputs.targeted_regressions)) && '["phone-a","wear-shared"]' || '["phone-a","phone-b","phone-c","wear-shared"]') }}
     env:
       TRAINPILOT_MAPS_API_KEY: ${{ secrets.TRAINPILOT_MAPS_API_KEY || secrets.MAPS_API_KEY }}
     steps:
