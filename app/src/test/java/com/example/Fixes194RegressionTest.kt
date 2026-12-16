@@ -11,13 +11,14 @@ class Fixes194RegressionTest {
 
     @Test fun lonelyNewProgramActionClosesTheListWindow() {
         val list = src("ui/screens/workout/ProgramsListScreen.kt")
-        assertTrue(list.contains("RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp, bottomStart = 26.dp, bottomEnd = 26.dp)"))
+        // FIXES 200: the action sits inside the list's own panel (one background, one frame) with no bar shape
+        // or material of its own, so the panel - not a separate bar - closes the window.
+        assertTrue(list.contains("bottomInPanel = true"))
+        assertFalse(list.contains("actionBarShape"))
         // FIXES 197: the closing bar is no longer Liquid-only, so the flag lost its "glass" name.
         assertTrue(list.contains("padding(top = if (singleAction) 0.dp"))
         // The header keeps the same 26 dp outer radius, so the window reads as one closed frame.
         assertTrue(list.contains("val listTopShape = RoundedCornerShape(26.dp)"))
-        // Non-Liquid and grouped actions are unchanged.
-        assertTrue(list.contains("else SoftShape(18.dp)"))
     }
 
     @Test fun addExerciseLabelHasNoDuplicatePlusNextToTheIcon() {
@@ -32,7 +33,8 @@ class Fixes194RegressionTest {
 
     @Test fun programsScrollViewportEndsAtTheClosingBarSoTheOpenFrameIsCutFlush() {
         val list = src("ui/screens/workout/ProgramsListScreen.kt")
-        assertTrue(list.contains("scrollModifier.padding(bottom = bottomBarInset).verticalScroll(programScroll)"))
+        // FIXES 200: the viewport still ends above the action; its last 24 dp fade into the shared panel.
+        assertTrue(list.contains("scrollModifier.padding(bottom = bottomBarInset)\n                    .scrollEdgeFade(bottom = if (programScroll.canScrollForward) 24.dp else 0.dp)\n                    .verticalScroll(programScroll)"))
         assertFalse(list.contains("Spacer(Modifier.height(bottomBarInset))"))
     }
 

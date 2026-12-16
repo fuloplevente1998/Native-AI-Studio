@@ -15,8 +15,9 @@ import androidx.compose.ui.unit.dp
 /**
  * FIXES 198: a soft fade on the edges of a plain scrolling viewport, so text that runs on beyond a
  * pinned button ends in a fade instead of a half-cut line. Pass 0.dp for an edge with nothing more to
- * scroll, so the first and last lines stay fully visible. Meant for plain content (text); it is not
- * used over glass materials, which keep their own layering.
+ * scroll, so the first and last lines stay fully visible. It fades the viewport's own content only
+ * (privacy text, FIXES 198; the Programs list above its "Új program" action, FIXES 200) and never
+ * a glass material.
  */
 internal fun Modifier.scrollEdgeFade(top: Dp = 0.dp, bottom: Dp = 0.dp): Modifier =
     if (top <= 0.dp && bottom <= 0.dp) this else this

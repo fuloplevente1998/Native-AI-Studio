@@ -20,6 +20,7 @@ internal fun MeasuredScrollChrome(
     capture: Modifier = Modifier,
     panel: Modifier? = null,
     wrapBody: Boolean = false,
+    bottomInPanel: Boolean = false,
     top: (@Composable () -> Unit)? = null,
     bottom: (@Composable () -> Unit)? = null,
     content: @Composable (Modifier, Dp, Dp) -> Unit
@@ -45,10 +46,12 @@ internal fun MeasuredScrollChrome(
             }
         }.single().measure(if (wrapBody) Constraints(minWidth = width, maxWidth = width, maxHeight = height)
             else Constraints.fixed(width, height))
-        val panelHeight = (maxOf(body.height, inset + upper.height) - inset - lower.height).coerceIn(0, height - inset)
+        // FIXES 200: with bottomInPanel the panel also runs under the bottom bar, so the bar is part of it.
+        val barOutsidePanel = if (bottomInPanel) 0 else lower.height
+        val panelHeight = (maxOf(body.height, inset + upper.height) - inset - barOutsidePanel).coerceIn(0, height - inset)
         val panelSurface = panel?.let {
             subcompose("panel") { Box(it) }.single()
-                .measure(Constraints.fixed(width, if (wrapBody) panelHeight else height - inset - lower.height))
+                .measure(Constraints.fixed(width, if (wrapBody) panelHeight else height - inset - barOutsidePanel))
         }
         layout(width, height) {
             panelSurface?.placeRelative(0, inset)

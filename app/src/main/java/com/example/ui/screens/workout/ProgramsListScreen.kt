@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import com.example.ui.components.TrainPilotListDivider
 import com.example.ui.components.trainPilotListPanel
+import com.example.ui.components.scrollEdgeFade
 import com.example.ui.theme.glassHeaderMaterial
 import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
@@ -609,10 +610,14 @@ fun ProgramsListScreen(
         Spacer(Modifier.height(4.dp))
         // FIXES 193: one fully rounded frame (the square bottom corners read as a white rectangle) and a gutter as narrow as the header.
         val listTopShape = RoundedCornerShape(26.dp)
+        // FIXES 200: "További programok" and the "Új program" action share one panel: one palette background and
+        // one frame run under the action too, so the bottom has no separate bar, corners or hard colour edge.
         com.example.ui.theme.GlassScrollChrome(
-            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = ProgramsPageGutter).clip(listTopShape),
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = ProgramsPageGutter).clip(listTopShape)
+                .testTag("programs_list_frame"),
             rootInset = 0.dp,
             localWindow = true,
+            bottomInPanel = true,
             panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel(),
             top = {
                 Column(
@@ -634,30 +639,13 @@ fun ProgramsListScreen(
                 }
             },
             bottom = {
-        // FIXES 197 (B2): the closing bar is the same material as the pinned header, on every theme, flush
-        // with the frame's bottom edge. The list content - the open program's lighter band included - slides
-        // under it exactly as it slides under the title, so no colour can show at the two bottom corners.
+        // FIXES 200: the action sits on the shared panel background (no own material, divider or corners);
+        // the list fades out just above it instead of running under a separate bar.
         val singleAction = !state.programsTabCustomOnly
-        val actionBarShape = if (singleAction) RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp, bottomStart = 26.dp, bottomEnd = 26.dp)
-            else SoftShape(18.dp)
         Column(Modifier.fillMaxWidth().padding(top = if (singleAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
-            .then(when {
-                singleAction && palette.isLiquidGlass ->
-                    Modifier.pinnedListGlassMaterial(palette, actionBarShape, showRim = false)
-                // A flat palette draws no chrome material, so the bar paints the panel surface itself.
-                singleAction -> Modifier.background(palette.surface, actionBarShape)
-                palette.isLiquidGlass -> Modifier.pinnedListGlassMaterial(palette, actionBarShape, showRim = false)
-                else -> Modifier.trainPilotBorder(1.dp, palette.cardBorder, actionBarShape)
-                    .background(palette.surface, actionBarShape)
-            })
             .testTag("programs_fixed_actions"),
             verticalArrangement = Arrangement.spacedBy(0.dp)
         ) {
-        if (singleAction && !palette.isLiquidGlass) HorizontalDivider(
-            modifier = Modifier.padding(horizontal = 8.dp),
-            thickness = 1.dp,
-            color = palette.cardBorder.copy(alpha = .85f)
-        )
         Column(Modifier.fillMaxWidth()
             .padding(horizontal = if (singleAction) 6.dp else 8.dp,
                 vertical = if (singleAction) 6.dp else if (palette.isLiquidGlass) 2.dp else 4.dp),
@@ -720,9 +708,11 @@ fun ProgramsListScreen(
             }
         ) { scrollModifier, topInset, bottomBarInset ->
             Column(
-                // FIXES 195: the scroll viewport ends where the closing "Új program" bar starts, so an opened
-                // program's frame is cut flush at the bar instead of running beneath its glass.
-                scrollModifier.padding(bottom = bottomBarInset).verticalScroll(programScroll).testTag("programs_list_scroll")
+                // FIXES 195/200: the viewport ends above the "Új program" action, and the last 24 dp fade into the
+                // shared panel background while more rows follow, so there is no hard edge above the action.
+                scrollModifier.padding(bottom = bottomBarInset)
+                    .scrollEdgeFade(bottom = if (programScroll.canScrollForward) 24.dp else 0.dp)
+                    .verticalScroll(programScroll).testTag("programs_list_scroll")
                     .padding(horizontal = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
