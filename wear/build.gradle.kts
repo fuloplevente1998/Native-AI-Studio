@@ -15,7 +15,7 @@ android {
         minSdk = 30
         targetSdk = 36
         versionCode = 287702 // Play scheme: release 2877, Wear suffix 02
-        versionName = "1.7.12-test581"
+        versionName = "1.7.12-test582"
         // Debug-only visual preview instrumentation (trainpilot-wear-visual-preview.yml); no release effect.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
