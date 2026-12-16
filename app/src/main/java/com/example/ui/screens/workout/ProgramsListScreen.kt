@@ -708,7 +708,9 @@ fun ProgramsListScreen(
             }
         ) { scrollModifier, topInset, bottomBarInset ->
             Column(
-                scrollModifier.verticalScroll(programScroll).testTag("programs_list_scroll")
+                // FIXES 195: the scroll viewport ends where the closing "Új program" bar starts, so an opened
+                // program's frame is cut flush at the bar instead of running beneath its glass.
+                scrollModifier.padding(bottom = bottomBarInset).verticalScroll(programScroll).testTag("programs_list_scroll")
                     .padding(horizontal = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -828,7 +830,7 @@ fun ProgramsListScreen(
                         }
                     } }
                 }
-                Spacer(Modifier.height(bottomBarInset))
+                Spacer(Modifier.height(4.dp))
             }
         }
     }

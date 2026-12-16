@@ -153,6 +153,7 @@ nagy fájlok sorai frissülnek.
 |---|---|
 | Gyűjtő regressziós tesztek | `app/src/test/java/com/example/Collector*RegressionTest.kt` |
 | FIXES 193 átnézői regressziók (GPS/előtér, testsúly, mai nap, üveg-kártyák, tartós mentés, honosítás, számformátum, függőségek, diagram-műveletek) | `app/src/test/java/com/example/Fixes193AuditRegressionTest.kt` (JVM), `Fixes193AuditComposeRegressionTest.kt` (Robolectric), `Fixes193AuditLocalizationTest.kt` (honosítási őr); leírás: `docs/FIXES_193_gyujto.md` |
+| FIXES 194/195 regressziók (Programok lista ablakzárás, törlés csempe, közös oldalszélesség) | `app/src/test/java/com/example/Fixes194RegressionTest.kt`, `Fixes193RegressionTest.kt` (`allMainPagesShareOneScreenGutter`); leírás: `docs/FIXES_194_gyujto.md` |
 | Fájlméret-őr, áthelyezés-ellenőrzés | `app/src/test/java/com/example/SourceSizeGuardTest.kt`, `scripts/verify_move.py` |
 | Opcionális Android-emulátoros vizuális előnézet (#477) | `.github/workflows/trainpilot-visual-preview.yml`, `scripts/run_visual_preview.sh`, `app/src/debug/AndroidManifest.xml`, `app/src/debug/java/com/repforge/app/VisualPreviewActivity.kt`, `app/src/androidTest/java/com/repforge/app/VisualPreviewTest.kt`; [leírás](VISUAL_PREVIEW.md) |
 | CI, aláírt kiadás, Play | `.github/workflows/trainpilot-android-ci.yml`, `trainpilot-persistent-signing.yml`, `trainpilot-play-internal-aab.yml` |
