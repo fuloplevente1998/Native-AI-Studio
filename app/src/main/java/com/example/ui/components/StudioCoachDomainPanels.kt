@@ -397,12 +397,13 @@ internal fun StudioCoachNextTrainingCard(
                     // 2773: same date line as the Home card (today / still doable today / next date / cycle).
                     val line = homePlannedDateLine(target.schedule?.startIso, java.time.ZonedDateTime.now(),
                         com.example.model.AppLanguage.entries.firstOrNull { it.code == lang } ?: com.example.model.AppLanguage.HU, compact = true)
-                    Text(line.text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+                    PlannedDateLineText(line.text, line.timing,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                         color = when (line.timing) {
                             HomePlanTiming.TODAY_UPCOMING -> palette.success
                             HomePlanTiming.TODAY_PASSED -> palette.warning
                             else -> palette.textSecondary
-                        }, modifier = Modifier.testTag("studio_coach_next_date"))
+                        }, testTag = "studio_coach_next_date", maxLines = Int.MAX_VALUE)
                 }
                 if (letterDay != null) {
                     Surface(color = palette.glassStateTile(palette.primary, palette.tintedSurface(0.16f)),

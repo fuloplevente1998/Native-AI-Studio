@@ -83,12 +83,12 @@ fun ActiveWorkoutBottomBar(
     androidx.compose.runtime.LaunchedEffect(openFinishRequest) {
         if (openFinishRequest) { showFinish = true; onFinishRequestConsumed() }
     }
-    if (onResume != null) com.repforge.app.ui.theme.TrainPilotButton(
+    if (onResume != null) com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
         onClick = onResume, shape = RoundedCornerShape(50),
         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_resume_btn")
     ) { Text(bb(language, "Folytatás ▶", "Continue ▶", "Weiter ▶", "Continuă ▶"), fontWeight = FontWeight.Bold, maxLines = 1) }
-    if (onTakeBack != null) com.repforge.app.ui.theme.TrainPilotButton(
+    if (onTakeBack != null) com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
         onClick = onTakeBack, shape = SoftShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_take_back_btn")
@@ -161,8 +161,14 @@ fun WorkoutFinishSheet(
                 onClick = { confirmDiscard = true }, enabled = enabled,
                 modifier = Modifier.fillMaxWidth().testTag("${tagPrefix}_finish_discard")
             ) { Text(bb(language, "✕ Elvetés", "✕ Discard", "✕ Verwerfen", "✕ Renunță"), fontWeight = FontWeight.Bold) }
+            // FIXES 198: the default Liquid outline is a clear drop, so the dock's "‹ Előző / Következő ›" behind
+            // the sheet showed through. Liquid gets a covering fill like the save/discard buttons above it.
             TrainPilotOutlinedButton(onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_finish_continue")
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_finish_continue"),
+                colors = if (palette.isLiquidGlass) ButtonDefaults.outlinedButtonColors(
+                    containerColor = palette.surfaceElevated.copy(alpha = .94f), contentColor = palette.textPrimary)
+                else ButtonDefaults.outlinedButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
             ) { Text(bb(language, "Folytatom az edzést", "Keep training", "Weiter trainieren", "Continui antrenamentul")) }
         }
     }
@@ -208,9 +214,13 @@ internal fun Modifier.activeWorkoutDockFrame(
         }.shadow(10.dp, shape, clip = false))
         .drawWithContent {
             drawContent()
-            val r = corner.toPx()
-            drawLine(accent, androidx.compose.ui.geometry.Offset(r, 1.dp.toPx()),
-                androidx.compose.ui.geometry.Offset(size.width - r, 1.dp.toPx()), strokeWidth = 2.dp.toPx())
+            // FIXES 198: Liquid lifts the accent to near-white, so the line cut the dock as a hard white bar.
+            // The glass dock keeps its own soft rim; flat themes keep the theme-coloured top line.
+            if (!glass) {
+                val r = corner.toPx()
+                drawLine(accent, androidx.compose.ui.geometry.Offset(r, 1.dp.toPx()),
+                    androidx.compose.ui.geometry.Offset(size.width - r, 1.dp.toPx()), strokeWidth = 2.dp.toPx())
+            }
         }
         .testTag("active_workout_dock")
 }

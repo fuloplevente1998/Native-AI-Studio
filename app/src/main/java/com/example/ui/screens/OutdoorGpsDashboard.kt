@@ -37,6 +37,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
 import com.repforge.app.ui.theme.TrainPilotButton as Button
@@ -487,20 +488,29 @@ private fun DashboardHeader(state: OutdoorGpsDisplay, actions: OutdoorGpsActions
 private fun ActivityPicker(state: OutdoorGpsDisplay, actions: OutdoorGpsActions, modifier: Modifier) {
     val copy = outdoorCopy(state.language)
     var expanded by remember { mutableStateOf(false) }
-    val activities = listOf("🏃 Futás" to "Kültéri futás", "🚶 Séta" to "Kültéri séta",
-        "🚴 Kerékpár" to "Kerékpározás", "🛼 Görkorcsolya" to "Görkorcsolyázás",
-        "🥾 Túrázás" to "Kültéri túrázás", "⚡ Egyéb" to "Egyéb kültéri edzés")
-    val translated = activities.mapIndexed { index, (_, name) -> copy.activities[index] to name }
+    // Stored activity names (unchanged); labels come from the copy, icons from outdoorActivityIcon (FIXES 198).
+    val activities = listOf("Kültéri futás", "Kültéri séta", "Kerékpározás", "Görkorcsolyázás",
+        "Kültéri túrázás", "Egyéb kültéri edzés")
+    val translated = activities.mapIndexed { index, name -> copy.activities[index] to name }
+    val palette = LocalTrainPilotPalette.current
     Box(modifier) {
         TextButton(onClick = { expanded = true }, enabled = !state.started,
             modifier = Modifier.heightIn(min = 48.dp).testTag("outdoor_activity_picker")) {
+            if (translated.any { it.second == state.title }) {
+                Icon(com.example.ui.components.outdoorActivityIcon(state.title), contentDescription = null,
+                    tint = palette.primary, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(6.dp))
+            }
             Text(translated.firstOrNull { it.second == state.title }?.first ?: state.title,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(" ▾")
         }
         DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
             translated.forEach { (label, name) ->
-                TrainPilotMenuItem(text = { Text(label) }, onClick = {
+                TrainPilotMenuItem(text = { Text(label) }, leadingIcon = {
+                    Icon(com.example.ui.components.outdoorActivityIcon(name), contentDescription = null,
+                        tint = palette.primary, modifier = Modifier.size(20.dp))
+                }, onClick = {
                     expanded = false; actions.selectActivity(name)
                 }, modifier = Modifier.testTag("outdoor_chip_${name.lowercase()}"))
             }
@@ -550,7 +560,14 @@ private fun MetricTile(metric: Triple<String, String, String>, highlighted: Bool
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(metric.second, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
                 color = if (highlighted) palette.primary else palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(metric.third, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
+            // FIXES 198: the pulse line's "♥" rendered as a colour emoji; a line heart icon takes its place.
+            if (metric.third.startsWith("♥ ")) Row(verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                Icon(Icons.Default.FavoriteBorder, contentDescription = null, tint = palette.heartAccent,
+                    modifier = Modifier.size(13.dp))
+                Text(metric.third.removePrefix("♥ "), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+            } else Text(metric.third, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -586,7 +603,7 @@ private fun DashboardControls(state: OutdoorGpsDisplay, strings: LocalizedString
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)) { Text("+ ${copy.lap} (${state.lapCount})") }
                 }
                 val finish: @Composable (Modifier) -> Unit = { modifier ->
-                    Button(actions.finish, modifier.heightIn(min = 48.dp).testTag("gps_finish_workout_btn"),
+                    com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(actions.finish, modifier.heightIn(min = 48.dp).testTag("gps_finish_workout_btn"),
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary)) {
                         Text(copy.finish, fontWeight = FontWeight.Bold)
@@ -612,15 +629,15 @@ private data class OutdoorCopy(
 
 private fun outdoorCopy(language: AppLanguage): OutdoorCopy = when (language) {
     AppLanguage.EN -> OutdoorCopy("Close", "Back", "Settings", "Fullscreen", "Start GPS", "Start indoor timer",
-        "Paused", "Elapsed", "Ready", "Pause", "Finish", "Lap", "GPS points", "Calories / pulse",
-        listOf("🏃 Run", "🚶 Walk", "🚴 Cycle", "🛼 Skate", "🥾 Hike", "⚡ Other"))
+        "Paused", "Elapsed", "Ready", "Pause", "Finish", "Lap", "GPS points", "Calories/pulse",
+        listOf("Run", "Walk", "Cycle", "Skate", "Hike", "Other"))
     AppLanguage.DE -> OutdoorCopy("Schließen", "Zurück", "Einstellungen", "Vollbild", "GPS starten", "Indoor-Zeit starten",
-        "Pausiert", "Dauer", "Bereit", "Pause", "Beenden", "Runde", "GPS-Punkte", "Kalorien / Puls",
-        listOf("🏃 Laufen", "🚶 Gehen", "🚴 Rad", "🛼 Skaten", "🥾 Wandern", "⚡ Andere"))
+        "Pausiert", "Dauer", "Bereit", "Pause", "Beenden", "Runde", "GPS-Punkte", "Kalorien/Puls",
+        listOf("Laufen", "Gehen", "Rad", "Skaten", "Wandern", "Andere"))
     AppLanguage.RO -> OutdoorCopy("Închide", "Înapoi", "Setări", "Ecran complet", "Pornește GPS", "Pornește cronometrul",
-        "În pauză", "Durată", "Pregătit", "Pauză", "Finalizare", "Tură", "puncte GPS", "Calorii / puls",
-        listOf("🏃 Alergare", "🚶 Mers", "🚴 Ciclism", "🛼 Role", "🥾 Drumeție", "⚡ Altele"))
+        "În pauză", "Durată", "Pregătit", "Pauză", "Finalizare", "Tură", "puncte GPS", "Calorii/puls",
+        listOf("Alergare", "Mers", "Ciclism", "Role", "Drumeție", "Altele"))
     AppLanguage.HU -> OutdoorCopy("Bezárás", "Vissza", "Beállítások", "Teljes képernyő", "GPS-mérés indítása", "Beltéri mérés indítása",
-        "Szüneteltetve", "Eltelt idő", "Indításra kész", "Szünet", "Befejezés", "Kör", "GPS-pont", "Kalória / pulzus",
-        listOf("🏃 Futás", "🚶 Séta", "🚴 Kerékpár", "🛼 Görkorcsolya", "🥾 Túrázás", "⚡ Egyéb"))
+        "Szüneteltetve", "Eltelt idő", "Indításra kész", "Szünet", "Befejezés", "Kör", "GPS-pont", "Kalória/pulzus",
+        listOf("Futás", "Séta", "Kerékpár", "Görkorcsolya", "Túrázás", "Egyéb"))
 }

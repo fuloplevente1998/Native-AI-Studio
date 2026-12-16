@@ -60,7 +60,7 @@ class Collector2779UiRegressionTest {
         assertEquals("one row", 1, cards.map { it.top }.distinct().size)
         assertEquals("equal height", 1, cards.map { it.height }.distinct().size)
         assertTrue("side by side", cards[0].right <= cards[1].left && cards[1].right <= cards[2].left)
-        compose.onNodeWithTag("workout_tab_day_date_1", useUnmergedTree = true).assertTextEquals("📅 Holnap, 10:00")
+        compose.onNodeWithTag("workout_tab_day_date_1", useUnmergedTree = true).assertTextEquals("Holnap, 10:00")
         compose.onNodeWithTag("workout_tab_day_date_2", useUnmergedTree = true).assertTextContains("10:00", substring = true)
         compose.onNodeWithTag("workout_tab_day_date_0", useUnmergedTree = true).assertTextContains("10:00", substring = true)
         compose.onNodeWithTag("workout_tab_day_dots").assertDoesNotExist()

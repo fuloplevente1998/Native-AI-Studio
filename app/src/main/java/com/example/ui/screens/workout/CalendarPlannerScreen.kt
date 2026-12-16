@@ -320,7 +320,7 @@ fun CalendarPlannerScreen(
                 }
             },
             confirmButton = {
-                Button(
+                com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                     onClick = {
                         onMoveCalendarEvent(ev.id, targetDay, shiftAllFollowing)
                         movingEvent = null
@@ -593,17 +593,17 @@ fun CalendarPlannerScreen(
                                                 .testTag("calendar_day_$dayNumber")
                                                 .trainPilotClickable(calendarDayShape) { onSelectDay(dayNumber); openedDay = dayNumber }
                                         ) {
-                                            Row(
-                                                modifier = Modifier
-                                                    .fillMaxSize()
-                                                    .padding(horizontal = 6.dp),
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.SpaceBetween
+                                            // FIXES 198: the number sits centred with a small badge (A/B or ✓) under it,
+                                            // instead of both being pushed to the cell's two edges.
+                                            Column(
+                                                modifier = Modifier.fillMaxSize(),
+                                                verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
+                                                horizontalAlignment = Alignment.CenterHorizontally
                                             ) {
                                                 Text(
                                                     text = "$dayNumber",
                                                     style = MaterialTheme.typography.bodyMedium.copy(
-                                                        fontWeight = FontWeight.Bold
+                                                        fontWeight = FontWeight.Bold, lineHeight = 17.sp
                                                     ),
                                                     textDecoration = if (dayStyle.underlineToday) TextDecoration.Underline else TextDecoration.None,
                                                     color = if (palette.isLiquidGlass && isToday) palette.primary else palette.textPrimary
@@ -614,16 +614,20 @@ fun CalendarPlannerScreen(
                                                             imageVector = Icons.Default.Check,
                                                             contentDescription = trW(state.language, "Teljesítve", "Completed", "Abgeschlossen", "Finalizat"),
                                                             tint = palette.primary,
-                                                            modifier = Modifier.size(14.dp)
+                                                            modifier = Modifier.size(13.dp)
                                                         )
                                                     }
                                                     plannedEv != null -> {
                                                         Text(
                                                             text = plannedEv.splitBadge,
-                                                            style = MaterialTheme.typography.labelMedium.copy(
-                                                                fontWeight = FontWeight.Bold
+                                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                                fontWeight = FontWeight.Bold, lineHeight = 12.sp
                                                             ),
-                                                            color = palette.primary
+                                                            color = palette.primary,
+                                                            maxLines = 1,
+                                                            modifier = Modifier
+                                                                .background(palette.primary.copy(alpha = .14f), RoundedCornerShape(50))
+                                                                .padding(horizontal = 5.dp)
                                                         )
                                                     }
                                                 }

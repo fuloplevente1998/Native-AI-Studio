@@ -60,9 +60,9 @@ class HomePlannedTodayUntilMidnightRegressionTest {
         assertEquals(HomePlanTiming.TODAY_UPCOMING, homePlannedDateLine(iso(now.withHour(18).withMinute(0)), now, AppLanguage.HU).timing)
         val passed = homePlannedDateLine(iso(now.withHour(10).withMinute(0)), now, AppLanguage.HU)
         assertEquals(HomePlanTiming.TODAY_PASSED, passed.timing)
-        assertEquals("📅 Ma, 10:00 · még ma elvégezhető", passed.text)
-        assertEquals("📅 Holnap, 10:00", homePlannedDateLine(iso(now.plusDays(1).withHour(10).withMinute(0)), now, AppLanguage.HU).text)
-        assertTrue(homePlannedDateLine(iso(now.plusDays(2).withHour(10).withMinute(0)), now, AppLanguage.HU).text.startsWith("📅 Következő: "))
+        assertEquals("Ma, 10:00 · még ma elvégezhető", passed.text)
+        assertEquals("Holnap, 10:00", homePlannedDateLine(iso(now.plusDays(1).withHour(10).withMinute(0)), now, AppLanguage.HU).text)
+        assertTrue(homePlannedDateLine(iso(now.plusDays(2).withHour(10).withMinute(0)), now, AppLanguage.HU).text.startsWith("Következő: "))
         assertEquals(HomePlanTiming.CYCLE, homePlannedDateLine(null, now, AppLanguage.HU).timing)
     }
 
@@ -77,7 +77,7 @@ class HomePlannedTodayUntilMidnightRegressionTest {
             val normal = homePlannedDateLine(future, now, language)
             val compact = homePlannedDateLine(future, now, language, compact = true)
             assertEquals(normal.timing, compact.timing)
-            assertEquals("📅 " + normal.text.substringAfter(": "), compact.text)
+            assertEquals(normal.text.substringAfter(": "), compact.text)
         }
     }
 

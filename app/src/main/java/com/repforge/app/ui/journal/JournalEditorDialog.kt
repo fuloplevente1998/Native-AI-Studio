@@ -231,11 +231,16 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                                 tag = "journal_editor_remove_set_${e}_$s",
                                                 description = text.getString(R.string.journal_edit_remove_set))
                                         }
-                                        val setTitle: @Composable (Modifier) -> Unit = { m ->
+                                        // The dense row gives the title a 34 dp column: the full
+                                        // "1. sorozat" broke inside the word there, so the dense form
+                                        // is the bare ordinal and never wraps.
+                                        val setTitle: @Composable (Modifier, Boolean) -> Unit = { m, short ->
                                             Text(
-                                                text.getString(R.string.journal_edit_set_number, s + 1),
+                                                if (short) "${s + 1}."
+                                                else text.getString(R.string.journal_edit_set_number, s + 1),
                                                 modifier = m.testTag("journal_editor_set_title_${e}_$s"),
                                                 style = MaterialTheme.typography.labelLarge,
+                                                maxLines = 1,
                                                 color = colors.accentText
                                             )
                                         }
@@ -245,12 +250,12 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                             val dense = maxWidth >= 320.dp && LocalDensity.current.fontScale <= 1.15f && values.size <= 3
                                             if (dense) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                                                 horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                setTitle(Modifier.width(34.dp))
+                                                setTitle(Modifier.width(34.dp), true)
                                                 values.forEach { v -> Box(Modifier.weight(1f)) { v() } }
                                                 doneChip(); removeSet()
                                             } else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                                    setTitle(Modifier.weight(1f)); doneChip(); removeSet()
+                                                    setTitle(Modifier.weight(1f), false); doneChip(); removeSet()
                                                 }
                                                 JournalSetValueGrid(values)
                                             }

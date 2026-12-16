@@ -27,14 +27,14 @@ fun homePlannedDateLine(startIso: String?, now: ZonedDateTime, language: AppLang
     val day = start.toLocalDate()
     return when {
         day == today && !start.isAfter(now) -> HomePlanLine(
-            t("📅 Ma, $time · még ma elvégezhető", "📅 Today, $time · still doable today",
-                "📅 Heute, $time · heute noch machbar", "📅 Azi, $time · încă se poate face azi"), HomePlanTiming.TODAY_PASSED)
-        day == today -> HomePlanLine(t("📅 Ma, $time", "📅 Today, $time", "📅 Heute, $time", "📅 Azi, $time"), HomePlanTiming.TODAY_UPCOMING)
-        day == today.plusDays(1) -> HomePlanLine(t("📅 Holnap, $time", "📅 Tomorrow, $time", "📅 Morgen, $time", "📅 Mâine, $time"), HomePlanTiming.LATER)
+            t("Ma, $time · még ma elvégezhető", "Today, $time · still doable today",
+                "Heute, $time · heute noch machbar", "Azi, $time · încă se poate face azi"), HomePlanTiming.TODAY_PASSED)
+        day == today -> HomePlanLine(t("Ma, $time", "Today, $time", "Heute, $time", "Azi, $time"), HomePlanTiming.TODAY_UPCOMING)
+        day == today.plusDays(1) -> HomePlanLine(t("Holnap, $time", "Tomorrow, $time", "Morgen, $time", "Mâine, $time"), HomePlanTiming.LATER)
         else -> {
             val locale = Locale.forLanguageTag(language.code)
             val date = start.format(DateTimeFormatter.ofPattern("EEE, MMM d.", locale))
-            HomePlanLine(if (compact) "📅 $date · $time" else t("📅 Következő: $date · $time", "📅 Next: $date · $time", "📅 Nächstes: $date · $time", "📅 Următorul: $date · $time"), HomePlanTiming.LATER)
+            HomePlanLine(if (compact) "$date · $time" else t("Következő: $date · $time", "Next: $date · $time", "Nächstes: $date · $time", "Următorul: $date · $time"), HomePlanTiming.LATER)
         }
     }
 }

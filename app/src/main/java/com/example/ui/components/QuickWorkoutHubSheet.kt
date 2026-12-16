@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
@@ -154,12 +156,12 @@ private fun QuickWorkoutTabLabel(
 private fun QuickOutdoorTab(language: AppLanguage, onStartOutdoor: (String) -> Unit) {
     val palette = LocalTrainPilotPalette.current
     val activities = listOf(
-        qw(language, "🏃 Futás", "🏃 Running", "🏃 Laufen", "🏃 Alergare") to "Kültéri futás",
-        qw(language, "🚶 Séta", "🚶 Walking", "🚶 Gehen", "🚶 Mers") to "Kültéri séta",
-        qw(language, "🚴 Kerékpár", "🚴 Cycling", "🚴 Radfahren", "🚴 Ciclism") to "Kerékpározás",
-        qw(language, "🛼 Görkorcsolya", "🛼 Skating", "🛼 Inlineskaten", "🛼 Role") to "Görkorcsolyázás",
-        qw(language, "🥾 Túrázás", "🥾 Hiking", "🥾 Wandern", "🥾 Drumeție") to "Kültéri túrázás",
-        qw(language, "⚡ Egyéb", "⚡ Other", "⚡ Sonstiges", "⚡ Altele") to "Egyéb kültéri edzés"
+        qw(language, "Futás", "Running", "Laufen", "Alergare") to "Kültéri futás",
+        qw(language, "Séta", "Walking", "Gehen", "Mers") to "Kültéri séta",
+        qw(language, "Kerékpár", "Cycling", "Radfahren", "Ciclism") to "Kerékpározás",
+        qw(language, "Görkorcsolya", "Skating", "Inlineskaten", "Role") to "Görkorcsolyázás",
+        qw(language, "Túrázás", "Hiking", "Wandern", "Drumeție") to "Kültéri túrázás",
+        qw(language, "Egyéb", "Other", "Sonstiges", "Altele") to "Egyéb kültéri edzés"
     )
     var selected by rememberSaveable { mutableStateOf(activities.first().second) }
     Column(
@@ -177,15 +179,21 @@ private fun QuickOutdoorTab(language: AppLanguage, onStartOutdoor: (String) -> U
                             .trainPilotBorder(1.dp, if (on) palette.primary else palette.cardBorder, shape)
                             .trainPilotClickable(shape) { selected = name }
                             .testTag("quick_outdoor_${name.lowercase()}")) {
-                        Box(contentAlignment = Alignment.Center) {
+                        val ink = if (on && !palette.isLiquidGlass) palette.onPrimary else palette.textPrimary
+                        // FIXES 198: a themed line icon in place of the colour emoji before the label.
+                        Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically) {
+                            androidx.compose.material3.Icon(outdoorActivityIcon(name), contentDescription = null,
+                                tint = if (on) ink else palette.primary, modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(6.dp))
                             Text(label, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
-                                color = if (on && !palette.isLiquidGlass) palette.onPrimary else palette.textPrimary, textAlign = TextAlign.Center)
+                                color = ink, textAlign = TextAlign.Center)
                         }
                     }
                 }
             }
         }
-        com.repforge.app.ui.theme.TrainPilotButton(
+        com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
             onClick = { onStartOutdoor(selected) },
             colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("quick_outdoor_start")
