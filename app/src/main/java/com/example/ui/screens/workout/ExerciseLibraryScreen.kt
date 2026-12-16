@@ -474,9 +474,9 @@ fun ExerciseLibraryScreen(
                         repeat(gridColumns - chunk.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
-            } else itemsIndexed(filtered, key = { _, ex -> ex.id }, contentType = { _, _ -> "exercise" }) { index, ex ->
-                Column(Modifier.fillMaxWidth()) {
-                    if (index > 0) TrainPilotListDivider()
+            } else itemsIndexed(filtered, key = { _, ex -> ex.id }, contentType = { _, _ -> "exercise" }) { _, ex ->
+                // FIXES 198: separate cards with an 8 dp gap replace the hairline between full-width rows.
+                Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
                     ExerciseListRow(ex, state, ex.id in queueIds, ex.id in state.favoriteExerciseIds, rowActions)
                 }
             }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -81,7 +82,9 @@ internal fun FeedbackLevelStrip(effort: String?, language: String, enabled: Bool
                         .semantics { contentDescription = feedbackPlainLabel(key, language) }
                         .testTag("${tag}_$key")) {
                     Box(Modifier.fillMaxSize().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
-                        if (pain) Text("⚠️", style = MaterialTheme.typography.titleMedium)
+                        // FIXES 198: a line warning icon in the pain tile's own colour, not the yellow ⚠️ emoji.
+                        if (pain) Icon(Icons.Outlined.WarningAmber, contentDescription = null,
+                            tint = paint.border.copy(alpha = 1f), modifier = Modifier.size(24.dp))
                         else FeedbackLevelBars(feedbackLevel(key), on = if (chosen) p.textPrimary else levelColor(feedbackLevel(key)))
                     }
                 }
@@ -97,7 +100,7 @@ internal fun FeedbackLevelStrip(effort: String?, language: String, enabled: Bool
 }
 
 /**
- * Collapsed one-line feedback header: [title] over mini bars (⚠️ for pain) + the plain level name, with a
+ * Collapsed one-line feedback header: [title] over mini bars (a warning icon for pain) + the plain level name, with a
  * chevron. Tapping it toggles the full [FeedbackLevelStrip]. An unanswered level reads "—", never a value.
  */
 @Composable
@@ -111,7 +114,8 @@ internal fun FeedbackSummaryHeader(title: String, effort: String?, language: Str
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.labelMedium, color = p.textSecondary)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (effort == "pain") Text("⚠️", style = MaterialTheme.typography.bodyMedium)
+                if (effort == "pain") Icon(Icons.Outlined.WarningAmber, contentDescription = null,
+                    tint = workoutFeedbackPaint(p, "pain", false).border.copy(alpha = 1f), modifier = Modifier.size(18.dp))
                 else if (level > 0) FeedbackLevelBars(level, height = 18.dp)
                 Text(if (effort == null) "—" else feedbackPlainLabel(effort, language),
                     modifier = Modifier.testTag("${tag}_summary"), style = MaterialTheme.typography.bodyMedium,

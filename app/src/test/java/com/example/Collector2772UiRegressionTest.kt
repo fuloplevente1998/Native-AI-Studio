@@ -151,7 +151,7 @@ class Collector2772UiRegressionTest {
                 onOpenProgramsList = {}, onOpenProgramEditor = { _, _ -> }, onStartWorkoutDay = {}, onOpenCalendar = {},
                 onOpenCoach = {}, onOpenProgressionModal = {})
         } }
-        compose.onNodeWithTag("workout_tab_day_date_1", useUnmergedTree = true).performScrollTo().assertTextEquals("📅 Holnap, 10:00")
+        compose.onNodeWithTag("workout_tab_day_date_1", useUnmergedTree = true).performScrollTo().assertTextEquals("Holnap, 10:00")
         compose.onNodeWithTag("workout_tab_day_date_0", useUnmergedTree = true).assertDoesNotExist()
     }
 }

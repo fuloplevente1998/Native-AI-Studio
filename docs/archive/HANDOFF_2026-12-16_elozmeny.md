@@ -1,0 +1,9 @@
+# HANDOFF előzmény (2026-12-16-án archiválva)
+
+## 1.7.12 (előző) · 287700 Play-jelölt (2026-12-15; #574, FIXES 192 + 193)
+- Verzió (1.7.12, felhasználói döntés): `versionName` 1.7.12, belső kód: telefon 287700, Wear OS 287702; kiadás-tag `v1.7.12-2877-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.12.md) (a FIXES 192 tartalmát írja le; a FIXES 193 javításai nincsenek benne). A feltöltést a felhasználó végzi. A `v1.7.11-test572-2876-feed0e7d95a2` TESZT-kiadás (nem Play) a FIXES 192 első APK-ja volt.
+- FIXES 192 ([gyűjtő](docs/FIXES_192_gyujto.md)): Kezdőlap program-lenyitás lag (korlátos festék + egy animáció; kódból levezetett ok, nem mért), új program-szerkesztő/lista megjelenés (`ProgramEditorControls.kt`), `ndk debugSymbolLevel = SYMBOL_TABLE`: a kész AAB-ban NINCS natív szimbólum (az AndroidX `.so` lecsupaszított), a Play-figyelmeztetés marad. 16 kB: mind a 12 `.so` igazított.
+- FIXES 193 ([gyűjtő](docs/FIXES_193_gyujto.md)), megjelenés: Programok lap 4 dp margó és egy lekerekített keret, törlés-csempe 56×48, glow-s ovális −/+ (csak a szerkesztőben), óra/telefon váltó jelölt festékkel. Készüléken NEM ellenőrzött.
+- FIXES 193, átnézői javítások (A–O, saját átnéző ügynök): GPS-kapcsoló KI + Kültéri Start nem omlaszt (`startForeground` a visszautasítás előtt), testsúly-dialógus érvénytelen szövegnél tilt, lista csak tartós adatból, éjfél-„ma” és heti számláló, tartós mentés `NonCancellable`, EN/DE/RO szalagok, 4 további lencsés kártya paint-only nyitáskor, „—” üres időszaknál, wear függőség-tisztítás (a `kotlinx-serialization-json` és a gson marad). Nem készült: Room `exportSchema`, Drive-összefésülés, óra-deeplink, `FLAG_SECURE`, `WearHealthService` átrendezés (tulajdonosi döntés). Készüléken NEM ellenőrzött: GPS-indítás, éjfél, lencsés kártyák.
+- Készüléken NEM ellenőrzött: a Kezdőlap-lenyitás simasága, a szerkesztő megjelenése minden Liquid témán.
+

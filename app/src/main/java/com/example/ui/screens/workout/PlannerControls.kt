@@ -47,6 +47,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.CalendarToday
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -74,7 +75,8 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-internal val calendarDayShape = SoftShape(10.dp)
+// FIXES 198: 14 dp, closer to the pills and cards around the month grid (was 10 dp).
+internal val calendarDayShape = SoftShape(14.dp)
 internal val calendarDayColumnGap = 4.dp
 internal val calendarDayRowGap = 2.dp
 
@@ -249,7 +251,13 @@ internal fun PlannerFieldTile(
                     }
                     if (showCalendarIcon) {
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = "📅", style = MaterialTheme.typography.bodyMedium)
+                        // FIXES 198: line calendar icon in the theme colour instead of the colour calendar emoji.
+                        Icon(
+                            imageVector = Icons.Outlined.CalendarToday,
+                            contentDescription = null,
+                            tint = palette.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
                     }
                     if (showChevron || !dropdownOptions.isNullOrEmpty()) {
                         Spacer(modifier = Modifier.width(4.dp))

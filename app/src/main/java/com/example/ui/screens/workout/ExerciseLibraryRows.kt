@@ -53,6 +53,8 @@ import com.example.ui.components.TrainPilotIconToggleButton as IconToggleButton
 import com.example.ui.components.TrainPilotMenuItem
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.glassStateTile
+import com.example.ui.theme.glassTile
+import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.repforge.app.ui.theme.trainPilotBorder
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -153,12 +155,16 @@ internal fun ExerciseListRow(ex: ExerciseItem, state: TrainPilotUiState, inQueue
     val name = ex.localizedName(state.language)
     val metadata = remember(ex, state.language) { exerciseMetadata(ex, state) }
     var menuOpen by remember(ex.id) { mutableStateOf(false) }
-    val shape = SoftShape(14.dp)
+    // FIXES 198: every exercise is its own rounded card (22 dp, the card token) instead of an edge-to-edge row
+    // between hairlines; the inner layout (favorite, 56 dp thumb, name, actions) is unchanged.
+    val shape = SoftShape(22.dp)
     Surface(
         shape = shape,
-        color = if (inQueue) palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .10f)) else Color.Transparent,
+        color = if (inQueue) palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .10f))
+            else palette.glassTile(palette.surfaceCard),
         modifier = Modifier.fillMaxWidth()
-            .then(if (inQueue) Modifier.trainPilotBorder(1.5.dp, palette.primary, shape) else Modifier)
+            .trainPilotGlassRim(palette, shape)
+            .trainPilotBorder(if (inQueue) 1.5.dp else 1.dp, if (inQueue) palette.primary else palette.cardBorder, shape)
             .trainPilotCombinedClickable(
                 shape = shape, stretchOnDrag = true,
                 onLongClickLabel = trW(state.language, "Műveletek: $name", "Actions: $name", "Aktionen: $name", "Acțiuni: $name"),
@@ -171,7 +177,7 @@ internal fun ExerciseListRow(ex: ExerciseItem, state: TrainPilotUiState, inQueue
         val longestWord = remember(name, nameStyle, density) {
             name.split(Regex("\\s+")).maxOfOrNull { measurer.measure(it, style = nameStyle).size.width } ?: 0
         }
-        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
             // A gombok a név mellett vannak; ha a leghosszabb szó így nem fér ki (keskeny kijelző, nagy betű), a gombok
             // a sor alá kerülnek, és csak szélsőséges esetben marad el a kép, hogy a szó ne törjön.
             val inline = with(density) { (maxWidth - 48.dp - 56.dp - 10.dp - 96.dp - 4.dp).toPx() >= longestWord }
@@ -181,8 +187,9 @@ internal fun ExerciseListRow(ex: ExerciseItem, state: TrainPilotUiState, inQueue
                 Column(Modifier.padding(end = 2.dp)) {
                     Text(name, style = nameStyle, color = palette.textPrimary, maxLines = lines, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth().testTag("exercise_library_name_${ex.id}"))
+                    // FIXES 198: up to two lines, so "2 kézisúlyzó" is no longer cut to "2 kézisú…".
                     Text(metadata, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp), color = palette.textSecondary,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth().testTag("exercise_library_meta_${ex.id}"))
                 }
             }

@@ -24,6 +24,7 @@ import com.example.ui.theme.trainPilotPageBackdrop
 import com.example.ui.theme.LocalGlassTopInset
 import com.example.ui.components.customThemeText
 import com.example.ui.components.trainPilotAnimatedExpansion
+import com.example.ui.components.scrollEdgeFade
 
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
@@ -136,10 +137,14 @@ fun SettingsMainScreen(
                 )
             },
             text = {
+                val privacyScroll = rememberScrollState()
                 Column(
                     modifier = Modifier
                         .heightIn(max = 420.dp)
-                        .verticalScroll(rememberScrollState())
+                        // FIXES 198: the text fades out before the close button instead of ending in a cut line.
+                        .scrollEdgeFade(top = if (privacyScroll.canScrollBackward) 16.dp else 0.dp,
+                            bottom = if (privacyScroll.canScrollForward) 16.dp else 0.dp)
+                        .verticalScroll(privacyScroll)
                         .testTag("settings_privacy_dialog"),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {

@@ -341,7 +341,6 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     icon = Icons.Default.EmojiEvents,
                                     title = strings.prRecordsTitle,
                                     value = prCountValue,
-                                    dashSuffix = "—",
                                     subtitle = null,
                                     selected = uiState.expandedStatsCardIndex == 0,
                                     onClick = { onSelectExpandedStatsCard(0) },
@@ -350,7 +349,6 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     icon = Icons.Default.CalendarMonth,
                                     title = strings.workoutCountTitle,
                                     value = workoutCountValue,
-                                    dashSuffix = "—",
                                     subtitle = null,
                                     selected = uiState.expandedStatsCardIndex == 1,
                                     onClick = { onSelectExpandedStatsCard(1) },
@@ -365,7 +363,6 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     icon = Icons.AutoMirrored.Filled.TrendingUp,
                                     title = strings.avgVolumeTitle,
                                     value = avgVolumeValue,
-                                    dashSuffix = "—",
                                     subtitle = null,
                                     selected = uiState.expandedStatsCardIndex == 2,
                                     onClick = { onSelectExpandedStatsCard(2) },
@@ -374,7 +371,6 @@ internal fun MainProgressVolumeAndMuscleSection(
                                     icon = Icons.Default.Schedule,
                                     title = strings.avgDurationTitle,
                                     value = avgDurationValue,
-                                    dashSuffix = null,
                                     subtitle = null,
                                     selected = uiState.expandedStatsCardIndex == 3,
                                     onClick = { onSelectExpandedStatsCard(3) },
@@ -765,7 +761,6 @@ internal fun ExpandableStatSummaryTile(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     value: String,
-    dashSuffix: String?,
     subtitle: String?,
     selected: Boolean,
     onClick: () -> Unit,
@@ -821,13 +816,7 @@ internal fun ExpandableStatSummaryTile(
                         color = palette.textPrimary,
                         maxLines = 1
                     )
-                    if (dashSuffix != null) {
-                        Text(
-                            text = dashSuffix,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = palette.textSecondary
-                        )
-                    }
+                    // FIXES 198: no decorative dash after the value; a missing value itself reads "—".
                 }
                 if (subtitle != null) {
                     Text(

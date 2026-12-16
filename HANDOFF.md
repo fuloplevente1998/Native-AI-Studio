@@ -1,20 +1,20 @@
-# TrainPilot – aktuális átadás (2026-12-15)
+# TrainPilot – aktuális átadás (2026-12-16)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
-A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-14-es részletek: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
+A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
+
+## FIXES 198 – dizájnjavítások (folyamatban, `claude/dizajn-javitas-1`, draft PR)
+- Forrás: a felhasználó smaragd Liquid készülékképei (1.7.13-test583) + [audit](docs/DIZAJN_AUDIT_2026_12.md) (L1 helyesbítve: az elvetés-párbeszéd sötét, nem hiba). Mind a 12 pont mockupon jóváhagyva; részletek: [gyűjtő](docs/FIXES_198_gyujto.md).
+- Javítva: Liquid fehér elsődleges gombok (12 hely → `TrainPilotGlassPrimaryButton`), kikapcsolt kapcsoló, sorozat-címke, „Folytatom”, Fejlődés „–”, emoji → vonalas ikon, „Galaxy Watch7”/„Kalória/pulzus”, dokk-vonal csak lapos témán, adatvédelmi szöveg halványítása, kártyás könyvtár, naptárcella.
+- Nem változott: piros „Videó” gomb (felhasználói döntés); Programok fejléc/galéria halványítás (ütközne a #585 szabállyal); sugár-skála, további bedrótozott színek, 1,6× töréspontok (audit 1., 3., 4.).
+- Szándékos teszt-frissítés: a 📅 a dátumszövegből ikonná vált (`HomePlannedTodayUntilMidnight…`, `Collector2779/2772…`). Őr: `Fixes198RegressionTest` – minden `primary` kitöltésű gomb üveg gomb.
+- Nyitott: #586 (GitHub Release csak-APK futásra, merge-engedélyre vár). Készüléken NEM ellenőrzött.
 
 ## 1.7.13 · 287800 Play-jelölt (2026-12-16; #580, #581, #582; FIXES 193 pótlás, 194, 195)
 - Verzió (felhasználói döntés): `versionName` 1.7.13, telefon 287800, Wear OS 287802; tag `v1.7.13-2878-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.13.md). A feltöltést a felhasználó végzi. A közbülső TESZT-kiadások (`1.7.12-test580/581`) nem Play.
 - Tartalom ([gyűjtő](docs/FIXES_194_gyujto.md)): egyetlen közös oldalszélesség (`TrainPilotCardSpacing.ScreenGutter` 4 dp, #578), a Programok lista ablakát az „Új program” gomb zárja (a görgetési ablak az alsó sávnál ér véget), a törlés csempe nem kerek (a Material `IconButton` körre vágta; most `trainPilotClickable`), „Gyakorlat hozzáadása” dupla „+” megszűnt.
 - Tanulságok: (1) main CI/aláírás alatt NE merge-elj docs-only commitot a mainre (az aláírás kihagyta a build jobokat; kézi `workflow_dispatch` kellett). (2) A wear `androidx.fragment:fragment:1.8.6` KELL (`lintVitalRelease`, #576). (3) A `PhoneScreenCatalogJvmTest` `exercise-detail-EN-1-false` egyszer ingadozott (`performMeasureAndLayout called during measure layout`), újrafutáskor zöld; ok nem bizonyított. (4) Nyers `.clickable` tilos (`PhonePressFeedbackUsageRegressionTest`): `trainPilotClickable`.
 - Készüléken NEM ellenőrzött: a keret az alsó sávnál laposan vág-e minden Liquid témán; a közös szélesség minden oldalon (Liquid/lapos, nagy betű). Nyitott: [Drive-terv](docs/DRIVE_MERGE_TERV.md) (#579), [Play-javaslatok](docs/PLAY_JAVASLATOK_KOVETKEZO_BUILD.md) (#577), `claude/fixes-1-7-29` ág törlése (csak a felhasználótól).
-
-## 1.7.12 (előző) · 287700 Play-jelölt (2026-12-15; #574, FIXES 192 + 193)
-- Verzió (1.7.12, felhasználói döntés): `versionName` 1.7.12, belső kód: telefon 287700, Wear OS 287702; kiadás-tag `v1.7.12-2877-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.12.md) (a FIXES 192 tartalmát írja le; a FIXES 193 javításai nincsenek benne). A feltöltést a felhasználó végzi. A `v1.7.11-test572-2876-feed0e7d95a2` TESZT-kiadás (nem Play) a FIXES 192 első APK-ja volt.
-- FIXES 192 ([gyűjtő](docs/FIXES_192_gyujto.md)): Kezdőlap program-lenyitás lag (korlátos festék + egy animáció; kódból levezetett ok, nem mért), új program-szerkesztő/lista megjelenés (`ProgramEditorControls.kt`), `ndk debugSymbolLevel = SYMBOL_TABLE`: a kész AAB-ban NINCS natív szimbólum (az AndroidX `.so` lecsupaszított), a Play-figyelmeztetés marad. 16 kB: mind a 12 `.so` igazított.
-- FIXES 193 ([gyűjtő](docs/FIXES_193_gyujto.md)), megjelenés: Programok lap 4 dp margó és egy lekerekített keret, törlés-csempe 56×48, glow-s ovális −/+ (csak a szerkesztőben), óra/telefon váltó jelölt festékkel. Készüléken NEM ellenőrzött.
-- FIXES 193, átnézői javítások (A–O, saját átnéző ügynök): GPS-kapcsoló KI + Kültéri Start nem omlaszt (`startForeground` a visszautasítás előtt), testsúly-dialógus érvénytelen szövegnél tilt, lista csak tartós adatból, éjfél-„ma” és heti számláló, tartós mentés `NonCancellable`, EN/DE/RO szalagok, 4 további lencsés kártya paint-only nyitáskor, „—” üres időszaknál, wear függőség-tisztítás (a `kotlinx-serialization-json` és a gson marad). Nem készült: Room `exportSchema`, Drive-összefésülés, óra-deeplink, `FLAG_SECURE`, `WearHealthService` átrendezés (tulajdonosi döntés). Készüléken NEM ellenőrzött: GPS-indítás, éjfél, lencsés kártyák.
-- Készüléken NEM ellenőrzött: a Kezdőlap-lenyitás simasága, a szerkesztő megjelenése minden Liquid témán.
 
 ## Korábbi kiadások (rövid)
 - 1.7.11 / 287600 (#571, FIXES 191): a kijelölés a témák saját színében (chip, fülpár, kapcsoló, jelölőnégyzet); a `Fixes190RegressionTest` kitöltés-küszöbe szándékosan 2 → 1,5:1. Nyers `Checkbox` hívások (Beállítások, Google, edzés-sorok) és a Coach-csempék változatlanok.

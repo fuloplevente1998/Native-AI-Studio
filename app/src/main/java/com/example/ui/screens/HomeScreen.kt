@@ -364,17 +364,16 @@ fun HomeScreen(
                                             if (!state.isWorkoutSessionActive && target != null) {
                                                 val line = com.example.ui.components.homePlannedDateLine(target.startIso,
                                                     java.time.ZonedDateTime.now(), state.language)
-                                                Text(
+                                                com.example.ui.components.PlannedDateLineText(
                                                     text = line.text,
+                                                    timing = line.timing,
                                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                                     color = when (line.timing) {
                                                         com.example.ui.components.HomePlanTiming.TODAY_UPCOMING -> palette.success
                                                         com.example.ui.components.HomePlanTiming.TODAY_PASSED -> palette.warning
                                                         else -> palette.textSecondary
                                                     },
-                                                    maxLines = 2,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    modifier = Modifier.testTag("home_planned_date_line")
+                                                    testTag = "home_planned_date_line"
                                                 )
                                             }
                                         }
@@ -467,7 +466,7 @@ fun HomeScreen(
                                         else -> tr("Nincs órakapcsolat", "No watch connected", "Keine Uhrenverbindung", "Nicio conexiune cu ceasul")
                                     }
                                     HomeCompactShortcut(card.testTag("home_watch_status_card"), Icons.Default.Watch,
-                                        if (state.watchAppAvailable) state.watchName else strings.watchConnectedSub, status, onOpenWatchAndSync,
+                                        if (state.watchAppAvailable) compactWatchName(state.watchName) else strings.watchConnectedSub, status, onOpenWatchAndSync,
                                         enabled = !state.watchInfoLoading, connected = state.watchAppAvailable)
                                 }
                                 val shortcuts = buildList {
@@ -562,3 +561,11 @@ private fun HomeCompactShortcut(modifier: Modifier, icon: androidx.compose.ui.gr
         }
     }
 }
+
+/**
+ * FIXES 198: the half-width Home watch tile shows the device name without its trailing model code
+ * ("Galaxy Watch7 (ZW4J)" -> "Galaxy Watch7"), so it no longer ends in "(…". The full name stays on
+ * the Watch & sync screen; a name without a code is shown unchanged.
+ */
+internal fun compactWatchName(name: String): String =
+    name.substringBefore(" (").trim().ifBlank { name.trim() }

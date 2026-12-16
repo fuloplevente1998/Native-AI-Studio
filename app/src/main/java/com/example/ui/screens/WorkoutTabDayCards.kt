@@ -100,7 +100,7 @@ internal fun workoutDayNextStarts(
     }.toMap()
 }
 
-/** Short date line that fits a third of the screen: "📅 Ma, 10:00", "📅 Holnap, 10:00", "📅 Szo 11.21. · 10:00". */
+/** Short date line that fits a third of the screen: "Ma, 10:00", "Holnap, 10:00", "Szo 11.21. · 10:00". */
 internal fun workoutDayDateLine(startIso: String, now: ZonedDateTime, language: AppLanguage): Pair<String, HomePlanTiming>? {
     val start = runCatching { Instant.parse(startIso).atZone(now.zone) }.getOrNull() ?: return null
     val time = start.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"))
@@ -109,13 +109,13 @@ internal fun workoutDayDateLine(startIso: String, now: ZonedDateTime, language: 
         AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     return when {
-        day == today -> t("📅 Ma, $time", "📅 Today, $time", "📅 Heute, $time", "📅 Azi, $time") to
+        day == today -> t("Ma, $time", "Today, $time", "Heute, $time", "Azi, $time") to
             (if (start.isAfter(now)) HomePlanTiming.TODAY_UPCOMING else HomePlanTiming.TODAY_PASSED)
-        day == today.plusDays(1) -> t("📅 Holnap, $time", "📅 Tomorrow, $time", "📅 Morgen, $time", "📅 Mâine, $time") to HomePlanTiming.LATER
+        day == today.plusDays(1) -> t("Holnap, $time", "Tomorrow, $time", "Morgen, $time", "Mâine, $time") to HomePlanTiming.LATER
         else -> {
             val weekday = start.format(DateTimeFormatter.ofPattern("EEE", Locale.forLanguageTag(language.code))).trimEnd('.')
                 .replaceFirstChar { it.titlecase(Locale.forLanguageTag(language.code)) }
-            "📅 $weekday ${start.format(DateTimeFormatter.ofPattern("MM.dd."))} · $time" to HomePlanTiming.LATER
+            "$weekday ${start.format(DateTimeFormatter.ofPattern("MM.dd."))} · $time" to HomePlanTiming.LATER
         }
     }
 }
@@ -237,14 +237,14 @@ private fun WorkoutDayCard(
                 style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
             dateLine?.let { (text, timing) ->
-                Text(text, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold,
+                com.example.ui.components.PlannedDateLineText(text, timing,
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                     color = when (timing) {
                         HomePlanTiming.TODAY_UPCOMING -> palette.success
                         HomePlanTiming.TODAY_PASSED -> palette.warning
                         else -> palette.textSecondary
                     },
-                    maxLines = 2, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.testTag("workout_tab_day_date_$index"))
+                    testTag = "workout_tab_day_date_$index")
             }
         }
     }
