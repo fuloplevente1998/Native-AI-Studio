@@ -439,10 +439,10 @@ data class LocalizedStrings(
 
     val addExerciseAction: String
         get() = when (language) {
-            AppLanguage.HU -> "+ Gyakorlat hozzáadása"
-            AppLanguage.EN -> "+ Add Exercise"
-            AppLanguage.DE -> "+ Übung hinzufügen"
-            AppLanguage.RO -> "+ Adaugă exercițiu"
+            AppLanguage.HU -> "Gyakorlat hozzáadása"
+            AppLanguage.EN -> "Add Exercise"
+            AppLanguage.DE -> "Übung hinzufügen"
+            AppLanguage.RO -> "Adaugă exercițiu"
         }
 
     val deleteProgramDemoAction: String
