@@ -175,7 +175,7 @@ fun ExerciseYouTubeVideoModalDialog(
 
                 when (details.link.state) {
                     ExerciseVideoState.YOUTUBE, ExerciseVideoState.EXTERNAL_ONLY -> if (url != null) {
-                        Button(
+                        com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                             onClick = {
                                 val opened = openExternalExerciseVideoUrl(context, url)
                                 if (opened) {
@@ -217,7 +217,7 @@ fun ExerciseYouTubeVideoModalDialog(
                     }
                 }
 
-                Button(
+                com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     colors = ButtonDefaults.buttonColors(

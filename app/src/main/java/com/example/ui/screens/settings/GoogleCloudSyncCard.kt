@@ -303,7 +303,7 @@ fun StudioGoogleCloudSyncCard(
                         .semantics { stateDescription = if (checked) tr(lang, "Be", "On", "An", "Pornit") else tr(lang, "Ki", "Off", "Aus", "Oprit") }
                         .testTag(tag), verticalAlignment = Alignment.CenterVertically) {
                         Text(label, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary, modifier = Modifier.weight(1f))
-                        Switch(checked = checked, onCheckedChange = onChange)
+                        com.example.ui.components.TrainPilotSwitch(checked = checked, onCheckedChange = onChange)
                     }
                 }
                 AutoRow(tr(lang, "Automatikus napi szinkron", "Automatic daily sync", "Automatische tägliche Synchronisierung", "Sincronizare zilnică automată"),

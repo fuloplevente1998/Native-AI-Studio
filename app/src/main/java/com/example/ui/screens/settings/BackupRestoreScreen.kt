@@ -282,7 +282,7 @@ fun BackupRestoreScreen(
                             TrainPilotIconButton(onClick = { showHealthInfo = true }, modifier = Modifier.testTag("backup_health_info")) {
                                 Icon(Icons.Default.Info, contentDescription = tr(uiState.language, "Egészségadatok információ", "Health data information", "Informationen zu Gesundheitsdaten", "Informații despre datele de sănătate"), tint = palette.textSecondary)
                             }
-                            Switch(checked = uiState.includeHealthInBackup, enabled = !uiState.backupHealthConsentSaving, onCheckedChange = onToggleIncludeHealth, modifier = Modifier.heightIn(min = 48.dp).testTag("backup_health_switch"))
+                            com.example.ui.components.TrainPilotSwitch(checked = uiState.includeHealthInBackup, onCheckedChange = onToggleIncludeHealth, modifier = Modifier.heightIn(min = 48.dp).testTag("backup_health_switch"), enabled = !uiState.backupHealthConsentSaving)
                         }
                         if (drive) Text(tr(lang, "Napi lépések: helyi JSON/ZIP.", "Daily steps: local JSON/ZIP.",
                             "Tagesschritte: lokal als JSON/ZIP.", "Pași zilnici: JSON/ZIP local."), color = palette.textSecondary,

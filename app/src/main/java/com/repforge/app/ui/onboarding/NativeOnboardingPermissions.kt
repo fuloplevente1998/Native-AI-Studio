@@ -220,7 +220,7 @@ internal fun FirstRunPermissionsScreen(
         if (error) Text(localized(language, "A beállítás megszakadt. Újrapróbálhatod vagy kihagyhatod.",
             "Setup was interrupted. You can retry or skip.", "Die Einrichtung wurde unterbrochen. Erneut versuchen oder überspringen.",
             "Configurarea a fost întreruptă. Poți reîncerca sau omite."), color = palette.danger)
-        TrainPilotButton(onClick = { onContinue(selected.toSet()) }, enabled = !busy && selected.isNotEmpty(),
+        com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(onClick = { onContinue(selected.toSet()) }, enabled = !busy && selected.isNotEmpty(),
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("first_run_permissions_continue"),
             colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary)) {
             Text(localized(language, "Tovább", "Continue", "Weiter", "Continuă"))

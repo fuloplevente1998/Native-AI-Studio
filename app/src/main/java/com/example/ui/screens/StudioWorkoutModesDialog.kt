@@ -324,7 +324,7 @@ internal fun StudioWorkoutModesDialog(
             }
         },
         confirmButton = {
-            Button(
+            com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                 onClick = { if (review != null) onApprove() else onPreview(style, progression, false) },
                 enabled = !busy && (review != null || !active),
                 colors = ButtonDefaults.buttonColors(containerColor = p.primary, contentColor = p.onPrimary),

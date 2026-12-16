@@ -320,7 +320,7 @@ fun CalendarPlannerScreen(
                 }
             },
             confirmButton = {
-                Button(
+                com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                     onClick = {
                         onMoveCalendarEvent(ev.id, targetDay, shiftAllFollowing)
                         movingEvent = null

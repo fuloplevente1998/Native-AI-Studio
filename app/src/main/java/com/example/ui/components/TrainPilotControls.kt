@@ -294,10 +294,20 @@ internal fun TrainPilotSwitch(
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    colors: androidx.compose.material3.SwitchColors = androidx.compose.material3.SwitchDefaults.colors()
+    colors: androidx.compose.material3.SwitchColors? = null
 ) {
     val p = LocalTrainPilotPalette.current
     val marked = remember(p) { p.markedSelectionPaint() }
+    // FIXES 198: without explicit colors an off switch fell back to the Material default
+    // scheme and painted a near-white track on every theme. Both states follow the palette.
+    val paletteColors = androidx.compose.material3.SwitchDefaults.colors(
+        checkedThumbColor = p.onPrimary,
+        checkedTrackColor = p.primary,
+        checkedBorderColor = p.primary,
+        uncheckedThumbColor = p.textSecondary,
+        uncheckedTrackColor = p.surfaceElevated,
+        uncheckedBorderColor = p.cardBorder
+    )
     // FIXES 191: a switched-on Liquid switch is the same marked paint as a selected chip: deep glass track in the theme's
     // colour, glossy accent rim, white thumb.
     val glassColors = if (p.isLiquidGlass) androidx.compose.material3.SwitchDefaults.colors(
@@ -307,7 +317,7 @@ internal fun TrainPilotSwitch(
         uncheckedThumbColor = p.textSecondary,
         uncheckedTrackColor = p.glassTile(p.surfaceElevated),
         uncheckedBorderColor = p.cardBorder
-    ) else colors
+    ) else colors ?: paletteColors
     val source = if (p.isLiquidGlass && onCheckedChange != null) remember { MutableInteractionSource() } else null
     val visual = if (source != null) modifier.trainPilotPressIndication(RoundedCornerShape(50), source, enabled)
         else modifier

@@ -321,7 +321,7 @@ fun ExerciseDetailScreen(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(strings.addToWorkoutAction, color = palette.textPrimary, fontWeight = FontWeight.Bold)
                 }
-                Button(
+                com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                     onClick = { onStartDemoWithExercise() },
                     shape = SoftShape(14.dp),
                     colors = ButtonDefaults.buttonColors(

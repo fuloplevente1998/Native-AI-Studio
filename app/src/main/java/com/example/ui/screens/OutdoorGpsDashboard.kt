@@ -586,7 +586,7 @@ private fun DashboardControls(state: OutdoorGpsDisplay, strings: LocalizedString
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)) { Text("+ ${copy.lap} (${state.lapCount})") }
                 }
                 val finish: @Composable (Modifier) -> Unit = { modifier ->
-                    Button(actions.finish, modifier.heightIn(min = 48.dp).testTag("gps_finish_workout_btn"),
+                    com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(actions.finish, modifier.heightIn(min = 48.dp).testTag("gps_finish_workout_btn"),
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary)) {
                         Text(copy.finish, fontWeight = FontWeight.Bold)

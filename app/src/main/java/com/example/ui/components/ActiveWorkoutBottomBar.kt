@@ -83,12 +83,12 @@ fun ActiveWorkoutBottomBar(
     androidx.compose.runtime.LaunchedEffect(openFinishRequest) {
         if (openFinishRequest) { showFinish = true; onFinishRequestConsumed() }
     }
-    if (onResume != null) com.repforge.app.ui.theme.TrainPilotButton(
+    if (onResume != null) com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
         onClick = onResume, shape = RoundedCornerShape(50),
         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_resume_btn")
     ) { Text(bb(language, "Folytatás ▶", "Continue ▶", "Weiter ▶", "Continuă ▶"), fontWeight = FontWeight.Bold, maxLines = 1) }
-    if (onTakeBack != null) com.repforge.app.ui.theme.TrainPilotButton(
+    if (onTakeBack != null) com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
         onClick = onTakeBack, shape = SoftShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_take_back_btn")

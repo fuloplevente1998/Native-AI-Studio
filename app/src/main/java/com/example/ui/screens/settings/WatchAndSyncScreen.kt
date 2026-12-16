@@ -247,7 +247,7 @@ fun WatchAndSyncScreen(
                         }
                     }
 
-                    Button(
+                    com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                         onClick = onToggleControlMode,
                         enabled = uiState.watchAppAvailable && !uiState.watchControlPending && !uiState.isSavingWorkout,
                         shape = SoftShape(14.dp),

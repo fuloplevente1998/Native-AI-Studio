@@ -185,7 +185,7 @@ private fun QuickOutdoorTab(language: AppLanguage, onStartOutdoor: (String) -> U
                 }
             }
         }
-        com.repforge.app.ui.theme.TrainPilotButton(
+        com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
             onClick = { onStartOutdoor(selected) },
             colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("quick_outdoor_start")
