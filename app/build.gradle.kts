@@ -27,19 +27,21 @@ val mapsApiKey = sequenceOf(
 // The normal local and persistent-signing test task still runs every test.
 // Only full CI's phone matrix opts into disjoint exact class filters.
 val phoneTestShard = providers.gradleProperty("trainpilotPhoneTestShard").orNull
-require(phoneTestShard == null || phoneTestShard in setOf("a", "b")) {
-  "trainpilotPhoneTestShard must be a or b"
+require(phoneTestShard == null || phoneTestShard in setOf("a", "b", "c")) {
+  "trainpilotPhoneTestShard must be a, b or c"
 }
-val phoneShardBClasses = if (phoneTestShard != null) {
-  providers.fileContents(rootProject.layout.projectDirectory.file("scripts/ci_phone_test_shard_b.txt"))
+fun readPhoneShardManifest(shard: String): List<String> =
+  providers.fileContents(rootProject.layout.projectDirectory.file("scripts/ci_phone_test_shard_$shard.txt"))
     .asText.get().lineSequence().map { it.trim() }
     .filter { it.isNotEmpty() && !it.startsWith("#") }.toList().also { names ->
-      require(names.isNotEmpty() && names.size == names.toSet().size) { "Invalid phone shard B manifest" }
+      require(names.isNotEmpty() && names.size == names.toSet().size) { "Invalid phone shard $shard manifest" }
       require(names.all { it.matches(Regex("[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)+")) }) {
-        "Phone shard B must contain exact fully qualified class names"
+        "Phone shard $shard must contain exact fully qualified class names"
       }
     }
-} else emptyList()
+val phoneShardBClasses = if (phoneTestShard != null) readPhoneShardManifest("b") else emptyList()
+val phoneShardCClasses = if (phoneTestShard != null) readPhoneShardManifest("c") else emptyList()
+require(phoneShardBClasses.none { it in phoneShardCClasses }) { "Phone shards B and C must stay disjoint" }
 val exerciseVideoPreviewApk = providers.gradleProperty("trainpilotExerciseVideoPreviewApk").orNull == "true"
 
 android {
@@ -121,8 +123,9 @@ android {
         // Two isolated Robolectric JVMs: shorter wall time on 4-vCPU CI runners.
         test.maxParallelForks = 2
         test.maxHeapSize = "3g"
-        if (phoneTestShard == "a") phoneShardBClasses.forEach { test.filter.excludeTestsMatching(it) }
+        if (phoneTestShard == "a") (phoneShardBClasses + phoneShardCClasses).forEach { test.filter.excludeTestsMatching(it) }
         if (phoneTestShard == "b") phoneShardBClasses.forEach { test.filter.includeTestsMatching(it) }
+        if (phoneTestShard == "c") phoneShardCClasses.forEach { test.filter.includeTestsMatching(it) }
       }
     }
   }

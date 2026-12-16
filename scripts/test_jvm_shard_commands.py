@@ -36,7 +36,7 @@ class SharedShardCommandsTest(unittest.TestCase):
         return args[4:]
 
     def test_phone_shards_exact_complement(self):
-        for suite in ("a", "b"):
+        for suite in ("a", "b", "c"):
             self.assertEqual(self.invoke("phone-" + suite),
                              ["-PtrainpilotPhoneTestShard=" + suite, ":app:testDebugUnitTest"])
 
@@ -78,6 +78,8 @@ class SharedShardCommandsTest(unittest.TestCase):
     def test_invalid_or_duplicate_targeted_suite_rejected(self):
         self.invoke("bad", success=False)
         self.invoke("phone-b", targeted=True, success=False)
+        self.invoke("phone-c", targeted=True, success=False)
+        self.invoke("phone-c", closure=True, success=False)
 
     def test_stage_retains_exact_checkout_and_module_paths(self):
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)

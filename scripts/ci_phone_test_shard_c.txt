@@ -1,0 +1,14 @@
+# Full phone JVM shard C; shard A is the complement of shards B and C (including future tests).
+# Balanced from green run 49841618174 attempt 1, actual XML class timings: phone-a tests ran 181 s,
+# so the slowest classes moved here. Resulting split: A ~86 s, B ~119 s, C ~95 s.
+# If a listed class is renamed/deleted, update this file in the same commit.
+com.example.PhoneScreenCatalogJvmTest
+com.example.KyantMaterialSpecTest
+com.example.BackupImportValidationRegressionTest
+com.example.AuditActiveExerciseNavigationRegressionTest
+com.example.KyantK2IntegrationTest
+com.example.BackupCompactViewportRegressionTest
+com.example.Collector2776RegressionTest
+com.example.AuditPreferencesBackupRoundtripTest
+com.example.WorkoutNotificationActionsTest
+com.example.StudioSessionMeasurementRegressionTest
