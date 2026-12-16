@@ -53,8 +53,6 @@ import com.example.ui.components.TrainPilotIconToggleButton as IconToggleButton
 import com.example.ui.components.TrainPilotMenuItem
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.glassStateTile
-import com.example.ui.theme.glassTile
-import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.repforge.app.ui.theme.trainPilotBorder
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -155,16 +153,18 @@ internal fun ExerciseListRow(ex: ExerciseItem, state: TrainPilotUiState, inQueue
     val name = ex.localizedName(state.language)
     val metadata = remember(ex, state.language) { exerciseMetadata(ex, state) }
     var menuOpen by remember(ex.id) { mutableStateOf(false) }
-    // FIXES 198: every exercise is its own rounded card (22 dp, the card token) instead of an edge-to-edge row
-    // between hairlines; the inner layout (favorite, 56 dp thumb, name, actions) is unchanged.
-    val shape = SoftShape(22.dp)
+    // FIXES 198/199: flat themes show every exercise as its own rounded card (22 dp, the card token). Liquid keeps
+    // the original transparent row between hairlines on one list panel: per-row glass made Liquid lists stutter
+    // on the device, so no per-row tile, rim or frame there. The inner layout is the same in both.
+    val cards = !palette.isLiquidGlass
+    val shape = SoftShape(if (cards) 22.dp else 14.dp)
     Surface(
         shape = shape,
         color = if (inQueue) palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .10f))
-            else palette.glassTile(palette.surfaceCard),
+            else if (cards) palette.surfaceCard else Color.Transparent,
         modifier = Modifier.fillMaxWidth()
-            .trainPilotGlassRim(palette, shape)
-            .trainPilotBorder(if (inQueue) 1.5.dp else 1.dp, if (inQueue) palette.primary else palette.cardBorder, shape)
+            .then(if (cards || inQueue) Modifier.trainPilotBorder(if (inQueue) 1.5.dp else 1.dp,
+                if (inQueue) palette.primary else palette.cardBorder, shape) else Modifier)
             .trainPilotCombinedClickable(
                 shape = shape, stretchOnDrag = true,
                 onLongClickLabel = trW(state.language, "Műveletek: $name", "Actions: $name", "Aktionen: $name", "Acțiuni: $name"),
