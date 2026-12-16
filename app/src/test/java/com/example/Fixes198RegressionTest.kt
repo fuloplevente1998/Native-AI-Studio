@@ -105,18 +105,25 @@ class Fixes198RegressionTest {
         assertTrue(src("com/example/ui/screens/OutdoorGpsDashboard.kt").contains("\"GPS-pont\", \"Kalória/pulzus\""))
     }
 
-    @Test fun libraryRowsAreSeparateRoundedCardsWithTwoLineMetadata() {
+    @Test fun libraryRowsAreCardsOnFlatThemesAndTheLightListOnLiquid() {
         val rows = src("com/example/ui/screens/workout/ExerciseLibraryRows.kt")
         val listRow = rows.substringAfter("internal fun ExerciseListRow(").substringBefore("internal fun ExerciseGridCard(")
-        assertTrue(listRow.contains("val shape = SoftShape(22.dp)"))
-        assertTrue(listRow.contains("else palette.glassTile(palette.surfaceCard)"))
-        assertTrue(listRow.contains(".trainPilotGlassRim(palette, shape)"))
+        assertTrue(listRow.contains("val cards = !palette.isLiquidGlass"))
+        assertTrue(listRow.contains("val shape = SoftShape(if (cards) 22.dp else 14.dp)"))
+        assertTrue(listRow.contains("else if (cards) palette.surfaceCard else Color.Transparent"))
+        // FIXES 199: per-row glass made Liquid lists stutter on the device; no per-row rim or glass material.
+        assertFalse(listRow.contains("trainPilotGlassRim"))
+        assertFalse(listRow.contains("trainPilotGlassMaterial"))
+        assertFalse(listRow.contains("liquidDropMaterial"))
         assertTrue(listRow.substringBefore("exercise_library_meta_").substringAfterLast("Text(metadata").contains("maxLines = 2"))
         val screen = src("com/example/ui/screens/workout/ExerciseLibraryScreen.kt")
         val listItems = screen.substringAfter("} else itemsIndexed(filtered").substringBefore("\n        }\n")
-        assertFalse("no hairline between the cards", listItems.contains("TrainPilotListDivider"))
+        val liquid = listItems.substringAfter("if (palette.isLiquidGlass)").substringBefore("} else Box(")
+        assertTrue("Liquid keeps the hairline list", liquid.contains("if (index > 0) TrainPilotListDivider()"))
+        val flat = listItems.substringAfter("} else Box(")
+        assertFalse(flat.contains("TrainPilotListDivider"))
         // FIXES 199: 4 dp side margin, so a long name does not lose its second line to the card gutter.
-        assertTrue(listItems.contains("padding(horizontal = 4.dp, vertical = 4.dp)"))
+        assertTrue(flat.contains("padding(horizontal = 4.dp, vertical = 4.dp)"))
     }
 
     @Test fun calendarCellsAreRounderWithACentredBadge() {

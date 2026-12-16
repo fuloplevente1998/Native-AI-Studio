@@ -10,6 +10,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 - Javítva: Liquid fehér elsődleges gombok (12 hely → `TrainPilotGlassPrimaryButton`), kikapcsolt kapcsoló, sorozat-címke, „Folytatom”, Fejlődés „–”, emoji → vonalas ikon, „Galaxy Watch7”/„Kalória/pulzus”, dokk-vonal csak lapos témán, adatvédelmi szöveg halványítása, kártyás könyvtár, naptárcella.
 - Nem változott: piros „Videó” gomb (felhasználói döntés); Programok fejléc/galéria halványítás (ütközne a #585 szabállyal); sugár-skála, további bedrótozott színek, 1,6× töréspontok (audit 1., 3., 4.).
 - Szándékos teszt-frissítés: a 📅 a dátumszövegből ikonná vált (`HomePlannedTodayUntilMidnight…`, `Collector2779/2772…`). Őr: `Fixes198RegressionTest` – minden `primary` kitöltésű gomb üveg gomb.
+- FIXES 199 (#588): Liquid könyvtár vissza a könnyű vonalas listára (a soronkénti üveg Liquidon akadozott – felhasználói tapasztalat), lapos témán a kártya 4 dp margóval. Az 1.7.14 Liquidon még kártyás.
 - Nyitott: #586 (GitHub Release csak-APK futásra, merge-engedélyre vár). Készüléken NEM ellenőrzött.
 
 ## 1.7.13 (előző) · 287800 Play-jelölt (2026-12-16; #580, #581, #582; FIXES 193 pótlás, 194, 195)

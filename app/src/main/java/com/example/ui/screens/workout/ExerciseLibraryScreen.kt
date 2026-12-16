@@ -474,10 +474,14 @@ fun ExerciseLibraryScreen(
                         repeat(gridColumns - chunk.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
-            } else itemsIndexed(filtered, key = { _, ex -> ex.id }, contentType = { _, _ -> "exercise" }) { _, ex ->
-                // FIXES 198: separate cards with an 8 dp gap replace the hairline between full-width rows.
-                // FIXES 199: 4 dp side margin (was 8), so long two-line names keep the width they had before.
-                Box(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp)) {
+            } else itemsIndexed(filtered, key = { _, ex -> ex.id }, contentType = { _, _ -> "exercise" }) { index, ex ->
+                // FIXES 199: Liquid keeps the proven light list (transparent rows, hairline between them) because
+                // per-row glass stuttered there; flat themes get separate cards with an 8 dp gap and a 4 dp side
+                // margin, so long two-line names keep their width.
+                if (palette.isLiquidGlass) Column(Modifier.fillMaxWidth()) {
+                    if (index > 0) TrainPilotListDivider()
+                    ExerciseListRow(ex, state, ex.id in queueIds, ex.id in state.favoriteExerciseIds, rowActions)
+                } else Box(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp)) {
                     ExerciseListRow(ex, state, ex.id in queueIds, ex.id in state.favoriteExerciseIds, rowActions)
                 }
             }

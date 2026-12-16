@@ -32,9 +32,13 @@ A Visszajelzés chipek „⚠️ Fájdalom” szövegcímkéi változatlanok.
 Adat, Room, DataStore, szinkron, ownership, aláíró és csomagnév érintetlen; kizárólag megjelenítés.
 Készüléken NEM ellenőrzött.
 
-## FIXES 199 – kisebb kártyamargó (a CI-render után)
+## FIXES 199 – könyvtár: Liquid marad a könnyű lista, lapos témán kisebb margó
 
-A lapos téma előnézetén (`trainpilot-phone-visual-preview`, 1,0×, HU) a 16 dp-vel keskenyebb kártya miatt a
-„Döntött törzsű evezés – kétkezes rúddal” név két sorban sem fért ki. A felhasználó döntése: kisebb margó.
-A könyvtár-kártya oldalmargója 8 → 4 dp (`ExerciseLibraryScreen.kt`), a 8 dp-s függőleges rés marad.
-Teszt: `Fixes198RegressionTest` (a margó-állítás 4 dp-re frissítve).
+- **Liquid:** a felhasználó készülékes tapasztalata szerint a soronkénti üveg-kártya a Liquid listákon akadozott
+  (emiatt lettek korábban egy panelre, vonallal elválasztva átalakítva). A Liquid könyvtár ezért visszakapja a
+  bevált könnyű listát: átlátszó sorok, köztük hajszálvonal, soronként nincs csempe, perem vagy keret.
+  Az 1.7.14 (#587) még a soronkénti kártyát tartalmazza Liquidon is.
+- **Lapos témák:** a kártya marad (`surfaceCard`, 22 dp, 1 dp keret), de az oldalmargó 8 → 4 dp: a CI-renderen
+  (`trainpilot-phone-visual-preview`, HU, 1,0×) a „Döntött törzsű evezés – kétkezes rúddal” két sorban sem fért ki.
+- Mindkét változatban marad a kétsoros alcím. Teszt: `Fixes198RegressionTest`
+  (`libraryRowsAreCardsOnFlatThemesAndTheLightListOnLiquid`, szándékosan átírva).
