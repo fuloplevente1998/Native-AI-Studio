@@ -53,7 +53,7 @@ jobs:
           fi
 
       - name: Render phone screens (Robolectric)
-        run: gradle :app:testDebugUnitTest --tests com.example.PhoneVisualPreviewJvmTest --tests com.example.PhoneScreenCatalogJvmTest --stacktrace
+        run: gradle :app:testDebugUnitTest --tests com.example.PhoneVisualPreviewJvmTest --tests com.example.PhoneScreenCatalogJvmTest --tests com.example.ProgramsPageDiagnosticJvmTest --stacktrace
 
       - name: Collect PNGs and manifest
         if: always()

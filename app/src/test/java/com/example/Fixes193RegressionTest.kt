@@ -75,7 +75,7 @@ class Fixes193RegressionTest {
 
     @Test fun deleteTileIsWiderAndKeepsItsTagAndNegativeColours() {
         val remove = src("ui/components/StudioProgramManagementControls.kt")
-        assertTrue(remove.contains("Modifier.size(56.dp, 48.dp)"))
+        assertTrue(remove.contains("Modifier.width(56.dp).heightIn(min = 48.dp)"))
         assertTrue(remove.contains("studio_program_remove_exercise_\$id"))
         assertTrue(remove.contains("TrainPilotActionAppearance.DARK_NEGATIVE_OUTLINE"))
     }

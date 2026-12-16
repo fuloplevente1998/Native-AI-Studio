@@ -109,25 +109,28 @@ internal fun StudioRemoveProgramExerciseButton(id: String, name: String, busy: B
     val removeLabel = word("Eltávolítás az edzésnapból", "Remove from workout day", "Aus dem Trainingstag entfernen", "Elimină din ziua de antrenament")
     if (compact) {
         val palette = com.example.ui.theme.LocalTrainPilotPalette.current
-        if (palette.isLiquidGlass) {
-            // FIXES 195: a rounded-rectangle tile like the Cancel/Save pills. It must not sit inside Material's
-            // IconButton, which clips its content to a 40 dp circle (the tile read as a round dot).
-            val tile = com.repforge.app.ui.theme.SoftShape(14.dp)
-            androidx.compose.foundation.layout.Box(
-                androidx.compose.ui.Modifier.size(56.dp, 48.dp)
-                    .testTag("studio_program_remove_exercise_$id")
-                    .clip(tile)
-                    .background(com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeBackground.copy(alpha = .55f), tile)
-                    .border(1.5.dp, com.repforge.app.ui.theme.TrainPilotActionAppearance.DARK_NEGATIVE_OUTLINE, tile)
-                    .trainPilotClickable(tile, enabled = !busy) { confirm = true },
-                contentAlignment = androidx.compose.ui.Alignment.Center
-            ) {
-                Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel,
-                    tint = com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground.copy(alpha = if (busy) .38f else 1f))
-            }
-        } else TrainPilotIconButton(onClick = { confirm = true }, enabled = !busy,
-            modifier = Modifier.testTag("studio_program_remove_exercise_$id")) {
-            Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel, tint = palette.danger)
+        // FIXES 196 (D): the same pill height and shape as the Cancel/Save buttons beside it, only narrower and
+        // red. It must not sit inside Material's IconButton, which clips its content to a 40 dp circle.
+        val tile = com.repforge.app.ui.theme.SoftShape(if (palette.isLiquidGlass) 12.dp else 10.dp)
+        val tileFill = if (palette.isLiquidGlass)
+            com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeBackground.copy(alpha = .55f)
+        else palette.danger.copy(alpha = .12f)
+        val tileRim = if (palette.isLiquidGlass)
+            com.repforge.app.ui.theme.TrainPilotActionAppearance.DARK_NEGATIVE_OUTLINE
+        else palette.danger.copy(alpha = .55f)
+        val tileMark = if (palette.isLiquidGlass)
+            com.repforge.app.ui.theme.TrainPilotActionAppearance.negativeForeground else palette.danger
+        androidx.compose.foundation.layout.Box(
+            androidx.compose.ui.Modifier.width(56.dp).heightIn(min = 48.dp)
+                .testTag("studio_program_remove_exercise_$id")
+                .clip(tile)
+                .background(tileFill, tile)
+                .border(1.5.dp, tileRim, tile)
+                .trainPilotClickable(tile, enabled = !busy) { confirm = true },
+            contentAlignment = androidx.compose.ui.Alignment.Center
+        ) {
+            Icon(androidx.compose.material.icons.Icons.Default.Delete, removeLabel,
+                tint = tileMark.copy(alpha = if (busy) .38f else 1f))
         }
     } else TrainPilotDeleteButton(onClick = { confirm = true }, enabled = !busy,
         modifier = Modifier.fillMaxWidth().testTag("studio_program_remove_exercise_$id"),

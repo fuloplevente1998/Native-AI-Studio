@@ -166,7 +166,10 @@ class Fixes192RegressionTest {
     @Test fun programRowsAndCardsShowTheirOpenStateInTheirOwnThemeColour() {
         val list = src("ui/screens/workout/ProgramsListScreen.kt")
         assertTrue(list.contains("palette.markedSelectionPaint()"))
-        assertTrue(list.contains("if (palette.isLiquidGlass) openRowPaint.rim else palette.primary"))
+        // FIXES 196 (B, approved): the open program is marked by a lighter band, not by an outline. A frame
+        // around a 1273 dp card can never close inside a 674 dp window, so the rim was dropped here.
+        assertFalse(list.contains("openRowPaint"))
+        assertTrue(list.contains("isExpanded -> palette.glassStateTile(palette.primary, palette.primary.copy(alpha = .16f), strong = true)"))
         val card = src("ui/screens/workout/ProgramCard.kt")
         assertTrue(card.contains("program_chevron_"))
         assertTrue(card.contains("val badgeShape = RoundedCornerShape(percent = 50)"))
