@@ -115,14 +115,15 @@ class ProgramsPageDiagnosticJvmTest(private val liquid: Boolean) {
             result.put("bounds", measured)
             val node = compose.onRoot().fetchSemanticsNode()
             val file = File(outDir, "$name.png")
-            compose.runOnIdle {
-                val view = (node.root as ViewRootForTest).view
-                val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-                try {
-                    view.draw(Canvas(bitmap))
-                    file.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
-                } finally { bitmap.recycle() }
-            }
+            // The draw runs inline, not inside runOnIdle: a Liquid AGSL shader that the JVM cannot compile
+            // must be recorded as evidence in the JSON, not surface later as a failed task.
+            compose.waitForIdle()
+            val view = (node.root as ViewRootForTest).view
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(bitmap))
+                file.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
+            } finally { bitmap.recycle() }
         } catch (error: Throwable) {
             result.put("error", "${error.javaClass.simpleName}: ${error.message?.take(400)}")
         } finally {
