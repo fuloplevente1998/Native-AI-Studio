@@ -11,6 +11,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 - Nem változott: piros „Videó” gomb (felhasználói döntés); Programok fejléc/galéria halványítás (ütközne a #585 szabállyal); sugár-skála, további bedrótozott színek, 1,6× töréspontok (audit 1., 3., 4.).
 - Szándékos teszt-frissítés: a 📅 a dátumszövegből ikonná vált (`HomePlannedTodayUntilMidnight…`, `Collector2779/2772…`). Őr: `Fixes198RegressionTest` – minden `primary` kitöltésű gomb üveg gomb.
 - FIXES 199 (#588): Liquid könyvtár vissza a könnyű vonalas listára (a soronkénti üveg Liquidon akadozott – felhasználói tapasztalat), lapos témán a kártya 4 dp margóval. A #587 utáni main-aláírást (felhasználói döntés) leállítottam, abból nem lett release; az 1.7.14 a #588 merge-éből készül.
+- FIXES 200 (`claude/programok-also-sav`): Programok lista és „Új program” egy panelen, közös háttérrel és kerettel, a lista alja elhalványul (készülékkép + jóváhagyott mockup alapján). Az 1.7.14 release ezt még nem tartalmazza.
 - Nyitott: #586 (GitHub Release csak-APK futásra, merge-engedélyre vár). Készüléken NEM ellenőrzött.
 
 ## 1.7.13 (előző) · 287800 Play-jelölt (2026-12-16; #580, #581, #582; FIXES 193 pótlás, 194, 195)

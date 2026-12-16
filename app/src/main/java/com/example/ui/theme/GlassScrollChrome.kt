@@ -29,6 +29,8 @@ internal fun GlassScrollChrome(
     bottom: (@Composable () -> Unit)? = null,
     panel: Modifier? = null,
     wrapBody: Boolean = false,
+    // FIXES 200: the bottom bar sits inside the panel (one shared panel and frame), not below it.
+    bottomInPanel: Boolean = false,
     content: @Composable (Modifier, Dp, Dp) -> Unit
 ) {
     // Only a real window-local scene layer can be combined with the list capture.
@@ -55,9 +57,10 @@ internal fun GlassScrollChrome(
                     Box(Modifier.weight(1f, fill = !wrapBody).fillMaxWidth()) {
                         content(if (wrapBody) Modifier.fillMaxWidth() else Modifier.fillMaxSize(), 0.dp, 0.dp)
                     }
+                    if (bottomInPanel) bottom?.invoke()
                 }
             }
-            bottom?.invoke()
+            if (panel == null || !bottomInPanel) bottom?.invoke()
         }
         return
     }
@@ -71,6 +74,7 @@ internal fun GlassScrollChrome(
         capture = Modifier.layerBackdrop(layer),
         panel = panel,
         wrapBody = wrapBody,
+        bottomInPanel = bottomInPanel,
         top = { CompositionLocalProvider(LocalKyantHeader provides chrome, LocalPinnedGlassChrome provides chrome) { top?.invoke() } },
         bottom = { CompositionLocalProvider(LocalKyantHeader provides chrome, LocalPinnedGlassChrome provides chrome) { bottom?.invoke() } },
         content = content

@@ -42,3 +42,18 @@ Készüléken NEM ellenőrzött.
   (`trainpilot-phone-visual-preview`, HU, 1,0×) a „Döntött törzsű evezés – kétkezes rúddal” két sorban sem fért ki.
 - Mindkét változatban marad a kétsoros alcím. Teszt: `Fixes198RegressionTest`
   (`libraryRowsAreCardsOnFlatThemesAndTheLightListOnLiquid`, szándékosan átírva).
+
+## FIXES 200 – Programok alja: egy panel, közös háttér és keret
+
+Készülékkép (1.7.14, smaragd Liquid): a lista panelje a záró sáv fölött saját lekerekített sarkokkal ért véget, a
+sáv külön sötét anyagot kapott, így a két alsó sarokban kilátszott a háttér és éles színátmenet maradt.
+Jóváhagyott mockup („egy panel, közös háttér”):
+
+- `GlassScrollChrome`/`MeasuredScrollChrome` új `bottomInPanel` kapcsolója: a panel (háttér + keret) az alsó
+  művelet alatt is végigfut; élő Liquid úton a panel magassága nem vonja le a sávot, a többi úton a sáv a panel
+  oszlopán belül van. Csak a Programok kapcsolja be; a többi képernyő változatlan.
+- `ProgramsListScreen.kt`: az „Új program” (és a Saját programok fül két gombja) a panel palettahátterén ül,
+  saját anyag, keret, elválasztó vagy sarok nélkül; a lista utolsó 24 dp-je elhalványul a gomb fölött, amíg
+  van még tartalom (`scrollEdgeFade`). A görgetési ablak továbbra is a gomb fölött ér véget (FIXES 195).
+- Tesztek: új `Fixes200RegressionTest`; `Fixes194RegressionTest` szándékosan átírva (a sáv saját alakja és
+  anyaga megszűnt, a nézetablak alja elhalványul). `UiUx219RegressionTest` (6 dp belső margó) változatlan.
