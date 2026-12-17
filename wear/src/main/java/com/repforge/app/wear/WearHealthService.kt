@@ -88,17 +88,6 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
     /** FIXES 184/A: token of the bounded CPU hold this instance armed for a background start (0: none). */
     private var startWakeToken=0L
     private fun releaseStartWake(reason: String) { WearMeasurementStartWake.releaseService(startWakeToken,reason) }
-    /** FIXES 185/A: the start-only 5 s heart-rate batching window and the sample time it started from. */
-    private val startBoost=WearStartBatchingBoost(clock = { SystemClock.elapsedRealtime() })
-    private var startSampleAt=0L
-    private fun restoreBatching() {
-        // Restoring default batching is best-effort: a failure is logged and never fails the recording.
-        fun failed(error: Exception) { WearDiagnostics510.log("batchingRestoreFailed",(error.cause ?: error).javaClass.simpleName) }
-        try {
-            WearHealthFutures.awaitCompletion(client.overrideBatchingModesForActiveExerciseAsync(emptySet()),executor,
-                { !destroyed && lifecycle?.finished!=true },onFailure = { failed(it) },onSuccess = { WearDiagnostics510.log("batchingRestored") })
-        }catch(error:Exception){failed(error)}
-    }
     private fun scheduleSensorWatchdog() {
         if(destroyed || lifecycle?.finished==true)return
         sensorWatchdog?.let { handler.removeCallbacks(it) }
@@ -154,7 +143,6 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         liveRecording=summary!!.optString("workoutId")
         // FIXES 184/A: a phone-requested start re-arms the bounded CPU hold until its first newer sample.
         if(backgroundStart)startWakeToken=WearMeasurementStartWake.holdForService(this,summary!!.optLong("lastSampleAt"))
-        startSampleAt=summary!!.optLong("lastSampleAt")
         WearDiagnostics510.log("serviceStart",if(backgroundStart)"background" else "visible",if(recoveringExisting)"recovering" else "new")
         if(summary!!.optString("state") in listOf("ended","error")) { releaseStartWake("serviceEnded");stopSelf();return START_NOT_STICKY }
         appliedPause=summary!!.optBoolean("workoutPauseApplied201",summary!!.optString("state")=="paused")
@@ -224,8 +212,9 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
             val activity=checkSelfPermission("android.permission.ACTIVITY_RECOGNITION")==android.content.pm.PackageManager.PERMISSION_GRANTED
             val metrics=wearRecordingMetrics(supported,heart,activity,location)
             if(metrics.isEmpty()) { fail("Az óra nem kínál támogatott mérési adatot.");return@await }
-            // FIXES 185/A: only a phone-requested start asks for 5 s heart-rate batching, until its first new sample.
-            val boost=wearStartBatchingWanted(backgroundStart,BatchingMode.HEART_RATE_5_SECONDS in capabilities.supportedBatchingModeOverrides)
+            // FIXES 207: every recording keeps 5 s heart-rate batching for its whole duration (when the watch offers it),
+            // so the phone keeps live data while the watch screen is off. It ends with the exercise itself.
+            val boost=wearLiveBatchingWanted(BatchingMode.HEART_RATE_5_SECONDS in capabilities.supportedBatchingModeOverrides)
             val config=ExerciseConfig(type,metrics,isAutoPauseAndResumeEnabled=false,isGpsEnabled=gps && location && type in listOf(ExerciseType.RUNNING,ExerciseType.WALKING,ExerciseType.BIKING),
                 batchingModeOverrides=if(boost)setOf(BatchingMode.HEART_RATE_5_SECONDS) else emptySet())
             summary?.let { if(it.optDouble("activeDurationSeconds",0.0)>0)it.put("partial",true);WearHealthAccumulator(it).beginSegment()
@@ -233,7 +222,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
             persist()
             awaitCompletion(client.startExerciseAsync(config)) {
                 lifecycle?.confirmOwnership();appliedPause=false
-                if(boost)startBoost.arm(startSampleAt)
+                if(boost)WearDiagnostics510.log("batching","heartRate5s")
                 if(WorkoutSnapshotStore.load(this)?.workoutId!=summary?.optString("workoutId"))lifecycle?.requestStop()
                 summary?.put("workoutPauseApplied201",false)
                 summary?.put("state",if(lifecycle?.stopRequested==true)"ending" else "active");persist()
@@ -322,8 +311,6 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         WearHealthStore.save(this,it);WearSurfaces.refresh(this)
         // FIXES 184/A: the first persisted heart-rate sample after the start ends the CPU hold.
         WearMeasurementStartWake.sample(it.optLong("lastSampleAt"))
-        // FIXES 185/A: once a live exercise has its first newer sample (or 90 s passed), batching returns to default, once.
-        if(it.optString("state")=="active" && !destroyed && lifecycle?.finished!=true && startBoost.onPersist(it.optLong("lastSampleAt")))restoreBatching()
         val now=SystemClock.elapsedRealtime();val state=it.optString("state")
         // The first heart-rate sample after a start/state change bypasses the 5 s throttle (phone ACTIVE_DATA).
         if(liveGate.shouldPublish(it.optString("workoutId"),state,it.optLong("lastSampleAt"),now)) {
@@ -334,7 +321,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         summary?.put("partial",true);finish()
     }
     private fun finish() {
-        releaseStartWake("finish");startBoost.cancel()
+        releaseStartWake("finish")
         if(lifecycle?.finish()!=true)return
         watchdog?.let { handler.removeCallbacks(it) };watchdog=null
         sensorWatchdog?.let { handler.removeCallbacks(it) };sensorWatchdog=null
@@ -342,7 +329,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         persist();summary?.let { WearHealthStore.publish(this,it) };stopSelf()
     }
     private fun fail(message: String, blockedAccess: WearRecordingAccess?=null) {
-        releaseStartWake("fail");startBoost.cancel()
+        releaseStartWake("fail")
         if(lifecycle?.finished==true)return
         lifecycle?.finish()
         val locationMissing=WearHealthFutures.isMissingLocationError(message)
@@ -357,7 +344,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         stopSelf()
     }
     private fun end() {
-        releaseStartWake("end");startBoost.cancel()
+        releaseStartWake("end")
         val session=lifecycle ?: return
         session.requestStop();persist()
         // Do not end a foreign exercise while the ownership check/start future is still pending.
@@ -375,7 +362,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
     }
     override fun onDestroy() {
         destroyed=true;afterRegistration=null;liveRecording=""
-        releaseStartWake("destroy");startBoost.cancel()
+        releaseStartWake("destroy")
         try { unregisterReceiver(stopReceiver) }catch(_:Exception){};watchdog?.let { handler.removeCallbacks(it) }
         sensorWatchdog?.let { handler.removeCallbacks(it) };sensorWatchdog=null
         handler.removeCallbacks(reconnectRunnable)
