@@ -33,6 +33,28 @@ class WatchMeasurementResume510Test {
         assertFalse(PhoneMeasurementReconnect351.liveData(null))
     }
 
+    @Test fun sampleOlderThanTheOldWindowButWithinTheBatchingWindowIsLiveData() {
+        // FIXES 209 (#600): with the display off, Health Services may deliver samples 30-75 s apart;
+        // the old 30 s window showed a false "waiting for data" while the watch was measuring.
+        assertEquals(Indicator.ACTIVE_DATA, PhoneMeasurementReconnect351.indicator(
+            receipt("active", lastSampleAt = 100_000L - 60_000L), false, 0L, 100_000L))
+        assertEquals(Indicator.ACTIVE_DATA, PhoneMeasurementReconnect351.indicator(
+            receipt("active", lastSampleAt = 100_000L - PhoneMeasurementReconnect351.LIVE_DATA_MS), false, 0L, 100_000L))
+        assertEquals(Indicator.AWAITING_DATA, PhoneMeasurementReconnect351.indicator(
+            receipt("active", lastSampleAt = 100_000L - PhoneMeasurementReconnect351.LIVE_DATA_MS - 1), false, 0L, 100_000L))
+    }
+
+    @Test fun reRequestBudgetIsBoundedWithGrowingPauses() {
+        // FIXES 209 (#600): at most MAX_RE_REQUESTS re-requests per stall, with growing backoff.
+        assertTrue(PhoneMeasurementReconnect351.reRequestDue(0, 0L, 100_000L))
+        assertFalse(PhoneMeasurementReconnect351.reRequestDue(1, 100_000L, 100_000L + 59_999L))
+        assertTrue(PhoneMeasurementReconnect351.reRequestDue(1, 100_000L, 100_000L + 60_000L))
+        assertFalse(PhoneMeasurementReconnect351.reRequestDue(2, 100_000L, 100_000L + 119_999L))
+        assertTrue(PhoneMeasurementReconnect351.reRequestDue(2, 100_000L, 100_000L + 120_000L))
+        assertFalse(PhoneMeasurementReconnect351.reRequestDue(
+            PhoneMeasurementReconnect351.MAX_RE_REQUESTS, 0L, 10_000_000L))
+    }
+
     @Test fun pausedReceiptAfterPhoneResumeBecomesVisibleFailure() {
         // Issue 3: the phone resumed at 100 s; the watch still reports its pre-resume "paused" state.
         val paused = receipt("paused", lastSampleAt = 90_000L)

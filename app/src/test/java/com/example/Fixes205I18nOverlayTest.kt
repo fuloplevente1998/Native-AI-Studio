@@ -79,6 +79,20 @@ class Fixes205I18nOverlayTest {
         assertNull(I18nOverlay.code)
     }
 
+    @Test fun deactivateClearsAtOnceAndALaterSelectStillLoads() = runBlocking {
+        // FIXES 209 (#601): switching to a built-in language clears the table synchronously, and the
+        // generation guard keeps a superseded load from resurrecting the old language afterwards.
+        I18nOverlay.select(context, "es")
+        assertEquals("es", I18nOverlay.code)
+        I18nOverlay.deactivate()
+        assertNull(I18nOverlay.code)
+        assertEquals("Home", I18nOverlay.en("Home"))
+        I18nOverlay.select(context, "fr")
+        assertEquals("fr", I18nOverlay.code)
+        I18nOverlay.deactivate()
+        assertNull(I18nOverlay.code)
+    }
+
     @Test fun shippedLanguagesEqualAssetsResourcesPickerAndSystemMenu() {
         val assets = File("src/main/assets/i18n").listFiles().orEmpty().filter { it.extension == "json" }
             .map { it.nameWithoutExtension }.sorted()
