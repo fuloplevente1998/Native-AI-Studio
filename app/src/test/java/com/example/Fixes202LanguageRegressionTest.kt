@@ -141,7 +141,7 @@ class Fixes202LanguageRegressionTest {
 
     @Test fun bothPickersAndTheActivityAreWired() {
         val settings = File("src/main/java/com/example/ui/screens/settings/SettingsMainScreen.kt").readText()
-        assertTrue(settings.contains("auto = uiState.languageAuto, onSelectAuto = onSelectLanguageAuto"))
+        assertTrue(settings.contains("auto = languageAuto, onSelectAuto = onSelectLanguageAuto"))
         val onboarding = File("src/main/java/com/repforge/app/ui/onboarding/NativeOnboardingScreen.kt").readText()
         assertTrue(onboarding.contains("auto = settings.languageAuto, onSelectAuto = onSelectLanguageAuto"))
         val gate = File("src/main/java/com/repforge/app/ui/onboarding/NativeFirstLaunchGate.kt").readText()
@@ -150,6 +150,8 @@ class Fixes202LanguageRegressionTest {
         assertTrue(activity.contains("AppLanguagePreference.refreshSystem()"))
         assertTrue(activity.contains("languageAuto = settings.languageAuto"))
         val studio = File("src/main/java/com/example/MainActivity.kt").readText()
-        assertTrue(studio.contains("onSelectLanguageAuto = { viewModel.selectLanguageAuto(it) }"))
+        assertTrue(studio.contains("languageAuto = viewModel.languageAutoState.collectAsStateWithLifecycle().value, onSelectLanguageAuto = { viewModel.selectLanguageAuto(it) }"))
+        // TrainPilotUiState is at the JVM 255 parameter-slot limit; the flag must stay outside it.
+        assertFalse(File("src/main/java/com/example/ui/viewmodel/TrainPilotUiState.kt").readText().contains("languageAuto"))
     }
 }

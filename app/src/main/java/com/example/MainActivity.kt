@@ -950,7 +950,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onOpenPalettePicker = { viewModel.togglePalettePickerSheet(true) },
                             onSelectPalette = { viewModel.selectPalette(it) },
                             onSelectLanguage = { viewModel.selectLanguage(it) },
-                            onSelectLanguageAuto = { viewModel.selectLanguageAuto(it) },
+                            languageAuto = viewModel.languageAutoState.collectAsStateWithLifecycle().value, onSelectLanguageAuto = { viewModel.selectLanguageAuto(it) },
                             onCycleRestTimer = { viewModel.cycleDefaultRestTimer() },
                             onToggleSoundAlert = { viewModel.toggleSoundAlert(it) },
                             onToggleVibration = { viewModel.toggleVibrationAlert(it) },

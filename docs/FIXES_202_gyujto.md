@@ -42,3 +42,5 @@ telefon nyelvét”, „égetett magyar szövegre is át kell nézni az appot”
 ## Ellenőrzés
 - Helyben: statikus ellenőrzés, a CI-őr Python-tükre (azonos szabályok) 312 bejegyzést ad. Gradle/JVM csak CI.
 - Készüléken NEM ellenőrzött: telefon nyelvváltás futás közben (az `onResume` frissít), Liquid kapcsolósor.
+- CI 1. kör (678f4929): 213 bukás, mind `ClassFormatError: Too many arguments` a `TrainPilotUiState`-ben (JVM 255 slot).
+  Javítás: a `languageAuto` jelző a ViewModel `languageAutoState` folyamába került; a teszt őrzi, hogy a UiState-be ne kerüljön.

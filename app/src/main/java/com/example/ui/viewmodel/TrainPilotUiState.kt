@@ -210,7 +210,6 @@ data class TrainPilotUiState(
     val paletteFilterCategory: PaletteCategory? = null, // null = All 32
     val showPalettePickerSheet: Boolean = false,
     val language: AppLanguage = AppLanguage.HU,
-    val languageAuto: Boolean = false, // FIXES 202: "Telefon nyelve" mode; language then mirrors the phone
     val fontScaleMultiplier: Float = 1.0f,
     val compactPhoneMode: Boolean = false,
 

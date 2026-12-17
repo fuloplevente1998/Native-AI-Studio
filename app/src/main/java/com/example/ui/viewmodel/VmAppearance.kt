@@ -101,10 +101,10 @@ fun TrainPilotViewModel.togglePalettePickerSheet(show: Boolean) {
 }
 
 fun TrainPilotViewModel.selectLanguage(lang: AppLanguage) {
+    languageAutoState.value = false // FIXES 202: a hand-picked language turns "Telefon nyelve" off
     _uiState.update {
         it.copy(
             language = lang,
-            languageAuto = false, // FIXES 202: a hand-picked language turns "Telefon nyelve" off
             statusBannerMessage = tr(
                 "Nyelv: ${lang.label} (${lang.code})",
                 "Language: ${lang.label} (${lang.code})",
@@ -129,7 +129,7 @@ fun TrainPilotViewModel.selectLanguage(lang: AppLanguage) {
  */
 fun TrainPilotViewModel.selectLanguageAuto(on: Boolean) {
     val shown = uiState.value.language
-    _uiState.update { it.copy(languageAuto = on) }
+    languageAutoState.value = on
     val store = nativeSettingsStore
     val scope = nativeScope
     if (store != null && scope != null) {

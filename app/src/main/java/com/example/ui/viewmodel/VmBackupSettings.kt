@@ -181,10 +181,10 @@ fun TrainPilotViewModel.syncNativeSettings(
         else -> AppLanguage.HU
     }
     val palette = com.example.ui.theme.TrainPilotPalettes.getByKey(themeKey)
+    languageAutoState.value = languageAuto
     _uiState.update { current ->
         current.copy(
             language = lang,
-            languageAuto = languageAuto,
             selectedPaletteId = pendingPaletteWrite?.id ?: palette?.id ?: TrainPilotPalettes.getById(1).id,
             defaultRestSec = if (restSec > 0) restSec else current.defaultRestSec,
             soundAlertEnabled = sound,

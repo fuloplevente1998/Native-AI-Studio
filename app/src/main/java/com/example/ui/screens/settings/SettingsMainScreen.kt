@@ -101,6 +101,7 @@ fun SettingsMainScreen(
     onOpenPalettePicker: () -> Unit,
     onSelectPalette: (Int) -> Unit = {},
     onSelectLanguage: (AppLanguage) -> Unit,
+    languageAuto: Boolean = false,
     onSelectLanguageAuto: (Boolean) -> Unit = {},
     onSaveMyEquipment: (String, List<String>) -> Unit = { _, _ -> },
     onCycleRestTimer: () -> Unit,
@@ -325,7 +326,7 @@ fun SettingsMainScreen(
                     Text(strings.languageTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
                     Spacer(modifier = Modifier.height(8.dp))
                     com.example.ui.components.StudioLanguageSelector(uiState.language, onSelectLanguage,
-                        auto = uiState.languageAuto, onSelectAuto = onSelectLanguageAuto)
+                        auto = languageAuto, onSelectAuto = onSelectLanguageAuto)
                 }
             }
         }
