@@ -69,6 +69,7 @@ internal data class WearTouchCopy189(val lock: String,val locked: String,val hol
             "de"->WearTouchCopy189("Berührungssperre","Gesperrt","Schloss 3 Sekunden ununterbrochen gedrückt halten","Arbeit","Pause","Pausiert","Bereit","Erfasst","Sek.")
             "ro"->WearTouchCopy189("Blocare atingere","Blocat","Ține lacătul apăsat 3 secunde, fără să-l lași","Lucru","Pauză","În pauză","Pregătit","Înregistrat","s")
             else->WearTouchCopy189("Érintészár","Zárolva","Tartsd lenyomva a lakatot megszakítás nélkül 3 mp-ig","Munka","Pihenő","Szünet","Készen áll","Rögzítve","mp")
+            }
         }
     }
 }
