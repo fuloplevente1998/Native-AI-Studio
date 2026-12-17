@@ -3,9 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## FIXES 206 – óra app megnyitása edzésindításkor (ág `claude/ora-megnyitas`, draft PR; nincs verzióemelés)
+## FIXES 206 + 207 – óra app megnyitása edzésindításkor; élő adat kikapcsolt órakijelzőnél (ág `claude/ora-megnyitas`, draft #594; nincs verzióemelés)
+- [207 gyűjtő](docs/FIXES_207_gyujto.md): felhasználói jelzés – sötét órakijelzőnél a telefon „adatra vár”, kijelző felébredésekor mér. Az 5 mp-es pulzus-kötegelés most a teljes mérés alatt él (minden indításnál, ha az óra kínálja); a FIXES 185/A egyszeri ablaka és visszakapcsolása megszűnt. Készüléken nem ellenőrzött, akkumulátorhatás mérendő.
 - [Gyűjtő](docs/FIXES_206_gyujto.md). Első indításkor a telefon azonnal megnyitja a TrainPilotot az órán (ellenőrzött `startWatchMeasurementRemotely`), siker csak futó mérés visszaigazolással; folytatáskor és sikertelen megnyitáskor a régi háttérkérés. Szinkronszabályok és óra kód változatlan. Készüléken nem ellenőrzött.
-- Párhuzamosan: #593 (FIXES 204 rendszer-nyelvmenü) merge-engedélyre vár; FIXES 205 (20 nyelv, A választó) jóváhagyva, következik.
+- Párhuzamosan: #593 (FIXES 204) mergelve; FIXES 205 (20 nyelv, A választó) folyamatban: ág `claude/nyelvek-20`.
 
 ## FIXES 202 – telefon nyelve + beégetett magyar szövegek (ág `claude/telefon-nyelve`, draft #592; nincs verzióemelés)
 - CI zöld `4391bfe5` fejen: nyers XML 321 fájl, 1801 teszt, 0 hiba (Fixes202 8/8, őr 2/2). Az 1. kör 213 bukása a `TrainPilotUiState` JVM 255-slot korlátja volt → `languageAutoState` a ViewModelben; a UiState-be új mező csak meglévő kiváltásával kerülhet.
