@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.trainPilotGlassRim
 
 import com.example.ui.theme.glassStateTile
@@ -47,7 +48,7 @@ import com.repforge.app.ui.theme.trainPilotBorder
 import com.repforge.app.ui.theme.trainPilotClickable
 
 private fun qw(lang: AppLanguage, hu: String, en: String, de: String, ro: String) = when (lang) {
-    AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+    AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
 }
 
 /**

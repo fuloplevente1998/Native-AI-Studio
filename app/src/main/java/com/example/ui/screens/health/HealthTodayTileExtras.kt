@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.glassTile
 
@@ -68,14 +69,14 @@ internal fun todayTileWeekLabel(key: String, date: java.time.LocalDate, value: D
     val locale = java.util.Locale.forLanguageTag(l)
     val day = com.example.ui.components.chartDateLabel(date, l)
     // 2788: the workout journal is complete, so a day without a workout is "no workout", not "no data".
-    if (value == null && key == "workout") return "$day · " + when (l) { "en" -> "no workout"; "de" -> "kein Training"; "ro" -> "fără antrenament"; else -> "nincs edzés" }
-    if (value == null) return "$day · " + when (l) { "en" -> "no data"; "de" -> "keine Daten"; "ro" -> "fără date"; else -> "nincs adat" }
+    if (value == null && key == "workout") return "$day · " + when (l) { "en" -> I18nOverlay.en("no workout"); "de" -> "kein Training"; "ro" -> "fără antrenament"; else -> "nincs edzés" }
+    if (value == null) return "$day · " + when (l) { "en" -> I18nOverlay.en("no data"); "de" -> "keine Daten"; "ro" -> "fără date"; else -> "nincs adat" }
     val number = java.text.NumberFormat.getIntegerInstance(locale).format(Math.round(value))
     val unit = when (key) {
-        "steps" -> when (l) { "en" -> "steps"; "de" -> "Schritte"; "ro" -> "pași"; else -> "lépés" }
+        "steps" -> when (l) { "en" -> I18nOverlay.en("steps"); "de" -> "Schritte"; "ro" -> "pași"; else -> "lépés" }
         "calories" -> "kcal"
         "pulse" -> "bpm"
-        else -> when (l) { "en" -> "min"; "de" -> "Min."; "ro" -> "min"; else -> "perc" }
+        else -> when (l) { "en" -> I18nOverlay.en("min"); "de" -> "Min."; "ro" -> "min"; else -> "perc" }
     }
     return "$day · $number $unit"
 }
@@ -88,10 +89,10 @@ internal fun calorieDayLabel(date: java.time.LocalDate, total: Int?, active: Int
     val l = lang.take(2)
     val day = com.example.ui.components.chartDateLabel(date, l)
     val nf = java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag(l))
-    val noData = when (l) { "en" -> "no data"; "de" -> "keine Daten"; "ro" -> "fără date"; else -> "nincs adat" }
-    val totalWord = when (l) { "en" -> "total"; "de" -> "gesamt"; "ro" -> "total"; else -> "teljes" }
-    val activeWord = when (l) { "en" -> "active"; "de" -> "aktiv"; "ro" -> "activ"; else -> "aktív" }
-    val ofWhich = when (l) { "en" -> "of which active"; "de" -> "davon aktiv"; "ro" -> "din care activ"; else -> "ebből aktív" }
+    val noData = when (l) { "en" -> I18nOverlay.en("no data"); "de" -> "keine Daten"; "ro" -> "fără date"; else -> "nincs adat" }
+    val totalWord = when (l) { "en" -> I18nOverlay.en("total"); "de" -> "gesamt"; "ro" -> "total"; else -> "teljes" }
+    val activeWord = when (l) { "en" -> I18nOverlay.en("active"); "de" -> "aktiv"; "ro" -> "activ"; else -> "aktív" }
+    val ofWhich = when (l) { "en" -> I18nOverlay.en("of which active"); "de" -> "davon aktiv"; "ro" -> "din care activ"; else -> "ebből aktív" }
     return when {
         total != null && active != null -> "$day · $totalWord ${nf.format(total)} kcal · ${if (sameSource) ofWhich else activeWord} ${nf.format(active)}"
         total != null -> "$day · $totalWord ${nf.format(total)} kcal · $activeWord: $noData"

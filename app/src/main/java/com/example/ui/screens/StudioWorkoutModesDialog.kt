@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.ui.semantics.selected
 
 import androidx.compose.ui.semantics.semantics
@@ -67,7 +68,7 @@ import com.example.ui.viewmodel.TrainPilotUiState
 private fun workoutModeText(language: AppLanguage, hu: String, en: String, de: String, ro: String): String =
     when (language) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }

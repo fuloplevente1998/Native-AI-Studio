@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import com.repforge.app.ui.theme.trainPilotClickable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,7 +35,7 @@ internal fun StudioCompactRestControls(
 ) {
     val p = LocalTrainPilotPalette.current
     fun word(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro; else -> hu
+        AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro; else -> hu
     }
     val clock = "%02d:%02d".format(remainingSec.coerceAtLeast(0) / 60, remainingSec.coerceAtLeast(0) % 60)
     val label = word("Pihenő", "Rest", "Pause", "Pauză") + ": " + clock

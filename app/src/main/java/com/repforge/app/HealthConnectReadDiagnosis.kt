@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -65,7 +66,7 @@ internal object HealthConnectReadDiagnosis {
     /** FIXES 201: in the app language (it was Hungarian in every language). Hungarian keeps the earlier text. */
     fun describe(diagnosis: JSONObject, language: String): String {
         fun pick(hu: String, en: String, de: String, ro: String) = when (language.lowercase(java.util.Locale.ROOT)) {
-            "en" -> en; "de" -> de; "ro" -> ro; else -> hu
+            "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu
         }
         return when (diagnosis.optString("status")) {
             NO_DATA -> pick("Health Connect: a kiválasztott napon nem érkezett mérés. Ellenőrizd, hogy van-e adat a Health Connectben, és megosztja-e azt a forrásalkalmazás.",

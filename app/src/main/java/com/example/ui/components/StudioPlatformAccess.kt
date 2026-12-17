@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -89,7 +90,7 @@ internal object StudioHealthPermissionRouting {
 
 private fun privacyMessage(language: String, hu: String, en: String, de: String, ro: String): String =
     when (language.lowercase(java.util.Locale.ROOT)) {
-        "en" -> en
+        "en" -> I18nOverlay.en(en)
         "de" -> de
         "ro" -> ro
         else -> hu

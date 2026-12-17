@@ -1,4 +1,5 @@
 package com.repforge.app.ui.navigation
+import com.repforge.app.localization.I18nOverlay
 
 /** Accepted five-tab hierarchy; secondary destinations keep a primary parent. */
 internal object NativeMainMenu {
@@ -41,7 +42,7 @@ internal object NativeMainMenu {
             (target == "active_workout" || (!finalizing && !commandsSuspended))
 
     fun labels(language: String) = when (language) {
-        "en" -> listOf("Home", "Training", "Journal", "Progress", "Health")
+        "en" -> listOf(I18nOverlay.en("Home"), I18nOverlay.en("Training"), I18nOverlay.en("Journal"), I18nOverlay.en("Progress"), I18nOverlay.en("Health"))
         "de" -> listOf("Startseite", "Training", "Protokoll", "Fortschritt", "Gesundheit")
         "ro" -> listOf("Acasă", "Antrenament", "Jurnal", "Progres", "Sănătate")
         else -> listOf("Kezdőlap", "Edzés", "Napló", "Fejlődés", "Egészség")
@@ -50,7 +51,7 @@ internal object NativeMainMenu {
     fun title(route: String, language: String): String {
         if (route in routes) return labels(language)[routes.indexOf(route)]
         val names = when (language) {
-            "en" -> listOf("Programs", "Calendar", "Coach", "Quick workout", "Outdoor workout", "Training", "Settings", "Weight journal", "Exercise library", "Back")
+            "en" -> listOf(I18nOverlay.en("Programs"), I18nOverlay.en("Calendar"), I18nOverlay.en("Coach"), I18nOverlay.en("Quick workout"), I18nOverlay.en("Outdoor workout"), I18nOverlay.en("Training"), I18nOverlay.en("Settings"), I18nOverlay.en("Weight journal"), I18nOverlay.en("Exercise library"), I18nOverlay.en("Back"))
             "de" -> listOf("Programme", "Kalender", "Coach", "Schnelltraining", "Training im Freien", "Training", "Einstellungen", "Gewichtsprotokoll", "Übungsbibliothek", "Zurück")
             "ro" -> listOf("Programe", "Calendar", "Coach", "Antrenament rapid", "Antrenament în aer liber", "Antrenament", "Setări", "Jurnal de greutate", "Bibliotecă de exerciții", "Înapoi")
             else -> listOf("Programok", "Naptár", "Coach", "Gyors edzés", "Szabadtéri edzés", "Edzés", "Beállítások", "Testsúlynapló", "Gyakorlatkönyvtár", "Vissza")

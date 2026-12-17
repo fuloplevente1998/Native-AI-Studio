@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -48,7 +49,7 @@ internal fun exerciseTrend(record: SavedExerciseBest, workouts: List<LoggedWorko
 internal fun exerciseTrendUnit(kind: ExerciseTrendKind, lang: String): String = when (kind) {
     ExerciseTrendKind.E1RM -> "kg"
     ExerciseTrendKind.SECONDS -> when (lang.take(2)) { "en", "ro" -> "s"; "de" -> "Sek."; else -> "mp" }
-    else -> when (lang.take(2)) { "en" -> "reps"; "de" -> "Wdh."; "ro" -> "rep."; else -> "ism." }
+    else -> when (lang.take(2)) { "en" -> I18nOverlay.en("reps"); "de" -> "Wdh."; "ro" -> "rep."; else -> "ism." }
 }
 
 /** 2785: chart info line, e.g. "2026. nov. 18. · 92,5 kg". */

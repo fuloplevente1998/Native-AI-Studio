@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -35,7 +36,7 @@ import kotlinx.coroutines.delay
 import java.time.Instant
 
 private fun lb(lang: AppLanguage, hu: String, en: String, de: String, ro: String) = when (lang) {
-    AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+    AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
 }
 
 /** Elapsed workout time and paused state, the same source as the workout page header. */

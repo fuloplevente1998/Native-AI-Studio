@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.paletteGradientChrome
 import androidx.compose.ui.graphics.Color
@@ -55,7 +56,7 @@ internal fun StudioRestTimerDock(
     val palette = LocalTrainPilotPalette.current
     val lang = uiState.language
     fun tr(l: AppLanguage, hu: String, en: String, de: String, ro: String) = when (l) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val secWord = tr(lang, "mp", "s", "Sek.", "sec")
     val formattedRest = String.format("%02d:%02d", uiState.restTimerRemainingSec / 60, uiState.restTimerRemainingSec % 60)

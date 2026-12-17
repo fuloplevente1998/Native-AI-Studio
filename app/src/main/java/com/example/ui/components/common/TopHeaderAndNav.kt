@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.rememberGlassMotionEnabled
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -237,7 +238,7 @@ fun TrainPilotGlobalTopHeaderAndNav(
 
                 if (onCustomize != null) {
                     val editLabel = when (currentLanguage) {
-                        AppLanguage.HU -> "Oldal testreszabása"; AppLanguage.EN -> "Customize page"
+                        AppLanguage.HU -> "Oldal testreszabása"; AppLanguage.EN -> I18nOverlay.en("Customize page")
                         AppLanguage.DE -> "Seite anpassen"; AppLanguage.RO -> "Personalizează pagina"
                     }
                     if (palette.isLiquidGlass) {

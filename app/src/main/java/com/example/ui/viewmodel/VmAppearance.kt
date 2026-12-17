@@ -124,17 +124,37 @@ fun TrainPilotViewModel.selectLanguage(lang: AppLanguage) {
 }
 
 /**
+ * FIXES 205: picker choice by code. A built-in language takes the [selectLanguage] path; an extra language
+ * (shipped overlay) runs the app in English with that language's table, loaded by the activity.
+ */
+fun TrainPilotViewModel.selectLanguageCode(code: String) {
+    AppLanguage.entries.firstOrNull { it.code.equals(code, ignoreCase = true) }?.let { return selectLanguage(it) }
+    if (code !in com.repforge.app.localization.I18nOverlay.SHIPPED) return
+    languageAutoState.value = false
+    _uiState.update { it.copy(language = AppLanguage.EN,
+        statusBannerMessage = com.repforge.app.localization.AppLanguageOptions.option(code).nativeName) }
+    val store = nativeSettingsStore
+    val scope = nativeScope
+    if (store != null && scope != null) {
+        scope.launch(Dispatchers.IO) {
+            try { store.setLanguage(code) } catch (_: Throwable) {}
+        }
+    }
+}
+
+/**
  * FIXES 202: "Telefon nyelve" switch. On: the shown language follows the phone (four built-in
  * languages, otherwise English). Off: the language currently shown becomes the manual choice.
  */
 fun TrainPilotViewModel.selectLanguageAuto(on: Boolean) {
-    val shown = uiState.value.language
+    // FIXES 205: the language shown may be an extra (overlay) language.
+    val shown = com.repforge.app.localization.I18nOverlay.code ?: uiState.value.language.code.lowercase()
     languageAutoState.value = on
     val store = nativeSettingsStore
     val scope = nativeScope
     if (store != null && scope != null) {
         scope.launch(Dispatchers.IO) {
-            try { store.setLanguage(shown.code.lowercase(), auto = on) } catch (_: Throwable) {}
+            try { store.setLanguage(shown, auto = on) } catch (_: Throwable) {}
         }
     }
 }

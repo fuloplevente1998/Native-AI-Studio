@@ -1,5 +1,6 @@
 package com.repforge.app.ui.settings
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.Context
 import com.repforge.app.NativeDataReplacement
 import com.repforge.app.data.db.TrainPilotDatabase
@@ -77,7 +78,7 @@ internal object NativeTrainingModeComparison {
         val prescriptions = raw.optJSONObject("prescriptions")
         val rows = daysInProgram.flatMap { day ->
             val dayName = when (settings.language) {
-                "en" -> day.nameEn; "de" -> day.nameDe; "ro" -> day.nameRo
+                "en" -> I18nOverlay.en(day.nameEn); "de" -> day.nameDe; "ro" -> day.nameRo
                 else -> day.nameHu
             }.ifBlank { day.nameHu }
             val target = CoachTarget(pid, day.dayId, dayName)
@@ -127,7 +128,7 @@ internal object NativeTrainingModeComparison {
         check(rows.isNotEmpty()) { "Training mode comparison has no exercise rows" }
         val snapshot = Snapshot(
             programName = when (settings.language) {
-                "en" -> program.program.nameEn; "de" -> program.program.nameDe
+                "en" -> I18nOverlay.en(program.program.nameEn); "de" -> program.program.nameDe
                 "ro" -> program.program.nameRo; else -> program.program.nameHu
             }.ifBlank { program.program.nameHu },
             rows = rows, programId = pid,

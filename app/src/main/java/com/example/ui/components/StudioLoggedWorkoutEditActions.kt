@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,7 +19,7 @@ internal fun StudioLoggedWorkoutEditActions(workoutId: String, language: String,
     val state by model.uiState.collectAsStateWithLifecycle()
     val editor by model.editor.collectAsStateWithLifecycle()
     val label = when (language.lowercase()) {
-        "en" -> "Edit"
+        "en" -> I18nOverlay.en("Edit")
         "de" -> "Bearbeiten"
         "ro" -> "Editează"
         else -> "Szerkesztés"

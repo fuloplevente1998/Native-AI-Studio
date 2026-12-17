@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,7 +48,7 @@ private fun ExternalRoutePreviewKeyed(row: com.repforge.app.data.db.WorkoutHisto
         var busy by remember { mutableStateOf(false) }
         var unavailable by remember { mutableStateOf(false) }
         fun tr(hu: String, en: String, de: String, ro: String) = when (language.lowercase(Locale.ROOT).take(2)) {
-            "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+            "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
         }
         val store = remember(context) { ExternalRouteStore(context.noBackupFilesDir) }
         suspend fun checkLocal(current: NativeDataReplacement.Continuation) {

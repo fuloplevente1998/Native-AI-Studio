@@ -50,7 +50,7 @@ class DistanceTrackingService : Service(), LocationListener {
                 "hu" -> hu
                 "de" -> de
                 "ro" -> ro
-                else -> en
+                else -> com.repforge.app.localization.I18nOverlay.en(en)
             }
         }
 

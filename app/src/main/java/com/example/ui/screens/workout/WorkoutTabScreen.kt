@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.GlassMaterialRole
@@ -125,7 +126,7 @@ internal fun quickWorkoutExerciseCount(language: AppLanguage, count: Int): Strin
     val number = java.text.NumberFormat.getIntegerInstance(com.example.localization.StudioLocale.forLanguage(language)).format(count)
     return when (language) {
         AppLanguage.HU -> "$number gyakorlat"
-        AppLanguage.EN -> if (count == 1) "$number exercise" else "$number exercises"
+        AppLanguage.EN -> if (count == 1) I18nOverlay.en("$number exercise") else I18nOverlay.en("$number exercises")
         AppLanguage.DE -> if (count == 1) "$number Übung" else "$number Übungen"
         AppLanguage.RO -> when {
             count == 1 -> "$number exercițiu"

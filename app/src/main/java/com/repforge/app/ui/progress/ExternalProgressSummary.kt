@@ -1,5 +1,6 @@
 package com.repforge.app.ui.progress
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,7 +50,7 @@ internal fun ExternalProgressPanel(summary: ExternalProgressSummary, language: S
     val locale = Locale.forLanguageTag(language)
     val number = NumberFormat.getNumberInstance(locale).apply { maximumFractionDigits = 2 }
     fun tr(hu: String, en: String, de: String, ro: String) = when (language.lowercase(Locale.ROOT).take(2)) {
-        "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+        "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
     }
     Column(Modifier.fillMaxWidth().testTag("progress_external_workouts"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(tr("Külső edzések · 30 nap", "External workouts · 30 days", "Externe Trainings · 30 Tage", "Antrenamente externe · 30 zile"), color = colors.text)

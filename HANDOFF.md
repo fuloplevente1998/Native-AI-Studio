@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## FIXES 205 – további nyelvek + nyelvválasztó A (ág `claude/nyelvek-20`, draft PR; nincs verzióemelés)
+- [Gyűjtő](docs/FIXES_205_gyujto.md). 4 beépített nyelv + overlay-táblák (`assets/i18n`): most es, fr, it, pt, pl. Választó: „Az app nyelve” sor → kereshető lista. Tárolás `languageOverlay205`, mentésben `languageCode205`.
+- Az ág tartalmazza a #594 (FIXES 206+207, óra) ágát is a közös tesztbuildhez. Hátra: nl, cs, sk, hr, sv, tr, uk, ja, ko, zh, id (kettesével), óra-fordítás. Készüléken nem ellenőrzött.
+
 ## FIXES 204 – rendszer szintű nyelvválasztó (ág `claude/rendszer-nyelv`, draft PR; nincs verzióemelés)
 - [Gyűjtő](docs/FIXES_204_gyujto.md). Android 13+ menü (Beállítások › Alkalmazások › TrainPilot › Nyelv): 4 nyelv + „Rendszer alapértelmezése” (= „Telefon nyelve”). `SystemAppLocaleSync` kétirányú: amelyik oldalt utoljára állították, az érvényes; frissítéskor az app nyelve marad. Az app felülete nem változott.
 - `bundle { language { enableSplit = false } }` (minden nyelv erőforrása települ). Készüléken nem ellenőrzött (menü, újraépülés nyelvváltáskor).

@@ -1,5 +1,6 @@
 package com.repforge.app.ui.health
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -82,7 +83,7 @@ internal fun HealthWorkoutEnergyDay(day: LocalDate, provider: String, type: Stri
     }
     if (rows.isEmpty()) return
     fun word(hu: String, en: String, de: String, ro: String) = when (language.substringBefore('-')) {
-        "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+        "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
     }
     val number = remember(language) { NumberFormat.getNumberInstance(Locale.forLanguageTag(language)).apply { maximumFractionDigits = 1 } }
     val time = remember(zone) { DateTimeFormatter.ofPattern("MM.dd. HH:mm").withZone(zone) }

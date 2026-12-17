@@ -1,5 +1,6 @@
 package com.example.ui.theme
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
@@ -110,14 +111,14 @@ data class TrainPilotPalette(
 
     fun localizedName(lang: AppLanguage): String = when (lang) {
         AppLanguage.HU -> nameHu
-        AppLanguage.EN -> nameEn
+        AppLanguage.EN -> I18nOverlay.en(nameEn)
         AppLanguage.DE -> nameDe
         AppLanguage.RO -> nameRo
     }
 
     fun localizedName(langCode: String): String = when (langCode.uppercase()) {
         "HU" -> nameHu
-        "EN" -> nameEn
+        "EN" -> I18nOverlay.en(nameEn)
         "DE" -> nameDe
         "RO" -> nameRo
         else -> nameHu

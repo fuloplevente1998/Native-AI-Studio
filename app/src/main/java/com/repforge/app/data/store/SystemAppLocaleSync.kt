@@ -17,8 +17,8 @@ import java.util.Locale
 /**
  * FIXES 204 – Android 13+ system app-language menu (Settings › Apps › TrainPilot › Language).
  *
- * The menu lists exactly the four built-in languages of `res/xml/locales_config.xml` plus
- * "System default". It translates nothing; Android only stores a per-app locale. The app's own
+ * The menu lists exactly the app languages of `res/xml/locales_config.xml` (FIXES 205: the four built-in
+ * languages and the shipped overlay languages) plus "System default". It translates nothing; Android only stores a per-app locale. The app's own
  * DataStore setting stays the single source of the UI language, and this object keeps both in step:
  *  - "System default" in the menu is "Telefon nyelve" (auto) in the app; a listed language is a manual choice.
  *  - [KEY_LAST] is the per-app locale both sides last agreed on. A system value that differs from it means the
@@ -39,12 +39,11 @@ internal object SystemAppLocaleSync {
         data class Adopt(val tag: String) : Step
     }
 
-    /** "" = System default (auto); otherwise one of the four built-in codes (others map like the phone language). */
+    /** "" = System default (auto); otherwise an offered language code (others map like the phone language). */
     fun normalize(tag: String): String =
         if (tag.isBlank()) "" else AppLanguagePreference.fromLocale(Locale.forLanguageTag(tag))
 
-    private fun manualLanguage(prefs: Preferences): String =
-        prefs[TrainPilotSettingsStore.KEY_LANGUAGE]?.takeIf { it in AppLanguagePreference.SUPPORTED } ?: "hu"
+    private fun manualLanguage(prefs: Preferences): String = AppLanguagePreference.manual(prefs)
 
     fun appTag(prefs: Preferences): String = if (AppLanguagePreference.auto(prefs)) "" else manualLanguage(prefs)
 

@@ -48,7 +48,9 @@ class Fixes202LanguageRegressionTest {
         assertEquals("ro", AppLanguagePreference.fromLocale(Locale.forLanguageTag("ro-RO")))
         assertEquals("ro", AppLanguagePreference.fromLocale(Locale.forLanguageTag("mo")))
         assertEquals("en", AppLanguagePreference.fromLocale(Locale.forLanguageTag("en-GB")))
-        assertEquals("en", AppLanguagePreference.fromLocale(Locale.forLanguageTag("fr-FR")))
+        // FIXES 205: fr is a shipped overlay now; a non-shipped language still falls back to English.
+        assertEquals("fr", AppLanguagePreference.fromLocale(Locale.forLanguageTag("fr-FR")))
+        assertEquals("en", AppLanguagePreference.fromLocale(Locale.forLanguageTag("ja-JP")))
         assertEquals("en", AppLanguagePreference.fromLocale(null))
         assertTrue(system in AppLanguagePreference.SUPPORTED)
     }
@@ -131,7 +133,8 @@ class Fixes202LanguageRegressionTest {
         } }
         compose.onNodeWithTag("fx202_auto_switch").assertIsOn()
         compose.onNodeWithTag("fx202_auto_status").assertTextContains("Automatic · now: English")
-        compose.onNodeWithTag("fx202_DE").performClick()
+        compose.onNodeWithTag("fx202_row").performClick()
+        compose.onNodeWithTag("fx202_DE").performClick() // FIXES 205: the list sheet opens from the row
         compose.runOnIdle { assertEquals(AppLanguage.DE, picked); assertFalse(auto) }
         compose.onNodeWithTag("fx202_auto_switch").assertIsOff()
         compose.onNodeWithTag("fx202_auto_status").assertTextContains("Off · your chosen language stays")

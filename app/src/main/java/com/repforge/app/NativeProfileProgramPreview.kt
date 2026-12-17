@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.data.db.ExerciseLibraryEntity
 import com.repforge.app.data.db.ProgramWithDays
 import com.example.model.MyEquipment
@@ -127,7 +128,7 @@ internal object NativeProfileProgramPreview {
             }
             NativeProgramEditor.DayDraft(dayId,
                 when (language) {
-                    "en" -> day?.nameEn; "de" -> day?.nameDe
+                    "en" -> day?.nameEn?.let(I18nOverlay::en); "de" -> day?.nameDe
                     "ro" -> day?.nameRo; else -> day?.nameHu
                 }.orEmpty().ifBlank { dayId }, selected.map { JSONObject.quote(it.first) })
         }
@@ -135,7 +136,7 @@ internal object NativeProfileProgramPreview {
             "No safe A/B day for the selected equipment and exclusions"
         }
         val name = when (language) {
-            "en" -> source.program.nameEn; "de" -> source.program.nameDe
+            "en" -> I18nOverlay.en(source.program.nameEn); "de" -> source.program.nameDe
             "ro" -> source.program.nameRo; else -> source.program.nameHu
         }.ifBlank { source.program.nameHu }
         val result = Preview(source,

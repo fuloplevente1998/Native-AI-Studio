@@ -6,20 +6,34 @@ The result (app/src/i18n/source_en.json) is the input of every overlay language 
 (app/src/main/assets/i18n/<code>.json). Fixes205I18nCatalogTest mirrors these rules in Kotlin.
 
 An English text is:
-  A) a literal right after `EN ->` or `"en" ->` on the same line;
+  A) a literal right after `EN ->` or `"en" ->` on the same line, or the argument of `I18nOverlay.en(`;
   B) a literal assigned to `en = ` or to a property ending in `En` (nameEn = ...);
-  C) a literal value inside `private val en = LocalizedStrings(` (TrainPilotStrings.kt);
-  D) the 2nd literal of a run of exactly four single-literal arguments (hu, en, de, ro) of one call.
-Kotlin templates become numbered placeholders: "Set ${i + 1} of $n" -> "Set {0} of {1}".
+  C) a literal `prop = t("...")` inside `enStrings` (the English LocalizedStrings of TrainPilotStrings.kt);
+  D) the 2nd literal of a run of exactly four single-literal arguments (hu, en, de, ro) of one call;
+  E) every string of app/src/main/res/values-en/strings.xml (tools/i18n/gen_res.py writes values-<code>);
+  G) the first literal of `"hu" to listOf("en", "de", "ro")` in LABEL_TABLE_FILES;
+  F) every "en" text of the bundled exercise/program catalog (names, notes, locations, levels, day names).
+Kotlin templates become numbered placeholders: "Set ${i + 1} of $n" -> "Set {0} of {1}"; Android
+format arguments likewise: "%1$s of %2$d" -> "{0} of {1}". Code identifiers (EXCLUDED_TEXTS) are skipped.
 """
 import json, os, re, sys
+import xml.etree.ElementTree as ET
 
 ROOTS = ["app/src/main/java", "shared/src/main/java"]
 OUT = "app/src/i18n/source_en.json"
 EXCLUDED_CALLS = {"setOf", "arrayOf", "mutableListOf", "mutableSetOf", "hashSetOf", "linkedSetOf", "mapOf",
                   "mutableMapOf", "Regex", "require", "check", "error", "println", "listOfNotNull", "Triple", "Pair",
                   "contains", "containsAny", "any", "all", "matches", "startsWith", "endsWith", "equals", "in"}
-R_BRANCH = re.compile(r'(\bEN|"en")\s*->\s*$', re.ASCII)
+EXCLUDED_TEXTS = re.compile(r"^(READ_[A-Z_]+|<html></html>|[a-z]{2}-[A-Z]{2})$")
+LABEL_TABLE_FILES = {"StudioProfileOptionLabels.kt", "TrainPilotModels.kt"}
+R_LABEL_ROW = re.compile(r'"(?:[^"\\]|\\.)*"\s+to\s+listOf\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"(?:[^"\\]|\\.)*"\s*,\s*"(?:[^"\\]|\\.)*"\s*\)')
+EXCLUDED_FILES = {"AppLanguageOptions.kt", "I18nOverlay.kt"}  # language names are shown in their own language
+RES_EN = "app/src/main/res/values-en/strings.xml"
+RES_HU = "app/src/main/res/values/strings.xml"
+CATALOG = "app/src/main/resources/native-catalog-main-7473.json"
+R_FORMAT = re.compile(r"%(?:(\d+)\$)?([sd%])")
+R_BRANCH = re.compile(r'(\bEN|"en"|"EN")\s*->\s*$|\bI18nOverlay\.en\(\s*$', re.ASCII)
+R_PROP_T = re.compile(r'\b[a-z][A-Za-z0-9_]*\s*=\s*t\(\s*$', re.ASCII)
 R_NAMED = re.compile(r'\b(en|[a-z][A-Za-z0-9_]*En)\s*=\s*$', re.ASCII)
 R_PROP = re.compile(r'\b[a-z][A-Za-z0-9_]*\s*=\s*$', re.ASCII)
 R_IDENT = re.compile(r'([A-Za-z_][A-Za-z0-9_]*)\s*$', re.ASCII)
@@ -114,32 +128,62 @@ def calls(src, lits):
         i += 1
 
 
+def android_text(raw):
+    """Decoded resource text with Android escapes resolved and format arguments as {n}."""
+    raw = raw.strip()
+    if len(raw) >= 2 and raw[0] == raw[-1] == '"': raw = raw[1:-1]
+    raw = re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t"}.get(m.group(1), m.group(1)), raw)
+    return R_FORMAT.sub(lambda m: "%" if m.group(2) == "%" else "{%d}" % (int(m.group(1)) - 1), raw)
+
+
+def resource_strings(root=".", path=RES_EN):
+    """name -> decoded text of one strings.xml."""
+    tree = ET.parse(os.path.join(root, path))
+    return {e.get("name"): android_text("".join(e.itertext())) for e in tree.getroot().iter("string")}
+
+
+def catalog_texts(root="."):
+    """(en, hu) of every localized object of the bundled catalog; "raw" holds the stored ids, not display text."""
+    out = []
+    def walk(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("en"), str) and isinstance(node.get("hu"), str): out.append((node["en"], node["hu"]))
+            for key, value in node.items():
+                if key not in ("raw", "source"): walk(value)
+        elif isinstance(node, list):
+            for value in node: walk(value)
+    walk(json.load(open(os.path.join(root, CATALOG), encoding="utf-8")))
+    return out
+
+
 def extract(root="."):
     found = {}
-    def add(raw, rel, hu=None):
-        text = template(raw)
-        if text is None: return
+    def add(raw, rel, hu=None, decoded=False):
+        text = raw if decoded else template(raw)
+        if text is None or EXCLUDED_TEXTS.match(text): return
         entry = found.setdefault(text, {"f": os.path.splitext(os.path.basename(rel))[0]})
         if hu is not None and "hu" not in entry:
-            h = template(hu)
+            h = hu if decoded else template(hu)
             if h: entry["hu"] = h
     for base in ROOTS:
         for dp, _, fs in os.walk(os.path.join(root, base)):
             for f in sorted(fs):
-                if not f.endswith(".kt"): continue
+                if not f.endswith(".kt") or f in EXCLUDED_FILES: continue
                 path = os.path.join(dp, f); rel = os.path.relpath(path, root)
                 src = open(path, encoding="utf-8").read()
                 lits = literals(src)
                 by_start = {s: (raw, e) for raw, s, e in lits}
                 en_block = None
                 if f == "TrainPilotStrings.kt":
-                    a = src.find("private val en = LocalizedStrings(")
+                    a = src.find("private fun enStrings(t: (String) -> String) = LocalizedStrings(")
                     b = src.find("private val de = LocalizedStrings(")
                     if a >= 0 and b > a: en_block = (a, b)
                 for raw, s, e in lits:
                     before = src[src.rfind("\n", 0, s) + 1:s]
                     if R_BRANCH.search(before) or R_NAMED.search(before): add(raw, rel); continue
-                    if en_block and en_block[0] <= s < en_block[1] and R_PROP.search(before): add(raw, rel)
+                    if en_block and en_block[0] <= s < en_block[1] and R_PROP_T.search(before): add(raw, rel)
+                if f in LABEL_TABLE_FILES:
+                    for m in R_LABEL_ROW.finditer(src): add(m.group(1), rel)
                 for name, args in calls(src, lits):
                     if name in EXCLUDED_CALLS: continue
                     if name == "listOf" and f != "NativeStatusRows202.kt": continue
@@ -157,6 +201,11 @@ def extract(root="."):
                             if re.search(r"[A-Za-z]", en) and not all(len(x) <= 3 for x in single[idx - 4:idx]):
                                 add(en, rel, hu)
                         run = 0
+    en_res, hu_res = resource_strings(root), resource_strings(root, RES_HU)
+    for name, text in sorted(en_res.items()):
+        if re.search(r"[A-Za-z]", text): add(text, "strings.xml", hu_res.get(name), decoded=True)
+    for en, hu in catalog_texts(root):
+        if re.search(r"[A-Za-z]", en): add(en.replace("{", "(").replace("}", ")"), "catalog", hu, decoded=True)
     return dict(sorted(found.items()))
 
 

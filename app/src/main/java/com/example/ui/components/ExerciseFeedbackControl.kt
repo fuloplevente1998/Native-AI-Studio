@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.trainPilotAnimatedExpansion
 
 import androidx.compose.foundation.layout.*
@@ -41,10 +42,10 @@ internal fun ExerciseFeedbackControl(effort: String?, note: String, language: St
                 FeedbackLevelStrip(effort, language, enabled && !effortLocked, onEffort, "${tag}_selector", toggleClear = true)
                 com.repforge.app.ui.theme.TrainPilotNegativeButton(onClick = { onEffort(null) }, enabled = enabled && !effortLocked && effort != null,
                     modifier = Modifier.testTag("${tag}_clear")) {
-                    Text(when (language) { "en" -> "Clear answer"; "de" -> "Antwort löschen"; "ro" -> "Șterge răspunsul"; else -> "Válasz törlése" })
+                    Text(when (language) { "en" -> I18nOverlay.en("Clear answer"); "de" -> "Antwort löschen"; "ro" -> "Șterge răspunsul"; else -> "Válasz törlése" })
                 }
                 com.example.ui.components.TrainPilotTextField(note, { onNote(it.take(3000)) }, enabled = enabled,
-                    label = { Text(when (language) { "en" -> "Exercise note"; "de" -> "Übungsnotiz"; "ro" -> "Notiță exercițiu"; else -> "Gyakorlatjegyzet" }) },
+                    label = { Text(when (language) { "en" -> I18nOverlay.en("Exercise note"); "de" -> "Übungsnotiz"; "ro" -> "Notiță exercițiu"; else -> "Gyakorlatjegyzet" }) },
                     shape = SoftShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
                     colors = com.repforge.app.ui.journal.journalEditorFieldColors(),
                     modifier = Modifier.fillMaxWidth().testTag("${tag}_note"), maxLines = 4)

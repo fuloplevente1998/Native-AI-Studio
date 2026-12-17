@@ -1,5 +1,6 @@
 package com.repforge.app.ui.onboarding
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 
 import androidx.activity.compose.BackHandler
@@ -63,6 +64,7 @@ internal fun NativeOnboardingScreen(
     onBack: () -> Unit,
     onSelectLanguage: (AppLanguage) -> Unit = {},
     onSelectLanguageAuto: (Boolean) -> Unit = {},
+    onSelectLanguageCode: ((String) -> Unit)? = null, // FIXES 205: extra languages
     onSelectPalette: (Int) -> Unit = {}
 ) {
     val colors = LocalTrainPilotColors.current
@@ -110,7 +112,7 @@ internal fun NativeOnboardingScreen(
                     Text(uiStrings.languageTitle, style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold, color = palette.textPrimary)
                     StudioLanguageSelector(language, onSelectLanguage, "onboarding_language", enabled = !saving,
-                        auto = settings.languageAuto, onSelectAuto = onSelectLanguageAuto)
+                        auto = settings.languageAuto, onSelectAuto = onSelectLanguageAuto, onSelectCode = onSelectLanguageCode)
                 }
             }
             Surface(shape = shape, color = palette.glassCardFill(palette.cardPaint),
@@ -119,7 +121,7 @@ internal fun NativeOnboardingScreen(
                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(when (language) {
                         AppLanguage.HU -> "Témák"
-                        AppLanguage.EN -> "Themes"
+                        AppLanguage.EN -> I18nOverlay.en("Themes")
                         AppLanguage.DE -> "Designs"
                         AppLanguage.RO -> "Teme"
                     }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,

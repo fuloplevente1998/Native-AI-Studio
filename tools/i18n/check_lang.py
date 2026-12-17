@@ -4,7 +4,7 @@
 python3 tools/i18n/check_lang.py <table.json> [source_en.json]
 Every source text needs a non-empty translation with exactly the same {n} placeholders
 (order may change), the same leading/trailing whitespace and the same line-break count.
-Fixes205I18nCatalogTest applies the same rules in CI.
+Fixes205I18nOverlayTest applies the same rules in CI.
 """
 import json, re, sys
 PH = re.compile(r"\{\d+\}")

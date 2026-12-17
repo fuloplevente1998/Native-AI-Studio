@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -94,43 +95,43 @@ fun ExerciseYouTubeVideoModalDialog(
     var launchFailed by remember(url) { mutableStateOf(false) }
 
     val tutorialLabel = when (langCode) {
-        "en" -> "Tutorial video"
+        "en" -> I18nOverlay.en("Tutorial video")
         "de" -> "Übungsvideo"
         "ro" -> "Videoclip demonstrativ"
         else -> "Oktatóvideó"
     }
     val openExternalLabel = when (langCode) {
-        "en" -> "Open in external browser / YouTube"
+        "en" -> I18nOverlay.en("Open in external browser / YouTube")
         "de" -> "Im externen Browser / YouTube öffnen"
         "ro" -> "Deschide în browser extern / YouTube"
         else -> "Megnyitás külső böngészőben / YouTube-on"
     }
     val copyLinkLabel = when (langCode) {
-        "en" -> if (copied) "Copied" else "Copy link"
+        "en" -> if (copied) I18nOverlay.en("Copied") else I18nOverlay.en("Copy link")
         "de" -> if (copied) "Kopiert" else "Link kopieren"
         "ro" -> if (copied) "Copiat" else "Copiază linkul"
         else -> if (copied) "Másolva" else "Link másolása"
     }
     val missingVideoLabel = when (langCode) {
-        "en" -> "No tutorial video is assigned to this exercise."
+        "en" -> I18nOverlay.en("No tutorial video is assigned to this exercise.")
         "de" -> "Dieser Übung ist kein Übungsvideo zugeordnet."
         "ro" -> "Acestui exercițiu nu îi este asociat niciun videoclip."
         else -> "Ehhez a gyakorlathoz nincs oktatóvideó hozzárendelve."
     }
     val invalidVideoLabel = when (langCode) {
-        "en" -> "The saved video link is invalid or unsafe."
+        "en" -> I18nOverlay.en("The saved video link is invalid or unsafe.")
         "de" -> "Der gespeicherte Videolink ist ungültig oder unsicher."
         "ro" -> "Linkul video salvat este invalid sau nesigur."
         else -> "A mentett videóhivatkozás hibás vagy nem biztonságos."
     }
     val launchErrorLabel = when (langCode) {
-        "en" -> "Could not open external browser or YouTube app."
+        "en" -> I18nOverlay.en("Could not open external browser or YouTube app.")
         "de" -> "Externer Browser oder YouTube-App konnte nicht geöffnet werden."
         "ro" -> "Nu s-a putut deschide browserul extern sau aplicația YouTube."
         else -> "Nem sikerült megnyitni a külső böngészőt vagy a YouTube alkalmazást."
     }
     val copyFailedLabel = when (langCode) {
-        "en" -> "Failed to copy video link."
+        "en" -> I18nOverlay.en("Failed to copy video link.")
         "de" -> "Videolink konnte nicht kopiert werden."
         "ro" -> "Nu s-a putut copia linkul video."
         else -> "Nem sikerült a hivatkozás másolása."

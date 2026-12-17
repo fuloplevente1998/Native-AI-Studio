@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
@@ -37,7 +38,7 @@ internal fun JournalHealthPanel(detail: WorkoutHistoryWithDetails, text: android
     val colors = LocalTrainPilotColors.current
     val summary = remember(detail.workout) { NativeWorkoutHealthSummary.readJournal(detail.workout) }
     fun local(hu: String, en: String, de: String, ro: String) = when (language.substringBefore('-')) {
-        "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+        "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
     }
     Column(Modifier.fillMaxWidth().background(LocalTrainPilotPalette.current.overlayRoleFill(colors.card, GlassMaterialRole.Panel), MaterialTheme.shapes.large)
         .trainPilotFrame(TrainPilotFrames.page(colors.line, colors.accent), MaterialTheme.shapes.large)

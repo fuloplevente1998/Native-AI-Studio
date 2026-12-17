@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.trainPilotClickable
 
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
@@ -97,7 +98,7 @@ fun GoalsEditDialog(
                 if (palette.isLiquidGlass) {
                     val labels = when (strings.language) {
                         AppLanguage.HU -> listOf("Heti cél (1–14)", "Havi cél (1–60)")
-                        AppLanguage.EN -> listOf("Weekly (1–14)", "Monthly (1–60)")
+                        AppLanguage.EN -> listOf(I18nOverlay.en("Weekly (1–14)"), I18nOverlay.en("Monthly (1–60)"))
                         AppLanguage.DE -> listOf("Wöchentlich (1–14)", "Monatlich (1–60)")
                         AppLanguage.RO -> listOf("Săptămânal (1–14)", "Lunar (1–60)")
                     }
@@ -128,7 +129,7 @@ fun GoalsEditDialog(
                             Text(
                                 text = when (strings.language) {
                                     com.example.model.AppLanguage.HU -> "Heti cél (1–14)"
-                                    com.example.model.AppLanguage.EN -> "Weekly (1–14)"
+                                    com.example.model.AppLanguage.EN -> I18nOverlay.en("Weekly (1–14)")
                                     com.example.model.AppLanguage.DE -> "Wöchentlich (1–14)"
                                     com.example.model.AppLanguage.RO -> "Săptămânal (1–14)"
                                 },
@@ -154,7 +155,7 @@ fun GoalsEditDialog(
                             Text(
                                 text = when (strings.language) {
                                     com.example.model.AppLanguage.HU -> "Havi cél (1–60)"
-                                    com.example.model.AppLanguage.EN -> "Monthly (1–60)"
+                                    com.example.model.AppLanguage.EN -> I18nOverlay.en("Monthly (1–60)")
                                     com.example.model.AppLanguage.DE -> "Monatlich (1–60)"
                                     com.example.model.AppLanguage.RO -> "Lunar (1–60)"
                                 },
@@ -184,7 +185,7 @@ fun GoalsEditDialog(
                         Text(
                             text = when (strings.language) {
                                 com.example.model.AppLanguage.HU -> "Heti ~${steps * 7} lépés ekvivalens • ${if (period == com.example.model.WorkoutGoalPeriod.MONTHLY) "$workouts edzés/hónap" else "$workouts edzés/hét"}"
-                                com.example.model.AppLanguage.EN -> "Weekly ~${steps * 7} steps equivalent • ${if (period == com.example.model.WorkoutGoalPeriod.MONTHLY) "$workouts workouts/month" else "$workouts workouts/week"}"
+                                com.example.model.AppLanguage.EN -> I18nOverlay.en("Weekly ~${steps * 7} steps equivalent • ${if (period == com.example.model.WorkoutGoalPeriod.MONTHLY) "$workouts workouts/month" else "$workouts workouts/week"}")
                                 com.example.model.AppLanguage.DE -> "Wöchentlich ~${steps * 7} Schritte • ${if (period == com.example.model.WorkoutGoalPeriod.MONTHLY) "$workouts Trainings/Monat" else "$workouts Trainings/Woche"}"
                                 com.example.model.AppLanguage.RO -> "Echivalent ~${steps * 7} pași/săpt. • ${if (period == com.example.model.WorkoutGoalPeriod.MONTHLY) "$workouts antrenamente/lună" else "$workouts antrenamente/săpt."}"
                             },
@@ -204,14 +205,14 @@ fun GoalsEditDialog(
                         val countLabel = if (period == com.example.model.WorkoutGoalPeriod.MONTHLY) {
                             when (strings.language) {
                                 com.example.model.AppLanguage.HU -> "Havi edzésszám: $workouts edzés/hónap"
-                                com.example.model.AppLanguage.EN -> "Monthly workouts: $workouts/mo"
+                                com.example.model.AppLanguage.EN -> I18nOverlay.en("Monthly workouts: $workouts/mo")
                                 com.example.model.AppLanguage.DE -> "Monatliche Trainings: $workouts/Monat"
                                 com.example.model.AppLanguage.RO -> "Antrenamente lunare: $workouts/lună"
                             }
                         } else {
                             when (strings.language) {
                                 com.example.model.AppLanguage.HU -> "Heti edzésszám: $workouts edzés/hét"
-                                com.example.model.AppLanguage.EN -> "Weekly workouts: $workouts/wk"
+                                com.example.model.AppLanguage.EN -> I18nOverlay.en("Weekly workouts: $workouts/wk")
                                 com.example.model.AppLanguage.DE -> "Wöchentliche Trainings: $workouts/Woche"
                                 com.example.model.AppLanguage.RO -> "Antrenamente săpt.: $workouts/săpt."
                             }
@@ -254,7 +255,7 @@ fun GoalsEditDialog(
                     ) {
                         val stepsLabel = when (strings.language) {
                             com.example.model.AppLanguage.HU -> "Napi lépéscél: $steps lépés/nap"
-                            com.example.model.AppLanguage.EN -> "Daily steps: $steps steps/day"
+                            com.example.model.AppLanguage.EN -> I18nOverlay.en("Daily steps: $steps steps/day")
                             com.example.model.AppLanguage.DE -> "Tägliche Schritte: $steps/Tag"
                             com.example.model.AppLanguage.RO -> "Pași zilnici: $steps pași/zi"
                         }

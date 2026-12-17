@@ -1,5 +1,6 @@
 package com.repforge.app.ui.progress
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.room.InvalidationTracker
 import com.repforge.app.data.db.TrainPilotDatabase
 import com.repforge.app.data.db.ProgressMuscleSummary
@@ -56,7 +57,7 @@ internal object NativeProgressQuery {
                 counts[key] = (counts.getValue(key).toLong() + row.setsCount).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
         }
         val labels = when (language) {
-            "en" -> listOf("Chest", "Back", "Shoulders", "Arms", "Core", "Legs")
+            "en" -> listOf(I18nOverlay.en("Chest"), I18nOverlay.en("Back"), I18nOverlay.en("Shoulders"), I18nOverlay.en("Arms"), I18nOverlay.en("Core"), I18nOverlay.en("Legs"))
             "de" -> listOf("Brust", "Rücken", "Schultern", "Arme", "Rumpf", "Beine")
             "ro" -> listOf("Piept", "Spate", "Umeri", "Brațe", "Trunchi", "Picioare")
             else -> listOf("Mell", "Hát", "Váll", "Kar", "Törzs", "Láb")

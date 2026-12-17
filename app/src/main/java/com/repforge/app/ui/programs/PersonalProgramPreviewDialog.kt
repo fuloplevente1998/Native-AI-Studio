@@ -1,5 +1,6 @@
 package com.repforge.app.ui.programs
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +45,7 @@ internal fun PersonalProgramPreviewDialog(
     val strings = com.repforge.app.ui.text.nativeResources(androidx.compose.ui.platform.LocalContext.current, language)
     fun exerciseName(id: String): String {
         val ex = catalog.firstOrNull { it.id == id } ?: return id
-        return when (language) { "en" -> ex.nameEn; "de" -> ex.nameDe; "ro" -> ex.nameRo; else -> ex.nameHu }.ifBlank { ex.nameHu }
+        return when (language) { "en" -> I18nOverlay.en(ex.nameEn); "de" -> ex.nameDe; "ro" -> ex.nameRo; else -> ex.nameHu }.ifBlank { ex.nameHu }
     }
     fun reason(code: String): String = strings.getString(when (code) {
         "equipment" -> com.repforge.app.R.string.planner_reason_equipment
@@ -134,7 +135,7 @@ internal fun PersonalProgramPreviewDialog(
                             val id = NativeProgramEditor.exerciseId(entry)
                             val ex = catalog.firstOrNull { it.id == id }
                             val name = when (language) {
-                                "en" -> ex?.nameEn; "de" -> ex?.nameDe
+                                "en" -> ex?.nameEn?.let(I18nOverlay::en); "de" -> ex?.nameDe
                                 "ro" -> ex?.nameRo; else -> ex?.nameHu
                             }.orEmpty().ifBlank { ex?.nameHu ?: id }
                             val recipe = preview.prescriptions.getJSONObject(id)

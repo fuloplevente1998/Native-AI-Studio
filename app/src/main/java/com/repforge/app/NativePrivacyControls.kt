@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.Context
 import android.app.job.JobScheduler
 
@@ -60,7 +61,7 @@ object NativePrivacyControls {
 
     @JvmStatic
     fun disabledMessage(language: String): String = when (language.lowercase(java.util.Locale.ROOT)) {
-        "en" -> "This health source is switched off in privacy settings."
+        "en" -> I18nOverlay.en("This health source is switched off in privacy settings.")
         "de" -> "Diese Gesundheitsquelle ist in den Datenschutzeinstellungen ausgeschaltet."
         "ro" -> "Această sursă de sănătate este dezactivată în setările de confidențialitate."
         else -> "Ez az egészségügyi adatforrás ki van kapcsolva az adatvédelmi beállításokban."
@@ -69,7 +70,7 @@ object NativePrivacyControls {
     /** Shown before an outdoor start, so a switched-off GPS never begins a foreground service. */
     @JvmStatic
     fun gpsDisabledMessage(language: String): String = when (language.lowercase(java.util.Locale.ROOT)) {
-        "en" -> "GPS tracking is switched off in privacy settings. Turn it on there to measure outdoors."
+        "en" -> I18nOverlay.en("GPS tracking is switched off in privacy settings. Turn it on there to measure outdoors.")
         "de" -> "Die GPS-Messung ist in den Datenschutzeinstellungen ausgeschaltet. Dort einschalten, um im Freien zu messen."
         "ro" -> "Măsurarea GPS este dezactivată în setările de confidențialitate. Activeaz-o acolo pentru măsurare în aer liber."
         else -> "A GPS-mérés ki van kapcsolva az adatvédelmi beállításokban. Kapcsold be ott a kültéri méréshez."
@@ -77,7 +78,7 @@ object NativePrivacyControls {
 
     @JvmStatic
     fun backgroundPermissionMessage(language: String): String = when (language.lowercase(java.util.Locale.ROOT)) {
-        "en" -> "Health Connect background access was not granted."
+        "en" -> I18nOverlay.en("Health Connect background access was not granted.")
         "de" -> "Health Connect hat keine Hintergrundberechtigung erhalten."
         "ro" -> "Accesul în fundal Health Connect nu a fost acordat."
         else -> "A Health Connect nem kapott háttérengedélyt."
@@ -85,7 +86,7 @@ object NativePrivacyControls {
 
     @JvmStatic
     fun writePermissionMessage(language: String): String = when (language.lowercase(java.util.Locale.ROOT)) {
-        "en" -> "Health Connect needs workout-writing permission."
+        "en" -> I18nOverlay.en("Health Connect needs workout-writing permission.")
         "de" -> "Health Connect benötigt eine Berechtigung zum Schreiben von Trainings."
         "ro" -> "Health Connect necesită permisiune pentru scrierea antrenamentelor."
         else -> "A Health Connect edzésírásához külön engedély szükséges."

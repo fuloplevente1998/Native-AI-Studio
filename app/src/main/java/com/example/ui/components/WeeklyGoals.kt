@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.glassCardFill
@@ -92,7 +93,7 @@ fun weeklyGoalSummary(state: TrainPilotUiState, today: LocalDate = LocalDate.now
 }
 
 private fun wgTr(lang: AppLanguage, hu: String, en: String, de: String, ro: String) = when (lang) {
-    AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+    AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
 }
 
 @Composable

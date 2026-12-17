@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassTile
@@ -106,7 +107,7 @@ internal fun workoutDayDateLine(startIso: String, now: ZonedDateTime, language: 
     val time = start.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"))
     val day = start.toLocalDate(); val today = now.toLocalDate()
     fun t(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     return when {
         day == today -> t("Ma, $time", "Today, $time", "Heute, $time", "Azi, $time") to

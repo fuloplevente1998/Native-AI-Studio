@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.model.AppLanguage
 import com.repforge.app.ui.coach.NativeCoachReadiness
 
@@ -10,7 +11,7 @@ internal fun studioCoachReadinessText(
 ): String {
     fun tr(hu: String, en: String, de: String, ro: String) = when (language) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }

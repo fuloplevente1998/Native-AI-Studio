@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.trainPilotGlassRim
@@ -110,7 +111,7 @@ private fun CoachRecommendationMetadata(
 
 private fun coachTr(lang: String, hu: String, en: String, de: String, ro: String): String =
     when (lang.lowercase().take(2)) {
-        "en" -> en
+        "en" -> I18nOverlay.en(en)
         "de" -> de
         "ro" -> ro
         else -> hu
@@ -566,7 +567,7 @@ internal fun StudioWorkoutCoachChip(exerciseId: String,
     val language = com.example.localization.LocalTrainPilotStrings.current.language
     val adviceDescription = when (language) {
         com.example.model.AppLanguage.HU -> "Coach-javaslat érhető el"
-        com.example.model.AppLanguage.EN -> "Coach advice available"
+        com.example.model.AppLanguage.EN -> I18nOverlay.en("Coach advice available")
         com.example.model.AppLanguage.DE -> "Coach-Empfehlung verfügbar"
         com.example.model.AppLanguage.RO -> "Recomandare Coach disponibilă"
     }

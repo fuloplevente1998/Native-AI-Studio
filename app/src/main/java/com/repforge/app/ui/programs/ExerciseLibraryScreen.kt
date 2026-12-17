@@ -1,5 +1,6 @@
 package com.repforge.app.ui.programs
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -90,11 +91,11 @@ private fun words(resources: Resources): LibraryWords = LibraryWords(
 )
 
 private fun localized(ex: ExerciseLibraryEntity, lang: String): String =
-    when (lang) { "en" -> ex.nameEn; "de" -> ex.nameDe; "ro" -> ex.nameRo; else -> ex.nameHu }
+    when (lang) { "en" -> I18nOverlay.en(ex.nameEn); "de" -> ex.nameDe; "ro" -> ex.nameRo; else -> ex.nameHu }
         .ifBlank { ex.nameHu }
 
 private fun description(ex: ExerciseLibraryEntity, lang: String): String =
-    when (lang) { "en" -> ex.notesEn; "de" -> ex.notesDe; "ro" -> ex.notesRo; else -> ex.notesHu }
+    when (lang) { "en" -> I18nOverlay.en(ex.notesEn); "de" -> ex.notesDe; "ro" -> ex.notesRo; else -> ex.notesHu }
         .ifBlank { ex.notesHu }
 
 private fun key(value: String) = Normalizer.normalize(value, Normalizer.Form.NFD)

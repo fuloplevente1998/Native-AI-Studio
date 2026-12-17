@@ -39,6 +39,14 @@
   "f": "VmPrograms",
   "hu": " – másolat"
  },
+ "#229 Enter RIR": {
+  "f": "strings",
+  "hu": "#229 RIR megadása"
+ },
+ "+ Add exercise": {
+  "f": "strings",
+  "hu": "+ Gyakorlat hozzáadása"
+ },
  "+ Add set": {
   "f": "TimedWorkoutSetsPanel",
   "hu": "+ Új sorozat"
@@ -63,7 +71,7 @@
   "hu": "+ Edzésnap"
  },
  "1 day": {
-  "f": "ProgressVolumeAndMuscle",
+  "f": "MuscleHeatmapCard",
   "hu": "1 nap"
  },
  "1 dumbbell": {
@@ -81,6 +89,10 @@
   "f": "HealthWeightAndGoals",
   "hu": "1 év"
  },
+ "1RM progress chart (Epley)": {
+  "f": "strings",
+  "hu": "1RM Fejlődési görbe (Epley)"
+ },
  "1RM series could not be read.": {
   "f": "StudioStatisticsScreen",
   "hu": "Az 1RM-adatsor nem olvasható."
@@ -97,14 +109,14 @@
   "hu": "Heti 3 nap (H-Sze-P)"
  },
  "3 mo": {
-  "f": "ProgressVolumeAndMuscle",
+  "f": "MuscleHeatmapCard",
   "hu": "3 hó"
  },
  "3-Day Home Dumbbell (Demo)": {
   "f": "TrainPilotModels"
  },
  "30 days": {
-  "f": "StudioStatisticsScreen",
+  "f": "MuscleHeatmapCard",
   "hu": "30 nap"
  },
  "32 Color Palettes & Font Size": {
@@ -117,8 +129,15 @@
  "4-Day Upper / Lower (Demo)": {
   "f": "TrainPilotModels"
  },
+ "45-Degree Back Extension": {
+  "f": "catalog",
+  "hu": "Hátnyújtás 45 fokos padon"
+ },
+ "45-degree back extension bench": {
+  "f": "TrainPilotModels"
+ },
  "7 days": {
-  "f": "ProgressVolumeAndMuscle",
+  "f": "MuscleHeatmapCard",
   "hu": "7 nap"
  },
  "8 exercises · 60 min": {
@@ -132,9 +151,9 @@
   "f": "StudioStatisticsScreen",
   "hu": "90 nap"
  },
- "<html></html>": {
-  "f": "LegacyLocalStorageReader",
-  "hu": "https://localhost/"
+ "A": {
+  "f": "catalog",
+  "hu": "A"
  },
  "A GPS measurement cannot be started for this set.": {
   "f": "NativeStatusRows202",
@@ -183,6 +202,14 @@
  "A lighter session is advised today. Do not force weight increases; check per-exercise limits on the Coach page.": {
   "f": "HomeCoachAdviceCard",
   "hu": "Ma könnyebb terhelés javasolt. Ne erőltesd a súlyemelést; nézd meg a gyakorlatonkénti korlátozásokat a Coach oldalon."
+ },
+ "A little easy": {
+  "f": "strings",
+  "hu": "Kicsit könnyű"
+ },
+ "A little hard": {
+  "f": "strings",
+  "hu": "Kicsit nehéz"
  },
  "A new recovery journal was created in the meantime.": {
   "f": "NativeStatusRows202",
@@ -244,6 +271,10 @@
   "f": "CustomThemeColorControls",
   "hu": "Kiemelés"
  },
+ "Accept and activate": {
+  "f": "strings",
+  "hu": "Elfogadás és aktiválás"
+ },
  "Accept suggestion": {
   "f": "CustomThemeEditorSheet",
   "hu": "Javaslat alkalmazása"
@@ -285,6 +316,10 @@
  "Active Workout Control": {
   "f": "WatchAndSyncScreen",
   "hu": "Aktív edzés vezérlése"
+ },
+ "Active calories": {
+  "f": "strings",
+  "hu": "Aktív kalória"
  },
  "Active energy": {
   "f": "HealthTodayStatusSheet",
@@ -333,9 +368,25 @@
  "Add Exercise": {
   "f": "TrainPilotStrings"
  },
+ "Add day": {
+  "f": "strings",
+  "hu": "Edzésnap hozzáadása"
+ },
+ "Add exercise": {
+  "f": "strings",
+  "hu": "Gyakorlat hozzáadása"
+ },
+ "Add favorite": {
+  "f": "strings",
+  "hu": "Kedvencnek jelölés"
+ },
  "Add feedback": {
   "f": "ExerciseFeedbackChips",
   "hu": "Visszajelzés pótlása"
+ },
+ "Add measurement": {
+  "f": "strings",
+  "hu": "Új mérés"
  },
  "Add photo": {
   "f": "StudioPrivatePhotos",
@@ -347,6 +398,10 @@
  },
  "Add to Workout": {
   "f": "TrainPilotStrings"
+ },
+ "Add to calendar": {
+  "f": "strings",
+  "hu": "Naptárhoz adás"
  },
  "Add to favorites": {
   "f": "ExerciseDetailScreen",
@@ -360,19 +415,50 @@
   "f": "AddCustomExerciseDialog",
   "hu": "Hozzáadás ehhez: {0}"
  },
+ "Add workout": {
+  "f": "strings",
+  "hu": "Edzés hozzáadása"
+ },
+ "Adjust the machine to your body size. From a stable seated position, extend the knees under control, then lower slowly.": {
+  "f": "catalog",
+  "hu": "Állítsd a gépet a testméretedhez. Stabil ülésből nyújtsd a térdet kontrolláltan, majd lassan engedd vissza."
+ },
+ "Adjustable weight bench": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Adjusted for equipment, exclusions or exercise changes": {
+  "f": "strings",
+  "hu": "Felszereléshez, kizárásokhoz vagy gyakorlatváltozáshoz igazítva"
+ },
+ "Adjusted to the time budget": {
+  "f": "strings",
+  "hu": "Időkerethez igazítva"
+ },
  "Advanced": {
   "f": "TrainPilotModels"
  },
  "Advanced • Gym equipment • 4 days (A/B/C/D)": {
   "f": "DemoDataProvider"
  },
+ "Affects the source of steps, distance and calories. Use Refresh after changing this setting to read new data.": {
+  "f": "strings",
+  "hu": "A lépés-, távolság- és kalóriaadatok forrását befolyásolja. A váltás után a Frissítés gombbal kérhetsz új adatokat."
+ },
  "After": {
   "f": "StudioPrivatePhotos",
   "hu": "Edzés után"
  },
+ "After three consistent upper-target sessions, a harder bodyweight variation may be considered.": {
+  "f": "strings",
+  "hu": "Három stabil felső teljesítés után nehezebb testsúlyos változat jöhet."
+ },
  "After: ": {
   "f": "StudioWorkoutModesDialog",
   "hu": "Új: "
+ },
+ "Age": {
+  "f": "strings",
+  "hu": "Életkor"
  },
  "All": {
   "f": "TrainPilotModels",
@@ -389,6 +475,10 @@
   "f": "ExerciseMusclePicker",
   "hu": "Összes izom"
  },
+ "All origins": {
+  "f": "strings",
+  "hu": "Összes eredet"
+ },
  "All planned and skipped workouts will be removed from the calendar. Completed workouts and your log will be kept. This cannot be undone.": {
   "f": "CalendarPlannerScreen",
   "hu": "Az összes tervezett és kihagyott edzés törlődik a naptárból. A befejezett edzések és a napló megmaradnak. Ez nem vonható vissza."
@@ -400,6 +490,10 @@
  "All sources": {
   "f": "HealthRecordBrowser",
   "hu": "Összes forrás"
+ },
+ "Allow Health Connect reads using Refresh before enabling background sync.": {
+  "f": "strings",
+  "hu": "Előbb engedélyezd a Health Connect adatok olvasását a Frissítés gombbal."
  },
  "Allow precise location for GPS measurement.": {
   "f": "NativeStatusText",
@@ -429,6 +523,22 @@
   "f": "VmPrograms",
   "hu": "A programban vagy naplóban használt gyakorlat nem törölhető."
  },
+ "Anchor the band around face height and pull toward the forehead while keeping the elbows high.": {
+  "f": "catalog",
+  "hu": "Arc magasságában rögzített szalagot húzz a homlok felé, a könyök maradjon magasan."
+ },
+ "Anchor the band securely at a high point. Pull the elbows down alongside the torso.": {
+  "f": "catalog",
+  "hu": "A szalagot biztonságosan magas ponthoz rögzítsd. A könyököt húzd lefelé a törzs mellé."
+ },
+ "Anchor the band securely behind you. Press the arms forward while keeping the rib cage controlled.": {
+  "f": "catalog",
+  "hu": "A szalag stabilan legyen mögötted rögzítve. Nyomd előre a karokat, a bordakosár maradjon kontrollált."
+ },
+ "Anchor the band securely. Pull the elbows back, squeeze the shoulder blades, then return slowly.": {
+  "f": "catalog",
+  "hu": "A szalagot stabil ponthoz rögzítsd. Könyökkel húzz hátra, zárd a lapockát, majd lassan engedd vissza."
+ },
  "Another set is prepared for measurement.": {
   "f": "NativeStatusText",
   "hu": "Másik sorozat mérése van előkészítve."
@@ -444,6 +554,9 @@
  "Any equipment": {
   "f": "ExerciseMusclePicker",
   "hu": "Mindegy"
+ },
+ "Appearance": {
+  "f": "NativeThemePicker"
  },
  "Apply": {
   "f": "StudioCoachDomainPanels",
@@ -461,21 +574,47 @@
   "f": "StudioCoachDomainPanels",
   "hu": "Coach-javaslat jóváhagyása"
  },
+ "Apr": {
+  "f": "LogTabScreen"
+ },
+ "April": {
+  "f": "LogTabScreen"
+ },
+ "Archer Push-Up": {
+  "f": "catalog",
+  "hu": "Íjász fekvőtámasz"
+ },
+ "Are you sure you want to cancel the active workout? Unsaved progress will be discarded.": {
+  "f": "strings",
+  "hu": "Biztosan meg akarod szakítani az aktív edzést? A nem mentett adatok elvesznek."
+ },
  "Areas to avoid": {
   "f": "PersonalPlannerModal",
   "hu": "Kerülendő területek"
  },
  "Arms": {
-  "f": "ExerciseMuscleRegion",
+  "f": "NativeProgressQuery",
   "hu": "Kar"
+ },
+ "Arnold Press": {
+  "f": "catalog",
+  "hu": "Arnold-nyomás"
  },
  "Arrange tiles": {
   "f": "TrainPilotPageLayout",
   "hu": "Csempék rendezése"
  },
+ "Assisted Pull-Up Machine": {
+  "f": "catalog",
+  "hu": "Rásegítéses húzódzkodás gépen"
+ },
  "At least one set must remain.": {
   "f": "NativeStatusText",
   "hu": "Legalább egy sorozatnak meg kell maradnia."
+ },
+ "At least two measurements are needed for the chart.": {
+  "f": "strings",
+  "hu": "A grafikonhoz legalább két mérés szükséges."
  },
  "At most 10 sets can be entered.": {
   "f": "NativeStatusRows202",
@@ -488,6 +627,12 @@
  "Attached photos": {
   "f": "LogTabScreen",
   "hu": "Csatolt fotók"
+ },
+ "Aug": {
+  "f": "LogTabScreen"
+ },
+ "August": {
+  "f": "LogTabScreen"
  },
  "Automatic": {
   "f": "CalendarPlannerScreen",
@@ -528,6 +673,10 @@
  "Automatic · now: {0}": {
   "f": "StudioLanguageSelector"
  },
+ "Automatically advance sets and exercises": {
+  "f": "strings",
+  "hu": "Automatikus sorozat- és gyakorlatléptetés"
+ },
  "Automatically shift following planned workouts": {
   "f": "CalendarPlannerScreen",
   "hu": "Következő tervezett edzések automatikus eltolása"
@@ -539,6 +688,10 @@
  "Available equipment (tap to open list)": {
   "f": "PersonalPlannerModal",
   "hu": "Elérhető eszközök (koppints a listához)"
+ },
+ "Average heart rate": {
+  "f": "strings",
+  "hu": "Átlagpulzus"
  },
  "Avg Duration": {
   "f": "TrainPilotStrings"
@@ -553,24 +706,84 @@
  "Avg Volume": {
   "f": "TrainPilotStrings"
  },
+ "Avoided body area": {
+  "f": "strings",
+  "hu": "Kerülendő testrész"
+ },
+ "Avoided muscle groups": {
+  "f": "strings",
+  "hu": "Kerülendő izomcsoportok"
+ },
+ "Awake": {
+  "f": "strings",
+  "hu": "Ébren"
+ },
+ "B": {
+  "f": "catalog",
+  "hu": "B"
+ },
  "BASIC PALETTES (16)": {
   "f": "TrainPilotStrings"
  },
+ "BLE background connection is running.": {
+  "f": "strings",
+  "hu": "A BLE háttérkapcsolat fut."
+ },
+ "BLE smartwatch (#111)": {
+  "f": "strings",
+  "hu": "BLE Okosóra (#111)"
+ },
+ "BMI": {
+  "f": "strings",
+  "hu": "BMI"
+ },
  "Back": {
-  "f": "ExerciseMuscleRegion",
+  "f": "NativeMainMenu",
   "hu": "Hát"
+ },
+ "Back / chest / arms": {
+  "f": "catalog",
+  "hu": "Hát / mell / kar"
  },
  "Back to editor": {
   "f": "CustomThemePreview",
   "hu": "Vissza a szerkesztéshez"
  },
+ "Back to library": {
+  "f": "strings",
+  "hu": "Vissza a könyvtárhoz"
+ },
+ "Back up health journal": {
+  "f": "strings",
+  "hu": "Egészségnapló mentése"
+ },
  "Background": {
   "f": "CustomThemeColorControls",
   "hu": "Háttér"
  },
+ "Background Health Connect reads require a separate permission.": {
+  "f": "strings",
+  "hu": "A háttérbeli Health Connect-olvasáshoz külön engedély szükséges."
+ },
  "Background refresh": {
   "f": "PermissionsScreen",
   "hu": "Háttérfrissítés"
+ },
+ "Background refresh every 15 minutes (when supported and allowed)": {
+  "f": "strings",
+  "hu": "Periodikus 15 perces háttérfrissítés (ha támogatott és engedélyezett)"
+ },
+ "Background refresh scheduled.": {
+  "f": "strings",
+  "hu": "Ütemezett háttérfrissítés."
+ },
+ "Background step sync (BLE)": {
+  "f": "strings",
+  "hu": "Háttérbeli lépésszinkron (BLE)"
+ },
+ "Background sync could not be configured. The previous setting was kept.": {
+  "f": "strings",
+  "hu": "A háttérszinkron beállítása sikertelen. Az előző beállítás megmaradt."
  },
  "Background watch connection": {
   "f": "HealthBackgroundServices",
@@ -607,15 +820,70 @@
   "f": "ProgressVolumeAndMuscle",
   "hu": "Egyensúly"
  },
+ "Balance on one leg with a soft knee while extending the other leg back in line with your torso. Hinge at the hip with a neutral spine, then stand tall on each side.": {
+  "f": "catalog",
+  "hu": "Állj egy lábon enyhén hajlított térddel, a másik lábat nyújtsd hátra a törzs meghosszabbításaként. Semleges gerinccel döntsd a csípőt, majd állj fel oldalanként."
+ },
+ "Band rows, pulldowns and isolation movements": {
+  "f": "StudioProfileOptionLabels"
+ },
  "Barbell": {
-  "f": "TrainPilotModels"
+  "f": "TrainPilotModels",
+  "hu": "Rúd"
  },
  "Barbell & plates": {
   "f": "AddCustomExerciseDialog",
   "hu": "Rúd és tárcsa (Barbell)"
  },
+ "Barbell Back Squat": {
+  "f": "catalog",
+  "hu": "Guggolás rúddal"
+ },
+ "Barbell Bench Press": {
+  "f": "catalog",
+  "hu": "Fekvenyomás rúddal"
+ },
  "Barbell Bent-Over Row": {
-  "f": "DemoDataProvider"
+  "f": "DemoDataProvider",
+  "hu": "Döntött törzsű evezés – kétkezes rúddal"
+ },
+ "Barbell Curl": {
+  "f": "catalog",
+  "hu": "Bicepszhajlítás – kétkezes rúddal"
+ },
+ "Barbell Floor Press": {
+  "f": "catalog",
+  "hu": "Földön fekvenyomás – kétkezes rúddal"
+ },
+ "Barbell Front Squat": {
+  "f": "catalog",
+  "hu": "Elölguggolás – kétkezes rúddal"
+ },
+ "Barbell Good Morning": {
+  "f": "catalog",
+  "hu": "Csípőhajlítás rúddal (Good morning)"
+ },
+ "Barbell Hip Thrust": {
+  "f": "catalog",
+  "hu": "Csípőemelés – kétkezes rúddal"
+ },
+ "Barbell Overhead Press": {
+  "f": "catalog",
+  "hu": "Álló vállból nyomás rúddal"
+ },
+ "Barbell Romanian Deadlift (RDL)": {
+  "f": "catalog",
+  "hu": "Román felhúzás – kétkezes rúddal"
+ },
+ "Barbell compound movements (squat, deadlift, row, press)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Barbell rack with adjustable safeties": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Basal metabolic rate": {
+  "f": "strings",
+  "hu": "Alapanyagcsere"
  },
  "Base A (Push + Legs)": {
   "f": "DemoDataProvider"
@@ -633,9 +901,23 @@
  "Based on today's signals, a light session is advised.": {
   "f": "TrainPilotStrings"
  },
+ "Basic": {
+  "f": "strings",
+  "hu": "Alap"
+ },
+ "Basic bodyweight movements (push-ups, plank, squats)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Basic colors": {
+  "f": "NativeThemePicker"
+ },
  "Battery": {
   "f": "StudioWatchInformationCard",
   "hu": "Akku"
+ },
+ "Bear Crawl": {
+  "f": "catalog",
+  "hu": "Medvejárás"
  },
  "Before": {
   "f": "StudioPrivatePhotos",
@@ -646,10 +928,22 @@
   "hu": "Korábbi: "
  },
  "Beginner": {
-  "f": "TrainPilotModels"
+  "f": "TrainPilotModels",
+  "hu": "Kezdő"
+ },
+ "Beginner / intermediate": {
+  "f": "catalog",
+  "hu": "Kezdő / középhaladó"
  },
  "Beginner friendly • Bodyweight/Dumbbell • 2 days (A/B)": {
   "f": "DemoDataProvider"
+ },
+ "Bench / chair / sofa": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Bench Dip": {
+  "f": "catalog",
+  "hu": "Pados tolódzkodás"
  },
  "Bench Press": {
   "f": "DemoDataProvider"
@@ -657,6 +951,10 @@
  "Bench press": {
   "f": "CustomThemePreview",
   "hu": "Fekvenyomás"
+ },
+ "Best estimated 1RM": {
+  "f": "strings",
+  "hu": "Legjobb 1RM-becslés"
  },
  "Best reps: {0}": {
   "f": "StudioStatisticsScreen",
@@ -681,6 +979,26 @@
   "f": "ActiveOutdoorGpsScreen",
   "hu": "A GPS-mérés natív edzéshez kötése nem sikerült."
  },
+ "Bird Dog": {
+  "f": "catalog",
+  "hu": "Bird dog – négykézláb kar-láb nyújtás"
+ },
+ "Blood glucose": {
+  "f": "strings",
+  "hu": "Vércukor"
+ },
+ "Blood pressure": {
+  "f": "strings",
+  "hu": "Vérnyomás"
+ },
+ "Bluetooth LE scan": {
+  "f": "strings",
+  "hu": "Bluetooth LE Keresés"
+ },
+ "Bluetooth connection permission is required.": {
+  "f": "strings",
+  "hu": "Bluetooth-csatlakozási engedély szükséges."
+ },
  "Body & Fitness": {
   "f": "StudioBodyFitnessTiles",
   "hu": "Test és fittség"
@@ -692,6 +1010,13 @@
  "Body fat": {
   "f": "StudioBodyFitnessTiles",
   "hu": "Testzsír"
+ },
+ "Body water": {
+  "f": "strings",
+  "hu": "Testvíz"
+ },
+ "Body weight": {
+  "f": "StudioProfileOptionLabels"
  },
  "Body weight (kg)": {
   "f": "PersonalPlannerModal",
@@ -720,9 +1045,17 @@
   "f": "TrainPilotModels",
   "hu": "Saját súly"
  },
+ "Bodyweight + bar": {
+  "f": "catalog",
+  "hu": "Saját testsúly + rúd"
+ },
  "Bodyweight / Outdoor (e.g. Track run)": {
   "f": "AddCustomExerciseDialog",
   "hu": "Saját testsúly / Kültéri (pl. Kör futás)"
+ },
+ "Bodyweight Squat": {
+  "f": "catalog",
+  "hu": "Saját testsúlyos guggolás"
  },
  "Bodyweight only": {
   "f": "MyEquipmentSheet",
@@ -743,6 +1076,18 @@
  "Bottom": {
   "f": "NavBarPosition",
   "hu": "Alul"
+ },
+ "Box Jump": {
+  "f": "catalog",
+  "hu": "Dobozra felugrás"
+ },
+ "Brace the core and keep the back neutral. Pull the bar toward the abdomen or lower ribs.": {
+  "f": "catalog",
+  "hu": "Feszes törzs, semleges hát, húzd a rudat a has/bordák alsó része felé."
+ },
+ "Brace the glutes and abs while pressing the bar overhead. Do not compensate by excessively arching the lower back.": {
+  "f": "catalog",
+  "hu": "Feszes far- és hasizmokkal nyomd a rudat fej fölé. Ne kompenzálj túlzott homorítással."
  },
  "Brightness": {
   "f": "CustomThemeColorWheel",
@@ -765,7 +1110,39 @@
   "hu": "A beépített sablon nem törölhető; készíts saját másolatot."
  },
  "Bulgarian Split Squat": {
-  "f": "DemoDataProvider"
+  "f": "DemoDataProvider",
+  "hu": "Bolgár guggolás"
+ },
+ "Bulgarian split squat": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Cable": {
+  "f": "strings",
+  "hu": "Csiga"
+ },
+ "Cable Crunch": {
+  "f": "catalog",
+  "hu": "Hasprés csigán"
+ },
+ "Cable Curl": {
+  "f": "catalog",
+  "hu": "Csigás bicepszezés"
+ },
+ "Cable Face Pull": {
+  "f": "catalog",
+  "hu": "Köteles húzás archoz"
+ },
+ "Cable Lateral Raise": {
+  "f": "catalog",
+  "hu": "Csigás oldalemelés"
+ },
+ "Cable Pallof Press": {
+  "f": "catalog",
+  "hu": "Pallof-nyomás csigán"
+ },
+ "Cable Triceps Pushdown": {
+  "f": "catalog",
+  "hu": "Csigás tricepsz lenyomás"
  },
  "Cable machine": {
   "f": "TrainPilotModels"
@@ -775,7 +1152,15 @@
   "hu": "Tárolt részleges távolság"
  },
  "Calendar": {
-  "f": "TrainPilotStrings"
+  "f": "NativeMainMenu",
+  "hu": "Naptár"
+ },
+ "Calisthenics A/B": {
+  "f": "catalog",
+  "hu": "Calisthenics A/B"
+ },
+ "Calories/pulse": {
+  "f": "OutdoorGpsDashboard"
  },
  "Calves": {
   "f": "TrainPilotModels"
@@ -788,9 +1173,17 @@
   "f": "JournalDateTimePicker",
   "hu": "Mégse"
  },
+ "Cancel Workout?": {
+  "f": "strings",
+  "hu": "Edzés Megszakítása?"
+ },
  "Cannot read. Check permissions, then sync.": {
   "f": "ExternalWorkoutImportPanel",
   "hu": "Nem olvasható. Ellenőrizd az engedélyeket, majd szinkronizálj."
+ },
+ "Cannot save: invalid field or newer profile. Reopen and retry.": {
+  "f": "strings",
+  "hu": "Nem menthető: hibás mező vagy közben módosult profil. Nyisd meg újra."
  },
  "Card": {
   "f": "CustomThemeColorControls",
@@ -803,9 +1196,21 @@
  "Cardio Stats": {
   "f": "TrainPilotStrings"
  },
+ "Challenging": {
+  "f": "strings",
+  "hu": "Kihívást jelentő"
+ },
  "Changed – refresh": {
   "f": "ExternalWorkoutImportPanel",
   "hu": "Megváltozott – frissíts"
+ },
+ "Check the date, time and duration.": {
+  "f": "strings",
+  "hu": "Ellenőrizd a dátumot, időpontot és időtartamot."
+ },
+ "Check your Training profile": {
+  "f": "strings",
+  "hu": "Edzésprofil ellenőrzése"
  },
  "Checking Google account…": {
   "f": "NativeStatusRows202",
@@ -823,9 +1228,45 @@
   "f": "VmWatchMeasurement",
   "hu": "Órás mérés ellenőrzése…"
  },
+ "Checking workout history…": {
+  "f": "strings",
+  "hu": "Edzéselőzmények ellenőrzése…"
+ },
  "Chest": {
-  "f": "ExerciseMuscleRegion",
+  "f": "NativeProgressQuery",
   "hu": "Mell"
+ },
+ "Chest / back / shoulders": {
+  "f": "catalog",
+  "hu": "Mell / hát / váll"
+ },
+ "Chest Supported Dumbbell Row": {
+  "f": "catalog",
+  "hu": "Mellkason támasztott evezés"
+ },
+ "Chin-Up": {
+  "f": "catalog",
+  "hu": "Húzódzkodás alsó fogással"
+ },
+ "Choose another JSON backup": {
+  "f": "strings",
+  "hu": "Másik JSON-mentés választása"
+ },
+ "Choose another ZIP backup": {
+  "f": "strings",
+  "hu": "Másik ZIP-mentés választása"
+ },
+ "Choose exercise": {
+  "f": "strings",
+  "hu": "Gyakorlat választása"
+ },
+ "Choose the first exercise. Add more during the workout.": {
+  "f": "strings",
+  "hu": "Válaszd ki az első gyakorlatot. Edzés közben továbbiakat is hozzáadhatsz."
+ },
+ "Choose the perceived difficulty for Coach and your journal:": {
+  "f": "strings",
+  "hu": "Válassz egy nehézségi fokozatot a Coach és a napló számára:"
  },
  "Choose what you want to use.": {
   "f": "NativeOnboardingPermissions",
@@ -859,12 +1300,23 @@
   "f": "ExerciseFeedbackChips",
   "hu": "Bezárás"
  },
+ "Close Grip Bench Press": {
+  "f": "catalog",
+  "hu": "Szűk fogású fekvenyomás"
+ },
  "Close details": {
   "f": "WeeklyGoals",
   "hu": "Részletek bezárása"
  },
  "Close ✕": {
   "f": "MuscleHeatmapCard"
+ },
+ "Close-Grip Push-Up": {
+  "f": "catalog",
+  "hu": "Szűk fekvőtámasz"
+ },
+ "Coach": {
+  "f": "NativeMainMenu"
  },
  "Coach advice available": {
   "f": "StudioCoachDomainPanels"
@@ -881,12 +1333,16 @@
   "f": "StudioCoachReadinessText",
   "hu": "A Coach szerint tartható a megszokott terhelés. Kövesd a gyakorlatonkénti javaslatokat."
  },
+ "Coach suggestions do not change your active workout, program or unfinished workout.": {
+  "f": "strings",
+  "hu": "A Coach javaslatai nem módosítják a futó edzést, a programot vagy a félbehagyott edzést."
+ },
  "Collapse rest timer": {
   "f": "StudioRestTimerDock",
   "hu": "Pihenő összecsukása"
  },
  "Collapsed": {
-  "f": "LogWorkoutDetailScreen",
+  "f": "StudioPaletteCategories",
   "hu": "Összecsukva"
  },
  "Color palette updated (#{0})": {
@@ -907,6 +1363,10 @@
  "Community / Base": {
   "f": "TrainPilotStrings"
  },
+ "Compatible history: {0} sessions": {
+  "f": "strings",
+  "hu": "Megfelelő előzmény: {0} alkalom"
+ },
  "Completed": {
   "f": "CalendarPlannerScreen",
   "hu": "Teljesítve"
@@ -915,9 +1375,17 @@
   "f": "LogWorkoutDetailScreen",
   "hu": "Teljesített mérés"
  },
+ "Completes the set after its rounds and advances. Rest is excluded from the recorded work time.": {
+  "f": "strings",
+  "hu": "A körök végén elkészíti a sorozatot és továbblép. Pihenőt nem számít sorozatidőnek."
+ },
  "Completion: {0}% • Est. distance: {1} km": {
   "f": "HealthTodayStatusSheet",
   "hu": "Teljesítés: {0}% • Becsült táv: {1} km"
+ },
+ "Concentration Curl": {
+  "f": "catalog",
+  "hu": "Koncentrált bicepszhajlítás"
  },
  "Conditioning": {
   "f": "TrainPilotModels"
@@ -928,9 +1396,17 @@
  "Conditioning A": {
   "f": "DemoDataProvider"
  },
+ "Confirm delete": {
+  "f": "strings",
+  "hu": "Törlés megerősítése"
+ },
  "Conflicting workout IDs.": {
   "f": "NativeStatusRows202",
   "hu": "Ellentmondó edzésazonosítók."
+ },
+ "Connect": {
+  "f": "strings",
+  "hu": "Kapcsolódás"
  },
  "Connect the watch to resume there, then try again.": {
   "f": "NativeStatusRows202",
@@ -940,11 +1416,23 @@
   "f": "NativeStatusRows202",
   "hu": "Előbb kapcsolódj a Google-fiókodhoz."
  },
+ "Connect your Google account to synchronize Drive backups and the workout calendar.": {
+  "f": "strings",
+  "hu": "Kapcsolódj Google-fiókodhoz a Drive-mentések és az edzésnaptár automatikus szinkronizálásához."
+ },
  "Connected Devices": {
   "f": "TrainPilotStrings"
  },
+ "Connected watch": {
+  "f": "strings",
+  "hu": "Csatlakoztatott óra"
+ },
  "Connected • {0}%": {
   "f": "TrainPilotStrings"
+ },
+ "Connected: {0}": {
+  "f": "strings",
+  "hu": "Csatlakoztatva: {0}"
  },
  "Consider adding +2 working sets for {0} ({1}) next week.": {
   "f": "ProgressVolumeAndMuscle",
@@ -962,7 +1450,7 @@
   "hu": "Folytatás ▶"
  },
  "Contrast": {
-  "f": "CustomThemeColorControls",
+  "f": "StudioPaletteCategories",
   "hu": "Kontrasztos"
  },
  "Contrast correction needed. The preview shows suggested colors.": {
@@ -981,19 +1469,45 @@
   "f": "StudioWorkoutHandoverBar",
   "hu": "Vezérlés:"
  },
+ "Controlled by phone": {
+  "f": "strings",
+  "hu": "Telefon vezérli"
+ },
+ "Controlled by watch (#193)": {
+  "f": "strings",
+  "hu": "Óra vezérli (#193)"
+ },
  "Controlled technique, keep 1–2 RIR in reserve.": {
   "f": "TrainPilotModels"
+ },
+ "Conventional Deadlift": {
+  "f": "catalog",
+  "hu": "Hagyományos felhúzás"
+ },
+ "Copied": {
+  "f": "ExerciseVideoDialog"
+ },
+ "Copy and edit": {
+  "f": "strings",
+  "hu": "Másolat szerkesztése"
  },
  "Copy as custom plan": {
   "f": "ProgramsListScreen",
   "hu": "Másolás saját tervként"
+ },
+ "Copy built-in program": {
+  "f": "strings",
+  "hu": "Beépített program másolása"
+ },
+ "Copy link": {
+  "f": "ExerciseVideoDialog"
  },
  "Copy program as custom plan": {
   "f": "StudioProgramManagementControls",
   "hu": "Program másolása saját tervként"
  },
  "Core": {
-  "f": "ExerciseMuscleRegion",
+  "f": "NativeProgressQuery",
   "hu": "Törzs"
  },
  "Core / Abs": {
@@ -1007,9 +1521,21 @@
   "f": "CustomThemeSection",
   "hu": "A törlés nem sikerült."
  },
+ "Could not load data. Please retry.": {
+  "f": "strings",
+  "hu": "Az adatokat nem sikerült betölteni. Próbáld újra."
+ },
  "Could not load data. Try again.": {
   "f": "StudioHealthMetricsBrowser",
   "hu": "Az adatok nem tölthetők be. Próbáld újra."
+ },
+ "Could not load exercises.": {
+  "f": "strings",
+  "hu": "Nem sikerült betölteni a gyakorlatokat."
+ },
+ "Could not load progress data.": {
+  "f": "strings",
+  "hu": "Nem sikerült betölteni a fejlődési adatokat."
  },
  "Could not open exercise. Refresh the page.": {
   "f": "StudioCustomExerciseActions",
@@ -1034,6 +1560,18 @@
   "f": "StudioCustomExerciseActions",
   "hu": "Nem sikerült a módosítás. Ellenőrizd a mezőket, vagy nyisd meg újra."
  },
+ "Could not save changes. Reopen if another edit was saved.": {
+  "f": "strings",
+  "hu": "Nem menthető. Ha másik eszközön változott, nyisd meg újra."
+ },
+ "Could not save favorite.": {
+  "f": "strings",
+  "hu": "Nem sikerült menteni a kedvencet."
+ },
+ "Could not save favorite; retry.": {
+  "f": "strings",
+  "hu": "A kedvenc mentése sikertelen. Próbáld újra."
+ },
  "Could not save goals. Try again.": {
   "f": "VmAppearance",
   "hu": "A célok mentése nem sikerült. Próbáld újra."
@@ -1053,6 +1591,14 @@
  "Could not save timer settings.": {
   "f": "VmRestAndIntervals",
   "hu": "Az időzítő beállítása nem menthető."
+ },
+ "Could not save, or the data changed while editing. Close and reopen the editor.": {
+  "f": "strings",
+  "hu": "Nem sikerült menteni, vagy közben változtak az adatok. Zárd be és nyisd meg újra a szerkesztőt."
+ },
+ "Could not save. Check that your profile or template has not changed.": {
+  "f": "strings",
+  "hu": "Nem menthető. Lehet, hogy közben változott a profil vagy a sablon."
  },
  "Could not save. Please try again.": {
   "f": "VmPrograms",
@@ -1082,13 +1628,33 @@
   "f": "PersonalPlannerModal",
   "hu": "Új terv készítése"
  },
+ "Create a personal plan based on your level and goals": {
+  "f": "strings",
+  "hu": "Készíts egyéni tervet szinted és céljaid alapján"
+ },
+ "Create a program day first.": {
+  "f": "strings",
+  "hu": "Előbb hozz létre programnapot."
+ },
  "Create and edit": {
   "f": "ProgramsListScreen",
   "hu": "Létrehozás és szerkesztés"
  },
+ "Create exercise": {
+  "f": "strings",
+  "hu": "Saját gyakorlat létrehozása"
+ },
  "Create new custom program": {
   "f": "ProgramsListScreen",
   "hu": "Új egyedi program létrehozása"
+ },
+ "Create program": {
+  "f": "strings",
+  "hu": "Saját program létrehozása"
+ },
+ "Creates a separate program copy. The previous program and journal remain. Activate the new program separately in Programs.": {
+  "f": "strings",
+  "hu": "Külön programmásolat készül. A korábbi program és napló megmarad. Az új programot a Programok oldalon külön aktiválhatod."
  },
  "Creating backup...": {
   "f": "BackupRestoreScreen",
@@ -1098,8 +1664,24 @@
   "f": "VmBackupSettings",
   "hu": "Mentés készül…"
  },
+ "Cross-Body Hammer Curl": {
+  "f": "catalog",
+  "hu": "Keresztfogású kalapács bicepszhajlítás"
+ },
+ "Crunch": {
+  "f": "catalog",
+  "hu": "Hasprés"
+ },
+ "Curl with one leg under control while keeping the pelvis stable. Use the same technique on both sides.": {
+  "f": "catalog",
+  "hu": "Egy lábbal hajlíts kontrolláltan, a medence maradjon stabil. Az oldalakat azonos technikával végezd."
+ },
  "Current Program": {
   "f": "TrainPilotStrings"
+ },
+ "Current: {0}": {
+  "f": "strings",
+  "hu": "Aktuális: {0}"
  },
  "Currently active • Built-in program": {
   "f": "ProgramsListScreen",
@@ -1118,6 +1700,9 @@
  },
  "Custom Program": {
   "f": "ProgramEditorScreen"
+ },
+ "Custom Training Plan": {
+  "f": "TrainPilotModels"
  },
  "Custom and generated plans": {
   "f": "ProgramsListScreen",
@@ -1173,6 +1758,9 @@
   "f": "TrainPilotPageLayout",
   "hu": "Oldal testreszabása"
  },
+ "Cycle": {
+  "f": "OutdoorGpsDashboard"
+ },
  "Cycling": {
   "f": "QuickWorkoutHubSheet",
   "hu": "Kerékpár"
@@ -1183,6 +1771,10 @@
  "Daily Avg HR": {
   "f": "StudioTodayStatusGrid",
   "hu": "Napi átlagpulzus"
+ },
+ "Daily activity source": {
+  "f": "strings",
+  "hu": "Napi aktivitás forrása"
  },
  "Daily avg": {
   "f": "HealthReadingRows",
@@ -1195,6 +1787,10 @@
  "Daily calories burned · 7 days": {
   "f": "HealthTodayTileExtras",
   "hu": "Napi kalóriaégetés · 7 nap"
+ },
+ "Daily distance": {
+  "f": "strings",
+  "hu": "Napi távolság"
  },
  "Daily health overview": {
   "f": "TrainPilotStrings"
@@ -1218,12 +1814,20 @@
  "Daily steps: {0} steps/day": {
   "f": "GoalsEditDialog"
  },
+ "Daily summary": {
+  "f": "strings",
+  "hu": "Napi összesítés"
+ },
  "Dark map": {
   "f": "MapAppearanceSelector"
  },
  "Data changed. Reopen the editor.": {
   "f": "VmPrograms",
   "hu": "Az adatok megváltoztak. Nyisd meg újra a szerkesztőt."
+ },
+ "Data could not be loaded. Try again.": {
+  "f": "strings",
+  "hu": "Az adatok nem tölthetők be. Próbáld újra."
  },
  "Data link": {
   "f": "SettingsMainScreen",
@@ -1233,6 +1837,14 @@
   "f": "StudioLiveWorkoutHealth",
   "hu": "Az adatolvasás részleges."
  },
+ "Data restore in progress. Try again afterward.": {
+  "f": "strings",
+  "hu": "Adat-visszaállítás folyamatban. Próbáld meg később."
+ },
+ "Data restore in progress: background sync cannot be enabled.": {
+  "f": "strings",
+  "hu": "Adat-visszaállítás folyamatban: a háttérszinkron nem kapcsolható be."
+ },
  "Data source & sync log": {
   "f": "LogWorkoutDetailScreen",
   "hu": "Adatforrás és szinkron napló"
@@ -1240,6 +1852,10 @@
  "Date": {
   "f": "JournalDateTimePicker",
   "hu": "Dátum"
+ },
+ "Date (YYYY-MM-DD)": {
+  "f": "strings",
+  "hu": "Dátum (ÉÉÉÉ-HH-NN)"
  },
  "Day A": {
   "f": "HomeScreen",
@@ -1271,15 +1887,45 @@
   "f": "StudioHealthMetricsBrowser",
   "hu": "Napi részletek"
  },
+ "Day name": {
+  "f": "strings",
+  "hu": "Edzésnap neve"
+ },
  "Day {0}": {
   "f": "TrainPilotModels",
   "hu": "{0} nap"
  },
+ "Dead Bug": {
+  "f": "catalog",
+  "hu": "Dead bug – ellentétes kar-láb nyújtás"
+ },
  "Dead Hang": {
   "f": "ActiveTimedWorkoutScreen"
  },
+ "Deadlift / shoulders": {
+  "f": "catalog",
+  "hu": "Felhúzás / váll"
+ },
+ "Dec": {
+  "f": "LogTabScreen"
+ },
+ "December": {
+  "f": "LogTabScreen"
+ },
+ "Decline Push-Up": {
+  "f": "catalog",
+  "hu": "Lábemelt fekvőtámasz"
+ },
+ "Decline push-up": {
+  "f": "strings",
+  "hu": "Lábemelt fekvőtámasz"
+ },
  "Decrease value": {
   "f": "TrainPilotStrings"
+ },
+ "Deep sleep": {
+  "f": "strings",
+  "hu": "Mélyalvás"
  },
  "Default rest time: {0} sec": {
   "f": "VmStudioModes",
@@ -1288,6 +1934,10 @@
  "Default rest timer": {
   "f": "StudioWorkoutModesDialog",
   "hu": "Alapértelmezett pihenőidő"
+ },
+ "Defaults for new workouts. The timer in the current workout stays unchanged.": {
+  "f": "strings",
+  "hu": "Az új edzések alapértékei. A folyamatban lévő edzés időzítőjét nem módosítja."
  },
  "Delete": {
   "f": "StudioLoggedWorkoutDeleteActions",
@@ -1300,9 +1950,17 @@
   "f": "GoogleCloudSyncCard",
   "hu": "TrainPilot adatainak törlése a Google-fiókból"
  },
+ "Delete all data": {
+  "f": "strings",
+  "hu": "Minden adat törlése"
+ },
  "Delete day": {
   "f": "StudioProgramManagementControls",
   "hu": "Nap törlése"
+ },
+ "Delete every workout, program, weight entry, photo and health record from this device? Cloud and exported copies remain.": {
+  "f": "strings",
+  "hu": "Biztosan törölsz minden edzést, programot, testsúlyt, fotót és egészségügyi adatot erről a készülékről? A felhőben vagy exportált fájlokban lévő adatok megmaradnak."
  },
  "Delete local route": {
   "f": "ExternalRoutePreview",
@@ -1328,12 +1986,29 @@
   "f": "TimedWorkoutSetsPanel",
   "hu": "Törlöd a(z) {0}. sorozatot?"
  },
+ "Delete the {1} kg measurement from {0}?": {
+  "f": "strings",
+  "hu": "Törlöd a(z) {0} napi, {1} kg-os mérést?"
+ },
  "Delete theme?": {
   "f": "CustomThemeSection",
   "hu": "Téma törlése?"
  },
+ "Delete this custom exercise?": {
+  "f": "strings",
+  "hu": "Törlöd a saját gyakorlatot?"
+ },
+ "Delete this planned occasion? Logged workouts remain in the journal.": {
+  "f": "strings",
+  "hu": "Törlöd ezt a tervezett alkalmat? A naplózott edzések megmaradnak."
+ },
+ "Delete this workout? {0}": {
+  "f": "strings",
+  "hu": "Biztosan törlöd ezt az edzést? {0}"
+ },
  "Delete workout": {
-  "f": "StudioLoggedWorkoutDeleteActions"
+  "f": "StudioLoggedWorkoutDeleteActions",
+  "hu": "Edzés törlése"
  },
  "Delete workout day?": {
   "f": "StudioProgramManagementControls",
@@ -1367,6 +2042,10 @@
   "f": "StudioLoggedWorkoutDeleteActions",
   "hu": "A törlés nem fejeződött be. Próbáld újra; ha az edzés közben változott, nyisd meg újra."
  },
+ "Description": {
+  "f": "strings",
+  "hu": "Leírás"
+ },
  "Description / Execution steps": {
   "f": "AddCustomExerciseDialog",
   "hu": "Leírás / Végrehajtási lépések"
@@ -1387,6 +2066,14 @@
   "f": "SettingsMainScreen",
   "hu": "Eszközök és adatok"
  },
+ "Diamond Push-Up": {
+  "f": "catalog",
+  "hu": "Gyémánt fekvőtámasz"
+ },
+ "Diastolic blood pressure": {
+  "f": "strings",
+  "hu": "Diasztolés vérnyomás"
+ },
  "Difference: 0 s": {
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Különbség: 0 mp"
@@ -1394,6 +2081,15 @@
  "Difference: {0} s": {
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Eltérés: {0} mp"
+ },
+ "Dip": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Dip bars": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Dips for chest and triceps": {
+  "f": "StudioProfileOptionLabels"
  },
  "Direct sync": {
   "f": "PermissionsScreen",
@@ -1413,6 +2109,10 @@
  "Discard changes?": {
   "f": "JournalEditorDialog",
   "hu": "Elveted a módosításokat?"
+ },
+ "Discard the workout in progress? Its workout data will be lost.": {
+  "f": "strings",
+  "hu": "Biztosan törlöd a megkezdett edzést? Az edzés adatai elvesznek."
  },
  "Discard workout?": {
   "f": "ActiveWorkoutBottomBar",
@@ -1446,8 +2146,17 @@
   "f": "NativeStatusRows202",
   "hu": "A Google-fiók lekapcsolása nem menthető."
  },
+ "Discovered devices ({0})": {
+  "f": "strings",
+  "hu": "Felfedezett eszközök ({0})"
+ },
  "Distance": {
-  "f": "TrainPilotStrings"
+  "f": "TrainPilotStrings",
+  "hu": "Távolság"
+ },
+ "Distance (km)": {
+  "f": "strings",
+  "hu": "Távolság (km)"
  },
  "Distance (m)": {
   "f": "JournalEditorDialog",
@@ -1473,6 +2182,13 @@
   "f": "StudioCoachDomainPanels",
   "hu": "Dupla progresszió"
  },
+ "Double progression (8-12 reps -> +2.5 kg)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Down": {
+  "f": "strings",
+  "hu": "Le"
+ },
  "Drag the background sideways": {
   "f": "LiquidGlassControl",
   "hu": "Húzd oldalra a hátteret"
@@ -1485,9 +2201,88 @@
   "f": "BackupRestoreScreen",
   "hu": "Drive-mentés és szinkron"
  },
+ "Drive explosively through the hips instead of lifting with the arms. Use only after learning a stable hip-hinge technique.": {
+  "f": "catalog",
+  "hu": "Csípőből robbanékonyan nyújts, ne karból emeld a súlyt. Csak stabil csípőhajlítási technika után."
+ },
  "Dumbbell": {
   "f": "AddCustomExerciseDialog",
   "hu": "Kézi súlyzó (Dumbbell)"
+ },
+ "Dumbbell Bench Press": {
+  "f": "catalog",
+  "hu": "Kézisúlyzós fekvenyomás padon"
+ },
+ "Dumbbell Biceps Curl": {
+  "f": "catalog",
+  "hu": "Bicepszezés"
+ },
+ "Dumbbell Chest Fly": {
+  "f": "catalog",
+  "hu": "Kézisúlyzós tárogatás padon"
+ },
+ "Dumbbell Floor Press": {
+  "f": "catalog",
+  "hu": "Földön fekve nyomás"
+ },
+ "Dumbbell Front Raise": {
+  "f": "catalog",
+  "hu": "Előreemelés kézisúlyzóval"
+ },
+ "Dumbbell Front Squat": {
+  "f": "catalog",
+  "hu": "Két kézisúlyzós elöl guggolás"
+ },
+ "Dumbbell Lateral Raise": {
+  "f": "catalog",
+  "hu": "Oldalemelés"
+ },
+ "Dumbbell Overhead Press": {
+  "f": "catalog",
+  "hu": "Fej fölé nyomás"
+ },
+ "Dumbbell Overhead Triceps Extension": {
+  "f": "catalog",
+  "hu": "Tricepsz fej fölött"
+ },
+ "Dumbbell Pullover": {
+  "f": "catalog",
+  "hu": "Kézisúlyzós pullover"
+ },
+ "Dumbbell Reverse Fly": {
+  "f": "catalog",
+  "hu": "Döntött törzsű oldalemelés"
+ },
+ "Dumbbell Reverse Lunge": {
+  "f": "catalog",
+  "hu": "Hátralépős kitörés"
+ },
+ "Dumbbell Romanian Deadlift": {
+  "f": "catalog",
+  "hu": "Román felhúzás kézisúlyzókkal"
+ },
+ "Dumbbell Shrug": {
+  "f": "catalog",
+  "hu": "Vállvonogatás kézisúlyzóval"
+ },
+ "Dumbbell Squat": {
+  "f": "catalog",
+  "hu": "Guggolás 2 kézisúlyzóval"
+ },
+ "Dumbbell Step-Up": {
+  "f": "catalog",
+  "hu": "Fellépés kézisúlyzókkal"
+ },
+ "Dumbbell Triceps Kickback": {
+  "f": "catalog",
+  "hu": "Tricepsznyújtás hátrafelé"
+ },
+ "Dumbbell pair (2)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Dumbbells": {
+  "f": "strings",
+  "hu": "Kézisúlyzó"
  },
  "Duplicate set ID.": {
   "f": "NativeStatusRows202",
@@ -1509,6 +2304,9 @@
   "f": "AddCustomExerciseDialog",
   "hu": "Pl. 400m egyenletes tempójú kör futás, majd 60 mp séta pihenő..."
  },
+ "EZ bar": {
+  "f": "TrainPilotModels"
+ },
  "Earlier backups can also be restored.": {
   "f": "BackupRestoreScreen",
   "hu": "Korábbi mentések is visszaállíthatók."
@@ -1520,6 +2318,10 @@
  "Edit": {
   "f": "StudioLoggedWorkoutEditActions",
   "hu": "Szerkesztés"
+ },
+ "Edit / move": {
+  "f": "strings",
+  "hu": "Módosítás / áthelyezés"
  },
  "Edit Measurement": {
   "f": "HealthWeightEntrySheet",
@@ -1539,9 +2341,21 @@
   "f": "TimedWorkoutSetsPanel",
   "hu": "Idő módosítása"
  },
+ "Edit exercise": {
+  "f": "strings",
+  "hu": "Gyakorlat szerkesztése"
+ },
  "Edit feedback": {
   "f": "ExerciseFeedbackChips",
   "hu": "Visszajelzés módosítása"
+ },
+ "Edit profile": {
+  "f": "strings",
+  "hu": "Profil szerkesztése"
+ },
+ "Edit program": {
+  "f": "strings",
+  "hu": "Program szerkesztése"
  },
  "Edit workout day ({0}-{1}-{2})": {
   "f": "CalendarPlannerScreen",
@@ -1559,16 +2373,31 @@
   "f": "WorkoutHomeWidget",
   "hu": "Edzésidő"
  },
+ "Empty fields are not guessed. Equipment and exclusions change only when you edit them.": {
+  "f": "strings",
+  "hu": "Az üres mezőket nem találgatjuk. A felszerelés és kizárások csak külön módosításkor változnak."
+ },
  "Enable the source in settings": {
   "f": "WatchAndSyncScreen",
   "hu": "Engedélyezd az adatforrást a beállításokban"
  },
+ "End: {0}": {
+  "f": "strings",
+  "hu": "Vége: {0}"
+ },
  "Endurance": {
   "f": "TrainPilotModels"
+ },
+ "Endurance and toning": {
+  "f": "StudioProfileOptionLabels"
  },
  "Energy": {
   "f": "WorkoutSummaryScreen",
   "hu": "Energia"
+ },
+ "Energy score": {
+  "f": "strings",
+  "hu": "Energiapontszám"
  },
  "Enter a number, e.g. 72.5": {
   "f": "BodyWeightInput"
@@ -1580,6 +2409,10 @@
  "Enter a valid positive distance (0.01 – 2000 km).": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "Adj meg érvényes, pozitív távolságot (0,01 – 2000 km)."
+ },
+ "Enter a value between 30 and 300 kg.": {
+  "f": "strings",
+  "hu": "30 és 300 kg közötti értéket adj meg."
  },
  "Enter distance manually": {
   "f": "OutdoorGpsDashboard"
@@ -1604,9 +2437,25 @@
   "f": "VmMyEquipment",
   "hu": "A felszerelés nem menthető."
  },
+ "Equipment keys (comma-separated)": {
+  "f": "strings",
+  "hu": "Felszerelés (pl. dumbbells, barbell)"
+ },
+ "Equipment unavailable": {
+  "f": "strings",
+  "hu": "Hiányzó felszerelés"
+ },
  "Equipment · Mine": {
   "f": "ExerciseMusclePicker",
   "hu": "Felszerelés · Az enyém"
+ },
+ "Erase all local data": {
+  "f": "strings",
+  "hu": "Minden helyi adat törlése"
+ },
+ "Erase all local data (Erase Local)": {
+  "f": "strings",
+  "hu": "Minden helyi adat törlése (Erase Local)"
  },
  "Error": {
   "f": "GoogleCloudSyncCard",
@@ -1628,9 +2477,21 @@
   "f": "StudioStatisticsScreen",
   "hu": "Becsült 1RM (Epley), kg"
  },
+ "Estimated 1RM progression from workouts": {
+  "f": "strings",
+  "hu": "Kalkulált 1RM fejlődés az edzések alapján"
+ },
  "Estimated 1RM • Epley • last 90 days": {
   "f": "StudioStatisticsScreen",
   "hu": "Becsült 1RM • Epley • utolsó 90 nap"
+ },
+ "Estimated minutes / budget": {
+  "f": "strings",
+  "hu": "Becsült perc / időkeret"
+ },
+ "Evaluate this activity by time and distance; weighted progression does not apply.": {
+  "f": "strings",
+  "hu": "Idő és távolság alapján értékeld ezt a gyakorlatot; nincs súlyzós progresszió."
  },
  "Every day": {
   "f": "CalendarPlannerScreen",
@@ -1639,6 +2500,14 @@
  "Every second day": {
   "f": "CalendarPlannerScreen",
   "hu": "Minden második nap"
+ },
+ "Excluded exercise": {
+  "f": "strings",
+  "hu": "Kizárt gyakorlat"
+ },
+ "Excluded exercise IDs": {
+  "f": "strings",
+  "hu": "Kizárt gyakorlat-azonosítók"
  },
  "Excluded: {0}": {
   "f": "PersonalPlannerModal",
@@ -1653,6 +2522,10 @@
  "Exercise Library": {
   "f": "TrainPilotStrings"
  },
+ "Exercise changed elsewhere. Reopen it before retrying.": {
+  "f": "strings",
+  "hu": "A gyakorlat közben módosult. Nyisd meg újra a szerkesztéshez."
+ },
  "Exercise deleted.": {
   "f": "VmExerciseLibrary",
   "hu": "Gyakorlat törölve."
@@ -1666,8 +2539,16 @@
   "hu": "Gyakorlat visszajelzése"
  },
  "Exercise library": {
-  "f": "WorkoutTabScreen",
+  "f": "NativeMainMenu",
   "hu": "Gyakorlatkönyvtár"
+ },
+ "Exercise library could not be loaded. Workout data was not changed.": {
+  "f": "strings",
+  "hu": "A gyakorlatkönyvtár nem tölthető be. Az edzésadatok nem változtak."
+ },
+ "Exercise measurement": {
+  "f": "strings",
+  "hu": "Edzésmérés"
  },
  "Exercise name (e.g. Track run)": {
   "f": "AddCustomExerciseDialog",
@@ -1688,6 +2569,10 @@
  "Exercise settings saved": {
   "f": "VmProgramEditor",
   "hu": "Gyakorlat beállításai elmentve"
+ },
+ "Exercise unavailable": {
+  "f": "strings",
+  "hu": "Nem elérhető gyakorlat"
  },
  "Exercise values in the open program are not saved yet.": {
   "f": "ProgramsListScreen",
@@ -1718,8 +2603,12 @@
   "hu": "Volumen grafikon lenyitása"
  },
  "Expanded": {
-  "f": "LogWorkoutDetailScreen",
+  "f": "StudioPaletteCategories",
   "hu": "Kinyitva"
+ },
+ "Experience": {
+  "f": "strings",
+  "hu": "Tapasztalat"
  },
  "Experience level": {
   "f": "PersonalPlannerModal",
@@ -1768,6 +2657,22 @@
   "f": "PersonalPlannerModal",
   "hu": "A terv/profil mentése nem sikerült. Próbáld újra."
  },
+ "Farmer Carry": {
+  "f": "catalog",
+  "hu": "Farmer séta"
+ },
+ "Fat mass": {
+  "f": "strings",
+  "hu": "Testzsírtömeg"
+ },
+ "Fat-free mass": {
+  "f": "strings",
+  "hu": "Zsírmentes tömeg"
+ },
+ "Favorites": {
+  "f": "strings",
+  "hu": "Kedvencek"
+ },
  "Favorites ({0})": {
   "f": "ExerciseLibraryScreen",
   "hu": "Kedvencek ({0})"
@@ -1775,6 +2680,12 @@
  "Favorites updated.": {
   "f": "VmPrograms",
   "hu": "Kedvencek frissítve."
+ },
+ "Feb": {
+  "f": "LogTabScreen"
+ },
+ "February": {
+  "f": "LogTabScreen"
  },
  "Fetch data": {
   "f": "StudioLiveWorkoutHealth",
@@ -1791,6 +2702,10 @@
  "Fetching watch info…": {
   "f": "StudioWatchInformationCard",
   "hu": "Óraadatok lekérése…"
+ },
+ "Fewer sets to fit the time budget": {
+  "f": "strings",
+  "hu": "Kevesebb sorozat az időkeret miatt"
  },
  "File import canceled.": {
   "f": "BackupRestoreScreen",
@@ -1816,12 +2731,20 @@
   "f": "OnboardingFullPermissions",
   "hu": "Befejezés"
  },
+ "Finish Cardio/Interval": {
+  "f": "strings",
+  "hu": "Kardió/Intervallum Mérés Lezárása"
+ },
  "Finish Workout": {
   "f": "TrainPilotStrings"
  },
  "Finish handing over or taking back the workout first.": {
   "f": "NativeStatusRows202",
   "hu": "Előbb fejezd be az edzés átadását vagy visszavételét."
+ },
+ "Finish measurement": {
+  "f": "strings",
+  "hu": "Mérés befejezése"
  },
  "Finish or discard the active workout before replacing data.": {
   "f": "NativeStatusRows202",
@@ -1910,11 +2833,30 @@
   "f": "CalendarPlannerScreen",
   "hu": "Első edzésnap"
  },
+ "Fixed bar for inverted rows": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Focus": {
+  "f": "strings",
+  "hu": "Fókusz"
+ },
  "Follow app": {
   "f": "MapAppearanceSelector"
  },
  "Font Scale Preview (Accessibility)": {
   "f": "TrainPilotStrings"
+ },
+ "For accurate heart rate and calories, install the TrainPilot app on your watch. Workouts started from your phone will then automatically start watch measurement.": {
+  "f": "strings",
+  "hu": "A pontos pulzushoz és kalóriához telepítsd az órára a TrainPilot appot. A telefonról indított edzés ilyenkor automatikusan elindítja az óra mérését."
+ },
+ "For this workout; an interval already running stays unchanged.": {
+  "f": "strings",
+  "hu": "Ehhez az edzéshez; a már futó intervallum nem változik."
+ },
+ "Forearm Plank": {
+  "f": "catalog",
+  "hu": "Plank (alkartámasz)"
  },
  "Forearms": {
   "f": "ExerciseMuscleRegion",
@@ -1923,6 +2865,10 @@
  "Foreground": {
   "f": "HealthSourcesContent",
   "hu": "Előtér"
+ },
+ "Forget": {
+  "f": "strings",
+  "hu": "Elfelejtés"
  },
  "Format: #RRGGBB": {
   "f": "CustomThemeColorControls",
@@ -1933,6 +2879,25 @@
  },
  "Free workout": {
   "f": "TrainPilotModels"
+ },
+ "Fri": {
+  "f": "LogTabScreen"
+ },
+ "From a push-up position, alternate driving the knees forward. Keep the pelvis and shoulders stable.": {
+  "f": "catalog",
+  "hu": "Fekvőtámasz-helyzetben váltva húzd a térdeket előre. Tartsd stabilan a medencét és a vállat."
+ },
+ "From all fours, extend the opposite arm and leg. Keep the pelvis level.": {
+  "f": "catalog",
+  "hu": "Négykézláb helyzetből nyújtsd az ellentétes kart és lábat. A medence maradjon vízszintben."
+ },
+ "From an inverted-V position, lower the head toward the floor under control, then press back up.": {
+  "f": "catalog",
+  "hu": "Fordított V helyzetből közelítsd a fejet kontrolláltan a talajhoz, majd nyomd vissza magad."
+ },
+ "From the knees, keep a straight line from knees to head. Let the elbows travel at roughly a 45-degree angle.": {
+  "f": "catalog",
+  "hu": "Térdtámaszból tarts egyenes vonalat a térdtől a fejig. A könyök nagyjából 45 fokban haladjon."
  },
  "From: {0} {1}. (select end day)": {
   "f": "LogTabScreen",
@@ -1946,18 +2911,37 @@
   "f": "StudioHealthMetricsBrowser",
   "hu": "Kezdőnap: {0} • Jelöld ki a zárónapot."
  },
+ "Full Body": {
+  "f": "catalog",
+  "hu": "Full Body"
+ },
  "Full Body A": {
-  "f": "DemoDataProvider"
+  "f": "DemoDataProvider",
+  "hu": "Full Body A"
  },
  "Full Body B": {
-  "f": "DemoDataProvider"
+  "f": "DemoDataProvider",
+  "hu": "Full Body B"
+ },
+ "Full ZIP backup (with photos)": {
+  "f": "strings",
+  "hu": "Teljes ZIP Mentés (Fotókkal)"
  },
  "Full advice": {
   "f": "HomeCoachAdviceCard",
   "hu": "Teljes javaslat"
  },
  "Full body": {
-  "f": "TrainPilotModels"
+  "f": "TrainPilotModels",
+  "hu": "Teljes test"
+ },
+ "Full body 1": {
+  "f": "catalog",
+  "hu": "Teljes test 1"
+ },
+ "Full body 2": {
+  "f": "catalog",
+  "hu": "Teljes test 2"
  },
  "Full body A": {
   "f": "CustomThemePreview",
@@ -1971,9 +2955,19 @@
   "f": "HealthTodayStatusSheet",
   "hu": "Teljes egészségnapló"
  },
+ "Full journal: {0} measurements": {
+  "f": "strings",
+  "hu": "Teljes napló: {0} mérés"
+ },
  "Full screen": {
   "f": "OfflineExerciseVideoDialog",
   "hu": "Teljes képernyő"
+ },
+ "Fullscreen": {
+  "f": "OutdoorGpsDashboard"
+ },
+ "Functional & Endurance": {
+  "f": "StudioProfileOptionLabels"
  },
  "Functional A": {
   "f": "DemoDataProvider"
@@ -2001,9 +2995,20 @@
   "f": "NativeStatusText",
   "hu": "A GPS-mérés nem indítható vagy rögzíthető."
  },
+ "GPS measurement in progress": {
+  "f": "strings",
+  "hu": "GPS-mérés folyamatban"
+ },
  "GPS paused": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "GPS szüneteltetve"
+ },
+ "GPS points": {
+  "f": "OutdoorGpsDashboard"
+ },
+ "GPS points stay in private storage, outside cloud backups.": {
+  "f": "strings",
+  "hu": "A GPS-pontok privát tárhelyen maradnak, felhőmentés nélkül."
  },
  "GPS service did not confirm startup.": {
   "f": "ActiveOutdoorGpsScreen",
@@ -2028,9 +3033,22 @@
   "f": "StudioPrivatePhotos",
   "hu": "Galéria"
  },
+ "General fitness": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Gentle Beginner (Joint-friendly)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Gently press the lower back toward the floor. Shorten the arm position or bend the knees if the lower back lifts.": {
+  "f": "catalog",
+  "hu": "A derekat finoman szorítsd a talajhoz. Rövidítsd a kartartást vagy hajlítsd a térdet, ha a derék elemelkedik."
+ },
  "Glass clarity": {
   "f": "LiquidGlassControl",
   "hu": "Üveghatás"
+ },
+ "Glow": {
+  "f": "StudioPaletteCategories"
  },
  "Glow Arctic Aurora": {
   "f": "TrainPilotPalettes"
@@ -2056,8 +3074,16 @@
  "Glow Venom Neon Green": {
   "f": "TrainPilotPalettes"
  },
+ "Glute Bridge": {
+  "f": "catalog",
+  "hu": "Farizomhíd"
+ },
  "Glutes": {
   "f": "TrainPilotModels"
+ },
+ "Goal": {
+  "f": "strings",
+  "hu": "Cél"
  },
  "Goal & fitness level": {
   "f": "PersonalPlannerModal",
@@ -2081,6 +3107,10 @@
   "f": "ActiveStrengthWorkoutScreen",
   "hu": "Goblet guggolás"
  },
+ "Good": {
+  "f": "strings",
+  "hu": "Megfelelő"
+ },
  "Good quality": {
   "f": "TrainPilotStrings"
  },
@@ -2094,6 +3124,10 @@
  "Google Cloud Sync": {
   "f": "GoogleCloudSyncCard",
   "hu": "Google Cloud szinkron"
+ },
+ "Google Cloud Sync (#18)": {
+  "f": "strings",
+  "hu": "Google Cloud Szinkron (#18)"
  },
  "Google Drive backup": {
   "f": "GoogleCloudSyncCard",
@@ -2121,9 +3155,28 @@
   "f": "ExerciseLibraryViewMode",
   "hu": "Rács nézet"
  },
+ "Grouped averages: {0} measurements, {1} days per point.": {
+  "f": "strings",
+  "hu": "Csoportosított átlagok: {0} mérés, {1} nap/pont."
+ },
  "Gym": {
   "f": "TrainPilotModels",
   "hu": "Konditermi"
+ },
+ "Gym / cable machines": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Gym A/B": {
+  "f": "catalog",
+  "hu": "Konditermi A/B"
+ },
+ "Gym Full Body": {
+  "f": "catalog",
+  "hu": "Konditermi Full Body"
+ },
+ "Gym Push / Pull / Legs": {
+  "f": "catalog",
+  "hu": "Konditermi Push / Pull / Legs"
  },
  "Gym machine": {
   "f": "TrainPilotModels"
@@ -2131,6 +3184,14 @@
  "Gym machine / Cable": {
   "f": "AddCustomExerciseDialog",
   "hu": "Kondigép / Kábel"
+ },
+ "Gym strength A/B/C": {
+  "f": "catalog",
+  "hu": "Konditermi erő A/B/C"
+ },
+ "Gym upper / lower": {
+  "f": "catalog",
+  "hu": "Konditermi felső / alsó"
  },
  "Gym • Barbell, dumbbells, gym machines": {
   "f": "ProgramEquipmentSummary"
@@ -2143,18 +3204,53 @@
   "f": "StudioWorkoutModesDialog",
   "hu": "A HIT-inspirált stílus alacsonyabb munkasorozat-számot javasol; nem ír elő bukásig edzést."
  },
+ "HRV": {
+  "f": "strings",
+  "hu": "HRV"
+ },
+ "HRV baseline (ms)": {
+  "f": "strings",
+  "hu": "HRV alapérték (ms)"
+ },
+ "Hack Squat Machine": {
+  "f": "catalog",
+  "hu": "Hack guggolás gépen"
+ },
+ "Hammer Curl": {
+  "f": "catalog",
+  "hu": "Kalapács bicepszezés"
+ },
  "Hamstrings": {
   "f": "TrainPilotModels"
  },
+ "Hand support for one-arm rows or calf raises": {
+  "f": "StudioProfileOptionLabels"
+ },
  "Handover to Watch": {
   "f": "TrainPilotStrings"
+ },
+ "Hanging Knee Raise": {
+  "f": "catalog",
+  "hu": "Függésben térdemelés"
+ },
+ "Hanging Leg Raise": {
+  "f": "catalog",
+  "hu": "Függésben lábemelés"
+ },
+ "Haptic Feedback": {
+  "f": "strings",
+  "hu": "Haptikus Visszajelzés"
  },
  "Hard": {
   "f": "ExerciseFeedbackChips",
   "hu": "Nehéz"
  },
+ "Harder variation": {
+  "f": "strings",
+  "hu": "Nehezebb változat"
+ },
  "Health": {
-  "f": "TrainPilotStrings"
+  "f": "NativeMainMenu"
  },
  "Health Connect background access was not granted.": {
   "f": "NativePrivacyControls"
@@ -2170,6 +3266,10 @@
  "Health Connect background refresh: about every {0} minutes, also after a restart; Android may delay it.": {
   "f": "HealthSourcesContent",
   "hu": "Health Connect háttérfrissítés: kb. {0} percenként, újraindítás után is; az Android késleltetheti."
+ },
+ "Health Connect background sync": {
+  "f": "strings",
+  "hu": "Health Connect háttérszinkron"
  },
  "Health Connect is not available on this device.": {
   "f": "NativeStatusRows202",
@@ -2198,9 +3298,17 @@
   "f": "NativeStatusRows202",
   "hu": "A Health Connect engedélyek nem olvashatók."
  },
+ "Health Connect priority": {
+  "f": "strings",
+  "hu": "Health Connect prioritás"
+ },
  "Health Connect · measured intervals": {
   "f": "StudioHourlyStepsChart",
   "hu": "Health Connect · mért szakaszok"
+ },
+ "Health Connect, direct Samsung Health and watch health data. JSON/ZIP: health journal and workout summaries; Drive: saved workout summaries. Off by default. Local data and previous backups are retained.": {
+  "f": "strings",
+  "hu": "Health Connect-, közvetlen Samsung Health- és órás egészségadatok. JSON/ZIP: egészségnapló és edzésösszesítések; Drive: mentett edzésösszesítések. Alapból kikapcsolva. A helyi adatokat és korábbi mentéseket nem törli."
  },
  "Health Connect: at least one SDK read reported an error; the data and earlier successful measurements may be partial.": {
   "f": "HealthConnectReadDiagnosis",
@@ -2245,17 +3353,37 @@
   "f": "NativeStatusRows202",
   "hu": "Az egészségadat-lekérés csak előtérben folytatható."
  },
+ "Health data could not be refreshed. Stored data is still checked for freshness. Check permissions and the provider on the Health screen.": {
+  "f": "strings",
+  "hu": "Az egészségadatok frissítése nem sikerült. A tárolt adatok érvényességét továbbra is ellenőrizzük. Az Egészség oldalon ellenőrizheted az engedélyeket és a forrást."
+ },
  "Health data information": {
   "f": "BackupRestoreScreen",
   "hu": "Egészségadatok információ"
+ },
+ "Health data read completed.": {
+  "f": "strings",
+  "hu": "Egészségadatok lekérdezése befejeződött."
  },
  "Health data refresh failed.": {
   "f": "CoachDetailScreen",
   "hu": "Az egészségadatok frissítése sikertelen."
  },
+ "Health data source": {
+  "f": "strings",
+  "hu": "Egészségügyi forrás"
+ },
+ "Health journal": {
+  "f": "strings",
+  "hu": "Egészségnapló"
+ },
  "Health journal period": {
   "f": "StudioHealthMetricsBrowser",
   "hu": "Egészségnapló időszak"
+ },
+ "Health measurement": {
+  "f": "strings",
+  "hu": "Egészségmérés"
  },
  "Health services are not available.": {
   "f": "NativeStatusRows202",
@@ -2272,6 +3400,10 @@
  "Heart Rate Trend": {
   "f": "TrainPilotStrings"
  },
+ "Heart rate": {
+  "f": "strings",
+  "hu": "Pulzusmérés"
+ },
  "Heart rate, energy": {
   "f": "JournalHealthPanel",
   "hu": "Pulzus, energia"
@@ -2279,6 +3411,10 @@
  "Heart rate, sleep, steps, calories burned, workouts": {
   "f": "WatchAndSyncScreen",
   "hu": "Pulzus, alvás, lépések, elégetett kalória, edzések"
+ },
+ "Heart-rate samples": {
+  "f": "strings",
+  "hu": "Pulzusminták"
  },
  "Heaviest weight: {0} kg": {
   "f": "StudioStatisticsScreen",
@@ -2294,6 +3430,10 @@
  "Hide Explanation": {
   "f": "StudioStatisticsScreen",
   "hu": "Magyarázat bezárása"
+ },
+ "Hide RIR": {
+  "f": "strings",
+  "hu": "RIR elrejtése"
  },
  "Hide rest": {
   "f": "ActiveOutdoorGpsScreen",
@@ -2333,30 +3473,102 @@
   "f": "ProgressVolumeAndMuscle",
   "hu": "A legtöbb sorozatterhelést ez az izomcsoport kapta: {0} ({1})."
  },
+ "Hike": {
+  "f": "OutdoorGpsDashboard"
+ },
  "Hiking": {
   "f": "QuickWorkoutHubSheet",
   "hu": "Túrázás"
+ },
+ "Hinge at the hips with a flat back, pull the T-bar handle toward your lower chest while squeezing your shoulder blades, then lower under control.": {
+  "f": "catalog",
+  "hu": "Stabil csípőhajlításban, egyenes háttal húzd a T-rúd fogantyúját a mellkas alsó része felé, zárd a lapockákat, majd engedd vissza."
+ },
+ "Hinge forward with your upper arm parallel to your torso. Extend your forearm back until the elbow is straight, then lower under control on each side.": {
+  "f": "catalog",
+  "hu": "Előredöntött törzzsel tartsd a felkart a törzseddel párhuzamosan. Nyújtsd hátra az alkart teljes könyöknyújtásig, majd kontrolláltan engedd vissza oldalanként."
+ },
+ "Hip Abduction Machine": {
+  "f": "catalog",
+  "hu": "Csípőtávolítás gépen"
+ },
+ "Hip Adduction Machine": {
+  "f": "catalog",
+  "hu": "Csípőközelítés gépen"
  },
  "History": {
   "f": "StudioCoachDomainPanels",
   "hu": "Előzmény"
  },
+ "History-backed loads: {0} exercises": {
+  "f": "strings",
+  "hu": "Kompatibilis edzéselőzmény: {0} gyakorlat"
+ },
+ "Hold a pair of heavy dumbbells at your sides, pack your shoulders down and back, and walk with an upright, braced core for the prescribed duration.": {
+  "f": "catalog",
+  "hu": "Fogj két nehéz kézisúlyzót a tested mellett, húzd hátra és le a vállakat, és sétálj egyenes, feszes törzzsel a kijelölt időtartamig."
+ },
+ "Hold dumbbells at your sides with straight arms. Elevate your shoulders straight up toward your ears, pause briefly at the top, then lower under control.": {
+  "f": "catalog",
+  "hu": "Tartsd a súlyzókat a combod mellett nyújtott karral. Húzd fel a vállövet egyenesen a füled irányába, tartsd meg röviden, majd engedd vissza."
+ },
+ "Hold one dumbbell at each shoulder. Keep the chest up and let the knees track with the feet.": {
+  "f": "catalog",
+  "hu": "Tarts egy-egy súlyzót vállmagasságban. Mellkas maradjon fent, a térdek kövessék a lábfejeket."
+ },
+ "Hold one dumbbell at each side. Stand about shoulder-width apart, move the hips back and down, then stand up. Keep the core braced.": {
+  "f": "catalog",
+  "hu": "Egy-egy súlyzó lógjon a tested mellett. Láb vállszélesség körül, csípő hátra és lefelé, majd állj fel. Törzs feszes."
+ },
+ "Hold one dumbbell at each side. Step back, lower the rear knee, then drive through the front leg to return. Enter weight per arm and repetitions per leg.": {
+  "f": "catalog",
+  "hu": "Tarts egy-egy kézisúlyzót a tested mellett. Lépj hátra, engedd a hátsó térdet lefelé, majd az első lábbal told vissza magad. A súlyt karonként, az ismétlést lábanként add meg."
+ },
+ "Hold one dumbbell in front of the chest. Sit the hips down, let the knees track with the toes, then stand up.": {
+  "f": "catalog",
+  "hu": "Tarts egy kézisúlyzót a mellkas előtt. Ülj csípőből lefelé, térd kövesse a lábfej irányát, majd állj fel."
+ },
+ "Hold one light dumbbell with both hands, lower it behind the head, then extend the elbows to raise it again.": {
+  "f": "catalog",
+  "hu": "Egy könnyű súlyzót fogj két kézzel, engedd a fej mögé, majd nyújtsd vissza."
+ },
+ "Hold the kettlebell in a goblet or rack position, step back, then stand up through the front leg.": {
+  "f": "catalog",
+  "hu": "A kettlebellt goblet vagy rack helyzetben tartva lépj hátra, majd az elöl lévő lábbal állj fel."
+ },
+ "Hold the kettlebell in front of the chest. Squat under control and let the knees track with the feet.": {
+  "f": "catalog",
+  "hu": "A kettlebellt a mellkas előtt tartsd. Guggolj kontrolláltan, a térd kövesse a lábfejet."
+ },
+ "Hollow Body Hold": {
+  "f": "catalog",
+  "hu": "Hollow tartás"
+ },
  "Hollow Hold": {
   "f": "ActiveTimedWorkoutScreen"
  },
  "Home": {
-  "f": "TrainPilotModels",
+  "f": "NativeMainMenu",
   "hu": "Kezdőlap"
  },
  "Home / Gym": {
   "f": "TrainPilotModels"
  },
  "Home A/B": {
-  "f": "TrainPilotModels"
+  "f": "TrainPilotModels",
+  "hu": "Otthoni A/B"
  },
  "Home A/B (personalized)": {
   "f": "CalendarPlannerScreen",
   "hu": "Otthoni A/B (személyre szabott)"
+ },
+ "Home A/B – Level 2": {
+  "f": "catalog",
+  "hu": "Otthoni A/B – 2. szint"
+ },
+ "Home Basic": {
+  "f": "strings",
+  "hu": "Otthoni Alap"
  },
  "Home Basic A/B": {
   "f": "DemoDataProvider"
@@ -2364,6 +3576,18 @@
  "Home basics": {
   "f": "MyEquipmentSheet",
   "hu": "Otthoni alap"
+ },
+ "Home quick 30 min": {
+  "f": "catalog",
+  "hu": "Otthoni gyors 30 perc"
+ },
+ "Home upper body A/B": {
+  "f": "catalog",
+  "hu": "Otthoni felsőtest A/B"
+ },
+ "Home variety": {
+  "f": "catalog",
+  "hu": "Otthoni változatos"
  },
  "Home • Bodyweight, pull-up bar, dip bars": {
   "f": "ProgramEquipmentSummary"
@@ -2384,6 +3608,10 @@
  "How was the exercise?": {
   "f": "WorkoutFeedbackPopup",
   "hu": "Milyen volt a gyakorlat?"
+ },
+ "How was your workout?": {
+  "f": "strings",
+  "hu": "Milyen volt az edzés?"
  },
  "Hue": {
   "f": "CustomThemeColorWheel",
@@ -2408,8 +3636,39 @@
   "f": "LogTabScreen",
   "hu": "Importált edzés"
  },
+ "In a stable hip-hinge position, pull the elbow toward the hip. Do not rotate the torso.": {
+  "f": "catalog",
+  "hu": "Stabil csípőhajlításban húzd a könyököt a csípő felé. A törzs ne forduljon el."
+ },
+ "Incline Barbell Bench Press": {
+  "f": "catalog",
+  "hu": "Ferdepados fekvenyomás rúddal"
+ },
+ "Incline Dumbbell Press": {
+  "f": "catalog",
+  "hu": "Kézisúlyzós nyomás ferde padon"
+ },
+ "Incline Push-Up": {
+  "f": "catalog",
+  "hu": "Emelt fekvőtámasz"
+ },
+ "Inclining bench designed for lifting": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Increase reps or time": {
+  "f": "strings",
+  "hu": "Ismétlés vagy idő növelése"
+ },
  "Increase value": {
   "f": "TrainPilotStrings"
+ },
+ "Individual health measurements": {
+  "f": "strings",
+  "hu": "Egyedi egészségmérések"
+ },
+ "Indoor Mode (GPS disabled)": {
+  "f": "strings",
+  "hu": "Beltéri Mód (GPS inaktív)"
  },
  "Indoor session could not be saved.": {
   "f": "ActiveOutdoorGpsScreen",
@@ -2427,6 +3686,10 @@
   "f": "ActiveOutdoorGpsScreen",
   "hu": "Beltéri időmérés • GPS kikapcsolva"
  },
+ "Informational estimate, not a medical assessment.": {
+  "f": "strings",
+  "hu": "Tájékoztató becslés; nem orvosi értékelés."
+ },
  "Inherit global mode": {
   "f": "StudioWorkoutModesDialog",
   "hu": "Globális mód öröklése"
@@ -2436,7 +3699,12 @@
   "hu": "Kezdőprofil beállítása"
  },
  "Inline skating": {
-  "f": "OutdoorGpsDashboard"
+  "f": "OutdoorGpsDashboard",
+  "hu": "Görkorcsolyázás / görkori"
+ },
+ "Install on watch": {
+  "f": "strings",
+  "hu": "Telepítés az órára"
  },
  "Install or update Health Connect, then grant data access.": {
   "f": "StudioPlatformAccess",
@@ -2446,11 +3714,20 @@
   "f": "WatchAndSyncScreen",
   "hu": "Az órára a párosított TrainPilot Wear OS alkalmazást telepítsd; a Galaxy Wearable önmagában nem elég."
  },
+ "Instructions": {
+  "f": "strings",
+  "hu": "Leírás / végrehajtás"
+ },
  "Intermediate": {
-  "f": "TrainPilotModels"
+  "f": "TrainPilotModels",
+  "hu": "Középhaladó"
  },
  "Intermediate • Full body • 3 days (A/B/C)": {
   "f": "DemoDataProvider"
+ },
+ "Interrupted data replacement": {
+  "f": "strings",
+  "hu": "Félbeszakadt adatcsere"
  },
  "Interval Settings": {
   "f": "IntervalSettingsScreen",
@@ -2479,6 +3756,10 @@
  "Intervals": {
   "f": "TrainPilotStrings"
  },
+ "Intervals and rest": {
+  "f": "strings",
+  "hu": "Intervallumok és pihenő"
+ },
  "Intervals saved": {
   "f": "VmRestAndIntervals",
   "hu": "Intervallumok elmentve"
@@ -2495,25 +3776,216 @@
   "f": "NativeStatusRows202",
   "hu": "Érvénytelen oldal."
  },
+ "Inverted Row": {
+  "f": "catalog",
+  "hu": "Fordított evezés"
+ },
  "It replaces “{0}” in this workout only. The program and saved workouts stay unchanged. Already recorded sets stay with the original exercise in the journal; its weights are not copied over.": {
   "f": "ExerciseLibraryScreen",
   "hu": "„{0}” helyére csak ebben az edzésben kerül. A program és a mentett edzések nem változnak. A már rögzített sorozatok az eredeti gyakorlatnál maradnak a naplóban, a súlyai nem másolódnak át."
+ },
+ "Jan": {
+  "f": "LogTabScreen"
+ },
+ "January": {
+  "f": "LogTabScreen"
+ },
+ "Jogging": {
+  "f": "catalog",
+  "hu": "Kocogás"
+ },
+ "Journal": {
+  "f": "NativeMainMenu"
+ },
+ "Jul": {
+  "f": "LogTabScreen"
+ },
+ "July": {
+  "f": "LogTabScreen"
+ },
+ "Jump explosively from a squat, then land softly with bent knees. Do not continue to complete exhaustion.": {
+  "f": "catalog",
+  "hu": "Guggolásból robbanékonyan ugorj fel, majd puhán, hajlított térddel érkezz. Ne végezd kifáradásig."
+ },
+ "Jump from a lunge and switch legs in the air. Land softly and keep the knee from collapsing inward.": {
+  "f": "catalog",
+  "hu": "Kitörésből ugorj fel és cseréld a lábakat a levegőben. Puhán érkezz, a térd ne essen befelé."
+ },
+ "Jump only onto a stable surface that cannot tip. Land softly on both feet and preferably step down.": {
+  "f": "catalog",
+  "hu": "Csak stabil, nem billenő felületre ugorj. Puhán érkezz mindkét lábra, lefelé inkább lépj."
+ },
+ "Jumping Jacks": {
+  "f": "catalog",
+  "hu": "Terpesz-zár szökdelés"
+ },
+ "Jun": {
+  "f": "LogTabScreen"
+ },
+ "June": {
+  "f": "LogTabScreen"
  },
  "Just right": {
   "f": "ExerciseFeedbackChips",
   "hu": "Pont jó"
  },
+ "Keep Training": {
+  "f": "strings",
+  "hu": "Edzés Folytatása"
+ },
  "Keep editing": {
   "f": "JournalEditorDialog",
   "hu": "Szerkesztés folytatása"
+ },
+ "Keep only the forefoot securely on the platform. Raise and lower the heel through the ankle while keeping the knee controlled.": {
+  "f": "catalog",
+  "hu": "Csak az előláb legyen stabilan a platformon. Bokából emeld és engedd a sarkat, a térd maradjon kontrollált."
+ },
+ "Keep the back and pelvis against the pad. Lower under control, then press the platform back up.": {
+  "f": "catalog",
+  "hu": "A hát és medence maradjon a támlán. Engedd a térdet kontrolláltan, majd nyomd vissza a platformot."
+ },
+ "Keep the back supported. Press the handles upward, then lower them under control.": {
+  "f": "catalog",
+  "hu": "A hát legyen megtámasztva. Nyomd a fogantyút felfelé, majd kontrolláltan engedd vissza."
+ },
+ "Keep the bar close to the legs and the spine neutral. Take the slack out of the bar before lifting.": {
+  "f": "catalog",
+  "hu": "A rúd maradjon közel a lábhoz, a gerinc semleges. Feszíts rá a rúdra az elemelés előtt."
+ },
+ "Keep the body in a straight line with the hands on a stable raised surface. Lower the chest toward the support under control.": {
+  "f": "catalog",
+  "hu": "Tartsd a törzset egyenes vonalban, a kezek stabil emelt felületen legyenek. Kontrolláltan engedd a mellkast a támasz felé."
+ },
+ "Keep the body in a straight line. Stop when you feel you could still perform about 2–3 clean repetitions.": {
+  "f": "catalog",
+  "hu": "Test egyenes. Állj meg, amikor még kb. 2–3 szabályos ismétlés maradna."
+ },
+ "Keep the body straight, pull the chest toward the stable bar, then lower slowly.": {
+  "f": "catalog",
+  "hu": "A test maradjon egyenes, húzd a mellkast a stabil rúd felé, majd lassan engedd vissza."
+ },
+ "Keep the current load; improve controlled reps or time first.": {
+  "f": "strings",
+  "hu": "Maradjon a jelenlegi terhelés; előbb a szabályos ismétlések vagy a kontrollált idő növekedjen."
+ },
+ "Keep the elbows by the torso and extend only the forearms downward.": {
+  "f": "catalog",
+  "hu": "A könyök maradjon a törzs mellett, csak az alkart nyújtsd lefelé."
+ },
+ "Keep the elbows by your sides. Curl without swinging, then lower the dumbbells under control.": {
+  "f": "catalog",
+  "hu": "Könyök a test mellett, lendítés nélkül emeld, majd kontrolláltan engedd vissza."
+ },
+ "Keep the elbows close to the torso. Extend the forearms downward, then return under control.": {
+  "f": "catalog",
+  "hu": "Könyök maradjon a test mellett. Nyújtsd ki az alkart lefelé, majd kontrolláltan engedd vissza."
+ },
+ "Keep the elbows close to the torso. Flex the elbows without using momentum.": {
+  "f": "catalog",
+  "hu": "Könyök maradjon a test mellett. Hajlítsd az alkart lendítés nélkül."
+ },
+ "Keep the hands behind the head and the chest open. Squat under control with the knees tracking the toes.": {
+  "f": "catalog",
+  "hu": "A kezek a fej mögött, mellkas nyitva. Guggolj kontrolláltan, a térd kövesse a lábfejet."
+ },
+ "Keep the hands close together below the chest. Brace the core and control the elbows.": {
+  "f": "catalog",
+  "hu": "A kezek közel legyenek egymáshoz a mellkas alatt. Tartsd feszesen a törzset és kontrolláld a könyököt."
+ },
+ "Keep the hips stable. Flex the knees under control, then slowly return to the starting position.": {
+  "f": "catalog",
+  "hu": "A csípő maradjon stabil. Hajlítsd a térdet kontrolláltan, majd lassan engedd vissza."
+ },
+ "Keep the kettlebell close to the body and let it land softly in the rack position. This is a technical movement, so start light.": {
+  "f": "catalog",
+  "hu": "A kettlebell közel haladjon a testhez és puhán érkezzen rack helyzetbe. Technikás gyakorlat, könnyű súllyal kezdd."
+ },
+ "Keep the knees slightly bent and the back neutral. Push the hips back and lower only as far as you can maintain control.": {
+  "f": "catalog",
+  "hu": "Térd enyhén hajlítva, hát semleges, csípő hátra. Csak addig menj le, amíg kontrollált."
+ },
+ "Keep the load moderate today; avoid forcing progression.": {
+  "f": "strings",
+  "hu": "Ma mérsékelt terhelést tarts; ne erőltesd a progressziót."
+ },
+ "Keep the lower back against the pad. Lower the load under control, then press it back without forcefully locking the knees.": {
+  "f": "catalog",
+  "hu": "A derekad maradjon a támlán. Engedd kontrolláltan a terhelést, majd nyomd vissza a térd teljes zárása nélkül."
+ },
+ "Keep the prescribed RIR reserve. Add at most one controlled rep; RIR is not a repetition ceiling.": {
+  "f": "strings",
+  "hu": "Tartsd a megadott RIR-tartalékot. Legfeljebb egy szabályos ismétléssel növelj; ne tekintsd a RIR-t ismétléshatárnak."
+ },
+ "Keep the shoulder blades stable against the pad. Press the handles forward, then return under control.": {
+  "f": "catalog",
+  "hu": "Lapocka legyen stabilan a támlán. Nyomd előre a fogantyút, majd kontrolláltan engedd vissza."
+ },
+ "Keep the shoulder blades stable and the feet on the floor. Safety arms or a spotter are recommended.": {
+  "f": "catalog",
+  "hu": "A lapocka legyen stabil, a láb a talajon. Biztonsági bak vagy segítő ajánlott."
+ },
+ "Keep the shoulders down and back. Bring the arms together under control without jerking the weight.": {
+  "f": "catalog",
+  "hu": "A váll maradjon lent és hátul. Zárd a karokat kontrolláltan, ne rántsd össze a súlyt."
+ },
+ "Keep the torso neutral, pull the handle toward the abdomen and squeeze the shoulder blades, then return under control.": {
+  "f": "catalog",
+  "hu": "Semleges törzzsel húzd a fogantyút a has felé, lapockákat zárd, majd kontrolláltan engedd vissza."
  },
  "Keep training": {
   "f": "ActiveWorkoutBottomBar",
   "hu": "Folytatom az edzést"
  },
+ "Kettlebell": {
+  "f": "catalog",
+  "hu": "Kettlebell"
+ },
+ "Kettlebell Clean": {
+  "f": "catalog",
+  "hu": "Kettlebell clean"
+ },
+ "Kettlebell Deadlift": {
+  "f": "catalog",
+  "hu": "Kettlebell felhúzás"
+ },
+ "Kettlebell Full Body A/B": {
+  "f": "catalog",
+  "hu": "Kettlebell Full Body A/B"
+ },
+ "Kettlebell Goblet Squat": {
+  "f": "catalog",
+  "hu": "Kettlebell goblet guggolás"
+ },
+ "Kettlebell Halo": {
+  "f": "catalog",
+  "hu": "Kettlebell halo"
+ },
+ "Kettlebell Reverse Lunge": {
+  "f": "catalog",
+  "hu": "Kettlebelles hátralépős kitörés"
+ },
+ "Kettlebell Swing": {
+  "f": "catalog",
+  "hu": "Kettlebell swing"
+ },
+ "Kettlebell swings, goblet squats and presses": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Knee-friendly": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Kneel below a high pulley holding the rope beside your head. Keep your hips stationary and curl your ribcage toward your pelvis, then return under control.": {
+  "f": "catalog",
+  "hu": "Térdelj a felső csiga elé a kötelet a fej mellett tartva. Rögzített csípővel gördülj le a bordák és a medence közelítésével, majd kontrolláltan engedd vissza."
+ },
  "Known personal max HR (bpm)": {
   "f": "ExternalHeartRateZones",
   "hu": "Saját ismert maxpulzus (bpm)"
+ },
+ "L": {
+  "f": "strings",
+  "hu": "B"
  },
  "L-Sit": {
   "f": "ActiveTimedWorkoutScreen"
@@ -2526,11 +3998,14 @@
   "hu": "KÖNNYÍTETT TERHELÉS"
  },
  "Language": {
-  "f": "TrainPilotStrings"
+  "f": "OnboardingProgress"
  },
  "Language: {0} ({1})": {
   "f": "VmAppearance",
   "hu": "Nyelv: {0} ({1})"
+ },
+ "Lap": {
+  "f": "OutdoorGpsDashboard"
  },
  "Laps: {0}": {
   "f": "JournalExternalWorkoutMetrics",
@@ -2552,12 +4027,20 @@
   "f": "HealthWeightAndGoals",
   "hu": "Utolsó 7 nap: {0} edzés · {1} perc"
  },
+ "Last Drive backup: {0}": {
+  "f": "strings",
+  "hu": "Utolsó Drive mentés: {0}"
+ },
  "Last Reading": {
   "f": "StudioTodayStatusGrid",
   "hu": "Utolsó mérés"
  },
  "Last calendar action undone": {
   "f": "CalendarFeedback"
+ },
+ "Last completed load: {0} kg (no automatic increase)": {
+  "f": "strings",
+  "hu": "Utolsó teljesített súly: {0} kg (nincs automatikus emelés)"
  },
  "Last reading": {
   "f": "HealthReadingRows",
@@ -2571,9 +4054,21 @@
   "f": "HealthReadingRows",
   "hu": "Utolsó: {0} bpm ({1})"
  },
+ "Lat Pulldown": {
+  "f": "catalog",
+  "hu": "Lehúzás mellhez"
+ },
  "Late": {
   "f": "GoogleCloudSyncCard",
   "hu": "Késik"
+ },
+ "Later": {
+  "f": "strings",
+  "hu": "Később"
+ },
+ "Lateral Lunge": {
+  "f": "catalog",
+  "hu": "Oldalirányú kitörés"
  },
  "Lateral Raise": {
   "f": "DemoDataProvider"
@@ -2581,6 +4076,10 @@
  "Latest estimate: {0} kg": {
   "f": "StudioStatisticsScreen",
   "hu": "Legutóbbi becslés: {0} kg"
+ },
+ "Latest estimated 1RM": {
+  "f": "strings",
+  "hu": "Legutóbbi 1RM-becslés"
  },
  "Latest personal best": {
   "f": "ProgressVolumeAndMuscle",
@@ -2594,6 +4093,10 @@
   "f": "HealthTabScreen",
   "hu": "Legújabb: nincs rögzített mérés"
  },
+ "Lean back slightly and pull the bar toward the upper chest. Do not jerk the weight or pull behind the neck.": {
+  "f": "catalog",
+  "hu": "Enyhén dőlj hátra, húzd a rudat a felső mellkas felé. Ne rántsd és ne húzd tarkó mögé."
+ },
  "Left": {
   "f": "StudioCompactControls",
   "hu": "Bal"
@@ -2605,6 +4108,10 @@
  "Left +5 {0}": {
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Bal +5 {0}"
+ },
+ "Left / Right (s)": {
+  "f": "strings",
+  "hu": "Bal / Jobb (mp)"
  },
  "Left side": {
   "f": "StudioCompactControls",
@@ -2618,15 +4125,94 @@
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Bal −5 {0}"
  },
+ "Leg Curl": {
+  "f": "catalog",
+  "hu": "Lábhajlító gép"
+ },
+ "Leg Extension": {
+  "f": "catalog",
+  "hu": "Lábnyújtó gép"
+ },
+ "Leg Press": {
+  "f": "catalog",
+  "hu": "Lábtoló gép"
+ },
+ "Leg Press Calf Raise": {
+  "f": "catalog",
+  "hu": "Vádliemelés lábtoló gépen"
+ },
+ "Leg press, pulldown, cable and guided machines": {
+  "f": "StudioProfileOptionLabels"
+ },
  "Legs": {
-  "f": "ExerciseMuscleRegion",
+  "f": "NativeProgressQuery",
   "hu": "Láb"
  },
  "Let's build a tailored, trackable program for you.": {
   "f": "TrainPilotStrings"
  },
+ "Level 2": {
+  "f": "strings",
+  "hu": "2. szint"
+ },
+ "Lie chest-down on an incline bench for stability. Row the dumbbells toward your hips/ribs while squeezing your shoulder blades, then lower under control.": {
+  "f": "catalog",
+  "hu": "Feküdj hasra ferde padon, a mellkasod támaszkodjon stabilan. Húzd a súlyzókat a csípőd/bordáid felé, zárd a lapockát, majd engedd vissza."
+ },
+ "Lie face down and raise the arms and legs through a small range while keeping the neck neutral. Do not overarch the back.": {
+  "f": "catalog",
+  "hu": "Hason fekve kis mozgástartományban emeld a kart és lábat, a nyak maradjon semleges. Ne homoríts túl."
+ },
+ "Lie on a bench and press with one arm. Brace the core so the pelvis and chest do not rotate.": {
+  "f": "catalog",
+  "hu": "Padon fekve egy karral nyomj. Feszítsd a törzset, hogy a medence és a mellkas ne forduljon el."
+ },
+ "Lie on a bench keeping your upper arms stable, lower the bar under control toward your forehead or slightly behind the head, then extend the elbows.": {
+  "f": "catalog",
+  "hu": "Padon hanyatt fekve tartsd stabilan a felkart, engedd a rudat kontrolláltan a homlok vagy a fej mögé, majd nyújtsd ki a könyököt."
+ },
+ "Lie on a flat bench with a slight bend in your elbows. Lower the dumbbells in a controlled arc until chest level, then bring them back together over your chest.": {
+  "f": "catalog",
+  "hu": "Padon hanyatt fekve, enyhén hajlított könyökkel engedd szét a karokat kontrollált ívben mellmagasságig, majd zárd vissza őket a mellkas fölött."
+ },
+ "Lie on a stable bench, press the dumbbells over the chest, then lower them under control. Keep the feet firmly on the floor.": {
+  "f": "catalog",
+  "hu": "Stabil padon fekve nyomd a súlyzókat a mellkas fölé, majd kontrolláltan engedd vissza. A lábak maradjanak stabilan a talajon."
+ },
+ "Lie on your back and curl your bent knees toward your chest by tilting your pelvis up, then lower slowly without arching your lower back.": {
+  "f": "catalog",
+  "hu": "Hanyatt fekve emeld a hajlított térdeket a mellkas felé a medence kontrollált felgördítésével, majd lassan engedd vissza anélkül, hogy a derekad homorítana."
+ },
+ "Lie on your back and hold one dumbbell with both hands. Lower it behind the head under control, then pull it back over the chest.": {
+  "f": "catalog",
+  "hu": "Hanyatt fekve két kézzel fogd a súlyzót, kontrolláltan engedd a fej mögé, majd húzd vissza a mellkas fölé."
+ },
+ "Lie on your back and lift the shoulder blades off the floor. You do not need to sit all the way up.": {
+  "f": "catalog",
+  "hu": "Hanyatt fekve emeld el a lapockát a földtől. Nem kell teljesen felülni."
+ },
+ "Lie on your back with one foot planted and the other leg raised. Drive through the planted heel to lift your hips while keeping your pelvis level on each side.": {
+  "f": "catalog",
+  "hu": "Hanyatt fekve az egyik lábad talpon, a másikat emeld el. Told fel a csípőd a támaszkodó sarokból a medence billenése nélkül oldalanként."
+ },
+ "Lie on your back with the arms raised and knees bent. Alternately extend the opposite arm and leg while keeping the trunk stable.": {
+  "f": "catalog",
+  "hu": "Hanyatt fekve emeld a karokat és a hajlított lábakat. Váltva nyújtsd az ellentétes kart és lábat, stabil törzzsel."
+ },
+ "Lie on your back with the knees bent and raise the hips. Squeeze the glutes, then lower under control.": {
+  "f": "catalog",
+  "hu": "Hanyatt fekve, hajlított térddel emeld a csípőt. Feszítsd a farizmot, majd engedd vissza kontrolláltan."
+ },
+ "Lie on your back, lower the elbows under control until they touch the floor, then press the dumbbells back up.": {
+  "f": "catalog",
+  "hu": "Hanyatt fekve engedd a könyököt kontrolláltan a padlóig, majd nyomd vissza a súlyokat."
+ },
+ "Lie on your side, support yourself on the forearm, and raise the hips. Train both sides and record time per side.": {
+  "f": "catalog",
+  "hu": "Oldalt fekve támaszkodj az alkarodra, és emeld a csípőd. Mindkét oldalt végezd el; az időt oldalanként add meg."
+ },
  "Light": {
-  "f": "CustomThemeColorControls",
+  "f": "StudioPaletteCategories",
   "hu": "Világos"
  },
  "Light / Deload Day": {
@@ -2659,6 +4245,10 @@
  "Light map": {
   "f": "MapAppearanceSelector"
  },
+ "Light sleep": {
+  "f": "strings",
+  "hu": "Könnyű alvás"
+ },
  "Lighter Load": {
   "f": "HomeCoachAdviceCard",
   "hu": "Könnyített terhelés"
@@ -2675,6 +4265,9 @@
   "f": "StudioCoachDomainPanels",
   "hu": "Lineáris"
  },
+ "Linear (+1.25 kg weekly)": {
+  "f": "StudioProfileOptionLabels"
+ },
  "Linear Progression": {
   "f": "HealthScreenShared",
   "hu": "Lineáris progresszió"
@@ -2690,6 +4283,10 @@
   "f": "ExerciseLibraryViewMode",
   "hu": "Lista nézet"
  },
+ "Listen": {
+  "f": "strings",
+  "hu": "Figyelés"
+ },
  "Live GPS signal ({0} pts • ±{1} m)": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "Élő GPS-jel ({0} pont • ±{1} m)"
@@ -2698,12 +4295,20 @@
   "f": "LiquidGlassControl",
   "hu": "Élő üvegelőnézet"
  },
+ "Live heart rate (0x2A37)": {
+  "f": "strings",
+  "hu": "Élő pulzus (0x2A37)"
+ },
  "Load & readiness": {
   "f": "TrainPilotStrings"
  },
  "Load not set": {
   "f": "ProgramEditorScreen",
   "hu": "Súly nincs megadva"
+ },
+ "Load type": {
+  "f": "strings",
+  "hu": "Terhelés típusa"
  },
  "Load-based estimate": {
   "f": "HealthTiles",
@@ -2712,6 +4317,14 @@
  "Load-based estimate. Not enough recent sleep/HRV data to evaluate recovery separately.": {
   "f": "StudioCoachReadinessText",
   "hu": "Terhelésalapú becslés. Nincs elegendő friss alvás/HRV-adat a regeneráció külön megítéléséhez."
+ },
+ "Load: to be set with a trial set": {
+  "f": "strings",
+  "hu": "Súly: próbasorozattal beállítandó"
+ },
+ "Loading": {
+  "f": "strings",
+  "hu": "Betöltés"
  },
  "Loading Google Maps…": {
   "f": "WorkoutRouteMapBox"
@@ -2723,6 +4336,10 @@
  "Loading programs…": {
   "f": "StudioWorkoutModesDialog",
   "hu": "Programok betöltése…"
+ },
+ "Loading progress…": {
+  "f": "strings",
+  "hu": "Fejlődés betöltése…"
  },
  "Loading records…": {
   "f": "StudioStatisticsScreen",
@@ -2739,9 +4356,17 @@
   "f": "SettingsMainScreen",
   "hu": "Helyi JSON / ZIP és Google Drive biztonsági mentés"
  },
+ "Local backup & restore (SAF)": {
+  "f": "strings",
+  "hu": "Helyi Mentés & Visszaállítás (SAF)"
+ },
  "Local storage, Health Connect, Samsung Health, Wear OS & cloud backup": {
   "f": "SettingsMainScreen",
   "hu": "Helyi adattárolás, Health Connect, Samsung Health, Wear OS és felhőmentés"
+ },
+ "Location": {
+  "f": "strings",
+  "hu": "Helyszín"
  },
  "Location permission required": {
   "f": "ActiveOutdoorGpsScreen",
@@ -2762,9 +4387,17 @@
   "f": "ProgressVolumeAndMuscle",
   "hu": "Rögzíts edzéseket az izomcsoport-arányok és egyéni fejlődési javaslatok kiszámításához."
  },
+ "Logged sleep sessions: {0}": {
+  "f": "strings",
+  "hu": "Naplózott alvások: {0}"
+ },
  "Logged workouts are kept.": {
   "f": "CalendarPlannerScreen",
   "hu": "A naplózott edzések megmaradnak."
+ },
+ "Longer-lever variation": {
+  "f": "strings",
+  "hu": "Hosszabb erőkarú változat"
  },
  "Longest distance: {0} km": {
   "f": "StudioStatisticsScreen",
@@ -2773,41 +4406,99 @@
  "Lower": {
   "f": "MuscleHeatmapCard"
  },
+ "Lower back": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Lower body A": {
+  "f": "catalog",
+  "hu": "Alsótest A"
+ },
+ "Lower body B": {
+  "f": "catalog",
+  "hu": "Alsótest B"
+ },
  "Lower load": {
   "f": "MuscleHeatmapCard"
  },
+ "Lunge Jump": {
+  "f": "catalog",
+  "hu": "Váltott kitörésből felugrás"
+ },
  "Lunges": {
   "f": "DemoDataProvider"
+ },
+ "Lying Barbell Triceps Extension": {
+  "f": "catalog",
+  "hu": "Fekvő tricepsznyújtás rúddal"
  },
  "MODERATE READINESS": {
   "f": "CoachDetailScreen",
   "hu": "MÉRSÉKELT KÉSZENLÉT"
  },
+ "Machine": {
+  "f": "strings",
+  "hu": "Gép"
+ },
+ "Machine Chest Press": {
+  "f": "catalog",
+  "hu": "Mellnyomó gép"
+ },
+ "Machine Shoulder Press": {
+  "f": "catalog",
+  "hu": "Vállnyomó gép"
+ },
  "Main navigation position": {
   "f": "SettingsMainScreen",
   "hu": "Fő navigáció helye"
+ },
+ "Maintain load": {
+  "f": "strings",
+  "hu": "Terhelés tartása"
+ },
+ "Maintain the current load until performance is consistent and controlled.": {
+  "f": "strings",
+  "hu": "Maradjon a jelenlegi terhelés, amíg a teljesítés stabil és kontrollált nem lesz."
  },
  "Maintenance in progress.": {
   "f": "BackupRestoreScreen",
   "hu": "Karbantartás folyamatban."
  },
+ "Make sure the bench is stable. Lower only through a pain-free shoulder range and keep the elbows moving backward.": {
+  "f": "catalog",
+  "hu": "A pad legyen stabil. Csak fájdalommentes vállmozgástartományban engedd magad, a könyök hátrafelé haladjon."
+ },
  "Manage": {
   "f": "SettingsMainScreen",
   "hu": "Kezelés"
+ },
+ "Manage device backups with the file picker": {
+  "f": "strings",
+  "hu": "Eszközön tárolt biztonsági mentések kezelése fájlválasztóval"
  },
  "Mandatory foreground workout notifications may still appear.": {
   "f": "PermissionsScreen",
   "hu": "A kötelező, aktív edzéshez tartozó rendszerértesítések megmaradhatnak."
  },
+ "Manual input (without GPS)": {
+  "f": "strings",
+  "hu": "Kézi adatbevitel (GPS nélkül)"
+ },
  "Map": {
-  "f": "MapAppearanceSelector"
+  "f": "MapAppearanceSelector",
+  "hu": "Térkép"
+ },
+ "Mar": {
+  "f": "LogTabScreen"
+ },
+ "March": {
+  "f": "LogTabScreen"
  },
  "Matching history: {0}": {
   "f": "StudioCoachDomainPanels",
   "hu": "Megfelelő előzmény: {0}"
  },
  "Matte": {
-  "f": "CustomThemeColorControls",
+  "f": "StudioPaletteCategories",
   "hu": "Matt"
  },
  "Matte Basalt & Sandstone": {
@@ -2838,9 +4529,24 @@
   "f": "HealthTodayStatusSheet",
   "hu": "Max. pulzus"
  },
+ "Maximum heart rate": {
+  "f": "strings",
+  "hu": "Maximális pulzus"
+ },
+ "May": {
+  "f": "LogTabScreen"
+ },
  "Measured samples per zone, not time": {
   "f": "ExternalHeartRateZones",
   "hu": "Mért minták zónánként, nem időtartam"
+ },
+ "Measured work: {0} · Rest: {1}": {
+  "f": "strings",
+  "hu": "Mért munka: {0} · Pihenő: {1}"
+ },
+ "Measurement": {
+  "f": "strings",
+  "hu": "Mérés típusa"
  },
  "Measurement #{0}": {
   "f": "LogWorkoutDetailScreen",
@@ -2858,9 +4564,21 @@
   "f": "HealthWeightEntrySheet",
   "hu": "Mérés dátuma"
  },
+ "Measurement pause: {0}": {
+  "f": "strings",
+  "hu": "Mérési szünet: {0}"
+ },
+ "Measurement recorded": {
+  "f": "strings",
+  "hu": "Mérés rögzítve"
+ },
  "Measurement results": {
   "f": "HealthRecordBrowser",
   "hu": "Mérési eredmények"
+ },
+ "Measures only the current set. It does not advance or complete it; review and confirm the time afterwards.": {
+  "f": "strings",
+  "hu": "Csak az aktuális sorozatot méri. Nem léptet és nem jelöli készre; az időt utána ellenőrizheted és rögzítheted."
  },
  "Migration Incomplete": {
   "f": "MainActivity"
@@ -2869,9 +4587,25 @@
   "f": "HealthTodayStatusSheet",
   "hu": "Min. pulzus"
  },
+ "Minimum / maximum: {0} / {1} kg": {
+  "f": "strings",
+  "hu": "Minimum / maximum: {0} / {1} kg"
+ },
+ "Minimum heart rate": {
+  "f": "strings",
+  "hu": "Minimális pulzus"
+ },
  "Minute": {
   "f": "JournalDateTimePicker",
   "hu": "Perc"
+ },
+ "Minutes": {
+  "f": "strings",
+  "hu": "Perc"
+ },
+ "Minutes per workout": {
+  "f": "strings",
+  "hu": "Edzésidő (perc)"
  },
  "Missing exercise: ": {
   "f": "NativeStatusRows202",
@@ -2884,6 +4618,9 @@
  "Mixed": {
   "f": "ProgramCard",
   "hu": "Vegyes"
+ },
+ "Mixed (home + gym)": {
+  "f": "StudioProfileOptionLabels"
  },
  "Mode change preview": {
   "f": "StudioWorkoutModesDialog",
@@ -2915,6 +4652,14 @@
   "f": "HomeCoachAdviceCard",
   "hu": "Kissé visszafogott terhelés"
  },
+ "Modified Push-Up": {
+  "f": "catalog",
+  "hu": "Térdelős fekvőtámasz"
+ },
+ "Modified at source: {0}": {
+  "f": "strings",
+  "hu": "Forrásban módosítva: {0}"
+ },
  "Modified in source": {
   "f": "HealthRecordBrowser",
   "hu": "Forrásban módosítva"
@@ -2922,6 +4667,9 @@
  "Modify": {
   "f": "CalendarPlannerScreen",
   "hu": "Módosítás"
+ },
+ "Mon": {
+  "f": "LogTabScreen"
  },
  "Monthly (1–60)": {
   "f": "GoalsEditDialog"
@@ -2950,6 +4698,10 @@
   "f": "StudioStatisticsScreen",
   "hu": "Legtöbb ismétlés edzésenként"
  },
+ "Mountain Climber": {
+  "f": "catalog",
+  "hu": "Hegymászó"
+ },
  "Move": {
   "f": "CalendarPlannerScreen",
   "hu": "Áthelyezés"
@@ -2966,6 +4718,10 @@
   "f": "TrainPilotPageLayout",
   "hu": "Mozgatás jobbra"
  },
+ "Move the ankle through a full pain-free range. Briefly contract the calves at the top.": {
+  "f": "catalog",
+  "hu": "A bokát teljes, fájdalommentes mozgástartományban mozgasd. Felül röviden feszíts rá."
+ },
  "Move up": {
   "f": "TrainPilotPageLayout",
   "hu": "Mozgatás fel"
@@ -2978,12 +4734,27 @@
   "f": "ExerciseDetailMetadata",
   "hu": "Mozdulatminta"
  },
+ "Muscle": {
+  "f": "strings",
+  "hu": "Izomcsoport"
+ },
  "Muscle Load": {
   "f": "MuscleHeatmapCard"
+ },
+ "Muscle building": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Muscle group": {
+  "f": "strings",
+  "hu": "Izomcsoport"
  },
  "Muscle group / Category": {
   "f": "AddCustomExerciseDialog",
   "hu": "Izomcsoport / Kategória"
+ },
+ "Muscle load": {
+  "f": "strings",
+  "hu": "Izom-anatómia terhelés"
  },
  "Muscle load of the selected workout based on recorded sets.": {
   "f": "MuscleHeatmapCard"
@@ -2999,6 +4770,10 @@
   "f": "SettingsMainScreen",
   "hu": "Felszerelésem"
  },
+ "NEXT WORKOUT": {
+  "f": "strings",
+  "hu": "KÖVETKEZŐ EDZÉS"
+ },
  "NEXT WORKOUT DAY": {
   "f": "StudioCoachDomainPanels",
   "hu": "KÖVETKEZŐ EDZÉSNAP"
@@ -3007,6 +4782,10 @@
   "f": "CoachDetailScreen",
   "hu": "NINCS MÉRT ADAT"
  },
+ "Name": {
+  "f": "strings",
+  "hu": "Név"
+ },
  "Native background controller did not confirm startup.": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "A natív háttérvezérlő nem igazolta vissza az indítást."
@@ -3014,6 +4793,14 @@
  "Native session could not be prepared.": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "A natív munkamenet nem készíthető elő."
+ },
+ "Negative Pull-Up": {
+  "f": "catalog",
+  "hu": "Negatív húzódzkodás"
+ },
+ "New Personal Record!": {
+  "f": "strings",
+  "hu": "Új Egyéni Rekord!"
  },
  "New Weight Entry": {
   "f": "HealthWeightEntrySheet",
@@ -3035,6 +4822,10 @@
   "f": "ProgramsListScreen",
   "hu": "Új program"
  },
+ "New program copy saved.": {
+  "f": "strings",
+  "hu": "Az új programmásolat mentve."
+ },
  "New set": {
   "f": "ActiveStrengthWorkoutScreen",
   "hu": "Új sorozat"
@@ -3046,6 +4837,10 @@
  "New workout day": {
   "f": "StudioProgramManagementControls",
   "hu": "Új edzésnap"
+ },
+ "Next": {
+  "f": "strings",
+  "hu": "Következő"
  },
  "Next hour": {
   "f": "StudioHourlyStepsChart",
@@ -3059,9 +4854,16 @@
   "f": "ExternalWorkoutImportPanel",
   "hu": "Következő oldal"
  },
+ "Next point": {
+  "f": "TrainPilotChartSelection"
+ },
  "Next set": {
   "f": "CustomThemePreview",
   "hu": "Következő sorozat"
+ },
+ "Next target per set: {0}": {
+  "f": "strings",
+  "hu": "Következő cél sorozatonként: {0}"
  },
  "Next workout": {
   "f": "StudioCoachDomainPanels",
@@ -3087,6 +4889,10 @@
   "f": "ProgressVolumeAndMuscle",
   "hu": "Még nincs rögzített PR rekord. Fejezz be egy edzést a PR-ek számításához!"
  },
+ "No active BLE background connection.": {
+  "f": "strings",
+  "hu": "Nincs aktív BLE háttérkapcsolat."
+ },
  "No active calories fetched yet today from {0}. Resting energy is accounted separately.": {
   "f": "HealthTodayStatusSheet",
   "hu": "A kiválasztott szolgáltatótól ({0}) ma még nem érkezett aktív kalória adat. A nyugalmi energia külön kerül elszámolásra."
@@ -3099,8 +4905,28 @@
   "f": "StudioWorkoutModesDialog",
   "hu": "Nincs aktív program"
  },
+ "No active program.": {
+  "f": "strings",
+  "hu": "Nincs aktív program."
+ },
+ "No application available to open the link.": {
+  "f": "strings",
+  "hu": "Nincs alkalmazás a hivatkozás megnyitásához."
+ },
+ "No available program day.": {
+  "f": "strings",
+  "hu": "Nincs elérhető programnap."
+ },
+ "No background refresh scheduled.": {
+  "f": "strings",
+  "hu": "Nincs ütemezett háttérfrissítés."
+ },
  "No calendar action to undo": {
   "f": "CalendarFeedback"
+ },
+ "No clear recommendation": {
+  "f": "strings",
+  "hu": "Nincs egyértelmű javaslat"
  },
  "No confirmation arrived for the workout handover.": {
   "f": "NativeStatusRows202",
@@ -3199,6 +5025,18 @@
   "f": "ExerciseAlternativesSection",
   "hu": "Nincs találat ezzel a szűrővel."
  },
+ "No matching exercise.": {
+  "f": "strings",
+  "hu": "Nincs megfelelő gyakorlat."
+ },
+ "No matching exercises.": {
+  "f": "strings",
+  "hu": "Nincs találat."
+ },
+ "No matching workouts": {
+  "f": "strings",
+  "hu": "Nincs találat ezekkel a feltételekkel"
+ },
  "No matching, comparable history for this exercise in the last 90 days.": {
   "f": "StudioCoachDomainPanels",
   "hu": "Az elmúlt 90 napból nincs megfelelő, összehasonlítható előzmény ehhez a gyakorlathoz."
@@ -3259,6 +5097,10 @@
   "f": "LogWorkoutDetailScreen",
   "hu": "Nincs útvonal"
  },
+ "No safe workout for the selected profile.": {
+  "f": "strings",
+  "hu": "Nincs biztonsággal javasolható edzés ezzel a profillal."
+ },
  "No saved completed sets yet.": {
   "f": "StudioStatisticsScreen",
   "hu": "Még nincs mentett, befejezett sorozat."
@@ -3296,6 +5138,10 @@
  "No steps data fetched yet today from {0}. Daily target: {1} steps.": {
   "f": "HealthTodayStatusSheet",
   "hu": "Ma még nem érkezett lépésadat a kiválasztott szolgáltatótól ({0}). Napi cél: {1} lépés."
+ },
+ "No stored individual measurements for this day and filter.": {
+  "f": "strings",
+  "hu": "Nincs tárolt egyedi mérés ehhez a naphoz és szűréshez."
  },
  "No successful sync for more than 3 days": {
   "f": "GoogleCloudSyncCard",
@@ -3343,6 +5189,10 @@
   "f": "StudioDailyHealthStatus",
   "hu": "Még nincs igazolt szinkron"
  },
+ "No video in original catalog": {
+  "f": "strings",
+  "hu": "Az eredeti katalógusban nincs videó"
+ },
  "No watch connected": {
   "f": "HomeScreen",
   "hu": "Nincs órakapcsolat"
@@ -3367,6 +5217,14 @@
   "f": "HealthWeightAndGoals",
   "hu": "Még nincs rögzített testsúlymérés."
  },
+ "No weight measurements yet.": {
+  "f": "strings",
+  "hu": "Még nincs rögzített testsúly."
+ },
+ "No workout on this date.": {
+  "f": "strings",
+  "hu": "Erre a napra nincs edzés."
+ },
  "No workout selected": {
   "f": "LogWorkoutDetailScreen",
   "hu": "Nincs kiválasztott edzés"
@@ -3379,6 +5237,10 @@
   "f": "ExternalWorkoutImportPanel",
   "hu": "Nincs edzés ezen az oldalon."
  },
+ "No workouts recorded yet": {
+  "f": "strings",
+  "hu": "Még nincs rögzített edzésed"
+ },
  "Normal": {
   "f": "StudioCoachDomainPanels",
   "hu": "Normál"
@@ -3387,6 +5249,13 @@
   "f": "HomeCoachAdviceCard",
   "hu": "Tartható a megszokott terhelés"
  },
+ "Normal load": {
+  "f": "TrainPilotModels"
+ },
+ "Normal planned load is supported by the available signals.": {
+  "f": "strings",
+  "hu": "A rendelkezésre álló jelek alapján mehet a tervezett normál terhelés."
+ },
  "Not completed": {
   "f": "LogWorkoutDetailScreen",
   "hu": "Nem teljesített"
@@ -3394,6 +5263,14 @@
  "Not connected": {
   "f": "GoogleCloudSyncCard",
   "hu": "Nincs összekötve"
+ },
+ "Not enough compatible history. Start with a controlled, comfortable load.": {
+  "f": "strings",
+  "hu": "Nincs elegendő megfelelő előzmény. Kezdj kontrollált, kényelmes terheléssel."
+ },
+ "Not enough history for this exercise": {
+  "f": "strings",
+  "hu": "Nincs elég előzmény ehhez a gyakorlathoz"
  },
  "Not enough recent data": {
   "f": "TrainPilotStrings"
@@ -3406,6 +5283,10 @@
   "f": "HomeCoachAdviceCard",
   "hu": "Még nincs elég friss adat. A Coach oldalon megnézheted az előzményeket és a részleteket."
  },
+ "Not enough recent data. Consider your previous performance and how you feel today.": {
+  "f": "strings",
+  "hu": "Nincs elég friss adat. A korábbi teljesítményt és a mai közérzetedet vedd alapul."
+ },
  "Not granted": {
   "f": "OnboardingFullPermissions",
   "hu": "Nincs engedély"
@@ -3413,6 +5294,10 @@
  "Not provided": {
   "f": "ExerciseFeedbackChips",
   "hu": "Nincs megadva"
+ },
+ "Not recommended for beginners": {
+  "f": "strings",
+  "hu": "Kezdőnek nem javasolt"
  },
  "Not run yet": {
   "f": "GoogleCloudSyncCard",
@@ -3438,9 +5323,23 @@
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Figyelem: {0} másodperc különbség (Bal: {1} mp • Jobb: {2} mp)."
  },
+ "Notice": {
+  "f": "strings",
+  "hu": "Értesítés"
+ },
+ "Notification permission is required for the BLE foreground service.": {
+  "f": "strings",
+  "hu": "Értesítési engedély szükséges a BLE előtérszolgáltatáshoz."
+ },
  "Notifications": {
   "f": "NativeOnboardingPermissions",
   "hu": "Értesítések"
+ },
+ "Nov": {
+  "f": "LogTabScreen"
+ },
+ "November": {
+  "f": "LogTabScreen"
  },
  "Number of weeks": {
   "f": "CalendarPlannerScreen",
@@ -3457,6 +5356,12 @@
  "Obliques": {
   "f": "TrainPilotModels"
  },
+ "Oct": {
+  "f": "LogTabScreen"
+ },
+ "October": {
+  "f": "LogTabScreen"
+ },
  "Off": {
   "f": "GoogleCloudSyncCard",
   "hu": "Ki"
@@ -3468,6 +5373,14 @@
  "Off · your chosen language stays": {
   "f": "StudioLanguageSelector"
  },
+ "Offline route · {0} GPS points": {
+  "f": "strings",
+  "hu": "Offline útvonalnézet · {0} GPS-pont"
+ },
+ "Omitted to fit the time budget": {
+  "f": "strings",
+  "hu": "Kihagyva az időkeret miatt"
+ },
  "On": {
   "f": "GoogleCloudSyncCard",
   "hu": "Be"
@@ -3475,6 +5388,13 @@
  "One timestamped heart rate reading available": {
   "f": "HealthTodayStatusSheet",
   "hu": "Egy időbélyeges pulzusmérés érhető el"
+ },
+ "One-Arm Dumbbell Row": {
+  "f": "catalog",
+  "hu": "Egykezes evezés"
+ },
+ "One-arm row": {
+  "f": "StudioProfileOptionLabels"
  },
  "Only a new phone workout can be started; reconcile the watch state first.": {
   "f": "NativeStatusRows202",
@@ -3496,9 +5416,17 @@
   "f": "StudioCoachDomainPanels",
   "hu": "Csak az érintetlen sorozatok súlya változik. RIR, teljesítettség, idő és mérés nem keletkezik."
  },
+ "Open Health / refresh": {
+  "f": "strings",
+  "hu": "Egészség / frissítés megnyitása"
+ },
  "Open Health Connect app permissions from Android settings.": {
   "f": "StudioPlatformAccess",
   "hu": "Az Android-beállításokban nyisd meg a Health Connect alkalmazásengedélyeit."
+ },
+ "Open JSON": {
+  "f": "strings",
+  "hu": "JSON Megnyitás"
  },
  "Open TrainPilot Coach": {
   "f": "HealthTodayStatusSheet",
@@ -3516,6 +5444,14 @@
   "f": "HealthTodayStatusSheet",
   "hu": "Edzésprogramok megnyitása >"
  },
+ "Open and close the legs rhythmically while raising the arms. Land softly; use a stepping version for lower impact.": {
+  "f": "catalog",
+  "hu": "Ritmusosan nyisd-zárd a lábakat és emeld a karokat. Puhán érkezz; alacsony terheléshez lépegetve is végezhető."
+ },
+ "Open calendar": {
+  "f": "strings",
+  "hu": "Naptár megnyitása"
+ },
  "Open date picker": {
   "f": "LogTabScreen",
   "hu": "Dátumválasztó megnyitása"
@@ -3531,9 +5467,17 @@
  "Open in external browser / YouTube": {
   "f": "ExerciseVideoDialog"
  },
+ "Open journal": {
+  "f": "strings",
+  "hu": "Napló megnyitása"
+ },
  "Open on YouTube ↗": {
   "f": "OfflineExerciseVideoDialog",
   "hu": "Megnyitás a YouTube-ban ↗"
+ },
+ "Open programs": {
+  "f": "strings",
+  "hu": "Programok megnyitása"
  },
  "Open recorded route": {
   "f": "LogTabScreen",
@@ -3543,9 +5487,17 @@
   "f": "ExternalRoutePreview",
   "hu": "Mentett útvonal megnyitása"
  },
+ "Open weight journal": {
+  "f": "strings",
+  "hu": "Testsúlynapló megnyitása"
+ },
  "Open workout": {
   "f": "WorkoutHomeWidget",
   "hu": "Edzés megnyitása"
+ },
+ "Open ›": {
+  "f": "strings",
+  "hu": "Megnyitás ›"
  },
  "Operation failed. Check your input and reopen.": {
   "f": "VmPrograms",
@@ -3584,15 +5536,24 @@
  "Other phone languages use English": {
   "f": "StudioLanguageSelector"
  },
+ "Out of bed": {
+  "f": "strings",
+  "hu": "Ágyon kívül"
+ },
  "Outdoor": {
   "f": "TrainPilotModels",
   "hu": "Kültéri"
  },
  "Outdoor GPS": {
-  "f": "TrainPilotStrings"
+  "f": "TrainPilotStrings",
+  "hu": "Szabadtéri GPS"
  },
  "Outdoor Run (GPS)": {
   "f": "TrainPilotModels"
+ },
+ "Outdoor Tracking": {
+  "f": "strings",
+  "hu": "Kültéri Követés"
  },
  "Outdoor Workout": {
   "f": "TrainPilotStrings"
@@ -3610,9 +5571,16 @@
  "Outdoor walk": {
   "f": "OutdoorGpsDashboard"
  },
+ "Outdoor workout": {
+  "f": "NativeMainMenu",
+  "hu": "Szabadtéri edzés"
+ },
  "Outdoor workout measured data": {
   "f": "LogWorkoutDetailScreen",
   "hu": "Kültéri edzés mért adatai"
+ },
+ "Outdoors / street workout": {
+  "f": "StudioProfileOptionLabels"
  },
  "Overall workout feedback": {
   "f": "ExerciseFeedbackChips",
@@ -3625,9 +5593,16 @@
   "f": "ExternalWorkoutImportPanel",
   "hu": "Átfedő edzés – nincs összevonás"
  },
+ "Own": {
+  "f": "TrainPilotModels"
+ },
  "Own estimate": {
   "f": "CoachDetailScreen",
   "hu": "Saját becslés"
+ },
+ "Oxygen saturation": {
+  "f": "strings",
+  "hu": "Véroxigénszint"
  },
  "PLANNED": {
   "f": "StudioCoachDomainPanels",
@@ -3644,13 +5619,44 @@
   "f": "SettingsMainScreen",
   "hu": "Oldal elrendezése: koppints a fejléc ✎ gombjára a megnyitott oldalon."
  },
+ "Page {0}": {
+  "f": "strings",
+  "hu": "{0}. oldal"
+ },
  "Pain": {
   "f": "ExerciseFeedbackChips",
   "hu": "Fájdalom"
  },
+ "Pain / Discomfort": {
+  "f": "strings",
+  "hu": "Fájdalom / Kellemetlenség"
+ },
+ "Pain reported": {
+  "f": "strings",
+  "hu": "Fájdalomjelzés"
+ },
+ "Pain was reported in recent compatible sessions. Do not increase load.": {
+  "f": "strings",
+  "hu": "A legutóbbi megfelelő alkalmakban fájdalomjelzés volt. Nincs terhelésemelés."
+ },
+ "Paired dumbbell movements (presses, lunges, arms)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Parallel Bar Dip": {
+  "f": "catalog",
+  "hu": "Tolódzkodás"
+ },
+ "Part of the route has not arrived yet.": {
+  "f": "strings",
+  "hu": "Az útvonal egy része még nem érkezett meg."
+ },
  "Partial access": {
   "f": "PermissionsScreen",
   "hu": "Részleges hozzáférés"
+ },
+ "Partial daily data: previous values are awaiting a fresh read.": {
+  "f": "strings",
+  "hu": "Részleges napi adat: a korábbi értékek újraolvasásra várnak."
  },
  "Partial measurement": {
   "f": "JournalWorkoutHealthSummary",
@@ -3675,6 +5681,18 @@
   "f": "IntervalTimerService",
   "hu": "Szünetel"
  },
+ "Paused variation": {
+  "f": "strings",
+  "hu": "Megállítással végzett változat"
+ },
+ "Pec Deck Fly": {
+  "f": "catalog",
+  "hu": "Tárogatás pec-deck gépen"
+ },
+ "Pendlay Row": {
+  "f": "catalog",
+  "hu": "Pendlay-evezés"
+ },
  "Perfect symmetry between left ({0} s) and right ({1} s) sides!": {
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Tökéletes szimmetria a bal ({0} mp) és jobb ({1} mp) oldal között!"
@@ -3684,17 +5702,33 @@
   "hu": "Engedély szükséges"
  },
  "Permissions": {
-  "f": "TrainPilotStrings"
+  "f": "OnboardingProgress"
  },
  "Permissions and sync": {
   "f": "OnboardingFullPermissions",
   "hu": "Engedélyek és szinkron"
+ },
+ "Personal A/B plan preview": {
+  "f": "strings",
+  "hu": "Személyes A/B edzésterv előnézete"
+ },
+ "Personal Record Details": {
+  "f": "strings",
+  "hu": "Rekord Részletei"
  },
  "Personal Records": {
   "f": "TrainPilotStrings"
  },
  "Personal Workout Planner": {
   "f": "TrainPilotStrings"
+ },
+ "Personal record": {
+  "f": "strings",
+  "hu": "Személyes csúcs"
+ },
+ "Personal workout planner": {
+  "f": "strings",
+  "hu": "Személyes Edzéstervező"
  },
  "Personalized {0} Plan ({1})": {
   "f": "VmStarterProfile"
@@ -3718,6 +5752,10 @@
   "f": "WorkoutSummaryScreen",
   "hu": "A fotóművelet nem sikerült. Próbáld újra."
  },
+ "Photo unavailable on this device.": {
+  "f": "strings",
+  "hu": "A fotó nem érhető el ezen a készüléken."
+ },
  "Photos": {
   "f": "ProgressTabScreen",
   "hu": "Fotók"
@@ -3733,6 +5771,22 @@
   "f": "FeedbackLevelStrip",
   "hu": "Válassz szintet"
  },
+ "Pike Push-Up": {
+  "f": "catalog",
+  "hu": "Pike fekvőtámasz"
+ },
+ "Place the feet on a stable raised surface. Keep the core braced and control the elbow position.": {
+  "f": "catalog",
+  "hu": "A láb stabil emelt felületen legyen. Tarts feszes törzset és kontrollált könyökhelyzetet."
+ },
+ "Place the hands closer than shoulder width. Keep the torso braced and lower yourself under control.": {
+  "f": "catalog",
+  "hu": "A kezek legyenek a vállszélességnél közelebb. Tartsd feszesen a törzset és kontrolláltan engedd le magad."
+ },
+ "Plan adjustments": {
+  "f": "strings",
+  "hu": "Tervmódosítások"
+ },
  "Plan workouts": {
   "f": "CalendarPlannerScreen",
   "hu": "Tervezés"
@@ -3742,6 +5796,10 @@
  },
  "Plank Hold": {
   "f": "DemoDataProvider"
+ },
+ "Planned": {
+  "f": "strings",
+  "hu": "Tervezett"
  },
  "Planned workout": {
   "f": "TrainPilotModels",
@@ -3765,6 +5823,26 @@
   "f": "OfflineExerciseVideoDialog",
   "hu": "Lejátszási helyzet"
  },
+ "Plyometric Push-Up": {
+  "f": "catalog",
+  "hu": "Robbanékony fekvőtámasz"
+ },
+ "Positive measured time is automatically recorded when stopped.": {
+  "f": "strings",
+  "hu": "Leállításkor a pozitív mért idő automatikusan rögzül."
+ },
+ "Preacher Curl": {
+  "f": "catalog",
+  "hu": "Scott-pados bicepszhajlítás"
+ },
+ "Precise location permission and system location must be enabled. The workout remains available without GPS.": {
+  "f": "strings",
+  "hu": "Pontos helyengedély és bekapcsolt rendszerhely szükséges. Az edzés GPS nélkül is használható."
+ },
+ "Precise location permission is required for GPS measurement.": {
+  "f": "strings",
+  "hu": "A GPS-méréshez pontos helyengedély szükséges."
+ },
  "Precise location permission is required for GPS tracking. Without permission, 0 m will be recorded.": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "A GPS-méréshez pontos helymeghatározási engedély szükséges. Engedély nélkül 0 m kerül rögzítésre."
@@ -3772,6 +5850,26 @@
  "Preparing…": {
   "f": "StudioCoachDomainPanels",
   "hu": "Előkészítés…"
+ },
+ "Prerequisites are satisfied; this alone does not prove the job is running.": {
+  "f": "strings",
+  "hu": "A szükséges feltételek rendben vannak; ez önmagában nem igazolja a futást."
+ },
+ "Press the dumbbells overhead from shoulder height, then lower them slowly under control.": {
+  "f": "catalog",
+  "hu": "Vállmagasságból nyomd a súlyokat a fej fölé, majd lassan engedd vissza."
+ },
+ "Press the kettlebell overhead from the rack position with a braced torso. Do not overarch the lower back.": {
+  "f": "catalog",
+  "hu": "Rack helyzetből, feszes törzzsel nyomd a kettlebellt fej fölé. Ne homoríts túl."
+ },
+ "Press the platform with one leg under control. Do not lock the knee or let it collapse inward.": {
+  "f": "catalog",
+  "hu": "Egy lábbal nyomd a platformot kontrolláltan. A térdet ne zárd ki és ne engedd befelé esni."
+ },
+ "Press with one arm on an incline bench without rotating the torso. Start with a light trial weight.": {
+  "f": "catalog",
+  "hu": "Ferde padon egy karral nyomj, a törzs ne forduljon el. Kezdj könnyű próbasúllyal."
  },
  "Preview": {
   "f": "CustomThemeEditorSheet",
@@ -3781,17 +5879,36 @@
   "f": "StudioCoachDomainPanels",
   "hu": "Programmódosítás előnézete"
  },
+ "Preview variation": {
+  "f": "strings",
+  "hu": "Variáció előnézete"
+ },
  "Preview · sample data": {
   "f": "CustomThemePreview",
   "hu": "Előnézet · mintaadatok"
+ },
+ "Previous": {
+  "f": "strings",
+  "hu": "Előző"
+ },
+ "Previous exercise": {
+  "f": "strings",
+  "hu": "Előző gyakorlat"
  },
  "Previous hour": {
   "f": "StudioHourlyStepsChart",
   "hu": "Előző óra"
  },
+ "Previous journal": {
+  "f": "strings",
+  "hu": "Korábbi napló"
+ },
  "Previous month": {
   "f": "JournalDateTimePicker",
   "hu": "Előző hónap"
+ },
+ "Previous point": {
+  "f": "TrainPilotChartSelection"
  },
  "Previous training mode restored.": {
   "f": "VmStudioModes",
@@ -3804,6 +5921,10 @@
  "Previous year": {
   "f": "CompactDatePickerDialog",
   "hu": "Előző év"
+ },
+ "Previous: {0}": {
+  "f": "strings",
+  "hu": "Előző: {0}"
  },
  "Previously deleted": {
   "f": "ExternalWorkoutImportPanel",
@@ -3833,12 +5954,20 @@
   "f": "VmHealthWeight",
   "hu": "Elsődleges forrás: Samsung Health"
  },
+ "Prisoner Squat": {
+  "f": "catalog",
+  "hu": "Tarkóra tett kézzel guggolás"
+ },
  "Privacy & Permissions": {
   "f": "TrainPilotStrings"
  },
  "Privacy Policy": {
   "f": "SettingsMainScreen",
   "hu": "Adatvédelmi tájékoztató"
+ },
+ "Privacy notice": {
+  "f": "strings",
+  "hu": "Adatkezelési tájékoztató"
  },
  "Private Photo Gallery": {
   "f": "TrainPilotStrings"
@@ -3851,9 +5980,16 @@
   "f": "LogRouteMapScreen",
   "hu": "Privát, rögzített GPS-útvonal"
  },
+ "Private workout photos": {
+  "f": "strings",
+  "hu": "Privát edzésfotók"
+ },
  "Processing…": {
   "f": "ExternalWorkoutImportPanel",
   "hu": "Feldolgozás…"
+ },
+ "Profile": {
+  "f": "OnboardingProgress"
  },
  "Profile & New Plan": {
   "f": "TrainPilotStrings"
@@ -3882,6 +6018,10 @@
   "f": "StudioWorkoutModesDialog",
   "hu": "Program-összehasonlítás: "
  },
+ "Program day": {
+  "f": "strings",
+  "hu": "Programnap"
+ },
  "Program name": {
   "f": "ProgramsListScreen",
   "hu": "Program neve (pl. Kör futás & Erő)"
@@ -3903,10 +6043,15 @@
   "hu": "Program elmentve."
  },
  "Programs": {
-  "f": "TrainPilotStrings"
+  "f": "NativeMainMenu",
+  "hu": "Programok"
+ },
+ "Programs and days referenced by history or calendar cannot be removed.": {
+  "f": "strings",
+  "hu": "Naplóban vagy naptárban használt program és edzésnap nem törölhető."
  },
  "Progress": {
-  "f": "CustomThemePreview",
+  "f": "NativeMainMenu",
   "hu": "Fejlődés"
  },
  "Progression": {
@@ -3932,8 +6077,46 @@
   "f": "VmHealthJournal",
   "hu": "A szolgáltató nem adott át alvásfázisbontást (csak teljes időtartam)"
  },
+ "Pseudo Planche Push-Up": {
+  "f": "catalog",
+  "hu": "Pseudo planche fekvőtámasz"
+ },
+ "Pull": {
+  "f": "catalog",
+  "hu": "Pull"
+ },
+ "Pull the rope toward the face so the hands finish beside it. Return under control without swinging the torso.": {
+  "f": "catalog",
+  "hu": "A kötelet az arc felé húzd, a két kéz az arc mellé érkezzen. Kontrolláltan engedd vissza, törzsből ne lendíts."
+ },
+ "Pull-Up": {
+  "f": "catalog",
+  "hu": "Húzódzkodás"
+ },
  "Pull-up": {
-  "f": "DemoDataProvider"
+  "f": "StudioProfileOptionLabels"
+ },
+ "Pull-up bar": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Pull-ups, hanging and leg raises": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Push": {
+  "f": "catalog",
+  "hu": "Push"
+ },
+ "Push / pull": {
+  "f": "catalog",
+  "hu": "Toló / húzó"
+ },
+ "Push the hips back, keep the back neutral, then stand up by extending the hips.": {
+  "f": "catalog",
+  "hu": "A csípőt told hátra, a hát maradjon semleges, majd csípőnyújtással állj fel."
+ },
+ "Push-Up": {
+  "f": "catalog",
+  "hu": "Fekvőtámasz"
  },
  "Push-up": {
   "f": "DemoDataProvider"
@@ -3944,6 +6127,18 @@
  "Querying…": {
   "f": "StudioLiveWorkoutHealth",
   "hu": "Lekérdezés…"
+ },
+ "Quick A": {
+  "f": "catalog",
+  "hu": "Gyors A"
+ },
+ "Quick B": {
+  "f": "catalog",
+  "hu": "Gyors B"
+ },
+ "Quick Start": {
+  "f": "strings",
+  "hu": "Gyors Edzés Indítása"
  },
  "Quick Workout": {
   "f": "TrainPilotStrings"
@@ -3964,29 +6159,17 @@
   "f": "HomeScreen",
   "hu": "Gyors edzés és óra"
  },
- "READ_ACTIVE_CALORIES_BURNED": {
-  "f": "ExternalWorkoutMetrics",
-  "hu": "ActiveCaloriesBurnedRecord"
+ "R": {
+  "f": "strings",
+  "hu": "J"
  },
- "READ_DISTANCE": {
-  "f": "ExternalWorkoutMetrics",
-  "hu": "DistanceRecord"
+ "RDFit measurement (0xED)": {
+  "f": "strings",
+  "hu": "RDFit mérés (0xED)"
  },
- "READ_HEART_RATE": {
-  "f": "ExternalWorkoutMetrics",
-  "hu": "HeartRateRecord"
- },
- "READ_SPEED": {
-  "f": "ExternalWorkoutMetrics",
-  "hu": "SpeedRecord"
- },
- "READ_STEPS": {
-  "f": "ExternalWorkoutMetrics",
-  "hu": "StepsRecord"
- },
- "READ_TOTAL_CALORIES_BURNED": {
-  "f": "ExternalWorkoutMetrics",
-  "hu": "TotalCaloriesBurnedRecord"
+ "REM": {
+  "f": "strings",
+  "hu": "REM"
  },
  "RIGHT SIDE": {
   "f": "TrainPilotStrings"
@@ -3994,6 +6177,19 @@
  "RIR (Reserve: 0–10)": {
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "RIR (Tartalék: 0–10)"
+ },
+ "RIR-based (maintain 1-2 RIR)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Rack with safeties": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Raise straight or slightly bent legs without swinging. Progress to this only after a stable hang and knee raise.": {
+  "f": "catalog",
+  "hu": "Nyújtott vagy enyhén hajlított lábbal emelj lendítés nélkül. Csak stabil függés és térdemelés után."
+ },
+ "Raised platform for step-ups and jumps": {
+  "f": "StudioProfileOptionLabels"
  },
  "Range: {0}–{1} bpm": {
   "f": "HealthReadingRows",
@@ -4030,6 +6226,13 @@
   "f": "HealthTodayStatusSheet",
   "hu": "Pontos típus: {0} • Nyugalmi pulzus: {1} • Tartomány: {2}"
  },
+ "Ready": {
+  "f": "OutdoorGpsDashboard"
+ },
+ "Ready to measure": {
+  "f": "strings",
+  "hu": "Mérésre kész"
+ },
  "Ready to start": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "Indításra kész"
@@ -4039,6 +6242,14 @@
  },
  "Recent Measurements": {
   "f": "TrainPilotStrings"
+ },
+ "Recent load /100": {
+  "f": "strings",
+  "hu": "Legutóbbi terhelés /100"
+ },
+ "Recent pain feedback: do not increase load for the affected exercise.": {
+  "f": "strings",
+  "hu": "Friss fájdalomjelzés: az érintett gyakorlatnál ne emelj terhelést."
  },
  "Recenter map": {
   "f": "TrainPilotStrings"
@@ -4070,9 +6281,21 @@
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Rögzítés"
  },
+ "Record GPS route": {
+  "f": "strings",
+  "hu": "GPS-útvonal rögzítése"
+ },
+ "Record distance and time manually, or start GPS tracking separately. GPS stores only total distance and time; enter indoor distance manually.": {
+  "f": "catalog",
+  "hu": "Rögzítsd a megtett kilométert és az időt kézzel, vagy indíts külön GPS-mérést. A GPS csak összesített távot és időt tárol; beltéren add meg a távot kézzel."
+ },
  "Record set ({0}) ✓": {
   "f": "ActiveTimedWorkoutScreen",
   "hu": "Sorozat rögzítése ({0}) ✓"
+ },
+ "Recorded duration": {
+  "f": "strings",
+  "hu": "Rögzített időtartam"
  },
  "Recorded pause": {
   "f": "JournalExternalWorkoutMetrics",
@@ -4096,6 +6319,18 @@
  "Recovery History": {
   "f": "HealthTodayStatusSheet",
   "hu": "Regenerációs előzmények"
+ },
+ "Recovery failed. Local recovery files were retained.": {
+  "f": "strings",
+  "hu": "A helyreállítás nem sikerült. A helyi helyreállító fájlok megmaradtak."
+ },
+ "Reduce load": {
+  "f": "strings",
+  "hu": "Terhelés csökkentése"
+ },
+ "References in programs or history block deletion.": {
+  "f": "strings",
+  "hu": "Programban vagy naplóban használt gyakorlat nem törölhető."
  },
  "Refresh": {
   "f": "StudioDailyHealthStatus",
@@ -4133,9 +6368,29 @@
   "f": "ProgressVolumeAndMuscle",
   "hu": "Relatív sorozatterhelés, nem fáradtság."
  },
+ "Reload": {
+  "f": "strings",
+  "hu": "Újratöltés"
+ },
+ "Reload stored data": {
+  "f": "strings",
+  "hu": "Tárolt adatok újraolvasása"
+ },
  "Remaining: {0} s": {
   "f": "ActiveTimedWorkoutScreen",
   "hu": "Hátra: {0} mp"
+ },
+ "Remember a compatible RDFit watch first.": {
+  "f": "strings",
+  "hu": "Előbb jegyezz meg egy kompatibilis RDFit órát."
+ },
+ "Remember watch": {
+  "f": "strings",
+  "hu": "Óra megjegyzése"
+ },
+ "Remembered for this activity. Starts only on explicit workout start.": {
+  "f": "strings",
+  "hu": "Ehhez a mozgáshoz megjegyezzük. Csak kifejezett edzésindításkor kapcsol be."
  },
  "Remove": {
   "f": "StudioProgramManagementControls",
@@ -4144,6 +6399,10 @@
  "Remove exercise?": {
   "f": "StudioProgramManagementControls",
   "hu": "Gyakorlat eltávolítása?"
+ },
+ "Remove favorite": {
+  "f": "strings",
+  "hu": "Eltávolítás a kedvencekből"
  },
  "Remove from favorites": {
   "f": "ExerciseDetailScreen",
@@ -4181,6 +6440,10 @@
   "f": "IntervalSettingsScreen",
   "hu": "Ismétlések (körök)"
  },
+ "Repetitions / time": {
+  "f": "strings",
+  "hu": "Ismétlés / idő"
+ },
  "Replan": {
   "f": "CalendarPlannerScreen",
   "hu": "Újratervezés"
@@ -4197,6 +6460,14 @@
   "f": "StudioWorkoutModesDialog",
   "hu": "Ismétlés: "
  },
+ "Request": {
+  "f": "strings",
+  "hu": "Lekérdezés"
+ },
+ "Required fields or YouTube URL are invalid.": {
+  "f": "strings",
+  "hu": "Érvénytelen kötelező mező vagy YouTube-hivatkozás."
+ },
  "Requires separate access and Android scheduling.": {
   "f": "PermissionsScreen",
   "hu": "Külön engedély és Android-ütemezés szükséges."
@@ -4208,27 +6479,81 @@
   "f": "TrainPilotPageLayout",
   "hu": "Alaphelyzet"
  },
+ "Reset stopwatch": {
+  "f": "strings",
+  "hu": "Stopper nullázása"
+ },
  "Reset the set stopwatch first.": {
   "f": "NativeStatusText",
   "hu": "Előbb nullázd a sorozat stopperét."
  },
+ "Resistance Band Biceps Curl": {
+  "f": "catalog",
+  "hu": "Gumiszalagos bicepszezés"
+ },
+ "Resistance Band Chest Press": {
+  "f": "catalog",
+  "hu": "Gumiszalagos mellnyomás"
+ },
+ "Resistance Band Face Pull": {
+  "f": "catalog",
+  "hu": "Gumiszalagos face pull"
+ },
+ "Resistance Band Lat Pulldown": {
+  "f": "catalog",
+  "hu": "Gumiszalagos lehúzás"
+ },
+ "Resistance Band Overhead Press": {
+  "f": "catalog",
+  "hu": "Gumiszalagos vállnyomás"
+ },
+ "Resistance Band Pallof Press": {
+  "f": "catalog",
+  "hu": "Gumiszalagos Pallof-nyomás"
+ },
  "Resistance Band Row": {
-  "f": "DemoDataProvider"
+  "f": "DemoDataProvider",
+  "hu": "Gumiszalagos evezés"
+ },
+ "Resistance Band Triceps Pushdown": {
+  "f": "catalog",
+  "hu": "Gumiszalagos tricepsz lenyomás"
  },
  "Resistance band": {
-  "f": "TrainPilotModels"
+  "f": "TrainPilotModels",
+  "hu": "Gumiszalag"
  },
  "Resistance band / Kettlebell": {
   "f": "AddCustomExerciseDialog",
   "hu": "Gumiszalag / Kettlebell"
  },
+ "Resistance-band A/B": {
+  "f": "catalog",
+  "hu": "Gumiszalagos A/B"
+ },
  "Resolve overlap": {
   "f": "ExternalWorkoutImportPanel",
   "hu": "Átfedés feloldása"
  },
+ "Respiratory rate": {
+  "f": "strings",
+  "hu": "Légzésszám"
+ },
  "Rest": {
   "f": "IntervalTimerService",
   "hu": "Pihenő"
+ },
+ "Rest (s)": {
+  "f": "strings",
+  "hu": "Pihenő (mp)"
+ },
+ "Rest (seconds)": {
+  "f": "strings",
+  "hu": "Pihenő (másodperc)"
+ },
+ "Rest Timer": {
+  "f": "strings",
+  "hu": "Pihenőidő"
  },
  "Rest time": {
   "f": "IntervalSettingsScreen",
@@ -4237,6 +6562,14 @@
  "Rest timer": {
   "f": "StudioRestTimerDock",
   "hu": "Pihenőidő"
+ },
+ "Rest your upper arms flat against the preacher pad. Lower the bar under control without hyperextending the elbows at the bottom, then curl back up.": {
+  "f": "catalog",
+  "hu": "Támaszd a felkart teljes hosszában a Scott-padra. Engedd le kontrolláltan a rudat a könyök túlfeszítése nélkül, majd hajlítsd vissza."
+ },
+ "Rest your upper back against a stable bench with the padded bar across your hips. Drive through your heels to full hip extension without hyperextending your lower back.": {
+  "f": "catalog",
+  "hu": "Lapockád támaszkodjon stabil padra, a rúd párnázva a csípőhajlaton. Feszítsd meg a farizmot és told fel a csípőt vízszintesig a derék túlfeszítése nélkül."
  },
  "Rest: ": {
   "f": "StudioWorkoutModesDialog",
@@ -4250,6 +6583,10 @@
   "f": "StudioTodayStatusGrid",
   "hu": "Nyugalmi pulzus"
  },
+ "Resting heart rate": {
+  "f": "strings",
+  "hu": "Nyugalmi pulzus"
+ },
  "Resting: {0} bpm": {
   "f": "HealthReadingRows",
   "hu": "Nyugalmi: {0} bpm"
@@ -4257,6 +6594,14 @@
  "Resting: {0} • Peak: {1}": {
   "f": "HealthTodayStatusSheet",
   "hu": "Nyugalmi: {0} • Csúcs: {1}"
+ },
+ "Restore": {
+  "f": "strings",
+  "hu": "Visszaállítás"
+ },
+ "Restore ZIP": {
+  "f": "strings",
+  "hu": "ZIP Visszaállítás"
  },
  "Restore failed.": {
   "f": "VmBackupSettings",
@@ -4278,6 +6623,14 @@
   "f": "IntervalTimerService",
   "hu": "Folytatás"
  },
+ "Resume operation": {
+  "f": "strings",
+  "hu": "Művelet folytatása"
+ },
+ "Resume unfinished workout": {
+  "f": "strings",
+  "hu": "Félbehagyott edzés folytatása"
+ },
  "Resuming on the watch cannot be requested.": {
   "f": "NativeStatusRows202",
   "hu": "Az órás folytatás nem kérhető."
@@ -4289,9 +6642,24 @@
  "Retry Migration": {
   "f": "MainActivity"
  },
+ "Retry recording": {
+  "f": "strings",
+  "hu": "Rögzítés újrapróbálása"
+ },
+ "Returning beginner": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Reverse Crunch": {
+  "f": "catalog",
+  "hu": "Fordított hasprés"
+ },
  "Review Proposal": {
   "f": "StudioCoachDomainPanels",
   "hu": "Javaslat áttekintése"
+ },
+ "Review and maintain earlier backups": {
+  "f": "strings",
+  "hu": "Korábbi mentések vizsgálata és karbantartása"
  },
  "Revoke Google access": {
   "f": "GoogleCloudSyncCard",
@@ -4329,12 +6697,38 @@
   "f": "CustomThemeColorWheel",
   "hu": "Külső kör: szín · Belső mező: világosság és telítettség"
  },
+ "Romanian deadlift": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Round {0} / {1}. The workout pause button pauses this timer too.": {
+  "f": "strings",
+  "hu": "{0}. kör / {1}. A fejléc szünetgombja a mérést is szünetelteti."
+ },
+ "Rounds": {
+  "f": "strings",
+  "hu": "Körök"
+ },
+ "Route": {
+  "f": "strings",
+  "hu": "Útvonal"
+ },
+ "Run": {
+  "f": "OutdoorGpsDashboard"
+ },
+ "Run / Walk": {
+  "f": "strings",
+  "hu": "Futás / Séta"
+ },
  "Run, walk, cycle with GPS": {
   "f": "TrainPilotStrings"
  },
  "Running": {
   "f": "ActiveWorkoutLiveBar",
   "hu": "Fut"
+ },
+ "Russian Twist": {
+  "f": "catalog",
+  "hu": "Ülő törzsfordítás"
  },
  "Same equipment": {
   "f": "ExerciseAlternativesSection",
@@ -4355,6 +6749,10 @@
  "Sample – weekly volume": {
   "f": "CustomThemePreview",
   "hu": "Minta – heti edzésvolumen"
+ },
+ "Samples: {0}": {
+  "f": "strings",
+  "hu": "Minták: {0}"
  },
  "Samsung Energy": {
   "f": "HealthReadingRows",
@@ -4384,6 +6782,17 @@
   "f": "NativeStatusRows202",
   "hu": "Samsung Health: hozzáférés ellenőrzése…"
  },
+ "Samsung energy /100": {
+  "f": "strings",
+  "hu": "Samsung energia /100"
+ },
+ "Samsung energy and TrainPilot's estimate are separate. Pain and heavy effort can limit readiness. Only recent, identifiable Samsung readings are used; missing values stay empty.": {
+  "f": "strings",
+  "hu": "A Samsung-pontszám és a TrainPilot becslése külön számítás. Fájdalom és nagy terhelés korlátozhatja a készenlétet. Csak friss, azonosítható Samsung-mérést használunk; a hiányzó értékek üresen maradnak."
+ },
+ "Sat": {
+  "f": "LogTabScreen"
+ },
  "Saturation": {
   "f": "CustomThemeColorWheel",
   "hu": "Telítettség"
@@ -4392,9 +6801,25 @@
   "f": "ExerciseFeedbackChips",
   "hu": "Mentés"
  },
+ "Save JSON": {
+  "f": "strings",
+  "hu": "JSON Mentés"
+ },
  "Save and record": {
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Mentés és rögzítés"
+ },
+ "Save as new program": {
+  "f": "strings",
+  "hu": "Mentés új programként"
+ },
+ "Save configuration": {
+  "f": "strings",
+  "hu": "Beállítás mentése"
+ },
+ "Save program": {
+  "f": "strings",
+  "hu": "Program mentése"
  },
  "Save program name": {
   "f": "ProgramEditorScreen",
@@ -4436,18 +6861,62 @@
   "f": "HealthWorkoutEnergyDay",
   "hu": "Mentett edzések mért energiája (nem napi összeg)"
  },
+ "Scan (60 s)": {
+  "f": "strings",
+  "hu": "Keresés (60 mp)"
+ },
+ "Scapular Pull-Up": {
+  "f": "catalog",
+  "hu": "Lapockás húzódzkodás"
+ },
  "Scapular muscles": {
   "f": "TrainPilotModels"
+ },
+ "Schedule": {
+  "f": "strings",
+  "hu": "Edzésritmus"
+ },
+ "Search YouTube (not a confirmed video)": {
+  "f": "strings",
+  "hu": "YouTube-keresés (nem ellenőrzött videó)"
+ },
+ "Search exercises": {
+  "f": "strings",
+  "hu": "Gyakorlat keresése"
  },
  "Search exercises…": {
   "f": "ExerciseLibraryScreen",
   "hu": "Gyakorlat keresése…"
+ },
+ "Search on YouTube": {
+  "f": "strings",
+  "hu": "Keresés a YouTube-on"
+ },
+ "Search workouts or exercises": {
+  "f": "strings",
+  "hu": "Keresés edzésre vagy gyakorlatra"
  },
  "Search workouts...": {
   "f": "TrainPilotStrings"
  },
  "Search, filter, swap": {
   "f": "TrainPilotStrings"
+ },
+ "Seated Cable Row": {
+  "f": "catalog",
+  "hu": "Ülő csigás evezés"
+ },
+ "Seated Calf Raise": {
+  "f": "catalog",
+  "hu": "Ülő vádliemelés"
+ },
+ "Seated Leg Curl": {
+  "f": "catalog",
+  "hu": "Ülő lábhajlítás gépen"
+ },
+ "Seated, brace the back of your upper arm against your inner thigh. Curl the dumbbell without momentum, then lower slowly on each side.": {
+  "f": "catalog",
+  "hu": "Ülve támaszd a felkar hátulját a belső combodhoz. Lendület nélkül hajlítsd a könyököt, majd lassan engedd vissza a súlyt oldalanként."
  },
  "Secondary": {
   "f": "CustomThemeColorControls",
@@ -4456,6 +6925,16 @@
  "Secondary muscles": {
   "f": "ExerciseDetailMetadata",
   "hu": "Másodlagos izmok"
+ },
+ "Secure anchor for band pulls and presses": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Secure band anchor": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Select": {
+  "f": "strings",
+  "hu": "Kiválasztás"
  },
  "Select a bar for details.": {
   "f": "ProgressVolumeAndMuscle",
@@ -4497,6 +6976,10 @@
   "f": "StudioHealthMetricsBrowser",
   "hu": "Jelölj ki két napot az időszak megtekintéséhez."
  },
+ "Selected day: {0}": {
+  "f": "strings",
+  "hu": "Kiválasztott nap: {0}"
+ },
  "Selected program was not found": {
   "f": "ProgramsListScreen",
   "hu": "A kiválasztott program már nem található"
@@ -4512,6 +6995,12 @@
  "Sending the watch resume request failed. Try again.": {
   "f": "NativeStatusRows202",
   "hu": "Az órás folytatáskérés küldése nem sikerült. Próbáld újra."
+ },
+ "Sep": {
+  "f": "LogTabScreen"
+ },
+ "September": {
+  "f": "LogTabScreen"
  },
  "Session energy, active/total split unavailable.": {
   "f": "JournalExternalWorkoutMetrics",
@@ -4556,6 +7045,10 @@
   "f": "StudioStrengthSetCard",
   "hu": "Sorozat műveletek"
  },
+ "Set an appropriate amount of assistance, pull the chest upward, and return under control.": {
+  "f": "catalog",
+  "hu": "Állíts megfelelő rásegítést, húzd a mellkast felfelé és kontrolláltan engedd vissza."
+ },
  "Set complete": {
   "f": "StudioCompactControls",
   "hu": "Sorozat kész"
@@ -4563,6 +7056,10 @@
  "Set completed": {
   "f": "StudioStrengthSetCard",
   "hu": "Sorozat teljesítve"
+ },
+ "Set distribution in the past 30 days": {
+  "f": "strings",
+  "hu": "Elmúlt 30 nap sorozat-eloszlása"
  },
  "Set goals": {
   "f": "WeeklyGoals",
@@ -4579,6 +7076,14 @@
   "f": "ActiveTimedWorkoutScreen",
   "hu": "Célidő beállítása:"
  },
+ "Set the pad above the ankle and keep the back against the support. Curl and return under control.": {
+  "f": "catalog",
+  "hu": "Állítsd a párnát a boka fölé, a hát maradjon a támlán. Hajlíts és engedj vissza kontrolláltan."
+ },
+ "Set the pad just below your hip crease. Hinge down with a neutral spine, then squeeze your glutes and hamstrings to return to a straight line without hyperextending.": {
+  "f": "catalog",
+  "hu": "Állítsd a párnát a csípőcsont alá. Semleges gerinccel ereszkedj le csípőből, majd a farizom és a combhajlító megfeszítésével emelkedj vissza egyenes vonalig."
+ },
  "Set up equipment": {
   "f": "ExerciseMusclePicker",
   "hu": "Felszerelés beállítása"
@@ -4586,6 +7091,10 @@
  "Set up permissions": {
   "f": "NativeOnboardingPermissions",
   "hu": "Engedélyek beállítása"
+ },
+ "Set workout minutes and equipment first in Settings → Training profile. No exercise or weight is guessed.": {
+  "f": "strings",
+  "hu": "Előbb add meg az edzésidőt és felszerelést a Beállítások → Edzésprofil alatt. Nem találgatunk gyakorlatot vagy súlyt."
  },
  "Sets": {
   "f": "CustomThemePreview",
@@ -4604,7 +7113,12 @@
   "hu": "A beállítás nem menthető."
  },
  "Settings": {
-  "f": "TrainPilotStrings"
+  "f": "NativeMainMenu",
+  "hu": "Beállítások"
+ },
+ "Settings & privacy": {
+  "f": "strings",
+  "hu": "Beállítások & Adatvédelem"
  },
  "Setup was interrupted. You can retry or skip.": {
   "f": "NativeOnboardingPermissions",
@@ -4614,6 +7128,10 @@
   "f": "NativeStatusText",
   "hu": "Több óra csatlakozik; nem egyértelmű az átadás célja."
  },
+ "Shift the shoulders slightly in front of the hands while keeping the torso braced. Use only after developing stable push-up technique.": {
+  "f": "catalog",
+  "hu": "A vállakat enyhén told a kéz elé, a törzs maradjon feszes. Csak stabil fekvőtámasz-technika után."
+ },
  "Short description / note": {
   "f": "ProgramsListScreen",
   "hu": "Rövid leírás / megjegyzés"
@@ -4622,8 +7140,11 @@
   "f": "WorkoutFeedbackPopup",
   "hu": "Rövid megjegyzés…"
  },
+ "Shoulder press": {
+  "f": "StudioProfileOptionLabels"
+ },
  "Shoulders": {
-  "f": "ExerciseMuscleRegion",
+  "f": "NativeProgressQuery",
   "hu": "Váll"
  },
  "Show less": {
@@ -4642,25 +7163,122 @@
   "f": "BackupRestoreScreen",
   "hu": "Bejelentkezés Google-fiókkal"
  },
+ "Single Arm Dumbbell Shoulder Press": {
+  "f": "catalog",
+  "hu": "Egykezes vállból nyomás"
+ },
+ "Single Leg Dumbbell RDL": {
+  "f": "catalog",
+  "hu": "Egylábas román felhúzás"
+ },
+ "Single Leg Glute Bridge": {
+  "f": "catalog",
+  "hu": "Egylábas csípőemelés"
+ },
+ "Single dumbbell": {
+  "f": "strings",
+  "hu": "Egy kézisúlyzó"
+ },
+ "Single dumbbell (1)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Single-Arm Dumbbell Chest Press": {
+  "f": "catalog",
+  "hu": "Egykezes kézisúlyzós fekvenyomás"
+ },
+ "Single-Arm Incline Dumbbell Chest Press": {
+  "f": "catalog",
+  "hu": "Egykezes ferdepados kézisúlyzós nyomás"
+ },
+ "Single-Arm Kettlebell Press": {
+  "f": "catalog",
+  "hu": "Egykezes kettlebell vállnyomás"
+ },
+ "Single-Arm Kettlebell Row": {
+  "f": "catalog",
+  "hu": "Egykezes kettlebell evezés"
+ },
+ "Single-Leg Press": {
+  "f": "catalog",
+  "hu": "Egylábas lábtoló"
+ },
+ "Single-Leg Seated Leg Curl": {
+  "f": "catalog",
+  "hu": "Egylábas ülő lábhajlítás"
+ },
+ "Single-Leg Squat": {
+  "f": "catalog",
+  "hu": "Egylábas guggolás támasz mellett"
+ },
+ "Single-dumbbell movements (goblet squat, one-arm row)": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Sit in the calf raise machine with pads secured over your thighs. Lower your heels for a full stretch, then press up onto the balls of your feet and pause briefly.": {
+  "f": "catalog",
+  "hu": "Ülj be a vádligépbe a combpárna alá. Engedd le a sarkad teljes nyújtásig, majd nyomd fel magad lábujjhegyre és tartsd meg röviden a felső ponton."
+ },
+ "Sit in the machine at a comfortable starting width, squeeze the thigh pads together smoothly without jerking, then return slowly.": {
+  "f": "catalog",
+  "hu": "Ülj be a gépbe kényelmes nyitási szöggel, zárd össze a combpárnákat kontrolláltan rángatás nélkül, majd lassan engedd vissza."
+ },
+ "Sit securely in the machine, brace your pelvis, press the thigh pads outward under control, pause briefly, and return smoothly.": {
+  "f": "catalog",
+  "hu": "Ülj stabilan a gépben, támaszd meg a medencét, majd told szét a combpárnákat kontrolláltan, tartsd meg röviden a szélső ponton, és engedd vissza."
+ },
+ "Sit with bent knees and a slightly reclined, braced torso. Rotate your ribcage under control from side to side rather than just swinging your arms.": {
+  "f": "catalog",
+  "hu": "Ülj hajlított térddel, enyhén hátradöntött de egyenes törzzsel. Forgasd a vállövet kontrolláltan egyik oldalról a másikra pusztán a karok csapkodása helyett."
+ },
+ "Skate": {
+  "f": "OutdoorGpsDashboard"
+ },
  "Skating": {
   "f": "QuickWorkoutHubSheet",
   "hu": "Görkorcsolya"
+ },
+ "Skeletal muscle mass": {
+  "f": "strings",
+  "hu": "Vázizomtömeg"
  },
  "Skip": {
   "f": "NativeOnboardingPermissions",
   "hu": "Kihagyás"
  },
+ "Skip and save": {
+  "f": "strings",
+  "hu": "Kihagyás és mentés"
+ },
  "Skip for now": {
   "f": "OnboardingFullPermissions",
   "hu": "Most kihagyom"
+ },
+ "Skip rest": {
+  "f": "strings",
+  "hu": "Pihenő kihagyása"
+ },
+ "Skipped": {
+  "f": "strings",
+  "hu": "Kihagyva"
  },
  "Sleep": {
   "f": "StudioHealthMetricsBrowser",
   "hu": "Alvás"
  },
+ "Sleep (minutes)": {
+  "f": "strings",
+  "hu": "Alvás (perc)"
+ },
  "Sleep Details • {0}": {
   "f": "HealthTodayStatusSheet",
   "hu": "Alvás részletek • {0}"
+ },
+ "Sleep details": {
+  "f": "strings",
+  "hu": "Alvásrészletek"
+ },
+ "Sleep score": {
+  "f": "strings",
+  "hu": "Alváspontszám"
  },
  "Sleep stages": {
   "f": "HealthRecordBrowser",
@@ -4669,6 +7287,26 @@
  "Sleep stages recorded (deep, REM, light)": {
   "f": "VmHealthJournal",
   "hu": "Részletes alvásfázisok rögzítve (mély, REM, könnyű alvás)"
+ },
+ "Sleep stages: {0}": {
+  "f": "strings",
+  "hu": "Alvásfázisok: {0}"
+ },
+ "Sleeping": {
+  "f": "strings",
+  "hu": "Alvás"
+ },
+ "Small load increase": {
+  "f": "strings",
+  "hu": "Kis súlylépés"
+ },
+ "Some interval settings could not be saved. Check: work 1–3600 s, rest 0–3600 s, rounds 1–100, at most 24 hours.": {
+  "f": "strings",
+  "hu": "Nem sikerült minden intervallumbeállítást menteni. Ellenőrizd: munka 1–3600 mp, pihenő 0–3600 mp, körök 1–100, legfeljebb 24 óra."
+ },
+ "Sound": {
+  "f": "strings",
+  "hu": "Hang"
  },
  "Sound Alerts": {
   "f": "TrainPilotStrings"
@@ -4720,20 +7358,100 @@
   "f": "JournalWorkoutHealthSummary",
   "hu": "Forrás: TrainPilot WearOS"
  },
+ "Source: {0}": {
+  "f": "strings",
+  "hu": "Forrás: {0}"
+ },
  "Sources, watch & sync": {
   "f": "HealthTabScreen",
   "hu": "Források, óra és szinkron"
  },
+ "Speed": {
+  "f": "strings",
+  "hu": "Sebesség"
+ },
+ "Split": {
+  "f": "strings",
+  "hu": "Felosztás"
+ },
+ "Squat / press": {
+  "f": "catalog",
+  "hu": "Guggolás / nyomás"
+ },
+ "Squat Jump": {
+  "f": "catalog",
+  "hu": "Guggolásból felugrás"
+ },
  "Stabilizer muscles": {
   "f": "TrainPilotModels"
+ },
+ "Stable bench designed for lifting": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Stable low bar": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Stable support / wall / chair": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Stand in a stable stance, lower the hips, then stand up. Let the knees track with the feet.": {
+  "f": "catalog",
+  "hu": "Állj stabil terpeszbe, engedd a csípőd lefelé, majd állj fel. A térd kövesse a lábfejet."
+ },
+ "Stand on one leg and use a stable support if needed. Lower only as far as you can keep the knee and pelvis controlled.": {
+  "f": "catalog",
+  "hu": "Egy lábon, szükség esetén stabil támaszt fogva ereszkedj csak addig, amíg a térd és a medence kontrollált marad."
+ },
+ "Stand on the band, keep the elbows by the torso, and curl without swinging.": {
+  "f": "catalog",
+  "hu": "Állj a szalagra, a könyök maradjon a törzs mellett és hajlíts lendítés nélkül."
+ },
+ "Stand on the middle of the band, brace the torso, and press the hands overhead.": {
+  "f": "catalog",
+  "hu": "Állj a szalag közepére, tarts stabil törzset és nyomd a kezeket fej fölé."
+ },
+ "Stand perpendicular to a chest-height cable pulley. Hold the handle at your chest, then press straight out while resisting torso rotation on each side.": {
+  "f": "catalog",
+  "hu": "Állj oldalt a mellmagasságú csigának. Tartsd a fogantyút a mellkasod előtt, majd nyomd előre a karokat anélkül, hogy a törzsed elfordulna oldalanként."
+ },
+ "Stand shoulder-width apart with elbows tucked by your sides. Curl the bar up without swinging your torso, then lower under control.": {
+  "f": "catalog",
+  "hu": "Állj vállszéles terpeszben, könyököd maradjon a törzsed mellett. Lendület nélkül hajlítsd a kart a felső holtpontig, majd kontrolláltan engedd vissza."
+ },
+ "Stand with a braced core and slight elbow bend, raise the dumbbells to shoulder height without swinging, then lower under control.": {
+  "f": "catalog",
+  "hu": "Állj feszes törzzsel, enyhén hajlított könyökkel emeld a súlyzókat vállmagasságig lendület nélkül, majd kontrolláltan engedd vissza."
  },
  "Standard Hypertrophy": {
   "f": "HealthScreenShared",
   "hu": "Normál hipertrófia"
  },
+ "Standing Bodyweight Calf Raise": {
+  "f": "catalog",
+  "hu": "Álló vádliemelés"
+ },
+ "Standing Cable Fly": {
+  "f": "catalog",
+  "hu": "Álló csigás tárogatás"
+ },
+ "Standing Calf Raise Machine": {
+  "f": "catalog",
+  "hu": "Álló vádliemelés gépen"
+ },
+ "Standing or seated, brace your core to avoid leaning sideways. Press the dumbbell from shoulder height overhead, then lower under control on each side.": {
+  "f": "catalog",
+  "hu": "Állva vagy ülve tartsd feszesen a törzsed, ne dőlj oldalra. Nyomd a súlyzót vállmagasságból a fej fölé, majd kontrolláltan engedd vissza oldalanként."
+ },
  "Start": {
   "f": "StudioCompactRestControls",
   "hu": "Indít"
+ },
+ "Start GPS": {
+  "f": "OutdoorGpsDashboard"
+ },
+ "Start GPS measurement": {
+  "f": "strings",
+  "hu": "GPS-mérés indítása"
  },
  "Start Intervals": {
   "f": "TrainPilotStrings"
@@ -4741,11 +7459,19 @@
  "Start Planned Workout": {
   "f": "TrainPilotStrings"
  },
+ "Start Workout": {
+  "f": "strings",
+  "hu": "Edzés Indítása"
+ },
  "Start a short session right now": {
   "f": "TrainPilotStrings"
  },
  "Start and finish": {
   "f": "WorkoutRouteMapBox"
+ },
+ "Start at the top and lower yourself under control for 3–5 seconds. Begin from a safe step or platform.": {
+  "f": "catalog",
+  "hu": "Felső helyzetből 3–5 másodperc alatt engedd le magad kontrolláltan. Biztonságos fellépőről indulj."
  },
  "Start cautiously with a thorough warm-up. Follow Coach per-exercise advice and avoid forcing progression today.": {
   "f": "HomeCoachAdviceCard",
@@ -4755,6 +7481,37 @@
   "f": "CalendarPlannerScreen",
   "hu": "Kezdőnap"
  },
+ "Start each rep from a dead stop on the floor with your torso parallel to the ground. Row the bar explosively to your lower chest, then return it to the floor.": {
+  "f": "catalog",
+  "hu": "Minden ismétlés a talajról, nyugvó helyzetből indul a talajjal párhuzamos törzzsel. Húzd robbanékonyan a rudat az alsó mellkashoz, majd engedd vissza a földre."
+ },
+ "Start from a safe rack. Keep the torso braced and the knees tracking the feet. Safety arms are recommended.": {
+  "f": "catalog",
+  "hu": "Biztonságos állványból indulj. A törzs maradjon feszes, a térd kövesse a lábfejet. Biztosítókar ajánlott."
+ },
+ "Start indoor timer": {
+  "f": "OutdoorGpsDashboard"
+ },
+ "Start interval": {
+  "f": "strings",
+  "hu": "Intervallum indítása"
+ },
+ "Start lighter": {
+  "f": "strings",
+  "hu": "Könnyebb kezdés"
+ },
+ "Start lighter; recovery or recent load limits the recommendation.": {
+  "f": "strings",
+  "hu": "Kezdj könnyebben; a regeneráció vagy a legutóbbi terhelés korlátozza a javaslatot."
+ },
+ "Start on all fours with knees hovering just off the floor. Move opposite hand and foot together in small, controlled steps while keeping your back flat.": {
+  "f": "catalog",
+  "hu": "Négykézláb helyzetben emeld el a térdeket 2–3 cm-re a talajtól. Ellentétes kézzel és lábbal lépkedj kontrolláltan, vízszintes és stabil háttal."
+ },
+ "Start on watch": {
+  "f": "strings",
+  "hu": "Indítás órán"
+ },
  "Start the measurement first.": {
   "f": "NativeStatusText",
   "hu": "Előbb indítsd el a mérést."
@@ -4763,6 +7520,10 @@
   "f": "HomeCoachAdviceCard",
   "hu": "Kezdj bemelegítéssel, és kövesd a Coach gyakorlatonkénti javaslatait. A súlyváltoztatást a részletes előnézetben ellenőrizheted."
  },
+ "Start with dumbbells in front of your chin with palms facing you, rotate your wrists outward as you press overhead, and reverse the motion under control.": {
+  "f": "catalog",
+  "hu": "Indíts az állad előtt magad felé néző tenyérrel, majd a kinyomás közben forgasd kifelé a csuklót, és ugyanezen az íven engedd vissza."
+ },
  "Start workout": {
   "f": "WorkoutHomeWidget",
   "hu": "Edzés indítása"
@@ -4770,6 +7531,10 @@
  "Start workout with this": {
   "f": "ExerciseDetailScreen",
   "hu": "Edzés indítása ezzel"
+ },
+ "Start: {0}": {
+  "f": "strings",
+  "hu": "Kezdet: {0}"
  },
  "Starter profile & custom plan (A01)": {
   "f": "ProgramsListScreen",
@@ -4783,6 +7548,22 @@
   "f": "ActiveOutdoorGpsScreen",
   "hu": "GPS-szolgáltatás indul; visszaigazolásra vár…"
  },
+ "Starting load": {
+  "f": "strings",
+  "hu": "Kezdő terhelés"
+ },
+ "Starting: {0} kg · Change: {1} kg": {
+  "f": "strings",
+  "hu": "Kezdeti: {0} kg · Változás: {1} kg"
+ },
+ "Starting…": {
+  "f": "strings",
+  "hu": "Indítás…"
+ },
+ "Starts a new quick workout with this exercise.": {
+  "f": "strings",
+  "hu": "Új gyors edzést indít ezzel a gyakorlattal."
+ },
  "Statistics": {
   "f": "LogWorkoutDetailScreen",
   "hu": "Statisztikák"
@@ -4794,6 +7575,25 @@
  "Status colors": {
   "f": "CustomThemePreview",
   "hu": "Állapotjelzések"
+ },
+ "Status: {0} ({1})": {
+  "f": "strings",
+  "hu": "Állapot: {0} ({1})"
+ },
+ "Step / box / stairs": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Step forward under control, lower your back knee close to the floor, then drive through your front foot into the next step.": {
+  "f": "catalog",
+  "hu": "Lépj előre kontrolláltan, engedd le a hátsó térdet a talaj közelébe, majd az elülső lábbal tolva lépj tovább a következő ismétlésbe."
+ },
+ "Step onto a stable platform with one leg, then step back down under control. Count repetitions per leg and make sure the platform cannot tip.": {
+  "f": "catalog",
+  "hu": "Stabil fellépőre lépj fel az egyik lábbal, majd kontrolláltan lépj vissza. Ismétlés lábanként; a fellépő ne billenhessen meg."
+ },
+ "Step wide to the side, push your hips back and bend the stepping knee while keeping the trailing leg straight, then push back to the start on each side.": {
+  "f": "catalog",
+  "hu": "Lépj szélesen oldalra, told hátra a csípőt és hajlítsd a kilépő lábat, míg a másik láb nyújtva marad, majd térj vissza kiinduló helyzetbe oldalanként."
  },
  "Steps": {
   "f": "StudioStatisticsScreen",
@@ -4811,6 +7611,10 @@
   "f": "WeeklyGoals",
   "hu": "Lépés · 7 nap"
  },
+ "Stiff-Leg Deadlift": {
+  "f": "catalog",
+  "hu": "Merevlábas felhúzás"
+ },
  "Stop": {
   "f": "DistanceTrackingService",
   "hu": "Leállítás"
@@ -4818,6 +7622,10 @@
  "Stop and record": {
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "Leállítás és rögzítés"
+ },
+ "Stop interval": {
+  "f": "strings",
+  "hu": "Intervallum leállítása"
  },
  "Stop the interval measurement first.": {
   "f": "NativeStatusText",
@@ -4843,6 +7651,10 @@
   "f": "ActiveTimedWorkoutScreen",
   "hu": "Stopper fut ●"
  },
+ "Stopwatch · set {0}": {
+  "f": "strings",
+  "hu": "Stopper · {0}. sorozat"
+ },
  "Stopwatch • set {0} • target {1} s": {
   "f": "ActiveTimedWorkoutScreen",
   "hu": "Stopper • {0}. sorozat • célidő {1} mp"
@@ -4851,18 +7663,42 @@
   "f": "JournalHealthPanel",
   "hu": "A tárolt Health Connect / Samsung adat megmarad, de itt nem jelenik meg. Külső (importált) edzésnél a saját forrása látszik."
  },
+ "Stored individual measurements. Sources may overlap and are not added together. A daily summary may have no individual records.": {
+  "f": "strings",
+  "hu": "Tárolt egyedi mérések. Több forrás átfedhet; ezeket nem adjuk össze. Napi összesítéshez nem mindig tartozik egyedi mérés."
+ },
  "Strength": {
-  "f": "TrainPilotModels"
+  "f": "TrainPilotModels",
+  "hu": "Erő"
  },
  "Strength & 1RM": {
   "f": "TrainPilotStrings"
  },
  "Strength & Hypertrophy": {
-  "f": "DemoDataProvider"
+  "f": "StudioProfileOptionLabels"
+ },
+ "Strength gain": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Subtle 40 ms feedback when marking a set complete": {
+  "f": "strings",
+  "hu": "40 ms diszkrét haptikus jelzés szett kipipálásakor"
  },
  "Success": {
   "f": "CustomThemePreview",
   "hu": "Siker"
+ },
+ "Suggested load: {0} kg": {
+  "f": "strings",
+  "hu": "Javasolt terhelés: {0} kg"
+ },
+ "Suggested load: {0} kg per hand": {
+  "f": "strings",
+  "hu": "Javasolt terhelés: {0} kg/kéz"
+ },
+ "Suggested total load: {0} kg": {
+  "f": "strings",
+  "hu": "Javasolt összsúly: {0} kg"
  },
  "Suggested weights change only when workout history supports them. Approval saves progression rules; existing weights are not overwritten.": {
   "f": "StudioWorkoutModesDialog",
@@ -4871,9 +7707,31 @@
  "Summary": {
   "f": "TrainPilotStrings"
  },
+ "Sumo Deadlift": {
+  "f": "catalog",
+  "hu": "Szumó felhúzás – kétkezes rúddal"
+ },
+ "Sun": {
+  "f": "LogTabScreen"
+ },
+ "Superman Hold": {
+  "f": "catalog",
+  "hu": "Superman tartás"
+ },
  "Supplementary data source": {
   "f": "HealthSourcesContent",
   "hu": "Kiegészítő adatforrás"
+ },
+ "Support for split squats or hip thrusts": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Support the rear foot. Lower the hips vertically and drive back up through the front leg. Count repetitions per leg.": {
+  "f": "catalog",
+  "hu": "A hátsó láb legyen megtámasztva. Függőlegesen engedd a csípőt, az első lábbal told vissza magad. Ismétlés lábanként."
+ },
+ "Support yourself on the forearms and toes. Brace the abs and glutes, keep the body straight, and do not let the lower back sag.": {
+  "f": "catalog",
+  "hu": "Alkar és lábujjak a talajon. Has és farizom feszes, a test egyenes; ne essen be a derekad."
  },
  "Swap": {
   "f": "ExerciseDetailScreen",
@@ -4897,6 +7755,10 @@
  "Sync": {
   "f": "TrainPilotStrings"
  },
+ "Sync Drive": {
+  "f": "strings",
+  "hu": "Drive szinkron"
+ },
  "Sync Google Cloud": {
   "f": "GoogleCloudSyncCard",
   "hu": "Google Cloud szinkronizálása"
@@ -4908,6 +7770,10 @@
  "Sync also restores and merges data from Drive.": {
   "f": "BackupRestoreScreen",
   "hu": "A szinkron a felhőből is visszaállít és összefésül."
+ },
+ "Sync calendar": {
+  "f": "strings",
+  "hu": "Naptár szinkron"
  },
  "Sync completed by reading daily data directly.": {
   "f": "HealthConnectSyncRecovery"
@@ -4967,12 +7833,27 @@
   "f": "PermissionsScreen",
   "hu": "A használathoz rendszerengedély szükséges."
  },
+ "Systolic blood pressure": {
+  "f": "strings",
+  "hu": "Szisztolés vérnyomás"
+ },
+ "T-Bar Row": {
+  "f": "catalog",
+  "hu": "T-rudas evezés"
+ },
+ "T-bar / landmine": {
+  "f": "TrainPilotModels"
+ },
  "TODAY'S ADVICE": {
   "f": "TrainPilotStrings"
  },
  "TRAINPILOT / HEALTH": {
   "f": "HealthRecordBrowser",
   "hu": "TRAINPILOT / EGÉSZSÉG"
+ },
+ "Take a wide stance with toes pointed out and grip the bar inside your legs. Brace your core and drive the floor away while keeping the bar close to your shins.": {
+  "f": "catalog",
+  "hu": "Széles terpeszben, kifelé néző lábfejjel fogd meg a rudat a lábszárak között. Feszes törzzsel, a rudat a sípcsont mentén vezetve állj fel."
  },
  "Take back": {
   "f": "ActiveWorkoutLiveBar",
@@ -5009,6 +7890,10 @@
  "Target: {0}": {
   "f": "ActiveTimedWorkoutScreen",
   "hu": "Cél: {0}"
+ },
+ "Technique / core": {
+  "f": "catalog",
+  "hu": "Technika / törzs"
  },
  "The GPS measurement ID has changed.": {
   "f": "NativeStatusRows202",
@@ -5061,6 +7946,10 @@
   "f": "NativeStatusRows202",
   "hu": "A mentési hozzájárulás nem menthető. Próbáld újra."
  },
+ "The built-in template stays unchanged.": {
+  "f": "strings",
+  "hu": "A beépített program változatlan marad."
+ },
  "The calendar change cannot be saved.": {
   "f": "NativeStatusRows202",
   "hu": "A naptármódosítás nem menthető."
@@ -5083,6 +7972,10 @@
  "The change could not be saved. Refresh the recommendation and check that the active workout is finished.": {
   "f": "StudioCoachDomainPanels",
   "hu": "A programmódosítás nem menthető. Frissítsd a javaslatot, és ellenőrizd, hogy lezártad-e az aktív edzést."
+ },
+ "The change could not be saved. Try again after data replacement finishes.": {
+  "f": "strings",
+  "hu": "A módosítást nem sikerült menteni. Próbáld újra az adatcsere befejezése után."
  },
  "The change failed. Try again.": {
   "f": "NativeStatusText",
@@ -5214,6 +8107,10 @@
   "f": "NativeStatusRows202",
   "hu": "Az egészségügyi művelet megszakadt."
  },
+ "The health journal was replaced. Restart paging.": {
+  "f": "strings",
+  "hu": "Az egészségnapló közben lecserélődött. Kezdd újra a lapozást."
+ },
  "The health screen must be open.": {
   "f": "HealthSyncText",
   "hu": "Látható egészségképernyő szükséges."
@@ -5237,6 +8134,10 @@
  "The interval is still active or has changed.": {
   "f": "NativeStatusRows202",
   "hu": "Az intervallum még aktív vagy megváltozott."
+ },
+ "The last session was partial; establish consistent completion first.": {
+  "f": "strings",
+  "hu": "A legutóbbi edzés részleges volt; előbb legyen stabil a teljesítés."
  },
  "The log may have updated or data replacement is in progress. Please reopen the action.": {
   "f": "LogTabScreen",
@@ -5264,6 +8165,10 @@
  "The measurement target has changed.": {
   "f": "NativeStatusText",
   "hu": "A mérés célpontja megváltozott."
+ },
+ "The operation failed. Your data was kept.": {
+  "f": "strings",
+  "hu": "A művelet nem sikerült. Az adatok megmaradtak."
  },
  "The owner of the phone workout has changed.": {
   "f": "NativeStatusRows202",
@@ -5308,6 +8213,14 @@
  "The plan cannot be saved.": {
   "f": "NativeStatusRows202",
   "hu": "A terv nem menthető."
+ },
+ "The plan changed or could not be saved. Reopen it and check your input. Logged workouts remain available.": {
+  "f": "strings",
+  "hu": "Az alkalom megváltozott vagy nem menthető. Nyisd meg újra és ellenőrizd az adatokat. A naplózott edzések megmaradtak."
+ },
+ "The previous operation did not finish. Resume it or select another valid backup. Workout starts remain blocked until recovery completes.": {
+  "f": "strings",
+  "hu": "A korábbi művelet nem fejeződött be. Folytathatod a kiválasztott műveletet, vagy megadhatsz másik érvényes mentést. Az edzésindítás addig védetten tiltott."
  },
  "The program used in the preview changed in the meantime.": {
   "f": "NativeStatusRows202",
@@ -5369,6 +8282,10 @@
   "f": "NativeStatusRows202",
   "hu": "A függő natív edzéshez hiányzik a helyreállítható draft."
  },
+ "The route is not available on this device yet.": {
+  "f": "strings",
+  "hu": "Az útvonal még nem érhető el ezen a készüléken."
+ },
  "The save confirmation cannot be saved.": {
   "f": "NativeStatusRows202",
   "hu": "A mentés visszaigazolása nem menthető."
@@ -5387,6 +8304,14 @@
  "The screen has changed.": {
   "f": "NativeStatusRows202",
   "hu": "A képernyő megváltozott."
+ },
+ "The selected provider supplies daily totals (without duplication or adding overlapping data).": {
+  "f": "strings",
+  "hu": "A kiválasztott szolgáltató adatai képezik a napi aggregáció alapját (duplikáció és összeadás nélkül)."
+ },
+ "The set completes automatically after a positive time on both sides.": {
+  "f": "strings",
+  "hu": "Mindkét pozitív oldal után a sorozat automatikusan elkészül."
  },
  "The set could not be changed.": {
   "f": "NativeStatusText",
@@ -5440,9 +8365,17 @@
   "f": "NativeStatusRows202",
   "hu": "A stopper megszakadt. Folytasd vagy nullázd a mérést."
  },
+ "The suggestion cannot be applied or data changed. Open a fresh preview.": {
+  "f": "strings",
+  "hu": "A javaslat nem alkalmazható vagy az adatok megváltoztak. Készíts új előnézetet."
+ },
  "The synced exercise is not in the active workout view. Open the workout again.": {
   "f": "NativeStatusRows202",
   "hu": "A szinkronizált gyakorlat nem található az aktív edzés nézetében. Nyisd meg újra az edzést."
+ },
+ "The target is an RIR reserve, not a rep range. The prescription alone does not justify a load increase.": {
+  "f": "strings",
+  "hu": "A cél RIR-tartalék, nem ismétléstartomány. Nincs önmagában a célból számolt súlyemelés."
  },
  "The target of the GPS measurement has changed.": {
   "f": "NativeStatusRows202",
@@ -5467,6 +8400,10 @@
  "The unfinished workout will not be saved to the log. Previously saved workouts remain intact.": {
   "f": "StudioPausedWorkoutActions",
   "hu": "A félbehagyott edzés nem kerül a naplóba. A korábban mentett edzések megmaradnak."
+ },
+ "The upper target has been reached; repeat it consistently before making it harder.": {
+  "f": "strings",
+  "hu": "A felső cél már megvan, de a nehezítés előtt ismételd meg stabilan."
  },
  "The video cannot be played.": {
   "f": "OfflineExerciseVideoDialog",
@@ -5495,6 +8432,10 @@
  "The watch's takeover request cannot be fulfilled.": {
   "f": "NativeStatusRows202",
   "hu": "Az óra átvételi kérése nem teljesíthető."
+ },
+ "The weight journal could not be loaded.": {
+  "f": "strings",
+  "hu": "A testsúlynaplót nem sikerült betölteni."
  },
  "The workout ID has changed.": {
   "f": "NativeStatusRows202",
@@ -5620,6 +8561,9 @@
   "f": "NativeStatusRows202",
   "hu": "Az edzés tulajdonosa vagy állapota megváltozott."
  },
+ "Theme": {
+  "f": "OnboardingProgress"
+ },
  "Theme and layout": {
   "f": "SettingsMainScreen",
   "hu": "Téma és testreszabás"
@@ -5676,6 +8620,10 @@
   "f": "VmFinishWorkout",
   "hu": "Nincs hitelesen mért idő vagy rögzített sorozat. A mérés elvethető, de üres edzés nem menthető."
  },
+ "This background feature is not supported on this device.": {
+  "f": "strings",
+  "hu": "Ez a háttérfunkció nem támogatott a készüléken."
+ },
  "This custom theme will be permanently deleted.": {
   "f": "CustomThemeSection",
   "hu": "A saját téma végleg törlődik."
@@ -5684,12 +8632,20 @@
   "f": "NativeStatusRows202",
   "hu": "Ez a korábbi edzés nem támogatja az órás átadást; a telefonon biztonságosan folytatható."
  },
+ "This entry was changed or deleted. Close and reopen it.": {
+  "f": "strings",
+  "hu": "A bejegyzés közben megváltozott vagy törlődött. Zárd be, majd nyisd meg újra."
+ },
  "This health source is off.": {
   "f": "StudioPlatformAccess",
   "hu": "Ez az adatforrás ki van kapcsolva."
  },
  "This health source is switched off in privacy settings.": {
   "f": "NativePrivacyControls"
+ },
+ "This is a search, not an identified video.": {
+  "f": "strings",
+  "hu": "Ez keresés, nem konkrét bemutatóvideó."
  },
  "This local time does not exist due to a clock change. Choose another.": {
   "f": "JournalDateTimePicker",
@@ -5713,13 +8669,32 @@
   "f": "NativeStatusText",
   "hu": "Ez a sorozat nem időalapú."
  },
+ "This target has no reliable rep range; do not increase load automatically.": {
+  "f": "strings",
+  "hu": "Ehhez a célhoz nincs megbízható ismétléstartomány; ne emelj automatikusan terhelést."
+ },
  "This week": {
   "f": "NativeCardioProgressPanel",
   "hu": "Ez a hét"
  },
+ "This workout is no longer available.": {
+  "f": "strings",
+  "hu": "Ez az edzés már nem érhető el."
+ },
  "This workout will not be saved. This cannot be undone.": {
   "f": "ActiveWorkoutBottomBar",
   "hu": "A mostani edzés nem kerül mentésre. Nem visszavonható."
+ },
+ "Three sessions at the same load show consistent upper-target performance and suitable feedback.": {
+  "f": "strings",
+  "hu": "Három azonos terhelésű alkalommal stabil felső teljesítés és megfelelő visszajelzés látszik."
+ },
+ "Three sessions at the same load show declining performance. A small reduction may be appropriate.": {
+  "f": "strings",
+  "hu": "Három azonos terhelésű alkalom romló teljesítményt mutat. Indokolt lehet egy kis csökkentés."
+ },
+ "Thu": {
+  "f": "LogTabScreen"
  },
  "Tidying up old backups…": {
   "f": "NativeStatusRows202",
@@ -5736,6 +8711,10 @@
  "Time / rep record": {
   "f": "TrainPilotModels"
  },
+ "Time asleep (from stages)": {
+  "f": "strings",
+  "hu": "Alvással töltött idő (fázisokból)"
+ },
  "Time:": {
   "f": "CalendarPlannerScreen",
   "hu": "Időpont:"
@@ -5748,9 +8727,17 @@
   "f": "AddCustomExerciseDialog",
   "hu": "Időalapú gyakorlat (másodperc / perc mérés)"
  },
+ "Timer defaults": {
+  "f": "strings",
+  "hu": "Időzítő alapbeállításai"
+ },
  "Today": {
   "f": "StudioHealthMetricsBrowser",
   "hu": "Mai nap"
+ },
+ "Today readiness": {
+  "f": "strings",
+  "hu": "Mai készenlét"
  },
  "Today's Heart Rate": {
   "f": "HealthTodayStatusSheet",
@@ -5795,9 +8782,17 @@
   "f": "HealthTodayTileExtras",
   "hu": "Mai rekordok"
  },
+ "Today's status": {
+  "f": "strings",
+  "hu": "Mai állapot"
+ },
  "Today's status refreshed": {
   "f": "StudioTodayHeader",
   "hu": "Mai állapot frissítve"
+ },
+ "Today's workout": {
+  "f": "strings",
+  "hu": "Mai edzés"
  },
  "Today, {0}": {
   "f": "HomePlannedDateLine",
@@ -5810,6 +8805,14 @@
  "Today’s advice": {
   "f": "HomeScreen",
   "hu": "Mai javaslat"
+ },
+ "Today’s readiness calls for a lighter load; do not force progression.": {
+  "f": "strings",
+  "hu": "A mai készenlét könnyebb terhelést indokol; ne erőltesd a progressziót."
+ },
+ "Today’s readiness or recent difficulty limits an increase.": {
+  "f": "strings",
+  "hu": "A mai készenlét vagy a legutóbbi nehéz teljesítés korlátozza az emelést."
  },
  "Today’s status": {
   "f": "HomeScreen",
@@ -5839,6 +8842,10 @@
   "f": "NativeCardioProgressPanel",
   "hu": "Összesen"
  },
+ "Total calories": {
+  "f": "strings",
+  "hu": "Összes kalória"
+ },
  "Total daily energy": {
   "f": "HealthTodayStatusSheet",
   "hu": "Teljes napi energia"
@@ -5851,8 +8858,20 @@
   "f": "HealthTodayTileExtras",
   "hu": "Teljes kcal"
  },
+ "Total load": {
+  "f": "strings",
+  "hu": "Összesített súly"
+ },
+ "Track": {
+  "f": "strings",
+  "hu": "Nyomvonal"
+ },
  "Track Run": {
   "f": "ActiveTimedWorkoutScreen"
+ },
+ "TrainPilot": {
+  "f": "strings",
+  "hu": "TrainPilot"
  },
  "TrainPilot Wear OS – workout measurements": {
   "f": "HealthSourcesContent",
@@ -5865,6 +8884,10 @@
  "TrainPilot estimate": {
   "f": "HealthReadingRows",
   "hu": "TrainPilot-becslés"
+ },
+ "TrainPilot estimate /100": {
+  "f": "strings",
+  "hu": "TrainPilot becslés /100"
  },
  "TrainPilot estimate from available metrics; not a Samsung Health score.": {
   "f": "HealthReadingRows",
@@ -5889,6 +8912,10 @@
   "f": "GoogleCloudSyncCard",
   "hu": "A Google-nál is megszűnik a TrainPilot engedélye."
  },
+ "Training": {
+  "f": "NativeMainMenu",
+  "hu": "Edzés"
+ },
  "Training Plan {0}": {
   "f": "TrainPilotModels"
  },
@@ -5896,9 +8923,17 @@
   "f": "VmStudioModes",
   "hu": "Edzésmód elmentve."
  },
+ "Training profile": {
+  "f": "strings",
+  "hu": "Edzésprofil"
+ },
  "Training style": {
   "f": "PersonalPlannerModal",
   "hu": "Edzésstílus"
+ },
+ "Training volume": {
+  "f": "strings",
+  "hu": "Edzésmennyiség"
  },
  "Transfer in progress": {
   "f": "StudioWorkoutHandoverBar",
@@ -5908,12 +8943,27 @@
   "f": "ExerciseMuscleRegion",
   "hu": "Tricepsz"
  },
+ "Tue": {
+  "f": "LogTabScreen"
+ },
+ "Turn on Bluetooth.": {
+  "f": "strings",
+  "hu": "Kapcsold be a Bluetooth-t."
+ },
  "Turn on the phone's location services.": {
   "f": "NativeStatusText",
   "hu": "Kapcsold be a telefon helyszolgáltatását."
  },
  "Tutorial video": {
   "f": "ExerciseVideoDialog"
+ },
+ "Unable to open the Play Store.": {
+  "f": "strings",
+  "hu": "A Play Áruház nem nyitható meg."
+ },
+ "Unable to open the video.": {
+  "f": "strings",
+  "hu": "A videó nem nyitható meg."
  },
  "Unable to safely read your legacy workout data. Your records are intact, but migration could not finish. Please retry.": {
   "f": "MainActivity"
@@ -5925,6 +8975,10 @@
  "Unclosed intermediate time segment.": {
   "f": "NativeStatusRows202",
   "hu": "Lezáratlan köztes időszakasz."
+ },
+ "Understood": {
+  "f": "strings",
+  "hu": "Értem"
  },
  "Undo": {
   "f": "CalendarPlannerScreen",
@@ -5938,9 +8992,37 @@
   "f": "StudioWorkoutModesDialog",
   "hu": "Utolsó módváltás visszavonása"
  },
+ "Unfinished workout": {
+  "f": "strings",
+  "hu": "Félbehagyott edzés"
+ },
+ "Unit": {
+  "f": "strings",
+  "hu": "Egység"
+ },
+ "Unknown stage": {
+  "f": "strings",
+  "hu": "Ismeretlen fázis"
+ },
+ "Unnamed device": {
+  "f": "strings",
+  "hu": "Névtelen eszköz"
+ },
  "Unnamed program": {
   "f": "StudioWorkoutModesDialog",
   "hu": "Névtelen program"
+ },
+ "Unrack the bar onto your upper back. With soft knees and a neutral spine, hinge your hips back until you feel a hamstring stretch, then drive your hips forward to stand.": {
+  "f": "catalog",
+  "hu": "Vedd ki a rudat állványból a felső hátra. Enyhén hajlított térddel told hátra a csípőt semleges gerinccel, amíg a combhajlító feszül, majd térj vissza állásba."
+ },
+ "Unrack the bar resting across the front deltoids with elbows high. Squat down keeping an upright torso, then drive back up.": {
+  "f": "catalog",
+  "hu": "Vedd ki a rudat állványból az elülső vállakra támasztva, magas könyökkel. Egyenes törzzsel guggolj le kontrolláltan, majd nyomd fel magad."
+ },
+ "Unrack the barbell from a safe low rack or with a spotter while lying on the floor. Lower under control until your upper arms gently touch the floor, then press back up. Do not pull a heavy bar over your chest without a rack or spotter.": {
+  "f": "catalog",
+  "hu": "Stabil tartóról vagy segítővel vedd ki a rudat hanyatt fekve. Engedd le kontrolláltan, amíg a felkar hátulja finoman érinti a talajt, majd nyomd vissza. Ne húzd magadra a rudat állvány vagy segítő nélkül."
  },
  "Unsaved changes": {
   "f": "ProgramsListScreen",
@@ -5949,6 +9031,14 @@
  "Unsaved changes will be lost.": {
   "f": "JournalEditorDialog",
   "hu": "A nem mentett módosítások elvesznek."
+ },
+ "Unverified search, not a confirmed demonstration": {
+  "f": "strings",
+  "hu": "Nem ellenőrzött keresés, nem konkrét bemutatóvideó"
+ },
+ "Up": {
+  "f": "strings",
+  "hu": "Fel"
  },
  "Up Next": {
   "f": "TrainPilotStrings"
@@ -5961,6 +9051,10 @@
   "f": "CalendarPlannerScreen",
   "hu": "Terv frissítése"
  },
+ "Update step count from the selected RDFit watch every 5 minutes": {
+  "f": "strings",
+  "hu": "A kiválasztott RDFit óra lépésszámának 5 percenkénti frissítése"
+ },
  "Uploading and verifying the cloud backup…": {
   "f": "NativeStatusRows202",
   "hu": "Felhőmentés feltöltése és ellenőrzése…"
@@ -5968,12 +9062,76 @@
  "Upper Body Strength": {
   "f": "DemoDataProvider"
  },
+ "Upper body A": {
+  "f": "catalog",
+  "hu": "Felsőtest A"
+ },
+ "Upper body B": {
+  "f": "catalog",
+  "hu": "Felsőtest B"
+ },
+ "Use a grip narrower than your normal bench press, but not extremely narrow. Lower the bar under control.": {
+  "f": "catalog",
+  "hu": "A fogás legyen a normál fekvenyomásnál szűkebb, de ne extrém keskeny. Kontrolláltan engedd a rudat."
+ },
+ "Use a light load and raise the arm to around shoulder height. Do not swing.": {
+  "f": "catalog",
+  "hu": "Könnyű terheléssel emeld oldalra a kart vállmagasság közeléig. Ne lendíts."
+ },
+ "Use a moderate bench angle and keep the shoulder blades stable. Safety arms or a spotter are recommended.": {
+  "f": "catalog",
+  "hu": "Mérsékelt pad-dőlésszöget használj, a lapocka maradjon stabil. Biztonsági bak vagy segítő ajánlott."
+ },
+ "Use a neutral grip with the palms facing each other. Keep the elbows close to the torso.": {
+  "f": "catalog",
+  "hu": "Semleges fogással, a tenyerek egymás felé néznek. Könyök maradjon a test mellett."
+ },
+ "Use a stable bar and pull the chest toward it without swinging. Do not let the shoulders roll forward at the top.": {
+  "f": "catalog",
+  "hu": "Stabil rúdon, lendítés nélkül húzd a mellkast a rúd felé. A váll ne essen előre a felső helyzetben."
+ },
+ "Use a stable support and pull the dumbbell toward the hip or lower ribs. Do not rotate your torso.": {
+  "f": "catalog",
+  "hu": "Stabil támasz mellett húzd a súlyt a csípő/bordák felé. Ne csavard a törzsed."
+ },
+ "Use a wide hand position and load mainly one arm while the other reaches out to the side. Alternate sides.": {
+  "f": "catalog",
+  "hu": "Széles kéztartásból terheld főleg az egyik kart, a másik nyúljon oldalra. Váltott oldalakkal dolgozz."
+ },
+ "Use an underhand grip and a braced torso. Avoid swinging and shrugging the shoulders.": {
+  "f": "catalog",
+  "hu": "Alsó fogással, feszes törzzsel húzd magad fel. Kerüld a lendítést és a váll felhúzását."
+ },
+ "Use as the default for future workouts too": {
+  "f": "strings",
+  "hu": "Legyen alapértelmezés a következő edzésekhez is"
+ },
+ "Use only after you have a stable basic push-up. Push explosively away from the floor and land softly with bent elbows.": {
+  "f": "catalog",
+  "hu": "Csak stabil alap fekvőtámasz után. Robbanékonyan nyomd el magad, majd puhán, hajlított könyökkel érkezz."
+ },
  "Use plan setting": {
   "f": "PersonalPlannerModal",
   "hu": "A program szerint"
  },
+ "Use stable parallel bars, lower the body under control, then press back up. Do not force a depth that is uncomfortable for the shoulders.": {
+  "f": "catalog",
+  "hu": "Stabil korláton kontrolláltan engedd a tested, majd nyomd vissza. Ne erőltesd a váll számára kényelmetlen mélységet."
+ },
+ "Using a neutral grip, curl the dumbbell across your torso toward the opposite shoulder, then lower under control.": {
+  "f": "catalog",
+  "hu": "Semleges (kalapács) fogással hajlítsd a súlyzót a törzs előtt az ellentétes váll irányába, majd kontrolláltan engedd vissza."
+ },
+ "Using a stable support, rise onto the toes, then slowly lower the heels.": {
+  "f": "catalog",
+  "hu": "Stabil támasz mellett emelkedj lábujjhegyre, majd lassan engedd vissza a sarkad."
+ },
  "VIVID PALETTES (16)": {
   "f": "TrainPilotStrings"
+ },
+ "VO₂max": {
+  "f": "strings",
+  "hu": "VO₂max"
  },
  "Verified split data unavailable": {
   "f": "LogRouteMapScreen",
@@ -5981,6 +9139,10 @@
  },
  "Version": {
   "f": "SettingsMainScreen"
+ },
+ "Vibrate when set recorded (#227)": {
+  "f": "strings",
+  "hu": "Sorozat rögzítési rezgés (#227)"
  },
  "Vibration": {
   "f": "IntervalSettingsScreen",
@@ -5990,12 +9152,20 @@
   "f": "StudioWorkoutModesDialog",
   "hu": "Rezgés pihenő végén"
  },
+ "Vibration on button taps and set completion": {
+  "f": "strings",
+  "hu": "Rezgés gombok és sorozatok teljesítésekor"
+ },
  "Video": {
   "f": "TrainPilotStrings"
  },
  "Video URL or YouTube ID (optional)": {
   "f": "AddCustomExerciseDialog",
   "hu": "Videó link vagy YouTube azonosító (opcionális)"
+ },
+ "Video source": {
+  "f": "strings",
+  "hu": "Videó forrása"
  },
  "View": {
   "f": "SettingsMainScreen",
@@ -6012,6 +9182,10 @@
   "f": "HealthTodayStatusSheet",
   "hu": "Korábbi mai pulzusmérések megtekintése lent"
  },
+ "View privacy notice": {
+  "f": "strings",
+  "hu": "Adatkezelési tájékoztató megtekintése"
+ },
  "View route": {
   "f": "LogWorkoutDetailScreen",
   "hu": "Útvonal megtekintése"
@@ -6019,6 +9193,13 @@
  "View step history ›": {
   "f": "HealthWeightAndGoals",
   "hu": "Lépéselőzmények megtekintése ›"
+ },
+ "View {0} workout days": {
+  "f": "strings",
+  "hu": "{0} edzésnap megtekintése"
+ },
+ "Vivid colors": {
+  "f": "NativeThemePicker"
  },
  "Volume": {
   "f": "WorkoutSummaryScreen",
@@ -6032,6 +9213,10 @@
   "f": "TrainPilotViewModel",
   "hu": "Várd meg, amíg a naptár frissül."
  },
+ "Waiting for GPS": {
+  "f": "strings",
+  "hu": "GPS-jelre várunk"
+ },
  "Waiting for GPS signal…": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "GPS-jelre vár…"
@@ -6040,9 +9225,19 @@
   "f": "WatchAndSyncScreen",
   "hu": "Óra ACK-ra vár…"
  },
+ "Walk": {
+  "f": "OutdoorGpsDashboard"
+ },
  "Walking": {
   "f": "QuickWorkoutHubSheet",
   "hu": "Séta"
+ },
+ "Walking Lunge": {
+  "f": "catalog",
+  "hu": "Sétáló kitörés"
+ },
+ "Walking lunge": {
+  "f": "StudioProfileOptionLabels"
  },
  "Wall Sit": {
   "f": "ActiveTimedWorkoutScreen"
@@ -6074,6 +9269,10 @@
   "f": "NativeStatusRows202",
   "hu": "Óraadatok: "
  },
+ "Watch demonstration video": {
+  "f": "strings",
+  "hu": "Bemutatóvideó megnyitása"
+ },
  "Watch info": {
   "f": "StudioWatchInformationCard",
   "hu": "Óraadatok"
@@ -6085,6 +9284,10 @@
  "Watch on": {
   "f": "StudioWorkoutHandoverBar",
   "hu": "Óra mér"
+ },
+ "Watch original video": {
+  "f": "strings",
+  "hu": "Eredeti videó megnyitása"
  },
  "Watch recording active": {
   "f": "StudioWorkoutHandoverBar",
@@ -6157,6 +9360,10 @@
   "f": "HomeScreen",
   "hu": "Wear OS kapcsolat • óraapp nem igazolt"
  },
+ "Wear OS smartwatch": {
+  "f": "strings",
+  "hu": "Wear OS okosóra"
+ },
  "Wear OS system connection • TrainPilot watch app not installed": {
   "f": "SettingsMainScreen",
   "hu": "Wear OS rendszerkapcsolat • TrainPilot óraapp nincs telepítve"
@@ -6164,6 +9371,9 @@
  "Website": {
   "f": "SettingsMainScreen",
   "hu": "Weboldal"
+ },
+ "Wed": {
+  "f": "LogTabScreen"
  },
  "Weekly (1–14)": {
   "f": "GoalsEditDialog"
@@ -6216,12 +9426,26 @@
  "Weight Log": {
   "f": "TrainPilotStrings"
  },
+ "Weight bench": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Weight journal": {
+  "f": "NativeMainMenu",
+  "hu": "Testsúlynapló"
+ },
  "Weight log": {
   "f": "HealthTabScreen",
   "hu": "Testsúlynapló"
  },
  "Weight loss": {
   "f": "TrainPilotModels"
+ },
+ "Weight loss / definition": {
+  "f": "StudioProfileOptionLabels"
+ },
+ "Weighted variation": {
+  "f": "strings",
+  "hu": "Súllyal nehezített változat"
  },
  "Weights / Equipment": {
   "f": "TrainPilotModels"
@@ -6242,13 +9466,69 @@
   "f": "GoogleCloudSyncCard",
   "hu": "Csak Wi-Fi-n"
  },
+ "With a light weight, guide the kettlebell around the head under control. Keep the rib cage and pelvis stable.": {
+  "f": "catalog",
+  "hu": "Könnyű súllyal vezesd a kettlebellt kontrolláltan a fej körül. A bordakosár és medence maradjon stabil."
+ },
+ "With a stable hinged torso, raise light dumbbells out to the sides. Keep the elbows slightly bent and do not swing the torso.": {
+  "f": "catalog",
+  "hu": "Döntött, stabil törzzsel emeld oldalra a könnyű súlyzókat. A könyök enyhén hajlított; ne lendíts a törzseddel."
+ },
+ "With knees kept straighter than an RDL (without locking out), hinge deep with a neutral spine for maximum hamstring stretch, then drive the hips through.": {
+  "f": "catalog",
+  "hu": "A román felhúzásnál nyújtottabb (de nem hátrafeszített) térddel és nagyobb mozgástartománnyal engedd le a rudat semleges gerinccel, majd csípőből állj fel."
+ },
+ "With straight arms, draw only the shoulder blades down and back, then return under control.": {
+  "f": "catalog",
+  "hu": "Nyújtott karral csak a lapockákat húzd lefelé és hátra, majd kontrolláltan engedd vissza."
+ },
+ "With the back supported on an incline bench, press the dumbbells up. Do not use momentum or lift the hips.": {
+  "f": "catalog",
+  "hu": "Ferde padon megtámasztott háttal nyomd fel a súlyokat. Ne lendítsd és ne emeld el a csípőd."
+ },
+ "With the band pulling from the side, press the hands forward from the chest without letting the torso rotate.": {
+  "f": "catalog",
+  "hu": "Oldalról húzó szalaggal nyomd ki a kezeket a mellkas elől úgy, hogy a törzs ne forduljon el."
+ },
+ "With the elbows slightly bent, bring the arms together in front of the chest, then open under control. Enter the load for one side of the cable.": {
+  "f": "catalog",
+  "hu": "Enyhén hajlított könyökkel közelítsd a karokat a mellkas előtt, majd kontrolláltan nyisd vissza. A súlyt egy csigaoldalra add meg."
+ },
+ "With the elbows slightly bent, raise the dumbbells out to the sides to about shoulder height without swinging.": {
+  "f": "catalog",
+  "hu": "Enyhén hajlított könyökkel emeld oldalra a súlyzókat vállmagasság közeléig, lendítés nélkül."
+ },
+ "With the knees slightly bent, push the hips back. Keep the dumbbells close to the legs and the back neutral.": {
+  "f": "catalog",
+  "hu": "Enyhén hajlított térddel told hátra a csípőt. A súlyok maradjanak közel a lábhoz, a hát semleges."
+ },
+ "Without swinging, draw the knees toward the chest and slightly tuck the pelvis.": {
+  "f": "catalog",
+  "hu": "Lendítés nélkül húzd a térdeket a mellkas felé, a medencét enyhén billentsd hátra."
+ },
  "Work": {
   "f": "IntervalTimerService",
   "hu": "Munka"
  },
+ "Work (s)": {
+  "f": "strings",
+  "hu": "Munka (mp)"
+ },
+ "Work (seconds)": {
+  "f": "strings",
+  "hu": "Munka (másodperc)"
+ },
+ "Work sets": {
+  "f": "strings",
+  "hu": "Munkasorozatok"
+ },
  "Work time": {
   "f": "IntervalSettingsScreen",
   "hu": "Munkaidő"
+ },
+ "Work: 1–3600 s; rest: 0–3600 s; rounds: 1–100. Total duration must not exceed 24 hours.": {
+  "f": "strings",
+  "hu": "Munka: 1–3600 mp; pihenő: 0–3600 mp; körök: 1–100. A teljes idő legfeljebb 24 óra."
  },
  "Workout": {
   "f": "WearSyncRepository",
@@ -6316,9 +9596,17 @@
   "f": "VmLog",
   "hu": "Edzés törölve."
  },
+ "Workout details": {
+  "f": "strings",
+  "hu": "Edzés részletei"
+ },
  "Workout details and history ›": {
   "f": "HealthWeightAndGoals",
   "hu": "Edzéstartalom és előzmények ›"
+ },
+ "Workout feedback": {
+  "f": "strings",
+  "hu": "Edzésvisszajelzés"
  },
  "Workout finished and saved ({0} completed sets • {1})!": {
   "f": "VmFinishWorkout",
@@ -6358,6 +9646,10 @@
   "f": "JournalEditorDialog",
   "hu": "Edzésjegyzet"
  },
+ "Workout paused": {
+  "f": "strings",
+  "hu": "Edzés szünetel"
+ },
  "Workout photos": {
   "f": "WorkoutSummaryScreen",
   "hu": "Edzésfotók"
@@ -6365,6 +9657,14 @@
  "Workout prepared; waiting for GPS confirmation.": {
   "f": "NativeStatusRows202",
   "hu": "Natív edzés előkészítve; GPS-visszaigazolásra vár."
+ },
+ "Workout programs": {
+  "f": "strings",
+  "hu": "Edzésprogramok"
+ },
+ "Workout route": {
+  "f": "strings",
+  "hu": "Edzésútvonal"
  },
  "Workout saved.": {
   "f": "VmLog",
@@ -6381,6 +9681,14 @@
  "Workout settings & progression": {
   "f": "StudioWorkoutModesDialog",
   "hu": "Edzés beállításai és progresszió"
+ },
+ "Workout status": {
+  "f": "strings",
+  "hu": "Edzés állapota"
+ },
+ "Workout suggestion": {
+  "f": "strings",
+  "hu": "Edzésjavaslat"
  },
  "Workout time": {
   "f": "CalendarPlannerScreen",
@@ -6420,12 +9728,24 @@
   "f": "NativeStatusRows202",
   "hu": "Az utolsó gyakorlatot cserélheted, vagy befejezheted az edzést."
  },
+ "You reached the upper target. The next small load increase is a suggestion; repeat it consistently first.": {
+  "f": "strings",
+  "hu": "Elérted a felső célt. A következő kis súlylépés egyelőre javaslat; ismételd meg stabilan."
+ },
  "You reported pain today, so the load is not increased.": {
   "f": "StudioCoachDomainPanels",
   "hu": "Ma fájdalmat jeleztél, ezért nincs terhelésemelés."
  },
  "YouTube blocked playback start.": {
   "f": "InAppVideoPolicy"
+ },
+ "YouTube watch URL (optional)": {
+  "f": "strings",
+  "hu": "YouTube-videó link (opcionális)"
+ },
+ "Your choice is remembered for this activity. Location permission and device location are required.": {
+  "f": "strings",
+  "hu": "A választást megjegyezzük ehhez az aktivitáshoz. Pontos helyengedély és bekapcsolt rendszerhely szükséges."
  },
  "Your next weight progression suggestion will appear here after logged sets.": {
   "f": "ProgressVolumeAndMuscle",
@@ -6434,12 +9754,20 @@
  "Your planned workout is ready to start.": {
   "f": "TrainPilotStrings"
  },
+ "Your saved training preferences; no body measurements are inferred.": {
+  "f": "strings",
+  "hu": "Mentett edzésadatok és célok; nem feltételezünk testsúlyt vagy magasságot."
+ },
  "Your saved workouts stay on this phone.": {
   "f": "GoogleCloudSyncCard",
   "hu": "A mentett edzéseid a telefonon megmaradnak."
  },
  "Your sleep and Samsung Energy Score (87/100) show strong recovery. Proceed with planned working sets at 1–2 RIR.": {
   "f": "TrainPilotStrings"
+ },
+ "Your workout keeps running. Finish or discard it before restoring or deleting data.": {
+  "f": "strings",
+  "hu": "Az edzés tovább fut. Adatok visszaállítása vagy törlése előtt fejezd be vagy vesd el."
  },
  "Zoom in": {
   "f": "TrainPilotStrings"
@@ -6454,6 +9782,12 @@
   "f": "HealthTodayTileExtras",
   "hu": "aktív (mozgás)"
  },
+ "adjustable bench": {
+  "f": "TrainPilotModels"
+ },
+ "assisted pull-up machine": {
+  "f": "TrainPilotModels"
+ },
  "bands": {
   "f": "MyEquipment",
   "hu": "bodyweight"
@@ -6462,17 +9796,35 @@
   "f": "ProgramEquipmentSummary",
   "hu": "kétkezes rúd"
  },
+ "barbell/EZ bar": {
+  "f": "TrainPilotModels"
+ },
+ "bench": {
+  "f": "TrainPilotModels"
+ },
  "bench/support": {
   "f": "ProgramEquipmentSummary",
   "hu": "pad/támasz"
  },
+ "bicycle": {
+  "f": "TrainPilotModels"
+ },
  "bodyweight": {
-  "f": "ProgramEquipmentSummary",
+  "f": "TrainPilotModels",
   "hu": "saját testsúly"
+ },
+ "bodyweight / dumbbells": {
+  "f": "TrainPilotModels"
+ },
+ "bodyweight / weight": {
+  "f": "TrainPilotModels"
  },
  "cable machine": {
   "f": "ProgramEquipmentSummary",
   "hu": "csigás gép"
+ },
+ "chest press machine": {
+  "f": "TrainPilotModels"
  },
  "compared to previous period": {
   "f": "TrainPilotStrings"
@@ -6486,8 +9838,14 @@
   "hu": "adatbázishiba"
  },
  "dip bars": {
-  "f": "ProgramEquipmentSummary",
+  "f": "TrainPilotModels",
   "hu": "tolódzkodó korlát"
+ },
+ "dual cable pulleys": {
+  "f": "TrainPilotModels"
+ },
+ "dumbbell/EZ bar": {
+  "f": "TrainPilotModels"
  },
  "dumbbells": {
   "f": "ProgramEquipmentSummary",
@@ -6500,12 +9858,16 @@
  "e.g. 5.2": {
   "f": "OutdoorGpsDashboard"
  },
- "en-US": {
-  "f": "StudioWorkoutJournalDisplay"
+ "exercises": {
+  "f": "strings",
+  "hu": "gyakorlat"
  },
  "failed": {
   "f": "HealthSyncText",
   "hu": "sikertelen"
+ },
+ "flat bench": {
+  "f": "TrainPilotModels"
  },
  "global": {
   "f": "StudioWorkoutModesDialog",
@@ -6514,6 +9876,27 @@
  "gym machines": {
   "f": "ProgramEquipmentSummary",
   "hu": "edzőtermi gépek"
+ },
+ "hack squat machine": {
+  "f": "TrainPilotModels"
+ },
+ "high anchor": {
+  "f": "TrainPilotModels"
+ },
+ "hiking shoes": {
+  "f": "TrainPilotModels"
+ },
+ "hip abduction machine": {
+  "f": "TrainPilotModels"
+ },
+ "hip adduction machine": {
+  "f": "TrainPilotModels"
+ },
+ "incline bench": {
+  "f": "TrainPilotModels"
+ },
+ "inline skates": {
+  "f": "TrainPilotModels"
  },
  "kettlebell": {
   "f": "ProgramEquipmentSummary",
@@ -6539,9 +9922,24 @@
   "f": "StudioActiveWorkoutTop",
   "hu": "legutóbb"
  },
+ "lat pulldown": {
+  "f": "TrainPilotModels"
+ },
+ "leg curl machine": {
+  "f": "TrainPilotModels"
+ },
+ "leg extension machine": {
+  "f": "TrainPilotModels"
+ },
+ "leg press": {
+  "f": "TrainPilotModels"
+ },
  "legacy": {
   "f": "StudioWorkoutModesDialog",
   "hu": "korábbi működés"
+ },
+ "low pulley": {
+  "f": "TrainPilotModels"
  },
  "min": {
   "f": "HealthTodayTileExtras",
@@ -6582,6 +9980,9 @@
  "of which active": {
   "f": "HealthTodayTileExtras"
  },
+ "optional stable support": {
+  "f": "TrainPilotModels"
+ },
  "outdoor gear": {
   "f": "ProgramEquipmentSummary",
   "hu": "szabadtéri felszerelés"
@@ -6590,9 +9991,15 @@
   "f": "HealthSyncText",
   "hu": "részleges szinkron; ellenőrizd az engedélyeket és a forrás hibáit"
  },
+ "pec deck": {
+  "f": "TrainPilotModels"
+ },
  "per hand": {
   "f": "StudioCoachDomainPanels",
   "hu": "kézenként"
+ },
+ "preacher bench": {
+  "f": "TrainPilotModels"
  },
  "program": {
   "f": "StudioWorkoutModesDialog",
@@ -6603,12 +10010,16 @@
   "hu": "szolgáltatói hiba"
  },
  "pull-up bar": {
-  "f": "ProgramEquipmentSummary",
+  "f": "TrainPilotModels",
   "hu": "húzódzkodórúd"
  },
  "read access granted": {
   "f": "HealthSyncText",
   "hu": "olvasási hozzáférés engedélyezett"
+ },
+ "readiness": {
+  "f": "strings",
+  "hu": "készenlét"
  },
  "reps": {
   "f": "StudioCoachDomainPanels",
@@ -6626,24 +10037,39 @@
   "f": "HealthTodayTileExtras",
   "hu": "nyugalmi"
  },
+ "rope": {
+  "f": "TrainPilotModels"
+ },
  "run, walk": {
   "f": "WorkoutTabScreen",
   "hu": "futás, séta"
+ },
+ "running shoes": {
+  "f": "TrainPilotModels"
  },
  "s": {
   "f": "StudioCoachDomainPanels",
   "hu": "mp"
  },
  "safety rack": {
-  "f": "ProgramEquipmentSummary",
+  "f": "TrainPilotModels",
   "hu": "biztonságos állvány"
+ },
+ "safety rack/spotter": {
+  "f": "TrainPilotModels"
+ },
+ "seated calf raise machine": {
+  "f": "TrainPilotModels"
+ },
+ "seated leg curl": {
+  "f": "TrainPilotModels"
  },
  "sec": {
   "f": "StudioWorkoutJournalDisplay",
   "hu": "mp"
  },
  "secure anchor": {
-  "f": "ProgramEquipmentSummary",
+  "f": "TrainPilotModels",
   "hu": "stabil rögzítés"
  },
  "set": {
@@ -6651,6 +10077,12 @@
   "hu": "sorozat"
  },
  "sets": {
+  "f": "TrainPilotModels"
+ },
+ "shoulder press machine": {
+  "f": "TrainPilotModels"
+ },
+ "side anchor": {
   "f": "TrainPilotModels"
  },
  "single dumbbell": {
@@ -6661,9 +10093,30 @@
   "f": "StudioHealthMetricsBrowser",
   "hu": "alvás"
  },
+ "stable bench": {
+  "f": "TrainPilotModels"
+ },
+ "stable bench/support": {
+  "f": "TrainPilotModels"
+ },
  "stable low bar": {
   "f": "ProgramEquipmentSummary",
   "hu": "stabil alacsony rúd"
+ },
+ "stable low bar / straps": {
+  "f": "TrainPilotModels"
+ },
+ "stable step": {
+  "f": "TrainPilotModels"
+ },
+ "stable step/box": {
+  "f": "TrainPilotModels"
+ },
+ "stable support": {
+  "f": "TrainPilotModels"
+ },
+ "standing calf raise machine": {
+  "f": "TrainPilotModels"
  },
  "step/box": {
   "f": "ProgramEquipmentSummary",
@@ -6676,6 +10129,9 @@
  "suggested weight": {
   "f": "StudioCoachDomainPanels",
   "hu": "javasolt súly"
+ },
+ "support": {
+  "f": "TrainPilotModels"
  },
  "sync completed": {
   "f": "HealthSyncText",
@@ -6717,6 +10173,9 @@
   "f": "StudioCoachDomainPanels",
   "hu": "nincs beállítva"
  },
+ "walking shoes": {
+  "f": "TrainPilotModels"
+ },
  "weight × reps": {
   "f": "WorkoutTabScreen",
   "hu": "súly × ismétlés"
@@ -6728,6 +10187,10 @@
  "working sets": {
   "f": "StudioCoachDomainPanels",
   "hu": "munkasorozat"
+ },
+ "workouts": {
+  "f": "strings",
+  "hu": "edzés"
  },
  "{0} / {1} sets done": {
   "f": "ActiveWorkoutBottomBar",
@@ -6764,9 +10227,16 @@
   "f": "PersonalPlannerModal",
   "hu": "{0} kizárás kiválasztva"
  },
+ "{0} exercise": {
+  "f": "WorkoutTabScreen"
+ },
  "{0} exercises": {
   "f": "WorkoutTabScreen",
   "hu": "{0} gyakorlat"
+ },
+ "{0} exercises planned for today": {
+  "f": "strings",
+  "hu": "{0} gyakorlat tervezve mára"
  },
  "{0} exercises • Active workout": {
   "f": "HomeScreen",
@@ -6778,6 +10248,9 @@
  },
  "{0} h {1} min": {
   "f": "StudioLocale"
+ },
+ "{0} hr {1} min": {
+  "f": "HealthRecordBrowser"
  },
  "{0} items": {
   "f": "MyEquipmentSheet",
@@ -6792,11 +10265,15 @@
   "hu": "{0} rögzített edzés"
  },
  "{0} min": {
-  "f": "PersonalPlannerModal",
+  "f": "HealthRecordBrowser",
   "hu": "{0} perc"
  },
  "{0} planned workouts cleared. Workout history was kept.": {
   "f": "CalendarFeedback"
+ },
+ "{0} programs available": {
+  "f": "strings",
+  "hu": "{0} program elérhető"
  },
  "{0} recorded ({1} s) ✓": {
   "f": "ActiveBilateralWorkoutScreen",
@@ -6809,8 +10286,17 @@
   "f": "IntervalSettingsScreen",
   "hu": "{0} kör"
  },
+ "{0} s remaining": {
+  "f": "strings",
+  "hu": "{0} mp van hátra"
+ },
+ "{0} set {1} recorded": {
+  "f": "strings",
+  "hu": "{0} {1}. szett rögzítve"
+ },
  "{0} sets": {
-  "f": "MuscleHeatmapCard"
+  "f": "MuscleHeatmapCard",
+  "hu": "{0} szett"
  },
  "{0} steps": {
   "f": "StudioStatisticsScreen",
@@ -6843,6 +10329,10 @@
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "{0} – állítsd be külön a Bal és Jobb oldal másodperceit:"
  },
+ "{0} • RSSI: {1} dBm": {
+  "f": "strings",
+  "hu": "{0} • RSSI: {1} dBm"
+ },
  "{0} • measuring ●": {
   "f": "ActiveBilateralWorkoutScreen",
   "hu": "{0} • mérés folyamatban ●"
@@ -6856,6 +10346,26 @@
  },
  "{0} • {1} • {2} workout days": {
   "f": "TrainPilotModels"
+ },
+ "{0}/{1} done": {
+  "f": "strings",
+  "hu": "{0}/{1} kész"
+ },
+ "{0}/{1} sets": {
+  "f": "strings",
+  "hu": "{0}/{1} sorozat"
+ },
+ "{0}: exercises {1} → {2}, sets {3} → {4}. {5}": {
+  "f": "strings",
+  "hu": "{0}: gyakorlat {1} → {2}, sorozat {3} → {4}. {5}"
+ },
+ "{0}: retained based on verified completion, without an automatic load increase.": {
+  "f": "strings",
+  "hu": "{0}: korábbi igazolt teljesítés alapján megtartva, automatikus terhelésemelés nélkül."
+ },
+ "{0}: the previously completed full day fits and is retained.": {
+  "f": "strings",
+  "hu": "{0}: a korábban teljesített teljes nap megmarad az időkeretben."
  },
  "“{0}” added to the workout ({1} exercises selected)": {
   "f": "VmWorkoutStart",
@@ -6920,6 +10430,10 @@
  "● Watch connected": {
   "f": "HealthSourcesContent",
   "hu": "● Óra csatlakoztatva"
+ },
+ "★ Remembered watch": {
+  "f": "strings",
+  "hu": "★ Megjegyzett óra"
  },
  "✓ Goals, calendar plan and settings": {
   "f": "BackupRestoreScreen",

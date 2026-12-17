@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotModalBottomSheet
 import com.example.ui.components.OperationFeedbackKind
 import com.example.ui.components.OperationFeedbackLine
@@ -100,7 +101,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                             .any { it.contains(search, ignoreCase = true) }) }.take(80)
                     LazyColumn(Modifier.weight(1f).testTag("journal_editor_picker")) {
                         items(available, key = { it.id }) { source ->
-                            val name = when (language) { "en" -> source.nameEn; "de" -> source.nameDe; "ro" -> source.nameRo; else -> source.nameHu }
+                            val name = when (language) { "en" -> I18nOverlay.en(source.nameEn); "de" -> source.nameDe; "ro" -> source.nameRo; else -> source.nameHu }
                             TextButton(onClick = { onChange(NativeJournalEditor.addExercise(draft, source)); choosing = false; search = "" },
                                 enabled = !state.saving, modifier = Modifier.fillMaxWidth().testTag("journal_editor_add_${source.id}")) {
                                 Text(name.ifBlank { source.nameHu })
@@ -116,7 +117,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                             JournalEditorPanel {
                                 com.example.ui.components.TrainPilotTextField(draft.title, { onChange(draft.copy(title = it.take(80))) },
                                     label = { Text(when (language) {
-                                        "en" -> "Workout name"; "de" -> "Trainingsname"; "ro" -> "Numele antrenamentului"; else -> "Edzés neve"
+                                        "en" -> I18nOverlay.en("Workout name"); "de" -> "Trainingsname"; "ro" -> "Numele antrenamentului"; else -> "Edzés neve"
                                     }) }, enabled = !state.saving, singleLine = true,
                                     shape = SoftShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
                                     colors = journalEditorFieldColors(),
@@ -146,7 +147,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                 }
                                 com.example.ui.components.TrainPilotTextField(draft.note, { onChange(draft.copy(note = it)) },
                                     label = { Text(when (language) {
-                                        "en" -> "Workout note"; "de" -> "Trainingsnotiz"; "ro" -> "Notiță antrenament"; else -> "Edzésjegyzet"
+                                        "en" -> I18nOverlay.en("Workout note"); "de" -> "Trainingsnotiz"; "ro" -> "Notiță antrenament"; else -> "Edzésjegyzet"
                                     }) }, enabled = !state.saving, minLines = 1, maxLines = 3,
                                     shape = SoftShape(12.dp), textStyle = MaterialTheme.typography.bodyMedium,
                                     colors = journalEditorFieldColors(),
@@ -157,7 +158,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                             val source = exercise.originalIndex?.let { original.getJSONObject(it) }
                             val library = state.catalog.firstOrNull { it.id == exercise.id }
                             val name = source?.optString(language)?.takeIf { it.isNotBlank() }
-                                ?: library?.let { when (language) { "en" -> it.nameEn; "de" -> it.nameDe; "ro" -> it.nameRo; else -> it.nameHu } }?.takeIf { it.isNotBlank() }
+                                ?: library?.let { when (language) { "en" -> I18nOverlay.en(it.nameEn); "de" -> it.nameDe; "ro" -> it.nameRo; else -> it.nameHu } }?.takeIf { it.isNotBlank() }
                                 ?: source?.optString("hu")?.takeIf { it.isNotBlank() } ?: exercise.id
                             val unit = source?.optString("repUnit") ?: library?.repUnit.orEmpty()
                             val type = source?.optString("measurementType") ?: library?.measurementType.orEmpty()
@@ -195,8 +196,8 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                     Column(Modifier.fillMaxWidth().padding(top = 4.dp).testTag("journal_editor_set_${e}_$s"),
                                         verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         HorizontalDivider(color = colors.line)
-                                        fun shortLabel(hu: String, en: String, de: String, ro: String) = when (language) { "en" -> en; "de" -> de; "ro" -> ro; else -> hu }
-                                        val customLabel = when (language) { "en" -> "Custom"; "de" -> "Eigener Wert"; "ro" -> "Personalizat"; else -> "Egyéni" }
+                                        fun shortLabel(hu: String, en: String, de: String, ro: String) = when (language) { "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu }
+                                        val customLabel = when (language) { "en" -> I18nOverlay.en("Custom"); "de" -> "Eigener Wert"; "ro" -> "Personalizat"; else -> "Egyéni" }
                                         val values = mutableListOf<@Composable () -> Unit>()
                                         if (!bodyweight) values.add {
                                             JournalSetValueDropdown(set.weight, shortLabel("Súly (kg)", "Weight (kg)", "Gewicht (kg)", "Greutate (kg)"), "journal_editor_weight_${e}_$s", !state.saving,
@@ -322,7 +323,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
     }
     if (confirmDiscard && !savingNow) {
         fun tr(hu: String, en: String, de: String, ro: String) = when (language) {
-            "en" -> en; "de" -> de; "ro" -> ro; else -> hu
+            "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu
         }
         AlertDialog(onDismissRequest = { confirmDiscard = false },
             modifier = Modifier.testTag("journal_editor_discard_confirmation"),

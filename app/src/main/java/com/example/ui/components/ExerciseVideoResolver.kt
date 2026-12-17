@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -141,13 +142,13 @@ fun resolveExerciseVideoAndNotes(
     val link = resolveExerciseVideoLink(storedVideoUrl, match?.videoUrl, isCustom)
     val langNorm = language.lowercase(Locale.ROOT)
     val fallbackNoNotes = when (langNorm) {
-        "en" -> "No execution description is available for this exercise."
+        "en" -> I18nOverlay.en("No execution description is available for this exercise.")
         "de" -> "Für diese Übung ist keine Ausführungsbeschreibung verfügbar."
         "ro" -> "Nu există o descriere de execuție pentru acest exercițiu."
         else -> "Ehhez a gyakorlathoz nincs végrehajtási leírás."
     }
     val matchLocalizedNotes = when (langNorm) {
-        "en" -> match?.notesEn?.takeIf { it.isNotBlank() } ?: match?.notesHu?.takeIf { it.isNotBlank() }
+        "en" -> (match?.notesEn?.takeIf { it.isNotBlank() } ?: match?.notesHu?.takeIf { it.isNotBlank() })?.let(I18nOverlay::en)
         "de" -> match?.notesDe?.takeIf { it.isNotBlank() } ?: match?.notesEn?.takeIf { it.isNotBlank() } ?: match?.notesHu?.takeIf { it.isNotBlank() }
         "ro" -> match?.notesRo?.takeIf { it.isNotBlank() } ?: match?.notesEn?.takeIf { it.isNotBlank() } ?: match?.notesHu?.takeIf { it.isNotBlank() }
         else -> match?.notesHu?.takeIf { it.isNotBlank() }

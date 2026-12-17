@@ -84,7 +84,7 @@ internal object StudioProfileOptionLabels {
     fun label(value: String, language: AppLanguage): String {
         if (language == AppLanguage.HU) return value
         val index = when (language) { AppLanguage.EN -> 0; AppLanguage.DE -> 1; AppLanguage.RO -> 2; else -> return value }
-        return labels[value]?.get(index) ?: value
+        return labels[value]?.get(index)?.let { if (index == 0) com.repforge.app.localization.I18nOverlay.en(it) else it } ?: value
     }
     fun goal(value: String, language: AppLanguage): String = label(value, language)
     fun location(value: String, language: AppLanguage): String = label(value, language)

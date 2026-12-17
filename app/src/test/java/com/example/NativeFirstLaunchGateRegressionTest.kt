@@ -56,7 +56,9 @@ class NativeFirstLaunchGateRegressionTest {
         compose.onNodeWithTag("onboarding_step_1_active").assertExists()
         compose.onNodeWithTag("onboarding_step_2_active").assertExists()
         compose.onNodeWithTag("gated_home").assertDoesNotExist()
-        compose.onNodeWithTag("onboarding_language_EN").performScrollTo().performClick()
+        // FIXES 205 (picker A): the language row opens the list; EN is picked there.
+        compose.onNodeWithTag("onboarding_language_row").performScrollTo().performClick()
+        compose.onNodeWithTag("onboarding_language_EN").performClick()
         waitUntilDiagnosed(compose) {
             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()

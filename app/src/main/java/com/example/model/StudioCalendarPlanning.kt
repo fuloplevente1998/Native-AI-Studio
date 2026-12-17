@@ -1,5 +1,6 @@
 package com.example.model
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.viewmodel.TrainPilotUiState
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -106,7 +107,7 @@ internal object StudioCalendarPlanning {
             calendarYearMonth = YearMonth.from(start).toString(), selectedCalendarDay = start.dayOfMonth,
             statusBannerMessage = when (state.language) {
                 AppLanguage.HU -> "Edzések megtervezve (${planned.size})"
-                AppLanguage.EN -> "Workouts planned (${planned.size})"
+                AppLanguage.EN -> I18nOverlay.en("Workouts planned (${planned.size})")
                 AppLanguage.DE -> "Trainings geplant (${planned.size})"
                 AppLanguage.RO -> "Antrenamente planificate (${planned.size})"
             }

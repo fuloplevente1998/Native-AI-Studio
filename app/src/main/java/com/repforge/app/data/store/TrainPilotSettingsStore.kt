@@ -44,7 +44,7 @@ data class ThemePaletteOption(
     val nameRo: String = nameEn
 ) {
     fun displayName(language: String): String = when (language) {
-        "en" -> nameEn; "de" -> nameDe; "ro" -> nameRo; else -> nameHu
+        "en" -> com.repforge.app.localization.I18nOverlay.en(nameEn); "de" -> nameDe; "ro" -> nameRo; else -> nameHu
     }
     fun toJson(): JSONObject = JSONObject()
         .put("key", key)
@@ -57,7 +57,7 @@ data class TrainPilotUserSettings(
     val fontScaleMultiplier: Float = 1.0f,
     val compactPhoneMode: Boolean = false,
     val language: String = "hu",
-    val languageAuto: Boolean = false,
+    val languageAuto: Boolean = false, val languageCode: String = language, // FIXES 205: full code (overlay or built-in)
     val activeProgramId: String = "home-basic",
     val themeKey: String = "classicBlue",
     val themeAccent: String = "#4d8fbe",
@@ -226,7 +226,7 @@ class TrainPilotSettingsStore(private val context: Context,
         TrainPilotUserSettings(
             fontScaleMultiplier = normalizeFontScale(prefs[KEY_FONT_SCALE_MULTIPLIER] ?: 1.0f),
             compactPhoneMode = prefs[KEY_COMPACT_PHONE_MODE] ?: false,
-            language = AppLanguagePreference.effective(prefs, system), languageAuto = AppLanguagePreference.auto(prefs),
+            language = AppLanguagePreference.effective(prefs, system), languageAuto = AppLanguagePreference.auto(prefs), languageCode = AppLanguagePreference.effectiveCode(prefs, system),
             activeProgramId = prefs[KEY_ACTIVE_PROGRAM_ID] ?: "home-basic",
             themeKey = prefs[KEY_THEME_KEY] ?: "classicBlue",
             themeAccent = prefs[KEY_THEME_ACCENT] ?: "#4d8fbe",
@@ -613,7 +613,7 @@ class TrainPilotSettingsStore(private val context: Context,
     /** First-run appearance persists before advancing. Same settings keys and replacement lease. */
     internal suspend fun setOnboardingAppearance(ticket: NativeDataReplacement.Continuation,
         language: String? = null, paletteId: Int? = null, languageAuto: Boolean = false): Boolean {
-        require(language == null || language in listOf("hu", "en", "de", "ro"))
+        require(language == null || language in AppLanguagePreference.SUPPORTED)
         require(paletteId == null || paletteId in 1..40)
         var changed = false
         NativeDataReplacement.mutate(context) {
@@ -765,7 +765,7 @@ class TrainPilotSettingsStore(private val context: Context,
     /** One atomic portable-settings update, invoked only after the Room import commits. */
     internal suspend fun importPortableSettings(data: JSONObject, replaceTrainingModesOnMissing: Boolean = false) {
         val source = data.optJSONObject("settings") ?: JSONObject()
-        val language = source.optString("language", source.optString("lang", data.optString("language")))
+        val language = source.optString(AppLanguagePreference.EXPORT_CODE_KEY).ifBlank { source.optString("language", source.optString("lang", data.optString("language"))) }
         val theme = importedTheme(data)
         val importedThemeKey = listOf(source.optString("themeKey"), data.optString("themeKey"), data.optString("themeAccent"))
             .firstOrNull { it.isNotBlank() }

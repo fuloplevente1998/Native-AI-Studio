@@ -1,4 +1,5 @@
 package com.example.model
+import com.repforge.app.localization.I18nOverlay
 
 /**
  * Body-weight text input. One rule serves the entry sheet (field error, Save enabled) and the
@@ -33,13 +34,13 @@ object BodyWeightInput {
         Problem.NONE, Problem.EMPTY -> null
         Problem.FORMAT -> when (language) {
             AppLanguage.HU -> "Számot adj meg, pl. 72,5"
-            AppLanguage.EN -> "Enter a number, e.g. 72.5"
+            AppLanguage.EN -> I18nOverlay.en("Enter a number, e.g. 72.5")
             AppLanguage.DE -> "Gib eine Zahl ein, z. B. 72,5"
             AppLanguage.RO -> "Introdu un număr, de ex. 72,5"
         }
         Problem.RANGE -> when (language) {
             AppLanguage.HU -> "A testsúly 20 és 350 kg között lehet."
-            AppLanguage.EN -> "Body weight must be between 20 and 350 kg."
+            AppLanguage.EN -> I18nOverlay.en("Body weight must be between 20 and 350 kg.")
             AppLanguage.DE -> "Das Körpergewicht muss zwischen 20 und 350 kg liegen."
             AppLanguage.RO -> "Greutatea trebuie să fie între 20 și 350 kg."
         }

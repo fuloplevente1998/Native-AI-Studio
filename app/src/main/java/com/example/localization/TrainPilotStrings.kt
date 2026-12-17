@@ -2,6 +2,7 @@ package com.example.localization
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.example.model.AppLanguage
+import com.repforge.app.localization.I18nOverlay
 
 val LocalTrainPilotStrings = staticCompositionLocalOf {
     TrainPilotStrings.forLanguage(AppLanguage.HU)
@@ -72,7 +73,7 @@ data class LocalizedStrings(
     val privatePhotosTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Privát fotógaléria"
-            AppLanguage.EN -> "Private Photo Gallery"
+            AppLanguage.EN -> I18nOverlay.en("Private Photo Gallery")
             AppLanguage.DE -> "Private Fotogalerie"
             AppLanguage.RO -> "Galerie foto privată"
         }
@@ -80,7 +81,7 @@ data class LocalizedStrings(
     val logSearchHint: String
         get() = when (language) {
             AppLanguage.HU -> "Edzések keresése..."
-            AppLanguage.EN -> "Search workouts..."
+            AppLanguage.EN -> I18nOverlay.en("Search workouts...")
             AppLanguage.DE -> "Trainings suchen..."
             AppLanguage.RO -> "Caută antrenamente..."
         }
@@ -88,7 +89,7 @@ data class LocalizedStrings(
     val workoutDetailTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Edzés részletei"
-            AppLanguage.EN -> "Workout Details"
+            AppLanguage.EN -> I18nOverlay.en("Workout Details")
             AppLanguage.DE -> "Trainingsdetails"
             AppLanguage.RO -> "Detalii antrenament"
         }
@@ -96,7 +97,7 @@ data class LocalizedStrings(
     val routeMapTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Edzésútvonal"
-            AppLanguage.EN -> "Workout Route"
+            AppLanguage.EN -> I18nOverlay.en("Workout Route")
             AppLanguage.DE -> "Trainingsroute"
             AppLanguage.RO -> "Traseu antrenament"
         }
@@ -105,7 +106,7 @@ data class LocalizedStrings(
     val closeAction: String
         get() = when (language) {
             AppLanguage.HU -> "Bezárás"
-            AppLanguage.EN -> "Close"
+            AppLanguage.EN -> I18nOverlay.en("Close")
             AppLanguage.DE -> "Schließen"
             AppLanguage.RO -> "Închide"
         }
@@ -113,7 +114,7 @@ data class LocalizedStrings(
     val decreaseValueDesc: String
         get() = when (language) {
             AppLanguage.HU -> "Érték csökkentése"
-            AppLanguage.EN -> "Decrease value"
+            AppLanguage.EN -> I18nOverlay.en("Decrease value")
             AppLanguage.DE -> "Wert verringern"
             AppLanguage.RO -> "Scade valoarea"
         }
@@ -121,7 +122,7 @@ data class LocalizedStrings(
     val increaseValueDesc: String
         get() = when (language) {
             AppLanguage.HU -> "Érték növelése"
-            AppLanguage.EN -> "Increase value"
+            AppLanguage.EN -> I18nOverlay.en("Increase value")
             AppLanguage.DE -> "Wert erhöhen"
             AppLanguage.RO -> "Crește valoarea"
         }
@@ -129,7 +130,7 @@ data class LocalizedStrings(
     val zoomInDesc: String
         get() = when (language) {
             AppLanguage.HU -> "Nagyítás"
-            AppLanguage.EN -> "Zoom in"
+            AppLanguage.EN -> I18nOverlay.en("Zoom in")
             AppLanguage.DE -> "Vergrößern"
             AppLanguage.RO -> "Mărește"
         }
@@ -137,7 +138,7 @@ data class LocalizedStrings(
     val zoomOutDesc: String
         get() = when (language) {
             AppLanguage.HU -> "Kicsinyítés"
-            AppLanguage.EN -> "Zoom out"
+            AppLanguage.EN -> I18nOverlay.en("Zoom out")
             AppLanguage.DE -> "Verkleinern"
             AppLanguage.RO -> "Micșorează"
         }
@@ -145,7 +146,7 @@ data class LocalizedStrings(
     val recenterMapDesc: String
         get() = when (language) {
             AppLanguage.HU -> "Térkép középre igazítása"
-            AppLanguage.EN -> "Recenter map"
+            AppLanguage.EN -> I18nOverlay.en("Recenter map")
             AppLanguage.DE -> "Karte zentrieren"
             AppLanguage.RO -> "Recentrează harta"
         }
@@ -153,7 +154,7 @@ data class LocalizedStrings(
     val videoLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Videó"
-            AppLanguage.EN -> "Video"
+            AppLanguage.EN -> I18nOverlay.en("Video")
             AppLanguage.DE -> "Video"
             AppLanguage.RO -> "Video"
         }
@@ -161,7 +162,7 @@ data class LocalizedStrings(
     val fontSizePreviewLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Betűméret előnézet (Kisegítő lehetőségek)"
-            AppLanguage.EN -> "Font Scale Preview (Accessibility)"
+            AppLanguage.EN -> I18nOverlay.en("Font Scale Preview (Accessibility)")
             AppLanguage.DE -> "Schriftgröße Vorschau (Barrierefreiheit)"
             AppLanguage.RO -> "Previzualizare dimensiune text"
         }
@@ -169,7 +170,7 @@ data class LocalizedStrings(
     val colorPalettes32Title: String
         get() = when (language) {
             AppLanguage.HU -> "32 Színpaletta & Betűméret"
-            AppLanguage.EN -> "32 Color Palettes & Font Size"
+            AppLanguage.EN -> I18nOverlay.en("32 Color Palettes & Font Size")
             AppLanguage.DE -> "32 Farbpaletten & Schriftgröße"
             AppLanguage.RO -> "32 Palete de culori și text"
         }
@@ -177,7 +178,7 @@ data class LocalizedStrings(
     val basicPalettesHeader: String
         get() = when (language) {
             AppLanguage.HU -> "ALAP PALETTÁK (16)"
-            AppLanguage.EN -> "BASIC PALETTES (16)"
+            AppLanguage.EN -> I18nOverlay.en("BASIC PALETTES (16)")
             AppLanguage.DE -> "BASIS-PALETTEN (16)"
             AppLanguage.RO -> "PALETE DE BAZĂ (16)"
         }
@@ -185,7 +186,7 @@ data class LocalizedStrings(
     val vividPalettesHeader: String
         get() = when (language) {
             AppLanguage.HU -> "ÉLÉNK PALETTÁK (16)"
-            AppLanguage.EN -> "VIVID PALETTES (16)"
+            AppLanguage.EN -> I18nOverlay.en("VIVID PALETTES (16)")
             AppLanguage.DE -> "LEBENDIGE PALETTEN (16)"
             AppLanguage.RO -> "PALETE VII (16)"
         }
@@ -193,21 +194,21 @@ data class LocalizedStrings(
     // Home screen functional strings
     fun activeCaloriesAndWorkoutsToday(kcal: Int, workouts: Int): String = when (language) {
         AppLanguage.HU -> "$kcal aktív kcal • $workouts edzés ma"
-        AppLanguage.EN -> "$kcal active kcal • $workouts workouts today"
+        AppLanguage.EN -> I18nOverlay.en("$kcal active kcal • $workouts workouts today")
         AppLanguage.DE -> "$kcal aktive kcal • $workouts Trainings heute"
         AppLanguage.RO -> "$kcal kcal active • $workouts antrenamente azi"
     }
 
     fun connectedWithBattery(battery: Int): String = when (language) {
         AppLanguage.HU -> "Csatlakoztatva • $battery%"
-        AppLanguage.EN -> "Connected • $battery%"
+        AppLanguage.EN -> I18nOverlay.en("Connected • $battery%")
         AppLanguage.DE -> "Verbunden • $battery%"
         AppLanguage.RO -> "Conectat • $battery%"
     }
 
     fun stepsGoalWithCount(stepsGoal: Int): String = when (language) {
         AppLanguage.HU -> "Cél: $stepsGoal"
-        AppLanguage.EN -> "Goal: $stepsGoal"
+        AppLanguage.EN -> I18nOverlay.en("Goal: $stepsGoal")
         AppLanguage.DE -> "Ziel: $stepsGoal"
         AppLanguage.RO -> "Țintă: $stepsGoal"
     }
@@ -221,7 +222,7 @@ data class LocalizedStrings(
 
     fun periodStepsFormat(workouts: Int, isMonthly: Boolean, steps: Int): String = when (language) {
         AppLanguage.HU -> "${if (isMonthly) "Havi" else "Heti"} $workouts edzés • Napi $steps lépés"
-        AppLanguage.EN -> "$workouts ${if (isMonthly) "workouts/mo" else "workouts/wk"} • $steps steps/day"
+        AppLanguage.EN -> I18nOverlay.en("$workouts ${if (isMonthly) "workouts/mo" else "workouts/wk"} • $steps steps/day")
         AppLanguage.DE -> "$workouts ${if (isMonthly) "Trainings/Monat" else "Trainings/Wo."} • $steps Schritte/Tag"
         AppLanguage.RO -> "$workouts ${if (isMonthly) "antr./lună" else "antr./săpt."} • $steps pași/zi"
     }
@@ -236,7 +237,7 @@ data class LocalizedStrings(
     val programsShortcutTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Programok"
-            AppLanguage.EN -> "Programs"
+            AppLanguage.EN -> I18nOverlay.en("Programs")
             AppLanguage.DE -> "Programme"
             AppLanguage.RO -> "Programe"
         }
@@ -244,7 +245,7 @@ data class LocalizedStrings(
     val programsShortcutSub: String
         get() = when (language) {
             AppLanguage.HU -> "Tervek és sablonok"
-            AppLanguage.EN -> "Plans & templates"
+            AppLanguage.EN -> I18nOverlay.en("Plans & templates")
             AppLanguage.DE -> "Pläne & Vorlagen"
             AppLanguage.RO -> "Planuri și șabloane"
         }
@@ -252,7 +253,7 @@ data class LocalizedStrings(
     val calendarShortcutTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Naptár"
-            AppLanguage.EN -> "Calendar"
+            AppLanguage.EN -> I18nOverlay.en("Calendar")
             AppLanguage.DE -> "Kalender"
             AppLanguage.RO -> "Calendar"
         }
@@ -260,7 +261,7 @@ data class LocalizedStrings(
     val calendarShortcutSub: String
         get() = when (language) {
             AppLanguage.HU -> "Heti beosztás"
-            AppLanguage.EN -> "Weekly schedule"
+            AppLanguage.EN -> I18nOverlay.en("Weekly schedule")
             AppLanguage.DE -> "Wochenplan"
             AppLanguage.RO -> "Program săptămânal"
         }
@@ -271,7 +272,7 @@ data class LocalizedStrings(
     val coachShortcutSub: String
         get() = when (language) {
             AppLanguage.HU -> "Terhelés és tanácsok"
-            AppLanguage.EN -> "Load & readiness"
+            AppLanguage.EN -> I18nOverlay.en("Load & readiness")
             AppLanguage.DE -> "Belastung & Rat"
             AppLanguage.RO -> "Sarcină și sfaturi"
         }
@@ -280,7 +281,7 @@ data class LocalizedStrings(
     val exerciseLibraryTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Gyakorlatkönyvtár"
-            AppLanguage.EN -> "Exercise Library"
+            AppLanguage.EN -> I18nOverlay.en("Exercise Library")
             AppLanguage.DE -> "Übungsbibliothek"
             AppLanguage.RO -> "Bibliotecă de exerciții"
         }
@@ -288,7 +289,7 @@ data class LocalizedStrings(
     val exercisePickerTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Gyakorlatválasztó"
-            AppLanguage.EN -> "Exercise Library"
+            AppLanguage.EN -> I18nOverlay.en("Exercise Library")
             AppLanguage.DE -> "Übungsauswahl"
             AppLanguage.RO -> "Bibliotecă exerciții"
         }
@@ -296,7 +297,7 @@ data class LocalizedStrings(
     val exercisePickerSub: String
         get() = when (language) {
             AppLanguage.HU -> "Keresés, szűrés, csere"
-            AppLanguage.EN -> "Search, filter, swap"
+            AppLanguage.EN -> I18nOverlay.en("Search, filter, swap")
             AppLanguage.DE -> "Suchen, filtern, tauschen"
             AppLanguage.RO -> "Căutare, filtrare, schimb"
         }
@@ -304,7 +305,7 @@ data class LocalizedStrings(
     val outdoorWorkoutTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Kültéri edzés"
-            AppLanguage.EN -> "Outdoor Workout"
+            AppLanguage.EN -> I18nOverlay.en("Outdoor Workout")
             AppLanguage.DE -> "Outdoor-Training"
             AppLanguage.RO -> "Antrenament exterior"
         }
@@ -312,7 +313,7 @@ data class LocalizedStrings(
     val outdoorWorkoutSub: String
         get() = when (language) {
             AppLanguage.HU -> "Futás, séta, kerékpár GPS-szel"
-            AppLanguage.EN -> "Run, walk, cycle with GPS"
+            AppLanguage.EN -> I18nOverlay.en("Run, walk, cycle with GPS")
             AppLanguage.DE -> "Laufen, Gehen, Radfahren mit GPS"
             AppLanguage.RO -> "Alergare, mers, ciclism cu GPS"
         }
@@ -320,7 +321,7 @@ data class LocalizedStrings(
     val currentProgramTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Jelenlegi program"
-            AppLanguage.EN -> "Current Program"
+            AppLanguage.EN -> I18nOverlay.en("Current Program")
             AppLanguage.DE -> "Aktuelles Programm"
             AppLanguage.RO -> "Program curent"
         }
@@ -328,7 +329,7 @@ data class LocalizedStrings(
     val viewAllAction: String
         get() = when (language) {
             AppLanguage.HU -> "Összes"
-            AppLanguage.EN -> "All"
+            AppLanguage.EN -> I18nOverlay.en("All")
             AppLanguage.DE -> "Alle"
             AppLanguage.RO -> "Toate"
         }
@@ -336,7 +337,7 @@ data class LocalizedStrings(
     val startAction: String
         get() = when (language) {
             AppLanguage.HU -> "Indítás"
-            AppLanguage.EN -> "Start"
+            AppLanguage.EN -> I18nOverlay.en("Start")
             AppLanguage.DE -> "Starten"
             AppLanguage.RO -> "Start"
         }
@@ -344,7 +345,7 @@ data class LocalizedStrings(
     val activeBadgeLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Aktív"
-            AppLanguage.EN -> "Active"
+            AppLanguage.EN -> I18nOverlay.en("Active")
             AppLanguage.DE -> "Aktiv"
             AppLanguage.RO -> "Activ"
         }
@@ -352,7 +353,7 @@ data class LocalizedStrings(
     val activateAction: String
         get() = when (language) {
             AppLanguage.HU -> "Aktiválás"
-            AppLanguage.EN -> "Activate"
+            AppLanguage.EN -> I18nOverlay.en("Activate")
             AppLanguage.DE -> "Aktivieren"
             AppLanguage.RO -> "Activează"
         }
@@ -360,7 +361,7 @@ data class LocalizedStrings(
     val myProgramsTab: String
         get() = when (language) {
             AppLanguage.HU -> "Saját programok"
-            AppLanguage.EN -> "My Programs"
+            AppLanguage.EN -> I18nOverlay.en("My Programs")
             AppLanguage.DE -> "Meine Programme"
             AppLanguage.RO -> "Programele mele"
         }
@@ -368,7 +369,7 @@ data class LocalizedStrings(
     val communityProgramsTab: String
         get() = when (language) {
             AppLanguage.HU -> "Közösségi / alap"
-            AppLanguage.EN -> "Community / Base"
+            AppLanguage.EN -> I18nOverlay.en("Community / Base")
             AppLanguage.DE -> "Community / Basis"
             AppLanguage.RO -> "Comunitate / Bază"
         }
@@ -376,7 +377,7 @@ data class LocalizedStrings(
     val moreProgramsTitle: String
         get() = when (language) {
             AppLanguage.HU -> "További programok"
-            AppLanguage.EN -> "More Programs"
+            AppLanguage.EN -> I18nOverlay.en("More Programs")
             AppLanguage.DE -> "Weitere Programme"
             AppLanguage.RO -> "Alte programe"
         }
@@ -384,7 +385,7 @@ data class LocalizedStrings(
     val createOrEditProgramAction: String
         get() = when (language) {
             AppLanguage.HU -> "Aktív program szerkesztése"
-            AppLanguage.EN -> "Edit active program"
+            AppLanguage.EN -> I18nOverlay.en("Edit active program")
             AppLanguage.DE -> "Aktives Programm bearbeiten"
             AppLanguage.RO -> "Editează programul activ"
         }
@@ -392,7 +393,7 @@ data class LocalizedStrings(
     val editProgramTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Program szerkesztése"
-            AppLanguage.EN -> "Edit Program"
+            AppLanguage.EN -> I18nOverlay.en("Edit Program")
             AppLanguage.DE -> "Programm bearbeiten"
             AppLanguage.RO -> "Editează programul"
         }
@@ -400,7 +401,7 @@ data class LocalizedStrings(
     val detailsAction: String
         get() = when (language) {
             AppLanguage.HU -> "Részletek"
-            AppLanguage.EN -> "Details"
+            AppLanguage.EN -> I18nOverlay.en("Details")
             AppLanguage.DE -> "Details"
             AppLanguage.RO -> "Detalii"
         }
@@ -408,7 +409,7 @@ data class LocalizedStrings(
     val setsLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Sorozat"
-            AppLanguage.EN -> "Sets"
+            AppLanguage.EN -> I18nOverlay.en("Sets")
             AppLanguage.DE -> "Sätze"
             AppLanguage.RO -> "Serii"
         }
@@ -416,7 +417,7 @@ data class LocalizedStrings(
     val repsLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Ismétlés"
-            AppLanguage.EN -> "Reps"
+            AppLanguage.EN -> I18nOverlay.en("Reps")
             AppLanguage.DE -> "Wdh."
             AppLanguage.RO -> "Repetări"
         }
@@ -424,7 +425,7 @@ data class LocalizedStrings(
     val weightLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Súly"
-            AppLanguage.EN -> "Weight"
+            AppLanguage.EN -> I18nOverlay.en("Weight")
             AppLanguage.DE -> "Gewicht"
             AppLanguage.RO -> "Greutate"
         }
@@ -432,7 +433,7 @@ data class LocalizedStrings(
     val restLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Pihenő"
-            AppLanguage.EN -> "Rest"
+            AppLanguage.EN -> I18nOverlay.en("Rest")
             AppLanguage.DE -> "Pause"
             AppLanguage.RO -> "Pauză"
         }
@@ -440,7 +441,7 @@ data class LocalizedStrings(
     val addExerciseAction: String
         get() = when (language) {
             AppLanguage.HU -> "Gyakorlat hozzáadása"
-            AppLanguage.EN -> "Add Exercise"
+            AppLanguage.EN -> I18nOverlay.en("Add Exercise")
             AppLanguage.DE -> "Übung hinzufügen"
             AppLanguage.RO -> "Adaugă exercițiu"
         }
@@ -448,7 +449,7 @@ data class LocalizedStrings(
     val deleteProgramDemoAction: String
         get() = when (language) {
             AppLanguage.HU -> "Program törlése"
-            AppLanguage.EN -> "Delete Program"
+            AppLanguage.EN -> I18nOverlay.en("Delete Program")
             AppLanguage.DE -> "Programm löschen"
             AppLanguage.RO -> "Șterge programul"
         }
@@ -456,7 +457,7 @@ data class LocalizedStrings(
     val replanActionLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Újratervezés"
-            AppLanguage.EN -> "Reschedule"
+            AppLanguage.EN -> I18nOverlay.en("Reschedule")
             AppLanguage.DE -> "Umplanen"
             AppLanguage.RO -> "Replanificare"
         }
@@ -464,7 +465,7 @@ data class LocalizedStrings(
     val executionTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Végrehajtás"
-            AppLanguage.EN -> "Execution"
+            AppLanguage.EN -> I18nOverlay.en("Execution")
             AppLanguage.DE -> "Ausführung"
             AppLanguage.RO -> "Execuție"
         }
@@ -472,7 +473,7 @@ data class LocalizedStrings(
     val addToWorkoutAction: String
         get() = when (language) {
             AppLanguage.HU -> "Hozzáadás az edzéshez"
-            AppLanguage.EN -> "Add to Workout"
+            AppLanguage.EN -> I18nOverlay.en("Add to Workout")
             AppLanguage.DE -> "Zum Training hinzufügen"
             AppLanguage.RO -> "Adaugă la antrenament"
         }
@@ -481,7 +482,7 @@ data class LocalizedStrings(
     val modeStrengthLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Súlyzós"
-            AppLanguage.EN -> "Strength"
+            AppLanguage.EN -> I18nOverlay.en("Strength")
             AppLanguage.DE -> "Kraft"
             AppLanguage.RO -> "Forță"
         }
@@ -489,7 +490,7 @@ data class LocalizedStrings(
     val modeTimedLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Időalapú"
-            AppLanguage.EN -> "Timed"
+            AppLanguage.EN -> I18nOverlay.en("Timed")
             AppLanguage.DE -> "Zeitbasiert"
             AppLanguage.RO -> "Cronometrat"
         }
@@ -497,7 +498,7 @@ data class LocalizedStrings(
     val modeBilateralLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Kétoldalas"
-            AppLanguage.EN -> "Bilateral"
+            AppLanguage.EN -> I18nOverlay.en("Bilateral")
             AppLanguage.DE -> "Beidseitig"
             AppLanguage.RO -> "Bilateral"
         }
@@ -505,7 +506,7 @@ data class LocalizedStrings(
     val modeOutdoorGpsLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Kültéri GPS"
-            AppLanguage.EN -> "Outdoor GPS"
+            AppLanguage.EN -> I18nOverlay.en("Outdoor GPS")
             AppLanguage.DE -> "Outdoor GPS"
             AppLanguage.RO -> "GPS exterior"
         }
@@ -513,7 +514,7 @@ data class LocalizedStrings(
     val modeIntervalsLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Intervallum"
-            AppLanguage.EN -> "Intervals"
+            AppLanguage.EN -> I18nOverlay.en("Intervals")
             AppLanguage.DE -> "Intervalle"
             AppLanguage.RO -> "Intervale"
         }
@@ -521,7 +522,7 @@ data class LocalizedStrings(
     val modeSummaryLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Összegzés"
-            AppLanguage.EN -> "Summary"
+            AppLanguage.EN -> I18nOverlay.en("Summary")
             AppLanguage.DE -> "Übersicht"
             AppLanguage.RO -> "Sumar"
         }
@@ -529,7 +530,7 @@ data class LocalizedStrings(
     val undoAction: String
         get() = when (language) {
             AppLanguage.HU -> "Visszavonás"
-            AppLanguage.EN -> "Undo"
+            AppLanguage.EN -> I18nOverlay.en("Undo")
             AppLanguage.DE -> "Rückgängig"
             AppLanguage.RO -> "Anulare"
         }
@@ -537,7 +538,7 @@ data class LocalizedStrings(
     val skipAction: String
         get() = when (language) {
             AppLanguage.HU -> "Kihagyás"
-            AppLanguage.EN -> "Skip"
+            AppLanguage.EN -> I18nOverlay.en("Skip")
             AppLanguage.DE -> "Überspringen"
             AppLanguage.RO -> "Omite"
         }
@@ -545,7 +546,7 @@ data class LocalizedStrings(
     val finishWorkoutAction: String
         get() = when (language) {
             AppLanguage.HU -> "Edzés befejezése"
-            AppLanguage.EN -> "Finish Workout"
+            AppLanguage.EN -> I18nOverlay.en("Finish Workout")
             AppLanguage.DE -> "Training beenden"
             AppLanguage.RO -> "Finalizează antrenamentul"
         }
@@ -553,7 +554,7 @@ data class LocalizedStrings(
     val pauseAction: String
         get() = when (language) {
             AppLanguage.HU -> "Megállítás"
-            AppLanguage.EN -> "Pause"
+            AppLanguage.EN -> I18nOverlay.en("Pause")
             AppLanguage.DE -> "Pause"
             AppLanguage.RO -> "Pauză"
         }
@@ -561,7 +562,7 @@ data class LocalizedStrings(
     val resetAction: String
         get() = when (language) {
             AppLanguage.HU -> "Nullázás"
-            AppLanguage.EN -> "Reset"
+            AppLanguage.EN -> I18nOverlay.en("Reset")
             AppLanguage.DE -> "Zurücksetzen"
             AppLanguage.RO -> "Resetare"
         }
@@ -569,7 +570,7 @@ data class LocalizedStrings(
     val leftSideLabel: String
         get() = when (language) {
             AppLanguage.HU -> "BAL OLDAL"
-            AppLanguage.EN -> "LEFT SIDE"
+            AppLanguage.EN -> I18nOverlay.en("LEFT SIDE")
             AppLanguage.DE -> "LINKE SEITE"
             AppLanguage.RO -> "PARTEA STÂNGĂ"
         }
@@ -577,7 +578,7 @@ data class LocalizedStrings(
     val rightSideLabel: String
         get() = when (language) {
             AppLanguage.HU -> "JOBB OLDAL"
-            AppLanguage.EN -> "RIGHT SIDE"
+            AppLanguage.EN -> I18nOverlay.en("RIGHT SIDE")
             AppLanguage.DE -> "RECHTE SEITE"
             AppLanguage.RO -> "PARTEA DREAPTĂ"
         }
@@ -585,7 +586,7 @@ data class LocalizedStrings(
     val switchSideAction: String
         get() = when (language) {
             AppLanguage.HU -> "Oldal váltása"
-            AppLanguage.EN -> "Switch Side"
+            AppLanguage.EN -> I18nOverlay.en("Switch Side")
             AppLanguage.DE -> "Seite wechseln"
             AppLanguage.RO -> "Schimbă partea"
         }
@@ -593,7 +594,7 @@ data class LocalizedStrings(
     val distanceLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Távolság"
-            AppLanguage.EN -> "Distance"
+            AppLanguage.EN -> I18nOverlay.en("Distance")
             AppLanguage.DE -> "Distanz"
             AppLanguage.RO -> "Distanță"
         }
@@ -601,7 +602,7 @@ data class LocalizedStrings(
     val avgPaceLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Átlagtempó"
-            AppLanguage.EN -> "Avg Pace"
+            AppLanguage.EN -> I18nOverlay.en("Avg Pace")
             AppLanguage.DE -> "Ø Tempo"
             AppLanguage.RO -> "Ritm mediu"
         }
@@ -609,7 +610,7 @@ data class LocalizedStrings(
     val startIntervalsAction: String
         get() = when (language) {
             AppLanguage.HU -> "Intervallum indítása"
-            AppLanguage.EN -> "Start Intervals"
+            AppLanguage.EN -> I18nOverlay.en("Start Intervals")
             AppLanguage.DE -> "Intervalle starten"
             AppLanguage.RO -> "Start intervale"
         }
@@ -617,7 +618,7 @@ data class LocalizedStrings(
     val workoutSummaryTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Edzés összegzés"
-            AppLanguage.EN -> "Workout Summary"
+            AppLanguage.EN -> I18nOverlay.en("Workout Summary")
             AppLanguage.DE -> "Trainingsübersicht"
             AppLanguage.RO -> "Sumar antrenament"
         }
@@ -625,7 +626,7 @@ data class LocalizedStrings(
     val pauseAndExitAction: String
         get() = when (language) {
             AppLanguage.HU -> "Szüneteltetés és kilépés"
-            AppLanguage.EN -> "Pause & Exit"
+            AppLanguage.EN -> I18nOverlay.en("Pause & Exit")
             AppLanguage.DE -> "Pausieren & Beenden"
             AppLanguage.RO -> "Pauză și ieșire"
         }
@@ -633,7 +634,7 @@ data class LocalizedStrings(
     val discardWorkoutAction: String
         get() = when (language) {
             AppLanguage.HU -> "Edzés elvetése"
-            AppLanguage.EN -> "Discard Workout"
+            AppLanguage.EN -> I18nOverlay.en("Discard Workout")
             AppLanguage.DE -> "Training verwerfen"
             AppLanguage.RO -> "Renunță la antrenament"
         }
@@ -642,7 +643,7 @@ data class LocalizedStrings(
     val statsTabLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Statisztika"
-            AppLanguage.EN -> "Stats"
+            AppLanguage.EN -> I18nOverlay.en("Stats")
             AppLanguage.DE -> "Statistik"
             AppLanguage.RO -> "Statistici"
         }
@@ -650,7 +651,7 @@ data class LocalizedStrings(
     val sourceTabLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Forrás"
-            AppLanguage.EN -> "Source"
+            AppLanguage.EN -> I18nOverlay.en("Source")
             AppLanguage.DE -> "Quelle"
             AppLanguage.RO -> "Sursă"
         }
@@ -658,7 +659,7 @@ data class LocalizedStrings(
     val photosBtnLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Fotók (2)"
-            AppLanguage.EN -> "Photos (2)"
+            AppLanguage.EN -> I18nOverlay.en("Photos (2)")
             AppLanguage.DE -> "Fotos (2)"
             AppLanguage.RO -> "Fotografii (2)"
         }
@@ -666,7 +667,7 @@ data class LocalizedStrings(
     val viewRouteAction: String
         get() = when (language) {
             AppLanguage.HU -> "Útvonal megtekintése"
-            AppLanguage.EN -> "View Route"
+            AppLanguage.EN -> I18nOverlay.en("View Route")
             AppLanguage.DE -> "Route anzeigen"
             AppLanguage.RO -> "Vezi traseul"
         }
@@ -674,7 +675,7 @@ data class LocalizedStrings(
     val totalVolumeTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Edzésvolumen"
-            AppLanguage.EN -> "Workout volume"
+            AppLanguage.EN -> I18nOverlay.en("Workout volume")
             AppLanguage.DE -> "Trainingsvolumen"
             AppLanguage.RO -> "Volum antrenament"
         }
@@ -682,7 +683,7 @@ data class LocalizedStrings(
     val comparedToPrevPeriod: String
         get() = when (language) {
             AppLanguage.HU -> "az előző időszakhoz képest"
-            AppLanguage.EN -> "compared to previous period"
+            AppLanguage.EN -> I18nOverlay.en("compared to previous period")
             AppLanguage.DE -> "im Vergleich zum Vorzeitraum"
             AppLanguage.RO -> "față de perioada anterioară"
         }
@@ -690,7 +691,7 @@ data class LocalizedStrings(
     val prRecordsTitle: String
         get() = when (language) {
             AppLanguage.HU -> "PR rekordok"
-            AppLanguage.EN -> "PR Records"
+            AppLanguage.EN -> I18nOverlay.en("PR Records")
             AppLanguage.DE -> "PR-Rekorde"
             AppLanguage.RO -> "Recorduri PR"
         }
@@ -698,7 +699,7 @@ data class LocalizedStrings(
     val workoutCountTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Edzések száma"
-            AppLanguage.EN -> "Workouts"
+            AppLanguage.EN -> I18nOverlay.en("Workouts")
             AppLanguage.DE -> "Trainingsanzahl"
             AppLanguage.RO -> "Număr antrenamente"
         }
@@ -706,7 +707,7 @@ data class LocalizedStrings(
     val avgVolumeTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Átl. volumen"
-            AppLanguage.EN -> "Avg Volume"
+            AppLanguage.EN -> I18nOverlay.en("Avg Volume")
             AppLanguage.DE -> "Ø Volumen"
             AppLanguage.RO -> "Volum mediu"
         }
@@ -714,7 +715,7 @@ data class LocalizedStrings(
     val avgDurationTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Átl. edzésidő"
-            AppLanguage.EN -> "Avg Duration"
+            AppLanguage.EN -> I18nOverlay.en("Avg Duration")
             AppLanguage.DE -> "Ø Dauer"
             AppLanguage.RO -> "Durată medie"
         }
@@ -722,7 +723,7 @@ data class LocalizedStrings(
     val muscleLoadTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Izomterhelés"
-            AppLanguage.EN -> "Muscle Load"
+            AppLanguage.EN -> I18nOverlay.en("Muscle Load")
             AppLanguage.DE -> "Muskelbelastung"
             AppLanguage.RO -> "Încărcare musculară"
         }
@@ -730,7 +731,7 @@ data class LocalizedStrings(
     val progressAdviceTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Fejlődési javaslat"
-            AppLanguage.EN -> "Progression Advice"
+            AppLanguage.EN -> I18nOverlay.en("Progression Advice")
             AppLanguage.DE -> "Trainingsempfehlung"
             AppLanguage.RO -> "Recomandare progres"
         }
@@ -738,7 +739,7 @@ data class LocalizedStrings(
     val strength1RmTab: String
         get() = when (language) {
             AppLanguage.HU -> "Erő & 1RM"
-            AppLanguage.EN -> "Strength & 1RM"
+            AppLanguage.EN -> I18nOverlay.en("Strength & 1RM")
             AppLanguage.DE -> "Kraft & 1RM"
             AppLanguage.RO -> "Forță & 1RM"
         }
@@ -746,7 +747,7 @@ data class LocalizedStrings(
     val personalRecordsSubTab: String
         get() = when (language) {
             AppLanguage.HU -> "Egyéni csúcsok"
-            AppLanguage.EN -> "Personal Records"
+            AppLanguage.EN -> I18nOverlay.en("Personal Records")
             AppLanguage.DE -> "Bestleistungen"
             AppLanguage.RO -> "Recorduri personale"
         }
@@ -754,7 +755,7 @@ data class LocalizedStrings(
     val cardioStatsSubTab: String
         get() = when (language) {
             AppLanguage.HU -> "Kardió statisztika"
-            AppLanguage.EN -> "Cardio Stats"
+            AppLanguage.EN -> I18nOverlay.en("Cardio Stats")
             AppLanguage.DE -> "Cardio-Statistik"
             AppLanguage.RO -> "Statistici cardio"
         }
@@ -763,7 +764,7 @@ data class LocalizedStrings(
     val healthOverviewSub: String
         get() = when (language) {
             AppLanguage.HU -> "Napi egészségügyi áttekintés"
-            AppLanguage.EN -> "Daily health overview"
+            AppLanguage.EN -> I18nOverlay.en("Daily health overview")
             AppLanguage.DE -> "Tägliche Gesundheitsübersicht"
             AppLanguage.RO -> "Rezumat zilnic sănătate"
         }
@@ -771,7 +772,7 @@ data class LocalizedStrings(
     val pulseLabel: String
         get() = when (language) {
             AppLanguage.HU -> "Pulzus"
-            AppLanguage.EN -> "Heart Rate"
+            AppLanguage.EN -> I18nOverlay.en("Heart Rate")
             AppLanguage.DE -> "Puls"
             AppLanguage.RO -> "Puls"
         }
@@ -779,7 +780,7 @@ data class LocalizedStrings(
     val pulseTrendTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Pulzustrend"
-            AppLanguage.EN -> "Heart Rate Trend"
+            AppLanguage.EN -> I18nOverlay.en("Heart Rate Trend")
             AppLanguage.DE -> "Pulstrend"
             AppLanguage.RO -> "Tendință puls"
         }
@@ -787,7 +788,7 @@ data class LocalizedStrings(
     val weightLogTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Testsúlynapló"
-            AppLanguage.EN -> "Weight Log"
+            AppLanguage.EN -> I18nOverlay.en("Weight Log")
             AppLanguage.DE -> "Gewichtsprotokoll"
             AppLanguage.RO -> "Jurnal greutate"
         }
@@ -795,7 +796,7 @@ data class LocalizedStrings(
     val bodyAndFitnessTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Test és fittség"
-            AppLanguage.EN -> "Body & Fitness"
+            AppLanguage.EN -> I18nOverlay.en("Body & Fitness")
             AppLanguage.DE -> "Körper & Fitness"
             AppLanguage.RO -> "Corp și fitness"
         }
@@ -803,7 +804,7 @@ data class LocalizedStrings(
     val newMeasurementAction: String
         get() = when (language) {
             AppLanguage.HU -> "+ Új mérés"
-            AppLanguage.EN -> "+ New Entry"
+            AppLanguage.EN -> I18nOverlay.en("+ New Entry")
             AppLanguage.DE -> "+ Neue Messung"
             AppLanguage.RO -> "+ Măsurare nouă"
         }
@@ -811,7 +812,7 @@ data class LocalizedStrings(
     val notEnoughRecentData: String
         get() = when (language) {
             AppLanguage.HU -> "Nincs elég friss adat"
-            AppLanguage.EN -> "Not enough recent data"
+            AppLanguage.EN -> I18nOverlay.en("Not enough recent data")
             AppLanguage.DE -> "Nicht genügend aktuelle Daten"
             AppLanguage.RO -> "Nu există suficiente date recente"
         }
@@ -819,7 +820,7 @@ data class LocalizedStrings(
     val recentMeasurementsTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Legutóbbi mérések"
-            AppLanguage.EN -> "Recent Measurements"
+            AppLanguage.EN -> I18nOverlay.en("Recent Measurements")
             AppLanguage.DE -> "Letzte Messungen"
             AppLanguage.RO -> "Măsurători recente"
         }
@@ -827,7 +828,7 @@ data class LocalizedStrings(
     val editAction: String
         get() = when (language) {
             AppLanguage.HU -> "Szerkesztés"
-            AppLanguage.EN -> "Edit"
+            AppLanguage.EN -> I18nOverlay.en("Edit")
             AppLanguage.DE -> "Bearbeiten"
             AppLanguage.RO -> "Editează"
         }
@@ -835,7 +836,7 @@ data class LocalizedStrings(
     val deleteAction: String
         get() = when (language) {
             AppLanguage.HU -> "Törlés"
-            AppLanguage.EN -> "Delete"
+            AppLanguage.EN -> I18nOverlay.en("Delete")
             AppLanguage.DE -> "Löschen"
             AppLanguage.RO -> "Șterge"
         }
@@ -843,7 +844,7 @@ data class LocalizedStrings(
     val moreHealthDataTitle: String
         get() = when (language) {
             AppLanguage.HU -> "További egészségadatok"
-            AppLanguage.EN -> "More Health Data"
+            AppLanguage.EN -> I18nOverlay.en("More Health Data")
             AppLanguage.DE -> "Weitere Gesundheitsdaten"
             AppLanguage.RO -> "Mai multe date de sănătate"
         }
@@ -851,7 +852,7 @@ data class LocalizedStrings(
     val healthJournalTitle: String
         get() = when (language) {
             AppLanguage.HU -> "Egészségnapló"
-            AppLanguage.EN -> "Health Journal"
+            AppLanguage.EN -> I18nOverlay.en("Health Journal")
             AppLanguage.DE -> "Gesundheitstagebuch"
             AppLanguage.RO -> "Jurnal de sănătate"
         }
@@ -859,7 +860,7 @@ data class LocalizedStrings(
     val syncAction: String
         get() = when (language) {
             AppLanguage.HU -> "Szinkronizálás"
-            AppLanguage.EN -> "Sync"
+            AppLanguage.EN -> I18nOverlay.en("Sync")
             AppLanguage.DE -> "Synchronisieren"
             AppLanguage.RO -> "Sincronizare"
         }
@@ -867,7 +868,7 @@ data class LocalizedStrings(
     val permissionsAction: String
         get() = when (language) {
             AppLanguage.HU -> "Engedélyek"
-            AppLanguage.EN -> "Permissions"
+            AppLanguage.EN -> I18nOverlay.en("Permissions")
             AppLanguage.DE -> "Berechtigungen"
             AppLanguage.RO -> "Permisiuni"
         }
@@ -875,7 +876,7 @@ data class LocalizedStrings(
     val handoverToWatchAction: String
         get() = when (language) {
             AppLanguage.HU -> "Átadás órának"
-            AppLanguage.EN -> "Handover to Watch"
+            AppLanguage.EN -> I18nOverlay.en("Handover to Watch")
             AppLanguage.DE -> "An Uhr übergeben"
             AppLanguage.RO -> "Transferă pe ceas"
         }
@@ -883,7 +884,7 @@ data class LocalizedStrings(
     val reclaimToPhoneAction: String
         get() = when (language) {
             AppLanguage.HU -> "Visszavétel telefonra"
-            AppLanguage.EN -> "Reclaim to Phone"
+            AppLanguage.EN -> I18nOverlay.en("Reclaim to Phone")
             AppLanguage.DE -> "Auf Telefon zurückholen"
             AppLanguage.RO -> "Preia pe telefon"
         }
@@ -946,61 +947,71 @@ object TrainPilotStrings {
         backBtn = "Vissza"
     )
 
-    private val en = LocalizedStrings(
+    /** FIXES 205: the English strings; [t] translates each value into the active overlay language. */
+    private fun enStrings(t: (String) -> String) = LocalizedStrings(
         language = AppLanguage.EN,
-        navHome = "Home",
-        navWorkout = "Workout",
-        navLog = "Log",
-        navProgress = "Progress",
-        navHealth = "Health",
-        greetingTitle = "Hi, Levente!",
-        greetingPausedSub = "Continue your paused workout!",
-        greetingPlannedSub = "Your planned workout is ready to start.",
-        greetingLightSub = "Based on today's signals, a light session is advised.",
-        pausedBadge = "Paused",
-        continueBtn = "Continue",
-        startPlannedBtn = "Start Planned Workout",
-        quickWorkoutTitle = "Quick Workout",
-        quickWorkoutSub = "Start a short session right now",
-        watchConnectedSub = "Watch connection",
-        sleepTitle = "Sleep",
-        sleepQualityGood = "Good quality",
-        restingHrTitle = "Resting HR",
-        restingHrNormal = "Normal",
-        stepsTitle = "Steps",
-        stepsGoalPrefix = "Goal: 10,000",
-        samsungEnergyTitle = "Samsung Energy",
-        energyGoodState = "Good state",
-        sourceSamsungHealth = "Source: Samsung Health",
-        personalPlannerTitle = "Personal Workout Planner",
-        personalPlannerSub = "Let's build a tailored, trackable program for you.",
-        profileAndNewPlanBtn = "Profile & New Plan",
-        activeProgramBadge = "Active Program",
-        nextWorkoutLabel = "Up Next",
-        todayStateTitle = "Today's State",
-        activeCaloriesTitle = "Active Calories",
-        todayWorkoutTitle = "Today's Workout",
-        regenerationTitle = "Recovery",
-        goalsSetupTitle = "Set Goals",
-        coachSuggestionHeader = "TODAY'S ADVICE",
-        coachLightDayTitle = "Light / Deload Day",
-        coachLightDayBody = "Based on today's readiness signals, do not force progression. A lighter session or active recovery is ideal. Pain/discomfort was recently logged—keep weights steady.",
-        coachNormalDayTitle = "Optimal Readiness",
-        coachNormalDayBody = "Your sleep and Samsung Energy Score (87/100) show strong recovery. Proceed with planned working sets at 1–2 RIR.",
-        readinessTodayLabel = "Today's Readiness",
-        demoModeLabel = "DEMO SAMPLE DATA",
-        settingsTitle = "Settings",
-        themesTitle = "Themes",
-        languageTitle = "Language",
-        restTimerTitle = "Workout Timer",
-        soundAlertTitle = "Sound Alerts",
-        connectedDevicesTitle = "Connected Devices",
-        backupRestoreTitle = "Backup & Restore",
-        privacyPermissionsTitle = "Privacy & Permissions",
-        saveBtn = "Save",
-        cancelBtn = "Cancel",
-        backBtn = "Back"
+        navHome = t("Home"),
+        navWorkout = t("Workout"),
+        navLog = t("Log"),
+        navProgress = t("Progress"),
+        navHealth = t("Health"),
+        greetingTitle = t("Hi, Levente!"),
+        greetingPausedSub = t("Continue your paused workout!"),
+        greetingPlannedSub = t("Your planned workout is ready to start."),
+        greetingLightSub = t("Based on today's signals, a light session is advised."),
+        pausedBadge = t("Paused"),
+        continueBtn = t("Continue"),
+        startPlannedBtn = t("Start Planned Workout"),
+        quickWorkoutTitle = t("Quick Workout"),
+        quickWorkoutSub = t("Start a short session right now"),
+        watchConnectedSub = t("Watch connection"),
+        sleepTitle = t("Sleep"),
+        sleepQualityGood = t("Good quality"),
+        restingHrTitle = t("Resting HR"),
+        restingHrNormal = t("Normal"),
+        stepsTitle = t("Steps"),
+        stepsGoalPrefix = t("Goal: 10,000"),
+        samsungEnergyTitle = t("Samsung Energy"),
+        energyGoodState = t("Good state"),
+        sourceSamsungHealth = t("Source: Samsung Health"),
+        personalPlannerTitle = t("Personal Workout Planner"),
+        personalPlannerSub = t("Let's build a tailored, trackable program for you."),
+        profileAndNewPlanBtn = t("Profile & New Plan"),
+        activeProgramBadge = t("Active Program"),
+        nextWorkoutLabel = t("Up Next"),
+        todayStateTitle = t("Today's State"),
+        activeCaloriesTitle = t("Active Calories"),
+        todayWorkoutTitle = t("Today's Workout"),
+        regenerationTitle = t("Recovery"),
+        goalsSetupTitle = t("Set Goals"),
+        coachSuggestionHeader = t("TODAY'S ADVICE"),
+        coachLightDayTitle = t("Light / Deload Day"),
+        coachLightDayBody = t("Based on today's readiness signals, do not force progression. A lighter session or active recovery is ideal. Pain/discomfort was recently logged—keep weights steady."),
+        coachNormalDayTitle = t("Optimal Readiness"),
+        coachNormalDayBody = t("Your sleep and Samsung Energy Score (87/100) show strong recovery. Proceed with planned working sets at 1–2 RIR."),
+        readinessTodayLabel = t("Today's Readiness"),
+        demoModeLabel = t("DEMO SAMPLE DATA"),
+        settingsTitle = t("Settings"),
+        themesTitle = t("Themes"),
+        languageTitle = t("Language"),
+        restTimerTitle = t("Workout Timer"),
+        soundAlertTitle = t("Sound Alerts"),
+        connectedDevicesTitle = t("Connected Devices"),
+        backupRestoreTitle = t("Backup & Restore"),
+        privacyPermissionsTitle = t("Privacy & Permissions"),
+        saveBtn = t("Save"),
+        cancelBtn = t("Cancel"),
+        backBtn = t("Back")
     )
+
+    private val en = enStrings { it }
+    @Volatile private var enOverlay: Pair<String, LocalizedStrings>? = null
+
+    private fun englishOrOverlay(): LocalizedStrings {
+        val code = I18nOverlay.code ?: return en
+        enOverlay?.takeIf { it.first == code }?.let { return it.second }
+        return enStrings(I18nOverlay::en).also { enOverlay = code to it }
+    }
 
     private val de = LocalizedStrings(
         language = AppLanguage.DE,
@@ -1116,7 +1127,7 @@ object TrainPilotStrings {
 
     fun forLanguage(lang: AppLanguage): LocalizedStrings = when (lang) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> englishOrOverlay()
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }

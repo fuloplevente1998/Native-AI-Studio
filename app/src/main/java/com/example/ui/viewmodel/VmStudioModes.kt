@@ -1,5 +1,6 @@
 package com.example.ui.viewmodel
 
+import com.repforge.app.localization.I18nOverlay
 import kotlinx.coroutines.sync.withLock
 import com.example.model.AppLanguage
 import kotlinx.coroutines.flow.update
@@ -15,7 +16,7 @@ import kotlinx.coroutines.withContext
 internal fun TrainPilotViewModel.studioModesText(hu: String, en: String, de: String, ro: String): String =
     when (_uiState.value.language) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }

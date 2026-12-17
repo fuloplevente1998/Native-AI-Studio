@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
@@ -91,7 +92,7 @@ internal fun StudioBilateralSetControls(item: ExerciseSetItem, selected: Boolean
     modifier: Modifier = Modifier, onEdit: () -> Unit, onRir: () -> Unit, onToggle: () -> Unit) {
     val palette = LocalTrainPilotPalette.current
     fun word(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val unit = word("mp", "s", "Sek.", "sec")
     val number: @Composable () -> Unit = {

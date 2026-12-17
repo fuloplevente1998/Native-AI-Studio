@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -66,7 +67,7 @@ fun chartStepTarget(count: Int, selected: Int, direction: Int): Int? {
 
 fun chartStepLabel(language: AppLanguage, next: Boolean): String = when (language) {
     AppLanguage.HU -> if (next) "Következő pont" else "Előző pont"
-    AppLanguage.EN -> if (next) "Next point" else "Previous point"
+    AppLanguage.EN -> if (next) I18nOverlay.en("Next point") else I18nOverlay.en("Previous point")
     AppLanguage.DE -> if (next) "Nächster Punkt" else "Vorheriger Punkt"
     AppLanguage.RO -> if (next) "Punctul următor" else "Punctul anterior"
 }
