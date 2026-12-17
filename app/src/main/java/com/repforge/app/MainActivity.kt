@@ -138,13 +138,14 @@ class MainActivity : ComponentActivity() {
                 initialValue = com.repforge.app.data.store.TrainPilotUserSettings()
             )
 
-            LaunchedEffect(settings.language, settings.themeKey, settings.restSeconds, settings.soundEnabled, settings.vibrationEnabled) {
+            LaunchedEffect(settings.language, settings.languageAuto, settings.themeKey, settings.restSeconds, settings.soundEnabled, settings.vibrationEnabled) {
                 viewModel.syncNativeSettings(
                     languageCode = settings.language,
                     themeKey = settings.themeKey,
                     restSec = settings.restSeconds,
                     sound = settings.soundEnabled,
-                    vibration = settings.vibrationEnabled
+                    vibration = settings.vibrationEnabled,
+                    languageAuto = settings.languageAuto
                 )
             }
 
@@ -361,12 +362,13 @@ class MainActivity : ComponentActivity() {
         PaletteSystemBars.apply(window, TrainPilotPalettes.getById(viewModel.uiState.value.selectedPaletteId))
         // 2776: re-read the stored settings on every return. The live settings collector can start with
         // its default (palette 1) and miss an already stored theme (seen in CI: stored=25, UI=1, RESUMED).
+        com.repforge.app.data.store.AppLanguagePreference.refreshSystem() // FIXES 202: phone language may have changed
         lifecycleScope.launch {
             val stored = try { withContext(Dispatchers.IO) { settingsStore.current() } }
                 catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                 catch (_: Exception) { null } ?: return@launch
             viewModel.syncNativeSettings(stored.language, stored.themeKey, stored.restSeconds,
-                stored.soundEnabled, stored.vibrationEnabled)
+                stored.soundEnabled, stored.vibrationEnabled, stored.languageAuto)
             PaletteSystemBars.apply(window, stored.resolvedThemePalette())
         }
         if (!migrationReady) return

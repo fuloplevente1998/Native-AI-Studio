@@ -333,7 +333,7 @@ fun WatchAndSyncScreen(
                     modifier = Modifier.size(20.dp).testTag("connected_health_sync_busy"),
                     color = palette.primary, strokeWidth = 2.dp)
                 Text(
-                    text = uiState.healthSyncMessage.ifBlank {
+                    text = com.repforge.app.NativeStatusText.localize(uiState.healthSyncMessage, uiState.language.code).ifBlank {
                         tr(uiState.language, "Szinkronizálás folyamatban…", "Sync in progress…",
                             "Synchronisierung läuft…", "Sincronizare în curs…")
                     },

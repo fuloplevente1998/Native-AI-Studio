@@ -1441,6 +1441,8 @@ class TrainPilotViewModel : ViewModel() {
     internal var exerciseFeedbackOwnerId = ""
     internal var nativeStartJob: kotlinx.coroutines.Job? = null
     internal val pendingWatchMeasurementStart = kotlinx.coroutines.flow.MutableStateFlow<com.repforge.app.PhoneMeasurementReconnect351.Admission?>(null)
+    /** FIXES 202: "Telefon nyelve" mode. Kept outside TrainPilotUiState: its constructor is at the JVM 255-slot limit. */
+    internal val languageAutoState = kotlinx.coroutines.flow.MutableStateFlow(false)
 
     internal val activeMeasurementScreens = setOf(SubScreen.ACTIVE_STRENGTH, SubScreen.ACTIVE_TIMED,
         SubScreen.ACTIVE_BILATERAL, SubScreen.ACTIVE_OUTDOOR_GPS)

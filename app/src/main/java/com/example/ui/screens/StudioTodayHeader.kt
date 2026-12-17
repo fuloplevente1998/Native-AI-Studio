@@ -94,7 +94,7 @@ internal fun StudioTodaySyncFeedback(state: TrainPilotUiState, tag: String, onRe
         Column(Modifier.weight(1f)) {
             Text(message, color = color, style = MaterialTheme.typography.labelSmall)
             if (error && state.healthSyncMessage.isNotBlank())
-                Text(state.healthSyncMessage, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall,
+                Text(com.repforge.app.NativeStatusText.localize(state.healthSyncMessage, state.language.code), color = palette.textSecondary, style = MaterialTheme.typography.labelSmall,
                     maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
         if (error) com.repforge.app.ui.theme.TrainPilotTextButton(onClick = onRefresh,

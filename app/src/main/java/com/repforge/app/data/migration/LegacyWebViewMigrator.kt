@@ -237,7 +237,7 @@ class LegacyWebViewMigrator(
         settingsStore.ensureCloudDeviceId()
         // After import, never gate a legacy/native profile as a fresh user.
         // On failure before this point migration remains unfinished and no welcome is shown.
-        settingsStore.initializeOnboardingForMigration(hasLegacyData)
+        settingsStore.initializeOnboardingForMigration(hasLegacyData, phoneLanguageForFreshInstall = true)
         settingsStore.markMigrationComplete()
     }
 
@@ -834,6 +834,7 @@ class LegacyWebViewMigrator(
                 "settings",
                 JSONObject()
                     .put("language", settings.language)
+                    .put(com.repforge.app.data.store.AppLanguagePreference.EXPORT_KEY, settings.languageAuto)
                     .put("themeKey", settings.themeKey)
                     .put("customThemes350", JSONArray(com.example.ui.theme.CustomThemeCodec.encode(settings.customThemes())))
                     .put("glassClarity350", settings.glassClarity)

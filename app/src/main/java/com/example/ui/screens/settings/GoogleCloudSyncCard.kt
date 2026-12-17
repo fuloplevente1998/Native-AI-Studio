@@ -359,7 +359,7 @@ fun StudioGoogleCloudSyncCard(
             if (!compact && gs.isBusy && gs.stageMessage.isNotBlank()) {
                 Surface(shape = SoftShape(10.dp), color = palette.primary.copy(alpha = 0.14f),
                     modifier = Modifier.fillMaxWidth().testTag("settings_google_sync_loading")) {
-                    OperationFeedbackLine(OperationFeedbackKind.RUNNING, gs.stageMessage,
+                    OperationFeedbackLine(OperationFeedbackKind.RUNNING, com.repforge.app.NativeStatusText.localize(gs.stageMessage, lang.code),
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
                 }
             }

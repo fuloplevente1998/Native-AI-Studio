@@ -171,7 +171,8 @@ fun TrainPilotViewModel.syncNativeSettings(
     themeKey: String,
     restSec: Int = 90,
     sound: Boolean = true,
-    vibration: Boolean = true
+    vibration: Boolean = true,
+    languageAuto: Boolean = false
 ) {
     val lang = when (languageCode.lowercase()) {
         "en" -> AppLanguage.EN
@@ -180,6 +181,7 @@ fun TrainPilotViewModel.syncNativeSettings(
         else -> AppLanguage.HU
     }
     val palette = com.example.ui.theme.TrainPilotPalettes.getByKey(themeKey)
+    languageAutoState.value = languageAuto
     _uiState.update { current ->
         current.copy(
             language = lang,
