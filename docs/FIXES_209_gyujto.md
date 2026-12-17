@@ -79,6 +79,13 @@ mutatott; az óra app kézi megnyitására azonnal „óra mér” lett, és a s
 - `WatchMeasurementReceipt351Test`: kérésfrissesség 60 mp (határok: +60 mp friss, +61 mp nem).
 - `WearBackgroundMeasurement351Test`: **szándékos teszt-frissítés** az új ablakhoz
   (+16 mp már egyezik, +61 mp nem).
+- `WearStuckMirror510Test.measurementRequestSilentExitsAreLoggedWithAReason`: **szándékos
+  teszt-frissítés** (CI #1318 után). A teszt a „lejárt" kérést 60 mp-es korral építette, ami a régi
+  15 mp-es ablaknál egyértelműen lejárt volt, az új 60 mp-es ablaknál viszont pont a befoglaló
+  határon friss — így a kérés nem „expired", hanem „noSnapshot" kimenetet kapott. A produkciós
+  naplózás változatlan (a lejárt kérés továbbra is `request expired` okkal naplózódik), ezért a
+  teszt elavult kérése 120 mp-es korra frissült; mindkét állítás (expired + noSnapshot) teljes
+  erővel megmaradt.
 - `Fixes205I18nOverlayTest`: `deactivate()` azonnali törlés, utána új választás betölt.
 - Új `Fixes209LanguageSwitchStateTest`: overlay-váltás helyben recompose-ol, a `remember`-állapot
   túlél (es → fr → törlés); forrásőr: a `key(I18nOverlay.code)` nem térhet vissza, a választó

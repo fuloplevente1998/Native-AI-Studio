@@ -1,5 +1,6 @@
 package com.example
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
@@ -48,7 +49,7 @@ class Fixes209LanguageSwitchStateTest {
                 // snapshot state directly, with NO key() around the content.
                 Text(I18nOverlay.en("Home"), Modifier.testTag("fixes209_text"))
                 Text("taps=$taps", Modifier.testTag("fixes209_state")
-                    .androidx.compose.foundation.clickable { taps++ })
+                    .clickable { taps++ })
             }
         }
         compose.onNodeWithTag("fixes209_text").assertTextEquals("Inicio")
