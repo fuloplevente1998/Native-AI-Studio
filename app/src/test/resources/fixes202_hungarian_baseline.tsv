@@ -1,0 +1,312 @@
+app/src/main/java/com/example/data/DemoDataProvider.kt	Beépített sablon
+app/src/main/java/com/example/data/DemoDataProvider.kt	Dőlj előre 45 fokban egyenes háttal.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Edzőterem
+app/src/main/java/com/example/data/DemoDataProvider.kt	Emeld meg a csípőd, hogy a törzs egyenes legyen.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Engedd le a mellkasod a talaj közelébe, könyök 45 fokban.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Engedd le a rudat kontrolláltan a mellkas alsó részéhez.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Feküdj stabilan a padra, zárd a lapockákat.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Feszítsd meg a has- és farizmokat, a test egyenes vonalban.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Fogd meg a kettlebellt a mellkasod előtt.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Haladó
+app/src/main/java/com/example/data/DemoDataProvider.kt	Húzd a könyököd a törzs mellett hátra, zárd a lapockát.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Húzd a rudat az alhas irányába.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Húzd fel magad, amíg az állad a rúd fölé ér.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Ismételd meg mindkét oldalra.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Kapaszkodj meg vállszélességnél kicsit szélesebb fogással.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Kezdő
+app/src/main/java/com/example/data/DemoDataProvider.kt	Kontrolláltan engedd le magad.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Kontrolláltan engedd vissza.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Középhaladó
+app/src/main/java/com/example/data/DemoDataProvider.kt	Lassan engedd vissza a kiinduló helyzetbe.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Nyomd ki erőteljesen a kiinduló helyzetbe.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Rögzítsd a gumiszalagot stabil ponthoz vagy talpad alá.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Tartsd a pozíciót egyenletes légzéssel.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Told vissza magad teljes karnyújtásig.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Támaszkodj az alkarodon, könyök a váll alatt.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Támaszkodj az egyik alkarodon oldalfekvésben.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Vedd fel a feszes fekvőtámasz pozíciót.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Végezz guggolást, a térdek a lábujjak irányába mozognak.
+app/src/main/java/com/example/data/DemoDataProvider.kt	Állj vállszélességben, a lábak enyhén kifelé.
+app/src/main/java/com/example/localization/StudioProfileOptionLabels.kt	HIT-inspirált
+app/src/main/java/com/example/localization/StudioProfileOptionLabels.kt	Normál
+app/src/main/java/com/example/model/MyEquipment.kt	Saját testsúly
+app/src/main/java/com/example/model/ProgramLocationLevel.kt	Kezdő
+app/src/main/java/com/example/model/ProgramLocationLevel.kt	Otthon / Edzőterem
+app/src/main/java/com/example/model/StudioStarterPlan.kt	Haladó
+app/src/main/java/com/example/model/StudioStarterPlan.kt	Izomépítés
+app/src/main/java/com/example/ui/components/ExerciseKindIcon.kt	testsúly
+app/src/main/java/com/example/ui/components/ExerciseVideoDialog.kt	A mentett videóhivatkozás hibás vagy nem biztonságos.
+app/src/main/java/com/example/ui/components/ExerciseVideoDialog.kt	Ehhez a gyakorlathoz nincs oktatóvideó hozzárendelve.
+app/src/main/java/com/example/ui/components/ExerciseVideoDialog.kt	Link másolása
+app/src/main/java/com/example/ui/components/ExerciseVideoDialog.kt	Megnyitás külső böngészőben / YouTube-on
+app/src/main/java/com/example/ui/components/ExerciseVideoDialog.kt	Másolva
+app/src/main/java/com/example/ui/components/ExerciseVideoDialog.kt	Nem sikerült a hivatkozás másolása.
+app/src/main/java/com/example/ui/components/ExerciseVideoDialog.kt	Nem sikerült megnyitni a külső böngészőt vagy a YouTube alkalmazást.
+app/src/main/java/com/example/ui/components/ExerciseVideoDialog.kt	Oktatóvideó
+app/src/main/java/com/example/ui/components/ExerciseVideoResolver.kt	Ehhez a gyakorlathoz nincs végrehajtási leírás.
+app/src/main/java/com/example/ui/components/StudioLoggedWorkoutEditActions.kt	Szerkesztés
+app/src/main/java/com/example/ui/components/TrainPilotChartSelection.kt	Előző pont
+app/src/main/java/com/example/ui/components/TrainPilotChartSelection.kt	Következő pont
+app/src/main/java/com/example/ui/components/common/GoalsEditDialog.kt	Havi cél (1–60)
+app/src/main/java/com/example/ui/components/common/GoalsEditDialog.kt	Heti cél (1–14)
+app/src/main/java/com/example/ui/components/common/PersonalPlannerModal.kt	Saját testsúly
+app/src/main/java/com/example/ui/components/common/ScrollHelpers.kt	Görgess lejjebb a további tartalomért
+app/src/main/java/com/example/ui/components/inappvideo/InAppVideoPolicy.kt	A YouTube hibás videóazonosítót jelzett.
+app/src/main/java/com/example/ui/components/inappvideo/InAppVideoPolicy.kt	A YouTube lejátszója hibát jelzett (kód: $code).
+app/src/main/java/com/example/ui/components/inappvideo/InAppVideoPolicy.kt	A YouTube nem fogadta el a beágyazott lejátszó azonosítását.
+app/src/main/java/com/example/ui/components/inappvideo/InAppVideoPolicy.kt	A készülék beágyazott lejátszója nem tudja lejátszani ezt a videót.
+app/src/main/java/com/example/ui/components/inappvideo/InAppVideoPolicy.kt	A videó eltávolításra került vagy nem elérhető.
+app/src/main/java/com/example/ui/components/inappvideo/InAppVideoPolicy.kt	A videó tulajdonosa nem engedélyezi a beágyazott lejátszást.
+app/src/main/java/com/example/ui/components/inappvideo/InAppVideoPolicy.kt	\n        <!doctype html>\n        <html lang="hu">\n        <head>\n          <meta charset="utf-8">\n          <meta name="referrer" content="strict-origin-when-cross-origin">\n          <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">\n          <style>\n            html,body { margin:0; width:100%; height:100%; background:#000; overflow:hidden; }\n            #player { display:block; width:100%; height:100%; border:0; }\n          </style>\n        </head>\n        <body>\n          <iframe id="player" title="Oktatóvideó"\n            src="https://www.youtube.com/embed/$videoId?playsinline=1&amp;rel=0&amp;controls=1&amp;autoplay=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fcom.trainpilot.com"\n            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"\n            referrerpolicy="strict-origin-when-cross-origin" onload="tpReport('frame-ready')" allowfullscreen></iframe>\n          <script>\n            var tpPlayer = null;\n            var tpFailed = false;\n            function tpReport(event) {\n              if (tpFailed) return;\n              if (event.indexOf("error:") === 0 || event === "blocked") tpFailed = true;\n              document.title = "trainpilot-video:" + event;\n              console.log("trainpilot-video:" + event);\n            }\n            function onYouTubeIframeAPIReady() {\n              try {\n                tpPlayer = new YT.Player("player", { events: {\n                  onReady: function () { tpReport("ready"); },\n                  onStateChange: function (event) {\n                    if (event.data === 3) tpReport("starting");\n                    if (event.data === 1) tpReport("playing");\n                    if (event.data === 0 || event.data === 2) tpReport("paused");\n                  },\n                  onAutoplayBlocked: function () { tpReport("blocked"); },\n                  onError: function (event) { tpReport("error:" + event.data); }\n                }});\n              } catch (e) { tpReport("observer-unavailable"); }\n            }\n            function tpPause() {\n              try {\n                if (tpPlayer && tpPlayer.pauseVideo) tpPlayer.pauseVideo();\n                else document.getElementById("player").contentWindow.postMessage(\n                  JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "https://www.youtube.com");\n              } catch(e) {}\n            }\n          </script>\n          <script src="https://www.youtube.com/iframe_api" onerror="tpReport('observer-unavailable')"></script>\n        </body>\n        </html>\n
+app/src/main/java/com/example/ui/components/inappvideo/SecureExerciseVideoWebView.kt	A lejátszó nem engedélyezett navigációt próbált megnyitni.
+app/src/main/java/com/example/ui/components/inappvideo/SecureExerciseVideoWebView.kt	A videó nem töltődött be. Ellenőrizd az internetkapcsolatot.
+app/src/main/java/com/example/ui/components/inappvideo/SecureExerciseVideoWebView.kt	A videóoldal HTTP $statusCode hibát adott.
+app/src/main/java/com/example/ui/components/inappvideo/SecureExerciseVideoWebView.kt	Hibás HTTPS-tanúsítvány. A videó betöltését megszakítottuk.
+app/src/main/java/com/example/ui/components/inappvideo/SecureExerciseVideoWebView.kt	Nem engedélyezett vagy hiányzó HTTPS-videóhivatkozás.
+app/src/main/java/com/example/ui/components/visual/MuscleHeatmapCard.kt	A színek és arányok az időszak legterheltebb izomcsoportjához viszonyítanak, nem fáradtságot mérnek.
+app/src/main/java/com/example/ui/components/visual/MuscleHeatmapCard.kt	Hát
+app/src/main/java/com/example/ui/components/visual/MuscleHeatmapCard.kt	Izomterhelés
+app/src/main/java/com/example/ui/components/visual/MuscleHeatmapCard.kt	Láb
+app/src/main/java/com/example/ui/components/visual/MuscleHeatmapCard.kt	Váll
+app/src/main/java/com/example/ui/components/visual/ProgramEquipmentSummary.kt	$equipment + biztonságos állvány
+app/src/main/java/com/example/ui/screens/LoggedPrRecords.kt	Idő / ismétlés rekord
+app/src/main/java/com/example/ui/screens/LoggedPrRecords.kt	Ismétlésrekord
+app/src/main/java/com/example/ui/screens/LoggedPrRecords.kt	Súlyrekord
+app/src/main/java/com/example/ui/screens/LoggedPrRecords.kt	Távolságrekord
+app/src/main/java/com/example/ui/screens/health/HealthTodayTileExtras.kt	aktív
+app/src/main/java/com/example/ui/screens/health/HealthTodayTileExtras.kt	ebből aktív
+app/src/main/java/com/example/ui/screens/health/HealthTodayTileExtras.kt	lépés
+app/src/main/java/com/example/ui/screens/health/HealthTodayTileExtras.kt	nincs edzés
+app/src/main/java/com/example/ui/screens/measure/ActiveOutdoorGpsScreen.kt	Kültéri futás
+app/src/main/java/com/example/ui/screens/measure/ActiveOutdoorGpsScreen.kt	— kcal (edzésadat nem érhető el)
+app/src/main/java/com/example/ui/screens/measure/WorkoutSummaryScreen.kt	Kültéri futás
+app/src/main/java/com/example/ui/screens/workout/CalendarPlannerScreen.kt	Előző hónap
+app/src/main/java/com/example/ui/screens/workout/CalendarPlannerScreen.kt	Következő hónap
+app/src/main/java/com/example/ui/theme/TrainPilotPalettes.kt	Alap témák
+app/src/main/java/com/example/ui/theme/TrainPilotPalettes.kt	Fényes / Glow témák
+app/src/main/java/com/example/ui/theme/TrainPilotPalettes.kt	Kontrasztos témák
+app/src/main/java/com/example/ui/theme/TrainPilotPalettes.kt	Matt témák
+app/src/main/java/com/example/ui/theme/TrainPilotPalettes.kt	Világos témák
+app/src/main/java/com/example/ui/theme/TrainPilotPalettes.kt	Vivid témák
+app/src/main/java/com/example/ui/theme/TrainPilotPalettes.kt	Összes téma
+app/src/main/java/com/example/ui/viewmodel/StudioProviderLabel324.kt	Helyi egészségnapló
+app/src/main/java/com/example/ui/viewmodel/StudioProviderLabel324.kt	Nincs szinkronizált adat
+app/src/main/java/com/example/ui/viewmodel/StudioProviderLabel324.kt	Wear OS / BLE óra
+app/src/main/java/com/example/ui/viewmodel/TrainPilotUiState.kt	Nincs napi lépésadat
+app/src/main/java/com/example/ui/viewmodel/TrainPilotViewModel.kt	Edzés
+app/src/main/java/com/example/ui/viewmodel/TrainPilotViewModel.kt	Kültéri aktivitás
+app/src/main/java/com/example/ui/viewmodel/VmBackupSettings.kt	Nincs óra kapcsolat
+app/src/main/java/com/example/ui/viewmodel/VmBackupSettings.kt	Nincs órakapcsolat
+app/src/main/java/com/example/ui/viewmodel/VmExerciseLibrary.kt	Egyedi felhasználói gyakorlat saját leírással és végrehajtási jegyzettel.
+app/src/main/java/com/example/ui/viewmodel/VmExerciseLibrary.kt	Saját testsúly / Egyedi
+app/src/main/java/com/example/ui/viewmodel/VmFinishWorkout.kt	Edzés
+app/src/main/java/com/example/ui/viewmodel/VmHealthJournal.kt	Health Connect (nincs szinkronizált mérés az elmúlt 7 napban)
+app/src/main/java/com/example/ui/viewmodel/VmHealthJournal.kt	Nincs napi lépésadat
+app/src/main/java/com/example/ui/viewmodel/VmHealthJournal.kt	Rögzített csomag: $hcDailySourceRaw
+app/src/main/java/com/example/ui/viewmodel/VmHealthJournal.kt	Rögzített forrás: Samsung Health
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	$locHu • $lvlHu • ${progDays.size} edzésnap
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	1 kézisúlyzó
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	2 kézisúlyzó
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Combhajlító
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Csigás gép
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Edzésnap ${dIdx + 1}
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Edzésterv ${pIdx + 1}
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Edzőtermi gép
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Helyes kivitelezés: ügyelj az egyenes hátra és a kontrollált mozgástartományra.
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Hát
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Idő / ismétlés rekord
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Kardió
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Kétkezes rúd
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Láb
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Saját testsúly
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Stabilizáló izmok
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Szabadsúly / Gép
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Súlyzó / Eszköz
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Vádli
+app/src/main/java/com/example/ui/viewmodel/VmMappers.kt	Váll
+app/src/main/java/com/example/ui/viewmodel/VmNavigation.kt	Kültéri futás
+app/src/main/java/com/example/ui/viewmodel/VmProgramEditor.kt	Egyedi edzésterv
+app/src/main/java/com/example/ui/viewmodel/VmProgramEditor.kt	Saját összeállítású program
+app/src/main/java/com/example/ui/viewmodel/VmStarterProfile.kt	Egyéni
+app/src/main/java/com/example/ui/viewmodel/VmWorkoutStart.kt	Egyéni összeállított edzés
+app/src/main/java/com/example/ui/viewmodel/VmWorkoutStart.kt	Gyors edzés
+app/src/main/java/com/example/ui/viewmodel/VmWorkoutStart.kt	Gyors időalapú edzés
+app/src/main/java/com/example/ui/viewmodel/VmWorkoutStart.kt	Gyors súlyzós edzés
+app/src/main/java/com/example/ui/viewmodel/VmWorkoutStart.kt	Kültéri futás
+app/src/main/java/com/repforge/app/BackupRestoreManager.kt	A ZIP archívumban nem található biztonsági mentés JSON fájl.
+app/src/main/java/com/repforge/app/BackupRestoreManager.kt	Nem nyitható meg olvasásra.
+app/src/main/java/com/repforge/app/BackupRestoreManager.kt	Nem nyitható meg írásra.
+app/src/main/java/com/repforge/app/BackupRestoreManager.kt	Nem támogatott videóhivatkozás.
+app/src/main/java/com/repforge/app/BackupRestoreManager.kt	Nincs félbeszakadt adatcsere vagy helyreállításra váró zárolás.
+app/src/main/java/com/repforge/app/BackupRestoreManager.kt	RepForge edzés
+app/src/main/java/com/repforge/app/BackupRestoreManager.kt	Érvénytelen edzésidőpont.
+app/src/main/java/com/repforge/app/DistanceTrackingService.kt	A GPS-mérés megszakadt; nem történt sikeres mérésbefejezés.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	A Google-művelet nem sikerült.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	A felhőmentés visszaellenőrzése nem sikerült.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	A fotó Drive-ellenőrzése nem sikerült.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	A válasz túl nagy.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	Hibás eszközazonosító.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	Hibás fájlazonosító.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	Nem TrainPilot-kompatibilis mentés.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	Nem ehhez a naplófotóhoz tartozó Drive-fájl.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	Nem érvényes TrainPilot-fotó.
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	TrainPilot edzések
+app/src/main/java/com/repforge/app/GoogleSyncTransport.kt	Érvénytelen felhőmentés.
+app/src/main/java/com/repforge/app/HealthConnectRepository.kt	Túl sok Health Connect rekordoldal.
+app/src/main/java/com/repforge/app/HealthConnectSyncRecovery.kt	A szinkron nem sikerült. Ellenőrizd az adatforrást, az engedélyeket és a rendszerfrissítéseket, majd próbáld újra.
+app/src/main/java/com/repforge/app/HealthConnectSyncRecovery.kt	Szinkron kész a napi adatok közvetlen olvasásával.
+app/src/main/java/com/repforge/app/IntervalTimerService.kt	A pihenő tulajdonosa vagy állapota megváltozott.
+app/src/main/java/com/repforge/app/MainActivity.kt	A művelet befejeződött, de a helyreállítási zárolás még aktív.
+app/src/main/java/com/repforge/app/MainActivity.kt	Adatmigrációs hiba
+app/src/main/java/com/repforge/app/MainActivity.kt	Nem sikerült a korábbi edzésadatok biztonságos beolvasása. Az adatok nem vesztek el, de a folyamat megszakadt. Kérjük, próbáld újra.
+app/src/main/java/com/repforge/app/MainActivity.kt	Újrapróbálás
+app/src/main/java/com/repforge/app/NativeCalendarCleanup202611.kt	Edzés
+app/src/main/java/com/repforge/app/NativeCalendarSyncPlan.kt	Státusz: ${entry.status}
+app/src/main/java/com/repforge/app/NativeCloudMergeGuard.kt	A helyi adatok szinkron közben megváltoztak. Indítsd újra a szinkronizálást; a helyi módosítások megmaradtak.
+app/src/main/java/com/repforge/app/NativeGoogleOperationGate.kt	Eltérő Google-fiók. Előbb jelentkezz ki.
+app/src/main/java/com/repforge/app/NativeGoogleOperationGate.kt	Hiányos Google-profil.
+app/src/main/java/com/repforge/app/NativeGoogleOperationGate.kt	Már folyamatban van egy Google-művelet. Várd meg a végét.
+app/src/main/java/com/repforge/app/NativeHealthRefresh.kt	Az egészségügyi szinkron állapota megváltozott.
+app/src/main/java/com/repforge/app/NativeLiveWorkoutHealth.kt	Az edzés vagy az aktív időablak közben megváltozott; kérd le újra.
+app/src/main/java/com/repforge/app/NativeLiveWorkoutHealth.kt	Health Connect ezen az eszközön nem érhető el.
+app/src/main/java/com/repforge/app/NativeLiveWorkoutHealth.kt	Health Connect olvasási engedély szükséges.
+app/src/main/java/com/repforge/app/NativeOutdoorStart.kt	A GPS célgyakorlata megváltozott.
+app/src/main/java/com/repforge/app/NativeOutdoorStart.kt	Az edzés már nem indíthat GPS-mérést.
+app/src/main/java/com/repforge/app/NativePhoneReturnInstallation.kt	Még nincs igazolt órás visszaadás; az edzés zárolva marad.
+app/src/main/java/com/repforge/app/NativePrivacyControls.kt	A GPS-mérés ki van kapcsolva az adatvédelmi beállításokban. Kapcsold be ott a kültéri méréshez.
+app/src/main/java/com/repforge/app/NativePrivacyControls.kt	A Health Connect edzésírásához külön engedély szükséges.
+app/src/main/java/com/repforge/app/NativePrivacyControls.kt	A Health Connect nem kapott háttérengedélyt.
+app/src/main/java/com/repforge/app/NativePrivacyControls.kt	Ez az egészségügyi adatforrás ki van kapcsolva az adatvédelmi beállításokban.
+app/src/main/java/com/repforge/app/NativeProfileProgramPreview.kt	Kezdő
+app/src/main/java/com/repforge/app/NativeProfileProgramPreview.kt	derék
+app/src/main/java/com/repforge/app/NativeProfileProgramPreview.kt	térd
+app/src/main/java/com/repforge/app/NativeProfileProgramPreview.kt	váll
+app/src/main/java/com/repforge/app/NativeProfileProgramPreview.kt	Újrakezdő
+app/src/main/java/com/repforge/app/NativeWatchDeviceInfo.kt	Nem érhető el a TrainPilot óraapp. Ellenőrizd az órakapcsolatot és az óraapp verzióját.
+app/src/main/java/com/repforge/app/NativeWatchDeviceInfo.kt	Több TrainPilot óra érhető el. Egyetlen órával csatlakozz a lekéréshez.
+app/src/main/java/com/repforge/app/SamsungHealthRepository.kt	Samsung Health alkalmazás vagy SDK nem érhető el.
+app/src/main/java/com/repforge/app/SamsungHealthRepository.kt	Samsung Health: edzéshez tartozó olvasási engedély szükséges.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	A JPEG mentése nem sikerült.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	A fotómappa nem hozható létre.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	A kamera előnézeti képének mentése sikertelen.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	A kamera nem adott vissza érvényes képet.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	A kiválasztott kép nem olvasható.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	A kiválasztott kép túl nagy.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	A kép nem dekódolható.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	Hibás fotóazonosító.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	Nem található kameraalkalmazás.
+app/src/main/java/com/repforge/app/WorkoutPhotoRepository.kt	Nem támogatott vagy sérült kép.
+app/src/main/java/com/repforge/app/data/migration/LegacyWebViewMigrator.kt	Edzés
+app/src/main/java/com/repforge/app/data/migration/LegacyWebViewMigrator.kt	Kezdő
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	$lastBpm bpm · Utolsó időbélyeges mérés
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	A Samsung Energy Score olvasási engedélye hiányzik.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	A kiválasztott forrás eltárolt mérései.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	A pulzusadat olvasása SDK-hibát jelzett; nem engedélyhibaként kezeljük.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	A pulzusolvasási engedély nincs megadva.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	A regenerációhoz szükséges SDK-olvasás hibát jelzett.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Az adat másik naphoz vagy adatforráshoz tartozik; nem jeleníthető meg.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Jövőbeli napra nem jeleníthető meg pulzusmérés.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Nincs ellenőrizhető friss regenerációs jel; pontszám nem becsülhető.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Nincs eltárolt napi olvasás ennél az adatforrásnál.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Nincs eltárolt pulzusmérés erre a napra; ez önmagában nem bizonyít engedélyhibát.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Nincs kiválasztott forrásból származó mai napi adat.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Nincs mért pulzusadat; egyes engedélyek hiányoznak.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Részleges engedély: nem minden pulzusadat olvasható.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Részleges mérés: egyes pulzusmezők olvasása hibás.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Samsung Health Energy Score, mai időbélyeges mérés; nem a TrainPilot becslése.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	TrainPilot terhelésalapú becslés; nincs elegendő friss alvás/HRV mérés a regeneráció megítéléséhez.
+app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	TrainPilot-becslés valós alvás/HRV és naplózott terhelés alapján; nem Samsung Energy Score.
+app/src/main/java/com/repforge/app/ui/coach/NativeSelectedCoachReadings.kt	Az egészségadat-forrás megváltozott. Frissítsd a Coach adatait.
+app/src/main/java/com/repforge/app/ui/health/HealthDashboardViewModel.kt	Az egészségügyi szinkron állapota megváltozott.
+app/src/main/java/com/repforge/app/ui/health/HealthRecordBrowser.kt	$hours óra $mins perc
+app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	A natív edzés- vagy adatcsereállapot nem olvasható. A szinkron biztonsági okból nem indult el.
+app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Adat-visszaállítás vagy adatcsere van folyamatban. Várd meg a befejezését, majd frissíts újra.
+app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Az edzés mentése vagy elvetése még nincs lezárva. Fejezd be a műveletet az edzés képernyőjén.
+app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Az edzésvezérlés egy mentési, elvetési vagy órás átadási művelet miatt foglalt. Fejezd be a műveletet az Edzés oldalon, vagy várd meg az átadás visszaigazolását.
+app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Az egészségadatok közzététele közben az állapot megváltozott.
+app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Az órás átadás/visszavétel még nincs lezárva. Várd meg a visszaigazolást.
+app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Biztonsági mentés van folyamatban. A napi szinkron utána indítható.
+app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Folyamatban lévő vagy szüneteltetett edzés van. A teljes napi szinkron az edzés lezárása után indítható.
+app/src/main/java/com/repforge/app/ui/journal/JournalEditorDialog.kt	Egyéni
+app/src/main/java/com/repforge/app/ui/journal/JournalViewModel.kt	${com.repforge.app.NativeWorkoutHealthSource.label(provider)}: lekérdezés befejezve
+app/src/main/java/com/repforge/app/ui/progress/NativeProgressPhotoGallery.kt	Testsúlynapló
+app/src/main/java/com/repforge/app/ui/settings/NativeThemePicker.kt	Alapszínek
+app/src/main/java/com/repforge/app/ui/settings/NativeThemePicker.kt	Megjelenés
+app/src/main/java/com/repforge/app/ui/settings/NativeThemePicker.kt	Élénk színek
+app/src/main/java/com/repforge/app/ui/settings/SettingsScreen.kt	Naptár szinkron sikeres$cntText
+app/src/main/java/com/repforge/app/ui/settings/SettingsScreen.kt	Utolsó Naptár szinkron: ${gs.lastCalendarSyncIso.take(19).replace('T', ' ')}$cntSuffix
+app/src/main/java/com/repforge/app/ui/settings/SettingsViewModel.kt	JSON mentés sikeres (${r.getOrNull()?.second} bájt)!
+app/src/main/java/com/repforge/app/ui/settings/SettingsViewModel.kt	ZIP archívum mentve (${(r.getOrNull()?.second ?: 0L) / 1024} KB)!
+app/src/main/java/com/repforge/app/ui/settings/TrainingProfileDialog.kt	Izomépítés
+app/src/main/java/com/repforge/app/ui/settings/TrainingProfileDialog.kt	Kezdő
+app/src/main/java/com/repforge/app/ui/settings/TrainingProfileDialog.kt	Kézisúlyzó és pad
+app/src/main/java/com/repforge/app/ui/workout/ActiveWorkoutViewModel.kt	Edzés
+shared/src/main/java/com/repforge/shared/WorkoutContinuation.kt	Az órás edzés állapota megváltozott.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	A mentés nem sikerült. Az edzés adatai megmaradtak az órán.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	A mentés nem sikerült. Próbáld újra a Mentés és szinkron oldalon.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	A mérés indulása még nem igazolt. Nyisd meg az Órás mérések oldalt.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	A mérés nem indítható: ${error.message}
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	A sorozat közben változott. Nyisd meg újra.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	A telefon nem érhető el.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	A telefon nem érhető el. Ellenőrizd a kapcsolatot.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	Az edzés nem érkezett meg\n$code
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	Az edzés átadása még nincs visszaigazolva. Ellenőrizd a telefon állapotát.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	Az órás méréshez szenzorengedély szükséges.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	Pontos helyengedély nélkül az órás GPS kikapcsolva marad. Az engedélyezett szenzorok mérése folytatódhat.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	Érvénytelen edzésindítás. Nyisd meg az aktuális edzést.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	Órás mérés kikapcsolva. Az Órás mérések oldalon bekapcsolhatod.
+wear/src/main/java/com/repforge/app/wear/MainActivity.kt	Órás méréshez engedély szükséges.
+wear/src/main/java/com/repforge/app/wear/TrainPilotTileService.kt	▶ Folytatás
+wear/src/main/java/com/repforge/app/wear/TrainPilotTileService.kt	▶ Megnyitás
+wear/src/main/java/com/repforge/app/wear/WatchMiniJournal.kt	Edzés
+wear/src/main/java/com/repforge/app/wear/WearBackgroundMeasurement.kt	Az órás méréshez nyisd meg a TrainPilotot.
+wear/src/main/java/com/repforge/app/wear/WearBackgroundMeasurement.kt	Órás mérés kikapcsolva.
+wear/src/main/java/com/repforge/app/wear/WearBackgroundSensorAccess.kt	Automatikus órás edzésmérés
+wear/src/main/java/com/repforge/app/wear/WearBackgroundSensorAccess.kt	Engedélyezés
+wear/src/main/java/com/repforge/app/wear/WearBackgroundSensorAccess.kt	Ha a telefonon indítasz edzést, a TrainPilot az órán is megpróbálja elindítani a pulzusmérést anélkül, hogy megnyitnád az alkalmazást. Ehhez külön háttér-szenzorengedély szükséges. Ez opcionális; elutasítás esetén továbbra is mérhetsz a megnyitott óraalkalmazással. Az engedélyt később a rendszerbeállításokban módosíthatod.
+wear/src/main/java/com/repforge/app/wear/WearClosureStore.kt	A helyi mentés nem sikerült.
+wear/src/main/java/com/repforge/app/wear/WearHealthFutures.kt	A mérési szolgáltatás nem adott vissza adatot.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	A mérés kikapcsolt kijelzővel is folytatódik
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	A mérés lezárása nem sikerült: ${error.message}
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	A mérés megszakadt a háttérben.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	A mérés nem indítható: ${error.message ?: "ellenőrizd az engedélyeket"}
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	A méréshez helyhozzáférés szükséges.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	A mérési kapcsolat nem indult: ${throwable.message}
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Az utolsó mérési csomag nem érkezett meg; a megőrzött adatok láthatók.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Az óra nem kínál támogatott mérési adatot.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Az órás méréshez nyisd meg a TrainPilotot.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Edzésmérés
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Ezen az órán ez az edzéstípus nem mérhető.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Korábbi órás mérés tulajdonosa nem igazolható; nyisd meg az órás alkalmazást.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Másik alkalmazás már edzést mér. A TrainPilot nem szakította meg.
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Mérés leállítása
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	Mérési hiba: ${error.cause?.message ?: error.message}
+wear/src/main/java/com/repforge/app/wear/WearHealthService.kt	TrainPilot edzésmérés
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	A mérés megszakadt
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	A mérési szolgáltatás pontos helyengedélyt kér. Engedélyezés: Aktuális edzés mérése.
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Aktuális edzés mérése
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Az aktuális edzés mérése még nem indult
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Az óra helyszolgáltatása ki van kapcsolva. Kapcsold be a Helyadatok beállításnál, majd próbáld újra.
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Az órás mérés szünetel
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Helyadatok bekapcsolása
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Helyszolgáltatás kikapcsolva
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Legutóbbi adat
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Mérés a következő edzésnél
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Mérés befejezve
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Mérés folyamatban · háttérben is
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Mérés indítása…
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Mérés lezárása…
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Mérés megszakadt
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Pontos helyengedély szükséges
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Újrakapcsolódás a méréshez…
+wear/src/main/java/com/repforge/app/wear/WearRecordingState.kt	Újrakapcsolódás…
+wear/src/main/java/com/repforge/app/wear/ui/WearHealthScreen.kt	Frissítve: ${Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("HH:mm:ss"))}
+wear/src/main/java/com/repforge/app/wear/ui/WearHealthScreen.kt	Átlagpulzus: $it bpm
+wear/src/main/java/com/repforge/app/wear/ui/WearHealthScreen.kt	Összes mért energia: $it kcal
+wear/src/main/java/com/repforge/app/wear/ui/WearJournalScreens.kt	Ablak összenergiája: $value kcal
+wear/src/main/java/com/repforge/app/wear/ui/WearJournalScreens.kt	Aktív energia: $value kcal
+wear/src/main/java/com/repforge/app/wear/ui/WearJournalScreens.kt	Edzéskalória: $value kcal
+wear/src/main/java/com/repforge/app/wear/ui/WearJournalScreens.kt	Egészségapp edzésideje: $value perc
+wear/src/main/java/com/repforge/app/wear/ui/WearJournalScreens.kt	Lépések: $it
+wear/src/main/java/com/repforge/app/wear/ui/WearJournalScreens.kt	Órás mérési idő: $value s
+wear/src/main/java/com/repforge/app/wear/ui/WearJournalScreens.kt	Összes mért energia: $value kcal

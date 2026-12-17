@@ -62,6 +62,7 @@ internal fun NativeOnboardingScreen(
     onBegin: () -> Unit,
     onBack: () -> Unit,
     onSelectLanguage: (AppLanguage) -> Unit = {},
+    onSelectLanguageAuto: (Boolean) -> Unit = {},
     onSelectPalette: (Int) -> Unit = {}
 ) {
     val colors = LocalTrainPilotColors.current
@@ -108,7 +109,8 @@ internal fun NativeOnboardingScreen(
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(uiStrings.languageTitle, style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold, color = palette.textPrimary)
-                    StudioLanguageSelector(language, onSelectLanguage, "onboarding_language", enabled = !saving)
+                    StudioLanguageSelector(language, onSelectLanguage, "onboarding_language", enabled = !saving,
+                        auto = settings.languageAuto, onSelectAuto = onSelectLanguageAuto)
                 }
             }
             Surface(shape = shape, color = palette.glassCardFill(palette.cardPaint),

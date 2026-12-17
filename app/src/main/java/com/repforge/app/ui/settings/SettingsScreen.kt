@@ -272,7 +272,7 @@ fun SettingsScreen(
                     NativeGoogleMaintenanceFeedback(state.settings.language, state.maintenanceOutcome, state.maintenanceCompleted)
                     if (gs.isBusy) {
                         Spacer(Modifier.height(6.dp))
-                        Text(gs.stageMessage, color = colors.accent2, fontSize = 11.sp, modifier = Modifier.testTag("native_google_busy"))
+                        Text(com.repforge.app.NativeStatusText.localize(gs.stageMessage, state.settings.language), color = colors.accent2, fontSize = 11.sp, modifier = Modifier.testTag("native_google_busy"))
                     }
                     if (!gs.isBusy && gs.errorMessage.isNullOrBlank() && gs.lastCalendarSyncIso.isNotBlank()) {
                         Spacer(Modifier.height(6.dp))

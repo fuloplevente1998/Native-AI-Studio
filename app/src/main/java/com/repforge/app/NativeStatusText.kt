@@ -371,7 +371,7 @@ object NativeStatusText {
             "A visible phone screen is needed to start the watch.",
             "Zum Starten der Uhr ist eine sichtbare Telefonoberfläche nötig.",
             "Pentru pornirea ceasului este necesară o interfață vizibilă pe telefon."),
-    )
+    ) + NativeStatusRows202.exact.map { row(it[0], it[1], it[2], it[3]) }
 
     /** Sentences that continue with a dynamic part (an error text, a code): the fixed lead is translated, the rest kept. */
     private val leadRows: List<Pair<String, Row>> = listOf(
@@ -395,7 +395,7 @@ object NativeStatusText {
             "Discarding failed. Try again; the workout will not restart. ",
             "Das Verwerfen ist fehlgeschlagen. Versuche es erneut; das Training startet nicht neu. ",
             "Renunțarea nu a reușit. Încearcă din nou; antrenamentul nu repornește. "),
-    )
+    ) + NativeStatusRows202.leads.map { row(it[0], it[1], it[2], it[3]) }
 
     private val exact: Map<String, Row> = exactRows.toMap()
     private val leads: Map<String, Row> = leadRows.toMap()

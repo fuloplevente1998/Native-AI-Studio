@@ -57,6 +57,7 @@ data class TrainPilotUserSettings(
     val fontScaleMultiplier: Float = 1.0f,
     val compactPhoneMode: Boolean = false,
     val language: String = "hu",
+    val languageAuto: Boolean = false,
     val activeProgramId: String = "home-basic",
     val themeKey: String = "classicBlue",
     val themeAccent: String = "#4d8fbe",
@@ -221,11 +222,11 @@ class TrainPilotSettingsStore(private val context: Context,
 
     }
 
-    val settingsFlow: Flow<TrainPilotUserSettings> = context.trainPilotDataStore.data.map { prefs ->
+    val settingsFlow: Flow<TrainPilotUserSettings> = kotlinx.coroutines.flow.combine(context.trainPilotDataStore.data, AppLanguagePreference.systemLanguage) { prefs, system ->
         TrainPilotUserSettings(
             fontScaleMultiplier = normalizeFontScale(prefs[KEY_FONT_SCALE_MULTIPLIER] ?: 1.0f),
             compactPhoneMode = prefs[KEY_COMPACT_PHONE_MODE] ?: false,
-            language = prefs[KEY_LANGUAGE] ?: "hu",
+            language = AppLanguagePreference.effective(prefs, system), languageAuto = AppLanguagePreference.auto(prefs),
             activeProgramId = prefs[KEY_ACTIVE_PROGRAM_ID] ?: "home-basic",
             themeKey = prefs[KEY_THEME_KEY] ?: "classicBlue",
             themeAccent = prefs[KEY_THEME_ACCENT] ?: "#4d8fbe",
@@ -304,10 +305,10 @@ class TrainPilotSettingsStore(private val context: Context,
         }
     }
 
-    suspend fun setLanguage(language: String) {
+    suspend fun setLanguage(language: String, auto: Boolean = false) {
         NativeDataReplacement.mutate(context) {
-            if (language !in listOf("hu", "en", "de", "ro")) return@mutate
-        context.trainPilotDataStore.edit { it[KEY_LANGUAGE] = language }
+            if (language !in AppLanguagePreference.SUPPORTED) return@mutate
+        context.trainPilotDataStore.edit { AppLanguagePreference.write(it, language, auto) }
         }
     }
 
@@ -591,7 +592,7 @@ class TrainPilotSettingsStore(private val context: Context,
      * is marked complete. Existing native settings and imported profiles win.
      * Do not infer a new user from the synthetic legacyStorageRaw entry.
      */
-    internal suspend fun initializeOnboardingForMigration(legacyEvidence: Boolean) {
+    internal suspend fun initializeOnboardingForMigration(legacyEvidence: Boolean, phoneLanguageForFreshInstall: Boolean = false) {
         NativeDataReplacement.mutate(context) {
             context.trainPilotDataStore.edit { prefs ->
                 val existing = prefs[KEY_ONBOARDING_128]
@@ -599,13 +600,14 @@ class TrainPilotSettingsStore(private val context: Context,
                     existing, legacyEvidence, prefs[KEY_TRAINING_PROFILE] ?: "{}"
                 )
                 prefs[KEY_ONBOARDING_128] = status
+                if (phoneLanguageForFreshInstall && status == NativeOnboardingPolicy.WELCOME) AppLanguagePreference.startFreshInstall(prefs)
             }
         }
     }
 
     /** First-run appearance persists before advancing. Same settings keys and replacement lease. */
     internal suspend fun setOnboardingAppearance(ticket: NativeDataReplacement.Continuation,
-        language: String? = null, paletteId: Int? = null): Boolean {
+        language: String? = null, paletteId: Int? = null, languageAuto: Boolean = false): Boolean {
         require(language == null || language in listOf("hu", "en", "de", "ro"))
         require(paletteId == null || paletteId in 1..40)
         var changed = false
@@ -614,7 +616,7 @@ class TrainPilotSettingsStore(private val context: Context,
             context.trainPilotDataStore.edit { prefs ->
                 if (NativeOnboardingPolicy.destination(prefs[KEY_ONBOARDING_128] ?: NativeOnboardingPolicy.COMPLETE)
                     != NativeOnboardingPolicy.Destination.WELCOME) return@edit
-                if (language != null) prefs[KEY_LANGUAGE] = language
+                if (language != null) AppLanguagePreference.write(prefs, language, languageAuto)
                 if (paletteId != null) {
                     val palette = TrainPilotPalettes.getById(paletteId)
                     writePaletteSelection(prefs, palette.withGlassClarity(prefs[KEY_GLASS_CLARITY] ?: DEFAULT_GLASS_CLARITY))
@@ -774,7 +776,7 @@ class TrainPilotSettingsStore(private val context: Context,
             if (source.opt("compactPhoneMode") is Boolean) {
                 prefs[KEY_COMPACT_PHONE_MODE] = source.getBoolean("compactPhoneMode")
             }
-            if (language in listOf("hu", "en", "de", "ro")) prefs[KEY_LANGUAGE] = language
+            if (language in AppLanguagePreference.SUPPORTED) AppLanguagePreference.write(prefs, language, source.optBoolean(AppLanguagePreference.EXPORT_KEY, false))
             if (data.optString("activeProgramId").isNotBlank()) prefs[KEY_ACTIVE_PROGRAM_ID] = data.getString("activeProgramId")
             val importedClarity = source.opt("glassClarity350")
             if (importedClarity is Number && importedClarity.toDouble().isFinite() &&

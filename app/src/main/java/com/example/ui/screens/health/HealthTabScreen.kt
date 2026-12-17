@@ -700,7 +700,7 @@ fun HealthTabScreen(
                             else -> palette.textPrimary
                         }
                         Text(
-                            text = uiState.healthSyncMessage,
+                            text = com.repforge.app.NativeStatusText.localize(uiState.healthSyncMessage, uiState.language.code),
                             color = color,
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)

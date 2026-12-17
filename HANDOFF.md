@@ -3,9 +3,16 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## FIXES 202 – telefon nyelve + beégetett magyar szövegek (ág `claude/telefon-nyelve`, draft PR; nincs verzióemelés)
+- [Gyűjtő](docs/FIXES_202_gyujto.md). Jóváhagyott mockup A: „Telefon nyelve” kapcsoló a 4 nyelv fölött (Beállítások + bevezető). Friss telepítés a telefon nyelvén (más nyelv → angol), meglévő felhasználó nyelve marad, kézi választás kikapcsolja az automatát; mentésben `languageAuto202`.
+- +164 mondat/+10 előtag a `NativeStatusText` táblában (`NativeStatusRows202.kt`), új fordító-kimenetek (Google-szinkron, óraadat-kártya, egészség-szinkron sor). Motor-, szinkron-, ownership/ACK-logika nem változott.
+- Őr: `Fixes202HungarianLiteralGuardTest` + `fixes202_hungarian_baseline.tsv` (312, csak csökkenhet). Hátra: óra mérési állapotok, `HealthReadingsProjection`, videó-hibák. Nincs Android 13 `localeConfig`. Készüléken nem ellenőrzött.
+- Következő: FIXES 203 – #590 szél-fade az 1–4. helyen (űrlaplapok, könyvtár, Coach lista, chipsorok), előtte/utána valós képpel.
+
 ## 1.7.15 · 288100 Play-jelölt (2026-12-17; #591; FIXES 201)
 - Verzió (felhasználói döntés): `versionName` 1.7.15, telefon 288100, Wear OS 288102; tag `v1.7.15-2881-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.15.md). A feltöltést a felhasználó végzi.
 - FIXES 201 ([gyűjtő](docs/FIXES_201_gyujto.md)), felhasználói visszajelzés: angol felületen magyar szinkronszövegek → `HealthSyncText` 4 nyelven (magyar szó szerint a régi); „Utolsó adatolvasás” helyi idő; új `CORE_DATA_MISSING` diagnózis, ha a Health Connect napja nem hoz lépést/pulzust/alvást/aktív kalóriát/edzést. Szinkron-, engedély- és adatlogika nem változott.
+- GitHub-kiadás `v1.7.15-2881-15af9319cb22` ellenőrizve (APK: 288100/288102, 1.7.15, `com.TrainPilot.com`, aláíró `cd2da9ea…193c`).
 - Készüléken NEM ellenőrzött; a visszajelző telefonján a HC-forrás (pl. Samsung Health → Health Connect megosztás) nem bizonyított. Ha a „Syncing…” percekig marad, az külön hiba.
 - Nyitott: #586 (GitHub Release csak-APK futásra), #590 (szél-fade dizájnelem dokumentáció, jelöltválasztásra vár), a régi `v1.7.14-2879-ec37f9bae750` GitHub-kiadás és címke törlése (a munkamenetnek tiltott, a felhasználó a GitHub felületén törli).
 

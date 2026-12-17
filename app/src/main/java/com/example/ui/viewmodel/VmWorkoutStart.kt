@@ -338,9 +338,17 @@ fun TrainPilotViewModel.addExerciseToWorkoutQueue(exercise: ExerciseItem) {
         } else {
             state.quickWorkoutQueue + exercise
         }
+        val name = exercise.localizedName(state.language)
         state.copy(
             quickWorkoutQueue = updatedQueue,
-            statusBannerMessage = "„${exercise.nameHu}” hozzáadva az edzéshez (${updatedQueue.size} gyakorlat kiválasztva)"
+            // FIXES 202: the confirmation was Hungarian (and used the Hungarian name) in every language.
+            statusBannerMessage = tr(
+                "„$name” hozzáadva az edzéshez (${updatedQueue.size} gyakorlat kiválasztva)",
+                "“$name” added to the workout (${updatedQueue.size} exercises selected)",
+                "„$name“ zum Training hinzugefügt (${updatedQueue.size} Übungen ausgewählt)",
+                "„$name” adăugat la antrenament (${updatedQueue.size} exerciții selectate)",
+                state.language
+            )
         )
     }
 }

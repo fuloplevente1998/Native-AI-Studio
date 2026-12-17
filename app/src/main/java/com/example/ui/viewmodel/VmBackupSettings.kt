@@ -171,7 +171,8 @@ fun TrainPilotViewModel.syncNativeSettings(
     themeKey: String,
     restSec: Int = 90,
     sound: Boolean = true,
-    vibration: Boolean = true
+    vibration: Boolean = true,
+    languageAuto: Boolean = false
 ) {
     val lang = when (languageCode.lowercase()) {
         "en" -> AppLanguage.EN
@@ -183,6 +184,7 @@ fun TrainPilotViewModel.syncNativeSettings(
     _uiState.update { current ->
         current.copy(
             language = lang,
+            languageAuto = languageAuto,
             selectedPaletteId = pendingPaletteWrite?.id ?: palette?.id ?: TrainPilotPalettes.getById(1).id,
             defaultRestSec = if (restSec > 0) restSec else current.defaultRestSec,
             soundAlertEnabled = sound,

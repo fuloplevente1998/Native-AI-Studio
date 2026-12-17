@@ -142,9 +142,9 @@ fun StudioWatchInformationCard(
                 text = when {
                     data.loading -> word("Óraadatok lekérése…", "Fetching watch info…", "Uhrdaten werden abgerufen…", "Se preiau datele ceasului…")
                     data.statusKind == WatchInfoStatus.ERROR || data.statusKind == WatchInfoStatus.TIMEOUT ->
-                        data.status?.takeIf(String::isNotBlank) ?: word("Az óraadatok lekérése nem sikerült.", "Failed to fetch watch info.", "Abruf der Uhrdaten fehlgeschlagen.", "Preluarea datelor ceasului a eșuat.")
+                        data.status?.takeIf(String::isNotBlank)?.let { com.repforge.app.NativeStatusText.localize(it, lang.code) } ?: word("Az óraadatok lekérése nem sikerült.", "Failed to fetch watch info.", "Abruf der Uhrdaten fehlgeschlagen.", "Preluarea datelor ceasului a eșuat.")
                     data.lastSync != null -> "${word("Frissítve", "Updated", "Aktualisiert", "Actualizat")} · ${data.lastSync}"
-                    else -> data.status?.takeIf(String::isNotBlank) ?: word("Még nincs frissítési eredmény.", "No refresh result yet.", "Noch kein Aktualisierungsergebnis.", "Încă nu există rezultat de actualizare.")
+                    else -> data.status?.takeIf(String::isNotBlank)?.let { com.repforge.app.NativeStatusText.localize(it, lang.code) } ?: word("Még nincs frissítési eredmény.", "No refresh result yet.", "Noch kein Aktualisierungsergebnis.", "Încă nu există rezultat de actualizare.")
                 },
                 modifier = Modifier.testTag("watch_device_info_status"),
                 color = when {

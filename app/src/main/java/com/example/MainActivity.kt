@@ -61,7 +61,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.localization.LocalTrainPilotStrings
 import com.example.localization.TrainPilotStrings
-import com.example.model.HomeDemoMode
 import com.example.model.MainTab
 import com.example.model.SubScreen
 import androidx.compose.runtime.CompositionLocalProvider
@@ -71,7 +70,6 @@ import com.example.ui.components.LocalOpenExerciseVideo
 import com.example.ui.components.findExerciseForVideo
 import com.example.ui.components.PalettePickerBottomSheet
 import com.example.ui.components.TrainPilotGlobalTopHeaderAndNav
-import com.example.ui.components.TrainPilotRedCloseButton
 import com.example.ui.screens.ActiveBilateralWorkoutScreen
 import com.example.ui.screens.ActiveOutdoorGpsScreen
 import com.example.ui.screens.ActiveStrengthWorkoutScreen
@@ -194,6 +192,7 @@ import com.example.ui.viewmodel.selectEditingDayIndex
 import com.example.ui.viewmodel.selectExerciseCategory
 import com.example.ui.viewmodel.selectExpandedStatsCard
 import com.example.ui.viewmodel.selectLanguage
+import com.example.ui.viewmodel.selectLanguageAuto
 import com.example.ui.viewmodel.selectLibraryExercise
 import com.example.ui.viewmodel.selectLogDetailTab
 import com.example.ui.viewmodel.selectOutdoorActivityType
@@ -951,6 +950,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onOpenPalettePicker = { viewModel.togglePalettePickerSheet(true) },
                             onSelectPalette = { viewModel.selectPalette(it) },
                             onSelectLanguage = { viewModel.selectLanguage(it) },
+                            onSelectLanguageAuto = { viewModel.selectLanguageAuto(it) },
                             onCycleRestTimer = { viewModel.cycleDefaultRestTimer() },
                             onToggleSoundAlert = { viewModel.toggleSoundAlert(it) },
                             onToggleVibration = { viewModel.toggleVibrationAlert(it) },

@@ -315,7 +315,8 @@ internal fun rememberStudioPermissionRequest(context: Context, model: TrainPilot
             }
             try {
                 val host = checkNotNull(activity) { "A szinkronhoz látható Activity szükséges." }
-                model.updateHealthSyncStatus(true, message = "${if (provider == HealthJournalStore.HC) "Health Connect" else "Samsung Health"}: hozzáférés ellenőrzése…")
+                model.updateHealthSyncStatus(true, message = if (provider == HealthJournalStore.HC) "Health Connect: hozzáférés ellenőrzése…"
+                    else "Samsung Health: hozzáférés ellenőrzése…")
                 runStudioHealthPermissionAction(
                     hasReadPermission = {
                         if (provider == HealthJournalStore.HC)

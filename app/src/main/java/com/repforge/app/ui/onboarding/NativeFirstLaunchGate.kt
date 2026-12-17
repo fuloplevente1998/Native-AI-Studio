@@ -65,6 +65,7 @@ internal fun NativeFirstLaunchGate(viewModel: com.example.ui.viewmodel.TrainPilo
             onBegin = { write { store.transitionOnboarding(settings.onboarding128, NativeOnboardingPolicy.IN_PROGRESS, it) } },
             onBack = {},
             onSelectLanguage = { lang -> write { store.setOnboardingAppearance(it, language = lang.code.lowercase()) } },
+            onSelectLanguageAuto = { on -> write { store.setOnboardingAppearance(it, language = language.code.lowercase(), languageAuto = on) } },
             onSelectPalette = { id -> write { store.setOnboardingAppearance(it, paletteId = id) } })
         NativeOnboardingPolicy.Destination.PROFILE -> {
             // The profile is the actual full-height editor, not another intermediary screen.
