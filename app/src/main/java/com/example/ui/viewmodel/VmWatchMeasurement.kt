@@ -31,6 +31,13 @@ internal fun watchMeasurementReply(health: JSONObject?, workoutId: String): Stri
     health?.takeIf { workoutId.isNotBlank() && it.optString("workoutId") == workoutId }
         ?.optString("state")?.takeIf { it in setOf("active", "paused", "starting", "disabled", "permissionRequired", "error", "ended", "foregroundRequired") }
 
+/**
+ * FIXES 206: no fresh receipt shows a recorder for this workout yet (its first start), so the phone opens TrainPilot on the
+ * watch right away instead of trying the background start first. A recorder that is already running, paused or starting
+ * (resume after pause, repeated request) is never interrupted by an Activity launch.
+ */
+internal fun watchAppOpensFirst(reply: String?): Boolean = reply !in setOf("active", "paused", "starting")
+
 internal fun TrainPilotViewModel.queueWatchMeasurementStart(frame: JSONObject) {
     val ctx = nativeContext ?: return
     val id = frame.optString("workoutId")
@@ -81,6 +88,28 @@ internal suspend fun TrainPilotViewModel.launchPendingWatchMeasurement(activity:
         val frame = activeFrame() ?: return
         WearLiveHealthStore.expectNode351(node)
         val request = WearMeasurementRequest351.fromFrame(frame, System.currentTimeMillis()) ?: return
+        // FIXES 206 (user request): the first start of a workout opens TrainPilot on the watch at once. The visible
+        // watch app starts its recorder in the foreground, the path that measured reliably. A watch that already
+        // records this workout (resume after pause) keeps the quiet background request below; so does a failed open.
+        if (activity != null && watchAppOpensFirst(reply(node))) {
+            val opened = try {
+                withTimeout(15000) {
+                    WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = false,
+                        expectedNode = node, stillRequested = ::eligible)
+                }.isSuccess
+            } catch (_: TimeoutCancellationException) { false }
+            if (!eligible()) return
+            if (opened) {
+                repeat(60) {
+                    if (!eligible()) return
+                    if (PhoneMeasurementReconnect351.confirmsRunningRequest(reply(node))) {
+                        status(null); return
+                    }
+                    delay(250)
+                }
+                manual(); return
+            }
+        }
         // Target the verified companion; message delivery is not a measurement acknowledgement.
         try {
             // Wear matches the request with an admitted snapshot, which may need refreshing after restart.
