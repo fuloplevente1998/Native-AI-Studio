@@ -10,7 +10,7 @@ Felhasználói kérés: 15–20 nyelv; jóváhagyott mockup **A** (egy „Az app
   Ellenőrző: `tools/i18n/check_lang.py`. Android-erőforrások: `tools/i18n/gen_res.py` → `values-<kód>`.
 - Tárolás: `language` (hu/en/de/ro alap, régi olvasók változatlanok) + `languageOverlay205`; teljes kód
   `languageCode`; mentésben `languageCode205`. Régi mentés a régi módon áll vissza.
-- Szállított nyelvek ebben a körben: es, fr, it, pt (BR), pl, nl. A többi (cs, sk, hr, sv, tr, uk, ja, ko, zh, id)
+- Szállított nyelvek ebben a körben: es, fr, it, pt (BR), pl, nl, cs, sk. A többi (hr, sv, tr, uk, ja, ko, zh, id)
   a listában akkor jelenik meg, ha a táblája bekerül (`I18nOverlay.SHIPPED`).
 - `locales_config.xml` = a választható nyelvek (Android 13+ rendszermenü).
 - Szándékosan nem fordított: szerkesztő-piszkozatok (program-, saját gyakorlat-szerkesztő), hogy mentéskor ne
