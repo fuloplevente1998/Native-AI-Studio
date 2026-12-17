@@ -3,12 +3,16 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## FIXES 202 – telefon nyelve + beégetett magyar szövegek (ág `claude/telefon-nyelve`, draft #592; nincs verzióemelés)
+## FIXES 204 – rendszer szintű nyelvválasztó (ág `claude/rendszer-nyelv`, draft PR; nincs verzióemelés)
+- [Gyűjtő](docs/FIXES_204_gyujto.md). Android 13+ menü (Beállítások › Alkalmazások › TrainPilot › Nyelv): 4 nyelv + „Rendszer alapértelmezése” (= „Telefon nyelve”). `SystemAppLocaleSync` kétirányú: amelyik oldalt utoljára állították, az érvényes; frissítéskor az app nyelve marad. Az app felülete nem változott.
+- `bundle { language { enableSplit = false } }` (minden nyelv erőforrása települ). Készüléken nem ellenőrzött (menü, újraépülés nyelvváltáskor).
+
+## FIXES 202 – telefon nyelve + beégetett magyar szövegek (mergelve: #592, `b040e510`; nincs verzióemelés)
 - CI zöld `4391bfe5` fejen: nyers XML 321 fájl, 1801 teszt, 0 hiba (Fixes202 8/8, őr 2/2). Az 1. kör 213 bukása a `TrainPilotUiState` JVM 255-slot korlátja volt → `languageAutoState` a ViewModelben; a UiState-be új mező csak meglévő kiváltásával kerülhet.
 - [Gyűjtő](docs/FIXES_202_gyujto.md). Jóváhagyott mockup A: „Telefon nyelve” kapcsoló a 4 nyelv fölött (Beállítások + bevezető). Friss telepítés a telefon nyelvén (más nyelv → angol), meglévő felhasználó nyelve marad, kézi választás kikapcsolja az automatát; mentésben `languageAuto202`.
 - +164 mondat/+10 előtag a `NativeStatusText` táblában (`NativeStatusRows202.kt`), új fordító-kimenetek (Google-szinkron, óraadat-kártya, egészség-szinkron sor). Motor-, szinkron-, ownership/ACK-logika nem változott.
 - Őr: `Fixes202HungarianLiteralGuardTest` + `fixes202_hungarian_baseline.tsv` (312, csak csökkenhet). Hátra: óra mérési állapotok, `HealthReadingsProjection`, videó-hibák. Nincs Android 13 `localeConfig`. Készüléken nem ellenőrzött.
-- Következő: FIXES 203 – #590 szél-fade az 1–4. helyen (űrlaplapok, könyvtár, Coach lista, chipsorok), előtte/utána valós képpel.
+- Következő: FIXES 204 CI → FIXES 203 – #590 szél-fade az 1–4. helyen (űrlaplapok, könyvtár, Coach lista, chipsorok), előtte/utána valós képpel.
 
 ## 1.7.15 · 288100 Play-jelölt (2026-12-17; #591; FIXES 201)
 - Verzió (felhasználói döntés): `versionName` 1.7.15, telefon 288100, Wear OS 288102; tag `v1.7.15-2881-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.15.md). A feltöltést a felhasználó végzi.

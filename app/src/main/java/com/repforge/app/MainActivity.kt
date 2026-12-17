@@ -149,6 +149,11 @@ class MainActivity : ComponentActivity() {
                 )
             }
 
+            // FIXES 204: every app-side language change (selector, onboarding, restore) reaches the system menu.
+            LaunchedEffect(settings.language, settings.languageAuto) {
+                com.repforge.app.data.store.SystemAppLocaleSync.reconcile(applicationContext, settingsStore)
+            }
+
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             var glassPreview by remember { mutableStateOf<Int?>(null) }
             var glassWriteJob by remember { mutableStateOf<Job?>(null) }
@@ -364,6 +369,8 @@ class MainActivity : ComponentActivity() {
         // its default (palette 1) and miss an already stored theme (seen in CI: stored=25, UI=1, RESUMED).
         com.repforge.app.data.store.AppLanguagePreference.refreshSystem() // FIXES 202: phone language may have changed
         lifecycleScope.launch {
+            // FIXES 204: a language picked in the Android 13+ system app-language menu is adopted first.
+            com.repforge.app.data.store.SystemAppLocaleSync.reconcile(applicationContext, settingsStore)
             val stored = try { withContext(Dispatchers.IO) { settingsStore.current() } }
                 catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                 catch (_: Exception) { null } ?: return@launch
