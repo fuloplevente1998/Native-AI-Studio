@@ -53,3 +53,4 @@ Felhasználói kérés: 15–20 nyelv; jóváhagyott mockup **A** (egy „Az app
 
 ## Nem ellenőrzött
 - Készüléken nem futott; a fordítások gépi minőségűek, anyanyelvi átnézés nélkül.
+<!-- CI újraindítás a WearTouchLock189 szintaxisjavítás után (2026-12-17) -->
