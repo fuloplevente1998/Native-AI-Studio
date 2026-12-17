@@ -48,6 +48,8 @@ Felhasználói kérés: 15–20 nyelv; jóváhagyott mockup **A** (egy „Az app
   `wearHomeDashboardState`) magyarul maradnak; a fordítás a megjelenítési helyen történik.
 - Teszt: `WearI18nOverlay205Test` (SHIPPED = assetfájlok = teljes táblák; keresési sorrend; nyelvi hatókör;
   beépített fallback).
+- Javítás az első CI-futás után: a `WearTouchCopy189.language` átalakításakor lemaradt egy záró `}`
+  (compile-hiba a wear modulban: JVM wear-shared + R8 wear piros); pótolva, a többi ellenőrzés változatlan.
 
 ## Nem ellenőrzött
 - Készüléken nem futott; a fordítások gépi minőségűek, anyanyelvi átnézés nélkül.
