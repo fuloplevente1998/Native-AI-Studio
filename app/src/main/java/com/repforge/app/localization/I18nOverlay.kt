@@ -24,7 +24,7 @@ import kotlinx.serialization.json.JsonPrimitive
  */
 object I18nOverlay {
     /** Shipped overlay languages; equal to the asset files (Fixes205I18nOverlayTest). */
-    val SHIPPED: List<String> = listOf("es", "fr", "it", "pt", "pl", "nl", "cs", "sk")
+    val SHIPPED: List<String> = listOf("es", "fr", "it", "pt", "pl", "nl", "cs", "sk", "hr", "sv", "tr", "uk", "ja", "ko")
 
     private val active = mutableStateOf<Table?>(null)
     private val loadLock = Mutex()

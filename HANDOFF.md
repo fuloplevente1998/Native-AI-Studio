@@ -3,9 +3,9 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## FIXES 205 – további nyelvek + nyelvválasztó A (ág `claude/nyelvek-20`, draft PR; nincs verzióemelés)
-- [Gyűjtő](docs/FIXES_205_gyujto.md). 4 beépített nyelv + overlay-táblák (`assets/i18n`): most es, fr, it, pt, pl, nl, cs, sk. Választó: „Az app nyelve” sor → kereshető lista. Tárolás `languageOverlay205`, mentésben `languageCode205`.
-- Az ág tartalmazza a #594 (FIXES 206+207, óra) ágát is a közös tesztbuildhez. Hátra: hr, sv, tr, uk, ja, ko, zh, id (kettesével), óra-fordítás. Készüléken nem ellenőrzött.
+## FIXES 205 – további nyelvek + nyelvválasztó A (1. kör mergelve: #595 `daa74edf` a 206+207-tel; 2. kör: ág `claude/nyelvek-20b`, draft PR; nincs verzióemelés)
+- [Gyűjtő](docs/FIXES_205_gyujto.md). 4 beépített nyelv + overlay-táblák (`assets/i18n`): es, fr, it, pt, pl, nl, cs, sk (#595); a 2. körben hr, sv, tr, uk, ja, ko. Választó: „Az app nyelve” sor → kereshető lista. Tárolás `languageOverlay205`, mentésben `languageCode205`.
+- 2. kör: élő sáv „Fut” angolul „In progress” (a „Running” tevékenységnév maradt, külön kulcs), +3 kulcs (App language, Search language, In progress), Cycle-javítás cs/nl. Hátra: zh, id, óra-fordítás. Készüléken nem ellenőrzött.
 
 ## FIXES 206 + 207 – óra app megnyitása edzésindításkor; élő adat kikapcsolt órakijelzőnél (ág `claude/ora-megnyitas`, draft #594; nincs verzióemelés)
 - [207 gyűjtő](docs/FIXES_207_gyujto.md): felhasználói jelzés – sötét órakijelzőnél a telefon „adatra vár”, kijelző felébredésekor mér. Az 5 mp-es pulzus-kötegelés most a teljes mérés alatt él (minden indításnál, ha az óra kínálja); a FIXES 185/A egyszeri ablaka és visszakapcsolása megszűnt. Készüléken nem ellenőrzött, akkumulátorhatás mérendő.

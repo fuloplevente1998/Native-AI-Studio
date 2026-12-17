@@ -104,7 +104,7 @@ fun ActiveWorkoutLiveBar(
                     fontFamily = com.repforge.app.ui.theme.TrainPilotNumericFont, fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.Bold, color = palette.primary, maxLines = 1,
                     modifier = Modifier.testTag("live_bar_elapsed"))
-                Text((if (paused) lb(lang, "Szünetel", "Paused", "Pausiert", "În pauză") else lb(lang, "Fut", "Running", "Läuft", "În curs")) +
+                Text((if (paused) lb(lang, "Szünetel", "Paused", "Pausiert", "În pauză") else lb(lang, "Fut", "In progress", "Läuft", "În curs")) +
                     (if (day.isNotBlank()) " · $day" else ""),
                     style = MaterialTheme.typography.labelSmall, color = if (paused) palette.primary else palette.textSecondary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("live_bar_status"))
