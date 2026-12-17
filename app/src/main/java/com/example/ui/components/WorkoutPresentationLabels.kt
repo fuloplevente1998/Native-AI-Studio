@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.model.AppLanguage
 import com.example.model.ExerciseItem
 import com.example.model.ExerciseSetItem
@@ -13,7 +14,7 @@ internal fun exerciseFullyCompleted(sets: List<ExerciseSetItem>?): Boolean =
 
 internal fun strengthColumnLabels(exercise: ExerciseItem?, language: AppLanguage): StrengthColumnLabels {
     fun word(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val weight = when (exercise?.loadType) {
         "per_hand" -> word("kg/kar", "kg/hand", "kg/Hand", "kg/braț")

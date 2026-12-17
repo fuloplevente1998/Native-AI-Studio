@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
@@ -26,7 +27,7 @@ internal fun TrainPilotDeleteButton(onClick: () -> Unit, enabled: Boolean, modif
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     val resolvedLabel = label ?: when (lang) {
         com.example.model.AppLanguage.HU -> "Edzés törlése"
-        com.example.model.AppLanguage.EN -> "Delete workout"
+        com.example.model.AppLanguage.EN -> I18nOverlay.en("Delete workout")
         com.example.model.AppLanguage.DE -> "Training löschen"
         com.example.model.AppLanguage.RO -> "Șterge antrenamentul"
     }

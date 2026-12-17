@@ -1,5 +1,6 @@
 package com.example.ui.viewmodel
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.ui.graphics.toArgb
 import androidx.room.withTransaction
 import kotlinx.coroutines.sync.Mutex
@@ -132,7 +133,7 @@ class TrainPilotViewModel : ViewModel() {
         lang: AppLanguage = _uiState.value.language
     ): String = when (lang) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }

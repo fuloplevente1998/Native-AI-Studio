@@ -1,5 +1,6 @@
 package com.example.ui.components.mapcontrols
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotMenuItem
 
 import androidx.compose.foundation.layout.Box
@@ -46,26 +47,26 @@ internal fun MapAppearanceSelector(
     fun labelFor(choice: MapAppearance): String = when (choice) {
         MapAppearance.FOLLOW_APP -> when (lang) {
             com.example.model.AppLanguage.HU -> "App témája"
-            com.example.model.AppLanguage.EN -> "Follow app"
+            com.example.model.AppLanguage.EN -> I18nOverlay.en("Follow app")
             com.example.model.AppLanguage.DE -> "App-Design"
             com.example.model.AppLanguage.RO -> "Tema aplicației"
         }
         MapAppearance.LIGHT -> when (lang) {
             com.example.model.AppLanguage.HU -> "Világos térkép"
-            com.example.model.AppLanguage.EN -> "Light map"
+            com.example.model.AppLanguage.EN -> I18nOverlay.en("Light map")
             com.example.model.AppLanguage.DE -> "Helle Karte"
             com.example.model.AppLanguage.RO -> "Hartă luminoasă"
         }
         MapAppearance.DARK -> when (lang) {
             com.example.model.AppLanguage.HU -> "Sötét térkép"
-            com.example.model.AppLanguage.EN -> "Dark map"
+            com.example.model.AppLanguage.EN -> I18nOverlay.en("Dark map")
             com.example.model.AppLanguage.DE -> "Dunkle Karte"
             com.example.model.AppLanguage.RO -> "Hartă întunecată"
         }
     }
     val mapPrefix = when (lang) {
         com.example.model.AppLanguage.HU -> "Térkép"
-        com.example.model.AppLanguage.EN -> "Map"
+        com.example.model.AppLanguage.EN -> I18nOverlay.en("Map")
         com.example.model.AppLanguage.DE -> "Karte"
         com.example.model.AppLanguage.RO -> "Hartă"
     }

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,7 +43,7 @@ internal val LocalOpenWorkoutHealth = staticCompositionLocalOf<() -> Unit> { {} 
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     fun word(hu: String, en: String, de: String, ro: String) = when (lang) {
         com.example.model.AppLanguage.HU -> hu
-        com.example.model.AppLanguage.EN -> en
+        com.example.model.AppLanguage.EN -> I18nOverlay.en(en)
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }
@@ -83,7 +84,7 @@ internal val LocalOpenWorkoutHealth = staticCompositionLocalOf<() -> Unit> { {} 
     val langCode = lang.name.lowercase()
     fun word(hu: String, en: String, de: String, ro: String) = when (lang) {
         com.example.model.AppLanguage.HU -> hu
-        com.example.model.AppLanguage.EN -> en
+        com.example.model.AppLanguage.EN -> I18nOverlay.en(en)
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }

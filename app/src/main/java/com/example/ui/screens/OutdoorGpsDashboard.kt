@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotMenuItem
 
 import com.example.ui.theme.liquidDropMaterial
@@ -292,25 +293,25 @@ internal fun OutdoorGpsDashboard(
 private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: OutdoorGpsActions) {
     val palette = LocalTrainPilotPalette.current
     val titleText = when (state.language) {
-        AppLanguage.EN -> "Enter distance manually"
+        AppLanguage.EN -> I18nOverlay.en("Enter distance manually")
         AppLanguage.DE -> "Distanz manuell eingeben"
         AppLanguage.RO -> "Introdu distanța manual"
         AppLanguage.HU -> "Távolság manuális megadása"
     }
     val placeholderText = when (state.language) {
-        AppLanguage.EN -> "e.g. 5.2"
+        AppLanguage.EN -> I18nOverlay.en("e.g. 5.2")
         AppLanguage.DE -> "z.B. 5,2"
         AppLanguage.RO -> "ex. 5,2"
         AppLanguage.HU -> "pl. 5,2"
     }
     val saveLabel = when (state.language) {
-        AppLanguage.EN -> "Apply"
+        AppLanguage.EN -> I18nOverlay.en("Apply")
         AppLanguage.DE -> "Speichern"
         AppLanguage.RO -> "Aplică"
         AppLanguage.HU -> "Rögzítés"
     }
     val clearLabel = when (state.language) {
-        AppLanguage.EN -> "Clear"
+        AppLanguage.EN -> I18nOverlay.en("Clear")
         AppLanguage.DE -> "Löschen"
         AppLanguage.RO -> "Șterge"
         AppLanguage.HU -> "Törlés"
@@ -419,37 +420,37 @@ private fun DashboardHeader(state: OutdoorGpsDisplay, actions: OutdoorGpsActions
     val localizedTitle = when (state.title) {
         "Kültéri futás" -> when (state.language) {
             AppLanguage.HU -> "Kültéri futás"
-            AppLanguage.EN -> "Outdoor run"
+            AppLanguage.EN -> I18nOverlay.en("Outdoor run")
             AppLanguage.DE -> "Laufen im Freien"
             AppLanguage.RO -> "Alergare în aer liber"
         }
         "Kültéri séta" -> when (state.language) {
             AppLanguage.HU -> "Kültéri séta"
-            AppLanguage.EN -> "Outdoor walk"
+            AppLanguage.EN -> I18nOverlay.en("Outdoor walk")
             AppLanguage.DE -> "Gehen im Freien"
             AppLanguage.RO -> "Mers în aer liber"
         }
         "Kerékpározás" -> when (state.language) {
             AppLanguage.HU -> "Kerékpározás"
-            AppLanguage.EN -> "Cycling"
+            AppLanguage.EN -> I18nOverlay.en("Cycling")
             AppLanguage.DE -> "Radfahren"
             AppLanguage.RO -> "Ciclism"
         }
         "Görkorcsolyázás" -> when (state.language) {
             AppLanguage.HU -> "Görkorcsolyázás"
-            AppLanguage.EN -> "Inline skating"
+            AppLanguage.EN -> I18nOverlay.en("Inline skating")
             AppLanguage.DE -> "Inlineskaten"
             AppLanguage.RO -> "Mers pe role"
         }
         "Kültéri túrázás" -> when (state.language) {
             AppLanguage.HU -> "Kültéri túrázás"
-            AppLanguage.EN -> "Outdoor hike"
+            AppLanguage.EN -> I18nOverlay.en("Outdoor hike")
             AppLanguage.DE -> "Wandern im Freien"
             AppLanguage.RO -> "Drumeție în aer liber"
         }
         "Egyéb kültéri edzés" -> when (state.language) {
             AppLanguage.HU -> "Egyéb kültéri edzés"
-            AppLanguage.EN -> "Other outdoor workout"
+            AppLanguage.EN -> I18nOverlay.en("Other outdoor workout")
             AppLanguage.DE -> "Sonstiges Outdoor-Training"
             AppLanguage.RO -> "Alt antrenament în aer liber"
         }
@@ -628,9 +629,9 @@ private data class OutdoorCopy(
 )
 
 private fun outdoorCopy(language: AppLanguage): OutdoorCopy = when (language) {
-    AppLanguage.EN -> OutdoorCopy("Close", "Back", "Settings", "Fullscreen", "Start GPS", "Start indoor timer",
-        "Paused", "Elapsed", "Ready", "Pause", "Finish", "Lap", "GPS points", "Calories/pulse",
-        listOf("Run", "Walk", "Cycle", "Skate", "Hike", "Other"))
+    AppLanguage.EN -> OutdoorCopy(I18nOverlay.en("Close"), I18nOverlay.en("Back"), I18nOverlay.en("Settings"), I18nOverlay.en("Fullscreen"), I18nOverlay.en("Start GPS"), I18nOverlay.en("Start indoor timer"),
+        I18nOverlay.en("Paused"), I18nOverlay.en("Elapsed"), I18nOverlay.en("Ready"), I18nOverlay.en("Pause"), I18nOverlay.en("Finish"), I18nOverlay.en("Lap"), I18nOverlay.en("GPS points"), I18nOverlay.en("Calories/pulse"),
+        listOf(I18nOverlay.en("Run"), I18nOverlay.en("Walk"), I18nOverlay.en("Cycle"), I18nOverlay.en("Skate"), I18nOverlay.en("Hike"), I18nOverlay.en("Other")))
     AppLanguage.DE -> OutdoorCopy("Schließen", "Zurück", "Einstellungen", "Vollbild", "GPS starten", "Indoor-Zeit starten",
         "Pausiert", "Dauer", "Bereit", "Pause", "Beenden", "Runde", "GPS-Punkte", "Kalorien/Puls",
         listOf("Laufen", "Gehen", "Rad", "Skaten", "Wandern", "Andere"))

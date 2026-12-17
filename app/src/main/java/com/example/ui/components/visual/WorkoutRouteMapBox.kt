@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.runtime.remember
 
 import com.repforge.app.ui.theme.trainPilotBorder
@@ -120,12 +121,12 @@ fun NativeWorkoutRouteMapBox(
         if (waitingForRecordedRoute) {
             val message = if (!routeRead && routeKeys.isNotEmpty()) when (lang) {
                 AppLanguage.HU -> "Útvonal betöltése…"
-                AppLanguage.EN -> "Loading route…"
+                AppLanguage.EN -> I18nOverlay.en("Loading route…")
                 AppLanguage.DE -> "Route wird geladen…"
                 AppLanguage.RO -> "Se încarcă traseul…"
             } else when (lang) {
                 AppLanguage.HU -> "Nincs mentett útvonal."
-                AppLanguage.EN -> "No saved route."
+                AppLanguage.EN -> I18nOverlay.en("No saved route.")
                 AppLanguage.DE -> "Keine gespeicherte Route."
                 AppLanguage.RO -> "Nu există un traseu salvat."
             }
@@ -134,14 +135,14 @@ fun NativeWorkoutRouteMapBox(
             val missingMapsText = if (!configured) {
                 when (lang) {
                     AppLanguage.HU -> "Google Maps nincs beállítva. Az útvonal helyben megmarad."
-                    AppLanguage.EN -> "Google Maps is not configured. The route remains saved locally."
+                    AppLanguage.EN -> I18nOverlay.en("Google Maps is not configured. The route remains saved locally.")
                     AppLanguage.DE -> "Google Maps ist nicht konfiguriert. Die Route bleibt lokal gespeichert."
                     AppLanguage.RO -> "Google Maps nu este configurat. Traseul rămâne salvat local."
                 }
             } else {
                 when (lang) {
                     AppLanguage.HU -> "A térképhez Google Play-szolgáltatások szükségesek. Az útvonal helyben megmarad."
-                    AppLanguage.EN -> "Google Play Services are required for the map. The route remains saved locally."
+                    AppLanguage.EN -> I18nOverlay.en("Google Play Services are required for the map. The route remains saved locally.")
                     AppLanguage.DE -> "Für die Karte sind Google Play-Dienste erforderlich. Die Route bleibt lokal gespeichert."
                     AppLanguage.RO -> "Serviciile Google Play sunt necesare pentru hartă. Traseul rămâne salvat local."
                 }
@@ -152,19 +153,19 @@ fun NativeWorkoutRouteMapBox(
         } else {
             val startAndFinishTitle = when (lang) {
                 AppLanguage.HU -> "Rajt és cél"
-                AppLanguage.EN -> "Start and finish"
+                AppLanguage.EN -> I18nOverlay.en("Start and finish")
                 AppLanguage.DE -> "Start und Ziel"
                 AppLanguage.RO -> "Start și sosire"
             }
             val startTitle = when (lang) {
                 AppLanguage.HU -> "Rajt"
-                AppLanguage.EN -> "Start"
+                AppLanguage.EN -> I18nOverlay.en("Start")
                 AppLanguage.DE -> "Start"
                 AppLanguage.RO -> "Start"
             }
             val finishTitle = when (lang) {
                 AppLanguage.HU -> "Cél"
-                AppLanguage.EN -> "Finish"
+                AppLanguage.EN -> I18nOverlay.en("Finish")
                 AppLanguage.DE -> "Ziel"
                 AppLanguage.RO -> "Sosire"
             }
@@ -239,21 +240,21 @@ fun NativeWorkoutRouteMapBox(
                 val mapStatusText = if (timedOut) {
                     when (lang) {
                         AppLanguage.HU -> "A térkép nem töltődött be. Ellenőrizd az internetet és a Maps-kulcs engedélyezését."
-                        AppLanguage.EN -> "The map did not load. Check your internet connection and Maps API key."
+                        AppLanguage.EN -> I18nOverlay.en("The map did not load. Check your internet connection and Maps API key.")
                         AppLanguage.DE -> "Karte wurde nicht geladen. Internetverbindung und Maps-Schlüssel prüfen."
                         AppLanguage.RO -> "Harta nu s-a încărcat. Verifică internetul și cheia Maps."
                     }
                 } else {
                     when (lang) {
                         AppLanguage.HU -> "Google Maps betöltése…"
-                        AppLanguage.EN -> "Loading Google Maps…"
+                        AppLanguage.EN -> I18nOverlay.en("Loading Google Maps…")
                         AppLanguage.DE -> "Google Maps wird geladen…"
                         AppLanguage.RO -> "Se încarcă Google Maps…"
                     }
                 }
                 val retryLabel = when (lang) {
                     AppLanguage.HU -> "Újrapróbálás"
-                    AppLanguage.EN -> "Retry"
+                    AppLanguage.EN -> I18nOverlay.en("Retry")
                     AppLanguage.DE -> "Erneut versuchen"
                     AppLanguage.RO -> "Reîncearcă"
                 }

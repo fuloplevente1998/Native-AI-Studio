@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassTintedTile
 import com.example.ui.theme.markedSelectionPaint
 import com.example.ui.theme.markedSelectionSurface
@@ -88,7 +89,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     if (!state.isWorkoutSessionActive && banner == null) return
     val selection = remember(palette) { palette.selectionColors() }
     fun word(hu: String, en: String, de: String, ro: String) = when (state.language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val frame by ActiveWorkoutStore.snapshotFlow.collectAsState()
     val currentSnapshot = frame?.takeIf {

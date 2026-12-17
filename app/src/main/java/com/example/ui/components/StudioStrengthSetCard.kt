@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.components.WorkoutEditorDropdownMenu as DropdownMenu
 
@@ -88,7 +89,7 @@ internal fun StudioStrengthSetCard(
 ) {
     val p = LocalTrainPilotPalette.current
     fun tr(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val number = remember(language) { NumberFormat.getNumberInstance(Locale.forLanguageTag(language.name.lowercase())).apply {
         maximumFractionDigits = 6; isGroupingUsed = false
@@ -222,7 +223,7 @@ private fun WorkoutSetValuePicker(
     var custom by remember(identity, enabled) { mutableStateOf(false) }
     var draft by remember(identity, value) { mutableStateOf(value) }
     fun tr(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val canonical = draft.trim().replace(',', '.')
     val valid = customValid?.invoke(canonical) == true

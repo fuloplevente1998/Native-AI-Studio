@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import kotlinx.coroutines.CancellationException
 import org.json.JSONObject
 
@@ -15,7 +16,7 @@ internal object NativeHealthProviderBatch {
         val retryable get() = outcomes.any { it.retryable }
         fun json(language: String = "hu"): JSONObject {
             fun tr(hu: String, en: String, de: String, ro: String) = when (language) {
-                "en" -> en; "de" -> de; "ro" -> ro; else -> hu
+                "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu
             }
             return JSONObject().put("partial", !successful)
             .put("failed", failed).put("message", outcomes.joinToString(" • ") { row ->

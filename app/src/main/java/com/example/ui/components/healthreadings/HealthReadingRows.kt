@@ -1,5 +1,6 @@
 package com.example.ui.components.healthreadings
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.glassCardFill
@@ -44,7 +45,7 @@ fun HealthPulseWeekRows(
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     fun trH(hu: String, en: String, de: String, ro: String): String = when (lang) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }
@@ -68,7 +69,7 @@ fun HealthPulseDayRow(
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     fun trH(hu: String, en: String, de: String, ro: String): String = when (lang) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }
@@ -192,7 +193,7 @@ fun HealthRecoveryRow(reading: RecoveryDayReading, modifier: Modifier = Modifier
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     fun trH(hu: String, en: String, de: String, ro: String): String = when (lang) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }

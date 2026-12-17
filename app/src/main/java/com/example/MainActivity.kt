@@ -192,7 +192,7 @@ import com.example.ui.viewmodel.selectEditingDayIndex
 import com.example.ui.viewmodel.selectExerciseCategory
 import com.example.ui.viewmodel.selectExpandedStatsCard
 import com.example.ui.viewmodel.selectLanguage
-import com.example.ui.viewmodel.selectLanguageAuto
+import com.example.ui.viewmodel.selectLanguageAuto; import com.example.ui.viewmodel.selectLanguageCode
 import com.example.ui.viewmodel.selectLibraryExercise
 import com.example.ui.viewmodel.selectLogDetailTab
 import com.example.ui.viewmodel.selectOutdoorActivityType
@@ -950,7 +950,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onOpenPalettePicker = { viewModel.togglePalettePickerSheet(true) },
                             onSelectPalette = { viewModel.selectPalette(it) },
                             onSelectLanguage = { viewModel.selectLanguage(it) },
-                            languageAuto = viewModel.languageAutoState.collectAsStateWithLifecycle().value, onSelectLanguageAuto = { viewModel.selectLanguageAuto(it) },
+                            languageAuto = viewModel.languageAutoState.collectAsStateWithLifecycle().value, onSelectLanguageAuto = { viewModel.selectLanguageAuto(it) }, onSelectLanguageCode = { viewModel.selectLanguageCode(it) },
                             onCycleRestTimer = { viewModel.cycleDefaultRestTimer() },
                             onToggleSoundAlert = { viewModel.toggleSoundAlert(it) },
                             onToggleVibration = { viewModel.toggleVibrationAlert(it) },

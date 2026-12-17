@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
@@ -25,7 +26,7 @@ internal fun StudioDailyHealthStatus(state: TrainPilotUiState, showRefreshButton
     val request = LocalSyncDailyHealth.current
     fun word(hu: String, en: String, de: String, ro: String) = when (state.language) {
         com.example.model.AppLanguage.HU -> hu
-        com.example.model.AppLanguage.EN -> en
+        com.example.model.AppLanguage.EN -> I18nOverlay.en(en)
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }

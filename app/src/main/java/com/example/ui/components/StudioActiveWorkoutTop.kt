@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -47,7 +48,7 @@ import java.text.NumberFormat
 import java.util.Locale
 
 private fun topTr(lang: AppLanguage, hu: String, en: String, de: String, ro: String) = when (lang) {
-    AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+    AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
 }
 
 /**

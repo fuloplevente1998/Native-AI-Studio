@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import kotlinx.coroutines.CancellationException
 import java.util.Collections
 import java.util.IdentityHashMap
@@ -25,14 +26,14 @@ internal object HealthConnectSyncRecovery {
      * the days directly. That read is a successful sync; this is an informational note, not an error.
      */
     fun limitedMessage(language: String): String = when (language.lowercase(java.util.Locale.ROOT)) {
-        "en" -> "Sync completed by reading daily data directly."
+        "en" -> I18nOverlay.en("Sync completed by reading daily data directly.")
         "de" -> "Synchronisierung durch direktes Lesen der Tagesdaten abgeschlossen."
         "ro" -> "Sincronizare finalizată prin citirea directă a datelor zilnice."
         else -> "Szinkron kész a napi adatok közvetlen olvasásával."
     }
 
     fun failureMessage(error: Throwable, language: String): String = when (language.lowercase(java.util.Locale.ROOT)) {
-        "en" -> "Sync failed. Check the provider, permissions and available system updates, then try again."
+        "en" -> I18nOverlay.en("Sync failed. Check the provider, permissions and available system updates, then try again.")
         "de" -> "Synchronisierung fehlgeschlagen. Anbieter, Berechtigungen und Systemupdates prüfen und erneut versuchen."
         "ro" -> "Sincronizarea a eșuat. Verifică sursa, permisiunile și actualizările de sistem, apoi încearcă din nou."
         else -> "A szinkron nem sikerült. Ellenőrizd az adatforrást, az engedélyeket és a rendszerfrissítéseket, majd próbáld újra."

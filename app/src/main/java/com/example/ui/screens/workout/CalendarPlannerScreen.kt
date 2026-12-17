@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.components.TrainPilotIconButton
 
@@ -122,7 +123,7 @@ fun CalendarPlannerScreen(
 
     val huMonthNames = when (state.language) {
         com.example.model.AppLanguage.HU -> listOf("Január", "Február", "Március", "Április", "Május", "Június", "Július", "Augusztus", "Szeptember", "Október", "November", "December")
-        com.example.model.AppLanguage.EN -> listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+        com.example.model.AppLanguage.EN -> listOf(I18nOverlay.en("January"), I18nOverlay.en("February"), I18nOverlay.en("March"), I18nOverlay.en("April"), I18nOverlay.en("May"), I18nOverlay.en("June"), I18nOverlay.en("July"), I18nOverlay.en("August"), I18nOverlay.en("September"), I18nOverlay.en("October"), I18nOverlay.en("November"), I18nOverlay.en("December"))
         com.example.model.AppLanguage.DE -> listOf("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
         com.example.model.AppLanguage.RO -> listOf("Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie")
     }
@@ -541,7 +542,7 @@ fun CalendarPlannerScreen(
                     // Weekday headers
                     val weekdayShortHeaders = when (state.language) {
                         com.example.model.AppLanguage.HU -> listOf("H", "K", "Sze", "Cs", "P", "Szo", "V")
-                        com.example.model.AppLanguage.EN -> listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+                        com.example.model.AppLanguage.EN -> listOf(I18nOverlay.en("Mon"), I18nOverlay.en("Tue"), I18nOverlay.en("Wed"), I18nOverlay.en("Thu"), I18nOverlay.en("Fri"), I18nOverlay.en("Sat"), I18nOverlay.en("Sun"))
                         com.example.model.AppLanguage.DE -> listOf("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
                         com.example.model.AppLanguage.RO -> listOf("Lun", "Mar", "Mie", "Joi", "Vin", "Sâm", "Dum")
                     }

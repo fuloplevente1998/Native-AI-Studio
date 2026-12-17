@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.Context
 import androidx.room.withTransaction
 import com.repforge.app.data.db.TrainPilotDatabase
@@ -313,7 +314,7 @@ internal object NativeWorkoutSession {
     }
 
     private fun localized(language: String, hu: String, en: String, de: String, ro: String): String =
-        when (language) { "hu" -> hu; "de" -> de; "ro" -> ro; else -> en }.ifBlank { hu }
+        when (language) { "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en) }.ifBlank { hu }
 }
 
 /** Port of accepted main tp228Strength/tp228SetValue/tp228BuildSets, not a new prescription policy. */

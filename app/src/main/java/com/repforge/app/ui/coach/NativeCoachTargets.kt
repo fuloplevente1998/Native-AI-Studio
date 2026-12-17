@@ -1,5 +1,6 @@
 package com.repforge.app.ui.coach
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.data.db.CalendarScheduleEntity
 import com.repforge.app.data.db.TrainPilotDatabase
 import com.repforge.app.data.db.ProgramWithDays
@@ -23,7 +24,7 @@ internal class NativeCoachTargets(private val db: TrainPilotDatabase) {
             offset += rows.size
         }
         fun title(hu: String, en: String, de: String, ro: String) = when (language) {
-            "en" -> en; "de" -> de; "ro" -> ro; else -> hu
+            "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu
         }.ifBlank { hu }
         if (plan != null) {
             val row = plan

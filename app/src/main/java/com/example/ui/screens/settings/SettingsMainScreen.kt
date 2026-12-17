@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.screens.settings.SettingsThemePanelState
 import com.example.ui.screens.settings.rememberSettingsThemePanelState
 
@@ -103,6 +104,7 @@ fun SettingsMainScreen(
     onSelectLanguage: (AppLanguage) -> Unit,
     languageAuto: Boolean = false,
     onSelectLanguageAuto: (Boolean) -> Unit = {},
+    onSelectLanguageCode: ((String) -> Unit)? = null, // FIXES 205: extra languages
     onSaveMyEquipment: (String, List<String>) -> Unit = { _, _ -> },
     onCycleRestTimer: () -> Unit,
     onToggleSoundAlert: (Boolean) -> Unit,
@@ -238,7 +240,7 @@ fun SettingsMainScreen(
             val navContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
             val navScope = androidx.compose.runtime.rememberCoroutineScope()
             val themeName = when (uiState.language) {
-                com.example.model.AppLanguage.HU -> palette.nameHu; com.example.model.AppLanguage.EN -> palette.nameEn
+                com.example.model.AppLanguage.HU -> palette.nameHu; com.example.model.AppLanguage.EN -> I18nOverlay.en(palette.nameEn)
                 com.example.model.AppLanguage.DE -> palette.nameDe; com.example.model.AppLanguage.RO -> palette.nameRo
             }
             val navSummary = if (navPosition == com.example.ui.components.NavBarPosition.BOTTOM)
@@ -326,7 +328,7 @@ fun SettingsMainScreen(
                     Text(strings.languageTitle, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
                     Spacer(modifier = Modifier.height(8.dp))
                     com.example.ui.components.StudioLanguageSelector(uiState.language, onSelectLanguage,
-                        auto = languageAuto, onSelectAuto = onSelectLanguageAuto)
+                        auto = languageAuto, onSelectAuto = onSelectLanguageAuto, onSelectCode = onSelectLanguageCode)
                 }
             }
         }
@@ -482,7 +484,7 @@ fun SettingsMainScreen(
 internal fun settingsAboutLine(language: com.example.model.AppLanguage): String {
     val version = when (language) {
         com.example.model.AppLanguage.HU -> "Verzió"
-        com.example.model.AppLanguage.EN -> "Version"
+        com.example.model.AppLanguage.EN -> I18nOverlay.en("Version")
         com.example.model.AppLanguage.DE -> "Version"
         com.example.model.AppLanguage.RO -> "Versiune"
     }

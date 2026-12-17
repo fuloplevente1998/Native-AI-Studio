@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
@@ -88,7 +89,7 @@ internal fun StudioHourlyStepsChart(day: LocalDate, provider: String, origin: St
     }
     fun word(hu: String, en: String, de: String, ro: String) = when (language) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }

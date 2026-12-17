@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.model.AppLanguage
 
 fun programEquipmentSummary(
@@ -34,25 +35,25 @@ internal fun buildEquipmentSummaryFromPairs(
     val locPrefix = when (locationHu.trim().lowercase()) {
         "otthon", "home", "zuhause", "acasă", "acasa" -> when (lang) {
             AppLanguage.HU -> "Otthoni"
-            AppLanguage.EN -> "Home"
+            AppLanguage.EN -> I18nOverlay.en("Home")
             AppLanguage.DE -> "Zuhause"
             AppLanguage.RO -> "Acasă"
         }
         "konditerem", "edzőterem", "gym", "fitnessstudio", "sală", "sala" -> when (lang) {
             AppLanguage.HU -> "Konditermi"
-            AppLanguage.EN -> "Gym"
+            AppLanguage.EN -> I18nOverlay.en("Gym")
             AppLanguage.DE -> "Fitnessstudio"
             AppLanguage.RO -> "Sală"
         }
         "szabadtér", "kültéri", "outdoor" -> when (lang) {
             AppLanguage.HU -> "Szabadtéri"
-            AppLanguage.EN -> "Outdoor"
+            AppLanguage.EN -> I18nOverlay.en("Outdoor")
             AppLanguage.DE -> "Outdoor"
             AppLanguage.RO -> "Exterior"
         }
         "saját program", "egyedi", "custom" -> when (lang) {
             AppLanguage.HU -> "Saját program"
-            AppLanguage.EN -> "Custom"
+            AppLanguage.EN -> I18nOverlay.en("Custom")
             AppLanguage.DE -> "Eigenes"
             AppLanguage.RO -> "Personalizat"
         }
@@ -121,7 +122,7 @@ internal fun buildEquipmentSummaryFromPairs(
     fun addLabel(hu: String, en: String, de: String, ro: String) {
         labels += when (lang) {
             AppLanguage.HU -> hu
-            AppLanguage.EN -> en
+            AppLanguage.EN -> I18nOverlay.en(en)
             AppLanguage.DE -> de
             AppLanguage.RO -> ro
         }
@@ -206,31 +207,31 @@ fun programEquipmentCategoryLabel(programNameOrId: String, lang: AppLanguage = A
     return when {
         lower.contains("gumiszalag") || lower.contains("band") -> when (lang) {
             AppLanguage.HU -> "Otthoni • Gumiszalag, stabil rögzítés, saját testsúly"
-            AppLanguage.EN -> "Home • Resistance band, secure anchor, bodyweight"
+            AppLanguage.EN -> I18nOverlay.en("Home • Resistance band, secure anchor, bodyweight")
             AppLanguage.DE -> "Zuhause • Widerstandsband, stabile Befestigung, Körpergewicht"
             AppLanguage.RO -> "Acasă • Bandă elastică, ancorare stabilă, greutatea corpului"
         }
         lower.contains("kettlebell") -> when (lang) {
             AppLanguage.HU -> "Otthoni • Kettlebell, saját testsúly"
-            AppLanguage.EN -> "Home • Kettlebell, bodyweight"
+            AppLanguage.EN -> I18nOverlay.en("Home • Kettlebell, bodyweight")
             AppLanguage.DE -> "Zuhause • Kettlebell, Körpergewicht"
             AppLanguage.RO -> "Acasă • Kettlebell, greutatea corpului"
         }
         lower.contains("testsúly") || lower.contains("bodyweight") || lower.contains("eigengewicht") || lower.contains("calisthen") -> when (lang) {
             AppLanguage.HU -> "Otthoni • Saját testsúly, húzódzkodórúd, tolódzkodó korlát"
-            AppLanguage.EN -> "Home • Bodyweight, pull-up bar, dip bars"
+            AppLanguage.EN -> I18nOverlay.en("Home • Bodyweight, pull-up bar, dip bars")
             AppLanguage.DE -> "Zuhause • Körpergewicht, Klimmzugstange, Dip-Barren"
             AppLanguage.RO -> "Acasă • Greutatea corpului, bară de tracțiuni, bare paralele"
         }
         lower.contains("otthon") || lower.contains("home") || lower.contains("zuhause") || lower.contains("acasă") -> when (lang) {
             AppLanguage.HU -> "Otthoni • Kézisúlyzó, kétkezes rúd, pad/támasz, saját testsúly"
-            AppLanguage.EN -> "Home • Dumbbells, barbell, bench/support, bodyweight"
+            AppLanguage.EN -> I18nOverlay.en("Home • Dumbbells, barbell, bench/support, bodyweight")
             AppLanguage.DE -> "Zuhause • Kurzhanteln, Langhantel, Bank/Stütze, Körpergewicht"
             AppLanguage.RO -> "Acasă • Gantere, bară, bancă/sprijin, greutatea corpului"
         }
         else -> when (lang) {
             AppLanguage.HU -> "Konditermi • Kétkezes rúd, kézisúlyzó, edzőtermi gépek"
-            AppLanguage.EN -> "Gym • Barbell, dumbbells, gym machines"
+            AppLanguage.EN -> I18nOverlay.en("Gym • Barbell, dumbbells, gym machines")
             AppLanguage.DE -> "Fitnessstudio • Langhantel, Kurzhanteln, Fitnessgeräte"
             AppLanguage.RO -> "Sală • Bară, gantere, aparate sală"
         }

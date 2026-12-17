@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.PageLayoutState
 import com.example.ui.components.PageLayoutBlock
 import com.example.ui.components.PageLayoutGrid
@@ -22,7 +23,7 @@ internal fun StudioTodayStatusGrid(state: TrainPilotUiState, compact: Boolean = 
     onSelect: (String) -> Unit) {
     fun tr(hu: String, en: String, de: String, ro: String) = when (state.language) {
         com.example.model.AppLanguage.HU -> hu
-        com.example.model.AppLanguage.EN -> en
+        com.example.model.AppLanguage.EN -> I18nOverlay.en(en)
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }

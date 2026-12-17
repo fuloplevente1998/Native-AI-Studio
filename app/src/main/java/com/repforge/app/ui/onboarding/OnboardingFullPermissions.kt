@@ -1,5 +1,6 @@
 package com.repforge.app.ui.onboarding
 
+import com.repforge.app.localization.I18nOverlay
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -82,7 +83,7 @@ internal fun OnboardingFullPermissions(language: AppLanguage, model: TrainPilotV
     }
     val busy = !choicesReady || saving || settings.googleSyncState.isBusy || settings.replacementBusy || settings.maintenanceBusy || consent != null
     fun label(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     // Back must not silently skip the permission step. All grants remain explicit.
     BackHandler { }

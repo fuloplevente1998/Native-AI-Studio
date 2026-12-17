@@ -1,5 +1,6 @@
 package com.repforge.app.ui.settings
 
+import com.repforge.app.localization.I18nOverlay
 import android.app.Activity
 import android.app.Application
 import android.net.Uri
@@ -385,7 +386,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         if (!active) return true
         _uiState.value = _uiState.value.copy(isEraseLocalDialogOpen = false,
             statusMessage = when (_uiState.value.settings.language) {
-                "en" -> "Finish or discard the active workout before restoring or deleting data."
+                "en" -> I18nOverlay.en("Finish or discard the active workout before restoring or deleting data.")
                 "de" -> "Beende oder verwirf das aktive Training vor dem Wiederherstellen oder Löschen von Daten."
                 "ro" -> "Încheie sau abandonează antrenamentul activ înainte de restaurarea ori ștergerea datelor."
                 else -> "Az adatok visszaállítása vagy törlése előtt fejezd be vagy vesd el az aktív edzést."

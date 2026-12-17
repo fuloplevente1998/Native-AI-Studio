@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
@@ -35,7 +36,7 @@ internal fun CompactDatePickerDialog(
     val palette = LocalTrainPilotPalette.current
     val locale = Locale.forLanguageTag(language)
     fun label(hu: String, en: String, de: String, ro: String) = when (language.lowercase(Locale.ROOT)) {
-        "en" -> en; "de" -> de; "ro" -> ro; else -> hu
+        "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu
     }
     var monthIso by rememberSaveable(initialDate) { mutableStateOf(YearMonth.from(initialDate).toString()) }
     var selectedIso by rememberSaveable(initialDate) { mutableStateOf(initialDate.toString()) }

@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassControlFill
 import com.example.ui.theme.GlassMaterialRole
@@ -138,7 +139,7 @@ fun HomeScreen(
     } ?: activeProgram?.days?.firstOrNull()
     fun tr(hu: String, en: String, de: String, ro: String) = when (state.language) {
         com.example.model.AppLanguage.HU -> hu
-        com.example.model.AppLanguage.EN -> en
+        com.example.model.AppLanguage.EN -> I18nOverlay.en(en)
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }

@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -149,8 +150,14 @@ class MainActivity : ComponentActivity() {
                 )
             }
 
+            // FIXES 205: an extra language (es, fr, …) loads its table; a built-in language clears it.
+            LaunchedEffect(settings.languageCode) {
+                com.repforge.app.localization.I18nOverlay.select(applicationContext,
+                    settings.languageCode.takeIf { it !in com.repforge.app.localization.AppLanguageOptions.BUILT_IN })
+            }
+
             // FIXES 204: every app-side language change (selector, onboarding, restore) reaches the system menu.
-            LaunchedEffect(settings.language, settings.languageAuto) {
+            LaunchedEffect(settings.language, settings.languageAuto, settings.languageCode) {
                 com.repforge.app.data.store.SystemAppLocaleSync.reconcile(applicationContext, settingsStore)
             }
 
@@ -200,6 +207,8 @@ class MainActivity : ComponentActivity() {
             }
             SideEffect { PaletteSystemBars.apply(window, currentPalette) }
 
+            // FIXES 205: remembered texts are rebuilt when the extra language changes (below Android 13 no recreate).
+            androidx.compose.runtime.key(com.repforge.app.localization.I18nOverlay.code) {
             com.example.ui.theme.TrainPilotTheme(
                 palette = currentPalette,
                 fontScaleMultiplier = uiState.fontScaleMultiplier
@@ -267,7 +276,7 @@ class MainActivity : ComponentActivity() {
                             )
                             Text(
                                 text = when (settings.language) {
-                                    "en" -> "Reading legacy data…"
+                                    "en" -> I18nOverlay.en("Reading legacy data…")
                                     "de" -> "Altdaten werden geladen…"
                                     "ro" -> "Se citesc datele anterioare…"
                                     else -> "Korábbi adatok betöltése…"
@@ -279,6 +288,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+            } // FIXES 205 key
         }
         startupScreen.attach()
     }
@@ -399,19 +409,19 @@ fun MigrationFailurePanel(
     onRetry: () -> Unit
 ) {
     val title = when (language) {
-        "en" -> "Migration Incomplete"
+        "en" -> I18nOverlay.en("Migration Incomplete")
         "de" -> "Datenmigration fehlgeschlagen"
         "ro" -> "Migrare incompletă"
         else -> "Adatmigrációs hiba"
     }
     val message = when (language) {
-        "en" -> "Unable to safely read your legacy workout data. Your records are intact, but migration could not finish. Please retry."
+        "en" -> I18nOverlay.en("Unable to safely read your legacy workout data. Your records are intact, but migration could not finish. Please retry.")
         "de" -> "Ihre bisherigen Trainingsdaten konnten nicht sicher geladen werden. Die Daten sind intakt. Bitte versuchen Sie es erneut."
         "ro" -> "Nu s-au putut citi în siguranță datele anterioare de antrenament. Înregistrările sunt intacte. Vă rugăm să reîncercați."
         else -> "Nem sikerült a korábbi edzésadatok biztonságos beolvasása. Az adatok nem vesztek el, de a folyamat megszakadt. Kérjük, próbáld újra."
     }
     val retryLabel = when (language) {
-        "en" -> "Retry Migration"
+        "en" -> I18nOverlay.en("Retry Migration")
         "de" -> "Erneut versuchen"
         "ro" -> "Reîncearcă"
         else -> "Újrapróbálás"

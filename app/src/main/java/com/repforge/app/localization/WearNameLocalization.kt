@@ -8,7 +8,7 @@ internal object WearNameLocalization {
     /** Blank translations fall back to English, then Hungarian, then any remaining catalog name. */
     fun name(language: String, hu: String, en: String, de: String, ro: String): String {
         val preferred = when (language.trim().lowercase(Locale.ROOT).substringBefore('-').substringBefore('_')) {
-            "en" -> en
+            "en" -> I18nOverlay.en(en)
             "de" -> de
             "ro" -> ro
             else -> hu

@@ -1,5 +1,6 @@
 package com.repforge.app.ui.onboarding
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
@@ -24,7 +25,7 @@ internal fun OnboardingProgress(language: AppLanguage, stage: Int, profileSkippe
     val palette = LocalTrainPilotPalette.current
     val labels = when (language) {
         AppLanguage.HU -> listOf("Nyelv", "Téma", "Profil", "Engedélyek")
-        AppLanguage.EN -> listOf("Language", "Theme", "Profile", "Permissions")
+        AppLanguage.EN -> listOf(I18nOverlay.en("Language"), I18nOverlay.en("Theme"), I18nOverlay.en("Profile"), I18nOverlay.en("Permissions"))
         AppLanguage.DE -> listOf("Sprache", "Design", "Profil", "Zugriff")
         AppLanguage.RO -> listOf("Limbă", "Temă", "Profil", "Permisiuni")
     }

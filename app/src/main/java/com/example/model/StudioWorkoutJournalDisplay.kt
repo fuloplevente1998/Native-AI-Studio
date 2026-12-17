@@ -1,5 +1,6 @@
 package com.example.model
 
+import com.repforge.app.localization.I18nOverlay
 import java.util.Locale
 
 /** Journal labels must use the native set's measurement unit, not assume all sets use kilograms. */
@@ -15,7 +16,7 @@ internal object StudioWorkoutJournalDisplay {
         val unit = repUnit.lowercase(Locale.ROOT)
         val localeTag = when (lang) {
             AppLanguage.HU -> "hu-HU"
-            AppLanguage.EN -> "en-US"
+            AppLanguage.EN -> I18nOverlay.code ?: "en-US"
             AppLanguage.DE -> "de-DE"
             AppLanguage.RO -> "ro-RO"
         }
@@ -25,7 +26,7 @@ internal object StudioWorkoutJournalDisplay {
                 String.format(Locale.forLanguageTag(localeTag), "%.2f km", meters / 1000.0)
             } else when (lang) {
                 AppLanguage.HU -> "Nincs rögzített távolság"
-                AppLanguage.EN -> "No distance recorded"
+                AppLanguage.EN -> I18nOverlay.en("No distance recorded")
                 AppLanguage.DE -> "Keine Distanz aufgezeichnet"
                 AppLanguage.RO -> "Nicio distanță înregistrată"
             }
@@ -34,13 +35,13 @@ internal object StudioWorkoutJournalDisplay {
             val seconds = row.reps.coerceAtLeast(0)
             val secUnit = when (lang) {
                 AppLanguage.HU -> "mp"
-                AppLanguage.EN -> "sec"
+                AppLanguage.EN -> I18nOverlay.en("sec")
                 AppLanguage.DE -> "Sek."
                 AppLanguage.RO -> "sec"
             }
             return if (seconds > 0) "$seconds $secUnit" else when (lang) {
                 AppLanguage.HU -> "Nincs rögzített idő"
-                AppLanguage.EN -> "No time recorded"
+                AppLanguage.EN -> I18nOverlay.en("No time recorded")
                 AppLanguage.DE -> "Keine Zeit aufgezeichnet"
                 AppLanguage.RO -> "Niciun timp înregistrat"
             }
@@ -52,13 +53,13 @@ internal object StudioWorkoutJournalDisplay {
         }
         if (row.reps > 0) return when (lang) {
             AppLanguage.HU -> "${row.reps} ismétlés (saját testsúly)"
-            AppLanguage.EN -> "${row.reps} reps (bodyweight)"
+            AppLanguage.EN -> I18nOverlay.en("${row.reps} reps (bodyweight)")
             AppLanguage.DE -> "${row.reps} Wdh. (Eigengewicht)"
             AppLanguage.RO -> "${row.reps} repetări (greutatea corpului)"
         }
         return when (lang) {
             AppLanguage.HU -> "Nincs rögzített sorozatadat"
-            AppLanguage.EN -> "No set data recorded"
+            AppLanguage.EN -> I18nOverlay.en("No set data recorded")
             AppLanguage.DE -> "Keine Satzdaten aufgezeichnet"
             AppLanguage.RO -> "Nicio dată de serie înregistrată"
         }

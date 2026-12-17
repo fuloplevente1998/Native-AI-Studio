@@ -1,5 +1,6 @@
 package com.repforge.app.ui.programs
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -59,7 +60,7 @@ internal fun TrainingLandingScreen(language: String, activeProgramId: String, bu
         resources.getString(R.string.native_training_landing_09)
     )
     fun name(hu: String, en: String, de: String, ro: String) = when(language) {
-        "en" -> en; "de" -> de; "ro" -> ro; else -> hu
+        "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu
     }.ifBlank { hu }
     val program = state.programs.firstOrNull { it.program.id == activeProgramId }
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

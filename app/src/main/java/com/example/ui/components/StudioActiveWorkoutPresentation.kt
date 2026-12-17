@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,7 +20,7 @@ import kotlinx.coroutines.delay
 import java.time.Instant
 
 private fun feedbackWord(state: TrainPilotUiState, hu: String, en: String, de: String, ro: String) =
-    when (state.language.name) { "EN" -> en; "DE" -> de; "RO" -> ro; else -> hu }
+    when (state.language.name) { "EN" -> I18nOverlay.en(en); "DE" -> de; "RO" -> ro; else -> hu }
 
 @Composable
 internal fun StudioActiveWorkoutSessionInfo(state: TrainPilotUiState) {

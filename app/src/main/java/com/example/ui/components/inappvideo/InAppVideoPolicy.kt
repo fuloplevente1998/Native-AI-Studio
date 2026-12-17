@@ -1,5 +1,6 @@
 package com.example.ui.components.inappvideo
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.safeExternalExerciseVideoUrl
 
 /**
@@ -82,7 +83,7 @@ fun exerciseVideoPlayerEvent(
             ExerciseVideoLoad.Ready else current
         event == "blank-preview" -> if (current == ExerciseVideoLoad.Ready) ExerciseVideoLoad.Failed(
             when (language.lowercase()) {
-                "en" -> "The embedded player did not display a picture."
+                "en" -> I18nOverlay.en("The embedded player did not display a picture.")
                 "de" -> "Der eingebettete Player zeigt kein Bild."
                 "ro" -> "Playerul încorporat nu a afișat imaginea."
                 else -> "A beágyazott lejátszó nem jelenítette meg a képet."
@@ -91,7 +92,7 @@ fun exerciseVideoPlayerEvent(
         event == "timeout" -> when (current) {
             ExerciseVideoLoad.Loading, ExerciseVideoLoad.Starting -> ExerciseVideoLoad.Failed(
                 when (language.lowercase()) {
-                    "en" -> "The YouTube player did not respond in time."
+                    "en" -> I18nOverlay.en("The YouTube player did not respond in time.")
                     "de" -> "Der YouTube-Player hat nicht rechtzeitig geantwortet."
                     "ro" -> "Playerul YouTube nu a răspuns la timp."
                     else -> "A YouTube-lejátszó nem válaszolt időben."
@@ -101,7 +102,7 @@ fun exerciseVideoPlayerEvent(
         }
         event == "blocked" -> ExerciseVideoLoad.Failed(
             when (language.lowercase()) {
-                "en" -> "YouTube blocked playback start."
+                "en" -> I18nOverlay.en("YouTube blocked playback start.")
                 "de" -> "YouTube hat den Wiedergabestart blockiert."
                 "ro" -> "YouTube a blocat pornirea redării."
                 else -> "A YouTube blokkolta az indítást."
@@ -109,7 +110,7 @@ fun exerciseVideoPlayerEvent(
         )
         event == "observer-unavailable" -> ExerciseVideoLoad.Failed(
             when (language.lowercase()) {
-                "en" -> "The embedded YouTube player is unavailable."
+                "en" -> I18nOverlay.en("The embedded YouTube player is unavailable.")
                 "de" -> "Der eingebettete YouTube-Player ist nicht verfügbar."
                 "ro" -> "Playerul YouTube încorporat nu este disponibil."
                 else -> "A beágyazott YouTube-lejátszó nem érhető el."

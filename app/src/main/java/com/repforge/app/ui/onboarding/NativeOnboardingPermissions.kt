@@ -1,5 +1,6 @@
 package com.repforge.app.ui.onboarding
 
+import com.repforge.app.localization.I18nOverlay
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -72,7 +73,7 @@ internal fun firstRunPermissionsPending(context: Context): Boolean =
 
 private fun localized(language: String, hu: String, en: String, de: String, ro: String): String =
     when (language.lowercase().take(2)) {
-        "en" -> en
+        "en" -> I18nOverlay.en(en)
         "de" -> de
         "ro" -> ro
         else -> hu

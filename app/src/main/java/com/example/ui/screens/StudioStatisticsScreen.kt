@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotListDivider
 import com.example.ui.components.trainPilotListPanel
 
@@ -107,7 +108,7 @@ internal fun StudioStatisticsScreen(state: TrainPilotUiState, onSelectTab: (Int)
 
 private fun statsTr(lang: com.example.model.AppLanguage, hu: String, en: String, de: String, ro: String): String = when (lang) {
     com.example.model.AppLanguage.HU -> hu
-    com.example.model.AppLanguage.EN -> en
+    com.example.model.AppLanguage.EN -> I18nOverlay.en(en)
     com.example.model.AppLanguage.DE -> de
     com.example.model.AppLanguage.RO -> ro
 }

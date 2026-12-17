@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
 import androidx.compose.foundation.BorderStroke
@@ -38,7 +39,7 @@ internal fun StudioWorkoutDeleteConfirmation(workoutId: String?, onDeleted: (Str
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     fun word(hu: String, en: String, de: String, ro: String) = when (lang) {
         com.example.model.AppLanguage.HU -> hu
-        com.example.model.AppLanguage.EN -> en
+        com.example.model.AppLanguage.EN -> I18nOverlay.en(en)
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }
@@ -79,13 +80,13 @@ internal fun JournalDeleteMenu(onDelete: () -> Unit, enabled: Boolean, tag: Stri
     val strings = com.example.localization.LocalTrainPilotStrings.current
     val delete = when (strings.language) {
         com.example.model.AppLanguage.HU -> "Edzés törlése"
-        com.example.model.AppLanguage.EN -> "Delete workout"
+        com.example.model.AppLanguage.EN -> I18nOverlay.en("Delete workout")
         com.example.model.AppLanguage.DE -> "Training löschen"
         com.example.model.AppLanguage.RO -> "Șterge antrenamentul"
     }
     val more = when (strings.language) {
         com.example.model.AppLanguage.HU -> "További műveletek"
-        com.example.model.AppLanguage.EN -> "More actions"
+        com.example.model.AppLanguage.EN -> I18nOverlay.en("More actions")
         com.example.model.AppLanguage.DE -> "Weitere Aktionen"
         com.example.model.AppLanguage.RO -> "Mai multe acțiuni"
     }

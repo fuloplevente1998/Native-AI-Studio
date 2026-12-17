@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -25,7 +26,7 @@ internal fun StudioCustomExerciseActions(id: String, language: String, beforeWri
     var busy by remember(id) { mutableStateOf(false) }
     var error by remember(id) { mutableStateOf<String?>(null) }
     fun word(hu: String, en: String, de: String, ro: String) = when (language.lowercase()) {
-        "en" -> en
+        "en" -> I18nOverlay.en(en)
         "de" -> de
         "ro" -> ro
         else -> hu

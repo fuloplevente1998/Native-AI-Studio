@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -64,7 +65,7 @@ internal object JournalLocalTime {
 }
 
 private fun word(language: String, hu: String, en: String, de: String, ro: String) =
-    when (language.lowercase()) { "en" -> en; "de" -> de; "ro" -> ro; else -> hu }
+    when (language.lowercase()) { "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu }
 private fun locale(language: String) = Locale.forLanguageTag(language.lowercase())
 private fun two(n: Int) = n.toString().padStart(2, '0')
 

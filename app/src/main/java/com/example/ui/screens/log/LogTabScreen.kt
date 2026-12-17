@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotIconButton
 
 import com.example.ui.components.TrainPilotListDivider
@@ -135,7 +136,7 @@ fun LogTabScreen(
 
     val monthNames = when (uiState.language) {
         com.example.model.AppLanguage.HU -> listOf("január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december")
-        com.example.model.AppLanguage.EN -> listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+        com.example.model.AppLanguage.EN -> listOf(I18nOverlay.en("January"), I18nOverlay.en("February"), I18nOverlay.en("March"), I18nOverlay.en("April"), I18nOverlay.en("May"), I18nOverlay.en("June"), I18nOverlay.en("July"), I18nOverlay.en("August"), I18nOverlay.en("September"), I18nOverlay.en("October"), I18nOverlay.en("November"), I18nOverlay.en("December"))
         com.example.model.AppLanguage.DE -> listOf("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
         com.example.model.AppLanguage.RO -> listOf("ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie")
     }
@@ -145,7 +146,7 @@ fun LogTabScreen(
     )
     val monthShortDisplay = when (uiState.language) {
         com.example.model.AppLanguage.HU -> huMonthShort
-        com.example.model.AppLanguage.EN -> listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+        com.example.model.AppLanguage.EN -> listOf(I18nOverlay.en("Jan"), I18nOverlay.en("Feb"), I18nOverlay.en("Mar"), I18nOverlay.en("Apr"), I18nOverlay.en("May"), I18nOverlay.en("Jun"), I18nOverlay.en("Jul"), I18nOverlay.en("Aug"), I18nOverlay.en("Sep"), I18nOverlay.en("Oct"), I18nOverlay.en("Nov"), I18nOverlay.en("Dec"))
         com.example.model.AppLanguage.DE -> listOf("Jan.", "Feb.", "Mär.", "Apr.", "Mai", "Jun.", "Jul.", "Aug.", "Sep.", "Okt.", "Nov.", "Dez.")
         com.example.model.AppLanguage.RO -> listOf("ian.", "feb.", "mar.", "apr.", "mai", "iun.", "iul.", "aug.", "sep.", "oct.", "nov.", "dec.")
     }
@@ -266,7 +267,7 @@ fun LogTabScreen(
         // Shared period sheet (same as the Health journal): Today / Clear emphasized, 6 rows, swipe months.
         val logWeekdayHeaders = when (uiState.language) {
             com.example.model.AppLanguage.HU -> listOf("H", "K", "Sze", "Cs", "P", "Szo", "V")
-            com.example.model.AppLanguage.EN -> listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+            com.example.model.AppLanguage.EN -> listOf(I18nOverlay.en("Mon"), I18nOverlay.en("Tue"), I18nOverlay.en("Wed"), I18nOverlay.en("Thu"), I18nOverlay.en("Fri"), I18nOverlay.en("Sat"), I18nOverlay.en("Sun"))
             com.example.model.AppLanguage.DE -> listOf("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So")
             com.example.model.AppLanguage.RO -> listOf("Lun", "Mar", "Mie", "Joi", "Vin", "Sâm", "Dum")
         }

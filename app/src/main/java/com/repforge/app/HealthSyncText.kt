@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.health.NativeHealthForegroundAdmission
 import java.time.Instant
 import java.time.ZoneId
@@ -13,7 +14,7 @@ import java.util.Locale
  */
 internal object HealthSyncText {
     private fun pick(language: String, hu: String, en: String, de: String, ro: String): String =
-        when (language.lowercase(Locale.ROOT)) { "en" -> en; "de" -> de; "ro" -> ro; else -> hu }
+        when (language.lowercase(Locale.ROOT)) { "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu }
 
     fun running(label: String, language: String): String = "$label: " +
         pick(language, "szinkronizálás…", "syncing…", "Synchronisierung…", "sincronizare…")

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -23,7 +24,7 @@ import com.repforge.app.ui.theme.trainPilotClickable
 
 internal fun customThemeText(language: AppLanguage, hu: String, en: String, de: String, ro: String): String =
     when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
 
 internal fun CustomThemeRole.title(language: AppLanguage): String = when (this) {

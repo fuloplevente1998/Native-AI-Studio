@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.model.AppLanguage
 import java.time.Instant
 import java.time.ZonedDateTime
@@ -18,7 +19,7 @@ data class HomePlanLine(val text: String, val timing: HomePlanTiming)
  */
 fun homePlannedDateLine(startIso: String?, now: ZonedDateTime, language: AppLanguage, compact: Boolean = false): HomePlanLine {
     fun t(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val start = startIso?.let { runCatching { Instant.parse(it).atZone(now.zone) }.getOrNull() }
         ?: return HomePlanLine(t("↻ Következő a sorban", "↻ Next in sequence", "↻ Als Nächstes in der Reihe", "↻ Următorul din serie"), HomePlanTiming.CYCLE)

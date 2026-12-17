@@ -47,7 +47,9 @@ class Fixes204SystemLocaleRegressionTest {
         assertEquals("", SystemAppLocaleSync.normalize(""))
         assertEquals("de", SystemAppLocaleSync.normalize("de-DE"))
         assertEquals("ro", SystemAppLocaleSync.normalize("mo"))
-        assertEquals("en", SystemAppLocaleSync.normalize("fr"))
+        // FIXES 205: fr is a shipped overlay language now; a language the app does not offer still maps to English.
+        assertEquals("fr", SystemAppLocaleSync.normalize("fr"))
+        assertEquals("en", SystemAppLocaleSync.normalize("ja"))
         assertEquals("", SystemAppLocaleSync.appTag(prefs(language = "de", auto = true)))
         assertEquals("de", SystemAppLocaleSync.appTag(prefs(language = "de", auto = false)))
         assertEquals("hu", SystemAppLocaleSync.appTag(prefs(language = null)))
@@ -140,6 +142,6 @@ class Fixes204SystemLocaleRegressionTest {
         assertTrue(File("build.gradle.kts").readText().contains("bundle { language { enableSplit = false } }"))
         val activity = File("src/main/java/com/repforge/app/MainActivity.kt").readText()
         assertEquals(2, Regex("""SystemAppLocaleSync\.reconcile\(applicationContext, settingsStore\)""").findAll(activity).count())
-        assertTrue(activity.contains("LaunchedEffect(settings.language, settings.languageAuto) {"))
+        assertTrue(activity.contains("LaunchedEffect(settings.language, settings.languageAuto, settings.languageCode) {")) // FIXES 205 key
     }
 }

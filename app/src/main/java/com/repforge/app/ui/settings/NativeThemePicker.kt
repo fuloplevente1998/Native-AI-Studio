@@ -1,5 +1,6 @@
 package com.repforge.app.ui.settings
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotFrames
 
 import androidx.compose.foundation.BorderStroke
@@ -34,7 +35,7 @@ import com.repforge.app.ui.theme.NativeThemeTokens
 internal fun NativeThemePicker(settings: TrainPilotUserSettings, onSelect: (ThemePaletteOption) -> Unit) {
     val colors = LocalTrainPilotColors.current
     val labels = when (settings.language) {
-        "en" -> listOf("Appearance", "Basic colors", "Vivid colors")
+        "en" -> listOf(I18nOverlay.en("Appearance"), I18nOverlay.en("Basic colors"), I18nOverlay.en("Vivid colors"))
         "de" -> listOf("Darstellung", "Grundfarben", "Leuchtende Farben")
         "ro" -> listOf("Aspect", "Culori de bază", "Culori intense")
         else -> listOf("Megjelenés", "Alapszínek", "Élénk színek")

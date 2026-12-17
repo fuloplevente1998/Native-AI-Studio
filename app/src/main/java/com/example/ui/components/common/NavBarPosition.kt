@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -59,7 +60,7 @@ internal fun NavBarPositionSelector(
     language: AppLanguage, position: NavBarPosition, onChange: (NavBarPosition) -> Unit
 ) {
     fun tr(hu: String, en: String, de: String, ro: String) = when (language) {
-        AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro
+        AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     Row(Modifier.fillMaxWidth().testTag("nav_bar_position_selector"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
@@ -82,7 +83,7 @@ internal class MainChrome(val navAtBottom: Boolean, val customizablePage: String
         val page = customizablePage
         if (page != null) request.request(page) else banner(when (language) {
             AppLanguage.HU -> "Ezen az oldalon nincs testreszabás."
-            AppLanguage.EN -> "This page has no customisation."
+            AppLanguage.EN -> I18nOverlay.en("This page has no customisation.")
             AppLanguage.DE -> "Diese Seite lässt sich nicht anpassen."
             AppLanguage.RO -> "Această pagină nu se poate personaliza."
         })

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -30,7 +31,7 @@ import java.util.Locale
 import kotlinx.coroutines.delay
 
 private fun statusText(lang: AppLanguage, hu: String, en: String, de: String, ro: String) =
-    when (lang) { AppLanguage.HU -> hu; AppLanguage.EN -> en; AppLanguage.DE -> de; AppLanguage.RO -> ro }
+    when (lang) { AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro }
 
 @Composable
 internal fun StudioTodayCompactHeader(state: TrainPilotUiState, strings: LocalizedStrings,

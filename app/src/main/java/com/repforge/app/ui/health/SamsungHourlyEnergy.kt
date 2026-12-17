@@ -1,5 +1,6 @@
 package com.repforge.app.ui.health
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -56,7 +57,7 @@ internal fun samsungHourlyEnergy(raw: JSONObject?, day: LocalDate, provider: Str
 @Composable
 internal fun SamsungHourlyEnergyRows(rows: List<SamsungHourlyEnergy>, language: String) {
     fun label(hu: String, en: String, de: String, ro: String) = when (language.substringBefore('-')) {
-        "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+        "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
     }
     val number = remember(language) { NumberFormat.getNumberInstance(Locale.forLanguageTag(language)).apply { maximumFractionDigits = 1 } }
     val time = remember { DateTimeFormatter.ofPattern("HH:mm").withZone(ZoneId.systemDefault()) }

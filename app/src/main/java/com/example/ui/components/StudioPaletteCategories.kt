@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.glassTile
 import androidx.compose.foundation.background
@@ -59,13 +60,13 @@ internal fun StudioPaletteCategories(
     val palette = LocalTrainPilotPalette.current
     val titles = when (language) {
         AppLanguage.HU -> listOf("Matt", "Kontrasztos", "Fényes", "Világos")
-        AppLanguage.EN -> listOf("Matte", "Contrast", "Glow", "Light")
+        AppLanguage.EN -> listOf(I18nOverlay.en("Matte"), I18nOverlay.en("Contrast"), I18nOverlay.en("Glow"), I18nOverlay.en("Light"))
         AppLanguage.DE -> listOf("Matt", "Kontrast", "Leuchtend", "Hell")
         AppLanguage.RO -> listOf("Mat", "Contrast", "Strălucitor", "Luminos")
     }
     val count = when (language) {
         AppLanguage.HU -> "8 téma"
-        AppLanguage.EN -> "8 themes"
+        AppLanguage.EN -> I18nOverlay.en("8 themes")
         AppLanguage.DE -> "8 Themen"
         AppLanguage.RO -> "8 teme"
     }
@@ -84,7 +85,7 @@ internal fun StudioPaletteCategories(
                         .semantics {
                             stateDescription = when (language) {
                                 AppLanguage.HU -> if (open) "Nyitva" else "Csukva"
-                                AppLanguage.EN -> if (open) "Expanded" else "Collapsed"
+                                AppLanguage.EN -> if (open) I18nOverlay.en("Expanded") else I18nOverlay.en("Collapsed")
                                 AppLanguage.DE -> if (open) "Ausgeklappt" else "Eingeklappt"
                                 AppLanguage.RO -> if (open) "Extins" else "Restrâns"
                             }

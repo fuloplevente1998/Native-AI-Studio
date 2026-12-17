@@ -1,4 +1,5 @@
 package com.example.model
+import com.repforge.app.localization.I18nOverlay
 
 /** Library filters for catalog muscle roles and curated exercise-level regions. */
 internal enum class ExerciseMuscleRegion(
@@ -51,7 +52,7 @@ internal enum class ExerciseMuscleRegion(
 
     fun label(language: AppLanguage) = when (language) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }
@@ -106,7 +107,7 @@ internal enum class ExerciseEquipmentFilter(
 
     fun label(language: AppLanguage) = when (language) {
         AppLanguage.HU -> hu
-        AppLanguage.EN -> en
+        AppLanguage.EN -> I18nOverlay.en(en)
         AppLanguage.DE -> de
         AppLanguage.RO -> ro
     }

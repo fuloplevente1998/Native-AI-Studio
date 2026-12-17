@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,7 +31,7 @@ internal fun JournalExternalWorkoutMetrics(detail: WorkoutHistoryWithDetails, te
     }
     val number = remember(language) { NumberFormat.getNumberInstance(Locale.forLanguageTag(language)).apply { maximumFractionDigits = 1 } }
     fun local(hu: String, en: String, de: String, ro: String) = when (language.lowercase(Locale.ROOT).substringBefore('-')) {
-        "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+        "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
     }
     val matches = source != null && runCatching {
         Instant.parse(source.getString("start")) == Instant.parse(workout.started) &&

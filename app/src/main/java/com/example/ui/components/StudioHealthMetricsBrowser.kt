@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
 
@@ -78,7 +79,7 @@ internal fun StudioHealthMetricsBrowser(
     val context = LocalContext.current.applicationContext
     val palette = LocalTrainPilotPalette.current
     fun label(hu: String, en: String, de: String = en, ro: String = en) = when (language.lowercase(Locale.ROOT)) {
-        "en" -> en; "de" -> de; "ro" -> ro; else -> hu
+        "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu
     }
     val primary = HealthJournalStore.HC
     val supplement = HealthJournalStore.SAMSUNG

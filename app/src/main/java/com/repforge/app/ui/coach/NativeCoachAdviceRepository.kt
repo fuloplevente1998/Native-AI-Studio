@@ -1,5 +1,6 @@
 package com.repforge.app.ui.coach
 
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.NativeProgramPrescription
 import com.repforge.app.data.db.TrainPilotDatabase
 import com.repforge.app.data.db.ExerciseLibraryEntity
@@ -106,7 +107,7 @@ internal class NativeCoachAdviceRepository(private val db: TrainPilotDatabase) {
         val lastEffort = (0 until (lastRaw?.length() ?: 0)).mapNotNull { lastRaw?.optJSONObject(it) }
             .firstOrNull { it.optString("id") == id }?.optString("effort")
         val name = when (settings.language) {
-            "en" -> library.nameEn; "de" -> library.nameDe; "ro" -> library.nameRo; else -> library.nameHu
+            "en" -> I18nOverlay.en(library.nameEn); "de" -> library.nameDe; "ro" -> library.nameRo; else -> library.nameHu
         }.ifBlank { library.nameHu }
         return CoachExerciseAdvice(id, name, NativeCoachExerciseAdvice.forCoach(recommendation, lastEffort, readiness),
             load, preview, buildString {

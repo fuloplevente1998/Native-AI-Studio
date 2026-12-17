@@ -1,5 +1,6 @@
 package com.repforge.app.ui.programs
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
@@ -66,7 +67,7 @@ private fun words(resources: Resources) = ProgramEditorWords(
     resources.getString(R.string.native_program_editor_18)
 )
 private fun exerciseName(ex: ExerciseLibraryEntity, lang: String) = when (lang) {
-    "en" -> ex.nameEn; "de" -> ex.nameDe; "ro" -> ex.nameRo; else -> ex.nameHu
+    "en" -> I18nOverlay.en(ex.nameEn); "de" -> ex.nameDe; "ro" -> ex.nameRo; else -> ex.nameHu
 }.ifBlank { ex.nameHu }
 
 private data class PrescriptionRequest(val dayId: String, val index: Int, val exerciseId: String)

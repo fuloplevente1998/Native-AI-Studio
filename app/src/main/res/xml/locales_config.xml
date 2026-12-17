@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FIXES 204: languages offered by the Android 13+ system app-language menu; the app ships exactly these four. -->
+<!-- FIXES 204/205: languages offered by the Android 13+ system app-language menu: the four built-in
+     languages, then the shipped extra languages (assets/i18n), in AppLanguageOptions order. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="hu" />
     <locale android:name="en" />
     <locale android:name="de" />
     <locale android:name="ro" />
+    <locale android:name="es" />
+    <locale android:name="fr" />
+    <locale android:name="it" />
+    <locale android:name="pt" />
+    <locale android:name="pl" />
+    <locale android:name="nl" />
+    <locale android:name="cs" />
+    <locale android:name="sk" />
 </locale-config>

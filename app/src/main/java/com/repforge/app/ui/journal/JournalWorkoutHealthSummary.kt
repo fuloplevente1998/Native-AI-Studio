@@ -1,4 +1,5 @@
 package com.repforge.app.ui.journal
+import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.trainPilotFrame
 import com.example.ui.theme.overlayRoleFill
 import com.example.ui.theme.GlassMaterialRole
@@ -47,7 +48,7 @@ internal fun JournalWorkoutHealthSummary(detail: WorkoutHistoryWithDetails, text
     val result = remember(detail.workout) { NativeWorkoutHealthSummary.readJournal(detail.workout) }
     val number = remember(language) { NumberFormat.getNumberInstance(Locale.forLanguageTag(language)).apply { maximumFractionDigits = 1 } }
     fun local(hu: String, en: String, de: String, ro: String) = when (language.substringBefore('-')) {
-        "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+        "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
     }
     Column(Modifier.fillMaxWidth().background(LocalTrainPilotPalette.current.overlayRoleFill(colors.card, GlassMaterialRole.Panel), MaterialTheme.shapes.large)
         .trainPilotFrame(TrainPilotFrames.page(colors.line, colors.accent), MaterialTheme.shapes.large)

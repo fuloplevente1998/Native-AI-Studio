@@ -1,5 +1,6 @@
 package com.repforge.app.ui.calendar
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotDropdownMenu as DropdownMenu
 
 import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
@@ -150,7 +151,7 @@ private fun CalendarEditor(state: CalendarUiState, row: CalendarScheduleEntity?,
     val program = state.programs.firstOrNull { it.program.id == programId }
     val day = program?.days?.firstOrNull { it.dayId == dayId }
     fun name(hu: String, en: String, de: String, ro: String) = when (state.language) {
-        "en" -> en; "de" -> de; "ro" -> ro; else -> hu
+        "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu
     }.ifBlank { hu }
     AlertDialog(onDismissRequest = { if (!busy) onDismiss() }, title = { Text(if (row == null) words[3] else words[11]) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -227,7 +228,7 @@ private fun CalendarPlannerDialog(state: CalendarUiState, busy: Boolean, strings
             Column(Modifier.verticalScroll(rememberScrollState()).testTag("calendar_planner_form"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 usablePrograms.forEach { p ->
                     TextButton(onClick = { programId = p.program.id; first = 0 }, enabled = !busy,
-                        modifier = Modifier.heightIn(min = 48.dp)) { Text((if (programId == p.program.id) "✓ " else "") + when (state.language) { "en" -> p.program.nameEn; "de" -> p.program.nameDe; "ro" -> p.program.nameRo; else -> p.program.nameHu }) }
+                        modifier = Modifier.heightIn(min = 48.dp)) { Text((if (programId == p.program.id) "✓ " else "") + when (state.language) { "en" -> I18nOverlay.en(p.program.nameEn); "de" -> p.program.nameDe; "ro" -> p.program.nameRo; else -> p.program.nameHu }) }
                 }
                 listOf("alternate" to R.string.calendar_planner_alternate, "daily" to R.string.calendar_planner_daily,
                     "weekly" to R.string.calendar_planner_weekly).forEach { (value, label) ->
@@ -257,7 +258,7 @@ private fun CalendarPlannerDialog(state: CalendarUiState, busy: Boolean, strings
                 days.forEachIndexed { index, day ->
                     TextButton(onClick = { first = index }, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text((if (first == index) "✓ " else "") + when (state.language) {
-                            "en" -> day.nameEn; "de" -> day.nameDe; "ro" -> day.nameRo; else -> day.nameHu
+                            "en" -> I18nOverlay.en(day.nameEn); "de" -> day.nameDe; "ro" -> day.nameRo; else -> day.nameHu
                         })
                     }
                 }

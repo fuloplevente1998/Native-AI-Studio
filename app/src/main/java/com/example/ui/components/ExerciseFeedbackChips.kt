@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.glassTile
 import com.example.ui.components.trainPilotAnimatedExpansion
@@ -30,7 +31,7 @@ import com.repforge.app.StudioWorkoutFeedback
 import com.repforge.app.ui.theme.trainPilotBorder
 
 internal fun feedbackText(language: String, hu: String, en: String, de: String, ro: String): String =
-    when (language.lowercase().take(2)) { "en" -> en; "de" -> de; "ro" -> ro; else -> hu }
+    when (language.lowercase().take(2)) { "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu }
 
 /** Five difficulty levels and a separate pain warning, using the existing six persisted values. */
 internal fun feedbackChoiceLabel(effort: String?, language: String): String = when (effort) {

@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.Context
 import com.repforge.app.data.db.TrainPilotDatabase
 import com.repforge.app.data.store.TrainPilotSettingsStore
@@ -23,7 +24,7 @@ internal object NativeProgramGpsChoice {
         val id = if (first is JSONObject) first.optString("id") else first as? String ?: return@withContext null
         val exercise = database.exerciseLibraryDao().getExerciseById(id) ?: return@withContext null
         if (!NativeOutdoorStart.eligible(id, exercise.measurementType, exercise.repUnit)) return@withContext null
-        val name = when (settings.language) { "en" -> exercise.nameEn; "de" -> exercise.nameDe; "ro" -> exercise.nameRo; else -> exercise.nameHu }
+        val name = when (settings.language) { "en" -> I18nOverlay.en(exercise.nameEn); "de" -> exercise.nameDe; "ro" -> exercise.nameRo; else -> exercise.nameHu }
         Option(program.program.id, id, name.ifBlank { exercise.nameHu }, settings.gpsStartChoices216[id] == true)
     }
 }

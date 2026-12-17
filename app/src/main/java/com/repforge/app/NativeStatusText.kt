@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.app.localization.I18nOverlay
 import java.util.Locale
 
 /**
@@ -12,7 +13,7 @@ import java.util.Locale
 object NativeStatusText {
     private class Row(val en: String, val de: String, val ro: String) {
         fun pick(code: String): String? = when (code) {
-            "en" -> en
+            "en" -> I18nOverlay.en(en)
             "de" -> de
             "ro" -> ro
             else -> null

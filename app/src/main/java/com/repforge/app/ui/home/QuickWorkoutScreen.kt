@@ -1,5 +1,6 @@
 package com.repforge.app.ui.home
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -71,7 +72,7 @@ internal fun QuickWorkoutScreen(outdoorOnly: Boolean, starting: Boolean,
     val resources = remember(context, settings.language) { nativeResources(context, settings.language) }
     val text = quickWords(resources)
     fun name(ex: ExerciseLibraryEntity) = when (settings.language) {
-        "en" -> ex.nameEn; "de" -> ex.nameDe; "ro" -> ex.nameRo; else -> ex.nameHu
+        "en" -> I18nOverlay.en(ex.nameEn); "de" -> ex.nameDe; "ro" -> ex.nameRo; else -> ex.nameHu
     }.ifBlank { ex.nameHu }
     var recordRoute by remember(selected?.id) { mutableStateOf(settings.gpsStartChoices216[selected?.id] == true) }
     BackHandler(enabled = !starting) { if (selected != null) selected = null else onCancel() }

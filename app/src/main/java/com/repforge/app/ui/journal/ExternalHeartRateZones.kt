@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
@@ -23,7 +24,7 @@ internal fun ExternalHeartRateZones(series: JSONArray, language: String) {
         (0 until series.length()).mapNotNull { (series.optJSONObject(it)?.opt("value") as? Number)?.toDouble() }
     }
     fun tr(hu: String, en: String, de: String, ro: String) = when (language.lowercase(Locale.ROOT).take(2)) {
-        "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+        "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
     }
     Column(Modifier.fillMaxWidth().testTag("external_hr_zones")) {
         OutlinedTextField(value = max, onValueChange = { max = it.filter(Char::isDigit).take(3) }, singleLine = true,

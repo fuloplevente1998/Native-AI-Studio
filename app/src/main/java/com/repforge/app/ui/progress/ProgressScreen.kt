@@ -1,5 +1,6 @@
 package com.repforge.app.ui.progress
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.trainPilotChartMarkColor
 import com.repforge.app.ui.theme.trainPilotClickable
 import android.content.BroadcastReceiver
@@ -223,7 +224,7 @@ fun ProgressScreen(
                                     .padding(horizontal = 10.dp, vertical = 6.dp)
                             ) {
                                 Text(when (state.language) {
-                                    "en" -> ex.nameEn; "de" -> ex.nameDe; "ro" -> ex.nameRo
+                                    "en" -> I18nOverlay.en(ex.nameEn); "de" -> ex.nameDe; "ro" -> ex.nameRo
                                     else -> ex.nameHu
                                 }.ifBlank { ex.nameHu },
                                     color = if (isSelected) colors.onAccent else colors.text,

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.expandableGlassMaterial
@@ -72,37 +73,37 @@ data class MuscleLoadItem(
     fun localizedName(lang: AppLanguage): String = when (id.lowercase()) {
         "chest" -> when (lang) {
             AppLanguage.HU -> nameHu.ifBlank { "Mell" }
-            AppLanguage.EN -> "Chest"
+            AppLanguage.EN -> I18nOverlay.en("Chest")
             AppLanguage.DE -> "Brust"
             AppLanguage.RO -> "Piept"
         }
         "back" -> when (lang) {
             AppLanguage.HU -> nameHu.ifBlank { "Hát" }
-            AppLanguage.EN -> "Back"
+            AppLanguage.EN -> I18nOverlay.en("Back")
             AppLanguage.DE -> "Rücken"
             AppLanguage.RO -> "Spate"
         }
         "shoulders" -> when (lang) {
             AppLanguage.HU -> nameHu.ifBlank { "Váll" }
-            AppLanguage.EN -> "Shoulders"
+            AppLanguage.EN -> I18nOverlay.en("Shoulders")
             AppLanguage.DE -> "Schultern"
             AppLanguage.RO -> "Umeri"
         }
         "legs" -> when (lang) {
             AppLanguage.HU -> nameHu.ifBlank { "Láb" }
-            AppLanguage.EN -> "Legs"
+            AppLanguage.EN -> I18nOverlay.en("Legs")
             AppLanguage.DE -> "Beine"
             AppLanguage.RO -> "Picioare"
         }
         "arms" -> when (lang) {
             AppLanguage.HU -> nameHu.ifBlank { "Kar" }
-            AppLanguage.EN -> "Arms"
+            AppLanguage.EN -> I18nOverlay.en("Arms")
             AppLanguage.DE -> "Arme"
             AppLanguage.RO -> "Brațe"
         }
         "core" -> when (lang) {
             AppLanguage.HU -> nameHu.ifBlank { "Törzs" }
-            AppLanguage.EN -> "Core"
+            AppLanguage.EN -> I18nOverlay.en("Core")
             AppLanguage.DE -> "Rumpf"
             AppLanguage.RO -> "Trunchi"
         }
@@ -113,7 +114,7 @@ data class MuscleLoadItem(
 
     fun localizedSetsText(lang: AppLanguage): String = when (lang) {
         AppLanguage.HU -> setsText.ifBlank { "$setsCount sorozat" }
-        AppLanguage.EN -> "$setsCount sets"
+        AppLanguage.EN -> I18nOverlay.en("$setsCount sets")
         AppLanguage.DE -> "$setsCount Sätze"
         AppLanguage.RO -> "$setsCount serii"
     }
@@ -122,25 +123,25 @@ data class MuscleLoadItem(
         if (lang == AppLanguage.HU) return levelLabelHu
         return when {
             setsCount <= 0 -> when (lang) {
-                AppLanguage.EN -> "No load"
+                AppLanguage.EN -> I18nOverlay.en("No load")
                 AppLanguage.DE -> "Keine Belastung"
                 AppLanguage.RO -> "Fără încărcare"
                 AppLanguage.HU -> levelLabelHu
             }
             percentage >= 70 -> when (lang) {
-                AppLanguage.EN -> "Higher load"
+                AppLanguage.EN -> I18nOverlay.en("Higher load")
                 AppLanguage.DE -> "Höhere Belastung"
                 AppLanguage.RO -> "Încărcare mare"
                 AppLanguage.HU -> levelLabelHu
             }
             percentage >= 40 -> when (lang) {
-                AppLanguage.EN -> "Moderate load"
+                AppLanguage.EN -> I18nOverlay.en("Moderate load")
                 AppLanguage.DE -> "Mittlere Belastung"
                 AppLanguage.RO -> "Încărcare medie"
                 AppLanguage.HU -> levelLabelHu
             }
             else -> when (lang) {
-                AppLanguage.EN -> "Lower load"
+                AppLanguage.EN -> I18nOverlay.en("Lower load")
                 AppLanguage.DE -> "Geringere Belastung"
                 AppLanguage.RO -> "Încărcare mică"
                 AppLanguage.HU -> levelLabelHu
@@ -176,7 +177,7 @@ fun AnatomicalMuscleHeatmapCard(
     val resolvedTitle = remember(title, lang) {
         if (lang == AppLanguage.HU || title != "Izomterhelés") title
         else when (lang) {
-            AppLanguage.EN -> "Muscle Load"
+            AppLanguage.EN -> I18nOverlay.en("Muscle Load")
             AppLanguage.DE -> "Muskelbelastung"
             AppLanguage.RO -> "Încărcare musculară"
             AppLanguage.HU -> title
@@ -186,13 +187,13 @@ fun AnatomicalMuscleHeatmapCard(
         if (lang == AppLanguage.HU) subtitle
         else when {
             subtitle == "A színek és arányok az időszak legterheltebb izomcsoportjához viszonyítanak, nem fáradtságot mérnek." -> when (lang) {
-                AppLanguage.EN -> "Colors and ratios compare against the most loaded muscle group in the period; they do not measure fatigue."
+                AppLanguage.EN -> I18nOverlay.en("Colors and ratios compare against the most loaded muscle group in the period; they do not measure fatigue.")
                 AppLanguage.DE -> "Farben und Verhältnisse beziehen sich auf die am stärksten belastete Muskelgruppe im Zeitraum, nicht auf Ermüdung."
                 AppLanguage.RO -> "Culorile și proporțiile se raportează la grupa musculară cea mai încărcată din perioadă, nu măsoară oboseala."
                 AppLanguage.HU -> subtitle
             }
             subtitle.startsWith("A kiválasztott edzés izomterhelése") -> when (lang) {
-                AppLanguage.EN -> "Muscle load of the selected workout based on recorded sets."
+                AppLanguage.EN -> I18nOverlay.en("Muscle load of the selected workout based on recorded sets.")
                 AppLanguage.DE -> "Muskelbelastung des ausgewählten Trainings basierend auf erfassten Sätzen."
                 AppLanguage.RO -> "Încărcarea musculară a antrenamentului selectat pe baza seriilor înregistrate."
                 AppLanguage.HU -> subtitle
@@ -203,7 +204,7 @@ fun AnatomicalMuscleHeatmapCard(
     val periodOptions = remember(lang) {
         when (lang) {
             AppLanguage.HU -> listOf("3 hó", "30 nap", "7 nap", "1 nap")
-            AppLanguage.EN -> listOf("3 mo", "30 days", "7 days", "1 day")
+            AppLanguage.EN -> listOf(I18nOverlay.en("3 mo"), I18nOverlay.en("30 days"), I18nOverlay.en("7 days"), I18nOverlay.en("1 day"))
             AppLanguage.DE -> listOf("3 Mon.", "30 Tage", "7 Tage", "1 Tag")
             AppLanguage.RO -> listOf("3 luni", "30 zile", "7 zile", "1 zi")
         }
@@ -239,19 +240,19 @@ fun AnatomicalMuscleHeatmapCard(
     val highHeatColor = studioMuscleLoadColor(0.7f)    // Coral Red (Nagyobb)
     val legendSmall = when (lang) {
         AppLanguage.HU -> "Kisebb"
-        AppLanguage.EN -> "Lower"
+        AppLanguage.EN -> I18nOverlay.en("Lower")
         AppLanguage.DE -> "Geringer"
         AppLanguage.RO -> "Mică"
     }
     val legendMedium = when (lang) {
         AppLanguage.HU -> "Közepes"
-        AppLanguage.EN -> "Moderate"
+        AppLanguage.EN -> I18nOverlay.en("Moderate")
         AppLanguage.DE -> "Mittel"
         AppLanguage.RO -> "Medie"
     }
     val legendHigh = when (lang) {
         AppLanguage.HU -> "Nagyobb"
-        AppLanguage.EN -> "Higher"
+        AppLanguage.EN -> I18nOverlay.en("Higher")
         AppLanguage.DE -> "Höher"
         AppLanguage.RO -> "Mare"
     }
@@ -430,7 +431,7 @@ fun AnatomicalMuscleHeatmapCard(
 
             val explanationToggleLabel = when (lang) {
                 AppLanguage.HU -> "Terhelés, nem fáradtság · Részletek"
-                AppLanguage.EN -> "Set load, not fatigue · Details"
+                AppLanguage.EN -> I18nOverlay.en("Set load, not fatigue · Details")
                 AppLanguage.DE -> "Satzlast, keine Ermüdung · Details"
                 AppLanguage.RO -> "Încărcare, nu oboseală · Detalii"
             }
@@ -456,13 +457,13 @@ fun AnatomicalMuscleHeatmapCard(
             if (selectedMuscleObj != null) {
                 val openExLabel = when (lang) {
                     AppLanguage.HU -> "Gyakorlatok"
-                    AppLanguage.EN -> "Exercises"
+                    AppLanguage.EN -> I18nOverlay.en("Exercises")
                     AppLanguage.DE -> "Übungen"
                     AppLanguage.RO -> "Exerciții"
                 }
                 val closeLabel = when (lang) {
                     AppLanguage.HU -> "Bezárás ✕"
-                    AppLanguage.EN -> "Close ✕"
+                    AppLanguage.EN -> I18nOverlay.en("Close ✕")
                     AppLanguage.DE -> "Schließen ✕"
                     AppLanguage.RO -> "Închide ✕"
                 }
@@ -556,7 +557,7 @@ fun AnatomicalMuscleHeatmapCard(
                             "triceps" -> if (lang == AppLanguage.HU) "Tricepsz" else "Triceps"
                             "glutes" -> when (lang) {
                                 AppLanguage.HU -> "Far"
-                                AppLanguage.EN -> "Glutes"
+                                AppLanguage.EN -> I18nOverlay.en("Glutes")
                                 AppLanguage.DE -> "Gesäß"
                                 AppLanguage.RO -> "Fesieri"
                             }

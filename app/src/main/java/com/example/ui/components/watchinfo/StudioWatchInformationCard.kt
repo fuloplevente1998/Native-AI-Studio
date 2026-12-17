@@ -1,5 +1,6 @@
 package com.example.ui.components.watchinfo
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotIconButton
 
 import com.example.ui.theme.trainPilotGlassRim
@@ -57,7 +58,7 @@ fun StudioWatchInformationCard(
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     fun word(hu: String, en: String, de: String, ro: String) = when (lang) {
         com.example.model.AppLanguage.HU -> hu
-        com.example.model.AppLanguage.EN -> en
+        com.example.model.AppLanguage.EN -> I18nOverlay.en(en)
         com.example.model.AppLanguage.DE -> de
         com.example.model.AppLanguage.RO -> ro
     }

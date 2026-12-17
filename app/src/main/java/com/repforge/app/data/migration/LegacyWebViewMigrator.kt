@@ -835,6 +835,7 @@ class LegacyWebViewMigrator(
                 JSONObject()
                     .put("language", settings.language)
                     .put(com.repforge.app.data.store.AppLanguagePreference.EXPORT_KEY, settings.languageAuto)
+                    .put(com.repforge.app.data.store.AppLanguagePreference.EXPORT_CODE_KEY, settings.languageCode)
                     .put("themeKey", settings.themeKey)
                     .put("customThemes350", JSONArray(com.example.ui.theme.CustomThemeCodec.encode(settings.customThemes())))
                     .put("glassClarity350", settings.glassClarity)

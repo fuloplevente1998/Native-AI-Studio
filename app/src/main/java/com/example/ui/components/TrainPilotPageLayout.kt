@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.localization.I18nOverlay
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -177,7 +178,7 @@ internal fun customizablePage(tab: com.example.model.MainTab, subScreen: com.exa
 
 private fun AppLanguage.pageLayoutText(hu: String, en: String, de: String, ro: String): String = when (this) {
     AppLanguage.HU -> hu
-    AppLanguage.EN -> en
+    AppLanguage.EN -> I18nOverlay.en(en)
     AppLanguage.DE -> de
     AppLanguage.RO -> ro
 }

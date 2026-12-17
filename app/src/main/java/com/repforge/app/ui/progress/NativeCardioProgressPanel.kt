@@ -1,5 +1,6 @@
 package com.repforge.app.ui.progress
 
+import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.chartDateLabel
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.glassCardFill
@@ -78,7 +79,7 @@ internal fun NativeCardioProgressPanel(state: ProgressUiState, onRetry: () -> Un
                     // 2782: same layout as Steps – three tiles, a tappable 8-week chart with a fixed
                     // selected-week line, then the records (two rows, the rest on demand).
                     fun tr(hu: String, en: String, de: String, ro: String) = when (state.language.lowercase(Locale.ROOT).take(2)) {
-                        "en" -> en; "de" -> de; "ro" -> ro; else -> hu }
+                        "en" -> I18nOverlay.en(en); "de" -> de; "ro" -> ro; else -> hu }
                     val current = model.weeks.lastOrNull()
                     val previous = model.weeks.getOrNull(model.weeks.size - 2)
                     fun sessions(n: Int?) = n?.let { tr("$it edzés", "$it workouts", "$it Trainings", "$it antrenamente") } ?: "—"
