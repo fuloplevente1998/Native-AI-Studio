@@ -4,16 +4,20 @@ import java.util.Locale
 
 /** Existing Wear UI localization follows the watch locale; no new phone sync protocol. */
 internal fun wearText(hu: String, language: String = Locale.getDefault().language): String {
-    val index = when (language) { "hu" -> return hu; "de" -> 1; "ro" -> 2; else -> 0 }
+    if (language == "hu") return hu
+    // FIXES 205: a shipped Wear overlay language wins over the built-in selection.
+    WearOverlay.tr(hu, language)?.let { return it }
+    val index = when (language) { "de" -> 1; "ro" -> 2; else -> 0 }
     wearTranslations[hu]?.get(index)?.let { return it }
     // These are UI format strings, never translated program/exercise identifiers.
+    fun component(key: String) = WearOverlay.tr(key, language) ?: wearTranslations.getValue(key)[index]
     for (prefix in listOf("Adat", "Sorozat")) {
-        if (hu.startsWith("$prefix ")) return wearTranslations.getValue(prefix)[index] + hu.removePrefix(prefix)
+        if (hu.startsWith("$prefix ")) return component(prefix) + hu.removePrefix(prefix)
     }
     if (hu.matches(Regex("[0-9]+/[0-9]+ sorozat kész")))
-        return hu.substringBefore(' ') + " " + wearTranslations.getValue("sorozat kész")[index]
+        return hu.substringBefore(' ') + " " + component("sorozat kész")
     if (hu.matches(Regex("[0-9]+ gyakorlat.*")))
-        return hu.replace("gyakorlat", wearTranslations.getValue("gyakorlat")[index])
+        return hu.replace("gyakorlat", component("gyakorlat"))
     return hu
 }
 

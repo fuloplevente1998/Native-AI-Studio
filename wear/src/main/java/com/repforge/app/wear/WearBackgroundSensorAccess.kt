@@ -29,10 +29,10 @@ internal object WearBackgroundSensorAccess {
         val prefs=activity.getSharedPreferences("trainpilot_wear_background351",Context.MODE_PRIVATE)
         if(prefs.getBoolean("offered:$permission",false) || activity.isFinishing || activity.isDestroyed)return
         AlertDialog.Builder(activity)
-            .setTitle("Automatikus órás edzésmérés")
-            .setMessage("Ha a telefonon indítasz edzést, a TrainPilot az órán is megpróbálja elindítani a pulzusmérést anélkül, hogy megnyitnád az alkalmazást. Ehhez külön háttér-szenzorengedély szükséges. Ez opcionális; elutasítás esetén továbbra is mérhetsz a megnyitott óraalkalmazással. Az engedélyt később a rendszerbeállításokban módosíthatod.")
-            .setPositiveButton("Engedélyezés") { _,_ -> request(permission) }
-            .setNegativeButton("Most nem",null)
+            .setTitle(wearText("Automatikus órás edzésmérés"))
+            .setMessage(wearText("Ha a telefonon indítasz edzést, a TrainPilot az órán is megpróbálja elindítani a pulzusmérést anélkül, hogy megnyitnád az alkalmazást. Ehhez külön háttér-szenzorengedély szükséges. Ez opcionális; elutasítás esetén továbbra is mérhetsz a megnyitott óraalkalmazással. Az engedélyt később a rendszerbeállításokban módosíthatod."))
+            .setPositiveButton(wearText("Engedélyezés")) { _,_ -> request(permission) }
+            .setNegativeButton(wearText("Most nem"),null)
             .show()
         prefs.edit().putBoolean("offered:$permission",true).apply()
     }

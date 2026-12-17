@@ -114,6 +114,6 @@ internal fun QuickWorkoutPicker(
             }
         }
 
-        centerItem { Pill("‹ Vissza", tone = Secondary, onClick = onBack) }
+        centerItem { Pill(wearText("‹ Vissza"), tone = Secondary, onClick = onBack) }
     }
 }

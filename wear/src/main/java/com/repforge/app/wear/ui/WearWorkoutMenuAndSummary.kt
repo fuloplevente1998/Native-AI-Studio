@@ -243,7 +243,7 @@ internal fun SummaryScreen(
         if (result.status == "error") run { Title(wearText("Még nem menthető"), if (compact) 14 else 19) }
         if (result.status == "error") {
             run {
-                Text(result.message, color = Muted, fontSize = 12.sp, textAlign = TextAlign.Center)
+                Text(wearText(result.message), color = Muted, fontSize = 12.sp, textAlign = TextAlign.Center)
             }
         } else if (result.action == "finishWorkout") {
             result.overview?.let { Title(it.name, if (compact) 12 else 16) }
@@ -309,7 +309,7 @@ internal fun SummaryScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Label(wearText(metric.label), size = 9)
-                                Title(metric.value, 14)
+                                Title(wearText(metric.value), 14)
                             }
                             if (pair.size == 1) Spacer(Modifier.weight(1f))
                         }

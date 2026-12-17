@@ -43,7 +43,7 @@ internal fun HealthScreen(
         if (!hasWorkout && data != null) centerItem { Label(wearText("Legutóbbi edzés mérése"), size = 10) }
         centerItem {
             Text(
-                wearRecordingStatus(data, enabled, hasWorkout),
+                wearText(wearRecordingStatus(data, enabled, hasWorkout)),
                 color = Gold,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
@@ -52,7 +52,7 @@ internal fun HealthScreen(
         // Put the actual reason beside the failure, before the empty metric rows.
         data?.optString("message")?.takeIf { it.isNotBlank() }?.let { message ->
             centerItem {
-                Text(message, color = Gold, fontSize = 11.sp, textAlign = TextAlign.Center,
+                Text(wearText(message), color = Gold, fontSize = 11.sp, textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 10.dp).testTag("wear-health-message"))
             }
         }
@@ -62,14 +62,14 @@ internal fun HealthScreen(
             ?.let {
                 centerItem {
                     Label(
-                        "Frissítve: ${Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("HH:mm:ss"))}",
+                        wearFormat("Frissítve: %s",Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("HH:mm:ss"))),
                         size = 10,
                     )
                 }
             }
         if (wearRecordingNeedsRetry(data, enabled, hasWorkout)) {
 
-            centerItem { Pill(wearRecordingRetryLabel(data), tone = Gold, onClick = onEnable) }
+            centerItem { Pill(wearText(wearRecordingRetryLabel(data)), tone = Gold, onClick = onEnable) }
         }
 
         val fresh =
@@ -160,15 +160,15 @@ internal fun HealthScreen(
                     Label(miniJournalDate(item.started), size = 10)
                     val duration =
                         if (item.durationSeconds < 60) "${item.durationSeconds} s"
-                        else "${item.durationSeconds / 60} perc"
-                    Label("$duration · ${item.exercises.size} gyakorlat", size = 10)
+                        else "${item.durationSeconds / 60} " + wearText("perc")
+                    Label(wearFormat("%s · %s",duration,wearText("${item.exercises.size} gyakorlat")), size = 10)
                     item.exercises.take(2).forEach { Label(it.name, size = 10) }
                     val metrics = item.wear!!
                     miniNumber(metrics.totalCalories)?.let {
-                        Label("Összes mért energia: $it kcal", Gold, 11)
+                        Label(wearFormat("Összes mért energia: %s kcal",it), Gold, 11)
                     }
                     miniNumber(metrics.averageHeartRate, 1)?.let {
-                        Label("Átlagpulzus: $it bpm", size = 11)
+                        Label(wearFormat("Átlagpulzus: %s bpm",it), size = 11)
                     }
                     if (metrics.partial) Label(wearText("Részleges mérés"), Gold, 10)
                     Label(wearText("Edzés részletei ›"), size = 10)
@@ -177,6 +177,6 @@ internal fun HealthScreen(
         }
         centerItem { Pill(wearText("Mini napló megnyitása"), tone = Card, onClick = onOpenJournal) }
         centerItem { Pill(wearText("Előzmények frissítése"), tone = Secondary, onClick = onRefresh) }
-        centerItem { Pill("‹ Vissza", tone = Secondary, onClick = onBack) }
+        centerItem { Pill(wearText("‹ Vissza"), tone = Secondary, onClick = onBack) }
     }
 }

@@ -49,5 +49,8 @@ internal object WearOwnershipText193 {
             "pendingCommands" to "Așteaptă confirmarea modificărilor pe telefon, apoi reîncearcă.",
             "requestSent" to "Cererea a fost salvată pe ceas. Păstrează antrenamentul deschis pe telefon.","failed" to "Preluarea nu a putut fi salvată. Reîncearcă.")
     )
-    fun text(key: String,language: String=Locale.getDefault().language)=requireNotNull((words[language] ?: words.getValue("en"))[key])
+    fun text(key: String,language: String=Locale.getDefault().language): String {
+        WearOverlay.tr(words.getValue("hu").getValue(key),language)?.let { return it }
+        return requireNotNull((words[language] ?: words.getValue("en"))[key])
+    }
 }

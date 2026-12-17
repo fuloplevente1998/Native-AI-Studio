@@ -39,15 +39,19 @@ internal fun wearCalendarCaption(week: LocalDate, today: LocalDate, locale: java
     val year=if(end.year==today.year)"" else " ${end.year}"
     val number=week.get(WeekFields.ISO.weekOfWeekBasedYear())
     val label=when(locale.language) { "hu" -> "$number. hét"; "de" -> "KW $number"; "ro" -> "Săpt. $number"; else -> "Week $number" }
-    return WearCalendarCaption(month+year,"${week.dayOfMonth}–${end.dayOfMonth}. · $label")
+    val overlayLabel=WearOverlay.tr("%d. hét",locale.language)?.let { String.format(java.util.Locale.ROOT,it,number) }
+    return WearCalendarCaption(month+year,"${week.dayOfMonth}–${end.dayOfMonth}. · ${overlayLabel ?: label}")
 }
 
-internal fun wearCalendarDayLabel(index: Int, language: String): String = when(language) {
-    "hu" -> listOf("H","K","Sze","Cs","P","Szo","V")
-    "de" -> listOf("Mo","Di","Mi","Do","Fr","Sa","So")
-    "ro" -> listOf("Lu","Ma","Mi","Jo","Vi","Sâ","Du")
-    else -> listOf("Mon","Tue","Wed","Thu","Fri","Sat","Sun")
-}[index]
+internal fun wearCalendarDayLabel(index: Int, language: String): String {
+    WearOverlay.tr(listOf("H","K","Sze","Cs","P","Szo","V")[index], language)?.let { return it }
+    return when(language) {
+        "hu" -> listOf("H","K","Sze","Cs","P","Szo","V")
+        "de" -> listOf("Mo","Di","Mi","Do","Fr","Sa","So")
+        "ro" -> listOf("Lu","Ma","Mi","Jo","Vi","Sâ","Du")
+        else -> listOf("Mon","Tue","Wed","Thu","Fri","Sat","Sun")
+    }[index]
+}
 
 internal fun wearCalendarTodayEntries(entries: List<WatchCalendarEntry>, today: LocalDate) =
     entries.filter { wearCalendarDate(it)==today }.sortedBy { it.plannedStart }

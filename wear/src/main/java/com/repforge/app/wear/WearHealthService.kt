@@ -153,13 +153,13 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
         if(closePrevious || !WearHealthStore.enabled(this) || WearClosureStore.isClosed(this,summary!!.optString("workoutId")) || WorkoutSnapshotStore.load(this)?.workoutId!=summary!!.optString("workoutId"))session.requestStop()
         try {
             val manager=getSystemService(NotificationManager::class.java)
-            manager.createNotificationChannel(NotificationChannel("workout-health","Edzésmérés",NotificationManager.IMPORTANCE_LOW))
+            manager.createNotificationChannel(NotificationChannel("workout-health",wearText("Edzésmérés"),NotificationManager.IMPORTANCE_LOW))
             val pending=PendingIntent.getActivity(this,0,Intent(this,MainActivity::class.java).putExtra("destination","workout"),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val stop=PendingIntent.getBroadcast(this,129,Intent(STOP).setPackage(packageName),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val notification=Notification.Builder(this,"workout-health").setSmallIcon(R.drawable.ic_workout_recording)
-                .setContentTitle("TrainPilot edzésmérés").setContentText("A mérés kikapcsolt kijelzővel is folytatódik")
+                .setContentTitle(wearText("TrainPilot edzésmérés")).setContentText(wearText("A mérés kikapcsolt kijelzővel is folytatódik"))
                 .setContentIntent(pending).setOngoing(true).setCategory(Notification.CATEGORY_SERVICE)
-                .addAction(Notification.Action.Builder(android.R.drawable.ic_media_pause,"Mérés leállítása",stop).build()).build()
+                .addAction(Notification.Action.Builder(android.R.drawable.ic_media_pause,wearText("Mérés leállítása"),stop).build()).build()
             val access=wearRecordingAccess(this,request.gps,WearHealthStore.providerRequiresLocation(this))
             if(access.locationBlocked && !session.stopRequested){fail("A méréshez helyhozzáférés szükséges.",access);return START_NOT_STICKY}
             // This request never elevates location access from the background.
@@ -193,7 +193,7 @@ class WearHealthService : Service(), ExerciseUpdateCallback {
                 WearLiveHealth.publish(this,id,"foregroundRequired","Az órás méréshez nyisd meg a TrainPilotot.")
                 releaseStartWake("foregroundRequired");stopSelf();return START_NOT_STICKY
             }
-            fail("A mérés nem indítható: ${error.message ?: "ellenőrizd az engedélyeket"}")
+            fail(wearFormat("A mérés nem indítható: %s",error.message ?: wearText("ellenőrizd az engedélyeket")))
         }
         return START_STICKY
     }

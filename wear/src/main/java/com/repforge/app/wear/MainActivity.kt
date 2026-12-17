@@ -83,9 +83,9 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
             // Rövid, kerek kijelzőn is olvasható üzenet: elöl az ok kódja (azonosító- vagy revízióeltérés), majd az utolsó átadási/elutasítási ok.
             val code = "$why\n${WearDiagnostics510.lastHandoff.ifBlank { "nincs kérés" }}"
             val message = when {
-                !pending.matches(current?.workoutId, current?.revision ?: 0L) -> "Az edzés nem érkezett meg\n$code"
-                remoteOwnershipRequested -> "Az edzés átadása még nincs visszaigazolva. Ellenőrizd a telefon állapotát."
-                else -> "A mérés indulása még nem igazolt. Nyisd meg az Órás mérések oldalt."
+                !pending.matches(current?.workoutId, current?.revision ?: 0L) -> wearFormat("Az edzés nem érkezett meg\n%s",code)
+                remoteOwnershipRequested -> wearText("Az edzés átadása még nincs visszaigazolva. Ellenőrizd a telefon állapotát.")
+                else -> wearText("A mérés indulása még nem igazolt. Nyisd meg az Órás mérések oldalt.")
             }
             if (!remoteOwnershipRequested) WearLiveHealth.publish(this, pending.workoutId, "startTimeout", message)
             Toast.makeText(this,message,Toast.LENGTH_LONG).show()
@@ -153,8 +153,8 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         if(allowed){
             continueHealthRequest()
             if(!recordingAccess().locationBlocked)offerBackgroundSensors()
-            if(gpsDenied)Toast.makeText(this,"Pontos helyengedély nélkül az órás GPS kikapcsolva marad. Az engedélyezett szenzorok mérése folytatódhat.",Toast.LENGTH_LONG).show()
-        } else Toast.makeText(this,"Órás méréshez engedély szükséges.",Toast.LENGTH_LONG).show()
+            if(gpsDenied)Toast.makeText(this,wearText("Pontos helyengedély nélkül az órás GPS kikapcsolva marad. Az engedélyezett szenzorok mérése folytatódhat."),Toast.LENGTH_LONG).show()
+        } else Toast.makeText(this,wearText("Órás méréshez engedély szükséges."),Toast.LENGTH_LONG).show()
     }
     private val routePermission193=registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         gpsPermission193=false;gpsRequest193=gpsRequest193?.copy(at=android.os.SystemClock.elapsedRealtime())
@@ -276,9 +276,9 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
             if(access.fineLocationGranted && access.locationServicesBlocked){
                 try { locationSettingsRequest.launch(wearLocationSettingsIntent()) }
                 catch(_:android.content.ActivityNotFoundException) {
-                    Toast.makeText(this,WEAR_LOCATION_SERVICES_MESSAGE,Toast.LENGTH_LONG).show()
+                    Toast.makeText(this,wearText(WEAR_LOCATION_SERVICES_MESSAGE),Toast.LENGTH_LONG).show()
                 }
-            } else Toast.makeText(this,WEAR_LOCATION_PERMISSION_MESSAGE,Toast.LENGTH_LONG).show()
+            } else Toast.makeText(this,wearText(WEAR_LOCATION_PERMISSION_MESSAGE),Toast.LENGTH_LONG).show()
             return
         }
         workout.value?.let { WearHealthStore.retry(this,it.workoutId) }
@@ -318,10 +318,10 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
                 val state=if(!WearHealthStore.enabled(this))"disabled" else if(!healthAllowed()||locationRequired)"permissionRequired" else null
                 if(state!=null) {
                     val message=when {
-                        state=="disabled" -> "Órás mérés kikapcsolva. Az Órás mérések oldalon bekapcsolhatod."
-                        locationRequired && access.fineLocationGranted && access.locationServicesBlocked -> WEAR_LOCATION_SERVICES_MESSAGE
-                        locationRequired -> WEAR_LOCATION_PERMISSION_MESSAGE
-                        else -> "Az órás méréshez szenzorengedély szükséges."
+                        state=="disabled" -> wearText("Órás mérés kikapcsolva. Az Órás mérések oldalon bekapcsolhatod.")
+                        locationRequired && access.fineLocationGranted && access.locationServicesBlocked -> wearText(WEAR_LOCATION_SERVICES_MESSAGE)
+                        locationRequired -> wearText(WEAR_LOCATION_PERMISSION_MESSAGE)
+                        else -> wearText("Az órás méréshez szenzorengedély szükséges.")
                     }
                     WearLiveHealth.publish(this,current.workoutId,state,message);releaseRemoteStart()
                     routeRequest.value="metrics";Toast.makeText(this,message,Toast.LENGTH_LONG).show()
@@ -347,7 +347,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
             return
         }
         try { WearHealthService.start(this,current) }catch(error:Exception) {
-            val message="A mérés nem indítható: ${error.message}"
+            val message=wearFormat("A mérés nem indítható: %s",error.message.orEmpty())
             WearLiveHealth.publish(this,current.workoutId,"error",message);releaseRemoteStart()
             Toast.makeText(this,message,Toast.LENGTH_LONG).show()
         }
@@ -396,7 +396,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
             requestRemoteWorkout(remoteMeasurementStart!!)
         }
         routeRequest.value=if(remoteMeasurementRequested)"workout" else intent.getStringExtra("destination")?.takeIf { it in listOf("home","workout","summary","menu","calendar","gpsRoute193") }
-        if(remoteMeasurementRequested && remoteMeasurementStart==null)Toast.makeText(this,"Érvénytelen edzésindítás. Nyisd meg az aktuális edzést.",Toast.LENGTH_LONG).show()
+        if(remoteMeasurementRequested && remoteMeasurementStart==null)Toast.makeText(this,wearText("Érvénytelen edzésindítás. Nyisd meg az aktuális edzést."),Toast.LENGTH_LONG).show()
     }
     private fun requestRemoteWorkout(start: WearMeasurementStart) {
         WearWorkoutHandoff.request(this, start) {
@@ -407,8 +407,8 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
     private fun openOnPhone() {
         try {
             val task=RemoteActivityHelper(this,mainExecutor).startRemoteActivity(Intent(Intent.ACTION_VIEW).setData(Uri.parse("trainpilot://wear/open")).addCategory(Intent.CATEGORY_BROWSABLE),null)
-            task.addListener({ try { task.get();Toast.makeText(this,"Megnyitva a telefonon",Toast.LENGTH_SHORT).show() }catch(_:Exception) { Toast.makeText(this,"A telefon nem érhető el. Ellenőrizd a kapcsolatot.",Toast.LENGTH_LONG).show() } },mainExecutor)
-        }catch(_:Exception) { Toast.makeText(this,"A telefon nem érhető el.",Toast.LENGTH_LONG).show() }
+            task.addListener({ try { task.get();Toast.makeText(this,wearText("Megnyitva a telefonon"),Toast.LENGTH_SHORT).show() }catch(_:Exception) { Toast.makeText(this,wearText("A telefon nem érhető el. Ellenőrizd a kapcsolatot."),Toast.LENGTH_LONG).show() } },mainExecutor)
+        }catch(_:Exception) { Toast.makeText(this,wearText("A telefon nem érhető el."),Toast.LENGTH_LONG).show() }
     }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent);setIntent(intent);readLaunchIntent(intent)
@@ -417,6 +417,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WearOverlay.init(this)
         WearUndo188.recover(this)
         workout.value = WearAutomaticController.restore(this)
         WearGps193.recover(this,!WearGpsRouteService193.active(workout.value?.workoutId.orEmpty()))
@@ -832,7 +833,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         if(current.workoutPaused||WearUndo188.blocked(current)||current.controlIntent367!=null)return false
             if(!value.isFinite()||current.currentSet?.done!=false||WearRotaryEditor212.target(current)!=expected||
                 current.automation?.let { it.enabled&&it.phase=="work"&&field=="reps" }==true||
-                current.automation?.let { it.counting&&!it.paused }==true){Toast.makeText(this,"A sorozat közben változott. Nyisd meg újra.",Toast.LENGTH_SHORT).show();return false}
+                current.automation?.let { it.counting&&!it.paused }==true){Toast.makeText(this,wearText("A sorozat közben változott. Nyisd meg újra."),Toast.LENGTH_SHORT).show();return false}
             val set=current.currentSet ?: return false
             val old=when(field){"weight"->set.weight.toDoubleOrNull() ?: 0.0;"reps"->set.reps.toDoubleOrNull() ?: 0.0;"leftSeconds"->set.leftSeconds.toDouble();"rightSeconds"->set.rightSeconds.toDouble();else->return false}
             changeCurrentSet(field,value-old);return true
@@ -980,7 +981,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
             .put("action", "saveWorkoutFeedback").put("workoutId", pending.workoutId)
             .put("createdAt", System.currentTimeMillis()).put("feedback", WearWorkoutFeedback.answer(effort))
         if(WearCommandOutbox.enqueue(this, command)==0L) {
-            refreshSaveSync();Toast.makeText(this,"A mentés nem sikerült. Próbáld újra a Mentés és szinkron oldalon.",Toast.LENGTH_LONG).show();return
+            refreshSaveSync();Toast.makeText(this,wearText("A mentés nem sikerült. Próbáld újra a Mentés és szinkron oldalon."),Toast.LENGTH_LONG).show();return
         }
         WearClosureStore.answer(this, pending.workoutId, command.getJSONObject("feedback"))
         closure.value = WearClosureStore.load(this)
@@ -1014,7 +1015,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         WearAutomaticService.stop(this)
         closure.value = WearClosureStore.close(this, current, command)
         if(closure.value?.status=="error" || WearCommandOutbox.enqueue(this, command)==0L) {
-            refreshSaveSync();Toast.makeText(this,"A mentés nem sikerült. Az edzés adatai megmaradtak az órán.",Toast.LENGTH_LONG).show();return
+            refreshSaveSync();Toast.makeText(this,wearText("A mentés nem sikerült. Az edzés adatai megmaradtak az órán."),Toast.LENGTH_LONG).show();return
         }
         WorkoutSnapshotStore.clear(this)
         WearStopwatchStore.clear(this)
