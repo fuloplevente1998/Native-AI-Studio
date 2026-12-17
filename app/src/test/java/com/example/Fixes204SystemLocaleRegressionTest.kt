@@ -49,7 +49,7 @@ class Fixes204SystemLocaleRegressionTest {
         assertEquals("ro", SystemAppLocaleSync.normalize("mo"))
         // FIXES 205: fr is a shipped overlay language now; a language the app does not offer still maps to English.
         assertEquals("fr", SystemAppLocaleSync.normalize("fr"))
-        assertEquals("en", SystemAppLocaleSync.normalize("ja"))
+        assertEquals("en", SystemAppLocaleSync.normalize("fi"))
         assertEquals("", SystemAppLocaleSync.appTag(prefs(language = "de", auto = true)))
         assertEquals("de", SystemAppLocaleSync.appTag(prefs(language = "de", auto = false)))
         assertEquals("hu", SystemAppLocaleSync.appTag(prefs(language = null)))
