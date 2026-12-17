@@ -207,8 +207,10 @@ class MainActivity : ComponentActivity() {
             }
             SideEffect { PaletteSystemBars.apply(window, currentPalette) }
 
-            // FIXES 205: remembered texts are rebuilt when the extra language changes (below Android 13 no recreate).
-            androidx.compose.runtime.key(com.repforge.app.localization.I18nOverlay.code) {
+            // FIXES 209 (#601): no key() rebuild on overlay-language change. The whole UI tree used to be
+            // discarded and recomposed from scratch (visible flash, scroll/remember state lost). Texts now
+            // swap in place: I18nOverlay.en() reads snapshot state, the per-code strings instance changes,
+            // and the few remembered texts are keyed on the overlay code where they are computed.
             com.example.ui.theme.TrainPilotTheme(
                 palette = currentPalette,
                 fontScaleMultiplier = uiState.fontScaleMultiplier
@@ -288,7 +290,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
-            } // FIXES 205 key
         }
         startupScreen.attach()
     }

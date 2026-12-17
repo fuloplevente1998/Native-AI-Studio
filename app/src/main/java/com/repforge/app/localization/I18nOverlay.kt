@@ -29,6 +29,10 @@ object I18nOverlay {
     private val active = mutableStateOf<Table?>(null)
     private val loadLock = Mutex()
 
+    // FIXES 209 (#601): bumped by every select/deactivate, so a table load that finishes late
+    // cannot resurrect a language the user has already left.
+    @Volatile private var generation: Long = 0L
+
     /** Code of the active overlay language, or null while a built-in language is shown. */
     val code: String? get() = active.value?.code
 
@@ -52,9 +56,10 @@ object I18nOverlay {
 
     /** Activates [overlay] (a [SHIPPED] code) or clears it (null/unknown). A table that cannot be read clears it. */
     suspend fun select(context: Context, overlay: String?) = loadLock.withLock {
+        val ticket = ++generation
         if (overlay == null || overlay !in SHIPPED) { active.value = null; return@withLock }
         if (active.value?.code == overlay) return@withLock
-        active.value = try {
+        val loaded = try {
             withContext(Dispatchers.IO) {
                 context.applicationContext.assets.open("i18n/$overlay.json").bufferedReader(Charsets.UTF_8).use { parse(overlay, it.readText()) }
             }
@@ -62,6 +67,17 @@ object I18nOverlay {
             if (error is kotlinx.coroutines.CancellationException) throw error
             null
         }
+        // A deactivate() or a newer select() during the load wins; this result is already stale.
+        if (ticket == generation) active.value = loaded
+    }
+
+    /**
+     * FIXES 209 (#601): immediate clear when a built-in language is picked, so the UI flips in one
+     * step with the table already gone; a load still in flight cannot bring the table back.
+     */
+    fun deactivate() {
+        generation++
+        active.value = null
     }
 
     internal fun install(table: Table?) { active.value = table }

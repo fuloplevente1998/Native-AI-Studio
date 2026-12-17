@@ -101,6 +101,9 @@ fun TrainPilotViewModel.togglePalettePickerSheet(show: Boolean) {
 }
 
 fun TrainPilotViewModel.selectLanguage(lang: AppLanguage) {
+    // FIXES 209 (#601): a stale overlay table must not survive into the built-in language (most
+    // visible when switching back to English); clear it before the UI state flips.
+    com.repforge.app.localization.I18nOverlay.deactivate()
     languageAutoState.value = false // FIXES 202: a hand-picked language turns "Telefon nyelve" off
     _uiState.update {
         it.copy(
@@ -131,14 +134,24 @@ fun TrainPilotViewModel.selectLanguageCode(code: String) {
     AppLanguage.entries.firstOrNull { it.code.equals(code, ignoreCase = true) }?.let { return selectLanguage(it) }
     if (code !in com.repforge.app.localization.I18nOverlay.SHIPPED) return
     languageAutoState.value = false
-    _uiState.update { it.copy(language = AppLanguage.EN,
-        statusBannerMessage = com.repforge.app.localization.AppLanguageOptions.option(code).nativeName) }
     val store = nativeSettingsStore
     val scope = nativeScope
-    if (store != null && scope != null) {
-        scope.launch(Dispatchers.IO) {
-            try { store.setLanguage(code) } catch (_: Throwable) {}
-        }
+    val context = nativeContext
+    if (store == null || scope == null || context == null) {
+        // No native environment yet (early picker state): keep the previous behaviour; the
+        // activity loads the table when the settings flow catches up.
+        _uiState.update { it.copy(language = AppLanguage.EN,
+            statusBannerMessage = com.repforge.app.localization.AppLanguageOptions.option(code).nativeName) }
+        return
+    }
+    scope.launch {
+        // FIXES 209 (#601): atomic switch. The table loads FIRST and the UI state flips only once
+        // the new language is fully active, so the English base screen never flashes in between.
+        // The activity's own select() for the stored code then finds the table already active.
+        com.repforge.app.localization.I18nOverlay.select(context, code)
+        _uiState.update { it.copy(language = AppLanguage.EN,
+            statusBannerMessage = com.repforge.app.localization.AppLanguageOptions.option(code).nativeName) }
+        try { withContext(Dispatchers.IO) { store.setLanguage(code) } } catch (_: Throwable) {}
     }
 }
 
