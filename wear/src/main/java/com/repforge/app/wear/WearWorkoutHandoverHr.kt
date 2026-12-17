@@ -115,7 +115,7 @@ internal fun wearPulseLineText(line: WearPulseLine, bpm: Int?, language: String 
     val index = when (language) { "hu" -> 0; "de" -> 2; "ro" -> 3; else -> 1 }
     return when (line) {
         WearPulseLine.VALUE -> "♥ " + (bpm?.let { "$it bpm" } ?: "–")
-        WearPulseLine.STARTING -> "♥ " + (WearOverlay.tr("Mérés indul…", language) ?: listOf("Mérés indul…", "Starting…", "Messung startet…", "Măsurarea pornește…")[index])
+        WearPulseLine.STARTING -> "♥ " + wearText("Mérés indul…", language)
         WearPulseLine.NO_SIGNAL -> "♥ – " + (WearOverlay.tr("nincs jel", language) ?: listOf("nincs jel", "no signal", "kein Signal", "fără semnal")[index])
     }
 }

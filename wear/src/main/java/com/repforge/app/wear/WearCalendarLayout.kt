@@ -38,9 +38,8 @@ internal fun wearCalendarCaption(week: LocalDate, today: LocalDate, locale: java
         else "${week.format(DateTimeFormatter.ofPattern("MMM",locale))}–${end.format(DateTimeFormatter.ofPattern("MMM",locale))}"
     val year=if(end.year==today.year)"" else " ${end.year}"
     val number=week.get(WeekFields.ISO.weekOfWeekBasedYear())
-    val label=when(locale.language) { "hu" -> "$number. hét"; "de" -> "KW $number"; "ro" -> "Săpt. $number"; else -> "Week $number" }
-    val overlayLabel=WearOverlay.tr("%d. hét",locale.language)?.let { String.format(java.util.Locale.ROOT,it,number) }
-    return WearCalendarCaption(month+year,"${week.dayOfMonth}–${end.dayOfMonth}. · ${overlayLabel ?: label}")
+    val label=String.format(java.util.Locale.ROOT,wearText("%d. hét",locale.language),number)
+    return WearCalendarCaption(month+year,"${week.dayOfMonth}–${end.dayOfMonth}. · $label")
 }
 
 internal fun wearCalendarDayLabel(index: Int, language: String): String {

@@ -50,6 +50,12 @@ Felhasználói kérés: 15–20 nyelv; jóváhagyott mockup **A** (egy „Az app
   beépített fallback).
 - Javítás az első CI-futás után: a `WearTouchCopy189.language` átalakításakor lemaradt egy záró `}`
   (compile-hiba a wear modulban: JVM wear-shared + R8 wear piros); pótolva, a többi ellenőrzés változatlan.
+- Javítás a #1317 CI-futás után (JVM phone-a, `Fixes202HungarianLiteralGuardTest`): három helyen a magyar
+  kulcs közvetlen `WearOverlay.tr(...)` hívásba került, központi táblakulcs és guard által ismert kontextus
+  nélkül (`"%d. hét"` – WearCalendarLayout, `"Beáll."` – WearHomeDashboard, `"Mérés indul…"` –
+  WearWorkoutHandoverHr). A három hívás most a központi `wearText` úton megy (az maga kérdezi előbb az
+  overlayt), a kulcsok a korábbi kézi fallback értékeivel bekerültek a `wearTranslations` táblába;
+  a guard változatlan, a baseline nem bővült.
 
 ## Nem ellenőrzött
 - Készüléken nem futott; a fordítások gépi minőségűek, anyanyelvi átnézés nélkül.
