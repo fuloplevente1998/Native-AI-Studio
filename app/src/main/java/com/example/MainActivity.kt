@@ -70,6 +70,7 @@ import com.example.ui.components.LocalOpenExerciseVideo
 import com.example.ui.components.findExerciseForVideo
 import com.example.ui.components.PalettePickerBottomSheet
 import com.example.ui.components.TrainPilotGlobalTopHeaderAndNav
+import com.example.ui.components.WatchMeasurementEffects209
 import com.example.ui.screens.ActiveBilateralWorkoutScreen
 import com.example.ui.screens.ActiveOutdoorGpsScreen
 import com.example.ui.screens.ActiveStrengthWorkoutScreen
@@ -163,8 +164,6 @@ import com.example.ui.viewmodel.openLoggedWorkoutRouteMap
 import com.example.ui.viewmodel.openPlannedProgramDetails
 import com.example.ui.viewmodel.openProgramEditor
 import com.example.ui.viewmodel.openQuickWorkoutSheet
-import com.example.ui.viewmodel.launchPendingWatchMeasurement
-import com.example.ui.viewmodel.watchMeasurementStaleTick
 import com.example.ui.viewmodel.pauseOutdoorMeasurement
 import com.example.ui.viewmodel.planMonthlyWorkouts
 import com.example.ui.viewmodel.previewProgressionSettings
@@ -304,19 +303,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
     } else null
     val context = androidx.compose.ui.platform.LocalContext.current
     val strings = TrainPilotStrings.forLanguage(uiState.language)
-    val measurementStart by viewModel.pendingWatchMeasurementStart.collectAsStateWithLifecycle()
-    LaunchedEffect(measurementStart) {
-        measurementStart?.let { viewModel.launchPendingWatchMeasurement(context as? android.app.Activity, it) }
-    }
-    // FIXES 209 (#600): while a workout runs, a watch receipt that went stale gets a bounded
-    // re-request from the phone instead of waiting forever for the watch to come back on its own.
-    LaunchedEffect(uiState.isWorkoutSessionActive, uiState.activeWorkoutId) {
-        if (!uiState.isWorkoutSessionActive || uiState.activeWorkoutId.isBlank()) return@LaunchedEffect
-        while (true) {
-            kotlinx.coroutines.delay(15_000L)
-            viewModel.watchMeasurementStaleTick()
-        }
-    }
+    WatchMeasurementEffects209(viewModel, uiState.isWorkoutSessionActive, uiState.activeWorkoutId)
     val requestPlatformPermission = com.example.ui.components.rememberStudioPermissionRequest(context, viewModel)
     val nativeHealth: com.repforge.app.ui.health.HealthDashboardViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
     val health by nativeHealth.uiState.collectAsStateWithLifecycle()

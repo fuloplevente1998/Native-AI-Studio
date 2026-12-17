@@ -91,3 +91,13 @@ mutatott; az óra app kézi megnyitására azonnal „óra mér” lett, és a s
   túlél (es → fr → törlés); forrásőr: a `key(I18nOverlay.code)` nem térhet vissza, a választó
   előtölti a táblát.
 - CI: lásd a PR-t. Készüléken NEM ellenőrzött (lásd fent).
+
+## CI-javítás: SourceSizeGuardTest (CI #1319)
+
+- A `phone-a` shardon a `SourceSizeGuardTest.kotlinSourcesStayWithinTheirSizeLimit` bukott:
+  a kör a `com/example/MainActivity.kt`-ba tett +10 sort (a stale-tick `LaunchedEffect` és az
+  importja), így a fájl 1393 → **1403 sor** lett, a rögzített 1393-as legacy cap fölött.
+- Javítás a REFACTOR_PLAN bontási mintája szerint (a cap változatlan, a guard nem gyengült):
+  az AppRoot óra-mérési effektjei — a függő indítás (FIXES 206/208) és a stale-tick (FIXES 209) —
+  változatlan törzzsel átkerültek az új `ui/components/WatchMeasurementEffects209.kt`
+  composable-ba (39 sor); a `MainActivity.kt` 1390 sorra csökkent, egy hívósor maradt a helyén.
