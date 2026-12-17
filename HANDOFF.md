@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## 1.7.16 · 288200 Play-jelölt (2026-12-17; #599; FIXES 208)
+- Verzió (felhasználói döntés): `versionName` 1.7.16, telefon 288200, Wear OS 288202; tag `v1.7.16-2882-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.16.md) (1.7.14 óta minden újdonság). A feltöltést a felhasználó végzi; az 1.7.15 nem került Playre.
+- [FIXES 208](docs/FIXES_208_gyujto.md): az óra app nem nyílt meg indításkor (gyors/tervezett/másik napi). Megnyitás 4× újrapróbálva (~3 mp), saját lap fókusza nem akadály (RESUMED). CI `6cab815f`: 1812 teszt, 0 hiba. Készüléken nem ellenőrzött; ha továbbra sem nyílik: óra alvó kijelző + napló.
+
 ## FIXES 205 – további nyelvek + nyelvválasztó A (1. kör mergelve: #595 `daa74edf` a 206+207-tel; 2. kör: ág `claude/nyelvek-20b`, draft PR; nincs verzióemelés)
 - [Gyűjtő](docs/FIXES_205_gyujto.md). 4 beépített nyelv + overlay-táblák (`assets/i18n`): es, fr, it, pt, pl, nl, cs, sk (#595); a 2. körben hr, sv, tr, uk, ja, ko, zh, id (mind a 20 nyelv). Választó: „Az app nyelve” sor → kereshető lista. Tárolás `languageOverlay205`, mentésben `languageCode205`.
 - 2. kör: élő sáv „Fut” angolul „In progress” (a „Running” tevékenységnév maradt, külön kulcs), +3 kulcs (App language, Search language, In progress), Cycle-javítás cs/nl. Hátra: óra-fordítás ([átadó](docs/FIXES_205_maradek_nyelvek.md)). Készüléken nem ellenőrzött.
@@ -23,7 +27,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 - Következő: FIXES 204 CI → FIXES 203 – #590 szél-fade az 1–4. helyen (űrlaplapok, könyvtár, Coach lista, chipsorok), előtte/utána valós képpel.
 
 ## 1.7.15 · 288100 Play-jelölt (2026-12-17; #591; FIXES 201)
-- Verzió (felhasználói döntés): `versionName` 1.7.15, telefon 288100, Wear OS 288102; tag `v1.7.15-2881-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.15.md). A feltöltést a felhasználó végzi.
+- Verzió (felhasználói döntés, Playre nem került): `versionName` 1.7.15, telefon 288100, Wear OS 288102; tag `v1.7.15-2881-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.15.md). A feltöltést a felhasználó végzi.
 - FIXES 201 ([gyűjtő](docs/FIXES_201_gyujto.md)), felhasználói visszajelzés: angol felületen magyar szinkronszövegek → `HealthSyncText` 4 nyelven (magyar szó szerint a régi); „Utolsó adatolvasás” helyi idő; új `CORE_DATA_MISSING` diagnózis, ha a Health Connect napja nem hoz lépést/pulzust/alvást/aktív kalóriát/edzést. Szinkron-, engedély- és adatlogika nem változott.
 - GitHub-kiadás `v1.7.15-2881-15af9319cb22` ellenőrizve (APK: 288100/288102, 1.7.15, `com.TrainPilot.com`, aláíró `cd2da9ea…193c`).
 - Készüléken NEM ellenőrzött; a visszajelző telefonján a HC-forrás (pl. Samsung Health → Health Connect megosztás) nem bizonyított. Ha a „Syncing…” percekig marad, az külön hiba.
