@@ -1240,14 +1240,14 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                                     onJournalFocusConsumed = { homeJournalFocus = null },
                                     onOpenLoggedWorkout = viewModel::openLogWorkoutDetail,
                                     uiState = uiState.copy(primaryHealthSourceSamsung = false,
-                                        lastHealthSyncLabel = health.lastSyncByProvider[com.repforge.app.HealthJournalStore.HC] ?: "—", lastHealthReadLabel = health.lastReadAt,
+                                        lastHealthSyncLabel = health.lastSyncByProvider[com.repforge.app.HealthJournalStore.HC] ?: "—", lastHealthReadLabel = com.repforge.app.HealthSyncText.readAt(health.lastReadAt),
                                         healthLastSyncByProvider = health.lastSyncByProvider,
                                         healthRefreshRevision = health.refreshRevision,
                                         healthAutoOnOpen = health.autoOnOpen,
                                         healthBackgroundOptedIn = health.hcBackground,
                                         healthBackgroundScheduled = health.hcBackgroundScheduled,
                                         samsungGrantedCount = health.samsungGrantedCount,
-                                        healthProviderStatus = (if (health.hcSupported && health.hcGranted) "Health Connect • olvasási hozzáférés engedélyezett" else "Health Connect • hiányzó támogatás vagy engedély") + health.providerReadDetails.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()),
+                                        healthProviderStatus = com.repforge.app.HealthSyncText.providerStatus(health.hcSupported && health.hcGranted, health.language) + health.providerReadDetails.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()),
                                     strings = strings,
                                     onToggleHealthSection = { section ->
                                         val returnToLog = section == "connect" && uiState.expandedHealthConnect &&

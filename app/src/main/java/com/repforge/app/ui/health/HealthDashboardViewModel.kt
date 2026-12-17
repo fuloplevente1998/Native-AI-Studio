@@ -200,7 +200,7 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
     }
 
     fun syncHealth(activity: Activity?, full: Boolean = false) {
-        if (activity == null) { _uiState.update { it.copy(syncFailed = true, syncOutcome = "FAILED", syncMessage = "Látható egészségképernyő szükséges.") }; return }
+        if (activity == null) { _uiState.update { it.copy(syncFailed = true, syncOutcome = "FAILED", syncMessage = com.repforge.app.HealthSyncText.visibleScreenRequired(it.language)) }; return }
         if (activity != null) {
             _uiState.update { it.copy(syncRetryFull = full) }
             launchRefresh(activity, NativeHealthAutoRefreshGate.Trigger.MANUAL,
@@ -211,7 +211,8 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
     /** Manual page actions refresh all readable channels without changing the display source. */
     fun syncAllHealth(activity: Activity?, full: Boolean = false) {
         if (activity == null) {
-            _uiState.update { it.copy(syncFailed = true, syncOutcome = "FAILED", syncMessage = "Látható egészségképernyő szükséges.") }
+            _uiState.update { it.copy(syncFailed = true, syncOutcome = "FAILED",
+                syncMessage = com.repforge.app.HealthSyncText.visibleScreenRequired(it.language)) }
             return
         }
         _uiState.update { it.copy(syncRetryFull = full) }
@@ -226,7 +227,7 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
         if (activity == null || !appVisible || appActivity?.get() !== activity ||
             samsungPermissionPending || manualSamsungPermissionVisible) {
             _uiState.update { it.copy(syncFailed = true, syncPartial = false, syncOutcome = "BLOCKED",
-                syncMessage = "A frissítés most nem indítható.") }
+                syncMessage = com.repforge.app.HealthSyncText.cannotStartNow(it.language)) }
             return
         }
         launchRefresh(activity, NativeHealthAutoRefreshGate.Trigger.MANUAL,
@@ -370,7 +371,7 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
                     lastReadAt = page.selected.optString("readAt", page.selected.optString("syncedAt", "—")),
                     providerReadDetails = if (page.selected.optString("channel") == HealthJournalStore.HC)
                         com.repforge.app.HealthConnectReadDiagnosis.describe(
-                            page.selected.optJSONObject("hcReadDiagnosis") ?: JSONObject())
+                            page.selected.optJSONObject("hcReadDiagnosis") ?: JSONObject(), language)
                     else page.selected.optJSONObject("errors")?.let { errors ->
                         errors.keys().asSequence().map { errors.optString(it) }.filter(String::isNotBlank).distinct().joinToString(", ")
                     }.orEmpty(),
@@ -581,9 +582,8 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
                     prepared.third, executionSafe && prepared.third, snapshot, ignoreAutoInterval)
                 if (ticket == null) {
                     if (trigger == NativeHealthAutoRefreshGate.Trigger.MANUAL) _uiState.update { it.copy(syncFailed = true, syncOutcome = "BLOCKED",
-                        syncMessage = "${com.repforge.app.NativeWorkoutHealthSource.label(snapshot.provider)}: a szinkron nem indult el • " +
-                            (NativeHealthForegroundAdmission.combinedBlock(executionBlock, publicationBlock)?.message
-                                ?: "Hiányzó szolgáltató/engedély vagy másik folyamatban lévő művelet.")) }
+                        syncMessage = com.repforge.app.HealthSyncText.notStarted(com.repforge.app.NativeWorkoutHealthSource.label(snapshot.provider),
+                            NativeHealthForegroundAdmission.combinedBlock(executionBlock, publicationBlock), it.language)) }
                     return@launch
                 }
                 val activeTicket = ticket!!
@@ -593,7 +593,7 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
                     else historyQuery.day
                 _uiState.update { it.copy(healthRefreshing = true, syncFailed = false, syncPartial = false,
                     syncCancelled = false, syncCompleted = 0, syncTotal = 0, syncPages = 0, syncStage = "PREPARING",
-                    syncOutcome = "RUNNING", syncMessage = "${com.repforge.app.NativeWorkoutHealthSource.label(snapshot.provider)}: szinkronizálás…") }
+                    syncOutcome = "RUNNING", syncMessage = com.repforge.app.HealthSyncText.running(com.repforge.app.NativeWorkoutHealthSource.label(snapshot.provider), it.language)) }
                 val guard = {
                     check(sceneCurrent()) {
                         "Health screen changed while refreshing"
@@ -632,7 +632,7 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
                         includeSamsung = com.repforge.app.NativePrivacyControls.enabled(context,
                             com.repforge.app.NativePrivacyControls.SAMSUNG_HEALTH)
                     ) { source ->
-                        _uiState.update { it.copy(syncMessage = "${com.repforge.app.NativeWorkoutHealthSource.label(source)}: szinkronizálás…") }
+                        _uiState.update { it.copy(syncMessage = com.repforge.app.HealthSyncText.running(com.repforge.app.NativeWorkoutHealthSource.label(source), it.language)) }
                         NativeHealthRefresh.sync(context, activity, fullSync == true,
                             requestSamsungPermission = requestSamsungPermission && trigger == NativeHealthAutoRefreshGate.Trigger.MANUAL && source == HealthJournalStore.SAMSUNG,
                             progress = { value -> _uiState.update { it.copy(syncStage = value.stage.name,
@@ -662,10 +662,11 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
                 }
                 _uiState.update { it.copy(syncFailed = failed, syncPartial = partial,
                     syncOutcome = if (failed) "FAILED" else if (partial) "PARTIAL" else "SUCCESS",
-                    syncMessage = if (allProviders && result.isSuccess) result.getOrThrow().getString("message") else "$providerLabel: " + if (failure != null) "sikertelen • $detail"
-                        else if (partial) "részleges szinkron; ellenőrizd az engedélyeket és a forrás hibáit"
-                        else if (result.getOrNull()?.optBoolean("changeTrackingUnavailable") == true) com.repforge.app.HealthConnectSyncRecovery.limitedMessage(_uiState.value.language)
-                        else "sikeres szinkron") }
+                    syncMessage = if (allProviders && result.isSuccess) result.getOrThrow().getString("message")
+                        else if (failure != null) com.repforge.app.HealthSyncText.failed(providerLabel, detail.orEmpty(), it.language)
+                        else if (partial) com.repforge.app.HealthSyncText.partial(providerLabel, it.language)
+                        else if (result.getOrNull()?.optBoolean("changeTrackingUnavailable") == true) "$providerLabel: " + com.repforge.app.HealthConnectSyncRecovery.limitedMessage(it.language)
+                        else com.repforge.app.HealthSyncText.succeeded(providerLabel, it.language)) }
                 if (sceneCurrent()) {
                     if (trigger == NativeHealthAutoRefreshGate.Trigger.MANUAL) {
                         val text = com.repforge.app.ui.text.nativeResources(context, _uiState.value.language)
