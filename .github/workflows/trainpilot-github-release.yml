@@ -64,8 +64,7 @@ jobs:
             const pair = name => artifacts.filter(asset => asset.name === name && !asset.expired);
             const apk = pair('trainpilot-persistent-signed-apk-pair');
             const aab = pair('trainpilot-play-internal-aab-pair');
-            if (context.eventName === 'workflow_run' && run.event === 'workflow_dispatch' &&
-                apk.length === 1 && aab.length === 0) {
+            if (context.eventName === 'workflow_run' && apk.length === 1 && aab.length === 0) {
               core.notice('APK-only signing run. No four-file GitHub Release.');
               return;
             }

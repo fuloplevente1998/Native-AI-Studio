@@ -33,3 +33,10 @@ esetén, ahol nincs ilyen bizonyíték, változatlanul lefutnak. A `publish` csa
 ellenőrzése sikeres és a teszt-kapu sikeres vagy kihagyott.
 
 Nincs tesztgyengítés: ugyanazok a tesztek futnak, csak nem kétszer ugyanarra a forrásra.
+
+## Teszt-verziónév és a GitHub Release
+
+Ha a `versionName` `-test...` vegzodest kap, az alairo futas szandekosan csak APK-part keszit,
+AAB-t nem. Ilyenkor a GitHub Release munkafolyamat nem tud negy fajlos kiadast kozzetenni, ezért
+`workflow_run` inditasnal megjegyzest ir es kilep (nem bukik el). Kezi `workflow_dispatch`
+inditasnal tovabbra is hibat dob, mert ott a kiadas keresese szandekos.
