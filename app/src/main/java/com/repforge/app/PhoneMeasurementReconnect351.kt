@@ -76,6 +76,69 @@ internal object PhoneMeasurementReconnect351 {
         }
     }
 
+    /**
+     * FIXES 209 (#600): bounded in-workout re-request. The start flow and the Bluetooth reconnect
+     * were the only paths that ever (re)sent the start request, so a chain that died mid-workout
+     * (request expired, watch service gone) was never revived from the phone. While the workout is
+     * armed here and a receipt existed but went stale, the request is re-sent at most
+     * [MAX_RE_REQUESTS] times with growing pauses — never a message storm, never an Activity open,
+     * and [send] re-checks admission, node and capability before anything goes out.
+     */
+    const val MAX_RE_REQUESTS: Int = 3
+
+    /** Pause before re-request attempt [attempts] (0-based count of attempts already made). */
+    fun reRequestBackoffMs(attempts: Int): Long = when (attempts) {
+        0 -> 0L
+        1 -> 60_000L
+        else -> 120_000L
+    }
+
+    fun reRequestDue(attempts: Int, lastAttemptAt: Long, now: Long): Boolean =
+        attempts in 0 until MAX_RE_REQUESTS && now - lastAttemptAt >= reRequestBackoffMs(attempts)
+
+    @Volatile private var reRequestWorkoutId: String = ""
+    @Volatile private var reRequestAttempts: Int = 0
+    @Volatile private var reRequestLastAt: Long = 0L
+
+    private fun resetReRequest() {
+        reRequestWorkoutId = ""
+        reRequestAttempts = 0
+        reRequestLastAt = 0L
+    }
+
+    /** Periodic tick from the UI while a workout runs; a no-op unless a known receipt went stale. */
+    fun maybeReRequest(context: Context, node: String?, now: Long = System.currentTimeMillis()) {
+        val admission = armed ?: return
+        val target = node?.takeIf { it.isNotBlank() } ?: return
+        val frame = ActiveWorkoutStore.current(context)
+        if (frame == null || frame.optString("workoutId") != admission.workoutId ||
+            reconnectPlan(frame, admission.workoutId, now) != ReconnectPlan.MEASUREMENT) {
+            resetReRequest()
+            return
+        }
+        val health = WearLiveHealthStore.current(context)
+        val epoch = frame.optLong("ownerEpoch193")
+        if (freshReceipt(health, admission.workoutId, epoch, target, now) != null) {
+            // The watch is answering again: the budget starts over for the next stall.
+            resetReRequest()
+            return
+        }
+        // Only a receipt that existed and went stale is a stall; "never heard back" stays with the
+        // start flow and its manual prompt.
+        if (matchingReceipt(health, admission.workoutId, epoch, target) == null) return
+        synchronized(this) {
+            if (reRequestWorkoutId != admission.workoutId) {
+                reRequestWorkoutId = admission.workoutId
+                reRequestAttempts = 0
+                reRequestLastAt = 0L
+            }
+            if (!reRequestDue(reRequestAttempts, reRequestLastAt, now)) return
+            reRequestAttempts++
+            reRequestLastAt = now
+        }
+        send(context, target)
+    }
+
     fun matchingReceipt(health: JSONObject?, id: String, epoch: Long, node: String?): JSONObject? =
         health?.takeIf {
             id.isNotBlank() && !node.isNullOrBlank() && it.optString("workoutId")==id &&
@@ -90,7 +153,11 @@ internal object PhoneMeasurementReconnect351 {
     /** #510: what a fresh receipt honestly proves about the current phone frame. */
     enum class Indicator { ACTIVE_DATA, AWAITING_DATA, PAUSED, RESUMING, NOT_RESUMED, OTHER }
 
-    const val LIVE_DATA_MS: Long = 30_000L
+    // FIXES 209 (#600): 75 s, not 30 s. The 5 s batching is only a request: with the watch display
+    // off, Health Services may deliver samples far less often, while the watch's own 15 s sensor
+    // watchdog keeps renewing the receipt. 75 s is 15x the requested cadence and well beyond the
+    // 45 s receipt-freshness window, yet a truly dead sensor still shows "waiting" in ~1 minute.
+    const val LIVE_DATA_MS: Long = 75_000L
     const val RESUME_GRACE_MS: Long = 15_000L
 
     /**

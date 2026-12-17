@@ -4,7 +4,9 @@ import org.json.JSONObject
 
 /** A transient request is not an ownership transfer or a persisted start command. */
 data class WearMeasurementRequest351(val workoutId: String, val revision: Long, val epoch: Long, val sentAt: Long) {
-    fun fresh(now: Long): Boolean = now-sentAt in -2000L..15000L
+    // FIXES 209 (#600): 60 s, not 15 s. A request delivered late (watch process asleep, Doze) was
+    // silently dropped as "expired"; a full minute still binds the request to its start moment.
+    fun fresh(now: Long): Boolean = now-sentAt in -2000L..60000L
 
     fun matches(id: String, currentRevision: Long, currentEpoch: Long, now: Long): Boolean =
         workoutId==id && currentRevision>=revision && currentEpoch==epoch && fresh(now)

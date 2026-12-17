@@ -42,6 +42,15 @@ internal fun watchAppOpensFirst(reply: String?): Boolean = reply !in setOf("acti
 internal const val WATCH_OPEN_ATTEMPTS = 4
 internal const val WATCH_OPEN_RETRY_MS = 1000L
 
+/**
+ * FIXES 209 (#600): periodic tick while a workout session is active. The bounded re-request
+ * policy (attempts, backoff, stale test) lives in [PhoneMeasurementReconnect351.maybeReRequest].
+ */
+internal fun TrainPilotViewModel.watchMeasurementStaleTick() {
+    val ctx = nativeContext ?: return
+    PhoneMeasurementReconnect351.maybeReRequest(ctx, WearLiveHealthStore.expectedNode351.value)
+}
+
 internal fun TrainPilotViewModel.queueWatchMeasurementStart(frame: JSONObject) {
     val ctx = nativeContext ?: return
     val id = frame.optString("workoutId")
