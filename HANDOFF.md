@@ -3,7 +3,8 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## FIXES 202 – telefon nyelve + beégetett magyar szövegek (ág `claude/telefon-nyelve`, draft PR; nincs verzióemelés)
+## FIXES 202 – telefon nyelve + beégetett magyar szövegek (ág `claude/telefon-nyelve`, draft #592; nincs verzióemelés)
+- CI zöld `4391bfe5` fejen: nyers XML 321 fájl, 1801 teszt, 0 hiba (Fixes202 8/8, őr 2/2). Az 1. kör 213 bukása a `TrainPilotUiState` JVM 255-slot korlátja volt → `languageAutoState` a ViewModelben; a UiState-be új mező csak meglévő kiváltásával kerülhet.
 - [Gyűjtő](docs/FIXES_202_gyujto.md). Jóváhagyott mockup A: „Telefon nyelve” kapcsoló a 4 nyelv fölött (Beállítások + bevezető). Friss telepítés a telefon nyelvén (más nyelv → angol), meglévő felhasználó nyelve marad, kézi választás kikapcsolja az automatát; mentésben `languageAuto202`.
 - +164 mondat/+10 előtag a `NativeStatusText` táblában (`NativeStatusRows202.kt`), új fordító-kimenetek (Google-szinkron, óraadat-kártya, egészség-szinkron sor). Motor-, szinkron-, ownership/ACK-logika nem változott.
 - Őr: `Fixes202HungarianLiteralGuardTest` + `fixes202_hungarian_baseline.tsv` (312, csak csökkenhet). Hátra: óra mérési állapotok, `HealthReadingsProjection`, videó-hibák. Nincs Android 13 `localeConfig`. Készüléken nem ellenőrzött.
