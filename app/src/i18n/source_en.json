@@ -555,6 +555,9 @@
   "f": "ExerciseMusclePicker",
   "hu": "Mindegy"
  },
+ "App language": {
+  "f": "StudioLanguageSelector"
+ },
  "Appearance": {
   "f": "NativeThemePicker"
  },
@@ -3640,6 +3643,10 @@
   "f": "catalog",
   "hu": "Stabil csípőhajlításban húzd a könyököt a csípő felé. A törzs ne forduljon el."
  },
+ "In progress": {
+  "f": "ActiveWorkoutLiveBar",
+  "hu": "Fut"
+ },
  "Incline Barbell Bench Press": {
   "f": "catalog",
   "hu": "Ferdepados fekvenyomás rúddal"
@@ -6723,8 +6730,8 @@
   "f": "TrainPilotStrings"
  },
  "Running": {
-  "f": "ActiveWorkoutLiveBar",
-  "hu": "Fut"
+  "f": "QuickWorkoutHubSheet",
+  "hu": "Futás"
  },
  "Russian Twist": {
   "f": "catalog",
@@ -6887,6 +6894,9 @@
  "Search exercises…": {
   "f": "ExerciseLibraryScreen",
   "hu": "Gyakorlat keresése…"
+ },
+ "Search language": {
+  "f": "StudioLanguageSelector"
  },
  "Search on YouTube": {
   "f": "strings",

@@ -50,7 +50,7 @@ class Fixes202LanguageRegressionTest {
         assertEquals("en", AppLanguagePreference.fromLocale(Locale.forLanguageTag("en-GB")))
         // FIXES 205: fr is a shipped overlay now; a non-shipped language still falls back to English.
         assertEquals("fr", AppLanguagePreference.fromLocale(Locale.forLanguageTag("fr-FR")))
-        assertEquals("en", AppLanguagePreference.fromLocale(Locale.forLanguageTag("ja-JP")))
+        assertEquals("en", AppLanguagePreference.fromLocale(Locale.forLanguageTag("fi-FI")))
         assertEquals("en", AppLanguagePreference.fromLocale(null))
         assertTrue(system in AppLanguagePreference.SUPPORTED)
     }
