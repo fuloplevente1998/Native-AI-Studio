@@ -12,6 +12,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 - Szándékos teszt-frissítés: a 📅 a dátumszövegből ikonná vált (`HomePlannedTodayUntilMidnight…`, `Collector2779/2772…`). Őr: `Fixes198RegressionTest` – minden `primary` kitöltésű gomb üveg gomb.
 - FIXES 199 (#588): Liquid könyvtár vissza a könnyű vonalas listára (a soronkénti üveg Liquidon akadozott – felhasználói tapasztalat), lapos témán a kártya 4 dp margóval. A #587 utáni main-aláírást (felhasználói döntés) leállítottam, abból nem lett release; az 1.7.14 a #588 merge-éből készül.
 - FIXES 200 (#589): Programok lista és „Új program” egy panelen, közös háttérrel és kerettel, a lista alja elhalványul (készülékkép + jóváhagyott mockup alapján). Szándékos teszt-átírás: `Fixes194RegressionTest` (`bottomInPanel = true`, nincs `actionBarShape`); őr: `Fixes200RegressionTest`.
+- FIXES 201 (`claude/egeszseg-szoveg-hc`, [gyűjtő](docs/FIXES_201_gyujto.md)): felhasználói visszajelzés – angol felületen magyar szinkronszövegek, nyers ISO olvasási idő, üres HC-csempéknél néma diagnózis. Javítva szövegszinten + `CORE_DATA_MISSING`; a felhasználó HC-forrása nem ellenőrzött.
 - Nyitott: #586 (GitHub Release csak-APK futásra, merge-engedélyre vár). Készüléken NEM ellenőrzött.
 
 ## 1.7.13 (előző) · 287800 Play-jelölt (2026-12-16; #580, #581, #582; FIXES 193 pótlás, 194, 195)
