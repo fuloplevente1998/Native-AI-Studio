@@ -312,6 +312,11 @@ class TrainPilotSettingsStore(private val context: Context,
         }
     }
 
+    /** FIXES 204: one transaction for the Android 13+ system app-language menu ([SystemAppLocaleSync]). */
+    internal suspend fun syncSystemLocale(systemTag: String?, verifiedPush: String? = null): SystemAppLocaleSync.Step =
+        NativeDataReplacement.mutate(context) { var step: SystemAppLocaleSync.Step = SystemAppLocaleSync.Step.None
+            context.trainPilotDataStore.edit { step = SystemAppLocaleSync.edit(it, systemTag, verifiedPush) }; step }
+
     suspend fun saveTrainingProfile(profile: JSONObject) {
         // Do not promote a blank/partial profile into inferred personal details.
         val checked = NativeTrainingProfile.verified(profile)

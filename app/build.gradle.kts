@@ -47,6 +47,9 @@ val exerciseVideoPreviewApk = providers.gradleProperty("trainpilotExerciseVideoP
 android {
   namespace = "com.repforge.app"
   androidResources { noCompress += "mp4" }
+  // FIXES 204: the in-app and Android 13+ system language pickers may choose a language the phone does not use,
+  // so every language's resources must be installed (no Play language splits).
+  bundle { language { enableSplit = false } }
   sourceSets.named("main") {
     assets.srcDir(rootProject.file("docs/design/468/stills"))
   }
