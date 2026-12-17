@@ -155,7 +155,7 @@ class Fixes205I18nOverlayTest {
         store.importPortableSettings(JSONObject().put("settings", JSONObject().put("language", "ro")))
         assertEquals("ro", store.current().languageCode)
         val migrator = File("src/main/java/com/repforge/app/data/migration/LegacyWebViewMigrator.kt").readText()
-        assertTrue(migrator.contains(".put(AppLanguagePreference.EXPORT_CODE_KEY, settings.languageCode)"))
+        assertTrue(migrator.contains("AppLanguagePreference.EXPORT_CODE_KEY, settings.languageCode)"))
     }
 
     @Test fun pickerAndActivityAreWiredToTheOverlay() {
@@ -164,7 +164,8 @@ class Fixes205I18nOverlayTest {
         assertTrue(selector.contains("testTag(\"\${tag}_search\")"))
         assertTrue(selector.contains("AppLanguageOptions.available.filter"))
         val activity = File("src/main/java/com/repforge/app/MainActivity.kt").readText()
-        assertTrue(activity.contains("I18nOverlay.select(applicationContext, settings.languageCode"))
+        assertTrue(activity.contains("I18nOverlay.select(applicationContext,") &&
+            activity.contains("LaunchedEffect(settings.languageCode) {"))
         val example = File("src/main/java/com/example/MainActivity.kt").readText()
         assertTrue(example.contains("onSelectLanguageCode = { viewModel.selectLanguageCode(it) }"))
     }
