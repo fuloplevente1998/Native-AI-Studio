@@ -38,6 +38,10 @@ internal fun watchMeasurementReply(health: JSONObject?, workoutId: String): Stri
  */
 internal fun watchAppOpensFirst(reply: String?): Boolean = reply !in setOf("active", "paused", "starting")
 
+/** FIXES 208: the first-start open is tried a few times (about 3 s in total) before the background request. */
+internal const val WATCH_OPEN_ATTEMPTS = 4
+internal const val WATCH_OPEN_RETRY_MS = 1000L
+
 internal fun TrainPilotViewModel.queueWatchMeasurementStart(frame: JSONObject) {
     val ctx = nativeContext ?: return
     val id = frame.optString("workoutId")
@@ -92,12 +96,19 @@ internal suspend fun TrainPilotViewModel.launchPendingWatchMeasurement(activity:
         // watch app starts its recorder in the foreground, the path that measured reliably. A watch that already
         // records this workout (resume after pause) keeps the quiet background request below; so does a failed open.
         if (activity != null && watchAppOpensFirst(reply(node))) {
-            val opened = try {
-                withTimeout(15000) {
-                    WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = false,
-                        expectedNode = node, stillRequested = ::eligible)
-                }.isSuccess
-            } catch (_: TimeoutCancellationException) { false }
+            // FIXES 208: a start sheet still closing or a short focus change must not skip the open, so it is retried.
+            var opened = false
+            for (attempt in 0 until WATCH_OPEN_ATTEMPTS) {
+                if (attempt > 0) delay(WATCH_OPEN_RETRY_MS)
+                if (!eligible() || !watchAppOpensFirst(reply(node))) break
+                opened = try {
+                    withTimeout(15000) {
+                        WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = false,
+                            expectedNode = node, stillRequested = ::eligible, ownSheetMayHoldFocus = true)
+                    }.isSuccess
+                } catch (_: TimeoutCancellationException) { false }
+                if (opened) break
+            }
             if (!eligible()) return
             if (opened) {
                 repeat(60) {
@@ -138,7 +149,7 @@ internal suspend fun TrainPilotViewModel.launchPendingWatchMeasurement(activity:
             if (activity == null) { manual(); return }
             withTimeout(15000) {
                 WearSyncRepository.startWatchMeasurementRemotely(activity, id, requestOwnership = false,
-                    expectedNode = node, stillRequested = ::eligible).getOrThrow()
+                    expectedNode = node, stillRequested = ::eligible, ownSheetMayHoldFocus = true).getOrThrow()
             }
         }
         repeat(60) {
