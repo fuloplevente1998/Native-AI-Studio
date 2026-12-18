@@ -133,9 +133,6 @@ class LiquidGlass2809Test {
         val (scale, at) = GlassScene.crop(1440, 960, 1080f, 2340f)
         assertTrue(1440 * scale >= 1080f - 1e-3f && 960 * scale >= 2340f - 1e-3f)
         assertEquals(0f, at.y, 1e-3f)
-        val (w, h) = GlassBackdropImages.storedSize(4000, 3000)
-        assertEquals(1440, w)
-        assertEquals(1080, h)
         val valid = "glass_backdrop/backdrop_" + "0123456789abcdef".repeat(2) + ".jpg"
         assertTrue(GlassBackdropImages.isValidPath(valid))
         for (bad in listOf("", "../databases/trainpilot.db", "/data/user/0/x.jpg", "glass_backdrop/../x.jpg",

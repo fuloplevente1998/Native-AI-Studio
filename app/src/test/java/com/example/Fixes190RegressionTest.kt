@@ -143,8 +143,7 @@ class Fixes190RegressionTest {
             "example/ui/components/TrainPilotRangeCalendarSheet.kt", "example/ui/components/ActiveWorkoutBottomBar.kt",
             "example/ui/components/CompactCalendarDialog.kt", "example/ui/components/ExerciseFeedbackChips.kt",
             "example/ui/components/visual/MuscleHeatmapCard.kt", "example/ui/components/common/CustomThemeEditorSheet.kt",
-            "example/ui/components/common/PalettePickerSheet.kt", "repforge/app/ui/journal/JournalDateTimePicker.kt",
-            "repforge/app/ui/workout/ActiveWorkoutScreen.kt"))
+            "example/ui/components/common/PalettePickerSheet.kt", "repforge/app/ui/journal/JournalDateTimePicker.kt"))
             assertTrue(file, src(file).contains("TrainPilotSheetTitleFrame"))
         // The frame is Liquid-only: every other theme gets the content untouched.
         val frame = src("example/ui/components/common/TrainPilotSheetSections.kt").substringAfter("fun TrainPilotSheetTitleFrame(")

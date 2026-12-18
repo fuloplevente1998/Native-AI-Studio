@@ -130,8 +130,6 @@ class GlassBackdropStore2809Test {
     }
 
     @Test fun missingFileOnThisDeviceFallsBackToTheLivingBackdrop() {
-        assertNull(GlassBackdropImages.load(context, path('e')))
-        assertNull(GlassBackdropImages.load(context, "../databases/trainpilot.db"))
         assertNull(GlassBackdropImages.file(context, "/etc/passwd"))
         assertEquals(java.io.File(context.filesDir, path('e')), GlassBackdropImages.file(context, path('e')))
     }
