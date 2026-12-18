@@ -26,6 +26,19 @@ class WatchMeasurementReceipt351Test {
         assertNull(PhoneMeasurementReconnect351.freshReceipt(value,"w",3,"watch",94000))
     }
 
+    @Test fun startRequestStaysFreshForAMinuteNotFifteenSeconds() {
+        // FIXES 209 (#600): a request reaching a slowly waking watch was dropped as expired at 15 s.
+        val request = WearMeasurementRequest351("w", 42, 3, 100_000L)
+        assertTrue(request.fresh(100_000L))
+        assertTrue(request.fresh(100_000L + 45_000L))
+        assertTrue(request.fresh(100_000L + 60_000L))
+        assertFalse(request.fresh(100_000L + 60_001L))
+        assertTrue(request.fresh(100_000L - 2_000L))
+        assertFalse(request.fresh(100_000L - 2_001L))
+        assertTrue(request.matches("w", 42, 3, 100_000L + 30_000L))
+        assertFalse(request.matches("w", 42, 3, 100_000L + 61_000L))
+    }
+
     @Test fun reconnectRequestCannotStartClosedPausedOrWatchOwnedWorkout() {
         fun frame()=JSONObject().put("workoutId","w").put("active",true).put("revision",42)
             .put("ownerEpoch193",3).put("timerOwner","phone")

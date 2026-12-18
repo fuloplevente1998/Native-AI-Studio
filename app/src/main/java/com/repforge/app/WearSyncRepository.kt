@@ -1062,10 +1062,19 @@ object WearSyncRepository {
         }
 
     /**
+     * FIXES 208: an app sheet or dialog shown at workout start owns window focus while this Activity is still the resumed,
+     * visible one. Another app or a system dialog on top pauses the Activity, so this never opens the watch for them.
+     */
+    internal fun activityResumed(activity: Activity): Boolean =
+        (activity as? androidx.lifecycle.LifecycleOwner)?.lifecycle?.currentState
+            ?.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) == true
+
+    /**
      * Opens the watch app remotely to start sensor measurement for the active phone workout.
      */
     suspend fun startWatchMeasurementRemotely(activity: Activity, workoutId: String, requestOwnership: Boolean = false,
-        expectedNode: String? = null, foregroundView: android.view.View? = null, stillRequested: () -> Boolean = { true }): Result<Boolean> =
+        expectedNode: String? = null, foregroundView: android.view.View? = null, stillRequested: () -> Boolean = { true },
+        ownSheetMayHoldFocus: Boolean = false): Result<Boolean> =
         withContext(Dispatchers.Main) {
             val requestedAt = SystemClock.elapsedRealtime()
             try {
@@ -1082,7 +1091,7 @@ object WearSyncRepository {
                     NativePrivacyControls.requireEnabled(activity, NativePrivacyControls.TRAINPILOT_WEAR)
                     // A Settings sheet owns window focus while the parent Activity is visible.
                     val focused = foregroundView?.let { it.isAttachedToWindow && it.isShown && it.hasWindowFocus() }
-                        ?: activity.hasWindowFocus()
+                        ?: (activity.hasWindowFocus() || (ownSheetMayHoldFocus && activityResumed(activity)))
                     check(SystemClock.elapsedRealtime() - requestedAt <= 15_000L && !activity.isFinishing && !activity.isDestroyed && focused &&
                         stillRequested()) { "The watch start request is no longer visible or has expired." }
                     return checkNotNull(ActiveWorkoutStore.current(activity)?.takeIf {

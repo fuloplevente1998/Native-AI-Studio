@@ -21,7 +21,10 @@ class WearBackgroundMeasurement351Test {
         assertFalse(restored.matches("other",43,3,101000))
         assertFalse(restored.matches("w",41,3,101000))
         assertFalse(restored.matches("w",43,4,101000))
-        assertFalse(restored.matches("w",43,3,116000))
+        // FIXES 209 (#600, deliberate test update): the freshness window is 60 s, not 15 s, so a
+        // request delivered at +16 s now matches; it expires only past +60 s.
+        assertTrue(restored.matches("w",43,3,116000))
+        assertFalse(restored.matches("w",43,3,161000))
         assertNull(WearMeasurementRequest351.parse(ByteArray(4097)))
         assertFalse(restored.fresh(97000))
         assertTrue(restored.fresh(115000))

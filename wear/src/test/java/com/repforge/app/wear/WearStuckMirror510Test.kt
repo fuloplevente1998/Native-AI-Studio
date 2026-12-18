@@ -144,7 +144,9 @@ class WearStuckMirror510Test {
 
     @Test fun measurementRequestSilentExitsAreLoggedWithAReason() {
         val now = System.currentTimeMillis()
-        WearBackgroundMeasurement.receive(context, "phone-node", WearMeasurementRequest351("diag-request", 12, 0, now - 60_000L))
+        // FIXES 209 (#600, deliberate test update): the freshness window is 60 s, not 15 s, so the
+        // "expired" request must be older than the new window (120 s), not just 60 s.
+        WearBackgroundMeasurement.receive(context, "phone-node", WearMeasurementRequest351("diag-request", 12, 0, now - 120_000L))
         WearBackgroundMeasurement.receive(context, "phone-node", WearMeasurementRequest351("diag-request", 12, 0, now))
         val lines = ShadowLog.getLogsForTag("TrainPilot510").map { it.msg }
         assertTrue(lines.contains("request expired"))
