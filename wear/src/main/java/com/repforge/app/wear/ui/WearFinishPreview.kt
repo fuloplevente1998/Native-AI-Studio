@@ -42,6 +42,7 @@ internal fun wearSummaryText(key: String, language: String = java.util.Locale.ge
         "totalCalories" -> listOf("Összes energia", "Total energy", "Gesamtenergie", "Energie totală")
         else -> error("Unknown summary label")
     }
+    WearOverlay.tr(labels[0], language)?.let { return it }
     return labels[when (language) { "hu" -> 0; "de" -> 2; "ro" -> 3; else -> 1 }]
 }
 

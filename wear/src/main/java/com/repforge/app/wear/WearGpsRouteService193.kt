@@ -27,7 +27,7 @@ class WearGpsRouteService193 : Service(),LocationListener {
     private val poll=object:Runnable { override fun run() { if(!stopping) { reconcile();if(!stopping)handler.postDelayed(this,1000) } } }
     override fun onBind(intent: Intent?)=null
     override fun onCreate() {
-        super.onCreate();instance=this;manager=getSystemService(LocationManager::class.java)
+        super.onCreate();instance=this;WearOverlay.init(this);manager=getSystemService(LocationManager::class.java)
         getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel("gps-route193","TrainPilot GPS",NotificationManager.IMPORTANCE_LOW))
     }
     override fun onStartCommand(intent: Intent?,flags: Int,startId: Int): Int {

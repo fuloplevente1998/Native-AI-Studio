@@ -57,11 +57,19 @@ internal fun wearUnlockSecondsLeft(elapsedMs: Long): Int {
 internal data class WearTouchCopy189(val lock: String,val locked: String,val hold: String,
     val work: String,val rest: String,val paused: String,val ready: String,val saved: String,val sec: String) {
     companion object {
-        fun language(language: String)=when(language.substringBefore('-').substringBefore('_')) {
+        fun language(language: String): WearTouchCopy189 {
+            val code=language.substringBefore('-').substringBefore('_')
+            if(code in WearOverlay.SHIPPED) {
+                val hu=WearTouchCopy189("Érintészár","Zárolva","Tartsd lenyomva a lakatot megszakítás nélkül 3 mp-ig","Munka","Pihenő","Szünet","Készen áll","Rögzítve","mp")
+                fun t(value: String)=WearOverlay.tr(value,code) ?: value
+                return WearTouchCopy189(t(hu.lock),t(hu.locked),t(hu.hold),t(hu.work),t(hu.rest),t(hu.paused),t(hu.ready),t(hu.saved),t(hu.sec))
+            }
+            return when(code) {
             "en"->WearTouchCopy189("Touch lock","Locked","Press and hold the lock for 3 seconds without letting go","Work","Rest","Paused","Ready","Recorded","s")
             "de"->WearTouchCopy189("Berührungssperre","Gesperrt","Schloss 3 Sekunden ununterbrochen gedrückt halten","Arbeit","Pause","Pausiert","Bereit","Erfasst","Sek.")
             "ro"->WearTouchCopy189("Blocare atingere","Blocat","Ține lacătul apăsat 3 secunde, fără să-l lași","Lucru","Pauză","În pauză","Pregătit","Înregistrat","s")
             else->WearTouchCopy189("Érintészár","Zárolva","Tartsd lenyomva a lakatot megszakítás nélkül 3 mp-ig","Munka","Pihenő","Szünet","Készen áll","Rögzítve","mp")
+            }
         }
     }
 }

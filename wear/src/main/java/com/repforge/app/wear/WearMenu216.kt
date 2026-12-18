@@ -23,6 +23,9 @@ internal object WearMenu216 {
         "ro" to listOf("Meniu principal","Continuă antrenamentul","Antrenament rapid","+ Exercițiu","Antrenamente planificate","Jurnal","Măsurători pe ceas","Setări","Acasă","Calendar","Zile de program","Deschide pe telefon","Renunță la antrenament","Începe antrenamentul","Anulează","Traseu GPS","Pornit","Oprit","Memorat pentru această activitate; GPS-ul automat pornește doar odată cu un antrenament pornit de tine.","Distanța/viteza măsurată nu înseamnă înregistrarea unui traseu GPS.","La următoarea pornire","Înapoi","Traseul și distanța se calculează din eșantioane GPS precise și repetate; locația aproximativă sau o singură poziție nu sunt suficiente. Punctele ajung de pe ceas pe harta telefonului asociat; coordonatele nu sunt incluse în copiile JSON/ZIP sau Drive.","Pauză")
     )
     private val keys = listOf("menu","resume","quick","add","planned","journal","metrics","settings","home","calendar","days","phone","discard","start","cancel","gps","on","off","remember","aggregate","next","back","consent","rest")
-    fun text(key: String, language: String = java.util.Locale.getDefault().language): String =
-        (words[language] ?: words.getValue("en"))[keys.indexOf(key).also { require(it >= 0) }]
+    fun text(key: String, language: String = java.util.Locale.getDefault().language): String {
+        val index = keys.indexOf(key).also { require(it >= 0) }
+        WearOverlay.tr(words.getValue("hu")[index], language)?.let { return it }
+        return (words[language] ?: words.getValue("en"))[index]
+    }
 }

@@ -181,7 +181,7 @@ internal fun wearLiveWorkoutRows(
     return listOfNotNull(
         primary.takeIf { it.isNotEmpty() }?.joinToString(" · "),
         movement.takeIf { it.isNotEmpty() }?.joinToString(" · ")?.let { wearLiveMovementLabel(it, language) },
-        status
+        status?.let { wearText(it, language) }
     )
 }
 

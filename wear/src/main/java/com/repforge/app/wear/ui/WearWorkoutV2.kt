@@ -29,6 +29,7 @@ internal fun wearV2Text(key: String, language: String = java.util.Locale.getDefa
         "undo" -> listOf("Visszavonás", "Undo", "Rückgängig", "Anulează")
         else -> error("Unknown V2 label")
     }
+    WearOverlay.tr(words[0], language)?.let { return it }
     return words[when (language) { "hu" -> 0; "de" -> 2; "ro" -> 3; else -> 1 }]
 }
 

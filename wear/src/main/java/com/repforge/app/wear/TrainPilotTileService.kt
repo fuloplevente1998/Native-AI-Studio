@@ -27,7 +27,7 @@ class TrainPilotTileService : TileService() {
             .addContent(text("TRAINPILOT",11f,0xFFF2BD45.toInt()))
             .addContent(space(8f)).addContent(text(glance.title,18f,0xFFF6F8FB.toInt()))
             .addContent(space(6f)).addContent(text(glance.detail,12f,0xFF9AA5B6.toInt()))
-            .addContent(space(10f)).addContent(text(if(glance.destination=="workout")"▶ Folytatás" else "▶ Megnyitás",14f,0xFFF2BD45.toInt())).build()
+            .addContent(space(10f)).addContent(text(if(glance.destination=="workout")wearText("▶ Folytatás") else wearText("▶ Megnyitás"),14f,0xFFF2BD45.toInt())).build()
         val root=LayoutElementBuilders.Box.Builder().setWidth(DimensionBuilders.expand()).setHeight(DimensionBuilders.expand())
             .setHorizontalAlignment(LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER).setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER).addContent(content).build()
         val layout=LayoutElementBuilders.Layout.Builder().setRoot(root).build()
