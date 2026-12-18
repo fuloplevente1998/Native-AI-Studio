@@ -174,7 +174,9 @@ fun AnatomicalMuscleHeatmapCard(
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
     val lang = strings.language
-    val resolvedTitle = remember(title, lang) {
+    // FIXES 209 (#601): these remembered texts call I18nOverlay.en(); the overlay code is a key so
+    // switching between two overlay languages (lang stays EN) does not leave stale texts behind.
+    val resolvedTitle = remember(title, lang, I18nOverlay.code) {
         if (lang == AppLanguage.HU || title != "Izomterhelés") title
         else when (lang) {
             AppLanguage.EN -> I18nOverlay.en("Muscle Load")
@@ -183,7 +185,7 @@ fun AnatomicalMuscleHeatmapCard(
             AppLanguage.HU -> title
         }
     }
-    val resolvedSubtitle = remember(subtitle, lang) {
+    val resolvedSubtitle = remember(subtitle, lang, I18nOverlay.code) {
         if (lang == AppLanguage.HU) subtitle
         else when {
             subtitle == "A színek és arányok az időszak legterheltebb izomcsoportjához viszonyítanak, nem fáradtságot mérnek." -> when (lang) {
@@ -201,7 +203,7 @@ fun AnatomicalMuscleHeatmapCard(
             else -> subtitle
         }
     }
-    val periodOptions = remember(lang) {
+    val periodOptions = remember(lang, I18nOverlay.code) {
         when (lang) {
             AppLanguage.HU -> listOf("3 hó", "30 nap", "7 nap", "1 nap")
             AppLanguage.EN -> listOf(I18nOverlay.en("3 mo"), I18nOverlay.en("30 days"), I18nOverlay.en("7 days"), I18nOverlay.en("1 day"))

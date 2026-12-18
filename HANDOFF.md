@@ -3,6 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## FIXES 209 – óra mérés elakadása (#600) + overlay nyelvváltás villogása (#601) (ág `fix/wear-sync-601-nyelv`, draft PR; nincs verzióemelés)
+- [Gyűjtő](docs/FIXES_209_gyujto.md). #600: `LIVE_DATA_MS` 30→75 mp; kérésfrissesség 15→60 mp; korlátozott edzés közbeni újra-kérés (max. 3, 0/60/120 mp backoff, csak elavult nyugta esetén); élő-adat sáv az állapotfejben a jóváhagyott mockup szerint (● Óra mér · ♥ pulzus · 🔥 kalória, a nyugta summary mezőiből, csak ez a sor módosul).
+- #601: a `key(I18nOverlay.code)` teljes újraépítés kivezetve; atomikus overlay-váltás (tábla-előtöltés → állapotváltás); `I18nOverlay.deactivate()` + generációs őr; `MuscleHeatmapCard` remembered szövegei overlay-kódra kulcsolva. Crossfade szándékosan nincs (indoklás a gyűjtőben).
+- Tesztek: 510/351 frissességi és újra-kérési esetek, wear 351 szándékos frissítés, 205 `deactivate`, új `Fixes209LanguageSwitchStateTest` (állapot-túlélés + forrásőr). Készüléken NEM ellenőrzött: #600-nál a HS-minta / szolgáltatás-pusztulás / Data Layer kérdés csak TrainPilot510 logcattel dönthető el; #601-nél a váltási élmény (Android 13+ recreate mellett) készüléken mérendő.
+
 ## 1.7.16 · 288200 Play-jelölt (2026-12-17; #599; FIXES 208)
 - Verzió (felhasználói döntés): `versionName` 1.7.16, telefon 288200, Wear OS 288202; tag `v1.7.16-2882-<sha12>`; [Play-szöveg](docs/play-release-notes/1.7.16.md) (1.7.14 óta minden újdonság). A feltöltést a felhasználó végzi; az 1.7.15 nem került Playre.
 - [FIXES 208](docs/FIXES_208_gyujto.md): az óra app nem nyílt meg indításkor (gyors/tervezett/másik napi). Megnyitás 4× újrapróbálva (~3 mp), saját lap fókusza nem akadály (RESUMED). CI `6cab815f`: 1812 teszt, 0 hiba. Készüléken nem ellenőrzött; ha továbbra sem nyílik: óra alvó kijelző + napló.

@@ -44,6 +44,7 @@ import com.repforge.app.StudioWorkoutSessionPresentation
 import com.repforge.app.ui.theme.TrainPilotFrames
 import kotlinx.coroutines.delay
 import java.time.Instant
+import kotlin.math.roundToInt
 
 internal fun isActiveMeasurementScreen(screen: SubScreen): Boolean = screen in setOf(
     SubScreen.ACTIVE_STRENGTH, SubScreen.ACTIVE_TIMED, SubScreen.ACTIVE_BILATERAL, SubScreen.ACTIVE_OUTDOOR_GPS)
@@ -108,6 +109,20 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
         ownerEpoch, expectedNode, measurementNow)
     val lastReport = com.repforge.app.PhoneMeasurementReconnect351.matchingReceipt(
         liveHealth, state.activeWorkoutId, ownerEpoch, expectedNode)
+    // FIXES 209 (#600, approved mockup): once real data arrives, the header's status line shows the
+    // live values from the receipt summary instead of the checking/waiting text. Only this line
+    // changes; the tile, the timer and everything below stay exactly as they were, in every theme.
+    val liveSummary = measurement?.takeIf {
+        com.repforge.app.PhoneMeasurementReconnect351.indicator(it,
+            currentSnapshot?.optBoolean("workoutPaused") == true,
+            currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow) ==
+            com.repforge.app.PhoneMeasurementReconnect351.Indicator.ACTIVE_DATA
+    }?.optJSONObject("summary")
+    val liveHeartRate = liveSummary?.optDouble("heartRate", 0.0) ?: 0.0
+    val liveLine = if (liveSummary != null && liveHeartRate > 0.0)
+        word("Óra mér", "Watch on", "Uhr misst", "Ceas măsoară") +
+            " · ♥ ${liveHeartRate.roundToInt()} bpm · 🔥 ${liveSummary.optDouble("totalCalories", 0.0).roundToInt()} kcal"
+    else null
     val measurementStatus = when {
         measurement != null && state.watchConnected -> when (com.repforge.app.PhoneMeasurementReconnect351.indicator(measurement,
             currentSnapshot?.optBoolean("workoutPaused") == true, currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow)) {
@@ -202,11 +217,15 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                                 contentDescription = ownerLabel, tint = palette.primary, modifier = Modifier.size(18.dp).testTag("workout_control_owner"))
                         }
                         // Only a problem (or a narrow layout without the in-row dot) shows the full status line.
-                        if (state.showWatchWorkoutControls && (measurementLevel == 3 || (!indicatorInRow && measurementLevel != 0)))
-                            measurementStatus?.let {
-                                Text(com.repforge.app.NativeStatusText.localize(it, state.language.code), color = if (measurementLevel == 3) palette.warning else palette.textSecondary,
+                        // FIXES 209: in the wrapped layout the live-data line takes that same single line.
+                        if (state.showWatchWorkoutControls && (measurementLevel == 3 || (!indicatorInRow && (measurementLevel != 0 || liveLine != null)))) {
+                            val statusText = if (!indicatorInRow && liveLine != null) "● $liveLine"
+                                else measurementStatus?.let { com.repforge.app.NativeStatusText.localize(it, state.language.code) }
+                            statusText?.let {
+                                Text(it, color = if (measurementLevel == 3) palette.warning else palette.textSecondary,
                                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("watch_measurement_status"))
                             }
+                        }
                         if (state.watchControlPending) Text(actionLabel, color = palette.textSecondary, style = MaterialTheme.typography.labelSmall)
                         if (!state.showConnectedWatch && !state.phoneControlsWorkout && !state.watchControlPending)
                             Text(word("Óravezérlés nem elérhető", "Watch control unavailable", "Uhrsteuerung nicht verfügbar", "Control ceas indisponibil"),
@@ -291,7 +310,8 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                                     if (state.showWatchWorkoutControls && measurementLevel in 1..3) {
                                         val dot = when (measurementLevel) { 1 -> palette.success; 2 -> palette.warning; else -> palette.danger }
                                         val short = when (measurementLevel) {
-                                            1 -> word("Óra mér", "Watch on", "Uhr misst", "Ceas măsoară")
+                                            // FIXES 209: live data replaces the short label in the same spot.
+                                            1 -> liveLine ?: word("Óra mér", "Watch on", "Uhr misst", "Ceas măsoară")
                                             2 -> word("Óra vár", "Watch wait", "Uhr wartet", "Ceas așteaptă")
                                             else -> word("Óra!", "Watch!", "Uhr!", "Ceas!")
                                         }
