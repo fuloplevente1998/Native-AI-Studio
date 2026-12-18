@@ -2,8 +2,9 @@ package com.repforge.app.wear
 
 import java.util.Locale
 
-private fun syncText(hu:String,en:String,de:String,ro:String,language:String=Locale.getDefault().language)=when(language){
-    "en"->en;"de"->de;"ro"->ro;else->hu
+private fun syncText(hu:String,en:String,de:String,ro:String,language:String=Locale.getDefault().language):String{
+    if(language!="hu") WearOverlay.tr(hu,language)?.let { return it }
+    return when(language){ "en"->en;"de"->de;"ro"->ro;else->hu }
 }
 internal fun wearSaveTitle()=syncText("Mentés és szinkron","Save and sync","Speichern und Sync","Salvare și sincronizare")
 internal fun wearSaveRetry()=syncText("Újrapróbálás","Retry","Erneut versuchen","Reîncearcă")
@@ -22,5 +23,5 @@ internal fun wearSaveDetail(state:WearSaveSyncState?):String=when {
     state.reason in setOf("error","superseded","processed")->syncText("A telefon nem igazolta minden művelet mentését. Ellenőrizd az edzést a telefonon.","The phone has not confirmed every operation. Check the workout on the phone.","Das Telefon hat nicht alle Aktionen bestätigt. Training auf dem Telefon prüfen.","Telefonul nu a confirmat toate acțiunile. Verifică antrenamentul pe telefon.")
     state.phase==WearSavePhase.SYNCED->syncText("A telefon tartósan visszaigazolta a műveleteket.","The phone durably confirmed the operations.","Das Telefon hat die Aktionen dauerhaft bestätigt.","Telefonul a confirmat durabil acțiunile.")
     state.phase==WearSavePhase.SAVING->syncText("A helyi mentés igazolására várunk.","Waiting for local saving.","Warten auf lokales Speichern.","Se așteaptă salvarea locală.")
-    else->syncText("${state.pending} művelet az órán megőrizve. A telefon visszaigazolására várunk. Újrapróbálható, ha a kapcsolat helyreáll.","${state.pending} operations kept on the watch. Waiting for phone confirmation. Retry when connected.","${state.pending} Aktionen auf der Uhr gespeichert. Warten auf Telefonbestätigung. Nach Verbindung erneut versuchen.","${state.pending} acțiuni păstrate pe ceas. Așteptăm confirmarea telefonului. Reîncearcă după reconectare.")
+    else->String.format(Locale.getDefault(),syncText("%d művelet az órán megőrizve. A telefon visszaigazolására várunk. Újrapróbálható, ha a kapcsolat helyreáll.","%d operations kept on the watch. Waiting for phone confirmation. Retry when connected.","%d Aktionen auf der Uhr gespeichert. Warten auf Telefonbestätigung. Nach Verbindung erneut versuchen.","%d acțiuni păstrate pe ceas. Așteptăm confirmarea telefonului. Reîncearcă după reconectare."),state.pending)
 }

@@ -89,36 +89,36 @@ internal fun LazyListScope.MiniJournalMetrics(
         miniNumber(metrics.totalCalories)?.let { value ->
             centerItem {
                 JournalText(
-                    "Összes mért energia: $value kcal",
+                    wearFormat("Összes mért energia: %s kcal",value),
                     color = White,
                     size = 12,
                 )
             }
         }
         miniNumber(metrics.activeDurationSeconds)?.let { value ->
-            centerItem { JournalText("Órás mérési idő: $value s", size = 11) }
+            centerItem { JournalText(wearFormat("Órás mérési idő: %s s",value), size = 11) }
         }
     } else {
         miniNumber(metrics.workoutCalories)?.let { value ->
             centerItem {
                 JournalText(
-                    "Edzéskalória: $value kcal",
+                    wearFormat("Edzéskalória: %s kcal",value),
                     color = White,
                     size = 12,
                 )
             }
         }
         miniNumber(metrics.totalCalories)?.let { value ->
-            centerItem { JournalText("Ablak összenergiája: $value kcal", size = 11) }
+            centerItem { JournalText(wearFormat("Ablak összenergiája: %s kcal",value), size = 11) }
         }
         miniNumber(metrics.activeCalories)?.let { value ->
-            centerItem { JournalText("Aktív energia: $value kcal", size = 11) }
+            centerItem { JournalText(wearFormat("Aktív energia: %s kcal",value), size = 11) }
         }
         miniNumber(metrics.exerciseMinutes)?.let { value ->
-            centerItem { JournalText("Egészségapp edzésideje: $value perc", size = 11) }
+            centerItem { JournalText(wearFormat("Egészségapp edzésideje: %s perc",value), size = 11) }
         }
     }
-    miniNumber(metrics.steps)?.let { centerItem { JournalText("Lépések: $it", size = 11) } }
+    miniNumber(metrics.steps)?.let { centerItem { JournalText(wearFormat("Lépések: %s",it), size = 11) } }
     if (metrics.partial) centerItem { JournalText(wearText("Részleges órás mérés"), Gold, 10) }
 }
 
@@ -141,7 +141,7 @@ internal fun MiniJournalDetailScreen(
             centerItem { JournalText(miniJournalDate(item.started), size = 11) }
             centerItem {
                 JournalText(
-                    "${item.durationSeconds / 60} perc · ${item.exercises.size} gyakorlat",
+                    wearFormat("%s · %s","${item.durationSeconds / 60} " + wearText("perc"),wearText("${item.exercises.size} gyakorlat")),
                     size = 11,
                 )
             }

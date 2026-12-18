@@ -10,12 +10,12 @@ internal fun wearGlance(workout: WearWorkout?, home: WatchHomeSnapshot?, closure
     if(workout!=null) {
         val rest=((workout.restEndAt-now+999)/1000).coerceAtLeast(0)
         return WearGlance(workout.exercise?.name ?: workout.programName,
-            if(rest>0)"Pihenő ${rest/60}:${(rest%60).toString().padStart(2,'0')}" else "${workout.completedSets} rögzített sorozat",
+            if(rest>0)wearFormat("Pihenő %s","${rest/60}:${(rest%60).toString().padStart(2,'0')}") else wearFormat("%d rögzített sorozat",workout.completedSets),
             if(rest>0)"${rest}s" else "${workout.currentExercise+1}/${workout.exercises.size}","workout")
     }
-    if(closure?.status in listOf("pending","error"))return WearGlance("Mentés várakozik","Az edzés az órán megmaradt","Szinkron","summary")
+    if(closure?.status in listOf("pending","error"))return WearGlance(wearText("Mentés várakozik"),wearText("Az edzés az órán megmaradt"),wearText("Szinkron"),"summary")
     val rec=home?.recommended
-    return WearGlance(rec?.day?.name ?: "TrainPilot",rec?.day?.programName ?: "Nyisd meg az alkalmazást",rec?.day?.id ?: "TP","home")
+    return WearGlance(rec?.day?.name ?: "TrainPilot",rec?.day?.programName ?: wearText("Nyisd meg az alkalmazást"),rec?.day?.id ?: "TP","home")
 }
 object WearSurfaces {
     private var lastRefresh=0L

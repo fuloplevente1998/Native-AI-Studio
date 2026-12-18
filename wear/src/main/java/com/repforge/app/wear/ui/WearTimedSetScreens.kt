@@ -267,6 +267,6 @@ internal fun TimedSetToolsScreen(
                 onEdit(field)
             }
         }
-        centerItem { Pill("‹ Vissza", tone = Secondary, onClick = onBack) }
+        centerItem { Pill(wearText("‹ Vissza"), tone = Secondary, onClick = onBack) }
     }
 }

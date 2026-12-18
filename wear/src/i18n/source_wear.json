@@ -1,0 +1,1794 @@
+{
+ " · %d/%d. kör": {
+  "en": " · Round %d/%d",
+  "f": "WearLocalizedText"
+ },
+ "%d lépés": {
+  "en": "%d steps",
+  "f": "raw"
+ },
+ "%d művelet az órán megőrizve. A telefon visszaigazolására várunk. Újrapróbálható, ha a kapcsolat helyreáll.": {
+  "en": "%d operations kept on the watch. Waiting for phone confirmation. Retry when connected.",
+  "f": "WearSaveSyncText"
+ },
+ "%d rögzített sorozat": {
+  "en": "%d recorded sets",
+  "f": "raw"
+ },
+ "%d sorozat bekerül a naplóba.": {
+  "en": "%d sets will be saved to the journal.",
+  "f": "WearLocalizedText"
+ },
+ "%d sorozat bekerül a naplóba.\nRészleges edzés is menthető.": {
+  "en": "%d sets will be saved to the journal.\nPartial workouts can be saved.",
+  "f": "WearLocalizedText"
+ },
+ "%d. hét": {
+  "en": "Week %d",
+  "f": "WearCalendarLayout"
+ },
+ "%d. sorozat • %s": {
+  "en": "Set %d • %s",
+  "f": "WearLocalizedText"
+ },
+ "%d/%d sorozat": {
+  "en": "%d/%d sets",
+  "f": "WearLocalizedText"
+ },
+ "%d/%d sorozat kész": {
+  "en": "%d/%d sets done",
+  "f": "raw"
+ },
+ "%d/%d · Sorozat %d/%d": {
+  "en": "%d/%d · Set %d/%d",
+  "f": "WearLocalizedText"
+ },
+ "%s csökkentése": {
+  "en": "Decrease %s",
+  "f": "WearLocalizedText"
+ },
+ "%s növelése": {
+  "en": "Increase %s",
+  "f": "WearLocalizedText"
+ },
+ "%s · %d/%d": {
+  "en": "%s · %d/%d",
+  "f": "WearLocalizedText"
+ },
+ "+ Gyakorlat": {
+  "en": "+ Exercise",
+  "f": "WearMenu216"
+ },
+ "A GPS a következő mozgásos edzés mérésétől használható.": {
+  "en": "GPS is available for the next movement workout.",
+  "f": "WearLocalizedText"
+ },
+ "A GPS vagy az edzéshez tartozó telefon adatai még nem érhetők el.": {
+  "en": "GPS or the workout's phone identity is not available yet.",
+  "f": "WearGpsText193"
+ },
+ "A félbehagyott edzés elvész.\nA napló megmarad.": {
+  "en": "The unfinished workout will be lost.\nYour journal is kept.",
+  "f": "WearLocalizedText"
+ },
+ "A félbehagyott edzés törölve": {
+  "en": "Unfinished workout discarded",
+  "f": "WearLocalizedText"
+ },
+ "A gyakorlatok szinkronizálásához nyisd meg a TrainPilotot a telefonon.": {
+  "en": "Open TrainPilot on your phone to sync exercises.",
+  "f": "WearLocalizedText"
+ },
+ "A helyi mentés igazolására várunk.": {
+  "en": "Waiting for local saving.",
+  "f": "WearSaveSyncText"
+ },
+ "A helyi mentés nem sikerült.": {
+  "en": "Local saving failed.",
+  "f": "raw"
+ },
+ "A helyi mentés nem sikerült. Próbáld újra; az adat telefonos mentése még nincs igazolva.": {
+  "en": "Local saving failed. Retry; phone saving is not confirmed.",
+  "f": "WearSaveSyncText"
+ },
+ "A hiányzó adatot az óra még nem adta át. Az összes kcal az alapanyagcserét is tartalmazza.": {
+  "en": "Missing data has not arrived from the watch. Total kcal includes basal metabolism.",
+  "f": "WearLocalizedText"
+ },
+ "A két mérés nem adódik össze": {
+  "en": "The two measurements are not added together",
+  "f": "WearLocalizedText"
+ },
+ "A lezárás még nincs visszaigazolva. Az órán megőrzött kérés újrapróbálható.": {
+  "en": "The closure is not confirmed yet. The request kept on the watch can be retried.",
+  "f": "raw"
+ },
+ "A lezárási kérés elküldése nem sikerült. Próbáld újra.": {
+  "en": "Sending the closure request failed. Retry.",
+  "f": "raw"
+ },
+ "A mentés nem sikerült. Az edzés adatai megmaradtak az órán.": {
+  "en": "Saving failed. The workout data stayed on the watch.",
+  "f": "raw"
+ },
+ "A mentés nem sikerült. Próbáld újra a Mentés és szinkron oldalon.": {
+  "en": "Saving failed. Retry on the Save and sync page.",
+  "f": "raw"
+ },
+ "A mérés indulása még nem igazolt. Nyisd meg az Órás mérések oldalt.": {
+  "en": "The recording start is not confirmed yet. Open the Watch measurements page.",
+  "f": "raw"
+ },
+ "A mérés kikapcsolt kijelzővel is folytatódik": {
+  "en": "Recording continues with the screen off",
+  "f": "raw"
+ },
+ "A mérés lezárása folyamatban; az utolsó adatok még frissülhetnek.": {
+  "en": "Recording is ending; final data may still update.",
+  "f": "WearLocalizedText"
+ },
+ "A mérés lezárása nem sikerült: %s": {
+  "en": "Ending the recording failed: %s",
+  "f": "raw"
+ },
+ "A mérés megszakadt": {
+  "en": "Recording interrupted",
+  "f": "raw"
+ },
+ "A mérés megszakadt a háttérben.": {
+  "en": "The recording was interrupted in the background.",
+  "f": "raw"
+ },
+ "A mérés nem indítható: %s": {
+  "en": "Recording cannot start: %s",
+  "f": "raw"
+ },
+ "A mérés és az időzítő szünetel.": {
+  "en": "Recording and timer are paused.",
+  "f": "WearLocalizedText"
+ },
+ "A méréshez helyhozzáférés szükséges.": {
+  "en": "Location access is needed for recording.",
+  "f": "raw"
+ },
+ "A mérési kapcsolat nem indult: %s": {
+  "en": "The recording connection did not start: %s",
+  "f": "raw"
+ },
+ "A mérési szolgáltatás pontos helyengedélyt kér. Engedélyezés: Aktuális edzés mérése.": {
+  "en": "The recording service needs precise location permission. Allow it under: Current workout recording.",
+  "f": "raw"
+ },
+ "A naptár frissítéséhez nyisd meg a TrainPilotot a telefonon.": {
+  "en": "Open TrainPilot on your phone to refresh the calendar.",
+  "f": "WearLocalizedText"
+ },
+ "A pontos, ismételt GPS-mintákból készül az útvonal és a táv; hozzávetőleges vagy egyszeri helyadat erre nem elég. Az órás rögzítést indíthatod itt, vagy az adott mozgáshoz előre bekapcsolt automatikus mérés indul az általad elindított edzéssel. A pontok az órán, majd a párosított telefon térképén tárolódnak; a koordináták nem részei a JSON/ZIP- vagy Drive-mentésnek. A Naplóban törölheted az útvonalat.": {
+  "en": "The route and distance use repeated, precise GPS samples; approximate location or a single fix is not enough. Start recording here, or enable automatic GPS for this activity so it starts with a workout you start. Points are stored on the watch and then sent to the paired phone's map; coordinates are excluded from JSON/ZIP and Drive backups. Delete the route in the phone journal.",
+  "f": "WearGpsText193"
+ },
+ "A programadat még nem érkezett meg": {
+  "en": "Program data has not arrived yet",
+  "f": "WearLocalizedText"
+ },
+ "A rögzítés leállt. A mentett pontok szinkronizálhatók.": {
+  "en": "Recording stopped. Saved points can still sync.",
+  "f": "WearGpsText193"
+ },
+ "A sorozat közben változott": {
+  "en": "The set changed in the meantime",
+  "f": "WearLocalizedText"
+ },
+ "A sorozat közben változott. Nyisd meg újra.": {
+  "en": "The set changed in the meantime. Open it again.",
+  "f": "raw"
+ },
+ "A szinkronizált edzések között még nincs órás mérési összesítés.": {
+  "en": "No watch measurement summary in synced workouts yet.",
+  "f": "WearLocalizedText"
+ },
+ "A színek a telefonon választott témát követik.": {
+  "en": "Colors follow the theme selected on your phone.",
+  "f": "WearLocalizedText"
+ },
+ "A telefon ezt a lezárást már nem aktuálisnak jelölte. Ellenőrizd az állapotot, majd próbáld újra.": {
+  "en": "The phone marked this closure as outdated. Check the status, then retry.",
+  "f": "raw"
+ },
+ "A telefon legutóbbi adatcsomagja még nem tartalmaz Mini naplót. Frissítsd és nyisd meg a telefonos TrainPilotot.": {
+  "en": "The phone data has no mini journal yet. Update and open TrainPilot on your phone.",
+  "f": "WearLocalizedText"
+ },
+ "A telefon nem igazolta a lezárást. Az órán megőrzött kérés újrapróbálható.": {
+  "en": "The phone did not confirm the closure. The request kept on the watch can be retried.",
+  "f": "raw"
+ },
+ "A telefon nem igazolta minden művelet mentését. Ellenőrizd az edzést a telefonon.": {
+  "en": "The phone has not confirmed every operation. Check the workout on the phone.",
+  "f": "WearSaveSyncText"
+ },
+ "A telefon nem érhető el.": {
+  "en": "The phone is unreachable.",
+  "f": "raw"
+ },
+ "A telefon nem érhető el. Ellenőrizd a kapcsolatot.": {
+  "en": "The phone is unreachable. Check the connection.",
+  "f": "raw"
+ },
+ "A telefon tartósan visszaigazolta a műveleteket.": {
+  "en": "The phone durably confirmed the operations.",
+  "f": "WearSaveSyncText"
+ },
+ "A telefon vezérli az edzést": {
+  "en": "Phone controls the workout",
+  "f": "WearOwnershipText193"
+ },
+ "A telefon válaszának ellenőrzése": {
+  "en": "Checking phone reply",
+  "f": "WearLocalizedText"
+ },
+ "A telefonos alkalmazásban": {
+  "en": "In the phone app",
+  "f": "WearLocalizedText"
+ },
+ "A telefonos edzésvázlat vagy a függő szinkron lezárása után indítható.": {
+  "en": "Available after closing the phone draft or pending sync.",
+  "f": "WearLocalizedText"
+ },
+ "A telefonos naplóban még nincs átadható, befejezett edzés.": {
+  "en": "No completed phone workouts to sync yet.",
+  "f": "WearLocalizedText"
+ },
+ "A telefonos törlés még várakozik": {
+  "en": "Phone deletion still pending",
+  "f": "WearLocalizedText"
+ },
+ "A táv/sebesség mérése önmagában nem jelent GPS-útvonalat.": {
+  "en": "Distance/speed measurements alone do not record a GPS route.",
+  "f": "WearMenu216"
+ },
+ "A visszaadást a telefonon az Edzés visszavétele gombbal kérheted.": {
+  "en": "To return control, use Take back workout on your phone.",
+  "f": "WearOwnershipText193"
+ },
+ "Ablak összenergiája: %s kcal": {
+  "en": "Window total energy: %s kcal",
+  "f": "raw"
+ },
+ "Adat": {
+  "en": "Data",
+  "f": "WearLocalizedText"
+ },
+ "Aktuális edzés mérése": {
+  "en": "Current workout recording",
+  "f": "raw"
+ },
+ "Aktuális tempó": {
+  "en": "Current pace",
+  "f": "WearLocalizedText"
+ },
+ "Aktív energia": {
+  "en": "Active energy",
+  "f": "WearFinishPreview"
+ },
+ "Aktív energia: %s kcal": {
+  "en": "Active energy: %s kcal",
+  "f": "raw"
+ },
+ "Aktív mérési idő": {
+  "en": "Active recording time",
+  "f": "WearLocalizedText"
+ },
+ "Alvás": {
+  "en": "Sleep",
+  "f": "WearDailyHealthScreen"
+ },
+ "Automata edzés": {
+  "en": "Automatic workout",
+  "f": "WearLocalizedText"
+ },
+ "Automata folytatása": {
+  "en": "Resume automatic mode",
+  "f": "WearLocalizedText"
+ },
+ "Automata kikapcsolása": {
+  "en": "Disable automatic mode",
+  "f": "WearLocalizedText"
+ },
+ "Automata munkaszakasz indítása": {
+  "en": "Start automatic work phase",
+  "f": "WearLocalizedText"
+ },
+ "Automata mód bekapcsolása": {
+  "en": "Enable automatic mode",
+  "f": "WearLocalizedText"
+ },
+ "Automata mód kapcsoló": {
+  "en": "Automatic mode toggle",
+  "f": "WearLocalizedText"
+ },
+ "Automata mód kikapcsolása": {
+  "en": "Disable automatic mode",
+  "f": "WearLocalizedText"
+ },
+ "Automata mód: %s": {
+  "en": "Automatic mode: %s",
+  "f": "WearLocalizedText"
+ },
+ "Automata szüneteltetése": {
+  "en": "Pause automatic mode",
+  "f": "WearLocalizedText"
+ },
+ "Automatikus órás edzésmérés": {
+  "en": "Automatic watch workout recording",
+  "f": "raw"
+ },
+ "Az aktuális edzés mérése még nem indult": {
+  "en": "The current workout recording has not started yet",
+  "f": "raw"
+ },
+ "Az aktív edzés vagy a függő szinkron lezárása után indítható.": {
+  "en": "Available after closing the active workout or pending sync.",
+  "f": "WearLocalizedText"
+ },
+ "Az automata menetrend legfeljebb 24 órás lehet.": {
+  "en": "Automatic schedules can be at most 24 hours long.",
+  "f": "WearLocalizedText"
+ },
+ "Az edzés a telefonra vár": {
+  "en": "Workout waiting for phone",
+  "f": "WearLocalizedText"
+ },
+ "Az edzés az órán megmaradt": {
+  "en": "The workout stayed on the watch",
+  "f": "raw"
+ },
+ "Az edzés nem érkezett meg\n%s": {
+  "en": "The workout has not arrived\n%s",
+  "f": "raw"
+ },
+ "Az edzés átadása még nincs visszaigazolva. Ellenőrizd a telefon állapotát.": {
+  "en": "The workout transfer is not confirmed yet. Check the phone status.",
+  "f": "raw"
+ },
+ "Az előzményekhez nyisd meg a telefonos TrainPilotot, majd frissíts.": {
+  "en": "Open TrainPilot on your phone, then refresh to load history.",
+  "f": "WearLocalizedText"
+ },
+ "Az utolsó mérési csomag nem érkezett meg; a megőrzött adatok láthatók.": {
+  "en": "The last recording packet has not arrived; the kept data is shown.",
+  "f": "raw"
+ },
+ "Az átadás folyamatban. Az edzés szünetel; a folytatáshoz megvárjuk a visszaigazolást.": {
+  "en": "Transfer in progress. The workout stays paused until the transfer is confirmed.",
+  "f": "WearOwnershipText193"
+ },
+ "Az átvett edzés szünetel. Innen az órán, telefon nélkül is folytatható.": {
+  "en": "The transferred workout is paused. You can continue here without your phone.",
+  "f": "WearOwnershipText193"
+ },
+ "Az átvétel nem menthető. Próbáld újra.": {
+  "en": "Could not save the transfer. Please retry.",
+  "f": "WearOwnershipText193"
+ },
+ "Az átvételhez csatlakoztasd a telefont, és tartsd nyitva a telefonos edzést.": {
+  "en": "Connect your phone and keep its workout open to transfer.",
+  "f": "WearOwnershipText193"
+ },
+ "Az átvételi kérés az órán mentve. Tartsd megnyitva a telefonos edzést.": {
+  "en": "Transfer request saved on watch. Keep the phone workout open.",
+  "f": "WearOwnershipText193"
+ },
+ "Az óra helyszolgáltatása ki van kapcsolva. Kapcsold be a Helyadatok beállításnál, majd próbáld újra.": {
+  "en": "The watch location services are off. Turn them on in the Location settings, then retry.",
+  "f": "raw"
+ },
+ "Az óra nem kínál támogatott mérési adatot.": {
+  "en": "The watch offers no supported recording data.",
+  "f": "raw"
+ },
+ "Az óra vezérli az edzést": {
+  "en": "Watch controls the workout",
+  "f": "WearOwnershipText193"
+ },
+ "Az órás mérés szünetel": {
+  "en": "Watch recording is paused",
+  "f": "raw"
+ },
+ "Az órás méréshez nyisd meg a TrainPilotot.": {
+  "en": "Open TrainPilot for watch recording.",
+  "f": "raw"
+ },
+ "Az órás méréshez szenzorengedély szükséges.": {
+  "en": "Sensor permission is needed for watch recording.",
+  "f": "raw"
+ },
+ "Az összes kcal az alapanyagcserét is tartalmazza.": {
+  "en": "Total kcal includes basal metabolism.",
+  "f": "WearLocalizedText"
+ },
+ "Az útvonal nem menthető. Ellenőrizd a tárhelyet, majd próbáld újra.": {
+  "en": "Could not save the route. Check storage and retry.",
+  "f": "WearGpsText193"
+ },
+ "Az útvonal törölve; ehhez a sorozathoz nem rögzítünk új pontokat.": {
+  "en": "The route was deleted; no new points will be recorded for this set.",
+  "f": "WearGpsText193"
+ },
+ "Az útvonalrögzítés kikapcsolva.": {
+  "en": "Route recording is off.",
+  "f": "WearGpsText193"
+ },
+ "Az útvonalrögzítés megszakadt. Újraindításkor új szakaszt kezdünk.": {
+  "en": "Route recording was interrupted. Restarting creates a new segment.",
+  "f": "WearGpsText193"
+ },
+ "Bal": {
+  "en": "Left",
+  "f": "WearLocalizedText"
+ },
+ "Bal oldal": {
+  "en": "Left side",
+  "f": "WearLocalizedText"
+ },
+ "Bal oldal · jobb: %s mp": {
+  "en": "Left side · right: %s s",
+  "f": "WearLocalizedText"
+ },
+ "Bal és jobb oldal váltása": {
+  "en": "Switch left/right side",
+  "f": "WearLocalizedText"
+ },
+ "Be": {
+  "en": "On",
+  "f": "WearLocalizedText"
+ },
+ "Befejezed az edzést?": {
+  "en": "Finish workout?",
+  "f": "WearLocalizedText"
+ },
+ "Befejezés": {
+  "en": "Finish",
+  "f": "WearLocalizedText"
+ },
+ "Beáll.": {
+  "en": "Settings",
+  "f": "raw"
+ },
+ "Beállít.": {
+  "en": "Settings",
+  "f": "WearLocalizedText"
+ },
+ "Beállítás": {
+  "en": "Settings",
+  "f": "WearLocalizedText"
+ },
+ "Beállítások": {
+  "en": "Settings",
+  "f": "WearLocalizedText"
+ },
+ "CSÜT": {
+  "en": "THU",
+  "f": "WearLocalizedText"
+ },
+ "Cs": {
+  "en": "Cs",
+  "f": "WearCalendarLayout"
+ },
+ "Cél: %s mp": {
+  "en": "Target: %s s",
+  "f": "WearLocalizedText"
+ },
+ "EDZÉS": {
+  "en": "WORKOUT",
+  "f": "WearLocalizedText"
+ },
+ "EDZÉSRE KÉSZ": {
+  "en": "READY TO TRAIN",
+  "f": "WearLocalizedText"
+ },
+ "Edzés a telefonon": {
+  "en": "Workout on phone",
+  "f": "WearLocalizedText"
+ },
+ "Edzés befejezése": {
+  "en": "Finish workout",
+  "f": "WearLocalizedText"
+ },
+ "Edzés befejezése és mentése": {
+  "en": "Finish and save workout",
+  "f": "WearLocalizedText"
+ },
+ "Edzés folytatása": {
+  "en": "Resume workout",
+  "f": "WearLocalizedText"
+ },
+ "Edzés indítása": {
+  "en": "Start workout",
+  "f": "WearLocalizedText"
+ },
+ "Edzés kész": {
+  "en": "Workout finished",
+  "f": "WearLocalizedText"
+ },
+ "Edzés mentésének állapota": {
+  "en": "Workout save status",
+  "f": "WearLocalizedText"
+ },
+ "Edzés részletei ›": {
+  "en": "Workout details ›",
+  "f": "WearLocalizedText"
+ },
+ "Edzés szünetel": {
+  "en": "Workout paused",
+  "f": "WearLocalizedText"
+ },
+ "Edzés szüneteltetése": {
+  "en": "Pause workout",
+  "f": "WearWorkoutV2"
+ },
+ "Edzés törlése": {
+  "en": "Discard workout",
+  "f": "WearLocalizedText"
+ },
+ "Edzés törölve": {
+  "en": "Workout discarded",
+  "f": "WearLocalizedText"
+ },
+ "Edzés vezérlése": {
+  "en": "Workout control",
+  "f": "WearOwnershipText193"
+ },
+ "Edzés átvétele": {
+  "en": "Take over workout",
+  "f": "WearOwnershipText193"
+ },
+ "Edzés: %s": {
+  "en": "Workout: %s",
+  "f": "WearLocalizedText"
+ },
+ "Edzéskalória: %s kcal": {
+  "en": "Workout calories: %s kcal",
+  "f": "raw"
+ },
+ "Edzésmenü": {
+  "en": "Workout menu",
+  "f": "WearLocalizedText"
+ },
+ "Edzésmérés": {
+  "en": "Workout recording",
+  "f": "raw"
+ },
+ "Edzésmérés bekapcsolva": {
+  "en": "Workout recording enabled",
+  "f": "WearLocalizedText"
+ },
+ "Edzésmérés kikapcsolva": {
+  "en": "Workout recording disabled",
+  "f": "WearLocalizedText"
+ },
+ "Edzésnapló": {
+  "en": "Workout journal",
+  "f": "WearLocalizedText"
+ },
+ "Edzésösszegzés": {
+  "en": "Workout summary",
+  "f": "WearFinishPreview"
+ },
+ "Egyeztetés": {
+  "en": "Reconcile",
+  "f": "WearLocalizedText"
+ },
+ "Egészség": {
+  "en": "Health",
+  "f": "WearDailyHealthScreen"
+ },
+ "Egészségapp edzésideje: %s perc": {
+  "en": "Health app workout time: %s min",
+  "f": "raw"
+ },
+ "Ehhez a naphoz nincs adat az órán. A telefonos naptárban találod meg.": {
+  "en": "No data for this day on the watch. Check the phone calendar.",
+  "f": "WearLocalizedText"
+ },
+ "Eltérő módosítás. Ellenőrizd a telefonon.": {
+  "en": "Conflicting change. Check your phone.",
+  "f": "WearLocalizedText"
+ },
+ "Elvetés": {
+  "en": "Discard",
+  "f": "WearLocalizedText"
+ },
+ "Elvetés visszaigazolása": {
+  "en": "Discard confirmation",
+  "f": "WearLocalizedText"
+ },
+ "Elvégzett gyakorlatok": {
+  "en": "Completed exercises",
+  "f": "WearLocalizedText"
+ },
+ "Előbb rögzíts egy sorozatot": {
+  "en": "Record a set first",
+  "f": "WearLocalizedText"
+ },
+ "Előbb zárd le a jelenlegi edzést.": {
+  "en": "Finish the current workout first.",
+  "f": "WearLocalizedText"
+ },
+ "Előzmények frissítése": {
+  "en": "Refresh history",
+  "f": "WearLocalizedText"
+ },
+ "Előző": {
+  "en": "Previous",
+  "f": "WearLocalizedText"
+ },
+ "Előző gyakorlat": {
+  "en": "Previous exercise",
+  "f": "WearLocalizedText"
+ },
+ "Engedélyezés": {
+  "en": "Allow",
+  "f": "raw"
+ },
+ "Ez az edzés már nincs a szinkronizált listában.": {
+  "en": "This workout is no longer in the synced list.",
+  "f": "WearLocalizedText"
+ },
+ "Ezen az órán ez az edzéstípus nem mérhető.": {
+  "en": "This workout type cannot be recorded on this watch.",
+  "f": "raw"
+ },
+ "Folytatás": {
+  "en": "Resume",
+  "f": "WearLocalizedText"
+ },
+ "Folytatás az órán": {
+  "en": "Continue on watch",
+  "f": "WearOwnershipText193"
+ },
+ "Folytatás telefonon": {
+  "en": "Resume on phone",
+  "f": "WearLocalizedText"
+ },
+ "Frissítsd a telefonos appot, majd frissítsd az órás adatokat.": {
+  "en": "Update the phone app, then refresh watch data.",
+  "f": "WearLocalizedText"
+ },
+ "Frissítve: %s": {
+  "en": "Updated: %s",
+  "f": "raw"
+ },
+ "Frissítés": {
+  "en": "Refresh",
+  "f": "WearLocalizedText"
+ },
+ "FÉLBEHAGYOTT": {
+  "en": "UNFINISHED",
+  "f": "WearLocalizedText"
+ },
+ "Fájdalom / kellemetlenség": {
+  "en": "Pain / discomfort",
+  "f": "WearLocalizedText"
+ },
+ "Félbehagyott edzés": {
+  "en": "Unfinished workout",
+  "f": "WearLocalizedText"
+ },
+ "Főmenü": {
+  "en": "Main menu",
+  "f": "WearLocalizedText"
+ },
+ "GPS csak mozgásos edzésnél használható, a következő mérés indításától. Az óra az engedélyezett edzésmérést a háttérben is folytatja.": {
+  "en": "GPS is available for movement workouts from the next recording. Enabled workout recording continues in the background.",
+  "f": "WearLocalizedText"
+ },
+ "GPS engedélyezése": {
+  "en": "Enable GPS",
+  "f": "WearLocalizedText"
+ },
+ "GPS kikapcsolása": {
+  "en": "Disable GPS",
+  "f": "WearLocalizedText"
+ },
+ "GPS-jelre várunk…": {
+  "en": "Waiting for GPS…",
+  "f": "WearGpsText193"
+ },
+ "GPS-útvonal": {
+  "en": "GPS route",
+  "f": "WearGpsText193"
+ },
+ "Gyakorlat keresése…": {
+  "en": "Search exercises…",
+  "f": "WearLocalizedText"
+ },
+ "Gyors edzés": {
+  "en": "Quick workout",
+  "f": "WearLocalizedText"
+ },
+ "H": {
+  "en": "H",
+  "f": "WearCalendarLayout"
+ },
+ "Ha a telefonon indítasz edzést, a TrainPilot az órán is megpróbálja elindítani a pulzusmérést anélkül, hogy megnyitnád az alkalmazást. Ehhez külön háttér-szenzorengedély szükséges. Ez opcionális; elutasítás esetén továbbra is mérhetsz a megnyitott óraalkalmazással. Az engedélyt később a rendszerbeállításokban módosíthatod.": {
+  "en": "If you start a workout on your phone, TrainPilot also tries to start heart-rate recording on the watch without opening the app. This needs a separate background sensor permission. It is optional; if you decline, you can still record with the watch app open. You can change the permission later in system settings.",
+  "f": "raw"
+ },
+ "Helyadatok bekapcsolása": {
+  "en": "Enable location",
+  "f": "raw"
+ },
+ "Helyben megőrizve · mentés várakozik": {
+  "en": "Kept locally · save pending",
+  "f": "WearLocalizedText"
+ },
+ "Helyi adat": {
+  "en": "Local data",
+  "f": "WearLocalizedText"
+ },
+ "Helyszolgáltatás kikapcsolva": {
+  "en": "Location services off",
+  "f": "raw"
+ },
+ "HÉT": {
+  "en": "MON",
+  "f": "WearLocalizedText"
+ },
+ "Idő": {
+  "en": "Time",
+  "f": "WearLocalizedText"
+ },
+ "Idő rögzítése": {
+  "en": "Record time",
+  "f": "WearLocalizedText"
+ },
+ "Időállítás még nem elérhető": {
+  "en": "Rest adjustment unavailable",
+  "f": "WearWorkoutV2"
+ },
+ "Indítás": {
+  "en": "Start",
+  "f": "WearLocalizedText"
+ },
+ "Ismétlés": {
+  "en": "Repetitions",
+  "f": "WearLocalizedText"
+ },
+ "Jobb": {
+  "en": "Right",
+  "f": "WearLocalizedText"
+ },
+ "Jobb oldal": {
+  "en": "Right side",
+  "f": "WearLocalizedText"
+ },
+ "Jobb oldal · bal: %s mp": {
+  "en": "Right side · left: %s s",
+  "f": "WearLocalizedText"
+ },
+ "K": {
+  "en": "K",
+  "f": "WearCalendarLayout"
+ },
+ "KEDD": {
+  "en": "TUE",
+  "f": "WearLocalizedText"
+ },
+ "Kapcsolat ellenőrzése": {
+  "en": "Check connection",
+  "f": "WearLocalizedText"
+ },
+ "Kapcsold be az óra helyszolgáltatását.": {
+  "en": "Enable location services on the watch.",
+  "f": "WearGpsText193"
+ },
+ "Kezdőlap": {
+  "en": "Home",
+  "f": "WearLocalizedText"
+ },
+ "Ki": {
+  "en": "Off",
+  "f": "WearLocalizedText"
+ },
+ "Kicsit könnyű": {
+  "en": "A little easy",
+  "f": "WearLocalizedText"
+ },
+ "Kicsit nehéz": {
+  "en": "A little hard",
+  "f": "WearLocalizedText"
+ },
+ "Kihagyva": {
+  "en": "Skipped",
+  "f": "WearLocalizedText"
+ },
+ "Kihagyás": {
+  "en": "Skip",
+  "f": "WearLocalizedText"
+ },
+ "Korábbi adat": {
+  "en": "Previous data",
+  "f": "WearLocalizedText"
+ },
+ "Korábbi órás mérés tulajdonosa nem igazolható; nyisd meg az órás alkalmazást.": {
+  "en": "The owner of the earlier watch recording cannot be verified; open the watch app.",
+  "f": "raw"
+ },
+ "Korábbi órás mérések": {
+  "en": "Previous watch recordings",
+  "f": "WearLocalizedText"
+ },
+ "KÖVETKEZŐ EDZÉS": {
+  "en": "NEXT WORKOUT",
+  "f": "WearLocalizedText"
+ },
+ "Kész": {
+  "en": "Done",
+  "f": "WearLocalizedText"
+ },
+ "Készen áll": {
+  "en": "Ready",
+  "f": "WearTouchLock189"
+ },
+ "Kör": {
+  "en": "Round",
+  "f": "WearLocalizedText"
+ },
+ "Következő": {
+  "en": "Next",
+  "f": "WearLocalizedText"
+ },
+ "Következő gyakorlat": {
+  "en": "Next exercise",
+  "f": "WearLocalizedText"
+ },
+ "Következő indításkor": {
+  "en": "On next start",
+  "f": "WearMenu216"
+ },
+ "Következő ›": {
+  "en": "Next ›",
+  "f": "WearLocalizedText"
+ },
+ "Legutóbb": {
+  "en": "Last time",
+  "f": "WearWorkoutV2"
+ },
+ "Legutóbbi adat": {
+  "en": "Latest data",
+  "f": "raw"
+ },
+ "Legutóbbi edzés mérése": {
+  "en": "Last workout measurements",
+  "f": "WearLocalizedText"
+ },
+ "Legutóbbi mérés": {
+  "en": "Latest recording",
+  "f": "WearLocalizedText"
+ },
+ "Lezárva": {
+  "en": "Ended",
+  "f": "WearLocalizedText"
+ },
+ "Lezárás": {
+  "en": "End",
+  "f": "WearLocalizedText"
+ },
+ "Lépés · cél": {
+  "en": "Steps · goal",
+  "f": "WearDailyHealthScreen"
+ },
+ "Lépések": {
+  "en": "Steps",
+  "f": "WearLocalizedText"
+ },
+ "Lépések: %s": {
+  "en": "Steps: %s",
+  "f": "raw"
+ },
+ "Lépésköz: %s": {
+  "en": "Step: %s",
+  "f": "WearLocalizedText"
+ },
+ "MENTÉS VÁR": {
+  "en": "SAVE PENDING",
+  "f": "WearLocalizedText"
+ },
+ "MENTÉSI HIBA": {
+  "en": "SAVE ERROR",
+  "f": "WearLocalizedText"
+ },
+ "Ma": {
+  "en": "Today",
+  "f": "WearLocalizedText"
+ },
+ "Mai nap": {
+  "en": "Today’s schedule",
+  "f": "WearLocalizedText"
+ },
+ "Max. pulzus": {
+  "en": "Max. heart rate",
+  "f": "WearLocalizedText"
+ },
+ "Megjegyezzük ehhez a mozgáshoz; az automatikus GPS csak az általad elindított edzéssel indul.": {
+  "en": "Remembered for this activity; automatic GPS starts only with a workout you start.",
+  "f": "WearMenu216"
+ },
+ "Megkezdett edzés törlése": {
+  "en": "Discard workout",
+  "f": "WearLocalizedText"
+ },
+ "Megnyitva a telefonon": {
+  "en": "Opened on the phone",
+  "f": "raw"
+ },
+ "Megnyitás telefonon": {
+  "en": "Open on phone",
+  "f": "WearLocalizedText"
+ },
+ "Megszakadt": {
+  "en": "Interrupted",
+  "f": "WearLocalizedText"
+ },
+ "Megszakadt · folytatható": {
+  "en": "Interrupted · resumable",
+  "f": "WearLocalizedText"
+ },
+ "Mentett edzések · TrainPilot óra": {
+  "en": "Saved workouts · TrainPilot watch",
+  "f": "WearLocalizedText"
+ },
+ "Mentett telefonos edzések · offline másolat": {
+  "en": "Saved phone workouts · offline copy",
+  "f": "WearLocalizedText"
+ },
+ "Mentve a telefonos naplóba": {
+  "en": "Saved to phone journal",
+  "f": "WearLocalizedText"
+ },
+ "Mentés": {
+  "en": "Save",
+  "f": "WearLocalizedText"
+ },
+ "Mentés folyamatban": {
+  "en": "Saving",
+  "f": "WearSaveSyncText"
+ },
+ "Mentés várakozik": {
+  "en": "Save pending",
+  "f": "raw"
+ },
+ "Mentés és szinkron": {
+  "en": "Save and sync",
+  "f": "WearSaveSyncText"
+ },
+ "Mentés újrapróbálása": {
+  "en": "Retry saving",
+  "f": "WearLocalizedText"
+ },
+ "Mentésre vár": {
+  "en": "Not yet saved",
+  "f": "WearFinishPreview"
+ },
+ "Menü": {
+  "en": "Menu",
+  "f": "WearLocalizedText"
+ },
+ "Milyen volt az edzés?": {
+  "en": "How was your workout?",
+  "f": "WearLocalizedText"
+ },
+ "Mini napló": {
+  "en": "Mini journal",
+  "f": "WearLocalizedText"
+ },
+ "Mini napló megnyitása": {
+  "en": "Open mini journal",
+  "f": "WearLocalizedText"
+ },
+ "Most kihagyom": {
+  "en": "Skip for now",
+  "f": "WearLocalizedText"
+ },
+ "Most nem": {
+  "en": "Not now",
+  "f": "raw"
+ },
+ "Munka": {
+  "en": "Work",
+  "f": "WearLocalizedText"
+ },
+ "Mára nincs átvett naptáradat": {
+  "en": "No calendar data received for today",
+  "f": "WearLocalizedText"
+ },
+ "Másik alkalmazás már edzést mér. A TrainPilot nem szakította meg.": {
+  "en": "Another app is already recording a workout. TrainPilot did not interrupt it.",
+  "f": "raw"
+ },
+ "Még nem menthető": {
+  "en": "Cannot save yet",
+  "f": "WearLocalizedText"
+ },
+ "Mégse": {
+  "en": "Cancel",
+  "f": "WearLocalizedText"
+ },
+ "Mérés a következő edzésnél": {
+  "en": "Recording at the next workout",
+  "f": "raw"
+ },
+ "Mérés aktív": {
+  "en": "Recording active",
+  "f": "WearLocalizedText"
+ },
+ "Mérés be": {
+  "en": "Recording on",
+  "f": "WearLocalizedText"
+ },
+ "Mérés befejezve": {
+  "en": "Recording finished",
+  "f": "raw"
+ },
+ "Mérés bekapcsolva": {
+  "en": "Recording enabled",
+  "f": "WearLocalizedText"
+ },
+ "Mérés folyamatban": {
+  "en": "Recording in progress",
+  "f": "WearLocalizedText"
+ },
+ "Mérés folyamatban · háttérben is": {
+  "en": "Recording in progress · also in background",
+  "f": "raw"
+ },
+ "Mérés indul": {
+  "en": "Starting recording",
+  "f": "WearLocalizedText"
+ },
+ "Mérés indul…": {
+  "en": "Starting…",
+  "f": "WearWorkoutHandoverHr"
+ },
+ "Mérés indítása…": {
+  "en": "Starting recording…",
+  "f": "raw"
+ },
+ "Mérés ki": {
+  "en": "Recording off",
+  "f": "WearLocalizedText"
+ },
+ "Mérés kikapcsolva": {
+  "en": "Recording disabled",
+  "f": "WearLocalizedText"
+ },
+ "Mérés kikapcsolása": {
+  "en": "Disable recording",
+  "f": "WearLocalizedText"
+ },
+ "Mérés lezárva": {
+  "en": "Recording ended",
+  "f": "WearLocalizedText"
+ },
+ "Mérés lezárása": {
+  "en": "End recording",
+  "f": "WearLocalizedText"
+ },
+ "Mérés lezárása…": {
+  "en": "Ending recording…",
+  "f": "raw"
+ },
+ "Mérés leállítása": {
+  "en": "Stop recording",
+  "f": "raw"
+ },
+ "Mérés megszakadt": {
+  "en": "Recording interrupted",
+  "f": "raw"
+ },
+ "Mérés szünetel": {
+  "en": "Recording paused",
+  "f": "WearLocalizedText"
+ },
+ "Mérések engedélyezése": {
+  "en": "Enable recordings",
+  "f": "WearLocalizedText"
+ },
+ "Mérési hiba": {
+  "en": "Recording error",
+  "f": "WearLocalizedText"
+ },
+ "Mérési hiba: %s": {
+  "en": "Recording error: %s",
+  "f": "raw"
+ },
+ "Mérésre vár": {
+  "en": "Waiting to record",
+  "f": "WearLocalizedText"
+ },
+ "NINCS PROGRAM": {
+  "en": "NO PROGRAM",
+  "f": "WearLocalizedText"
+ },
+ "Napi mérés engedélyezése": {
+  "en": "Enable daily data",
+  "f": "WearDailyHealthScreen"
+ },
+ "Napi mérés kikapcsolása": {
+  "en": "Disable daily data",
+  "f": "WearDailyHealthScreen"
+ },
+ "Napló": {
+  "en": "Journal",
+  "f": "WearLocalizedText"
+ },
+ "Napok": {
+  "en": "Days",
+  "f": "WearLocalizedText"
+ },
+ "Naptár": {
+  "en": "Calendar",
+  "f": "WearLocalizedText"
+ },
+ "Nem elérhető · ellenőrizd az engedélyt": {
+  "en": "Unavailable · check permission",
+  "f": "WearDailyHealthScreen"
+ },
+ "Nem érkezett telefonos visszaigazolás. A lezárási kérés újraküldhető.": {
+  "en": "No phone confirmation arrived. The closure request can be resent.",
+  "f": "raw"
+ },
+ "Nem érkezett órás mérési összesítés": {
+  "en": "No watch measurement summary received",
+  "f": "WearLocalizedText"
+ },
+ "Nincs rögzített sorozat": {
+  "en": "No recorded sets",
+  "f": "WearLocalizedText"
+ },
+ "Nincs további választható gyakorlat.": {
+  "en": "No more available exercises.",
+  "f": "WearLocalizedText"
+ },
+ "Nincs várakozó művelet": {
+  "en": "No pending operation",
+  "f": "WearSaveSyncText"
+ },
+ "Nyisd meg a folytatáshoz": {
+  "en": "Open to continue",
+  "f": "WearLocalizedText"
+ },
+ "Nyisd meg a telefonon": {
+  "en": "Open on your phone",
+  "f": "WearLocalizedText"
+ },
+ "Nyisd meg az alkalmazást": {
+  "en": "Open the app",
+  "f": "raw"
+ },
+ "P": {
+  "en": "P",
+  "f": "WearCalendarLayout"
+ },
+ "PIHENŐ": {
+  "en": "REST",
+  "f": "WearLocalizedText"
+ },
+ "Pihenő": {
+  "en": "Rest",
+  "f": "WearLocalizedText"
+ },
+ "Pihenő %s": {
+  "en": "Rest %s",
+  "f": "WearLocalizedText"
+ },
+ "Pihenő %s · %d/%d": {
+  "en": "Rest %s · %d/%d",
+  "f": "WearLocalizedText"
+ },
+ "Pihenő kihagyása": {
+  "en": "Skip rest",
+  "f": "WearLocalizedText"
+ },
+ "Pihenőnap": {
+  "en": "Rest day",
+  "f": "WearLocalizedText"
+ },
+ "Pont jó": {
+  "en": "Just right",
+  "f": "WearLocalizedText"
+ },
+ "Pontos helyengedély nélkül az órás GPS kikapcsolva marad. Az engedélyezett szenzorok mérése folytatódhat.": {
+  "en": "Without precise location permission the watch GPS stays off. Approved sensors can keep recording.",
+  "f": "raw"
+ },
+ "Pontos helyengedély szükséges": {
+  "en": "Precise location permission needed",
+  "f": "raw"
+ },
+ "Pontos helyengedély szükséges az útvonalhoz.": {
+  "en": "Route recording needs precise location permission.",
+  "f": "WearGpsText193"
+ },
+ "Pontos idő: %s": {
+  "en": "Current time: %s",
+  "f": "WearLocalizedText"
+ },
+ "Pontos, ismételt GPS-mintákból készül az útvonal és a táv; hozzávetőleges vagy egyszeri hely nem elég. A pontok az óráról a párosított telefon térképére kerülnek, a koordináták nem részei a JSON/ZIP- vagy Drive-mentésnek.": {
+  "en": "The route and distance use repeated, precise GPS samples; approximate location or one fix is not enough. Points go from the watch to the paired phone map; coordinates are excluded from JSON/ZIP and Drive backups.",
+  "f": "WearMenu216"
+ },
+ "Programnapok": {
+  "en": "Program days",
+  "f": "WearLocalizedText"
+ },
+ "Pulzus · utolsó mérés": {
+  "en": "Heart rate · last reading",
+  "f": "WearLocalizedText"
+ },
+ "PÉN": {
+  "en": "FRI",
+  "f": "WearLocalizedText"
+ },
+ "Rezgés: %s": {
+  "en": "Vibration: %s",
+  "f": "WearLocalizedText"
+ },
+ "Részleges mérés": {
+  "en": "Partial recording",
+  "f": "WearLocalizedText"
+ },
+ "Részleges mérés: a rögzítés edzés közben indult újra.": {
+  "en": "Partial recording: recording restarted during the workout.",
+  "f": "WearLocalizedText"
+ },
+ "Részleges órás mérés": {
+  "en": "Partial watch recording",
+  "f": "WearLocalizedText"
+ },
+ "Részletek": {
+  "en": "Details",
+  "f": "WearLocalizedText"
+ },
+ "Rögzítve": {
+  "en": "Recorded",
+  "f": "WearLocalizedText"
+ },
+ "Rögzítés": {
+  "en": "Record",
+  "f": "WearLocalizedText"
+ },
+ "Rögzítés leállítása": {
+  "en": "Stop route recording",
+  "f": "WearGpsText193"
+ },
+ "SZE": {
+  "en": "WED",
+  "f": "WearLocalizedText"
+ },
+ "SZINKRONRA VÁR": {
+  "en": "WAITING FOR SYNC",
+  "f": "WearLocalizedText"
+ },
+ "SZO": {
+  "en": "SAT",
+  "f": "WearLocalizedText"
+ },
+ "SZOM": {
+  "en": "SAT",
+  "f": "WearLocalizedText"
+ },
+ "Sebesség": {
+  "en": "Speed",
+  "f": "WearLocalizedText"
+ },
+ "Sorozat": {
+  "en": "Set",
+  "f": "WearLocalizedText"
+ },
+ "Sorozat %d/%d": {
+  "en": "Set %d/%d",
+  "f": "WearLocalizedText"
+ },
+ "Sorozat rögzítése": {
+  "en": "Record set",
+  "f": "WearLocalizedText"
+ },
+ "Sorozatra vár": {
+  "en": "Waiting for set",
+  "f": "WearLocalizedText"
+ },
+ "Stopper": {
+  "en": "Stopwatch",
+  "f": "WearLocalizedText"
+ },
+ "Stopper indítása": {
+  "en": "Start stopwatch",
+  "f": "WearLocalizedText"
+ },
+ "Stopper nullázása": {
+  "en": "Reset stopwatch",
+  "f": "WearLocalizedText"
+ },
+ "Stopper szüneteltetése": {
+  "en": "Pause stopwatch",
+  "f": "WearLocalizedText"
+ },
+ "Stopper és oldalak": {
+  "en": "Stopwatch and sides",
+  "f": "WearLocalizedText"
+ },
+ "Sze": {
+  "en": "Sze",
+  "f": "WearCalendarLayout"
+ },
+ "Szinkron": {
+  "en": "Sync",
+  "f": "raw"
+ },
+ "Szinkron ellenőrzése": {
+  "en": "Check save and sync",
+  "f": "WearSaveSyncText"
+ },
+ "Szinkronizálva": {
+  "en": "Synced",
+  "f": "WearSaveSyncText"
+ },
+ "Szinkronizálás": {
+  "en": "Syncing",
+  "f": "WearLocalizedText"
+ },
+ "Szinkronra vár": {
+  "en": "Awaiting sync",
+  "f": "WearSaveSyncText"
+ },
+ "Szo": {
+  "en": "Szo",
+  "f": "WearCalendarLayout"
+ },
+ "Szünet": {
+  "en": "Pause",
+  "f": "WearLocalizedText"
+ },
+ "Szünet · %s": {
+  "en": "Paused · %s",
+  "f": "WearLocalizedText"
+ },
+ "Szünetel": {
+  "en": "Paused",
+  "f": "WearLocalizedText"
+ },
+ "Súly": {
+  "en": "Weight",
+  "f": "WearLocalizedText"
+ },
+ "Súly: %s kg": {
+  "en": "Weight: %s kg",
+  "f": "WearLocalizedText"
+ },
+ "Tartsd lenyomva a lakatot megszakítás nélkül 3 mp-ig": {
+  "en": "Press and hold the lock for 3 seconds without letting go",
+  "f": "WearTouchLock189"
+ },
+ "Tartsd megnyitva a telefonos edzést. Átvétel után az edzés az órán folytatódik.": {
+  "en": "Keep the phone workout open. After the takeover the workout continues on the watch.",
+  "f": "WearOwnershipText193"
+ },
+ "Telefon": {
+  "en": "Phone",
+  "f": "WearLocalizedText"
+ },
+ "Telefon elérhető": {
+  "en": "Phone available",
+  "f": "WearLocalizedText"
+ },
+ "Telefon megnyitása": {
+  "en": "Open phone",
+  "f": "WearLocalizedText"
+ },
+ "Telefon megnyitása a folytatáshoz": {
+  "en": "Open phone to continue",
+  "f": "WearLocalizedText"
+ },
+ "Telefonra vár": {
+  "en": "Waiting for phone",
+  "f": "WearLocalizedText"
+ },
+ "Tervezett": {
+  "en": "Planned",
+  "f": "WearLocalizedText"
+ },
+ "Tervezett edzések": {
+  "en": "Planned workouts",
+  "f": "WearMenu216"
+ },
+ "További gyakorlatok ›": {
+  "en": "More exercises ›",
+  "f": "WearLocalizedText"
+ },
+ "TrainPilot edzésmérés": {
+  "en": "TrainPilot workout recording",
+  "f": "raw"
+ },
+ "TrainPilot óra · Health Services": {
+  "en": "TrainPilot watch · Health Services",
+  "f": "WearLocalizedText"
+ },
+ "Távolság": {
+  "en": "Distance",
+  "f": "WearLocalizedText"
+ },
+ "Törlés": {
+  "en": "Delete",
+  "f": "WearLocalizedText"
+ },
+ "Törlöd az edzést?": {
+  "en": "Discard workout?",
+  "f": "WearLocalizedText"
+ },
+ "Túl könnyű": {
+  "en": "Too easy",
+  "f": "WearLocalizedText"
+ },
+ "Túl nehéz": {
+  "en": "Too hard",
+  "f": "WearLocalizedText"
+ },
+ "Utolsó sorozat visszavonása": {
+  "en": "Undo last set",
+  "f": "WearLocalizedText"
+ },
+ "V": {
+  "en": "V",
+  "f": "WearCalendarLayout"
+ },
+ "VAS": {
+  "en": "SUN",
+  "f": "WearLocalizedText"
+ },
+ "Vezérlés telefonon": {
+  "en": "Control on phone",
+  "f": "WearWorkoutV2"
+ },
+ "Vissza": {
+  "en": "Back",
+  "f": "WearMenu216"
+ },
+ "Vissza a főmenübe": {
+  "en": "Back to main menu",
+  "f": "WearLocalizedText"
+ },
+ "Vissza, az edzés megőrzése": {
+  "en": "Back, keep workout",
+  "f": "WearLocalizedText"
+ },
+ "Visszavonás": {
+  "en": "Undo",
+  "f": "WearLocalizedText"
+ },
+ "Visszavonás egyeztetése": {
+  "en": "Reconcile undo",
+  "f": "WearLocalizedText"
+ },
+ "Válassz edzésnapot": {
+  "en": "Choose a workout day",
+  "f": "WearLocalizedText"
+ },
+ "Válassz programot": {
+  "en": "Choose a program",
+  "f": "WearLocalizedText"
+ },
+ "Válassz távolságalapú gyakorlatot, és folytasd az edzést az órán.": {
+  "en": "Select a distance exercise and continue the workout on the watch.",
+  "f": "WearGpsText193"
+ },
+ "Vár": {
+  "en": "Waiting",
+  "f": "WearLocalizedText"
+ },
+ "Várakozás a telefonos napló szinkronizálására.": {
+  "en": "Waiting for phone journal sync.",
+  "f": "WearLocalizedText"
+ },
+ "Várakozás a telefonra": {
+  "en": "Waiting for phone",
+  "f": "WearLocalizedText"
+ },
+ "Várd meg az adatok telefonos visszaigazolását, majd próbáld újra.": {
+  "en": "Wait for phone confirmation of your changes, then retry.",
+  "f": "WearOwnershipText193"
+ },
+ "Zárolva": {
+  "en": "Locked",
+  "f": "WearTouchLock189"
+ },
+ "ellenőrizd az engedélyeket": {
+  "en": "check the permissions",
+  "f": "raw"
+ },
+ "frissítve": {
+  "en": "updated",
+  "f": "WearLocalizedText"
+ },
+ "gyakorlat": {
+  "en": "exercises",
+  "f": "WearLocalizedText"
+ },
+ "ism.": {
+  "en": "reps",
+  "f": "WearLocalizedText"
+ },
+ "ismétlés": {
+  "en": "reps",
+  "f": "WearLocalizedText"
+ },
+ "korábbi": {
+  "en": "earlier",
+  "f": "WearLocalizedText"
+ },
+ "lépés": {
+  "en": "steps",
+  "f": "WearLocalizedText"
+ },
+ "mp": {
+  "en": "s",
+  "f": "WearLocalizedText"
+ },
+ "nincs jel": {
+  "en": "no signal",
+  "f": "WearWorkoutHandoverHr"
+ },
+ "perc": {
+  "en": "min",
+  "f": "raw"
+ },
+ "sorozat": {
+  "en": "sets",
+  "f": "WearLocalizedText"
+ },
+ "sorozat kész": {
+  "en": "sets done",
+  "f": "WearLocalizedText"
+ },
+ "{count} GPS-pont": {
+  "en": "{count} GPS points",
+  "f": "WearGpsText193"
+ },
+ "{count} fogadott GPS-minta": {
+  "en": "{count} received GPS fixes",
+  "f": "WearGpsText193"
+ },
+ "± Kézi időbeállítás": {
+  "en": "± Set time manually",
+  "f": "WearLocalizedText"
+ },
+ "··· Menü": {
+  "en": "··· Menu",
+  "f": "WearLocalizedText"
+ },
+ "Állapot": {
+  "en": "Status",
+  "f": "WearLocalizedText"
+ },
+ "Átadás": {
+  "en": "Hand over",
+  "f": "WearOwnershipText193"
+ },
+ "Átadás a telefonnak: a telefonos edzés megnyitása": {
+  "en": "Hand over to phone: open the phone workout",
+  "f": "WearOwnershipText193"
+ },
+ "Átadás folyamatban…": {
+  "en": "Handing over…",
+  "f": "WearOwnershipText193"
+ },
+ "Átadás újrapróbálása": {
+  "en": "Retry transfer",
+  "f": "WearOwnershipText193"
+ },
+ "Átlagpulzus": {
+  "en": "Average heart rate",
+  "f": "WearLocalizedText"
+ },
+ "Átlagpulzus: %s bpm": {
+  "en": "Average heart rate: %s bpm",
+  "f": "raw"
+ },
+ "Átvétel": {
+  "en": "Take over",
+  "f": "WearOwnershipText193"
+ },
+ "Átvétel kérése…": {
+  "en": "Requesting takeover…",
+  "f": "WearOwnershipText193"
+ },
+ "Élő pulzus": {
+  "en": "Live heart rate",
+  "f": "WearLocalizedText"
+ },
+ "Érintészár": {
+  "en": "Touch lock",
+  "f": "WearTouchLock189"
+ },
+ "Érvénytelen edzésindítás. Nyisd meg az aktuális edzést.": {
+  "en": "Invalid workout start. Open the current workout.",
+  "f": "raw"
+ },
+ "ÓRÁN MÉRT ADATOK": {
+  "en": "WATCH MEASUREMENTS",
+  "f": "WearLocalizedText"
+ },
+ "Órán megőrizve": {
+  "en": "Kept on watch",
+  "f": "WearLocalizedText"
+ },
+ "Órán mentve": {
+  "en": "Saved on watch",
+  "f": "WearSaveSyncText"
+ },
+ "Órán észlelt szakaszok összesen": {
+  "en": "Watch-observed intervals, total",
+  "f": "WearDailyHealthScreen"
+ },
+ "Órás mérés kikapcsolva.": {
+  "en": "Watch recording is off.",
+  "f": "raw"
+ },
+ "Órás mérés kikapcsolva. Az Órás mérések oldalon bekapcsolhatod.": {
+  "en": "Watch recording is off. You can enable it on the Watch measurements page.",
+  "f": "raw"
+ },
+ "Órás mérések": {
+  "en": "Watch measurements",
+  "f": "WearLocalizedText"
+ },
+ "Órás méréshez engedély szükséges.": {
+  "en": "Permission is needed for watch recording.",
+  "f": "raw"
+ },
+ "Órás mérési idő: %s s": {
+  "en": "Watch recording time: %s s",
+  "f": "raw"
+ },
+ "Órás napi adatok": {
+  "en": "Watch daily data",
+  "f": "WearDailyHealthScreen"
+ },
+ "Önálló órás útvonalrögzítés": {
+  "en": "Independent watch route recording",
+  "f": "WearGpsText193"
+ },
+ "Összes energia": {
+  "en": "Total energy",
+  "f": "WearLocalizedText"
+ },
+ "Összes mért energia: %s kcal": {
+  "en": "Total measured energy: %s kcal",
+  "f": "raw"
+ },
+ "Összesen · Health Connect": {
+  "en": "Total · Health Connect",
+  "f": "WearDailyHealthScreen"
+ },
+ "Összesen · Samsung Health": {
+  "en": "Total · Samsung Health",
+  "f": "WearDailyHealthScreen"
+ },
+ "Összvolumen": {
+  "en": "Total volume",
+  "f": "WearFinishPreview"
+ },
+ "Újrakapcsolódás a méréshez…": {
+  "en": "Reconnecting to recording…",
+  "f": "raw"
+ },
+ "Újrakapcsolódás…": {
+  "en": "Reconnecting…",
+  "f": "raw"
+ },
+ "Újrapróba": {
+  "en": "Retry",
+  "f": "WearLocalizedText"
+ },
+ "Újrapróbálás": {
+  "en": "Retry",
+  "f": "WearSaveSyncText"
+ },
+ "Útvonalrögzítés folyamatban": {
+  "en": "Recording route",
+  "f": "WearGpsText193"
+ },
+ "Útvonalrögzítés indítása": {
+  "en": "Start route recording",
+  "f": "WearGpsText193"
+ },
+ "Útvonalrögzítés szünetel": {
+  "en": "Route recording paused",
+  "f": "WearGpsText193"
+ },
+ "összes": {
+  "en": "total",
+  "f": "WearDailyHealthScreen"
+ },
+ "‹ Előző": {
+  "en": "‹ Previous",
+  "f": "WearLocalizedText"
+ },
+ "‹ Főmenü": {
+  "en": "‹ Main menu",
+  "f": "WearLocalizedText"
+ },
+ "‹ Heti naptár": {
+  "en": "‹ Weekly calendar",
+  "f": "WearLocalizedText"
+ },
+ "‹ Kezdőlap": {
+  "en": "‹ Home",
+  "f": "WearLocalizedText"
+ },
+ "‹ Mérések": {
+  "en": "‹ Measurements",
+  "f": "WearLocalizedText"
+ },
+ "‹ Napló": {
+  "en": "‹ Journal",
+  "f": "WearLocalizedText"
+ },
+ "‹ Vissza": {
+  "en": "‹ Back",
+  "f": "WearGpsText193"
+ },
+ "⌚ Átvétel": {
+  "en": "⌚ Take over",
+  "f": "WearOwnershipText193"
+ },
+ "■ Vége": {
+  "en": "■ End",
+  "f": "WearOwnershipText193"
+ },
+ "▶ Edzés indítása": {
+  "en": "▶ Start workout",
+  "f": "WearLocalizedText"
+ },
+ "▶ Folytatás": {
+  "en": "▶ Resume",
+  "f": "raw"
+ },
+ "▶ Megnyitás": {
+  "en": "▶ Open",
+  "f": "raw"
+ },
+ "✓ %d/%d sorozat rögzítve": {
+  "en": "✓ %d/%d sets recorded",
+  "f": "WearLocalizedText"
+ },
+ "✓ Bal idő rögzítése": {
+  "en": "✓ Record left time",
+  "f": "WearLocalizedText"
+ },
+ "✓ Idő rögzítése": {
+  "en": "✓ Record time",
+  "f": "WearLocalizedText"
+ },
+ "✓ Jobb idő rögzítése": {
+  "en": "✓ Record right time",
+  "f": "WearLocalizedText"
+ },
+ "✓ Mentés": {
+  "en": "✓ Save",
+  "f": "WearLocalizedText"
+ },
+ "✓ Teljesítve": {
+  "en": "✓ Completed",
+  "f": "WearLocalizedText"
+ },
+ "📱 Telefonra": {
+  "en": "📱 To phone",
+  "f": "WearOwnershipText193"
+ },
+ "📱 Átadás": {
+  "en": "📱 Hand over",
+  "f": "WearOwnershipText193"
+ }
+}

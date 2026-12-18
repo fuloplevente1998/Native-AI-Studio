@@ -57,8 +57,11 @@ internal fun rememberWearDailyHealth(): WearDailyUi {
     return WearDailyUi(data, enabled, registered, toggle, passivePulse)
 }
 
-private fun dailyText(hu: String, en: String, de: String, ro: String) = when (java.util.Locale.getDefault().language) {
-    "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+private fun dailyText(hu: String, en: String, de: String, ro: String): String {
+    WearOverlay.tr(hu)?.let { return it }
+    return when (java.util.Locale.getDefault().language) {
+        "hu" -> hu; "de" -> de; "ro" -> ro; else -> en
+    }
 }
 
 @Composable

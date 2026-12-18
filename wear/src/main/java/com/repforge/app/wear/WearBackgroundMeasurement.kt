@@ -112,10 +112,10 @@ internal object WearBackgroundMeasurement {
             skip(entry,"duplicate");return
         }
         lastAttempt=entry
-        fun foreground() { WearDiagnostics510.log("request","foregroundRequired");noStart("foregroundRequired");WearLiveHealth.publish(context,id,"foregroundRequired","Az órás méréshez nyisd meg a TrainPilotot.") }
+        fun foreground() { WearDiagnostics510.log("request","foregroundRequired");noStart("foregroundRequired");WearLiveHealth.publish(context,id,"foregroundRequired",wearText("Az órás méréshez nyisd meg a TrainPilotot.")) }
         if(!WearHealthStore.enabled(context)) {
             skip(entry,"disabled");noStart("disabled")
-            WearLiveHealth.publish(context,id,"disabled","Órás mérés kikapcsolva.")
+            WearLiveHealth.publish(context,id,"disabled",wearText("Órás mérés kikapcsolva."))
             return
         }
         val config=wearRecordingRequestForWorkout(workout,WearHealthStore.gps(context))

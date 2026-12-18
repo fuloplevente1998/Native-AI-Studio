@@ -108,8 +108,8 @@ internal fun WearHomeDashboard(
     val clock = java.time.format.DateTimeFormatter.ofPattern("HH:mm")
         .withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(now))
     val language = java.util.Locale.getDefault().language
-    val phoneCaption = when (language) { "hu" -> "Telefon"; "de" -> "Telefon"; "ro" -> "Telefon"; else -> "Phone" }
-    val settingsCaption = when (language) { "hu" -> "Beáll."; "de" -> "Einst."; "ro" -> "Setări"; else -> "Settings" }
+    val phoneCaption = WearOverlay.tr("Telefon", language) ?: when (language) { "hu" -> "Telefon"; "de" -> "Telefon"; "ro" -> "Telefon"; else -> "Phone" }
+    val settingsCaption = wearText("Beáll.", language)
     val connection = when (phoneConnected) { true -> "●"; false -> "○"; null -> "…" }
     val stepPercent = wearDailyStepPercent(dailyHealth.steps, home?.dailyStepsGoal)
     val stepsCurrent = wearDailyStepsFresh(dailyHealth.stepsAt, now)

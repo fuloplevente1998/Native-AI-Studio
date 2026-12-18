@@ -4,16 +4,20 @@ import java.util.Locale
 
 /** Existing Wear UI localization follows the watch locale; no new phone sync protocol. */
 internal fun wearText(hu: String, language: String = Locale.getDefault().language): String {
-    val index = when (language) { "hu" -> return hu; "de" -> 1; "ro" -> 2; else -> 0 }
+    if (language == "hu") return hu
+    // FIXES 205: a shipped Wear overlay language wins over the built-in selection.
+    WearOverlay.tr(hu, language)?.let { return it }
+    val index = when (language) { "de" -> 1; "ro" -> 2; else -> 0 }
     wearTranslations[hu]?.get(index)?.let { return it }
     // These are UI format strings, never translated program/exercise identifiers.
+    fun component(key: String) = WearOverlay.tr(key, language) ?: wearTranslations.getValue(key)[index]
     for (prefix in listOf("Adat", "Sorozat")) {
-        if (hu.startsWith("$prefix ")) return wearTranslations.getValue(prefix)[index] + hu.removePrefix(prefix)
+        if (hu.startsWith("$prefix ")) return component(prefix) + hu.removePrefix(prefix)
     }
     if (hu.matches(Regex("[0-9]+/[0-9]+ sorozat kész")))
-        return hu.substringBefore(' ') + " " + wearTranslations.getValue("sorozat kész")[index]
+        return hu.substringBefore(' ') + " " + component("sorozat kész")
     if (hu.matches(Regex("[0-9]+ gyakorlat.*")))
-        return hu.replace("gyakorlat", wearTranslations.getValue("gyakorlat")[index])
+        return hu.replace("gyakorlat", component("gyakorlat"))
     return hu
 }
 
@@ -23,6 +27,7 @@ private val wearTranslations = mapOf(
     "Mára nincs átvett naptáradat" to listOf("No calendar data received for today", "Keine Kalenderdaten für heute", "Nu există date de calendar pentru azi"),
     "Mai nap" to listOf("Today’s schedule", "Heute", "Ziua de azi"),
     "Ma" to listOf("Today", "Heute", "Astăzi"),
+    "%d. hét" to listOf("Week %d", "KW %d", "Săpt. %d"),
     "%d. sorozat • %s" to listOf("Set %d • %s", "Satz %d • %s", "Seria %d • %s"),
     "Szünet · %s" to listOf("Paused · %s", "Pausiert · %s", "Întrerupt · %s"),
     "Pihenő %s" to listOf("Rest %s", "Pause %s", "Pauză %s"),
@@ -65,6 +70,7 @@ private val wearTranslations = mapOf(
     "%d sorozat bekerül a naplóba.\nRészleges edzés is menthető." to listOf("%d sets will be saved to the journal.\nPartial workouts can be saved.", "%d Sätze werden im Tagebuch gespeichert.\nTeiltrainings können gespeichert werden.", "%d serii vor fi salvate în jurnal.\nSe pot salva și antrenamente parțiale."),
     "Mérés szünetel" to listOf("Recording paused", "Messung pausiert", "Măsurare întreruptă"),
     "Mérés indul" to listOf("Starting recording", "Messung startet", "Măsurarea pornește"),
+    "Mérés indul…" to listOf("Starting…", "Messung startet…", "Măsurarea pornește…"),
     "Mérési hiba" to listOf("Recording error", "Messfehler", "Eroare de măsurare"),
     "Mérésre vár" to listOf("Waiting to record", "Warten auf Messung", "Se așteaptă măsurarea"),
     "EDZÉS" to listOf("WORKOUT", "TRAINING", "ANTRENAMENT"),
@@ -135,6 +141,7 @@ private val wearTranslations = mapOf(
     "Megkezdett edzés törlése" to listOf("Discard workout", "Training verwerfen", "Renunță la antrenament"),
     "Edzésnapló" to listOf("Workout journal", "Trainingstagebuch", "Jurnal de antrenamente"),
     "Beállít." to listOf("Settings", "Einstell.", "Setări"),
+    "Beáll." to listOf("Settings", "Einst.", "Setări"),
     "Beállítás" to listOf("Settings", "Einstell.", "Setări"),
     "%d sorozat bekerül a naplóba." to listOf("%d sets will be saved to the journal.", "%d Sätze werden im Tagebuch gespeichert.", "%d serii vor fi salvate în jurnal."),
     "Részletek" to listOf("Details", "Details", "Detalii"),

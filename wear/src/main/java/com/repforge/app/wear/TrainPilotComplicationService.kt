@@ -8,7 +8,7 @@ class TrainPilotComplicationService : ComplicationDataSourceService() {
         val state=WearSurfaces.glance(this)
         listener.onComplicationData(data(request.complicationType,state,true))
     }
-    override fun getPreviewData(type: ComplicationType): ComplicationData? = data(type,WearGlance("Alap A","3 rögzített sorozat","2/7","workout"),false)
+    override fun getPreviewData(type: ComplicationType): ComplicationData? = data(type,WearGlance("Alap A",wearFormat("%d rögzített sorozat",3),"2/7","workout"),false)
     private fun data(type: ComplicationType,state: WearGlance,tap: Boolean): ComplicationData? {
         val description=PlainComplicationText.Builder("TrainPilot: ${state.title}, ${state.detail}").build()
         val action=if(tap)WearSurfaces.launch(this)else null
