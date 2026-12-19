@@ -163,7 +163,7 @@ internal suspend fun TrainPilotViewModel.presentCanonicalWorkout(requested: JSON
     }
     val currentIndex = frame.optInt("currentExercise").coerceIn(exercises.indices)
     val first = exercises[currentIndex]
-    val target = targetSubScreenForExercise(first)
+    val target = if (com.repforge.app.WatchOutdoorReturn.target(frame) != null) SubScreen.ACTIVE_OUTDOOR_GPS else targetSubScreenForExercise(first)
     _uiState.update { state ->
         val session = com.repforge.app.StudioRestTimer.forSession(state, frame.getString("workoutId"), frame.getLong("generation"))
         session.copy(

@@ -35,6 +35,7 @@ fun TrainPilotViewModel.finishAndSaveWorkout() {
     _uiState.update { it.copy(isSavingWorkout = true) }
     scope.launch(Dispatchers.IO) {
         try {
+            var watchMeasurement: com.repforge.app.WatchOutdoorReturn.Measurement? = null
             val activeToFinalize = withContext(Dispatchers.Main.immediate) {
                 // Never fabricate a GPS set, a start timestamp or a replacement workout.
                 if (com.repforge.app.NativePhoneReturnInstallation.requiresInstallation(ActiveWorkoutStore.current(ctx)))
@@ -46,7 +47,12 @@ fun TrainPilotViewModel.finishAndSaveWorkout() {
                     val sets = exercises.getJSONObject(index).getJSONArray("sets")
                     (0 until sets.length()).count { sets.getJSONObject(it).optBoolean("done") }
                 }
-                check(completed > 0 || com.repforge.app.StudioOutdoorFinish.canSaveTimeOnly(current)) {
+                if (com.repforge.app.WatchOutdoorReturn.target(current) != null) {
+                    watchMeasurement = withContext(Dispatchers.IO) {
+                        runCatching { com.repforge.app.WatchOutdoorReturn.read(ctx, current) }.getOrNull()
+                    }
+                }
+                check(completed > 0 || com.repforge.app.StudioOutdoorFinish.canSaveTimeOnly(current) || watchMeasurement != null) {
                     tr("Nincs hitelesen mért idő vagy rögzített sorozat. A mérés elvethető, de üres edzés nem menthető.",
                         "There is no verified measured time or recorded set. The measurement can be discarded, but an empty workout cannot be saved.",
                         "Es gibt weder eine verlässlich gemessene Zeit noch einen erfassten Satz. Die Messung kann verworfen werden, ein leeres Training lässt sich aber nicht speichern.",
@@ -68,16 +74,17 @@ fun TrainPilotViewModel.finishAndSaveWorkout() {
             }
             val workoutId = activeToFinalize.getString("workoutId")
             val workoutTitle = activeToFinalize.optString("programName", "Edzés")
-            val isOutdoorSession = state.activeWorkoutSubScreen == SubScreen.ACTIVE_OUTDOOR_GPS
-            val exercises = activeToFinalize.getJSONArray("exercises")
-            val totalCompletedSets = (0 until exercises.length()).sumOf { i ->
-                val sets = exercises.getJSONObject(i).getJSONArray("sets")
-                (0 until sets.length()).count { sets.getJSONObject(it).optBoolean("done") }
-            }
+            val isOutdoorSession = state.activeWorkoutSubScreen == SubScreen.ACTIVE_OUTDOOR_GPS || watchMeasurement != null
             // From here the workout is saved durably: a configuration change (the Activity scope is cancelled)
             // must not stop it between the write, the Room read-back and the state update.
             withContext(NonCancellable) {
-                val saved = TrainPilotWorkoutFinalization(ctx, db).finishWorkout(activeToFinalize)
+                val saved = TrainPilotWorkoutFinalization(ctx, db).finishWorkout(activeToFinalize, watchMeasurement = watchMeasurement)
+                val exercises = saved.history.getJSONArray("exercises")
+                val totalCompletedSets = (0 until exercises.length()).sumOf { i ->
+                    val sets = exercises.getJSONObject(i).getJSONArray("sets")
+                    (0 until sets.length()).count { sets.getJSONObject(it).optBoolean("done") }
+                }
+
 
                 // Verify persistence by querying Room directly and build LoggedWorkoutEntry from Room truth
                 val finalWorkoutId = saved.history.optString("workoutId", workoutId)

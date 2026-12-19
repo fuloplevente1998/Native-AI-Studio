@@ -234,7 +234,7 @@ class Fixes193AuditRegressionTest {
     @Test fun finishAndWeightWritesRunInNonCancellable() {
         val finish = app("com/example/ui/viewmodel/VmFinishWorkout.kt")
         val guarded = finish.indexOf("withContext(NonCancellable)")
-        val write = finish.indexOf("TrainPilotWorkoutFinalization(ctx, db).finishWorkout(activeToFinalize)")
+        val write = finish.indexOf("TrainPilotWorkoutFinalization(ctx, db).finishWorkout(activeToFinalize, watchMeasurement = watchMeasurement)")
         assertTrue("the finalization call must sit inside the NonCancellable block", guarded in 0 until write)
         assertTrue(finish.contains("import kotlinx.coroutines.NonCancellable"))
         val weight = app("com/example/ui/viewmodel/VmHealthWeight.kt")

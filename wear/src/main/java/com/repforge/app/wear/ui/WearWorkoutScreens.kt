@@ -333,12 +333,6 @@ internal fun WorkoutPanel(
             pinned = { WearPinnedPulse(workout, health) },
             footer = footer,
         ) { compact -> CompositionLocalProvider(LocalWorkoutHandover provides handover) {
-            if(workout.ownershipProtocol193==1&&WearGps193.distance(workout.exercise))LocalGpsShortcut216.current?.let { shortcut ->
-                val code=shortcut.state.takeIf {it in listOf("idle","acquiring","recording","paused","stopped","permission","locationOff","storage","unavailable","interrupted","deleted")} ?: "idle"
-                Text((if(shortcut.restSeconds>0)WearMenu216.text("rest")+" "+formatSeconds(shortcut.restSeconds)+"\n" else "")+"GPS: "+WearGpsText193.text(code),color=Gold,fontSize=10.sp,textAlign=TextAlign.Center,
-                    modifier=Modifier.fillMaxWidth().heightIn(min=40.dp).clickable(role=Role.Button,onClick=shortcut.open)
-                        .testTag("wear-gps-shortcut216").padding(4.dp))
-            }
             content(compact, showPrevious)
         } }
     }
@@ -470,7 +464,7 @@ internal fun AutomaticTimedSetScreen(workout: WearWorkout,restRemaining: Int,hea
                 Modifier.weight(1f,fill=false).testTag("wear-automatic-clock")
                     .clickable(enabled=command!=null&&a.phase!="complete",role=Role.Button){command?.invoke(if(waiting)"start" else if(a.paused)"resume" else "pause")}
                     .semantics { contentDescription=if(waiting)wearText("Automata munkaszakasz indítása") else if(a.paused)wearText("Automata folytatása") else wearText("Automata szüneteltetése") })
-            Text(label+if(a.rounds>1)wearFormat(" · %d/%d. kör", if(waiting) 1 else a.round, a.rounds) else "",color=Muted,
+            if (workout.hasRouteControl()) WearGpsTile(workout) else Text(label+if(a.rounds>1)wearFormat(" · %d/%d. kör", if(waiting) 1 else a.round, a.rounds) else "",color=Muted,
                 fontSize=9.sp,lineHeight=10.sp,maxLines=1,overflow=TextOverflow.Ellipsis,
                 textAlign=TextAlign.Center,modifier=Modifier.weight(1f))
         }
@@ -512,6 +506,7 @@ internal fun CurrentSetScreen(
             }
             WearQuickUndo(workout)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                WearGpsTile(workout)
                 if (workout.exercise?.loadType != "bodyweight")
                     ValueTile(set?.weight?.ifBlank { "0" } ?: "0", "kg", Modifier.weight(1f), editable) { onEdit("weight") }
                 ValueTile(set?.reps?.ifBlank { "0" } ?: "0", wearText("ismétlés"), Modifier.weight(1f), editable) { onEdit("reps") }

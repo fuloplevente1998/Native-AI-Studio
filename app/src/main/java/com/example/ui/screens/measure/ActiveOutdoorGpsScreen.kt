@@ -72,6 +72,15 @@ fun ActiveOutdoorGpsScreen(
     val palette = LocalTrainPilotPalette.current
     val context = LocalContext.current
 
+    val frame by ActiveWorkoutStore.snapshotFlow.collectAsState()
+    val returned = frame?.takeIf { it.optBoolean("active") && it.optString("workoutId") == uiState.activeWorkoutId }
+    val watchTarget = com.repforge.app.WatchOutdoorReturn.target(returned)
+    if (returned != null && watchTarget != null) {
+        WatchOutdoorDashboard(returned, watchTarget, uiState, strings, onBack, onOpenSettings,
+            onPauseMeasurement, onUpdateOutdoorMetrics, onSelectMeasurementMode)
+        return
+    }
+
     // Observe canonical DistanceTrackingService state flow
     val serviceState by com.repforge.app.DistanceTrackingService.gpsStateFlow.collectAsState()
     val initialSnap = remember { com.repforge.app.DistanceTrackingService.snapshot(context) }

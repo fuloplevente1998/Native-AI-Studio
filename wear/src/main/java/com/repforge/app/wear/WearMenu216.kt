@@ -3,7 +3,7 @@ package com.repforge.app.wear
 import android.content.Context
 
 internal object WearMenu216 {
-    private val outdoor = setOf("running", "jogging", "walking", "hiking", "cycling", "inline-skating")
+    private val outdoor = com.repforge.shared.OutdoorActivities.ids
     fun eligible(id: String, distance: Boolean) = distance && id in outdoor
     fun eligible(ex: WearExercise?) = ex != null && eligible(ex.id, WearGps193.distance(ex))
     fun eligible(ex: WatchHomeExercise?) = ex != null && eligible(ex.id, ex.measurementType == "distance" || ex.repUnit in listOf("km", "m"))

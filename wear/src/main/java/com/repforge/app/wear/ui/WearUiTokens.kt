@@ -28,6 +28,6 @@ internal val LocalUndo = compositionLocalOf<((String)->Unit)?> { null }
 internal val LocalTouchLock189 = compositionLocalOf<(() -> Unit)?> { null }
 internal val LocalEditorSave = compositionLocalOf<((String,Double,String)->Boolean)?> { null }
 internal data class GpsLaunch216(val activityId: String, val start: () -> Unit)
-internal data class GpsShortcut216(val state: String, val restSeconds: Int = 0, val open: () -> Unit)
+internal data class GpsShortcut216(val state: String, val start: (() -> Unit)?, val open: () -> Unit)
 internal val LocalGpsShortcut216 = compositionLocalOf<GpsShortcut216?> { null }
 internal val LocalOwnership193 = compositionLocalOf<WearWorkout?> { null }

@@ -104,21 +104,25 @@ internal fun TimedSetScreen(
             if (set.done || (timer.startedAt == 0L && elapsed == 0L)) fieldValue(set, field).toInt()
             else (elapsed / 1000).toInt()
         // 3.6: one fixed-size face. Start, pause, resume and stop only change the drawn glyph.
-        WearTimerFace(
-            wearTimerGlyph(set.done, timer.startedAt > 0 || restRemaining > 0),
-            formatSeconds(displayed),
-            White,
-            Modifier.fillMaxWidth()
-                .background(Card, RoundedCornerShape(10.dp))
-                .clickable(enabled = restRemaining == 0 && !set.done, role = Role.Button) {
-                    timer = WearStopwatchStore.save(context, timer.toggle())
-                }
-                .semantics {
-                    contentDescription =
-                        if (timer.startedAt > 0) wearText("Stopper szüneteltetése")
-                        else wearText("Stopper indítása")
-                },
-        )
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            WearTimerFace(
+                wearTimerGlyph(set.done, timer.startedAt > 0 || restRemaining > 0),
+                formatSeconds(displayed),
+                White,
+                Modifier.weight(1f)
+                    .background(Card, RoundedCornerShape(10.dp))
+                    .clickable(enabled = restRemaining == 0 && !set.done, role = Role.Button) {
+                        timer = WearStopwatchStore.save(context, timer.toggle())
+                    }
+                    .semantics {
+                        contentDescription =
+                            if (timer.startedAt > 0) wearText("Stopper szüneteltetése")
+                            else wearText("Stopper indítása")
+                    },
+            )
+            WearGpsTile(workout)
+        }
         WearQuickUndo(workout)
     }
 }
