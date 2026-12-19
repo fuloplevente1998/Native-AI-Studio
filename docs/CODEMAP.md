@@ -91,7 +91,7 @@ nagy fájlok sorai frissülnek.
 | Funkció | Fájl |
 |---|---|
 | Trendgrafikon | `rf/ui/progress/TrendCanvas.kt` |
-| Napló lista, edzés részletei, térkép | `ex/ui/screens/log/LogTabScreen.kt`, `ex/ui/screens/log/LogWorkoutDetailScreen.kt`, `ex/ui/screens/log/LogRouteMapScreen.kt` |
+| Napló lista, edzés részletei, térkép | `ex/ui/screens/log/LogTabScreen.kt`, `ex/ui/screens/log/JournalEntryFilter.kt` (teszt `JournalEntryFilterTest`), `ex/ui/screens/log/LogWorkoutDetailScreen.kt`, `ex/ui/screens/log/LogRouteMapScreen.kt` |
 | Fejlődés, volumen, izomtérkép; Liquid: a Fotók fül is ugyanazt a folyékony cseppet kapja (FIXES 187/A: `photosPressed`, `openSheetRoute`, `PHOTOS_DROP_GRACE_MS`; teszt `Fixes187RegressionTest`) | `ex/ui/screens/progress/ProgressTabScreen.kt`, `ex/ui/screens/progress/ProgressVolumeAndMuscle.kt`, `ex/ui/screens/StudioVolumeChart.kt`. A Fejlődés, a naplózott edzés és a gyakorlatrészletek közös terhelési ábrája: `ex/ui/components/visual/MuscleHeatmapCard.kt`, `rf/ui/progress/NativeMuscleLoadVisual.kt`, `exercise_anatomy_full.webp`; regresszió: `StudioProgressUiRegressionTest` |
 | Statisztikák, kardió | `ex/ui/screens/StudioStatisticsScreen.kt`, `rf/ui/progress/NativeCardio*` |
 | Magasságot animáló kártyák üvege (FIXES 193 átnézés/E): nyitva és a záródás közben korlátos festék, csak a nyugvó zárt kártya kap élő lencsét (Beállítások témák, Google-felhő kártya, Fejlődés volumen és tanács kártya, izomtérkép) | `ex/ui/theme/ExpandableGlassMaterial.kt` (`expandableGlassMaterial`, `expandableGlassIsLive`, `EXPANDABLE_GLASS_CLOSE_MOTION_MS`); teszt `Fixes193AuditRegressionTest` |
