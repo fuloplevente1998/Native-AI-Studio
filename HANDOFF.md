@@ -6,9 +6,9 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 ## Audit – Drive és Wear adatmegőrzés (fix/audit-drive-wear-durability, alap a45cae99)
 - Hiányos Drive-lista és kért mentés hibájánál leállás, törlés előtt a megmaradó és a régi példányok ellenőrzése. Többletletöltés lehet, ha háromnál több mentés van.
 - Wear parancssor és nyugták ellenőrzése, hibás írás visszaállítása, megtelt sornál az eredeti DataItem megmarad. A sérült tartalom helyreállítása külön feladat.
-- C tesztlista PR-szűrője javítva. 20 helyi Python-ellenőrzés zöld. A 2. kör a Drive-időpontokat és a megőrzést egységesen rendezi, a 48 archív helyet az eszközönkénti legrégebbiek után időrendben tölti fel a legújabbaktól kezdve.
-- A mérési sáv a kijelzéskor is ellenőrzi a minta korát és a pulzust. Hiányzó kalóriaadatnál csak pulzus látszik. 4. kör – Wear GPS-minták mentése és állapotellenőrzés közös háttérszálon. Lezáráskor az éppen futó írásra várunk. Tesztelendő a késői pont, újraindítás, engedély-visszavonás és telefonra átadás.
+- C tesztlista PR-szűrője javítva. 20 helyi Python-ellenőrzés zöld. A 2. kör a Drive-időpontokat és a megőrzést egységesen rendezi, a 48 archív helyet az eszközönkénti legrégebbiek után időrendben tölti fel a legújabbaktól kezdve. A mérési sáv a kijelzéskor is ellenőrzi a minta korát és a pulzust. Hiányzó kalóriaadatnál csak pulzus látszik. 4. kör – Wear GPS-minták mentése és állapotellenőrzés közös háttérszálon. Lezáráskor az éppen futó írásra várunk. Tesztelendő a késői pont, újraindítás, engedély-visszavonás és telefonra átadás.
 - 3. kör – Room v1 sémaexport, összevetés a kiadott APK SQL-jével, újranyitási teszt és Drive-hibafordítás. A séma és az app verziója változatlan. Következő a PR CI, a generált 1.json ellenőrzése és megőrzése, majd készülékes újraküldés, lezárt kijelzős mérés és tesztfiókos helyreállítás.
+- 5. kör – 27 régi fájl, 22 használaton kívüli Gradle-alias és 16 verziókulcs eltávolítva. A NativeMainMenu és a friendlyHealthSourceName megmaradt. Az átfedő f37d8ce3 ágat ne olvaszd rá. Az öt kör 31 új JVM-tesztje CI-re vár.
 - [1.7.14 korábbi átadás](docs/archive/HANDOFF_2026-12-19_1.7.14.md)
 
 ## FIXES 209 – óra mérés elakadása (#600) + overlay nyelvváltás villogása (#601) (ág `fix/wear-sync-601-nyelv`, draft PR; nincs verzióemelés)

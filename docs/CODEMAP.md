@@ -31,7 +31,7 @@ nagy fájlok sorai frissülnek.
 | Témák/paletták, színek | `ex/ui/theme/TrainPilotPalettes.kt`, `Theme.kt`, `rf/ui/theme/NativeThemeTokens.kt` |
 | Közös kijelölés és telt gomb feliratkontraszt (#349) | `ex/ui/theme/ThemeSelectionColors.kt`, teszt `app/src/test/java/com/example/ThemeSelection349Test.kt` |
 | Saját téma (#350): modell, kontrasztfeloldás, hordozható JSON | `ex/ui/theme/CustomThemeDraft.kt`, `CustomThemeResolver.kt`, `CustomThemeCodec.kt` |
-| Kyant Liquid Glass – jóváhagyott main-alapú K0–K5 integráció | `docs/KYANT_GLASS_PLAN.md`; K0: `gradle/libs.versions.toml`, `app/build.gradle.kts`, `rf/ui/journal/ExternalRoutePreview.kt`, `app/src/main/assets/third-party-licenses/kyant-backdrop-NOTICE.txt`, `.github/workflows/trainpilot-android-ci.yml` |
+| Kyant Liquid Glass – jóváhagyott main-alapú K0–K5 integráció | `docs/KYANT_GLASS_PLAN.md`; K0: `gradle/libs.versions.toml`, `app/build.gradle.kts`, `app/src/main/assets/third-party-licenses/kyant-backdrop-NOTICE.txt`, `.github/workflows/trainpilot-android-ci.yml` |
 | Kyant központi anyagszerepek / ablakhoz kötött rétegek (K1) | `ex/ui/theme/KyantMaterialSpec.kt` (Panel, Tile, Navigation, Selection, Button, Input, Overlay; 0–100), `KyantGlass.kt` (public Backdrop API, scene/content guard), `GlassAwareScaffold.kt`, `TrainPilotGlassEngine.kt`, `GlassContentBackdrop.kt`, `ex/ui/components/TrainPilotModalBottomSheet.kt`; `app/src/test/java/com/example/KyantMaterialSpecTest.kt` |
 | Ötödik Liquid Glass család (#350) | `ex/ui/theme/LiquidGlassPalettes.kt`, `TrainPilotGlassEngine.kt`, `GlassContentBackdrop.kt`, `GlassAwareScaffold.kt`, `ex/ui/components/common/LiquidGlassControl.kt`, `StudioPaletteCategories.kt`; terv és aktuális hatókör: `docs/LIQUID_GLASS_THEMES.md` |
 | Liquid Glass optika/motor (#373): csúszka→paraméter leképezés, kapu, mozgásszabályok; AGSL forrás + egyszer fordított programok; lap/kártya anyag; élő tartalom-lencse; csúszó nav pill; nyomás-rugó | `ex/ui/theme/GlassOptics.kt`, `GlassShaders.kt`, `TrainPilotGlassEngine.kt`, `GlassContentBackdrop.kt`, `GlassMotionState.kt`, `ex/ui/components/common/GlassSelectionPill.kt`, `rf/ui/theme/TrainPilotPressFeedback.kt` (`glassPressMotion`); érintési lencse-buborék `ex/ui/theme/GlassTouchBubble.kt`; teszt `app/src/test/java/com/example/LiquidGlassOptics373Test.kt`, `LiquidGlassNav373Test.kt` |
@@ -73,6 +73,7 @@ nagy fájlok sorai frissülnek.
 ## Aktív edzés, mérés
 | Funkció | Fájl |
 |---|---|
+| Intervallumok beállítása | `rf/ui/workout/IntervalOptions.kt` |
 | Erő / időzített / kétoldalas / kültéri GPS képernyő | `ex/ui/screens/measure/Active{Strength,Timed,Bilateral}WorkoutScreen.kt`, `ex/ui/screens/measure/ActiveOutdoorGpsScreen.kt`, közös: `ex/ui/screens/measure/MeasurementShared.kt` |
 | Felső sáv, „Legutóbb” sor; [📱\|⌚] váltó marad nem elérhető órával is (szürke óra-fél, `TrainPilotUiState.showWatchHandoverTile`, FIXES 186/A) | `ex/ui/components/StudioActiveWorkoutTop.kt`, `StudioWorkoutHandoverBar.kt`; teszt `StudioProgressUiRegressionTest` (`stickyHandoverUsesRealDirectionAndDisablesPendingCommands`, `unreachableWatchKeepsTheHandoverTileInOneRowAndWithoutTheWatchFeatureOnlyTheShortLabelStays`) |
 | Pihenő dokk / kompakt pihenő | `ex/ui/components/StudioRestTimerDock.kt`, `StudioCompactRestControls.kt`, `rf/StudioRestTimer.kt`; görgetésfüggő nagy/kompakt (csak felhasználói görgetés): `ex/ui/components/RestDockScrollSizing.kt` |
@@ -89,6 +90,7 @@ nagy fájlok sorai frissülnek.
 ## Napló, fejlődés, statisztika
 | Funkció | Fájl |
 |---|---|
+| Trendgrafikon | `rf/ui/progress/TrendCanvas.kt` |
 | Napló lista, edzés részletei, térkép | `ex/ui/screens/log/LogTabScreen.kt`, `ex/ui/screens/log/LogWorkoutDetailScreen.kt`, `ex/ui/screens/log/LogRouteMapScreen.kt` |
 | Fejlődés, volumen, izomtérkép; Liquid: a Fotók fül is ugyanazt a folyékony cseppet kapja (FIXES 187/A: `photosPressed`, `openSheetRoute`, `PHOTOS_DROP_GRACE_MS`; teszt `Fixes187RegressionTest`) | `ex/ui/screens/progress/ProgressTabScreen.kt`, `ex/ui/screens/progress/ProgressVolumeAndMuscle.kt`, `ex/ui/screens/StudioVolumeChart.kt`. A Fejlődés, a naplózott edzés és a gyakorlatrészletek közös terhelési ábrája: `ex/ui/components/visual/MuscleHeatmapCard.kt`, `rf/ui/progress/NativeMuscleLoadVisual.kt`, `exercise_anatomy_full.webp`; regresszió: `StudioProgressUiRegressionTest` |
 | Statisztikák, kardió | `ex/ui/screens/StudioStatisticsScreen.kt`, `rf/ui/progress/NativeCardio*` |
@@ -101,6 +103,7 @@ nagy fájlok sorai frissülnek.
 ## Egészség, súly, Coach
 | Funkció | Fájl |
 |---|---|
+| Alvásidő, számok és adatforrások megjelenítése | `rf/ui/health/HealthRecordFormatters.kt`, tesztek `HealthSourceLabelTest`, `HealthRecordFormattersTest` |
 | Egészség fül (+ közös segédek `health/HealthScreenShared.kt`) | `ex/ui/screens/health/HealthTabScreen.kt` |
 | Forrásválasztás, szinkron részletei, intervallum chipek | `ex/ui/screens/health/HealthSourcesContent.kt` |
 | Testsúlynapló, fotó | `ex/ui/screens/health/HealthWeightAndGoals.kt` (`WeightLogBody`), `rf/ui/progress/NativeWeightJournalRepository.kt`, `rf/NativeWeightPhotos.kt` |
@@ -109,7 +112,7 @@ nagy fájlok sorai frissülnek.
 | Szinkron ütemezés (előtér/háttér percek, Google auto) | `rf/NativeSyncSchedule.kt` |
 | HC háttér job, BLE óra szolgáltatás | `rf/HealthBackgroundServices.kt` |
 | Health Connect / Samsung olvasás, napló tár | `rf/HealthConnectRepository.kt`, `rf/SamsungHealthRepository.kt`, `rf/NativeHealthSync.kt` · napló tár: `rf/HealthJournalStore.kt` (séma, meta, tranzakció, beállítás, sync-állapot), `rf/HealthJournalIngest.kt` (rekord/nap írás), `rf/HealthJournalQueries.kt` (projection, page, forrásnap), `rf/HealthJournalBackup.kt` (export, restore, erase) |
-| Külső edzés #359 (HC session modell, Samsung jelöltek, Room import, kézi + opt-in előtéri automatikus import, saját forrású metrikák) | `rf/ExternalWorkout.kt`, `rf/ExternalWorkoutImport.kt`, `rf/ExternalWorkoutAutoImport.kt`, `rf/ExternalWorkoutMetrics.kt`, `rf/ExternalSessionEvidence.kt`, `rf/ExternalWorkoutSourceDeletion.kt`, `rf/ExternalWorkoutAssociation.kt`, `rf/ui/progress/ExternalProgressSummary.kt`, `rf/ui/journal/JournalExternalWorkoutMetrics.kt`, `rf/ui/journal/ExternalHeartRateZones.kt`, `rf/ui/journal/ExternalRoutePreview.kt`, `rf/ExternalRouteStore.kt`, `rf/HealthConnectJournal.kt`, `rf/HealthConnectLegacyBridge.kt`, `rf/HealthConnectRepository.kt`, `rf/SamsungSdkReader.java` |
+| Külső edzés #359 (HC session modell, Samsung jelöltek, Room import, kézi + opt-in előtéri automatikus import, saját forrású metrikák) | `rf/ExternalWorkout.kt`, `rf/ExternalWorkoutImport.kt`, `rf/ExternalWorkoutAutoImport.kt`, `rf/ExternalWorkoutMetrics.kt`, `rf/ExternalSessionEvidence.kt`, `rf/ExternalWorkoutSourceDeletion.kt`, `rf/ExternalWorkoutAssociation.kt`, `rf/ui/progress/ExternalProgressSummary.kt`, `rf/ui/journal/JournalExternalWorkoutMetrics.kt`, `rf/ui/journal/ExternalHeartRateZones.kt`, `rf/ExternalRouteStore.kt`, `rf/HealthConnectJournal.kt`, `rf/HealthConnectLegacyBridge.kt`, `rf/HealthConnectRepository.kt`, `rf/SamsungSdkReader.java` |
 | Importált edzés neve (#359, `userTitle359` a forrás-pillanatképen kívül, szinkron nem írja felül) és forrás csak a Forrás fülön | `rf/NativeJournalEditor.kt` (`USER_TITLE`, `savedTitle`), `rf/ui/journal/JournalEditorDialog.kt` (`journal_editor_title`), `ex/model/TrainPilotModels.kt` (`externalUserTitle`, `externalSourceLabel`), `ex/ui/screens/log/LogWorkoutDetailScreen.kt`, `LogTabScreen.kt`; teszt `app/src/test/java/com/repforge/app/ExternalWorkoutName359Test.kt` |
 | Alvásösszesítő telefon + óra (#367/9): közös unió, telefon Today-csempe értéke a home snapshotban, órán éjszakai szakaszok összege | `shared/.../SleepNightTotal.kt`, `rf/NativeDailyHealthDetails.kt` (`sleepMinutes`), `rf/WatchSleepSummary367.kt`, `rf/WearSyncRepository.kt` (`sleepSummary367`), `wear/.../WatchHomeStore.kt`, `wear/.../WearDailyHealth.kt` (`wearSleepDisplay` friss `computedAt` ≤`WEAR_PHONE_SLEEP_FRESH_MS`, `wearSleepSpansAfter`); teszt `SleepNightTotalTest`, `WatchSleepSummary367Test`, `WearDailyHealthTest` |
 | Külső edzés import panel, automatikus import kapcsoló, négy nyelv | `ex/ui/screens/health/ExternalWorkoutImportPanel.kt` (meglévő szinkronból tárolt jelöltek) |
