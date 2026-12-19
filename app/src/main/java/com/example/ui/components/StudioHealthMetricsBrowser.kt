@@ -55,7 +55,16 @@ import java.time.temporal.ChronoUnit
 import java.time.ZoneId
 import java.util.Locale
 
-private data class JournalPage(val range: HealthJournalRange, val snapshot: JSONObject)
+internal data class JournalPage(val range: HealthJournalRange, val snapshot: JSONObject)
+
+// An IO completion can race a new scroll request. Only the contiguous next week
+// belongs to this filter. Replayed responses must never duplicate LazyColumn keys.
+internal fun List<JournalPage>.appendJournalPage(filter: HealthJournalRange, page: JournalPage): List<JournalPage> {
+    val end = lastOrNull()?.range?.pageStart?.minusDays(1) ?: filter.to
+    val incoming = page.range
+    if (incoming.from != filter.from || incoming.to != filter.to || incoming.pageEnd != end) return this
+    return this + page
+}
 
 /** A continuous scrollable journal backed by bounded queries of daily summaries. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
@@ -127,9 +136,13 @@ internal fun StudioHealthMetricsBrowser(
             focused = true
         }
     }
-    LaunchedEffect(samsungSupplement, range, revision, pages.size, requestedPages, failed) {
-        if (failed || pages.size >= requestedPages || (lastPage != null && !hasOlderDays)) return@LaunchedEffect
-        val next = lastPage?.older() ?: range
+    // Key the load by the requested week, not the changing number of pages wanted.
+    val needsPage = !failed && pages.size < requestedPages && (lastPage == null || hasOlderDays)
+    val pendingPage = remember(range, lastPage, needsPage) {
+        if (needsPage) lastPage?.older() ?: range else null
+    }
+    LaunchedEffect(samsungSupplement, revision, pendingPage) {
+        val next = pendingPage ?: return@LaunchedEffect
         try {
             val ticket = NativeDataReplacement.continuationForCurrentData(context)
             val result = withContext(Dispatchers.IO) {
@@ -142,7 +155,7 @@ internal fun StudioHealthMetricsBrowser(
                 }
             }
             ticket.requireCurrent(context)
-            pages = pages + JournalPage(next, result)
+            pages = pages.appendJournalPage(range, JournalPage(next, result))
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { failed = true }
     }
@@ -324,7 +337,7 @@ internal fun StudioHealthMetricsBrowser(
                         "Daten konnten nicht geladen werden. Bitte erneut versuchen.", "Datele nu au putut fi încărcate. Încearcă din nou."),
                         color = palette.danger)
                 }
-            } else if (pages.size < requestedPages && (pages.isEmpty() || hasOlderDays)) item(key = "journal_loading") {
+            } else if (needsPage) item(key = "journal_loading") {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
             }
         }

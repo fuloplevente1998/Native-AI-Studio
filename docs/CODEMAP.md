@@ -103,6 +103,7 @@ nagy fájlok sorai frissülnek.
 ## Egészség, súly, Coach
 | Funkció | Fájl |
 |---|---|
+| Egészségnapló heti lapozása és ismétlődő válaszok kezelése | `ex/ui/components/StudioHealthMetricsBrowser.kt`, `UnifiedHealthJournalUiRegressionTest` |
 | Alvásidő, számok és adatforrások megjelenítése | `rf/ui/health/HealthRecordFormatters.kt`, tesztek `HealthSourceLabelTest`, `HealthRecordFormattersTest` |
 | Egészség fül (+ közös segédek `health/HealthScreenShared.kt`) | `ex/ui/screens/health/HealthTabScreen.kt` |
 | Forrásválasztás, szinkron részletei, intervallum chipek | `ex/ui/screens/health/HealthSourcesContent.kt` |
