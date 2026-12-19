@@ -21,7 +21,7 @@ import androidx.room.withTransaction
         KeyValueDocumentEntity::class
     ],
     version = 1,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class TrainPilotDatabase : RoomDatabase() {
     abstract fun programDao(): ProgramDao

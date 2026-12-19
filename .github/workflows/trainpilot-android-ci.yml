@@ -29,10 +29,13 @@ on:
       - 'gradle.properties'
       - 'scripts/verify_android_apk_metadata.py'
       - 'scripts/verify_junit_xml.py'
+      - 'scripts/verify_room_v1.py'
+      - 'scripts/test_verify_room_v1.py'
       - 'scripts/prefetch_robolectric_sdk.py'
       - 'scripts/install_android_build_sdk.sh'
       - 'scripts/test_install_android_build_sdk.sh'
       - 'scripts/ci_phone_test_shard_b.txt'
+      - 'scripts/ci_phone_test_shard_c.txt'
       - 'scripts/assemble_jvm_shards.py'
       - 'scripts/test_assemble_jvm_shards.py'
       - 'scripts/run_jvm_regression_shard.sh'
@@ -121,6 +124,21 @@ jobs:
           WEAR_CLOSURE_REGRESSIONS: ${{ github.event_name == 'workflow_dispatch' && inputs.wear_closure_regressions }}
           TARGETED_REGRESSIONS: ${{ github.event_name == 'workflow_dispatch' && inputs.targeted_regressions }}
         run: bash scripts/run_jvm_regression_shard.sh
+
+      - name: Archive generated Room schema
+        if: matrix.suite == 'phone-a'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: trainpilot-room-schema-${{ github.run_attempt }}
+          path: app/build/room-schemas/com.repforge.app.data.db.TrainPilotDatabase/1.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Verify the Room v1 schema against the released app
+        if: matrix.suite == 'phone-a'
+        run: |
+          python3 scripts/test_verify_room_v1.py
+          python3 scripts/verify_room_v1.py
 
       - name: Stage raw JVM outputs with module paths
         if: always()

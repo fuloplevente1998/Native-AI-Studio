@@ -743,6 +743,10 @@
   "en": "Record time",
   "f": "WearLocalizedText"
  },
+ "Időzített": {
+  "en": "Timed",
+  "f": "WearMenu216"
+ },
  "Időállítás még nem elérhető": {
   "en": "Rest adjustment unavailable",
   "f": "WearWorkoutV2"
@@ -754,6 +758,10 @@
  "Ismétlés": {
   "en": "Repetitions",
   "f": "WearLocalizedText"
+ },
+ "Ismétléses": {
+  "en": "Reps",
+  "f": "WearMenu216"
  },
  "Jobb": {
   "en": "Right",
@@ -850,6 +858,10 @@
  "Következő ›": {
   "en": "Next ›",
   "f": "WearLocalizedText"
+ },
+ "Kültéri": {
+  "en": "Outdoor",
+  "f": "WearMenu216"
  },
  "Legutóbb": {
   "en": "Last time",

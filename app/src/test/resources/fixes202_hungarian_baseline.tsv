@@ -218,7 +218,6 @@ app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	Tr
 app/src/main/java/com/repforge/app/healthreadings/HealthReadingsProjection.kt	TrainPilot-becslés valós alvás/HRV és naplózott terhelés alapján; nem Samsung Energy Score.
 app/src/main/java/com/repforge/app/ui/coach/NativeSelectedCoachReadings.kt	Az egészségadat-forrás megváltozott. Frissítsd a Coach adatait.
 app/src/main/java/com/repforge/app/ui/health/HealthDashboardViewModel.kt	Az egészségügyi szinkron állapota megváltozott.
-app/src/main/java/com/repforge/app/ui/health/HealthRecordBrowser.kt	$hours óra $mins perc
 app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	A natív edzés- vagy adatcsereállapot nem olvasható. A szinkron biztonsági okból nem indult el.
 app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Adat-visszaállítás vagy adatcsere van folyamatban. Várd meg a befejezését, majd frissíts újra.
 app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	Az edzés mentése vagy elvetése még nincs lezárva. Fejezd be a műveletet az edzés képernyőjén.
@@ -230,11 +229,6 @@ app/src/main/java/com/repforge/app/ui/health/NativeHealthForegroundAdmission.kt	
 app/src/main/java/com/repforge/app/ui/journal/JournalEditorDialog.kt	Egyéni
 app/src/main/java/com/repforge/app/ui/journal/JournalViewModel.kt	${com.repforge.app.NativeWorkoutHealthSource.label(provider)}: lekérdezés befejezve
 app/src/main/java/com/repforge/app/ui/progress/NativeProgressPhotoGallery.kt	Testsúlynapló
-app/src/main/java/com/repforge/app/ui/settings/NativeThemePicker.kt	Alapszínek
-app/src/main/java/com/repforge/app/ui/settings/NativeThemePicker.kt	Megjelenés
-app/src/main/java/com/repforge/app/ui/settings/NativeThemePicker.kt	Élénk színek
-app/src/main/java/com/repforge/app/ui/settings/SettingsScreen.kt	Naptár szinkron sikeres$cntText
-app/src/main/java/com/repforge/app/ui/settings/SettingsScreen.kt	Utolsó Naptár szinkron: ${gs.lastCalendarSyncIso.take(19).replace('T', ' ')}$cntSuffix
 app/src/main/java/com/repforge/app/ui/settings/SettingsViewModel.kt	JSON mentés sikeres (${r.getOrNull()?.second} bájt)!
 app/src/main/java/com/repforge/app/ui/settings/SettingsViewModel.kt	ZIP archívum mentve (${(r.getOrNull()?.second ?: 0L) / 1024} KB)!
 app/src/main/java/com/repforge/app/ui/settings/TrainingProfileDialog.kt	Izomépítés

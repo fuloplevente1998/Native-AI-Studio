@@ -115,12 +115,13 @@ internal class TrainPilotWorkoutFinalization(
     }
 
     suspend fun finishWorkout(input: JSONObject, fromWatch: Boolean = false,
-        phoneOwnedWatchRequest: JSONObject? = null): Saved =
+        phoneOwnedWatchRequest: JSONObject? = null, watchMeasurement: WatchOutdoorReturn.Measurement? = null): Saved =
         withContext(NonCancellable) {
             NativeDataReplacement.mutate(context) {
             mutex.withLock {
                 val id = input.getString("workoutId").also { require(it.isNotBlank()) }
                 val history = withContext(Dispatchers.Main.immediate) { freezeAndReconcile(input, fromWatch, phoneOwnedWatchRequest) }
+                watchMeasurement?.applyTo(history)
                 // History and calendar are one Room transaction. A calendar/storage failure
                 // leaves the durable pending draft available, and emits no saved receipt.
                 withContext(Dispatchers.IO) {

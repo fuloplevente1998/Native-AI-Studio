@@ -119,10 +119,8 @@ fun Modifier.trainPilotChartTap(
     }
 }
 
-/** Localised medium date for chart info lines ("2026. nov. 18.", "Nov 18, 2026"). */
 fun chartDateLabel(date: java.time.LocalDate, lang: String): String =
-    date.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)
-        .withLocale(java.util.Locale.forLanguageTag(lang.lowercase().take(2))))
+    date.format(com.example.localization.StudioLocale.displayDate(lang))
 
 /** Keep a compact minimum while allowing selected measurements to wrap at large text sizes. */
 @Composable

@@ -1,7 +1,15 @@
-# TrainPilot – aktuális átadás (2026-12-17)
+# TrainPilot – aktuális átadás (2026-12-19)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
+
+## Audit – Drive, Wear, Room és kódtakarítás (fix/audit-drive-wear-durability, alap a45cae99)
+- **6. kör** – A napló összes hónapjánál elmarad a dátumfeloldás, intervallumnál csak a megfelelő sorokban keresünk szöveget. JournalEntryFilterTest (1000 sor). A három mérőképernyő közös sorozatszámlálót használ (WorkoutSetProgressTest). A 50466864247 futás 1.json fájlja az app/schemas alatt, a CI az identityHash-t is figyeli. Testsúlynál az összesítő csak üres listára fut (LatestMeasuredKgTest). Az egészségnapló csak a következő hetet fogadja el egyszer (50473234133, duplikált napkulcs). Készüléken újratesztelendő a Kültéri → Séta → GPS → telefonos átvétel → mentés, majd a térkép és a helyreállítás. Az órás útvonal csak azonosított GPS-szakaszok idejével igazolhat üres sorozatot.
+- Hiányos Drive-lista és kért mentés hibájánál leállás, törlés előtt a megmaradó és a régi példányok ellenőrzése. Többletletöltés lehet, ha háromnál több mentés van.
+- Wear parancssor és nyugták ellenőrzése, hibás írás visszaállítása, megtelt sornál az eredeti DataItem megmarad. A sérült tartalom helyreállítása külön feladat.
+- C tesztlista PR-szűrője javítva. 20 helyi Python-ellenőrzés zöld. A 2. kör a Drive-időpontokat és a megőrzést egységesen rendezi, a 48 archív helyet az eszközönkénti legrégebbiek után időrendben tölti fel a legújabbaktól kezdve. A mérési sáv a kijelzéskor is ellenőrzi a minta korát és a pulzust. Hiányzó kalóriaadatnál csak pulzus látszik. 4. kör – Wear GPS-minták mentése és állapotellenőrzés közös háttérszálon. Lezáráskor az éppen futó írásra várunk. Tesztelendő a késői pont, újraindítás, engedély-visszavonás és telefonra átadás.
+- 3. kör – Room v1 sémaexport, összevetés a kiadott APK SQL-jével, újranyitási teszt és Drive-hibafordítás. A séma és az app verziója változatlan. Következő a PR CI, a generált 1.json ellenőrzése és megőrzése, majd készülékes újraküldés, lezárt kijelzős mérés és tesztfiókos helyreállítás.
+- 5. kör – 27 régi fájl, 22 használaton kívüli Gradle-alias és 16 verziókulcs eltávolítva. A NativeMainMenu és a friendlyHealthSourceName megmaradt. Az átfedő f37d8ce3 ágat ne olvaszd rá. A #605 első futása (50466864247) mind a 8 feladatban zöld, a Room v1 SQL egyezik. [1.7.14 korábbi átadás](docs/archive/HANDOFF_2026-12-19_1.7.14.md)
 
 ## FIXES 209 – óra mérés elakadása (#600) + overlay nyelvváltás villogása (#601) (ág `fix/wear-sync-601-nyelv`, draft PR; nincs verzióemelés)
 - [Gyűjtő](docs/FIXES_209_gyujto.md). #600: `LIVE_DATA_MS` 30→75 mp; kérésfrissesség 15→60 mp; korlátozott edzés közbeni újra-kérés (max. 3, 0/60/120 mp backoff, csak elavult nyugta esetén); élő-adat sáv az állapotfejben a jóváhagyott mockup szerint (● Óra mér · ♥ pulzus · 🔥 kalória, a nyugta summary mezőiből, csak ez a sor módosul).
@@ -39,16 +47,6 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 - GitHub-kiadás `v1.7.15-2881-15af9319cb22` ellenőrizve (APK: 288100/288102, 1.7.15, `com.TrainPilot.com`, aláíró `cd2da9ea…193c`).
 - Készüléken NEM ellenőrzött; a visszajelző telefonján a HC-forrás (pl. Samsung Health → Health Connect megosztás) nem bizonyított. Ha a „Syncing…” percekig marad, az külön hiba.
 - Nyitott: #586 (GitHub Release csak-APK futásra), #590 (szél-fade dizájnelem dokumentáció, jelöltválasztásra vár), a régi `v1.7.14-2879-ec37f9bae750` GitHub-kiadás és címke törlése (a munkamenetnek tiltott, a felhasználó a GitHub felületén törli).
-
-## 1.7.14 (előző) · 288000 Play-jelölt (2026-12-16; #583, #585, #587, #588, #589; FIXES 196–200)
-- Verzió (felhasználói döntés): `versionName` 1.7.14 marad, a belső kód emelkedik: telefon 288000, Wear OS 288002 (a kiadó szkript 100-zal osztható telefonkódot kér, ezért nem 287910); tag `v1.7.14-2880-<sha12>`. Az első 1.7.14 (287900/287902, `v1.7.14-2879-ec37f9bae750`) GitHub-kiadása az új után törlendő (felhasználói döntés); [Play-szöveg](docs/play-release-notes/1.7.14.md). A feltöltést a felhasználó végzi. A `1.7.13-test583` TESZT-kiadás nem Play.
-- FIXES 196/197 ([gyűjtő](docs/FIXES_196_gyujto.md)): nyitott program háttérsávval, záró sáv a fejléc anyagából, 18 dp-s törlés/Mégse/Mentés pirula.
-- FIXES 198 forrása: a felhasználó smaragd Liquid készülékképei (1.7.13-test583) + [audit](docs/DIZAJN_AUDIT_2026_12.md) (L1 helyesbítve: az elvetés-párbeszéd sötét, nem hiba). Mind a 12 pont mockupon jóváhagyva; részletek: [gyűjtő](docs/FIXES_198_gyujto.md).
-- Javítva: Liquid fehér elsődleges gombok (12 hely → `TrainPilotGlassPrimaryButton`), kikapcsolt kapcsoló, sorozat-címke, „Folytatom”, Fejlődés „–”, emoji → vonalas ikon, „Galaxy Watch7”/„Kalória/pulzus”, dokk-vonal csak lapos témán, adatvédelmi szöveg halványítása, kártyás könyvtár, naptárcella.
-- Nem változott: piros „Videó” gomb (felhasználói döntés); Programok fejléc/galéria halványítás (ütközne a #585 szabállyal); sugár-skála, további bedrótozott színek, 1,6× töréspontok (audit 1., 3., 4.).
-- Szándékos teszt-frissítés: a 📅 a dátumszövegből ikonná vált (`HomePlannedTodayUntilMidnight…`, `Collector2779/2772…`). Őr: `Fixes198RegressionTest` – minden `primary` kitöltésű gomb üveg gomb.
-- FIXES 199 (#588): Liquid könyvtár vissza a könnyű vonalas listára (a soronkénti üveg Liquidon akadozott – felhasználói tapasztalat), lapos témán a kártya 4 dp margóval. A #587 utáni main-aláírást (felhasználói döntés) leállítottam, abból nem lett release; az 1.7.14 a #588 merge-éből készül.
-- FIXES 200 (#589): Programok lista és „Új program” egy panelen, közös háttérrel és kerettel, a lista alja elhalványul (készülékkép + jóváhagyott mockup alapján). Szándékos teszt-átírás: `Fixes194RegressionTest` (`bottomInPanel = true`, nincs `actionBarShape`); őr: `Fixes200RegressionTest`.
 
 ## Korábbi kiadások (rövid)
 - 1.7.13 / 287800 (#580–#582, FIXES 193 pótlás, 194, 195): közös 4 dp oldalszélesség, Programok lista ablakát az „Új program” zárja, nem kerek törlés csempe; részletek és tanulságok az archívumban.

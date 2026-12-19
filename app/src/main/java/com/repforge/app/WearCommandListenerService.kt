@@ -222,10 +222,6 @@ class WearCommandListenerService : WearableListenerService() {
             // 5. Phone Interval Timer control (pause / resume / skipRest)
             if ("automaticControl" == command.optString("action")) {
                 Handler(Looper.getMainLooper()).post {
-                    if (WearCommandQueueStore.seen(this, command.optString("commandId"))) {
-                        WearCommandReceipts.replay(this, command, uri)
-                        return@post
-                    }
                     try { dispatchAutomaticCommand(this, command, uri) }
                     catch (_: Exception) { queue(command, uri) }
                 }

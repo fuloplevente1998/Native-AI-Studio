@@ -1,4 +1,7 @@
 {
+"Kültéri":"Exterior",
+"Időzített":"Por tiempo",
+"Ismétléses":"Repeticiones",
 " · %d/%d. kör":" · Ronda %d/%d",
 "%d lépés":"%d pasos",
 "%d művelet az órán megőrizve. A telefon visszaigazolására várunk. Újrapróbálható, ha a kapcsolat helyreáll.":"%d operaciones guardadas en el reloj. Esperando confirmación del teléfono. Reintenta cuando haya conexión.",

@@ -308,12 +308,13 @@ fun ActiveBilateralWorkoutScreen(
                     onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction)
 
                 // 2772: ‹ Previous · ⏹ Finish · Next › (Finish = save & finish / discard / keep training).
+                val progress = rememberWorkoutSetProgress(uiState.activeSetsByExerciseId)
                 com.example.ui.components.ActiveWorkoutBottomBar(
                     language = uiState.language,
                     enabled = uiState.phoneControlsWorkout && !uiState.watchControlPending && !uiState.isSavingWorkout,
                     hasNext = uiState.activeExerciseIndex + 1 < workoutExercises.size,
-                    completedSets = uiState.activeSetsByExerciseId.values.sumOf { sets -> sets.count { it.completed } },
-                    totalSets = uiState.activeSetsByExerciseId.values.sumOf { it.size },
+                    completedSets = progress.completed,
+                    totalSets = progress.total,
                     elapsedLabel = "",
                     tagPrefix = "bilateral",
                     onPrevious = onPreviousExercise,

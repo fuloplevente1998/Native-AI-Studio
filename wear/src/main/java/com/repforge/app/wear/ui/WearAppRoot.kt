@@ -177,8 +177,11 @@ internal fun TrainPilotWearApp(
                 else -> "home"
             }
     }
+    val routeStatus = gpsRoute193?.value?.takeIf { it.optString("workoutId") == workout.value?.workoutId }
     CompositionLocalProvider(
-        LocalGpsShortcut216 provides GpsShortcut216(gpsRoute193?.value?.optString("state","idle") ?: "idle",restRemaining.value) { route="gpsRoute193" },
+        LocalGpsShortcut216 provides GpsShortcut216(routeStatus?.optString("state","idle") ?: "idle",
+            onStartGpsRoute193?.takeUnless { touchLocked || routeStatus?.optBoolean("armed") == true ||
+                routeStatus?.optBoolean("running") == true }) { route="gpsRoute193" },
         // 2808: stored phone palette stays as received; the watch renders its contrast-guarded dark copy.
         LocalWearHomeTheme provides remember(home.value?.theme) { (home.value?.theme ?: WearHomeTheme.DEFAULT).forWatch() },
         LocalAutomaticToggle provides onToggleAutomatic,

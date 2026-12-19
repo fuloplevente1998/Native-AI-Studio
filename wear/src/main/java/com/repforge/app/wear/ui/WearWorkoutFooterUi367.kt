@@ -86,7 +86,10 @@ internal fun WearPinnedPulse(workout: WearWorkout, health: JSONObject?) {
 internal fun WearTimerFace(glyph: WearTimerGlyph, text: String, color: Color, modifier: Modifier = Modifier) {
     val fontScale = LocalDensity.current.fontScale
     val lineScale = minOf(fontScale, WEAR_TIMER_MAX_FONT_SCALE) / fontScale
-    Row(modifier.height(WEAR_TIMER_BOX_DP.dp), verticalAlignment = Alignment.CenterVertically,
+    BoxWithConstraints(modifier.height(WEAR_TIMER_BOX_DP.dp)) {
+    val available = (maxWidth.value - WEAR_TIMER_GLYPH_DP - 6f).coerceAtLeast(1f)
+    val timerSp = minOf(wearTimerFontSp(fontScale), available / (text.length * .63f * fontScale))
+    Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center) {
         Canvas(Modifier.size(WEAR_TIMER_GLYPH_DP.dp)) {
             val w = size.width
@@ -106,11 +109,12 @@ internal fun WearTimerFace(glyph: WearTimerGlyph, text: String, color: Color, mo
         }
         Spacer(Modifier.width(6.dp))
         Text(
-            text, color = color, fontSize = wearTimerFontSp(fontScale).sp,
+            text, color = color, fontSize = timerSp.sp,
             lineHeight = (WEAR_TIMER_LINE_SP * lineScale).sp, maxLines = 1, softWrap = false,
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.sp, fontFeatureSettings = "tnum"),
             modifier = Modifier.testTag("wear-timer-text"),
         )
+    }
     }
 }

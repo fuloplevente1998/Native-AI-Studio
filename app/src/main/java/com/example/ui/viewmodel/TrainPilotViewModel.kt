@@ -871,7 +871,9 @@ class TrainPilotViewModel : ViewModel() {
                             selected?.id != state.activeWorkoutExercises.getOrNull(state.activeExerciseIndex)?.id
                         // Follow a committed selection without replaying navigation or resetting a mode
                         // chosen for the same exercise. Outdoor keeps its dedicated GPS/indoor screen.
-                        val targetScreen = if ((adopting || exerciseChanged) && (adopting || state.activeWorkoutSubScreen != SubScreen.ACTIVE_OUTDOOR_GPS))
+                        val returnedOutdoor = com.repforge.app.WatchOutdoorReturn.target(frame) != null
+                        val targetScreen = if (returnedOutdoor) SubScreen.ACTIVE_OUTDOOR_GPS
+                            else if ((adopting || exerciseChanged) && (adopting || state.activeWorkoutSubScreen != SubScreen.ACTIVE_OUTDOOR_GPS))
                             targetSubScreenForExercise(selected) else state.activeWorkoutSubScreen
                         var nextState = com.repforge.app.StudioRestTimer.forSession(state, incomingId, frame.optLong("generation"))
                             .copy(isWorkoutSessionActive = true,
@@ -879,7 +881,7 @@ class TrainPilotViewModel : ViewModel() {
                             activeWorkoutGeneration = frame.optLong("generation"),
                             activeWorkoutExercises = projectedExercises,
                             workoutStartedEpochMs = runCatching { Instant.parse(frame.getString("started")).toEpochMilli() }.getOrDefault(state.workoutStartedEpochMs),
-                            activeWorkoutTitleHu = if (adopting) frame.optString("programName").ifBlank { frame.optString("dayName") } else state.activeWorkoutTitleHu,
+                            activeWorkoutTitleHu = if (returnedOutdoor && selected != null) selected.nameHu else if (adopting) frame.optString("programName").ifBlank { frame.optString("dayName") } else state.activeWorkoutTitleHu,
                             homeDemoMode = if (adopting) HomeDemoMode.PAUSED_WORKOUT else state.homeDemoMode,
                             phoneControlsWorkout = frame.optString("timerOwner", "phone") == "phone" &&
                                 !watchHandoffBusy && !com.repforge.app.NativePhoneReturnInstallation.requiresInstallation(frame) &&
@@ -889,7 +891,7 @@ class TrainPilotViewModel : ViewModel() {
                             selectedExerciseId = if (state.currentSubScreen in setOf(SubScreen.EXERCISE_LIBRARY, SubScreen.EXERCISE_DETAIL))
                                 state.selectedExerciseId else selected?.id ?: state.selectedExerciseId,
                             activeWorkoutSubScreen = targetScreen,
-                            currentSubScreen = if (!adopting && exerciseChanged && state.currentSubScreen in activeMeasurementScreens &&
+                            currentSubScreen = if (!adopting && (exerciseChanged || returnedOutdoor) && state.currentSubScreen in activeMeasurementScreens &&
                                 state.currentSubScreen != SubScreen.ACTIVE_OUTDOOR_GPS) targetScreen else state.currentSubScreen,
                             activeSetsByExerciseId = (if (adopting) emptyMap() else state.activeSetsByExerciseId) + nativeSets,
                             activeSets = nativeSets[selected?.id] ?: state.activeSets)
@@ -1124,9 +1126,9 @@ class TrainPilotViewModel : ViewModel() {
             try {
                 val allWeights = database.bodyWeightDao().getAllWeights()
                 loadedWeightLogs = mapBodyWeightEntitiesToLogItems(allWeights)
-                val latestByDayKey = loadedWeightLogs.lastOrNull()?.kg
-                val weightSummary = database.bodyWeightDao().getWeightJournalSummary()
-                latestWeightKg = latestByDayKey ?: weightSummary.currentKg?.toFloat() ?: 0f
+                latestWeightKg = loadedWeightLogs.latestMeasuredKg {
+                    database.bodyWeightDao().getWeightJournalSummary().currentKg
+                } ?: 0f
                 loadedLoosePhotoCount = com.repforge.app.NativeLoosePhotos.count(database)
             } catch (_: Throwable) {}
 
@@ -1371,7 +1373,7 @@ class TrainPilotViewModel : ViewModel() {
                         activeWorkoutId = restoredActiveSnap?.optString("workoutId").orEmpty(),
                         activeWorkoutGeneration = restoredActiveSnap?.optLong("generation") ?: 0L,
                         workoutStartedEpochMs = restoredActiveSnap?.optLong("startedEpochMs", 0L)?.takeIf { it > 0L } ?: st.workoutStartedEpochMs,
-                        activeWorkoutSubScreen = if (restoredActiveSnap?.has("studioIndoor") == true) SubScreen.ACTIVE_OUTDOOR_GPS
+                        activeWorkoutSubScreen = if (restoredActiveSnap?.has("studioIndoor") == true || com.repforge.app.WatchOutdoorReturn.target(restoredActiveSnap) != null) SubScreen.ACTIVE_OUTDOOR_GPS
                             else if (restoredActiveSnap != null) targetSubScreenForExercise(currentActiveEx) else st.activeWorkoutSubScreen,
                         activeWorkoutTitleHu = restoredActiveSnap?.optString("programName")?.takeIf { it.isNotBlank() }
                             ?: if (activeProg != null) "${activeProg.nameHu} • ${firstDay?.dayCode ?: "A nap"}" else st.activeWorkoutTitleHu,

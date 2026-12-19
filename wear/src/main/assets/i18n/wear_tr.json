@@ -1,4 +1,7 @@
 {
+"Kültéri":"Açık hava",
+"Időzített":"Süreli",
+"Ismétléses":"Tekrarlar",
 " · %d/%d. kör":" · Tur %d/%d",
 "%d lépés":"%d adım",
 "%d művelet az órán megőrizve. A telefon visszaigazolására várunk. Újrapróbálható, ha a kapcsolat helyreáll.":"%d işlem saatte saklandı. Telefon onayı bekleniyor. Bağlantı kurulunca yeniden deneyin.",

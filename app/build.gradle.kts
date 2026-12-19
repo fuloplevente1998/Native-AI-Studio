@@ -9,6 +9,16 @@ plugins {
   alias(libs.plugins.google.services)
 }
 
+// Keep the generated Room schema out of the signed app. Include it in debug KSP
+// cache restores so the phone-a verification step sees the same output on cache hits.
+val roomSchemaOutput = layout.buildDirectory.dir("room-schemas")
+ksp {
+  arg("room.schemaLocation", roomSchemaOutput.get().asFile.absolutePath)
+}
+tasks.matching { it.name == "kspDebugKotlin" }.configureEach {
+  outputs.dir(roomSchemaOutput)
+}
+
 // Local/AI Studio builds may use ignored properties; Actions supplies the same key via env.
 // Keep credentials out of source and do not alter the existing signing configurations.
 val localMapsProperties = Properties().apply {
@@ -60,8 +70,8 @@ android {
     manifestPlaceholders["TRAINPILOT_MAPS_API_KEY"] = mapsApiKey
     minSdk = 26
     targetSdk = 36
-    versionCode = 288200 // Play scheme: release 2882, mobile suffix 00
-    versionName = "1.7.16"
+    versionCode = 288300 // Play scheme: release 2883, mobile suffix 00
+    versionName = "1.7.17"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     buildConfigField("String", "DEVELOPER_NAME", "\"FulTechStudios\"")

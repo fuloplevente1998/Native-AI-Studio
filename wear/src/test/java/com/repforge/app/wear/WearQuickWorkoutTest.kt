@@ -6,6 +6,20 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WearQuickWorkoutTest {
+    @Test fun threeModesKeepWalkingFirstAndIndoorTimersSeparate() {
+        val home = home().copy(ownershipProtocol193 = 1)
+        val walk = home.quickExercises.last().copy(id = "walking", measurementType = "distance")
+        assertEquals(QuickKind.REPS, home.quickExercises.first().quickKind())
+        assertEquals(QuickKind.TIMED, home.quickExercises.last().quickKind())
+        assertEquals(QuickKind.OUTDOOR, walk.quickKind())
+        assertEquals("walking", com.repforge.shared.OutdoorActivities.ids.first())
+        assertEquals(QuickKind.TIMED, walk.copy(id = "treadmill").quickKind())
+        val workout = home.createQuickWorkout(walk, "2026-10-18T10:00:00Z")
+        assertTrue(workout.canStartRoute())
+        assertFalse(workout.copy(timerOwner = "phone").canStartRoute())
+        assertFalse(workout.copy(workoutPaused = true).canStartRoute())
+    }
+
     private fun home(): WatchHomeSnapshot {
         val pushup = JSONObject().put("id", "pushup").put("name", "Fekvőtámasz")
             .put("loadType", "bodyweight").put("repUnit", "ism.")

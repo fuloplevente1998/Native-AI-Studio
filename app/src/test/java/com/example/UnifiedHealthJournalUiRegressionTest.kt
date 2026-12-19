@@ -1,5 +1,8 @@
 package com.example
 
+import com.example.ui.components.JournalPage
+import com.example.ui.components.appendJournalPage
+import com.repforge.app.ui.health.HealthJournalRange
 import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,7 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.example.ui.components.StudioHealthMetricsBrowser
@@ -47,6 +50,8 @@ import com.repforge.app.samsungDay
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
 class UnifiedHealthJournalUiRegressionTest {
+    // v2 queues IO resumptions on the test scheduler. The legacy unconfined rule
+    // could run a LazyColumn measure pass on the journal loader thread.
     @get:Rule val compose = createComposeRule()
     private lateinit var store: HealthJournalStore
     private val hc = HealthJournalStore.HC
@@ -142,6 +147,21 @@ class UnifiedHealthJournalUiRegressionTest {
         awaitTag("health_record_today-sleep")
         compose.onNodeWithTag("health_record_today-sleep").assertExists()
         compose.onNodeWithTag("journal_records_toggle_$day").assertDoesNotExist()
+    }
+
+    @Test fun repeatedAndOutOfOrderWeeksCannotDuplicateOrSkipDayKeys() {
+        val range = HealthJournalRange(day.minusDays(15), day)
+        val first = JournalPage(range, JSONObject())
+        val second = JournalPage(range.older(), JSONObject())
+        val last = JournalPage(second.range.older(), JSONObject())
+        val initial = emptyList<JournalPage>().appendJournalPage(range, first)
+        assertEquals(initial, initial.appendJournalPage(range, last))
+        val stale = second.copy(range = second.range.copy(from = day.minusDays(16)))
+        assertEquals(initial, initial.appendJournalPage(range, stale))
+        val loaded = initial.appendJournalPage(range, second)
+        assertEquals(loaded, loaded.appendJournalPage(range, second.copy(snapshot = JSONObject())))
+        val complete = loaded.appendJournalPage(range, last)
+        assertEquals((0L..15L).map { day.minusDays(it) }, complete.flatMap { it.range.days })
     }
 
     @Test fun availableZeroRemainsVisibleWhileDeniedErroredAndMissingRowsAreHidden() {

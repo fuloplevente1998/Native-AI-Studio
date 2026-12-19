@@ -18,7 +18,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import com.example.model.ExerciseSetItem
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import androidx.compose.ui.Alignment
@@ -105,3 +107,18 @@ internal fun StudioRestCountdown(state: TrainPilotUiState, onAdjust: (Int) -> Un
         }
     }
 }
+
+internal data class WorkoutSetProgress(val completed: Int, val total: Int)
+
+// Timer ticks update the screen state but leave the immutable exercise sets unchanged.
+@Composable
+internal fun rememberWorkoutSetProgress(sets: Map<String, List<ExerciseSetItem>>): WorkoutSetProgress =
+    remember(sets) {
+        var completed = 0
+        var total = 0
+        for (exercise in sets.values) {
+            total += exercise.size
+            completed += exercise.count { it.completed }
+        }
+        WorkoutSetProgress(completed, total)
+    }

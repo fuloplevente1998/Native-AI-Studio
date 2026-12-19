@@ -176,7 +176,9 @@ internal data class OutdoorGpsDisplay(
     val language: AppLanguage = AppLanguage.HU,
     val manualDistanceInput: String = "",
     val manualDistanceError: String = "",
-    val hasManualDistance: Boolean = false
+    val hasManualDistance: Boolean = false,
+    val watchRoute: Boolean = false,
+    val controlsReady: Boolean = true
 )
 
 internal data class OutdoorGpsActions(
@@ -266,7 +268,7 @@ internal fun OutdoorGpsDashboard(
                                 ActivityPicker(state, actions, Modifier.weight(1f))
                                 Text("GPS", modifier = Modifier.padding(end = 8.dp),
                                     style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
-                                Switch(state.gpsEnabled, actions.setGpsEnabled, modifier = Modifier.testTag("outdoor_gps_toggle"))
+                                if (!state.watchRoute) Switch(state.gpsEnabled, actions.setGpsEnabled, modifier = Modifier.testTag("outdoor_gps_toggle"))
                             }
                             Box(Modifier.fillMaxWidth().weight(1f).testTag("outdoor_compact_map_viewport")) {
                                 mapContent(Modifier.fillMaxSize())
@@ -279,7 +281,7 @@ internal fun OutdoorGpsDashboard(
                         }
                     }
                     MetricsPanel(state, strings, showTimer = !fullscreen)
-                    OutdoorManualDistanceCard(state, actions)
+                    if (!state.watchRoute) OutdoorManualDistanceCard(state, actions)
                     if (state.error.isNotBlank()) Text(state.error, color = palette.danger,
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("outdoor_finish_error"))
             }
@@ -594,7 +596,7 @@ private fun DashboardControls(state: OutdoorGpsDisplay, strings: LocalizedString
                 }
             } else {
                 val pause: @Composable (Modifier) -> Unit = { modifier ->
-                    TrainPilotOutlinedButton(actions.pause, modifier.heightIn(min = 48.dp).testTag("gps_pause_resume_btn"),
+                    TrainPilotOutlinedButton(actions.pause, modifier.heightIn(min = 48.dp).testTag("gps_pause_resume_btn"), enabled = state.controlsReady,
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)) {
                         Text(if (state.paused) strings.continueBtn else copy.pause)
                     }
@@ -604,17 +606,17 @@ private fun DashboardControls(state: OutdoorGpsDisplay, strings: LocalizedString
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)) { Text("+ ${copy.lap} (${state.lapCount})") }
                 }
                 val finish: @Composable (Modifier) -> Unit = { modifier ->
-                    com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(actions.finish, modifier.heightIn(min = 48.dp).testTag("gps_finish_workout_btn"),
+                    com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(actions.finish, modifier.heightIn(min = 48.dp).testTag("gps_finish_workout_btn"), enabled = state.controlsReady,
                         contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary)) {
                         Text(copy.finish, fontWeight = FontWeight.Bold)
                     }
                 }
                 if (stack) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { pause(Modifier.weight(1f)); lap(Modifier.weight(1f)) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { pause(Modifier.weight(1f)); if (!state.watchRoute) lap(Modifier.weight(1f)) }
                     finish(Modifier.fillMaxWidth())
                 } else Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    pause(Modifier.weight(1f)); lap(Modifier.weight(1f)); finish(Modifier.weight(1.15f))
+                    pause(Modifier.weight(1f)); if (!state.watchRoute) lap(Modifier.weight(1f)); finish(Modifier.weight(1.15f))
                 }
             }
         }
