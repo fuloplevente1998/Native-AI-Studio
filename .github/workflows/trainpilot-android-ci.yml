@@ -33,6 +33,7 @@ on:
       - 'scripts/install_android_build_sdk.sh'
       - 'scripts/test_install_android_build_sdk.sh'
       - 'scripts/ci_phone_test_shard_b.txt'
+      - 'scripts/ci_phone_test_shard_c.txt'
       - 'scripts/assemble_jvm_shards.py'
       - 'scripts/test_assemble_jvm_shards.py'
       - 'scripts/run_jvm_regression_shard.sh'

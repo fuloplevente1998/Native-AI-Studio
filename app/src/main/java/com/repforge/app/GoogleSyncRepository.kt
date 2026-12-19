@@ -423,7 +423,7 @@ class GoogleSyncRepository internal constructor(
                 _uiState.update { it.copy(stageMessage = "Mentések olvasása (${i + 1}/${currentFiles.size})…") }
                 val f = currentFiles[i]
                 val snap = driveReadInternal(accessToken, f.getString("id"), owner)
-                if (snap != null) remotes.add(snap)
+                remotes.add(snap)
             }
 
             val archives = ArrayList<JSONObject>()
@@ -431,10 +431,8 @@ class GoogleSyncRepository internal constructor(
                 for (i in archiveFiles.indices) {
                     _uiState.update { it.copy(stageMessage = "Korábbi mentések vizsgálata (${i + 1}/${archiveFiles.size})…") }
                     val f = archiveFiles[i]
-                    val snap = try { driveReadInternal(accessToken, f.getString("id"), owner) }
-                    catch (cancelled: CancellationException) { throw cancelled }
-                    catch (_: Exception) { null }
-                    if (snap != null) archives.add(snap)
+                    // Explicit recovery must not silently skip a failed read and then prune its source.
+                    archives.add(driveReadInternal(accessToken, f.getString("id"), owner))
                 }
             }
 
