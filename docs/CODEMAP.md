@@ -74,7 +74,7 @@ nagy fájlok sorai frissülnek.
 | Funkció | Fájl |
 |---|---|
 | Intervallumok beállítása | `rf/ui/workout/IntervalOptions.kt` |
-| Erő / időzített / kétoldalas / kültéri GPS képernyő | `ex/ui/screens/measure/Active{Strength,Timed,Bilateral}WorkoutScreen.kt`, `ex/ui/screens/measure/ActiveOutdoorGpsScreen.kt`, közös: `ex/ui/screens/measure/MeasurementShared.kt` |
+| Erő / időzített / kétoldalas / kültéri GPS képernyő | `ex/ui/screens/measure/Active{Strength,Timed,Bilateral}WorkoutScreen.kt`, `ex/ui/screens/measure/ActiveOutdoorGpsScreen.kt`, közös: `ex/ui/screens/measure/MeasurementShared.kt` (sorozatösszesítés, `WorkoutSetProgressTest`) |
 | Felső sáv, „Legutóbb” sor; [📱\|⌚] váltó marad nem elérhető órával is (szürke óra-fél, `TrainPilotUiState.showWatchHandoverTile`, FIXES 186/A) | `ex/ui/components/StudioActiveWorkoutTop.kt`, `StudioWorkoutHandoverBar.kt`; teszt `StudioProgressUiRegressionTest` (`stickyHandoverUsesRealDirectionAndDisablesPendingCommands`, `unreachableWatchKeepsTheHandoverTileInOneRowAndWithoutTheWatchFeatureOnlyTheShortLabelStays`) |
 | Pihenő dokk / kompakt pihenő | `ex/ui/components/StudioRestTimerDock.kt`, `StudioCompactRestControls.kt`, `rf/StudioRestTimer.kt`; görgetésfüggő nagy/kompakt (csak felhasználói görgetés): `ex/ui/components/RestDockScrollSizing.kt` |
 | Sorozatkártya (oszlopfejléc egyszer: `StudioStrengthSetHeader`, egysoros sorok `setRowsSingleLine`) | `ex/ui/components/StudioStrengthSetCard.kt`, `ex/ui/screens/measure/ActiveStrengthWorkoutScreen.kt`; teszt `StudioStrengthSetCardRegressionTest` |
@@ -122,7 +122,7 @@ nagy fájlok sorai frissülnek.
 ## Beállítások, felhő, mentés
 | Funkció | Fájl |
 |---|---|
-| Room v1 kompatibilitás (1.7.16, a45cae99) | `rf/data/db/TrainPilotDatabase.kt`, `app/src/test/resources/trainpilot-room-v1.sql` (a kiadott APK 11 táblája és 22 indexe), `RoomV1CompatibilityTest.kt`, `scripts/verify_room_v1.py`. A phone-a CI a KSP 1.json-t archiválja. Sémaváltáskor az eredeti SQL maradjon meg, új verzió és adatmegőrző migráció kell. |
+| Room v1 kompatibilitás (1.7.16, a45cae99) | `rf/data/db/TrainPilotDatabase.kt`, `app/src/test/resources/trainpilot-room-v1.sql` (a kiadott APK 11 táblája és 22 indexe), `RoomV1CompatibilityTest.kt`, `scripts/verify_room_v1.py`. A phone-a CI a KSP 1.json-t archiválja és összeveti az SQL-t és az azonosítót az eredetivel (`app/schemas/com.repforge.app.data.db.TrainPilotDatabase/1.json`, #605, 50466864247). Sémaváltáskor az eredeti SQL maradjon meg, új verzió és adatmegőrző migráció kell. |
 | Beállítások főoldal | `ex/ui/screens/settings/SettingsMainScreen.kt` |
 | Óra és szinkron oldal | `ex/ui/screens/settings/WatchAndSyncScreen.kt` |
 | Google Cloud kártya (állapot, auto, „Szinkron most”, leválasztás lap) | `ex/ui/screens/settings/GoogleCloudSyncCard.kt` (`GoogleDisconnectSheet`) |

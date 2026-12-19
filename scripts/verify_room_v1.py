@@ -6,6 +6,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1] / "app"
 BASELINE = APP / "src/test/resources/trainpilot-room-v1.sql"
 EXPORT = APP / "build/room-schemas/com.repforge.app.data.db.TrainPilotDatabase/1.json"
+ARCHIVED = APP / "schemas" / EXPORT.parent.name / EXPORT.name
 
 
 def structure(statements):
@@ -44,5 +45,13 @@ def verify(schema):
     print(f"Room v1 matches the released schema ({len(actual)} tables and indexes).")
 
 
+def verify_export(schema):
+    archived = json.loads(ARCHIVED.read_text(encoding="utf-8"))
+    verify(archived)
+    verify(schema)
+    if schema["database"]["identityHash"] != archived["database"]["identityHash"]:
+        raise ValueError("Room v1 identity differs from the archived KSP export")
+
+
 if __name__ == "__main__":
-    verify(json.loads(EXPORT.read_text(encoding="utf-8")))
+    verify_export(json.loads(EXPORT.read_text(encoding="utf-8")))

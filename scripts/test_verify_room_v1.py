@@ -1,6 +1,7 @@
 """Contract tests for the CI comparison, using the APK baseline as fixture input."""
+import json
 import unittest
-from verify_room_v1 import BASELINE, verify
+from verify_room_v1 import ARCHIVED, BASELINE, verify, verify_export
 
 
 def fixture():
@@ -22,6 +23,13 @@ class SchemaComparisonTest(unittest.TestCase):
         schema = fixture()
         schema["database"]["entities"].reverse()
         verify(schema)
+
+    def test_export_identity_matters_even_with_unchanged_sql(self):
+        schema = json.loads(ARCHIVED.read_text(encoding="utf-8"))
+        verify_export(schema)
+        schema["database"]["identityHash"] = "changed"
+        with self.assertRaisesRegex(ValueError, "identity differs"):
+            verify_export(schema)
 
     def test_removed_index(self):
         schema = fixture()
