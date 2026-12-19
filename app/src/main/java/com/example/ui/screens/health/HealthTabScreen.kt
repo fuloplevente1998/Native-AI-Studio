@@ -130,9 +130,7 @@ fun HealthTabScreen(
 ) {
     val palette = LocalTrainPilotPalette.current
     val today = com.example.ui.components.rememberToday()
-    val todayHuLabel = remember(today) {
-        today.format(java.time.format.DateTimeFormatter.ofPattern("yyyy. MMM d.", java.util.Locale("hu", "HU")))
-    }
+    val todayLabel = today.format(com.example.localization.StudioLocale.displayDate(uiState.language.code))
     var syncDetailsExpanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val shortChartDateFormatter = remember {
         java.time.format.DateTimeFormatter.ofPattern("MM.dd.")
@@ -399,7 +397,7 @@ fun HealthTabScreen(
                                         color = palette.textPrimary
                                     )
                                     Text(
-                                        text = todayHuLabel,
+                                        text = todayLabel,
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = palette.primary

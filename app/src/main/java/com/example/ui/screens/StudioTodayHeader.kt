@@ -25,8 +25,6 @@ import com.example.ui.components.operationFeedbackColor
 import com.example.ui.theme.*
 import com.example.ui.viewmodel.TrainPilotUiState
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.util.Locale
 import kotlinx.coroutines.delay
 
@@ -43,8 +41,7 @@ internal fun StudioTodayCompactHeader(state: TrainPilotUiState, strings: Localiz
         Column(Modifier.weight(1f)) {
             Text(strings.todayStateTitle, color = palette.textPrimary, fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.labelLarge)
-            Text(com.example.ui.components.rememberToday().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                .withLocale(Locale.forLanguageTag(state.language.code.lowercase()))),
+            Text(com.example.ui.components.rememberToday().format(com.example.localization.StudioLocale.displayDate(state.language.code)),
                 color = palette.primary, style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.testTag("home_today_date"))
         }

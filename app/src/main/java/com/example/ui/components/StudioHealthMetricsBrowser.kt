@@ -160,8 +160,7 @@ internal fun StudioHealthMetricsBrowser(
         catch (_: Exception) { failed = true }
     }
     val periodFormat = remember(language) { java.time.format.DateTimeFormatter.ofPattern("MMM d.", Locale.forLanguageTag(language)) }
-    val dayFormat = remember(language) { java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)
-        .withLocale(Locale.forLanguageTag(language)) }
+    val dayFormat = com.example.localization.StudioLocale.displayDate(language)
     com.example.ui.theme.GlassScrollChrome(
         modifier = modifier.fillMaxWidth().clipToBounds(),
         rootInset = 0.dp,

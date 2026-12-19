@@ -71,8 +71,6 @@ import com.example.model.StudioCalendarPlanning
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.theme.LocalTrainPilotPalette
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.util.Locale
 
 // FIXES 198: 14 dp, closer to the pills and cards around the month grid (was 10 dp).
@@ -358,10 +356,7 @@ internal fun CalendarReplanPreview(
         state.planningDurationMin, state.language, programId, selectedFirstDay, selectedNewStartDate) {
         programId?.let { StudioCalendarPlanning.preview(state, selectedNewStartDate, selectedFirstDay, it) }
     } ?: return
-    val dateFormat = remember(state.language) {
-        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-            .withLocale(Locale.forLanguageTag(state.language.code))
-    }
+    val dateFormat = com.example.localization.StudioLocale.displayDate(state.language.code)
     if (preview.replaced.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             trW(state.language, "Az első lecserélt időpontok", "First slots being replaced",

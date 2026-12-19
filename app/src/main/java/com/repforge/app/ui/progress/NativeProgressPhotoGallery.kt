@@ -69,8 +69,6 @@ import com.repforge.app.ui.theme.LocalTrainPilotColors
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
@@ -273,11 +271,7 @@ internal fun NativeProgressPhotoGallery(
     val shape = SoftShape(18.dp)
     val context = LocalContext.current
     val strings = remember(context, state.language) { nativeResources(context, state.language) }
-    val locale = remember(state.language) { Locale.forLanguageTag(state.language) }
-    val date = remember(locale) {
-        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
-            .withZone(ZoneId.systemDefault())
-    }
+    val date = com.example.localization.StudioLocale.displayDate(state.language).withZone(ZoneId.systemDefault())
     if (vertical) {
         com.example.ui.theme.GlassScrollChrome(
             modifier = modifier.fillMaxWidth().trainPilotListPanel().testTag("progress_photo_gallery"),
