@@ -5,6 +5,8 @@ import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
 
+@org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
+@org.robolectric.annotation.Config(sdk = [34])
 class WatchOutdoorReturnTest {
     private val set = JSONObject().put("setId", "set-1").put("done", false).put("reps", "250")
     private val exercise = JSONObject().put("id", "walking").put("measurementType", "distance")
