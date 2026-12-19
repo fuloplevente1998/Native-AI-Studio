@@ -1,4 +1,7 @@
 {
+"Kültéri":"Utomhus",
+"Időzített":"Tid",
+"Ismétléses":"Repetitioner",
 " · %d/%d. kör":" · Omgång %d/%d",
 "%d lépés":"%d steg",
 "%d művelet az órán megőrizve. A telefon visszaigazolására várunk. Újrapróbálható, ha a kapcsolat helyreáll.":"%d åtgärder sparade på klockan. Väntar på bekräftelse från telefonen. Försök igen när du är ansluten.",

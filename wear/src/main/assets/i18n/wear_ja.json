@@ -1,4 +1,7 @@
 {
+"Kültéri":"屋外",
+"Időzített":"時間制",
+"Ismétléses":"回数制",
 " · %d/%d. kör":" · %d/%d ラウンド",
 "%d lépés":"%d歩",
 "%d művelet az órán megőrizve. A telefon visszaigazolására várunk. Újrapróbálható, ha a kapcsolat helyreáll.":"%d件の操作をウォッチに保持中。スマホの確認待ち。接続回復後に再試行できます。",

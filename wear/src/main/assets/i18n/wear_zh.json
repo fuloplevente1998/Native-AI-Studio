@@ -1,4 +1,7 @@
 {
+"Kültéri":"户外",
+"Időzített":"计时",
+"Ismétléses":"计次",
 " · %d/%d. kör":" · 第%d/%d轮",
 "%d lépés":"%d步",
 "%d művelet az órán megőrizve. A telefon visszaigazolására várunk. Újrapróbálható, ha a kapcsolat helyreáll.":"%d项操作已保存在手表上。等待手机确认。连接恢复后重试。",

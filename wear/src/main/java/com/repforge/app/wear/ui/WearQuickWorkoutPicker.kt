@@ -14,18 +14,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
 
-internal enum class QuickKind(val hu: String, val en: String, val de: String, val ro: String) {
-    OUTDOOR("Kültéri", "Outdoor", "Outdoor", "Exterior"),
-    TIMED("Időzített", "Timed", "Zeit", "Cronometrat"),
-    REPS("Ismétléses", "Reps", "Wiederholungen", "Repetări");
+internal enum class QuickKind {
+    OUTDOOR, TIMED, REPS;
 
-    fun title(language: String = java.util.Locale.getDefault().language): String =
-        WearOverlay.tr(hu, language) ?: when (language) {
-            "hu" -> hu
-            "de" -> de
-            "ro" -> ro
-            else -> en
-        }
+    fun title() = WearMenu216.text(name.lowercase())
 }
 
 internal fun WatchHomeExercise.quickKind(): QuickKind = when {
@@ -73,94 +65,94 @@ internal fun QuickWorkoutPicker(
     val pageCount = ((matches.size + 11) / 12).coerceAtLeast(1)
     val selectedPage = page.coerceIn(0, pageCount - 1)
     key(selected, selectedPage) {
-    RoundList(selected?.title() ?: WearMenu216.text(if (adding) "add" else "quick")) {
-        if (active != null && !adding) {
-            centerItem {
-                Text(
-                    wearText("Előbb zárd le a jelenlegi edzést."),
-                    color = Muted,
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                )
-            }
-        } else if (!adding && !canStart) {
-            centerItem {
-                Text(
-                    wearText("A telefonos edzésvázlat vagy a függő szinkron lezárása után indítható."),
-                    color = Muted,
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                )
-            }
-        } else if (catalog.isEmpty()) {
-            centerItem {
-                Text(
-                    wearText("A gyakorlatok szinkronizálásához nyisd meg a TrainPilotot a telefonon."),
-                    color = Muted,
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                )
-            }
-        } else if (selected == null) {
-            QuickKind.entries.forEach { option ->
-                centerItem {
-                    val outdoor = option == QuickKind.OUTDOOR
-                    Pill(option.title() + if (outdoor) "  ·  GPS" else "",
-                        Modifier.testTag("wear-quick-${option.name}"), tone = if (outdoor) Gold else Card,
-                        size = 13) { kind = option }
-                }
-            }
-        } else {
-            if (selected != QuickKind.OUTDOOR) centerItem {
-                BasicTextField(
-                    value = query,
-                    onValueChange = {
-                        query = it.take(60)
-                        page = 0
-                    },
-                    singleLine = true,
-                    textStyle = androidx.compose.ui.text.TextStyle(color = White, fontSize = 13.sp),
-                    modifier =
-                        Modifier.fillMaxWidth()
-                            .background(Secondary, RoundedCornerShape(14.dp))
-                            .padding(10.dp),
-                    decorationBox = { content ->
-                        Box {
-                            if (query.isEmpty())
-                                Text(wearText("Gyakorlat keresése…"), color = Muted, fontSize = 13.sp)
-                            content()
-                        }
-                    },
-                )
-            }
-
-            if (matches.isEmpty())
+        RoundList(selected?.title() ?: WearMenu216.text(if (adding) "add" else "quick")) {
+            if (active != null && !adding) {
                 centerItem {
                     Text(
-                        wearText("Nincs további választható gyakorlat."),
+                        wearText("Előbb zárd le a jelenlegi edzést."),
                         color = Muted,
                         fontSize = 12.sp,
                         textAlign = TextAlign.Center,
                     )
                 }
-            matches.drop(selectedPage * 12).take(12).forEach { exercise ->
+            } else if (!adding && !canStart) {
                 centerItem {
-                    Pill(exercise.name, Modifier.testTag("wear-quick-item-${exercise.id}"),
-                        tone = if (exercise.id == "walking") Gold else Card, height = 48, size = 12) { onSelect(exercise) }
+                    Text(
+                        wearText("A telefonos edzésvázlat vagy a függő szinkron lezárása után indítható."),
+                        color = Muted,
+                        fontSize = 12.sp,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            } else if (catalog.isEmpty()) {
+                centerItem {
+                    Text(
+                        wearText("A gyakorlatok szinkronizálásához nyisd meg a TrainPilotot a telefonon."),
+                        color = Muted,
+                        fontSize = 12.sp,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            } else if (selected == null) {
+                QuickKind.entries.forEach { option ->
+                    centerItem {
+                        val outdoor = option == QuickKind.OUTDOOR
+                        Pill(option.title() + if (outdoor) "  ·  GPS" else "",
+                            Modifier.testTag("wear-quick-${option.name}"), tone = if (outdoor) Gold else Card,
+                            size = 13) { kind = option }
+                    }
+                }
+            } else {
+                if (selected != QuickKind.OUTDOOR) centerItem {
+                    BasicTextField(
+                        value = query,
+                        onValueChange = {
+                            query = it.take(60)
+                            page = 0
+                        },
+                        singleLine = true,
+                        textStyle = androidx.compose.ui.text.TextStyle(color = White, fontSize = 13.sp),
+                        modifier =
+                            Modifier.fillMaxWidth()
+                                .background(Secondary, RoundedCornerShape(14.dp))
+                                .padding(10.dp),
+                        decorationBox = { content ->
+                            Box {
+                                if (query.isEmpty())
+                                    Text(wearText("Gyakorlat keresése…"), color = Muted, fontSize = 13.sp)
+                                content()
+                            }
+                        },
+                    )
+                }
+
+                if (matches.isEmpty())
+                    centerItem {
+                        Text(
+                            wearText("Nincs további választható gyakorlat."),
+                            color = Muted,
+                            fontSize = 12.sp,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                matches.drop(selectedPage * 12).take(12).forEach { exercise ->
+                    centerItem {
+                        Pill(exercise.name, Modifier.testTag("wear-quick-item-${exercise.id}"),
+                            tone = if (exercise.id == "walking") Gold else Card, height = 48, size = 12) { onSelect(exercise) }
+                    }
+                }
+                if (pageCount > 1) {
+                    centerItem { Label("${selectedPage + 1} / $pageCount") }
+                    if (selectedPage > 0)
+                        centerItem { Pill(wearText("‹ Előző"), tone = Secondary) { page = selectedPage - 1 } }
+                    if (selectedPage + 1 < pageCount)
+                        centerItem {
+                            Pill(wearText("További gyakorlatok ›"), tone = Secondary) { page = selectedPage + 1 }
+                        }
                 }
             }
-            if (pageCount > 1) {
-                centerItem { Label("${selectedPage + 1} / $pageCount") }
-                if (selectedPage > 0)
-                    centerItem { Pill(wearText("‹ Előző"), tone = Secondary) { page = selectedPage - 1 } }
-                if (selectedPage + 1 < pageCount)
-                    centerItem {
-                        Pill(wearText("További gyakorlatok ›"), tone = Secondary) { page = selectedPage + 1 }
-                    }
-            }
-        }
 
-        centerItem { Pill(wearText("‹ Vissza"), tone = Secondary, onClick = ::back) }
-    }
+            centerItem { Pill(wearText("‹ Vissza"), tone = Secondary, onClick = ::back) }
+        }
     }
 }
