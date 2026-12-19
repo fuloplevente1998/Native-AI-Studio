@@ -1,5 +1,6 @@
 package com.example
 
+import com.repforge.app.IncompleteDriveSnapshot
 import com.repforge.app.appendDriveFilePage
 import com.repforge.app.checkedSnapshotData
 import com.repforge.app.pruneCheckedSnapshots
@@ -49,6 +50,22 @@ class AuditDriveRetentionTest {
             checkedSnapshotData(snapshot().apply { remove("data") }, "account")
         }
         assertEquals(0, checkedSnapshotData(snapshot(), "account").getJSONArray("history").length())
+    }
+
+    @Test fun malformedCollectionHasALocalizedFailureWithoutPayload() {
+        for (key in listOf("history", "weights")) {
+            for (bad in listOf(JSONObject.NULL, JSONObject(), JSONArray().put("private-record"))) {
+                val envelope = snapshot()
+                envelope.getJSONObject("data").put(key, bad)
+                val failure = assertThrows(IncompleteDriveSnapshot::class.java) {
+                    checkedSnapshotData(envelope, "account")
+                }
+                val translations = listOf("hu", "en", "de", "ro").map { failure.messageFor(it) }
+                assertEquals(4, translations.toSet().size)
+                assertTrue(translations.none { it.isBlank() || it.contains("private-record") })
+                assertEquals(failure.messageFor("en"), failure.messageFor("unknown"))
+            }
+        }
     }
 
     @Test fun corruptRetainedCopyOrLateReadFailurePreventsEveryDelete() {

@@ -119,6 +119,7 @@ nagy fájlok sorai frissülnek.
 ## Beállítások, felhő, mentés
 | Funkció | Fájl |
 |---|---|
+| Room v1 kompatibilitás (1.7.16, a45cae99) | `rf/data/db/TrainPilotDatabase.kt`, `app/src/test/resources/trainpilot-room-v1.sql` (a kiadott APK 11 táblája és 22 indexe), `RoomV1CompatibilityTest.kt`, `scripts/verify_room_v1.py`. A phone-a CI a KSP 1.json-t archiválja. Sémaváltáskor az eredeti SQL maradjon meg, új verzió és adatmegőrző migráció kell. |
 | Beállítások főoldal | `ex/ui/screens/settings/SettingsMainScreen.kt` |
 | Óra és szinkron oldal | `ex/ui/screens/settings/WatchAndSyncScreen.kt` |
 | Google Cloud kártya (állapot, auto, „Szinkron most”, leválasztás lap) | `ex/ui/screens/settings/GoogleCloudSyncCard.kt` (`GoogleDisconnectSheet`) |

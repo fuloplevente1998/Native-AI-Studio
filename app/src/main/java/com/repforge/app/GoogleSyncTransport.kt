@@ -42,9 +42,18 @@ internal fun GoogleSyncRepository.verifyAndFetchProfile(accessToken: String, con
     return profile
 }
 
+internal class IncompleteDriveSnapshot : IOException("Incomplete Drive snapshot or file list") {
+    fun messageFor(language: String): String = when (language) {
+        "hu" -> "A Drive-mentések ellenőrzése nem sikerült. Próbáld újra a szinkronizálást."
+        "de" -> "Die Drive-Sicherungen konnten nicht überprüft werden. Starte die Synchronisierung erneut."
+        "ro" -> "Verificarea copiilor de rezervă din Drive a eșuat. Încearcă din nou sincronizarea."
+        else -> "Could not verify Drive backups. Try syncing again."
+    }
+}
+
 internal fun appendDriveFilePage(all: JSONArray, page: JSONObject) {
-    if (page.optBoolean("incompleteSearch")) throw IOException("Hiányos Drive-keresés.")
-    val files = page.optJSONArray("files") ?: throw IOException("Hiányzó Drive-fájllista.")
+    if (page.optBoolean("incompleteSearch")) throw IncompleteDriveSnapshot()
+    val files = page.optJSONArray("files") ?: throw IncompleteDriveSnapshot()
     for (i in 0 until files.length()) all.put(files.getJSONObject(i))
 }
 
@@ -77,12 +86,12 @@ internal fun checkedSnapshotData(snap: JSONObject, expectedOwner: String): JSONO
     if ("RepForgeSync" != snap.optString("app") || snap.optInt("schema") != 1 || expectedOwner != snap.optString("owner")) {
         throw IOException("Nem TrainPilot-kompatibilis mentés.")
     }
-    val data = snap.optJSONObject("data") ?: throw IOException("Hiányos felhőmentés.")
-    if (data.length() == 0) throw IOException("Üres felhőmentés.")
+    val data = snap.optJSONObject("data") ?: throw IncompleteDriveSnapshot()
+    if (data.length() == 0) throw IncompleteDriveSnapshot()
     for (key in listOf("history", "weights")) {
         if (!data.has(key)) continue // Older exports may omit a collection.
-        val rows = data.getJSONArray(key)
-        for (i in 0 until rows.length()) rows.getJSONObject(i)
+        val rows = data.optJSONArray(key) ?: throw IncompleteDriveSnapshot()
+        for (i in 0 until rows.length()) if (rows.optJSONObject(i) == null) throw IncompleteDriveSnapshot()
     }
     return data
 }
@@ -145,7 +154,7 @@ internal fun pruneCheckedSnapshots(
         if (!APP_FILE_REGEX.matches(name)) continue
         val id = f.getString("id")
         if (id.isBlank() || !listed.add(id) || f.optString("createdTime").isBlank())
-            throw IOException("Hiányos vagy ismétlődő mentési lista.")
+            throw IncompleteDriveSnapshot()
         byDevice.getOrPut(nameDevice) { ArrayList() }.add(f)
     }
     val candidates = ArrayList<String>()
@@ -157,10 +166,10 @@ internal fun pruneCheckedSnapshots(
         for (row in rows) {
             val id = row.getString("id")
             val snapshot = read(id)
-            if (fileDevice != snapshot.optString("device")) throw IOException("Eltérő mentési eszköz.")
+            if (fileDevice != snapshot.optString("device")) throw IncompleteDriveSnapshot()
             val data = checkedSnapshotData(snapshot, owner)
             if (id !in oldIds) {
-                if (!data.has("history") || !data.has("weights")) throw IOException("Hiányos megőrzött mentés.")
+                if (!data.has("history") || !data.has("weights")) throw IncompleteDriveSnapshot()
                 continue
             }
             val legacy = listOf("history", "weights").any { key ->
@@ -506,6 +515,7 @@ private fun apiError(connection: HttpURLConnection, code: Int): ApiError {
 
 internal suspend fun GoogleSyncRepository.formatError(e: Exception): String {
     val lang = runCatching { settingsStore.current().language }.getOrDefault(Locale.getDefault().language)
+    if (e is IncompleteDriveSnapshot) return e.messageFor(lang)
     val network = GoogleRequestPolicy.networkMessage(e, lang)
     if (network != null) return network
     if (e is ApiError) return apiMessage(e, lang)

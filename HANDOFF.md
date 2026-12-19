@@ -8,7 +8,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 - Wear parancssor és nyugták ellenőrzése, hibás írás visszaállítása, megtelt sornál az eredeti DataItem megmarad. A sérült tartalom helyreállítása külön feladat.
 - C tesztlista PR-szűrője javítva. 16 helyi Python-ellenőrzés zöld. A 2. kör a Drive-időpontokat és a megőrzést egységesen rendezi, a 48 archív helyet az eszközönkénti legrégebbiek után időrendben tölti fel a legújabbaktól kezdve.
 - A mérési sáv a kijelzéskor is ellenőrzi a minta korát és a pulzust. Hiányzó kalóriaadatnál csak pulzus látszik. A GPS főszálas írása változatlan, a mintavevőhöz közvetlen tesztek készültek.
-- Következő a PR CI (22 új eset a két körben), majd készülékes újraküldés, lezárt kijelzős mérés és tesztfiókos helyreállítás. Nincs verzióemelés.
+- 3. kör – Room v1 sémaexport, összevetés a kiadott APK SQL-jével, újranyitási teszt és Drive-hibafordítás. A séma és az app verziója változatlan. Következő a PR CI, a generált 1.json ellenőrzése és megőrzése, majd készülékes újraküldés, lezárt kijelzős mérés és tesztfiókos helyreállítás.
 - [1.7.14 korábbi átadás](docs/archive/HANDOFF_2026-12-19_1.7.14.md)
 
 ## FIXES 209 – óra mérés elakadása (#600) + overlay nyelvváltás villogása (#601) (ág `fix/wear-sync-601-nyelv`, draft PR; nincs verzióemelés)
