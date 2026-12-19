@@ -13,7 +13,7 @@ internal object WearWorkoutEnergyEvidence {
         val stamp = packet.optLong("updatedAt")
         val start = runCatching { Instant.parse(frame.getString("started")).toEpochMilli() }.getOrNull() ?: return null
         if (!WearLiveHealthStore.valid(packet) || id.isBlank() || packet.optString("workoutId") != id ||
-            stamp < start || stamp > now.toEpochMilli() || now.toEpochMilli() - stamp > 45_000 ||
+            stamp < start || stamp > now.toEpochMilli() || now.toEpochMilli() - stamp > PhoneMeasurementReconnect351.RECEIPT_MS ||
             frame.optBoolean("nativeHealthWindowStale") || frame.optBoolean("discardPending")) return null
         val modern = packet.has("summary") || packet.has("ownerEpoch351") || packet.has("sourceNode351")
         if (!modern) return packet.takeIf { allowLegacyPreview }
@@ -23,7 +23,7 @@ internal object WearWorkoutEnergyEvidence {
         val summary = receipt.optJSONObject("summary") ?: return null
         if (summary.optString("workoutId",id) != id) return null
         val sampleStamp = summary.optLong("updatedAt",stamp)
-        if (sampleStamp < start || sampleStamp > stamp + 5_000 || now.toEpochMilli() - sampleStamp > 45_000) return null
+        if (sampleStamp < start || sampleStamp > stamp + PhoneMeasurementReconnect351.CLOCK_SKEW_MS || now.toEpochMilli() - sampleStamp > PhoneMeasurementReconnect351.RECEIPT_MS) return null
         return JSONObject(summary.toString()).put("workoutId",id).apply {
             if (receipt.optString("state") != "ended") put("partial",true)
             put("livePreview2815",true)

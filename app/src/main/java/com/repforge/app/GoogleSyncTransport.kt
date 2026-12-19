@@ -181,7 +181,7 @@ internal const val DRIVE_SNAPSHOTS_KEPT = 3
 
 /** Oldest first; everything except the newest [keep] snapshots (by createdTime). Never empty-handed: keeps at least one. */
 internal fun snapshotsToPrune(rows: List<JSONObject>, keep: Int = DRIVE_SNAPSHOTS_KEPT): List<JSONObject> {
-    val sorted = rows.sortedBy { it.optString("createdTime") }
+    val sorted = chronologicalSnapshots(rows)
     return sorted.dropLast(keep.coerceAtLeast(1))
 }
 

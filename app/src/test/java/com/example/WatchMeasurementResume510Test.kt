@@ -1,5 +1,6 @@
 package com.example
 
+import com.example.ui.components.liveWatchMetrics
 import com.repforge.app.PhoneMeasurementReconnect351
 import com.repforge.app.PhoneMeasurementReconnect351.Indicator
 import com.repforge.app.WatchHandover510
@@ -42,6 +43,38 @@ class WatchMeasurementResume510Test {
             receipt("active", lastSampleAt = 100_000L - PhoneMeasurementReconnect351.LIVE_DATA_MS), false, 0L, 100_000L))
         assertEquals(Indicator.AWAITING_DATA, PhoneMeasurementReconnect351.indicator(
             receipt("active", lastSampleAt = 100_000L - PhoneMeasurementReconnect351.LIVE_DATA_MS - 1), false, 0L, 100_000L))
+    }
+
+    @Test fun delayedReceiptCannotExtendSampleLifetime() {
+        fun status(sample: Long, now: Long) = PhoneMeasurementReconnect351.indicator(
+            receipt("active", lastSampleAt = sample), false, 0L, now)
+        assertEquals(Indicator.AWAITING_DATA, status(26_000L, 144_000L))
+        assertEquals(Indicator.ACTIVE_DATA, status(70_000L, 145_000L))
+        assertEquals(Indicator.AWAITING_DATA, status(69_999L, 145_000L))
+        assertEquals(Indicator.AWAITING_DATA, status(99_000L, 145_001L))
+        assertEquals(Indicator.ACTIVE_DATA, status(105_000L, 100_000L))
+        assertEquals(Indicator.AWAITING_DATA, status(105_001L, 100_000L))
+        assertEquals(Indicator.AWAITING_DATA, status(104_000L, 96_000L))
+    }
+
+    @Test fun timestampAloneCannotTurnTheRecordingIndicatorGreen() {
+        val packet = receipt("active", lastSampleAt = 98_000L)
+        val summary = packet.getJSONObject("summary")
+        for (invalid in listOf(JSONObject.NULL, 0, 251, "NaN")) {
+            summary.put("heartRate", invalid)
+            assertEquals(Indicator.AWAITING_DATA, PhoneMeasurementReconnect351.indicator(packet, false, 0L, 100_000L))
+            assertNull(liveWatchMetrics(summary))
+        }
+    }
+
+    @Test fun absentEnergyIsNotDisplayedAsMeasuredZero() {
+        val summary = JSONObject().put("heartRate", 121.5)
+        assertEquals(" · ♥ 122 bpm", liveWatchMetrics(summary))
+        for (invalid in listOf(JSONObject.NULL, -1, "NaN")) {
+            assertEquals(" · ♥ 122 bpm", liveWatchMetrics(summary.put("totalCalories", invalid)))
+        }
+        assertEquals(" · ♥ 122 bpm · 🔥 0 kcal", liveWatchMetrics(summary.put("totalCalories", 0)))
+        assertEquals(" · ♥ 122 bpm · 🔥 19 kcal", liveWatchMetrics(summary.put("totalCalories", 18.9)))
     }
 
     @Test fun reRequestBudgetIsBoundedWithGrowingPauses() {

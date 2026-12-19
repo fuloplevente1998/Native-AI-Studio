@@ -3,6 +3,8 @@ package com.example
 import com.repforge.app.appendDriveFilePage
 import com.repforge.app.checkedSnapshotData
 import com.repforge.app.pruneCheckedSnapshots
+import com.repforge.app.selectSnapshots18
+import com.repforge.app.snapshotsToPrune
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
@@ -78,6 +80,49 @@ class AuditDriveRetentionTest {
                     if (id == "f3") snapshot().put(field, "different") else snapshot()
                 }, { fail("unexpected delete") })
             }
+        }
+    }
+
+    private fun row(id: String, time: String, origin: String = device) = JSONObject()
+        .put("id", id).put("name", "repforge-sync-$origin-$id.json").put("createdTime", time)
+
+    @Test fun fractionalSecondsOrderMatchesRetentionEvenAcrossTimeZones() {
+        val rows = listOf(row("new", "2026-12-01T00:00:00.001Z"),
+            row("old", "2026-12-01T01:00:00+01:00"), row("same", "2026-12-01T00:00:00Z"))
+        for (input in listOf(rows, rows.reversed())) {
+            val (current, older) = selectSnapshots18(JSONArray(input))
+            assertEquals("new", current.single().getString("id"))
+            assertEquals(listOf("old", "same"), older.map { it.getString("id") })
+            assertEquals(listOf("old", "same"), snapshotsToPrune(input, 1).map { it.getString("id") })
+        }
+    }
+
+    @Test fun equalTimestampsHaveStableWinnersRegardlessOfPageOrder() {
+        val rows = listOf("c", "a", "b").map { row(it, "2026-12-01T00:00:00Z") }
+        for (input in listOf(rows, rows.reversed())) {
+            assertEquals("c", selectSnapshots18(JSONArray(input)).first.single().getString("id"))
+            assertEquals(listOf("a", "b"), snapshotsToPrune(input, 1).map { it.getString("id") })
+        }
+    }
+
+    @Test fun archiveCapPreservesOldestPerDeviceThenNewestAcrossDevices() {
+        val other = "22345678-1234-1234-1234-123456789012"
+        val rows = (0..51).map { row("a$it", java.time.Instant.ofEpochSecond(100L + it).toString()) } +
+            listOf(row("b0", "2026-12-01T00:00:00Z", other), row("b1", "2026-12-02T00:00:00Z", other),
+                row("b2", "2026-12-03T00:00:00Z", other), JSONObject().put("name", "other.json"))
+        for (input in listOf(rows, rows.reversed())) {
+            val (current, archive) = selectSnapshots18(JSONArray(input))
+            assertEquals(listOf("a51", "b2"), current.map { it.getString("id") })
+            assertEquals(listOf("a0", "b0", "b1") + (50 downTo 6).map { "a$it" }, archive.map { it.getString("id") })
+        }
+    }
+
+    @Test fun invalidTimestampPreventsSelectionAndDeletion() {
+        val rows = files()
+        rows.getJSONObject(2).put("createdTime", "yesterday")
+        assertThrows(java.time.format.DateTimeParseException::class.java) { selectSnapshots18(rows) }
+        assertThrows(java.time.format.DateTimeParseException::class.java) {
+            pruneCheckedSnapshots(rows, "account", { snapshot() }, { fail("unexpected delete") })
         }
     }
 

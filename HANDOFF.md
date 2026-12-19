@@ -6,7 +6,9 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 ## Audit – Drive és Wear adatmegőrzés (fix/audit-drive-wear-durability, alap a45cae99)
 - Hiányos Drive-lista és kért mentés hibájánál leállás, törlés előtt a megmaradó és a régi példányok ellenőrzése. Többletletöltés lehet, ha háromnál több mentés van.
 - Wear parancssor és nyugták ellenőrzése, hibás írás visszaállítása, megtelt sornál az eredeti DataItem megmarad. A sérült tartalom helyreállítása külön feladat.
-- C tesztlista PR-szűrője javítva. 16 helyi Python-ellenőrzés zöld. Következő a PR CI, különösen AuditDriveRetentionTest és AuditWearInboxTest (11 eset), majd készülékes újraküldés és tesztfiókos helyreállítás. Nincs verzióemelés.
+- C tesztlista PR-szűrője javítva. 16 helyi Python-ellenőrzés zöld. A 2. kör a Drive-időpontokat és a megőrzést egységesen rendezi, a 48 archív helyet az eszközönkénti legrégebbiek után időrendben tölti fel a legújabbaktól kezdve.
+- A mérési sáv a kijelzéskor is ellenőrzi a minta korát és a pulzust. Hiányzó kalóriaadatnál csak pulzus látszik. A GPS főszálas írása változatlan, a mintavevőhöz közvetlen tesztek készültek.
+- Következő a PR CI (22 új eset a két körben), majd készülékes újraküldés, lezárt kijelzős mérés és tesztfiókos helyreállítás. Nincs verzióemelés.
 - [1.7.14 korábbi átadás](docs/archive/HANDOFF_2026-12-19_1.7.14.md)
 
 ## FIXES 209 – óra mérés elakadása (#600) + overlay nyelvváltás villogása (#601) (ág `fix/wear-sync-601-nyelv`, draft PR; nincs verzióemelés)

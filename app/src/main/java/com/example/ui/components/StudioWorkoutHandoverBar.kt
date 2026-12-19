@@ -43,8 +43,17 @@ import com.repforge.app.ActiveWorkoutStore
 import com.repforge.app.StudioWorkoutSessionPresentation
 import com.repforge.app.ui.theme.TrainPilotFrames
 import kotlinx.coroutines.delay
+import org.json.JSONObject
 import java.time.Instant
 import kotlin.math.roundToInt
+
+internal fun liveWatchMetrics(summary: JSONObject): String? {
+    val bpm = summary.optDouble("heartRate")
+    if (bpm !in 20.0..250.0) return null
+    val calories = summary.optDouble("totalCalories")
+    val energy = if (calories.isFinite() && calories >= 0.0) " · 🔥 ${calories.roundToInt()} kcal" else ""
+    return " · ♥ ${bpm.roundToInt()} bpm$energy"
+}
 
 internal fun isActiveMeasurementScreen(screen: SubScreen): Boolean = screen in setOf(
     SubScreen.ACTIVE_STRENGTH, SubScreen.ACTIVE_TIMED, SubScreen.ACTIVE_BILATERAL, SubScreen.ACTIVE_OUTDOOR_GPS)
@@ -101,7 +110,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val liveHealth by com.repforge.app.WearLiveHealthStore.liveHealthFlow.collectAsState()
     val expectedNode by com.repforge.app.WearLiveHealthStore.expectedNode351.collectAsState()
     var measurementNow by remember(state.activeWorkoutId) { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(state.activeWorkoutId) {
+    LaunchedEffect(state.activeWorkoutId, state.isWorkoutSessionActive) {
         while(state.isWorkoutSessionActive) { measurementNow=System.currentTimeMillis();delay(1000) }
     }
     val ownerEpoch = currentSnapshot?.optLong("ownerEpoch193") ?: -1L
@@ -112,20 +121,19 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     // FIXES 209 (#600, approved mockup): once real data arrives, the header's status line shows the
     // live values from the receipt summary instead of the checking/waiting text. Only this line
     // changes; the tile, the timer and everything below stay exactly as they were, in every theme.
-    val liveSummary = measurement?.takeIf {
+    val indicator = measurement?.takeIf { state.watchConnected }?.let {
         com.repforge.app.PhoneMeasurementReconnect351.indicator(it,
             currentSnapshot?.optBoolean("workoutPaused") == true,
-            currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow) ==
-            com.repforge.app.PhoneMeasurementReconnect351.Indicator.ACTIVE_DATA
+            currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow)
+    }
+    val liveSummary = measurement?.takeIf {
+        indicator == com.repforge.app.PhoneMeasurementReconnect351.Indicator.ACTIVE_DATA
     }?.optJSONObject("summary")
-    val liveHeartRate = liveSummary?.optDouble("heartRate", 0.0) ?: 0.0
-    val liveLine = if (liveSummary != null && liveHeartRate > 0.0)
-        word("Óra mér", "Watch on", "Uhr misst", "Ceas măsoară") +
-            " · ♥ ${liveHeartRate.roundToInt()} bpm · 🔥 ${liveSummary.optDouble("totalCalories", 0.0).roundToInt()} kcal"
-    else null
+    val liveLine = liveSummary?.let(::liveWatchMetrics)?.let { metrics ->
+        word("Óra mér", "Watch on", "Uhr misst", "Ceas măsoară") + metrics
+    }
     val measurementStatus = when {
-        measurement != null && state.watchConnected -> when (com.repforge.app.PhoneMeasurementReconnect351.indicator(measurement,
-            currentSnapshot?.optBoolean("workoutPaused") == true, currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow)) {
+        measurement != null && indicator != null -> when (indicator) {
             // #510: "active" only with measured values; the recorder state alone is shown as waiting.
             com.repforge.app.PhoneMeasurementReconnect351.Indicator.ACTIVE_DATA ->
                 word("Órás mérés aktív", "Watch recording active", "Uhrmessung aktiv", "Măsurare ceas activă")
@@ -163,8 +171,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
         }
     // 0 none, 1 all fine (green dot), 2 waiting/paused/pending (amber dot), 3 needs attention (full text line).
     val measurementLevel = run {
-        val ind = if (measurement != null && state.watchConnected) com.repforge.app.PhoneMeasurementReconnect351.indicator(
-            measurement, currentSnapshot?.optBoolean("workoutPaused") == true, currentSnapshot?.optLong("pauseRevision") ?: 0L, measurementNow) else null
+        val ind = indicator
         when {
             measurementStatus == null -> 0
             ind == com.repforge.app.PhoneMeasurementReconnect351.Indicator.ACTIVE_DATA -> 1

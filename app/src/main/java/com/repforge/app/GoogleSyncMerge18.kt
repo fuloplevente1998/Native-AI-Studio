@@ -12,39 +12,39 @@ import com.repforge.app.GoogleSyncRepository.Companion.SNAPSHOT_NAME_REGEX
 // #18 Multi-Device Cloud Merge Engine (Exact Port of www/index.html #18)
 // =========================================================================
 
+// Drive returns RFC 3339 timestamps. Lexical order fails when fractional seconds
+// are omitted. Use the same tie-breaker for selecting and retaining the latest copy.
+internal fun chronologicalSnapshots(rows: List<JSONObject>): List<JSONObject> =
+    rows.map { row ->
+        val id = row.getString("id")
+        require(id.isNotBlank()) { "Missing Drive snapshot ID" }
+        Triple(Instant.parse(row.getString("createdTime")), id, row)
+    }.sortedWith(compareBy({ it.first }, { it.second })).map { it.third }
+
 internal fun selectSnapshots18(files: JSONArray): Pair<List<JSONObject>, List<JSONObject>> {
     val groups = LinkedHashMap<String, MutableList<JSONObject>>()
+    val listed = hashSetOf<String>()
     for (i in 0 until files.length()) {
-        val f = files.optJSONObject(i) ?: continue
+        val f = files.getJSONObject(i)
         val m = SNAPSHOT_NAME_REGEX.find(f.optString("name", "")) ?: continue
-        val deviceId = m.groupValues[1]
-        groups.getOrPut(deviceId) { ArrayList() }.add(f)
+        check(listed.add(f.getString("id"))) { "Duplicate Drive snapshot ID" }
+        groups.getOrPut(m.groupValues[1]) { ArrayList() }.add(f)
     }
     val current = ArrayList<JSONObject>()
     val oldest = ArrayList<JSONObject>()
     val recent = ArrayList<JSONObject>()
-    for (rows in groups.values) {
-        rows.sortBy { it.optString("createdTime", "") }
-        if (rows.isEmpty()) continue
+    for (group in groups.values) {
+        val rows = chronologicalSnapshots(group)
         current.add(rows.last())
-        val older = rows.subList(0, rows.size - 1)
-        if (older.isNotEmpty()) {
-            oldest.add(older.first())
-            for (j in older.size - 1 downTo 1) {
-                recent.add(older[j])
-            }
+        if (rows.size > 1) {
+            oldest.add(rows.first())
+            recent.addAll(rows.subList(1, rows.lastIndex))
         }
     }
-    current.sortBy { it.optString("createdTime", "") }
-    val archive = ArrayList<JSONObject>()
-    val seen = current.map { it.optString("id") }.toMutableSet()
-    for (f in oldest + recent) {
-        val id = f.optString("id")
-        if (id.isEmpty() || !seen.add(id)) continue
-        archive.add(f)
-        if (archive.size >= 48) break
-    }
-    return current to archive
+    // Preserve the legacy recovery priority, then fill the remaining slots by
+    // recency across devices, independent of the order of paginated Drive results.
+    val archive = chronologicalSnapshots(oldest) + chronologicalSnapshots(recent).asReversed()
+    return chronologicalSnapshots(current) to archive.take(48)
 }
 
 internal fun GoogleSyncRepository.mergeSync18(
