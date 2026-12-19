@@ -175,29 +175,15 @@ fun LogTabScreen(
 
     val filteredLogs = remember(uiState.loggedWorkouts, uiState.logSearchQuery, uiState.language,
         uiState.programs, uiState.exercises, rangeMinDay, rangeMaxDay, currentYearMonth, filterAllMonths, monthPrefixHu) {
-        uiState.loggedWorkouts.filter { entry ->
-        val matchesSearch = uiState.logSearchQuery.isBlank() ||
-            entry.titleHu.contains(uiState.logSearchQuery, ignoreCase = true) ||
-            entry.localizedTitle(uiState.language, uiState.programs, uiState.exercises).contains(uiState.logSearchQuery, ignoreCase = true) ||
-            entry.summaryExercisesHu.contains(uiState.logSearchQuery, ignoreCase = true) ||
-            entry.localizedSummaryExercises(uiState.language, uiState.exercises).contains(uiState.logSearchQuery, ignoreCase = true)
-
-        val workoutDate = entry.localWorkoutDate()
-        val matchesIntervalOrMonth = when {
-            rangeMinDay != null && rangeMaxDay != null -> {
-                val startDate = currentYearMonth.atDay(rangeMinDay.coerceIn(1, currentYearMonth.lengthOfMonth()))
-                val endDate = currentYearMonth.atDay(rangeMaxDay.coerceIn(1, currentYearMonth.lengthOfMonth()))
-                workoutDate != null && !workoutDate.isBefore(startDate) && !workoutDate.isAfter(endDate)
-            }
-            filterAllMonths -> true
-            else -> if (workoutDate != null) {
-                workoutDate.year == currentYearMonth.year && workoutDate.monthValue == currentYearMonth.monthValue
-            } else {
-                entry.dateLabelHu.contains(monthPrefixHu, ignoreCase = true) ||
-                    entry.dateLabelHu.contains("${currentYearMonth.year}. ${"%02d".format(currentYearMonth.monthValue)}")
-            }
-        }
-        matchesSearch && matchesIntervalOrMonth
+        val query = uiState.logSearchQuery
+        filterJournalEntries(
+            uiState.loggedWorkouts, currentYearMonth, monthPrefixHu, filterAllMonths,
+            rangeMinDay, rangeMaxDay, query.isBlank()
+        ) { entry ->
+            entry.titleHu.contains(query, ignoreCase = true) ||
+                entry.localizedTitle(uiState.language, uiState.programs, uiState.exercises).contains(query, ignoreCase = true) ||
+                entry.summaryExercisesHu.contains(query, ignoreCase = true) ||
+                entry.localizedSummaryExercises(uiState.language, uiState.exercises).contains(query, ignoreCase = true)
         }
     }
 

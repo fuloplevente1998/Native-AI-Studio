@@ -12,25 +12,28 @@ import com.repforge.shared.GpsRouteSampler193
 import org.json.JSONObject
 
 /** User-armed coordinate recording, independent of Health Services and the workout timer. */
-class WearGpsRouteService193 : Service(),LocationListener {
-    private val handler=Handler(Looper.getMainLooper())
-    private var workoutId=""
+class WearGpsRouteService193 : Service() {
+    private val callbacks = WearGpsCallbacks193(this)
+    @Volatile private var workoutId=""
     private var sourceNode=""
     private var targetNode=""
-    private var binding=""
+    private data class Binding(
+        val workout: String, val epoch: Long, val exercise: String, val setId: String,
+        val source: String, val target: String
+    )
+    private var binding: Binding? = null
     private var sampler: GpsRouteSampler193?=null
     private var listening=false
-    private var stopping=false
+    @Volatile private var stopping=false
     private var foregroundStarted=false
     private var totalPoints=0
     private var manager: LocationManager?=null
-    private val poll=object:Runnable { override fun run() { if(!stopping) { reconcile();if(!stopping)handler.postDelayed(this,1000) } } }
     override fun onBind(intent: Intent?)=null
     override fun onCreate() {
         super.onCreate();instance=this;WearOverlay.init(this);manager=getSystemService(LocationManager::class.java)
         getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel("gps-route193","TrainPilot GPS",NotificationManager.IMPORTANCE_LOW))
     }
-    override fun onStartCommand(intent: Intent?,flags: Int,startId: Int): Int {
+    @Synchronized override fun onStartCommand(intent: Intent?,flags: Int,startId: Int): Int {
         if(intent?.action==STOP) {
             val requested=intent.getStringExtra("workoutId").orEmpty();val scoped=workoutId.ifBlank { WearGps193.scope(this).optString("workoutId") }
             if(requested!=scoped)return START_NOT_STICKY
@@ -49,9 +52,10 @@ class WearGpsRouteService193 : Service(),LocationListener {
             promote()
             if(manager?.allProviders?.contains(LocationManager.GPS_PROVIDER)!=true) { finish(true,"unavailable");return START_NOT_STICKY }
             if(!locationAvailable()) { finish(true,"locationOff");return START_NOT_STICKY }
-            if(binding.isEmpty()&&sampler==null)WearGps193.recover(this,true)
+            if(binding==null&&sampler==null)WearGps193.recover(this,true)
             totalPoints=WearGps193.status(this,workoutId).optInt("points")
-            stopping=false;handler.removeCallbacks(poll);reconcile();if(!stopping)handler.postDelayed(poll,1000)
+            stopping=false
+            callbacks.startPolling(::reconcile)
         }catch(_:SecurityException){finish(true,"permission")}catch(_:Exception){finish(true,"storage")}
         return START_NOT_STICKY
     }
@@ -72,6 +76,15 @@ class WearGpsRouteService193 : Service(),LocationListener {
         if(!WearGps193.distance(w.exercise)||w.currentSet==null||w.currentSet!!.done)return false
         val a=w.automation;return a?.enabled!=true||!a.paused&&a.phase !in listOf("rest","complete")
     }
+    private fun matchesHandoff(workout: WearWorkout): Boolean {
+        val handoff = workout.handoff193?.let(::JSONObject) ?: return workout.ownerEpoch193 == 0L
+        return handoff.optString("target") == "watch" && handoff.optString("state") == "committed" &&
+            handoff.optString("targetNode") == sourceNode && handoff.optString("sourceNode") == targetNode
+    }
+    private fun bindingFor(workout: WearWorkout) = Binding(
+        workout.workoutId, workout.ownerEpoch193, requireNotNull(workout.exercise).id,
+        requireNotNull(workout.currentSet).setId, sourceNode, targetNode
+    )
     private fun reconcile() {
         try {
             val current=WorkoutSnapshotStore.load(this)
@@ -79,10 +92,9 @@ class WearGpsRouteService193 : Service(),LocationListener {
             if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED) { finish(true,"permission");return }
             if(!locationAvailable()) { finish(true,"locationOff");return }
             if(!eligible(current)) { stopLocations();close(false);WearGps193.update(this,workoutId,"paused",totalPoints);return }
-            val h=current.handoff193?.let(::JSONObject)
-            if(h!=null&&(h.optString("target")!="watch"||h.optString("state")!="committed"||h.optString("targetNode")!=sourceNode||h.optString("sourceNode")!=targetNode)) { finish(true,"unavailable");return }
+            if (!matchesHandoff(current)) { finish(true,"unavailable");return }
             val exercise=current.exercise!!;val set=current.currentSet!!
-            val next="${current.ownerEpoch193}:${exercise.id}:${set.setId}"
+            val next = bindingFor(current)
             if(next!=binding) {
                 stopLocations();close(false)
                 val meta=JSONObject().put("routeKey",GpsRoutePacket193.key(workoutId,set.setId)).put("workoutId",workoutId).put("exerciseId",exercise.id).put("setId",set.setId)
@@ -92,15 +104,28 @@ class WearGpsRouteService193 : Service(),LocationListener {
                 sampler=GpsRouteSampler193 { point -> WearGps193.spool(this).append(point,WearGps193.queue(this)) }
                 WearGps193.update(this,workoutId,"acquiring",totalPoints)
             }
-            if(!listening) { manager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER,4000,3f,this,Looper.getMainLooper());listening=true }
+            if (!listening) {
+                val listener = callbacks.bind(::recordFix) { finish(true, "locationOff") }
+                manager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 4000L, 3f, callbacks, listener)
+                listening = true
+            }
         }catch(_:SecurityException){finish(true,"permission")}catch(_:Exception){finish(true,"storage")}
     }
-    override fun onLocationChanged(location: Location) {
+    private fun recordFix(location: Location) {
         if(stopping||!listening)return
         try {
+            if (!WearGps193.armed(this, workoutId) ||
+                checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED ||
+                !locationAvailable()) {
+                reconcile()
+                return
+            }
             val current=WorkoutSnapshotStore.load(this) ?: return
-            val selected="${current.ownerEpoch193}:${current.exercise?.id}:${current.currentSet?.setId}"
-            if(current.workoutId!=workoutId||!owned(current)||!eligible(current)||selected!=binding) { reconcile();return }
+            if (current.workoutId != workoutId || !owned(current) || !eligible(current) ||
+                !matchesHandoff(current) || bindingFor(current) != binding) {
+                reconcile()
+                return
+            }
             val mock=if(Build.VERSION.SDK_INT>=31)location.isMock else location.isFromMockProvider
             val elapsed=location.elapsedRealtimeNanos/1000000L;val age=SystemClock.elapsedRealtime()-elapsed
             val rejection=when {mock->"mock";location.provider!=LocationManager.GPS_PROVIDER->"provider";!location.hasAccuracy()->"accuracy";age !in 0..15000->"stale";else->""}
@@ -111,11 +136,15 @@ class WearGpsRouteService193 : Service(),LocationListener {
             else if(sampler?.partial()==true)finish(true,"storage")
         }catch(_:SecurityException){finish(true,"permission")}catch(_:Exception){finish(true,"storage")}
     }
-    override fun onProviderDisabled(provider: String) { if(provider==LocationManager.GPS_PROVIDER)finish(true,"locationOff") }
-    private fun stopLocations() { if(listening) { try{manager?.removeUpdates(this)}catch(_:Exception){};listening=false } }
-    private fun close(partial: Boolean) { WearGps193.spool(this).close(partial,WearGps193.queue(this));sampler=null;binding="" }
-    private fun finish(partial: Boolean,state: String) {
-        if(stopping)return;stopping=true;handler.removeCallbacks(poll);stopLocations()
+    private fun stopLocations() {
+        listening = false
+        val previous = callbacks.detach() ?: return
+        try { manager?.removeUpdates(previous) }
+        catch (_: Exception) { android.util.Log.w("TrainPilotGPS", "Location listener removal failed") }
+    }
+    private fun close(partial: Boolean) { WearGps193.spool(this).close(partial,WearGps193.queue(this));sampler=null;binding=null }
+    @Synchronized private fun finish(partial: Boolean,state: String) {
+        if(stopping)return;stopping=true;callbacks.stopPolling();stopLocations()
         var result=state;try{close(partial)}catch(_:Exception){result="storage"}
         if(workoutId.isNotBlank())WearGps193.update(this,workoutId,result,totalPoints)
         stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
@@ -127,10 +156,19 @@ class WearGpsRouteService193 : Service(),LocationListener {
             .setContentText(WearGpsText193.text("notification")).setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
             .addAction(Notification.Action.Builder(android.R.drawable.ic_media_pause,WearGpsText193.text("stop"),stop).build()).build()
     }
-    override fun onDestroy() { if(!stopping)finish(true,"interrupted");handler.removeCallbacks(poll);stopLocations();if(instance===this)instance=null;super.onDestroy() }
+    @Synchronized override fun onDestroy() {
+        try {
+            if (!stopping) finish(true, "interrupted")
+        } finally {
+            stopLocations()
+            callbacks.close()
+            if (instance === this) instance = null
+            super.onDestroy()
+        }
+    }
     companion object {
         const val STOP="com.repforge.app.wear.STOP_ROUTE193"
-        private var instance: WearGpsRouteService193?=null
+        @Volatile private var instance: WearGpsRouteService193?=null
         fun active(workoutId: String)=instance?.let { it.workoutId==workoutId&&!it.stopping }==true
         fun freeze(context: Context) {
             val live=instance

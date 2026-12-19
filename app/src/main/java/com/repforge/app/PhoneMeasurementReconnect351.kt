@@ -146,9 +146,12 @@ internal object PhoneMeasurementReconnect351 {
                 epoch >= 0 && it.optLong("updatedAt") > 0L
         }
 
+    const val RECEIPT_MS = 45_000L
+    const val CLOCK_SKEW_MS = 5_000L
+
     /** A cached receipt with an expired timestamp is not live evidence. */
     fun freshReceipt(health: JSONObject?, id: String, epoch: Long, node: String?, now: Long): JSONObject? =
-        matchingReceipt(health, id, epoch, node)?.takeIf { now - it.optLong("updatedAt") in -5000L..45000L }
+        matchingReceipt(health, id, epoch, node)?.takeIf { now - it.optLong("updatedAt") in -CLOCK_SKEW_MS..RECEIPT_MS }
 
     /** #510: what a fresh receipt honestly proves about the current phone frame. */
     enum class Indicator { ACTIVE_DATA, AWAITING_DATA, PAUSED, RESUMING, NOT_RESUMED, OTHER }
@@ -167,7 +170,17 @@ internal object PhoneMeasurementReconnect351 {
     fun liveData(receipt: JSONObject?): Boolean {
         val summary = receipt?.optJSONObject("summary") ?: return false
         val sample = summary.optLong("lastSampleAt")
-        return sample > 0L && receipt.optLong("updatedAt") - sample in -5000L..LIVE_DATA_MS
+        val bpm = summary.optDouble("heartRate")
+        return bpm in 20.0..250.0 && sample > 0L &&
+            receipt.optLong("updatedAt") - sample in -CLOCK_SKEW_MS..LIVE_DATA_MS
+    }
+
+    // Bound the age at display time too. A delayed ACK must not extend the sample window.
+    private fun liveAt(receipt: JSONObject, now: Long): Boolean {
+        if (!liveData(receipt)) return false
+        val sample = receipt.getJSONObject("summary").getLong("lastSampleAt")
+        return now - receipt.optLong("updatedAt") in -CLOCK_SKEW_MS..RECEIPT_MS &&
+            now - sample in -CLOCK_SKEW_MS..LIVE_DATA_MS
     }
 
     /**
@@ -176,11 +189,11 @@ internal object PhoneMeasurementReconnect351 {
      */
     fun indicator(receipt: JSONObject, framePaused: Boolean, resumedAt: Long, now: Long): Indicator =
         when (receipt.optString("state")) {
-            "active" -> if (liveData(receipt)) Indicator.ACTIVE_DATA else Indicator.AWAITING_DATA
+            "active" -> if (liveAt(receipt, now)) Indicator.ACTIVE_DATA else Indicator.AWAITING_DATA
             "paused" -> when {
                 framePaused -> Indicator.PAUSED
                 // Hiányzó (0) vagy a telefon órájához képest jövőbeli visszavétel nem bizonyíték arra, hogy a mérés nem folytatódott.
-                resumedAt <= 0L || now - resumedAt < -5000L -> Indicator.RESUMING
+                resumedAt <= 0L || now - resumedAt < -CLOCK_SKEW_MS -> Indicator.RESUMING
                 now - resumedAt <= RESUME_GRACE_MS -> Indicator.RESUMING
                 else -> Indicator.NOT_RESUMED
             }

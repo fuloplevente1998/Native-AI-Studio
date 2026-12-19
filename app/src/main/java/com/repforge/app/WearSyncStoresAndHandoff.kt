@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
+import org.json.JSONTokener
 
 /** Keep the last watch acknowledgement without creating an unbounded command backlog. */
 internal object WearLiveHealthStore {
@@ -135,12 +136,33 @@ internal object WearCommandQueueStore {
     }
 
     private fun read(context: Context, key: String): JSONArray {
-        val raw = prefs(context).getString(key, "[]")
-        return try {
-            JSONArray(raw ?: "[]")
-        } catch (_: Exception) {
-            JSONArray()
+        val raw = prefs(context).getString(key, null) ?: return JSONArray()
+        val parser = JSONTokener(raw)
+        val rows = parser.nextValue() as? JSONArray ?: error("Invalid watch command store")
+        check(parser.nextClean() == 0.toChar()) { "Trailing watch command data" }
+        for (i in 0 until rows.length()) {
+            val row = rows.opt(i)
+            // Older versions stored bare command IDs in the receipt list only.
+            val id = if (key == SEEN && row is String) row else (row as? JSONObject)?.opt("commandId")
+            check(id is String && id.isNotBlank()) { "Invalid watch command entry" }
         }
+        return rows
+    }
+
+    // SharedPreferences publishes in-memory edits even when the disk commit returns false.
+    private fun persist(context: Context, pending: JSONArray, seen: JSONArray? = null): Boolean {
+        val store = prefs(context)
+        val oldPending = store.getString(PENDING, null)
+        val oldSeen = if (seen != null) store.getString(SEEN, null) else null
+        val edit = store.edit()
+        edit.putString(PENDING, pending.toString())
+        if (seen != null) edit.putString(SEEN, seen.toString())
+        if (edit.commit()) return true
+        val rollback = store.edit()
+        rollback.putString(PENDING, oldPending)
+        if (seen != null) rollback.putString(SEEN, oldSeen)
+        if (!rollback.commit()) android.util.Log.e("TrainPilotWear", "Inbox rollback failed")
+        return false
     }
 
     private fun containsId(array: JSONArray, id: String): Boolean {
@@ -160,8 +182,8 @@ internal object WearCommandQueueStore {
     @Throws(Exception::class)
     fun enqueue(context: Context, input: JSONObject, uri: String?) {
         if (PhoneGpsRoute193.ACTION == input.optString("action") || input.has("gpsRoutePacket193")) return
-        val id = input.optString("commandId", "")
-        if (id.isEmpty()) return
+        val id = input.opt("commandId") as? String ?: return
+        if (id.isBlank()) return
         val pending = read(context, PENDING)
         val seen = read(context, SEEN)
         if (containsId(pending, id) || containsId(seen, id)) return
@@ -180,9 +202,13 @@ internal object WearCommandQueueStore {
         val command = JSONObject(input.toString())
         command.put("receivedAt", System.currentTimeMillis())
         if (uri != null) command.put("_uri", uri) else command.remove("_uri")
-        if (pending.length() >= MAX_PENDING) return
+        if (pending.length() >= MAX_PENDING) {
+            WearPendingCommandRecovery.schedule(context)
+            android.util.Log.w("TrainPilotWear", "Inbox full, retaining source DataItem")
+            throw IllegalStateException("Watch command inbox full")
+        }
         pending.put(command)
-        if (!prefs(context).edit().putString(PENDING, pending.toString()).commit()) {
+        if (!persist(context, pending)) {
             throw IllegalStateException("Unable to persist watch command")
         }
         WearPendingCommandRecovery.schedule(context)
@@ -192,8 +218,11 @@ internal object WearCommandQueueStore {
     @Synchronized
     fun pending(context: Context): JSONArray {
         return try {
-            JSONArray(read(context, PENDING).toString())
+            read(context, SEEN)
+            read(context, PENDING)
         } catch (_: Exception) {
+            // Read-only callers may skip this drain. Mutations always revalidate both lists.
+            android.util.Log.w("TrainPilotWear", "Cannot read command inbox, recovery deferred")
             JSONArray()
         }
     }
@@ -201,6 +230,8 @@ internal object WearCommandQueueStore {
     @JvmStatic
     @Synchronized
     fun seen(context: Context, id: String): Boolean {
+        // Do not execute a command if we cannot subsequently persist its receipt.
+        read(context, PENDING)
         return containsId(read(context, SEEN), id)
     }
 
@@ -208,8 +239,8 @@ internal object WearCommandQueueStore {
     @Synchronized
     fun sourceOrigin193(context: Context, workoutId: String): String {
         val nodes = HashSet<String>()
-        val pending = read(context, PENDING)
-        val seen = read(context, SEEN)
+        val pending = try { read(context, PENDING) } catch (_: Exception) { return "" }
+        val seen = try { read(context, SEEN) } catch (_: Exception) { return "" }
         for (i in 0 until pending.length()) {
             val command = pending.optJSONObject(i)
             if (command == null || workoutId != command.optString("workoutId")) continue
@@ -243,7 +274,9 @@ internal object WearCommandQueueStore {
     @Synchronized
     fun ack(context: Context, command: JSONObject, status: String): Boolean {
         val id = command.optString("commandId")
-        if (id.isEmpty()) return false
+        if (id.isBlank()) return false
+        val pending = try { read(context, PENDING) } catch (_: Exception) { return false }
+        val seen = try { read(context, SEEN) } catch (_: Exception) { return false }
         if ("discardWorkout" == command.optString("action") &&
             "discarded" == status &&
             command.optJSONObject("finalSnapshot") != null &&
@@ -269,9 +302,7 @@ internal object WearCommandQueueStore {
                 return false
             }
         }
-        val pending = read(context, PENDING)
         val next = JSONArray()
-        val seen = read(context, SEEN)
         for (i in 0 until pending.length()) {
             val row = pending.optJSONObject(i)
             if (row != null && id != row.optString("commandId")) {
@@ -300,21 +331,14 @@ internal object WearCommandQueueStore {
             }
         }
         while (seen.length() > MAX_SEEN) seen.remove(0)
-        val p = prefs(context)
-        val beforePending = p.getString(PENDING, "[]")
-        val beforeSeen = p.getString(SEEN, "[]")
-        if (p.edit().putString(PENDING, next.toString()).putString(SEEN, seen.toString()).commit()) {
-            return true
-        }
-        p.edit().putString(PENDING, beforePending).putString(SEEN, beforeSeen).commit()
-        return false
+        return persist(context, next, seen)
     }
 
     @JvmStatic
     @Synchronized
     fun ack(context: Context, commandId: String?): Boolean {
-        if (commandId.isNullOrEmpty()) return false
-        val pending = read(context, PENDING)
+        if (commandId.isNullOrBlank()) return false
+        val pending = try { read(context, PENDING) } catch (_: Exception) { return false }
         val next = JSONArray()
         for (i in 0 until pending.length()) {
             val command = pending.optJSONObject(i)
@@ -322,10 +346,10 @@ internal object WearCommandQueueStore {
                 next.put(command)
             }
         }
-        val seen = read(context, SEEN)
+        val seen = try { read(context, SEEN) } catch (_: Exception) { return false }
         if (!containsId(seen, commandId)) seen.put(commandId)
         while (seen.length() > MAX_SEEN) seen.remove(0)
-        return prefs(context).edit().putString(PENDING, next.toString()).putString(SEEN, seen.toString()).commit()
+        return persist(context, next, seen)
     }
 }
 

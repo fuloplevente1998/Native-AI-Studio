@@ -235,12 +235,13 @@ fun ActiveTimedWorkoutScreen(
                 com.example.ui.components.StudioRestTimerDock(uiState, restTimerLargeMode,
                     onLarge = { restTimerLargeMode = it }, onAdjust = onAdjustRestTimer,
                     onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction)
+                val progress = rememberWorkoutSetProgress(uiState.activeSetsByExerciseId)
                 com.example.ui.components.ActiveWorkoutBottomBar(
                     language = uiState.language,
                     enabled = uiState.phoneControlsWorkout && !uiState.watchControlPending && !uiState.isSavingWorkout,
                     hasNext = currentIdx + 1 < totalCount,
-                    completedSets = uiState.activeSetsByExerciseId.values.sumOf { sets -> sets.count { it.completed } },
-                    totalSets = uiState.activeSetsByExerciseId.values.sumOf { it.size },
+                    completedSets = progress.completed,
+                    totalSets = progress.total,
                     elapsedLabel = "",
                     tagPrefix = "timed",
                     onPrevious = onPreviousExercise,

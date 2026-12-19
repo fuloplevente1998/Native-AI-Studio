@@ -13,9 +13,7 @@ class PhonePressFeedbackUsageRegressionTest {
         val exceptions = mapOf(
             // These are selectable plots, not painted buttons.
             "com/example/ui/screens/StudioVolumeChart.kt" to ".clickable { onSelect(index) }",
-            "com/repforge/app/ui/progress/NativeMuscleLoadVisual.kt" to ".clickable(role = Role.Button, onClickLabel = label)",
-            // Finishing overlay consumes input; it never navigates or invokes a button action.
-            "com/repforge/app/ui/workout/ActiveWorkoutScreen.kt" to ".clickable { }"
+            "com/repforge/app/ui/progress/NativeMuscleLoadVisual.kt" to ".clickable(role = Role.Button, onClickLabel = label)"
         )
         val unexpected = mutableListOf<String>()
         root.walkTopDown().filter { it.extension == "kt" }.forEach { file ->

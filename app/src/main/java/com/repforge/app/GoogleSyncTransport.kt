@@ -42,35 +42,58 @@ internal fun GoogleSyncRepository.verifyAndFetchProfile(accessToken: String, con
     return profile
 }
 
+internal class IncompleteDriveSnapshot : IOException("Incomplete Drive snapshot or file list") {
+    fun messageFor(language: String): String = when (language) {
+        "hu" -> "A Drive-mentések ellenőrzése nem sikerült. Próbáld újra a szinkronizálást."
+        "de" -> "Die Drive-Sicherungen konnten nicht überprüft werden. Starte die Synchronisierung erneut."
+        "ro" -> "Verificarea copiilor de rezervă din Drive a eșuat. Încearcă din nou sincronizarea."
+        else -> "Could not verify Drive backups. Try syncing again."
+    }
+}
+
+internal fun appendDriveFilePage(all: JSONArray, page: JSONObject) {
+    if (page.optBoolean("incompleteSearch")) throw IncompleteDriveSnapshot()
+    val files = page.optJSONArray("files") ?: throw IncompleteDriveSnapshot()
+    for (i in 0 until files.length()) all.put(files.getJSONObject(i))
+}
+
 internal fun GoogleSyncRepository.driveListInternal(accessToken: String): JSONArray {
     val all = JSONArray()
     var page = ""
     do {
         val q = enc("trashed = false and name contains 'repforge-sync-'")
-        val fields = enc("nextPageToken,files(id,name,createdTime,version)")
+        val fields = enc("nextPageToken,incompleteSearch,files(id,name,createdTime,version)")
         val url = "https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=$q&fields=$fields&pageSize=1000" +
             if (page.isEmpty()) "" else "&pageToken=${enc(page)}"
         val x = request(accessToken, "GET", url, null)
-        val a = x.optJSONArray("files")
-        if (a != null) {
-            for (i in 0 until a.length()) all.put(a.get(i))
-        }
+        appendDriveFilePage(all, x)
         page = x.optString("nextPageToken")
     } while (page.isNotEmpty())
     return all
 }
 
-internal fun GoogleSyncRepository.driveReadInternal(accessToken: String, id: String, expectedOwner: String): JSONObject? {
+internal fun GoogleSyncRepository.driveReadInternal(accessToken: String, id: String, expectedOwner: String): JSONObject {
     if (!FILE_ID_REGEX.matches(id)) throw IOException("Hibás fájlazonosító.")
     val meta = request(accessToken, "GET", "https://www.googleapis.com/drive/v3/files/$id?fields=name,version", null)
     if (!meta.optString("name").startsWith("repforge-sync-")) {
         throw IOException("Nem TrainPilot-kompatibilis mentés.")
     }
     val snap = request(accessToken, "GET", "https://www.googleapis.com/drive/v3/files/$id?alt=media", null)
+    return checkedSnapshotData(snap, expectedOwner)
+}
+
+internal fun checkedSnapshotData(snap: JSONObject, expectedOwner: String): JSONObject {
     if ("RepForgeSync" != snap.optString("app") || snap.optInt("schema") != 1 || expectedOwner != snap.optString("owner")) {
         throw IOException("Nem TrainPilot-kompatibilis mentés.")
     }
-    return snap.optJSONObject("data")
+    val data = snap.optJSONObject("data") ?: throw IncompleteDriveSnapshot()
+    if (data.length() == 0) throw IncompleteDriveSnapshot()
+    for (key in listOf("history", "weights")) {
+        if (!data.has(key)) continue // Older exports may omit a collection.
+        val rows = data.optJSONArray(key) ?: throw IncompleteDriveSnapshot()
+        for (i in 0 until rows.length()) if (rows.optJSONObject(i) == null) throw IncompleteDriveSnapshot()
+    }
+    return data
 }
 
 internal fun GoogleSyncRepository.writeSnapshotInternal(accessToken: String, owner: String, device: String, parsed: JSONObject) {
@@ -109,56 +132,65 @@ internal fun GoogleSyncRepository.writeSnapshotInternal(accessToken: String, own
 
 internal fun GoogleSyncRepository.pruneSnapshotsInternal(accessToken: String, owner: String, device: String): JSONObject {
     if (!UUID_REGEX.matches(device)) throw IOException("Invalid device ID.")
-    // 2806: every device of this account (incl. old WebView-era installs) keeps only its latest DRIVE_SNAPSHOTS_KEPT
-    // snapshots (user decision). This runs only after this phone's new snapshot was published and verified.
     val files = appFiles(accessToken, "name contains 'repforge-sync-'")
+    return pruneCheckedSnapshots(files, owner, read = { id ->
+        request(accessToken, "GET", "https://www.googleapis.com/drive/v3/files/${enc(id)}?alt=media", null)
+    }, delete = { id ->
+        request(accessToken, "DELETE", "https://www.googleapis.com/drive/v3/files/${enc(id)}", null)
+    })
+}
+
+// Validate the retained copies as well as deletion candidates before the first DELETE.
+// Keep only IDs in memory. A failed preflight leaves every device's history untouched.
+internal fun pruneCheckedSnapshots(
+    files: JSONArray, owner: String, read: (String) -> JSONObject, delete: (String) -> Unit
+): JSONObject {
+    val listed = hashSetOf<String>()
     val byDevice = HashMap<String, ArrayList<JSONObject>>()
     for (i in 0 until files.length()) {
         val f = files.getJSONObject(i)
         val name = f.optString("name")
         val nameDevice = SNAPSHOT_NAME_REGEX.find(name)?.groupValues?.get(1) ?: continue
-        if (APP_FILE_REGEX.matches(name)) byDevice.getOrPut(nameDevice) { ArrayList() }.add(f)
+        if (!APP_FILE_REGEX.matches(name)) continue
+        val id = f.getString("id")
+        if (id.isBlank() || !listed.add(id) || f.optString("createdTime").isBlank())
+            throw IncompleteDriveSnapshot()
+        byDevice.getOrPut(nameDevice) { ArrayList() }.add(f)
     }
-    var deleted = 0
+    val candidates = ArrayList<String>()
     var protectedLegacy = 0
-    for ((fileDevice, rows) in byDevice) for (f in snapshotsToPrune(rows)) {
-        val snapshot = request(
-            accessToken,
-            "GET",
-            "https://www.googleapis.com/drive/v3/files/${enc(f.getString("id"))}?alt=media",
-            null
-        )
-        if ("RepForgeSync" != snapshot.optString("app") ||
-            owner != snapshot.optString("owner") ||
-            fileDevice != snapshot.optString("device")
-        ) {
-            continue
-        }
-        val data = snapshot.optJSONObject("data")
-        var legacy = data == null
-        for (key in arrayOf("history", "weights")) {
-            val a = data?.optJSONArray(key)
-            if (a == null) {
-                legacy = true
+    for ((fileDevice, rows) in byDevice) {
+        val old = snapshotsToPrune(rows)
+        if (old.isEmpty()) continue
+        val oldIds = old.map { it.getString("id") }.toSet()
+        for (row in rows) {
+            val id = row.getString("id")
+            val snapshot = read(id)
+            if (fileDevice != snapshot.optString("device")) throw IncompleteDriveSnapshot()
+            val data = checkedSnapshotData(snapshot, owner)
+            if (id !in oldIds) {
+                if (!data.has("history") || !data.has("weights")) throw IncompleteDriveSnapshot()
                 continue
             }
-            for (j in 0 until a.length()) {
-                val id = a.getJSONObject(j).optString("id")
-                if (LegacySyncIdentity18.isLegacyProtectedId(id)) legacy = true
+            val legacy = listOf("history", "weights").any { key ->
+                val values = data.optJSONArray(key)
+                values == null || (0 until values.length()).any { i ->
+                    LegacySyncIdentity18.isLegacyProtectedId(values.getJSONObject(i).optString("id"))
+                }
             }
+            if (legacy) protectedLegacy++
         }
-        if (legacy) protectedLegacy++ // Reported only; no longer kept forever.
-        request(accessToken, "DELETE", "https://www.googleapis.com/drive/v3/files/${enc(f.getString("id"))}", null)
-        deleted++
+        candidates.addAll(oldIds)
     }
-    return JSONObject().put("deleted", deleted).put("protectedLegacy", protectedLegacy)
+    candidates.forEach(delete)
+    return JSONObject().put("deleted", candidates.size).put("protectedLegacy", protectedLegacy)
 }
 
 internal const val DRIVE_SNAPSHOTS_KEPT = 3
 
 /** Oldest first; everything except the newest [keep] snapshots (by createdTime). Never empty-handed: keeps at least one. */
 internal fun snapshotsToPrune(rows: List<JSONObject>, keep: Int = DRIVE_SNAPSHOTS_KEPT): List<JSONObject> {
-    val sorted = rows.sortedBy { it.optString("createdTime") }
+    val sorted = chronologicalSnapshots(rows)
     return sorted.dropLast(keep.coerceAtLeast(1))
 }
 
@@ -344,14 +376,11 @@ internal fun GoogleSyncRepository.appFiles(accessToken: String, query: String): 
         val result = request(
             accessToken,
             "GET",
-            "https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${enc("trashed = false and ($query)")}&fields=${enc("nextPageToken,files(id,name,createdTime)")}&pageSize=1000" +
+            "https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${enc("trashed = false and ($query)")}&fields=${enc("nextPageToken,incompleteSearch,files(id,name,createdTime)")}&pageSize=1000" +
                 if (page.isEmpty()) "" else "&pageToken=${enc(page)}",
             null
         )
-        val files = result.optJSONArray("files")
-        if (files != null) {
-            for (i in 0 until files.length()) all.put(files.get(i))
-        }
+        appendDriveFilePage(all, result)
         page = result.optString("nextPageToken")
     } while (page.isNotEmpty())
     return all
@@ -486,6 +515,7 @@ private fun apiError(connection: HttpURLConnection, code: Int): ApiError {
 
 internal suspend fun GoogleSyncRepository.formatError(e: Exception): String {
     val lang = runCatching { settingsStore.current().language }.getOrDefault(Locale.getDefault().language)
+    if (e is IncompleteDriveSnapshot) return e.messageFor(lang)
     val network = GoogleRequestPolicy.networkMessage(e, lang)
     if (network != null) return network
     if (e is ApiError) return apiMessage(e, lang)
