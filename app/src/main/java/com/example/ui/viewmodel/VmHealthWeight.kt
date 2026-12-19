@@ -1,5 +1,6 @@
 package com.example.ui.viewmodel
 
+import com.example.model.BodyWeightLogItem
 import com.example.model.MainTab
 import com.example.model.SubScreen
 import kotlinx.coroutines.flow.update
@@ -10,6 +11,11 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
+
+// The mapped list is ordered by measurement day, then update time. The DAO summary
+// uses the storage date instead and is only a fallback when no mapped value exists.
+internal inline fun List<BodyWeightLogItem>.latestMeasuredKg(summaryKg: () -> Double?): Float? =
+    lastOrNull()?.kg ?: summaryKg()?.toFloat()
 
 // Health / Egészség Actions
 fun TrainPilotViewModel.openHealthAndExpand(
@@ -129,8 +135,7 @@ fun TrainPilotViewModel.saveNewBodyWeight(weightKg: Float, dateStr: String = "",
                 val allWeights = db.bodyWeightDao().getAllWeights()
                 val mappedLogs = mapBodyWeightEntitiesToLogItems(allWeights)
                 val loosePhotoCount = com.repforge.app.NativeLoosePhotos.count(db)
-                val verified = db.bodyWeightDao().getWeightJournalSummary()
-                val latestByDayKey = mappedLogs.lastOrNull()?.kg ?: verified.currentKg?.toFloat() ?: weightKg
+                val latestByDayKey = mappedLogs.latestMeasuredKg { db.bodyWeightDao().getWeightJournalSummary().currentKg } ?: weightKg
                 withContext(Dispatchers.Main) {
                     _uiState.update {
                         it.copy(
@@ -197,8 +202,7 @@ fun TrainPilotViewModel.deleteBodyWeightLog(id: String) {
                 val allWeights = db.bodyWeightDao().getAllWeights()
                 val mappedLogs = mapBodyWeightEntitiesToLogItems(allWeights)
                 val loosePhotoCount = com.repforge.app.NativeLoosePhotos.count(db)
-                val summary = db.bodyWeightDao().getWeightJournalSummary()
-                val latestKg = mappedLogs.lastOrNull()?.kg ?: summary.currentKg?.toFloat() ?: 0f
+                val latestKg = mappedLogs.latestMeasuredKg { db.bodyWeightDao().getWeightJournalSummary().currentKg } ?: 0f
                 withContext(Dispatchers.Main) {
                     _uiState.update {
                         it.copy(

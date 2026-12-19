@@ -1124,9 +1124,9 @@ class TrainPilotViewModel : ViewModel() {
             try {
                 val allWeights = database.bodyWeightDao().getAllWeights()
                 loadedWeightLogs = mapBodyWeightEntitiesToLogItems(allWeights)
-                val latestByDayKey = loadedWeightLogs.lastOrNull()?.kg
-                val weightSummary = database.bodyWeightDao().getWeightJournalSummary()
-                latestWeightKg = latestByDayKey ?: weightSummary.currentKg?.toFloat() ?: 0f
+                latestWeightKg = loadedWeightLogs.latestMeasuredKg {
+                    database.bodyWeightDao().getWeightJournalSummary().currentKg
+                } ?: 0f
                 loadedLoosePhotoCount = com.repforge.app.NativeLoosePhotos.count(database)
             } catch (_: Throwable) {}
 
