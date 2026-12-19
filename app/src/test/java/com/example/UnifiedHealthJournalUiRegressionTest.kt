@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.example.ui.components.StudioHealthMetricsBrowser
@@ -50,6 +50,8 @@ import com.repforge.app.samsungDay
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
 class UnifiedHealthJournalUiRegressionTest {
+    // v2 queues IO resumptions on the test scheduler. The legacy unconfined rule
+    // could run a LazyColumn measure pass on the journal loader thread.
     @get:Rule val compose = createComposeRule()
     private lateinit var store: HealthJournalStore
     private val hc = HealthJournalStore.HC
