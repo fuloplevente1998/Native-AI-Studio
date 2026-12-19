@@ -30,6 +30,8 @@ val WEAR_VISUAL_PREVIEW_STATES: List<String> = listOf(
     "h-handover-requesting",
     "i-workout-paused",
     "j-workout-no-signal",
+    "k-quick-modes",
+    "l-walk-timer",
 )
 
 internal data class WearVisualPreviewFixture(
@@ -57,6 +59,11 @@ internal object WearVisualPreviewFixtures {
         return checkNotNull(WatchHomeStore.parse(JSONObject().put("schema", 1).put("restSeconds", 90)
             .put("activeProgramId", "preview").put("activeProgramName", "Előnézet A/B")
             .put("days", JSONArray().put(day))
+            .put("quickExercises", JSONArray()
+                .put(exercise("walking", "Séta / gyaloglás", "mp", "bodyweight", 1, 0.0, "")
+                    .put("measurementType", "distance"))
+                .put(exercise("plank", "Plank", "mp", "bodyweight", 1, 0.0, ""))
+                .put(day.getJSONArray("exercises").getJSONObject(0)))
             .put("recommended", JSONObject().put("scheduleId", "").put("plannedStart", "").put("day", day))
             .put("ownershipProtocol193", 1).put("controlProtocol367", 6)
             .toString())) { "Preview home fixture did not parse" }
@@ -96,6 +103,9 @@ internal object WearVisualPreviewFixtures {
         "i-workout-paused" -> WearVisualPreviewFixture("workout", watchOwned(home, now).copy(workoutPaused = true))
         "j-workout-no-signal" -> WearVisualPreviewFixture("workout", watchOwned(home, now),
             health = JSONObject().put("workoutId", WORKOUT_ID).put("state", "active").put("heartRateAvailability", "unavailable"))
+        "k-quick-modes" -> WearVisualPreviewFixture("quick", null)
+        "l-walk-timer" -> WearVisualPreviewFixture("workout",
+            home.createQuickWorkout(home.quickExercises.first(), java.time.Instant.ofEpochMilli(now).toString()))
         else -> throw IllegalArgumentException("Unknown wear preview state: $id")
     }
 }

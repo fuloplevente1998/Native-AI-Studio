@@ -147,7 +147,7 @@ package=com.TrainPilot.com
 adb shell cmd locale set-app-locales "$package" --locales hu-HU 2>&1 | tee "$out/app-locale.txt" || true
 adb shell cmd locale get-app-locales "$package" 2>&1 | tee -a "$out/app-locale.txt" || true
 states=(a-home-idle b-home-phone-controls c-home-watch-controls d-workout-watch e-workout-phone
-    e2-workout-phone-awaiting f-overlay-watch g-overlay-phone h-handover-requesting i-workout-paused j-workout-no-signal)
+    e2-workout-phone-awaiting f-overlay-watch g-overlay-phone h-handover-requesting i-workout-paused j-workout-no-signal k-quick-modes l-walk-timer)
 # Same 454x454 px panel, three logical round sizes: density = 454 * 160 / dp.
 declare -A densities=([176]=413 [192]=378 [216]=336)
 for size in 176 192 216; do

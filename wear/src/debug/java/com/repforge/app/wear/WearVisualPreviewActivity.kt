@@ -78,7 +78,7 @@ internal fun WearVisualPreviewScreen(stateId: String, previewContext: WearVisual
                     phoneConnected = remember { mutableStateOf(true) },
                     batteryLevel = remember { mutableStateOf<Int?>(null) },
                     onRequestOwnership193 = {}, onRetryOwnership193 = {},
-                    initialRoute = fixture.route,
+                    initialRoute = fixture.route, onStartGpsRoute193 = {},
                     onRestAdjust367 = { _, _ -> }, onPauseWorkout367 = {},
                 )
                 val workout = fixture.workout
