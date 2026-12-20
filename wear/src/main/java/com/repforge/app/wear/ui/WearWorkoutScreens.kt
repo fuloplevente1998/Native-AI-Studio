@@ -214,6 +214,7 @@ internal fun WorkoutPager(
                         onRefreshJournal,
                         onOpenJournal,
                         onSelectMeasurement,
+                        gpsWorkout = workout,
                     ) {
                         scope.launch { pager.animateScrollToPage(0) }
                     }

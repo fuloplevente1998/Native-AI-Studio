@@ -104,8 +104,10 @@ internal fun GpsRouteScreen193(
     val allowed=WearGps193.owns(workout)&&WearGps193.distance(workout.exercise)&&workout.currentSet?.let { !it.done&&it.setId.isNotBlank() }==true
     val context=LocalContext.current
     var preferred by remember(workout.exercise?.id) {mutableStateOf(WearMenu216.enabled(context,workout.exercise?.id.orEmpty()))}
+    val motion = WearGpsRouteService193.motionState.collectAsState().value?.takeIf { it.matches(workout) }
     RoundList(text("title")) {
-        centerItem { Text(text(code),color=White,fontSize=13.sp,textAlign=TextAlign.Center) }
+        centerItem { Text(if (motion?.paused == true) text("paused") else text(code),color=White,fontSize=13.sp,textAlign=TextAlign.Center) }
+        if (motion != null) centerItem { GpsPauseButton(motion) }
         if(!allowed)centerItem { Text(text("distanceOnly"),color=Muted,fontSize=12.sp,textAlign=TextAlign.Center) }
         if(status?.optBoolean("armed")==true)centerItem { Pill(text("stop"),enabled=onStop!=null,tone=Secondary) { onStop?.invoke() } }
         if(status?.optBoolean("running")!=true) {
@@ -189,4 +191,12 @@ internal fun miniNumber(value: Double?, decimals: Int = 0): String? {
     if (value == null || !value.isFinite()) return null
     return if (decimals == 0) kotlin.math.round(value).toInt().toString()
     else String.format(java.util.Locale.forLanguageTag("hu-HU"), "%.${decimals}f", value)
+}
+
+
+@Composable
+internal fun GpsPauseButton(motion: WearGpsRouteService193.MotionUi) {
+    Pill("GPS Auto Pause · " + wearText(if (motion.enabled) "Be" else "Ki"),
+        tone = if (motion.enabled) Gold else Card, size = 10,
+        onClick = { WearGpsRouteService193.setAutoPause(motion, !motion.enabled) })
 }

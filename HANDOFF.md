@@ -4,7 +4,7 @@
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
 ## Kültéri mérés – feat/outdoor-continuity (alap 5012f2ae)
-- A visszaigazolt órás gyorsedzés GPS-adatai után külön gomb indít telefonos szakaszt. Telefonon mérésenként választható GPS-idő automatikus szünete. Az utolsó kilométer és rezgés az aktív méréshez tartozik, nincs tartós részidőlista.
+- A visszaigazolt órás gyorsedzés GPS-adatai után külön gomb indít telefonos szakaszt. Telefonon és órán külön kapcsolható a GPS-idő automatikus szünete. A napló útvonaltérképén a teljes kilométerek részideje a megőrzött GPS-szakaszokból újraszámolható. A kézi edzésszünet ettől független.
 - Készülékpróba: séta → átvétel → GPS folytatása → megállás → újraindulás → kilométerhatár → mentés, mindkét útvonal és az összesített táv ellenőrzése.
 
 ## Audit – Drive, Wear, Room és kódtakarítás (fix/audit-drive-wear-durability, alap a45cae99)

@@ -32,6 +32,7 @@ internal fun HealthScreen(
     onRefresh: () -> Unit,
     onOpenJournal: () -> Unit,
     onSelectMeasurement: (MiniJournalWorkout) -> Unit,
+    gpsWorkout: WearWorkout? = null,
     onBack: () -> Unit,
 ) {
     fun value(key: String, unit: String, divisor: Double = 1.0): String {
@@ -40,8 +41,18 @@ internal fun HealthScreen(
         else "${trimWearNumber(number/divisor)} $unit"
     }
     val lap = WearGpsRouteService193.lastLap.collectAsState().value
+    val motion = WearGpsRouteService193.motionState.collectAsState().value?.takeIf {
+        it.matches(gpsWorkout)
+    }
     RoundList(wearText("Órás mérések")) {
-        if (hasWorkout && lap != null && WearGpsRouteService193.active(lap.first)) {
+        if (motion != null) {
+            centerItem { GpsPauseButton(motion) }
+            centerItem {
+                Label("GPS · " + formatSeconds(motion.seconds.toInt()) +
+                    if (motion.paused) " · " + wearText("Szünet") else "")
+            }
+        }
+        if (motion != null && lap != null && lap.first == motion.workout) {
             centerItem { Title(lap.second, 16) }
         }
         if (!hasWorkout && data != null) centerItem { Label(wearText("Legutóbbi edzés mérése"), size = 10) }

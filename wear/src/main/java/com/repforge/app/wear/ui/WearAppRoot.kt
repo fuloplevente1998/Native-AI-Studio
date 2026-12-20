@@ -249,6 +249,7 @@ internal fun TrainPilotWearApp(
                             onRefreshJournal,
                             onOpenJournal = { openJournal(route) },
                             onSelectMeasurement = { openMeasurement(it, route) },
+                            gpsWorkout = active,
                             onBack = { route = "metrics" },
                         )
                     route == "metrics" ->
