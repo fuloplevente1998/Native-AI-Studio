@@ -152,7 +152,8 @@ internal fun WorkoutPager(
         wearHandoverAction(workout).takeIf { it != WearHandoverAction.NONE }
             ?.let { action -> WearWorkoutHandoverUi(action, handoverEnabled) { handle(action) } }
     }
-    CompositionLocalProvider(LocalWorkoutHandover provides handoverUi) {
+    val limit = remember(workout.workoutId) { mutableStateOf("") }
+    CompositionLocalProvider(LocalWorkoutHandover provides handoverUi, LocalZoneLimit provides limit) {
     Box(Modifier.fillMaxSize().then(gesture)) {
         HorizontalPager(state = pager, modifier = Modifier.fillMaxSize(), userScrollEnabled = false) { page ->
             Box(

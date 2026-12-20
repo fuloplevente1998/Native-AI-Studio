@@ -40,6 +40,7 @@ internal fun HealthScreen(
         return if (number == null || !number.isFinite()) "—"
         else "${trimWearNumber(number/divisor)} $unit"
     }
+    val limit = LocalZoneLimit.current
     val lap = WearGpsRouteService193.lastLap.collectAsState().value
     val motion = WearGpsRouteService193.motionState.collectAsState().value?.takeIf {
         it.matches(gpsWorkout)
@@ -94,6 +95,13 @@ internal fun HealthScreen(
                     (data.optLong("lastSampleAt", data.optLong("updatedAt"))) < 15000
         centerItem { Label(if (fresh) wearText("Élő pulzus") else wearText("Pulzus · utolsó mérés"), size = 10) }
         centerItem { Title(value("heartRate", "bpm"), 28) }
+        if (limit != null && gpsWorkout != null) centerItem {
+            var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+            LaunchedEffect(gpsWorkout.workoutId) {
+                while (true) { kotlinx.coroutines.delay(1000L); now = System.currentTimeMillis() }
+            }
+            WearZoneControl(limit, liveZone(wearWorkoutPulse(data, gpsWorkout.workoutId, now), limit.value))
+        }
         for ((title, metric, unit) in
             listOf(
                 Triple(wearText("Átlagpulzus"), "averageHeartRate", "bpm"),

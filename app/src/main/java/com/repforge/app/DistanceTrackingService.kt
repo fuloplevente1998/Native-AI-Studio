@@ -124,6 +124,7 @@ class DistanceTrackingService : Service(), LocationListener {
         fun pauseOwned(context: Context, expected: String, pause: Boolean) {
             val s = instance
             if (s == null || !s.active || expected.isEmpty() || expected != s.key || s.paused == pause) return
+            s.speedMps = Double.NaN
             s.resetMotion()
             if (pause) {
                 s.accumulated += max(0L, SystemClock.elapsedRealtime() - s.began)
@@ -199,6 +200,7 @@ class DistanceTrackingService : Service(), LocationListener {
     private var error: String = ""
     private var began: Long = 0L
     private var lastFix: Long = 0L
+    private var speedMps = Double.NaN
     private var accuracy: Float = 0f
     private var motionEnabled = false
     private var motion = MotionPause()
@@ -407,6 +409,9 @@ class DistanceTrackingService : Service(), LocationListener {
                         android.os.VibrationEffect.createOneShot(180, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
                 }
             }
+            speedMps = if (location.hasSpeed() && location.accuracy <= 15f &&
+                (!location.hasSpeedAccuracy() || location.speedAccuracyMetersPerSecond <= 1.5f))
+                location.speed.toDouble() else Double.NaN
             lastFix = stamp
             accuracy = location.accuracy
             save()
@@ -438,6 +443,9 @@ class DistanceTrackingService : Service(), LocationListener {
                 "elapsedSeconds",
                 movingMs() / 1000L
             )
+            if (active && !paused && !motion.stopped && lastFix > 0L &&
+                SystemClock.elapsedRealtime() - lastFix in 0L..8000L && speedMps in 0.0..20.0)
+                out.put("speedMps", speedMps)
             out.put("hasFix", lastFix > 0L && SystemClock.elapsedRealtime() - lastFix < 30_000L)
             out.put("accuracyMeters", accuracy.toDouble())
             out.put("routePointCount", capture.routePointCount())

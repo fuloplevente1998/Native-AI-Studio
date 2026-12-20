@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -56,6 +57,17 @@ class WearVisualPreviewActivity : ComponentActivity() {
 @Composable
 internal fun WearVisualPreviewScreen(stateId: String, previewContext: WearVisualPreviewContext) {
     run {
+        if (stateId == "m-zone-control") {
+            CompositionLocalProvider(LocalContext provides previewContext) {
+                MaterialTheme {
+                    Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black),
+                        contentAlignment = androidx.compose.ui.Alignment.Center) {
+                        WearZoneControl(remember { mutableStateOf("") }, null)
+                    }
+                }
+            }
+            return
+        }
         val home = remember { WearVisualPreviewFixtures.home() }
         val fixture = remember { WearVisualPreviewFixtures.state(stateId, home) }
         CompositionLocalProvider(LocalContext provides previewContext) {

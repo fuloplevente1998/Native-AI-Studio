@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
@@ -309,7 +310,7 @@ internal fun StudioHealthMetricsBrowser(
                                                 .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotFrame(
                                                     0.75.dp, palette.cardBorder, tileShape))
                                                 .testTag("journal_metric_${date}_$metricKey")) {
-                                            Column(Modifier.padding(horizontal = 8.dp, vertical = 11.dp)) {
+                                            Column(Modifier.padding(TrainPilotInsets.metric)) {
                                                 Text(title, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1,
                                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                                 Text(value, color = palette.textPrimary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)

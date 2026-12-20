@@ -190,7 +190,7 @@ internal fun ExerciseListRow(ex: ExerciseItem, state: TrainPilotUiState, inQueue
                     // FIXES 198: up to two lines, so "2 kézisúlyzó" is no longer cut to "2 kézisú…".
                     Text(metadata, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp), color = palette.textSecondary,
                         maxLines = 2, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.fillMaxWidth().testTag("exercise_library_meta_${ex.id}"))
+                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, bottom = 4.dp).testTag("exercise_library_meta_${ex.id}"))
                 }
             }
             val actionGroup: @Composable () -> Unit = {
@@ -260,10 +260,10 @@ internal fun ExerciseGridCard(ex: ExerciseItem, state: TrainPilotUiState, inQueu
             }
             Text(name, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold),
                 color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("exercise_library_name_${ex.id}"))
+                modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 6.dp).testTag("exercise_library_name_${ex.id}"))
             Text(metadata, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp), color = palette.textSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth().testTag("exercise_library_meta_${ex.id}"))
+                modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, bottom = 4.dp).testTag("exercise_library_meta_${ex.id}"))
         }
     }
 }

@@ -496,6 +496,8 @@ fun ActiveOutdoorGpsScreen(
 
     val liveMotion = serviceState.takeIf { gpsActive && serviceState.optBoolean("active") && serviceState.optString("key") == routeOwnerKey }
     val display = OutdoorGpsDisplay(
+        speed = outdoorSpeed(liveMotion?.optDouble("speedMps", Double.NaN) ?: Double.NaN,
+            com.example.localization.StudioLocale.forLanguage(lang)),
         motionId = liveMotion?.optString("measurementId").orEmpty(),
         motionEnabled = liveMotion?.optBoolean("motionEnabled") == true,
         motionStopped = liveMotion?.optBoolean("motionStopped") == true,
@@ -582,17 +584,9 @@ fun ActiveOutdoorGpsScreen(
     val restSlot: @Composable () -> Unit = {
         if (restShown) com.example.ui.components.StudioRestTimerDock(uiState, restLarge, onLarge = { restLarge = it },
             onAdjust = onAdjustRestTimer, onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction)
-        com.repforge.app.ui.theme.TrainPilotOutlinedButton(onClick = {
-                // Showing loads the default rest (paused) so the dock has something to start.
-                if (!restVisible) onAdjustRestTimer(uiState.defaultRestSec)
-                restHidden = restShown
-            },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("outdoor_rest_toggle"),
-            shape = SoftShape(14.dp)) {
-            Icon(Icons.Default.Timer, null, tint = palette.primary, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(if (restShown) tr(uiState.language, "Pihenő elrejtése", "Hide rest", "Pause ausblenden", "Ascunde pauza")
-                else tr(uiState.language, "Pihenő", "Rest", "Pause", "Pauză"), color = palette.textPrimary)
+        OutdoorRestToggle(uiState.language, restShown) {
+            if (!restVisible) onAdjustRestTimer(uiState.defaultRestSec)
+            restHidden = restShown
         }
     }
     OutdoorGpsDashboard(display, strings, actions, restSlot = restSlot, mapContent = routeMap)
@@ -605,4 +599,18 @@ fun ActiveOutdoorGpsScreen(
             mapContent = routeMap
         )
     }
+}
+
+
+@Composable
+internal fun OutdoorRestToggle(language: com.example.model.AppLanguage, restShown: Boolean, onClick: () -> Unit) {
+    val palette = LocalTrainPilotPalette.current
+    com.repforge.app.ui.theme.TrainPilotOutlinedButton(onClick = onClick,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("outdoor_rest_toggle"),
+            shape = SoftShape(14.dp)) {
+            Icon(Icons.Default.Timer, null, tint = palette.primary, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(if (restShown) tr(language, "Pihenő elrejtése", "Hide rest", "Pause ausblenden", "Ascunde pauza")
+                else tr(language, "Pihenő", "Rest", "Pause", "Pauză"), color = palette.textPrimary)
+        }
 }

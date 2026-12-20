@@ -24,6 +24,13 @@ import com.example.ui.components.ActiveWorkoutLiveBar
 import com.example.ui.screens.ActiveStrengthWorkoutScreen
 import com.example.ui.screens.ExerciseDetailScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.OutdoorGpsDisplay
+import com.example.ui.screens.OutdoorGpsActions
+import com.example.ui.screens.OutdoorGpsDashboard
+import com.example.ui.screens.outdoorSpeed
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
@@ -157,5 +164,58 @@ class PhoneVisualPreviewJvmTest {
             } finally { bitmap.recycle() }
         }
         assertTrue("p6 png missing", file.length() > 0)
+    }
+
+    @Test fun outdoorReady() = capture("outdoor-ready") { OutdoorDemo(false) }
+    @Test fun outdoorRunning() = capture("outdoor-running") { OutdoorDemo(true) }
+    @Test fun outdoorLargeText() = capture("outdoor-large") { OutdoorDemo(false, 1.3f) }
+
+    @Composable
+    private fun OutdoorDemo(running: Boolean, font: Float = 1f) {
+        TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(16), font) {
+            PageBackground {
+                val state = OutdoorGpsDisplay(
+                    title = "Kültéri futás", status = if (running) "Élő GPS-jel (286 pont • ±4 m)" else "Indításra kész",
+                    gpsEnabled = true, started = running, paused = false, elapsed = if (running) "18:36" else "00:00",
+                    distance = if (running) "3,10 km" else "0,00 km", pace = if (running) "6:00 /km" else "— /km",
+                    calories = "— kcal", heartRate = "♥ — bpm", pointCount = if (running) 286 else 0,
+                    lapCount = 1, latestLap = "", error = "", motionId = if (running) "demo" else "",
+                    motionEnabled = running, kmLap = if (running) "3 km · 5:55 /km" else "",
+                    speed = if (running) outdoorSpeed(3.0, java.util.Locale.forLanguageTag("hu-HU")) else null
+                )
+                OutdoorGpsDashboard(state, strings, OutdoorGpsActions({}, {}, {}, {}, {}, {}, {}, {}, {}),
+                    restSlot = { com.example.ui.screens.OutdoorRestToggle(AppLanguage.HU, false) {} }
+                ) { modifier -> DemoMap(modifier, running) }
+            }
+        }
+    }
+
+    /** Offline schematic, no Maps credentials or real location data in CI. */
+    @Composable private fun DemoMap(modifier: Modifier, running: Boolean) {
+        Box(modifier.clip(com.repforge.app.ui.theme.SoftShape(24.dp)).background(Color(0xff14212c))) {
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                fun pt(x: Float, y: Float) = Offset(size.width * x, size.height * y)
+                fun line(a: Offset, b: Offset, color: Long, width: Float) =
+                    drawLine(Color(color), a, b, width.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                drawOval(Color(0xff1a3731), pt(.52f, .22f), androidx.compose.ui.geometry.Size(size.width * .42f, size.height * .57f))
+                for (i in -4..14) {
+                    line(pt(i*.09f, 0f), pt(i*.09f-.20f,1f), 0xff263744, 1.5f)
+                    line(pt(0f,i*.14f), pt(1f,i*.14f+.42f), 0xff263744, 1.5f)
+                }
+                line(pt(.55f,-.2f), pt(.21f,1.2f), 0xff123f59, 49f)
+                for (y in listOf(.12f,.58f)) line(pt(0f,y), pt(1f,y+.31f), 0xff40505c, 4f)
+                if (running) {
+                    val route = listOf(pt(.22f,.65f),pt(.33f,.21f),pt(.51f,.28f),pt(.72f,.35f),
+                        pt(.85f,.54f),pt(.79f,.82f),pt(.55f,.74f),pt(.62f,.44f))
+                    route.zipWithNext().forEach { (a,b) -> line(a,b,0xff69edc2,4f) }
+                    drawCircle(Color.White,5.dp.toPx(),route.first())
+                    drawCircle(Color(0x4469edc2),14.dp.toPx(),route.last())
+                    drawCircle(Color.White,7.dp.toPx(),route.last())
+                    drawCircle(Color(0xff00a885),5.dp.toPx(),route.last())
+                }
+            }
+            androidx.compose.material3.Text("DEMÓ", color = Color.White, modifier = Modifier.align(Alignment.BottomStart).padding(16.dp),
+                style = androidx.compose.material3.MaterialTheme.typography.labelSmall)
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotMenuItem
 
@@ -31,7 +32,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
-import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -183,7 +183,8 @@ internal data class OutdoorGpsDisplay(
     val motionId: String = "",
     val motionEnabled: Boolean = false,
     val motionStopped: Boolean = false,
-    val kmLap: String = ""
+    val kmLap: String = "",
+    val speed: OutdoorSpeed? = null
 )
 
 internal data class OutdoorGpsActions(
@@ -252,7 +253,7 @@ internal fun OutdoorGpsDashboard(
             return@BoxWithConstraints
         }
         // The compact map has a bounded height; metrics and pinned actions get the remaining space.
-        val scrollSecondary = state.motionId.isNotBlank() || state.canContinue || maxHeight < 560.dp || LocalDensity.current.fontScale > 1.35f ||
+        val scrollSecondary = state.motionId.isNotBlank() || state.canContinue || maxHeight < 700.dp || LocalDensity.current.fontScale > 1.35f ||
             state.error.isNotBlank() || state.manualDistanceError.isNotBlank()
         // This card also contains the activity/GPS row (~56 dp). Reserve enough
         // height for the *map itself*, instead of counting that row as map area.
@@ -351,7 +352,7 @@ private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: Outdoor
             .testTag("outdoor_manual_distance_card")
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(TrainPilotInsets.panel),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Row(
@@ -388,13 +389,13 @@ private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: Outdoor
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
-                        .clip(fieldShape.contentSafeShape())
-                        .background(palette.glassTile(palette.background))
+                        .clip(fieldShape)
+                        .background(palette.glassTile(palette.background), fieldShape)
                         .trainPilotGlassRim(palette, fieldShape, GlassMaterialRole.Input)
                         .trainPilotFrame(1.dp, palette.cardBorder, fieldShape)
                         .testTag("outdoor_manual_distance_input"),
                     decorationBox = { inner ->
-                        Box(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.CenterStart) {
+                        Box(Modifier.fillMaxSize().padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
                             if (state.manualDistanceInput.isEmpty()) Text(placeholderText,
                                 style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary)
                             inner()
@@ -488,7 +489,7 @@ private fun DashboardHeader(state: OutdoorGpsDisplay, actions: OutdoorGpsActions
             Column(
                 Modifier
                     .weight(1f)
-                    .padding(start = if (fullscreen) 0.dp else 12.dp, top = 4.dp, bottom = 4.dp)
+                    .padding(start = if (fullscreen) 0.dp else 16.dp, top = 6.dp, bottom = 6.dp)
             ) {
                 Text(localizedTitle, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
                     color = palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -547,13 +548,26 @@ private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, sh
     Surface(shape = SoftShape(18.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
         modifier = Modifier.background(if (overMap) outdoorMapOverlayBacking(palette) else Color.Transparent, SoftShape(18.dp))
             .liquidDropMaterial(palette, SoftShape(18.dp), GlassMaterialRole.Performance, live = false)) {
-        Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (showTimer) Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(if (state.paused || state.motionStopped) copy.paused else if (state.started) copy.elapsed else copy.ready,
                     color = palette.textSecondary, style = MaterialTheme.typography.labelMedium)
                 Text(state.elapsed, color = palette.textPrimary, fontSize = 28.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.testTag("gps_elapsed_timer_text"))
+            }
+            if (state.started && state.gpsEnabled && state.motionId.isNotBlank()) {
+                val speed = state.speed.takeUnless { state.paused || state.motionStopped }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(tr(state.language, "Most", "Now", "Jetzt", "Acum"), style = MaterialTheme.typography.labelMedium,
+                        color = palette.textSecondary, modifier = Modifier.weight(1f))
+                    Text(speed?.pace ?: "— /km", style = MaterialTheme.typography.titleMedium, color = palette.primary,
+                        fontWeight = FontWeight.Bold, modifier = Modifier.testTag("outdoor_current_pace"))
+                    Text("·", color = palette.textSecondary)
+                    Text(speed?.kmh ?: "— km/h", style = MaterialTheme.typography.titleMedium,
+                        color = palette.textPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("outdoor_current_speed"))
+                }
             }
             val metrics = listOf(Triple(strings.distanceLabel, state.distance, "${state.pointCount} ${copy.points}"),
                 Triple(strings.avgPaceLabel, state.pace, if (state.latestLap.isBlank()) "${state.lapCount}. ${copy.lap}" else state.latestLap),
@@ -577,11 +591,11 @@ private fun MetricTile(metric: Triple<String, String, String>, highlighted: Bool
         modifier = modifier.liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Performance, live = false)
             .trainPilotBorder(1.dp, if (highlighted) palette.primary.copy(alpha = 0.5f) else palette.cardBorder,
             SoftShape(12.dp))) {
-        Column(Modifier.padding(6.dp), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        Column(Modifier.padding(TrainPilotInsets.metric), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(metric.first, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(metric.second, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-                color = if (highlighted) palette.primary else palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
+            com.example.ui.components.TrainPilotFitText(metric.second, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                color = if (highlighted) palette.primary else palette.textPrimary)
             // FIXES 198: the pulse line's "♥" rendered as a colour emoji; a line heart icon takes its place.
             if (metric.third.startsWith("♥ ")) Row(verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(3.dp)) {

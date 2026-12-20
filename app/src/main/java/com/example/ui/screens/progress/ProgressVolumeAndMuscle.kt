@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.expandableGlassMaterial
@@ -43,7 +44,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
-import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
@@ -439,9 +439,9 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(SoftShape(10.dp).contentSafeShape())
+                                                                .clip(SoftShape(10.dp))
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
-                                                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                                                .padding(TrainPilotInsets.compact)
                                                                 .testTag("stats_pr_record_row"),
                                                             horizontalArrangement = Arrangement.SpaceBetween,
                                                             verticalAlignment = Alignment.CenterVertically
@@ -488,14 +488,14 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(SoftShape(10.dp).contentSafeShape())
+                                                                .clip(SoftShape(10.dp))
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                                                 .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")
-                                                                .padding(8.dp),
+                                                                .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
+                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
                                                             Text("${w.durationMinutes} min >", style = MaterialTheme.typography.labelSmall, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }
@@ -524,14 +524,14 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(SoftShape(10.dp).contentSafeShape())
+                                                                .clip(SoftShape(10.dp))
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                                                 .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")
-                                                                .padding(8.dp),
+                                                                .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                                                             Text("${w.totalVolumeKg} kg >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }
@@ -560,14 +560,14 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                         Row(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .clip(SoftShape(10.dp).contentSafeShape())
+                                                                .clip(SoftShape(10.dp))
                                                                 .background(palette.glassTile(palette.surfaceElevated, elevated = true))
                                                                 .trainPilotClickable(SoftShape(10.dp)) { onOpenWorkoutDetail(w.id) }
                                                                 .testTag("progress_workout_${w.id}")
-                                                                .padding(8.dp),
+                                                                .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                                                             Text("${w.durationMinutes} min >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }

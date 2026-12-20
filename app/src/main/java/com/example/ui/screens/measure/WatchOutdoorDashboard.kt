@@ -99,6 +99,8 @@ internal fun WatchOutdoorDashboard(
     val pace = if (km >= 0.01) StudioWorkoutSessionPresentation.durationLabel((time / km).toLong()) + " /km" else "—"
     val liveMotion = service.takeIf { running }
     val display = OutdoorGpsDisplay(
+        speed = outdoorSpeed(liveMotion?.optDouble("speedMps", Double.NaN) ?: Double.NaN,
+            com.example.localization.StudioLocale.forLanguage(state.language)),
         motionId = liveMotion?.optString("measurementId").orEmpty(),
         motionEnabled = liveMotion?.optBoolean("motionEnabled") == true,
         motionStopped = liveMotion?.optBoolean("motionStopped") == true,

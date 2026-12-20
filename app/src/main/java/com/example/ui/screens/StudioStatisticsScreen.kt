@@ -497,7 +497,7 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
                 }
             }
             Column(Modifier.fillMaxWidth().clip(SoftShape(10.dp).contentSafeShape()).background(palette.glassTile(palette.surfaceElevated, elevated = true))
-                .padding(horizontal = 10.dp, vertical = 6.dp).testTag("statistics_steps_selected")) {
+                .padding(com.repforge.app.ui.theme.TrainPilotInsets.compact).testTag("statistics_steps_selected")) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(Icons.AutoMirrored.Filled.DirectionsWalk, contentDescription = null,
