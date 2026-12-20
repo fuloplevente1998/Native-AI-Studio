@@ -11,6 +11,7 @@ object TrainPilotInsets {
     val metric = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
     val panel = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
     val compact = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+    val dense = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
 }
 
 object TrainPilotDimensions {

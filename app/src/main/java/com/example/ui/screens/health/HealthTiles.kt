@@ -66,7 +66,7 @@ internal fun MainTodayStatusTile(
             .trainPilotClickable(shape, onClick = onClick)
     ) {
         Column(
-            modifier = Modifier.padding(com.repforge.app.ui.theme.TrainPilotInsets.compact),
+            modifier = Modifier.padding(if (compact) com.repforge.app.ui.theme.TrainPilotInsets.dense else com.repforge.app.ui.theme.TrainPilotInsets.compact),
             verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 4.dp)
         ) {
             Row(
