@@ -58,4 +58,24 @@ class WatchOutdoorReturnTest {
         assertEquals(200.0, set.getDouble("distanceMeters"), 0.0)
         assertTrue(runCatching { m.applyTo(frame.put("generation", 6)) }.isFailure)
     }
+
+    @Test fun phoneContinuationUsesSeparateRouteAndNeverDoubleCountsOnRetry() {
+        val m = requireNotNull(WatchOutdoorReturn.measure(frame, journal, route))
+        val t = m.target
+        val b = JSONObject().put("continuedRoute", t.key).put("key", "phone-segment")
+            .put("workoutId", t.workout).put("ownerEpoch193", t.epoch).put("generation", m.generation)
+            .put("exerciseId", t.exercise).put("setId", t.set).put("id", "current")
+            .put("baseMeters", 4.0).put("baseSeconds", 3)
+            .put("capture", JSONObject().put("distanceMeters", 20.0).put("elapsedSeconds", 15).put("routeSavedPoints", 5))
+        frame.put(NativeGpsMeasurement.FIELD, b)
+        val stale = JSONObject().put("measurementId", "old").put("key", "phone-segment").put("distanceMeters", 500.0)
+        assertEquals(24.0, WatchOutdoorReturn.phonePart(frame, stale)!!.meters, 0.001)
+        repeat(2) { m.applyTo(frame) }
+        assertEquals("28", set.getString("reps"))
+        assertEquals(39.5, set.getDouble("distanceMeters"), 0.001)
+        assertEquals("phone-segment", set.getString("gpsRouteKey163"))
+        assertEquals(t.key, set.getString("gpsRouteKey193"))
+        b.put("ownerEpoch193", t.epoch - 1)
+        assertNull(WatchOutdoorReturn.phonePart(frame))
+    }
 }

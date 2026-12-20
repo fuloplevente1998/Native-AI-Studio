@@ -178,7 +178,12 @@ internal data class OutdoorGpsDisplay(
     val manualDistanceError: String = "",
     val hasManualDistance: Boolean = false,
     val watchRoute: Boolean = false,
-    val controlsReady: Boolean = true
+    val controlsReady: Boolean = true,
+    val canContinue: Boolean = false,
+    val motionId: String = "",
+    val motionEnabled: Boolean = false,
+    val motionStopped: Boolean = false,
+    val kmLap: String = ""
 )
 
 internal data class OutdoorGpsActions(
@@ -247,7 +252,7 @@ internal fun OutdoorGpsDashboard(
             return@BoxWithConstraints
         }
         // The compact map has a bounded height; metrics and pinned actions get the remaining space.
-        val scrollSecondary = maxHeight < 560.dp || LocalDensity.current.fontScale > 1.35f ||
+        val scrollSecondary = state.motionId.isNotBlank() || state.canContinue || maxHeight < 560.dp || LocalDensity.current.fontScale > 1.35f ||
             state.error.isNotBlank() || state.manualDistanceError.isNotBlank()
         // This card also contains the activity/GPS row (~56 dp). Reserve enough
         // height for the *map itself*, instead of counting that row as map area.
@@ -281,6 +286,20 @@ internal fun OutdoorGpsDashboard(
                         }
                     }
                     MetricsPanel(state, strings, showTimer = !fullscreen)
+                    if (state.motionId.isNotBlank()) {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                            Text(if (state.motionStopped) tr(state.language, "GPS-idő szünetel", "GPS timer paused", "GPS-Zeit pausiert", "Cronometru GPS în pauză")
+                                else tr(state.language, "GPS automatikus szünete", "GPS auto-pause", "GPS-Autopause", "Pauză GPS automată"),
+                                modifier = Modifier.weight(1f), color = palette.textPrimary)
+                            Switch(state.motionEnabled, { enabled ->
+                                com.repforge.app.DistanceTrackingService.setMotionPause(state.motionId, enabled)
+                            }, modifier = Modifier.testTag("outdoor_motion_pause"))
+                        }
+                        if (state.kmLap.isNotBlank()) Text(state.kmLap, color = palette.primary)
+                    }
+                    if (state.canContinue) TextButton(onClick = actions.start, modifier = Modifier.testTag("continue_phone_gps")) {
+                        Text(tr(state.language, "GPS folytatása telefonon", "Continue GPS on phone", "GPS am Telefon fortsetzen", "Continuă GPS pe telefon"))
+                    }
                     if (!state.watchRoute) OutdoorManualDistanceCard(state, actions)
                     if (state.error.isNotBlank()) Text(state.error, color = palette.danger,
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("outdoor_finish_error"))
@@ -531,7 +550,7 @@ private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, sh
         Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (showTimer) Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(if (state.paused) copy.paused else if (state.started) copy.elapsed else copy.ready,
+                Text(if (state.paused || state.motionStopped) copy.paused else if (state.started) copy.elapsed else copy.ready,
                     color = palette.textSecondary, style = MaterialTheme.typography.labelMedium)
                 Text(state.elapsed, color = palette.textPrimary, fontSize = 28.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.testTag("gps_elapsed_timer_text"))

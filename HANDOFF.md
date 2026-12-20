@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## Kültéri mérés – feat/outdoor-continuity (alap 5012f2ae)
+- A visszaigazolt órás gyorsedzés GPS-adatai után külön gomb indít telefonos szakaszt. Telefonon mérésenként választható GPS-idő automatikus szünete. Az utolsó kilométer és rezgés az aktív méréshez tartozik, nincs tartós részidőlista.
+- Készülékpróba: séta → átvétel → GPS folytatása → megállás → újraindulás → kilométerhatár → mentés, mindkét útvonal és az összesített táv ellenőrzése.
+
 ## Audit – Drive, Wear, Room és kódtakarítás (fix/audit-drive-wear-durability, alap a45cae99)
 - **6. kör** – A napló összes hónapjánál elmarad a dátumfeloldás, intervallumnál csak a megfelelő sorokban keresünk szöveget. JournalEntryFilterTest (1000 sor). A három mérőképernyő közös sorozatszámlálót használ (WorkoutSetProgressTest). A 50466864247 futás 1.json fájlja az app/schemas alatt, a CI az identityHash-t is figyeli. Testsúlynál az összesítő csak üres listára fut (LatestMeasuredKgTest). Az egészségnapló csak a következő hetet fogadja el egyszer (50473234133, duplikált napkulcs). Készüléken újratesztelendő a Kültéri → Séta → GPS → telefonos átvétel → mentés, majd a térkép és a helyreállítás. Az órás útvonal csak azonosított GPS-szakaszok idejével igazolhat üres sorozatot.
 - Hiányos Drive-lista és kért mentés hibájánál leállás, törlés előtt a megmaradó és a régi példányok ellenőrzése. Többletletöltés lehet, ha háromnál több mentés van.

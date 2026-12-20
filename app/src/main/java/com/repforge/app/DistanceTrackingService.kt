@@ -28,6 +28,8 @@ import java.io.IOException
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.roundToLong
+import com.repforge.shared.MotionPause
+import com.repforge.shared.KilometerLaps
 
 /** User-started location service; route points stay in bounded RAM and private .route files. */
 class DistanceTrackingService : Service(), LocationListener {
@@ -110,9 +112,19 @@ class DistanceTrackingService : Service(), LocationListener {
         }
 
         @JvmStatic
+        fun setMotionPause(id: String, enabled: Boolean) {
+            val service = instance ?: return
+            if (id.isEmpty() || id != service.measurementId || !service.active) return
+            service.motionEnabled = enabled
+            service.resetMotion()
+            service.save()
+        }
+
+        @JvmStatic
         fun pauseOwned(context: Context, expected: String, pause: Boolean) {
             val s = instance
             if (s == null || !s.active || expected.isEmpty() || expected != s.key || s.paused == pause) return
+            s.resetMotion()
             if (pause) {
                 s.accumulated += max(0L, SystemClock.elapsedRealtime() - s.began)
             } else {
@@ -188,6 +200,20 @@ class DistanceTrackingService : Service(), LocationListener {
     private var began: Long = 0L
     private var lastFix: Long = 0L
     private var accuracy: Float = 0f
+    private var motionEnabled = false
+    private var motion = MotionPause()
+    private var laps = KilometerLaps()
+
+    private fun resetMotion() {
+        if (motion.stopped) {
+            began = SystemClock.elapsedRealtime()
+            capture.breakSegment()
+        }
+        motion = MotionPause()
+    }
+
+    private fun movingMs() = accumulated +
+        if (paused || motion.stopped || !active) 0L else max(0L, SystemClock.elapsedRealtime() - began)
 
     private val tick = object : Runnable {
         override fun run() {
@@ -243,6 +269,9 @@ class DistanceTrackingService : Service(), LocationListener {
         val reqLang = intent.getStringExtra("language")
         if (reqKey == null || reqLang == null) return refuseStart()
         val requestedMeasurement = intent.getStringExtra("measurementId").orEmpty()
+        motionEnabled = false
+        motion = MotionPause()
+        laps = KilometerLaps()
         if (requestedMeasurement.isNotEmpty()) {
             val frame = PhoneWorkoutExecution.store(this).snapshot()
             val binding = frame?.optJSONObject(NativeGpsMeasurement.FIELD)
@@ -256,6 +285,8 @@ class DistanceTrackingService : Service(), LocationListener {
                 return refuseStart()
             }
             NativeGpsMeasurement.target(frame, binding).resolve(frame)
+            laps = KilometerLaps(binding.optDouble("watchMeters", 0.0) + binding.optDouble("baseMeters", 0.0),
+                (binding.optLong("watchSeconds") + binding.optLong("baseSeconds")) * 1000L)
             nativeWorkoutId = frame.getString("workoutId")
             nativeGeneration = frame.getLong("generation")
         } else {
@@ -286,7 +317,7 @@ class DistanceTrackingService : Service(), LocationListener {
             active = true
             acquireWakeLock()
             startForeground(NOTIFICATION, notification())
-            locations?.requestLocationUpdates(LocationManager.GPS_PROVIDER, 3000L, 3f, this, Looper.getMainLooper())
+            locations?.requestLocationUpdates(LocationManager.GPS_PROVIDER, 3000L, if (measurementId.isEmpty()) 3f else 0f, this, Looper.getMainLooper())
             save()
             handler.post(tick)
         } catch (_: Exception) {
@@ -337,6 +368,17 @@ class DistanceTrackingService : Service(), LocationListener {
         val stamp = location.elapsedRealtimeNanos / 1_000_000L
         val now = SystemClock.elapsedRealtime()
         if (!location.hasAccuracy() || now - stamp > 15_000L || stamp > now + 1000L) return
+        if (motionEnabled) {
+            val wasStopped = motion.stopped
+            val stopped = motion.sample(stamp, location.accuracy.toDouble(),
+                if (location.hasSpeed()) location.speed.toDouble() else Double.NaN)
+            if (wasStopped != stopped) {
+                if (stopped) accumulated += max(0L, now - began) else began = now
+                capture.breakSegment()
+                save()
+            }
+            if (stopped) return
+        }
         val priorPoints = capture.routePointCount()
         if (capture.addFix(
                 location.latitude,
@@ -357,6 +399,12 @@ class DistanceTrackingService : Service(), LocationListener {
                     } catch (_: IOException) {
                         routeSaveError = true
                     }
+                }
+            }
+            if (measurementId.isNotEmpty() && laps.update(capture.totalMeters(), movingMs())) {
+                runCatching {
+                    getSystemService(android.os.Vibrator::class.java)?.vibrate(
+                        android.os.VibrationEffect.createOneShot(180, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
                 }
             }
             lastFix = stamp
@@ -384,10 +432,11 @@ class DistanceTrackingService : Service(), LocationListener {
                 .put("nativeGeneration", nativeGeneration).put("stopReason", stopReason)
             out.put("active", active)
             out.put("paused", paused)
+            out.put("motionEnabled", motionEnabled).put("motionStopped", motion.stopped).put("kmLap", laps.latest)
             out.put("distanceMeters", (capture.totalMeters() * 10.0).roundToLong() / 10.0)
             out.put(
                 "elapsedSeconds",
-                max(0L, (accumulated + if (paused || !active) 0L else SystemClock.elapsedRealtime() - began) / 1000L)
+                movingMs() / 1000L
             )
             out.put("hasFix", lastFix > 0L && SystemClock.elapsedRealtime() - lastFix < 30_000L)
             out.put("accuracyMeters", accuracy.toDouble())
@@ -477,7 +526,7 @@ class DistanceTrackingService : Service(), LocationListener {
     private fun stopMeasurement(explicit: Boolean = false) {
         if (active) {
             capture.breakSegment()
-            if (!paused) accumulated += max(0L, SystemClock.elapsedRealtime() - began)
+            accumulated = movingMs()
             active = false
             paused = false
             stopReason = if (explicit) "explicit" else "implicit"

@@ -27,14 +27,35 @@ internal object WatchOutdoorReturn {
         return Target(id, epoch, ex.getString("id"), set)
     }
 
+    // Separate files and clocks. Never draw or charge distance across a device handoff.
+    data class PhonePart(val meters: Double, val seconds: Long, val points: Int, val key: String)
+
+    fun phonePart(frame: JSONObject, live: JSONObject? = null): PhonePart? {
+        val t = target(frame) ?: return null
+        val b = frame.optJSONObject(NativeGpsMeasurement.FIELD) ?: return null
+        if (b.optString("continuedRoute") != t.key || b.optLong("ownerEpoch193") != t.epoch ||
+            b.optString("workoutId") != t.workout || b.optLong("generation") != frame.optLong("generation") ||
+            b.optString("exerciseId") != t.exercise || b.optString("setId") != t.set) return null
+        val key = b.getString("key")
+        val c = live?.takeIf { it.optString("measurementId") == b.getString("id") && it.optString("key") == key }
+            ?: b.optJSONObject("capture")
+        val distance = b.getDouble("baseMeters") + (c?.optDouble("distanceMeters", 0.0) ?: 0.0)
+        val time = b.getLong("baseSeconds") + (c?.optLong("elapsedSeconds") ?: 0L)
+        if (distance !in 0.0..2_000_000.0 || time !in 0L..86400L) return null
+        return PhonePart(distance, time, b.optInt("priorPoints") + (c?.optInt("routeSavedPoints") ?: 0), key)
+    }
+
     data class Measurement(val target: Target, val generation: Long, val seconds: Long, val meters: Double, val points: Int) {
         fun applyTo(history: JSONObject) {
             check(target == WatchOutdoorReturn.target(history) && generation == history.optLong("generation"))
             val set = history.getJSONArray("exercises").getJSONObject(0).getJSONArray("sets").getJSONObject(0)
             set.put("gpsRouteKey193", target.key)
-            if (!set.optBoolean("done")) set.put("reps", seconds.toString()).put("done", true)
-            if (meters > 0 && set.optString("distanceSource") != "manual")
-                set.put("distanceMeters", meters).put("distanceSource", "watch_gps")
+            val phone = phonePart(history)
+            if (phone != null && phone.points > 0) set.put("gpsRouteKey163", phone.key)
+            if (!set.optBoolean("done")) set.put("reps", (seconds + (phone?.seconds ?: 0L)).toString()).put("done", true)
+            val totalMeters = meters + (phone?.meters ?: 0.0)
+            if (totalMeters > 0 && set.optString("distanceSource") != "manual")
+                set.put("distanceMeters", totalMeters).put("distanceSource", if (phone == null) "watch_gps" else "gps")
         }
     }
 

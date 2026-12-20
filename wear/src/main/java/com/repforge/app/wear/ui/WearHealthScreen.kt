@@ -39,7 +39,11 @@ internal fun HealthScreen(
         return if (number == null || !number.isFinite()) "—"
         else "${trimWearNumber(number/divisor)} $unit"
     }
+    val lap = WearGpsRouteService193.lastLap.collectAsState().value
     RoundList(wearText("Órás mérések")) {
+        if (hasWorkout && lap != null && WearGpsRouteService193.active(lap.first)) {
+            centerItem { Title(lap.second, 16) }
+        }
         if (!hasWorkout && data != null) centerItem { Label(wearText("Legutóbbi edzés mérése"), size = 10) }
         centerItem {
             Text(

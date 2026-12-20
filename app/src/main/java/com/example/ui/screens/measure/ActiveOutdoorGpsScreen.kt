@@ -494,7 +494,12 @@ fun ActiveOutdoorGpsScreen(
     val hrLabel = if (realHrBpm > 0) "♥ $realHrBpm bpm" else "♥ — bpm (nincs szenzor)"
     val caloriesLabel = "— kcal (edzésadat nem érhető el)"
 
+    val liveMotion = serviceState.takeIf { gpsActive && serviceState.optBoolean("active") && serviceState.optString("key") == routeOwnerKey }
     val display = OutdoorGpsDisplay(
+        motionId = liveMotion?.optString("measurementId").orEmpty(),
+        motionEnabled = liveMotion?.optBoolean("motionEnabled") == true,
+        motionStopped = liveMotion?.optBoolean("motionStopped") == true,
+        kmLap = liveMotion?.optString("kmLap").orEmpty(),
         title = uiState.activeWorkoutTitleHu.ifBlank { "Kültéri futás" },
         status = when {
             !gpsActive -> tr(lang, "Beltéri időmérés • GPS kikapcsolva", "Indoor timer • GPS disabled", "Indoor-Zeitmessung • GPS deaktiviert", "Cronometru indoor • GPS dezactivat")
