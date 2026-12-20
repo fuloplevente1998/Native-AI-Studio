@@ -166,6 +166,15 @@ class PhoneVisualPreviewJvmTest {
         assertTrue("p6 png missing", file.length() > 0)
     }
 
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h740dp-xhdpi")
+    fun outdoorCompact() = capture("outdoor-compact") { OutdoorDemo(false) }
+
+    @Test fun homePetrol() = capture("home-petrol") {
+        TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(16)) {
+            PageBackground { HomeScreen(demoState(), strings, {}, {}, {}, {}, {}, {}, {}) }
+        }
+    }
+
     @Test fun outdoorReady() = capture("outdoor-ready") { OutdoorDemo(false) }
     @Test fun outdoorRunning() = capture("outdoor-running") { OutdoorDemo(true) }
     @Test fun outdoorLargeText() = capture("outdoor-large") { OutdoorDemo(false, 1.3f) }

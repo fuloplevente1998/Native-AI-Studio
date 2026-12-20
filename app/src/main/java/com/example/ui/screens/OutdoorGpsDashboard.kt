@@ -594,6 +594,8 @@ private fun MetricTile(metric: Triple<String, String, String>, highlighted: Bool
         Column(Modifier.padding(TrainPilotInsets.metric), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(metric.first, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
+            // Align values and footers even if one label wraps in a narrow tile.
+            Spacer(Modifier.weight(1f))
             com.example.ui.components.TrainPilotFitText(metric.second, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
                 color = if (highlighted) palette.primary else palette.textPrimary)
             // FIXES 198: the pulse line's "♥" rendered as a colour emoji; a line heart icon takes its place.
