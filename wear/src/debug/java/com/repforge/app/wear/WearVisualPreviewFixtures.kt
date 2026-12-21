@@ -33,6 +33,7 @@ val WEAR_VISUAL_PREVIEW_STATES: List<String> = listOf(
     "k-quick-modes",
     "l-walk-timer",
     "m-zone-control",
+    "n-metrics-large",
 )
 
 internal data class WearVisualPreviewFixture(

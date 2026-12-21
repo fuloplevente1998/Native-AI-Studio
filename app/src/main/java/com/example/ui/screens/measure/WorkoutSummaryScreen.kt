@@ -342,13 +342,11 @@ fun WorkoutSummaryScreen(
             Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
                 modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).trainPilotGlassRim(palette, shape)
                     .testTag("workout_summary_stats")) {
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = 10.dp)) {
-                    SummaryStatTile(tr(lang, "Időtartam", "Duration", "Dauer", "Durată"), durationLabel, Modifier.weight(1f))
-                    VerticalDivider(Modifier.fillMaxHeight(), color = palette.cardBorder)
-                    SummaryStatTile(volumeOrDistHeader, volumeOrDistLabel, Modifier.weight(1f))
-                    VerticalDivider(Modifier.fillMaxHeight(), color = palette.cardBorder)
-                    SummaryStatTile(tr(lang, "Energia", "Energy", "Energie", "Energie"), caloriesLabel, Modifier.weight(1f))
-                }
+                WorkoutStatGroup(listOf(
+                    tr(lang, "Időtartam", "Duration", "Dauer", "Durată") to durationLabel,
+                    volumeOrDistHeader to volumeOrDistLabel,
+                    tr(lang, "Energia", "Energy", "Energie", "Energie") to caloriesLabel
+                ))
             }
         }
         if (energyRows.isNotEmpty()) item(key = "summary_energy_sources") {
@@ -370,7 +368,7 @@ fun WorkoutSummaryScreen(
             val shape = SoftShape(16.dp)
             Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
                 modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).trainPilotGlassRim(palette, shape)) {
-                Column(Modifier.padding(horizontal = 10.dp)) {
+                Column(Modifier.padding(horizontal = 12.dp)) {
                     com.repforge.app.ui.theme.TrainPilotTextButton(onClick = { exerciseFeedbackExpanded = !exerciseFeedbackExpanded },
                         modifier = Modifier.fillMaxWidth().testTag("summary_exercise_feedback_toggle")) {
                         Text(tr(lang, "Gyakorlatok visszajelzései", "Exercise feedback", "Übungsfeedback", "Feedback exerciții") +
@@ -710,13 +708,42 @@ fun WorkoutSummaryScreen(
 }
 
 @Composable
+internal fun WorkoutStatGroup(stats: List<Pair<String, String>>) {
+    val palette = LocalTrainPilotPalette.current
+    val measure = androidx.compose.ui.text.rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.labelSmall
+    val valueStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+        // Keep all three columns only when the localized labels and the actual numbers fit.
+        val cell = (maxWidth - 2.dp) / 3 - 24.dp
+        val available = with(density) { cell.toPx() }
+        val inline = stats.all { (label, value) ->
+            measure.measure(label, style = labelStyle, softWrap = false).size.width <= available &&
+                measure.measure(value, style = valueStyle, softWrap = false).size.width <= available
+        }
+        if (inline) Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+            stats.forEachIndexed { index, (label, value) ->
+                if (index > 0) VerticalDivider(Modifier.fillMaxHeight(), color = palette.cardBorder)
+                SummaryStatTile(label, value, Modifier.weight(1f))
+            }
+        } else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            stats.forEachIndexed { index, (label, value) ->
+                if (index > 0) androidx.compose.material3.HorizontalDivider(color = palette.cardBorder)
+                SummaryStatTile(label, value, Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+@Composable
 internal fun SummaryStatTile(
     label: String,
     value: String,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalTrainPilotPalette.current
-    Column(modifier.padding(horizontal = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
         Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = palette.textPrimary)
     }

@@ -239,7 +239,7 @@ fun LogWorkoutDetailScreen(
                 Text(trL(uiState.language, "Nincs igazolt gyakorlat- vagy sorozatadat.", "No verified exercise or set data.", "Keine bestätigten Übungs- oder Satzdaten.", "Nu există date confirmate despre exerciții sau serii."), color = palette.textSecondary)
             }
             if (details.isNotEmpty()) item(key = "log_exercises") {
-                Column(Modifier.fillMaxWidth().trainPilotListPanel().padding(horizontal = 8.dp)) {
+                Column(Modifier.fillMaxWidth().trainPilotListPanel().padding(horizontal = 12.dp)) {
                     details.forEachIndexed { index, exDetail ->
                         if (index > 0) TrainPilotListDivider()
                         val expanded = uiState.expandedLogExerciseIndex == index

@@ -323,16 +323,18 @@ fun AnatomicalMuscleHeatmapCard(
 
             // No extra header-to-chart gap: preserve all 48dp period-control hit area.
 
-            // Side-by-Side Row: Left = Front & Back Anatomical Figures, Right = 6 Muscle Progress Bars
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                // Left half: Dual Front & Back Anatomical Muscular Figures
+            val labelStyle = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            val density = LocalDensity.current
+            val nameWidth = with(density) {
+                val longest = muscleLoads.maxOfOrNull {
+                    measurer.measure(it.localizedName(lang), style = labelStyle, softWrap = false).size.width
+                } ?: 0
+                (longest.toDp() + 2.dp).coerceIn(74.dp, 142.dp)
+            }
+            val anatomy: @Composable (Modifier) -> Unit = { slot ->
                 Box(
-                    modifier = Modifier
-                        .weight(1f - chartWeight)
+                    modifier = slot
                         .height(114.dp)
                         .clip(SoftShape(10.dp).contentSafeShape()),
                     contentAlignment = Alignment.Center
@@ -354,9 +356,10 @@ fun AnatomicalMuscleHeatmapCard(
                     )
                 }
 
-                // Right half: 6 Compact Muscle Progress Bars (Mell, Hát, Váll, Láb, Kar, Core)
+            }
+            val chart: @Composable (Modifier) -> Unit = { slot ->
                 Column(
-                    modifier = Modifier.weight(chartWeight),
+                    modifier = slot,
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     muscleLoads.forEach { m ->
@@ -387,7 +390,7 @@ fun AnatomicalMuscleHeatmapCard(
                                 color = if (isSel) palette.primary else palette.textPrimary,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.width(74.dp)
+                                modifier = Modifier.width(nameWidth)
                             )
                             Box(
                                 modifier = Modifier
@@ -419,18 +422,29 @@ fun AnatomicalMuscleHeatmapCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(2.dp))
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                // Three gaps, status dot and at least 32 dp for the bar beside the localized name.
+                val minimumChart = nameWidth + 34.dp * scale + 61.dp
+                if ((maxWidth - 6.dp) * chartWeight >= minimumChart) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        anatomy(Modifier.weight(1f - chartWeight))
+                        chart(Modifier.weight(chartWeight))
+                    }
+                } else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    anatomy(Modifier.fillMaxWidth())
+                    chart(Modifier.fillMaxWidth())
+                }
+            }
 
-            // Legend Row: 🟡 Kisebb   🟠 Közepes   🔴 Nagyobb
-            Row(
+            Spacer(modifier = Modifier.height(2.dp))
+            androidx.compose.foundation.layout.FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 LegendDot(color = smallHeatColor, label = legendSmall)
-                Spacer(modifier = Modifier.width(14.dp))
                 LegendDot(color = mediumHeatColor, label = legendMedium)
-                Spacer(modifier = Modifier.width(14.dp))
                 LegendDot(color = highHeatColor, label = legendHigh)
             }
 
@@ -449,9 +463,7 @@ fun AnatomicalMuscleHeatmapCard(
                 modifier = Modifier.trainPilotClickable(SoftShape(12.dp)) { showExplanation = !showExplanation }
                     .testTag("muscle_explanation_toggle"),
                 style = MaterialTheme.typography.labelSmall,
-                color = palette.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                color = palette.textSecondary
             )
             if (showExplanation && resolvedSubtitle.isNotBlank()) Text(
                 text = resolvedSubtitle,
@@ -485,7 +497,7 @@ fun AnatomicalMuscleHeatmapCard(
                         .trainPilotClickable(SoftShape(14.dp)) { selectedMuscleId = "all" }
                 ) {
                     Column(
-                        modifier = Modifier.padding(horizontal = 8.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Row(

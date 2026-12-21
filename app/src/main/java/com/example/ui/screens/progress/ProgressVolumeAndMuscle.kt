@@ -779,7 +779,7 @@ internal fun ExpandableStatSummaryTile(
             .trainPilotClickable(SoftShape(14.dp)) { onClick() }
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            modifier = Modifier.padding(TrainPilotInsets.dense),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {

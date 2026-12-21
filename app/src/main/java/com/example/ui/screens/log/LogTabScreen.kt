@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotIconButton
 
@@ -315,7 +316,7 @@ fun LogTabScreen(
                     .trainPilotBorder(1.dp, palette.cardBorder, shape)
                     .testTag("log_fixed_header")
             ) {
-                Column(Modifier.padding(horizontal = 8.dp, vertical = 11.dp)) {
+                Column(Modifier.padding(TrainPilotInsets.metric)) {
                     Box {
                         Box(Modifier.padding(bottom = TrainPilotCardSpacing.CardGap)) {
                             CompactJournalSearchField(uiState.logSearchQuery, onSearchChange, strings.logSearchHint)

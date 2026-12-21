@@ -66,6 +66,7 @@ import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.viewmodel.TrainPilotUiState
 
 @Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 fun ExerciseDetailScreen(
     state: TrainPilotUiState,
     onBack: () -> Unit,
@@ -306,10 +307,7 @@ fun ExerciseDetailScreen(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+            com.example.ui.components.StudioAdaptiveControlRow(minimumWidth = 172.dp) {
                 if (!state.exerciseSwapMode) TrainPilotOutlinedButton(
                     onClick = { onAddExerciseToWorkout(exercise) },
                     shape = SoftShape(14.dp),
@@ -346,22 +344,21 @@ fun ExerciseDetailScreen(
 @Composable
 internal fun ExerciseMetaRow(label: String, value: String) {
     val palette = LocalTrainPilotPalette.current
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodySmall,
-            color = palette.textSecondary,
-            modifier = Modifier.weight(0.42f)
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-            color = palette.textPrimary,
-            modifier = Modifier.weight(0.58f)
-        )
+    val labelStyle = MaterialTheme.typography.bodySmall
+    val valueStyle = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+    val measure = androidx.compose.ui.text.rememberTextMeasurer()
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val labelWidth = measure.measure(label, style = labelStyle, softWrap = false).size.width
+        val available = constraints.maxWidth - with(androidx.compose.ui.platform.LocalDensity.current) { 12.dp.roundToPx() }
+        if (labelWidth > available * 0.42f) {
+            Column {
+                Text(label, style = labelStyle, color = palette.textSecondary)
+                Text(value, style = valueStyle, color = palette.textPrimary)
+            }
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = labelStyle, color = palette.textSecondary, modifier = Modifier.weight(0.42f))
+            Text(value, style = valueStyle, color = palette.textPrimary, modifier = Modifier.weight(0.58f))
+        }
     }
 }

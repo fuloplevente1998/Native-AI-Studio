@@ -263,7 +263,7 @@ fun TrainPilotPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifie
             .trainPilotClickable(shape, enabled = enabled) { onClick() }) {
         androidx.compose.foundation.layout.Box(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
             androidx.compose.material3.Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                color = if (glass) p.textPrimary else p.readablePrimaryLabel(), maxLines = 1)
+                color = if (glass) p.textPrimary else p.readablePrimaryLabel(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }
@@ -280,7 +280,7 @@ fun TrainPilotSecondaryButton(text: String, onClick: () -> Unit, modifier: Modif
             .trainPilotClickable(shape, enabled = enabled) { onClick() }) {
         androidx.compose.foundation.layout.Box(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
             androidx.compose.material3.Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                color = if (enabled) p.textPrimary else p.textSecondary, maxLines = 1)
+                color = if (enabled) p.textPrimary else p.textSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

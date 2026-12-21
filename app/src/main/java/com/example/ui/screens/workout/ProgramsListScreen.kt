@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.components.TrainPilotListDivider
 import com.example.ui.components.trainPilotListPanel
 import com.example.ui.components.scrollEdgeFade
@@ -628,7 +629,7 @@ fun ProgramsListScreen(
                         style = MaterialTheme.typography.titleMedium,
                         color = palette.textPrimary,
                         modifier = Modifier.fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 8.dp)
+                            .padding(TrainPilotInsets.compact)
                             .testTag("programs_fixed_list_header")
                     )
                     HorizontalDivider(

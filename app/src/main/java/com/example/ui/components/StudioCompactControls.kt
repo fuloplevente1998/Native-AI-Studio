@@ -62,11 +62,11 @@ internal fun StudioCompactActionRow(actions: List<StudioCompactAction>, modifier
             verticalArrangement = Arrangement.spacedBy(4.dp), maxItemsInEachRow = count) {
             actions.forEach { action ->
                 TrainPilotTextButton(onClick = action.onClick, enabled = action.enabled,
-                    modifier = Modifier.weight(1f).heightIn(min = 40.dp)
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                         .then(if (action.enabled) Modifier.liquidDropMaterial(palette, SoftShape(10.dp), GlassMaterialRole.Button, live = false) else Modifier), shape = SoftShape(10.dp),
                     colors = ButtonDefaults.textButtonColors(containerColor = if (palette.isLiquidGlass && action.enabled) Color.Transparent else palette.surfaceElevated,
                         contentColor = palette.textPrimary), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) {
-                    Text(action.label, style = style, maxLines = 1, softWrap = false)
+                    Text(action.label, style = style, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
         }

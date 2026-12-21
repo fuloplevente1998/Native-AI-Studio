@@ -175,6 +175,30 @@ class PhoneVisualPreviewJvmTest {
         }
     }
 
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h740dp-xhdpi")
+    fun weeklyGoalsLarge() = capture("weekly-goals-large") {
+        TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(16), 1.6f) {
+            PageBackground {
+                Box(Modifier.padding(12.dp)) { com.example.ui.screens.HealthWeeklyGoalsPanel(demoState()) }
+            }
+        }
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h740dp-xhdpi")
+    fun summaryLarge() = capture("summary-large") {
+        TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(16), 1.6f) {
+            PageBackground {
+                Box(Modifier.padding(12.dp)) {
+                    androidx.compose.material3.Surface(shape = com.repforge.app.ui.theme.SoftShape(16.dp),
+                        color = LocalTrainPilotPalette.current.surfaceCard) {
+                        com.example.ui.screens.WorkoutStatGroup(
+                            listOf("Időtartam" to "01:23:45", "Távolság" to "12,45 km", "Energia" to "750 kcal"))
+                    }
+                }
+            }
+        }
+    }
+
     @Test fun outdoorReady() = capture("outdoor-ready") { OutdoorDemo(false) }
     @Test fun outdoorRunning() = capture("outdoor-running") { OutdoorDemo(true) }
     @Test fun outdoorLargeText() = capture("outdoor-large") { OutdoorDemo(false, 1.3f) }

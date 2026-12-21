@@ -57,12 +57,21 @@ class WearVisualPreviewActivity : ComponentActivity() {
 @Composable
 internal fun WearVisualPreviewScreen(stateId: String, previewContext: WearVisualPreviewContext) {
     run {
-        if (stateId == "m-zone-control") {
+        if (stateId == "m-zone-control" || stateId == "n-metrics-large") {
             CompositionLocalProvider(LocalContext provides previewContext) {
                 MaterialTheme {
                     Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black),
                         contentAlignment = androidx.compose.ui.Alignment.Center) {
-                        WearZoneControl(remember { mutableStateOf("") }, null)
+                        if (stateId == "n-metrics-large") {
+                            val density = androidx.compose.ui.platform.LocalDensity.current
+                            CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides
+                                androidx.compose.ui.unit.Density(density.density, 1.3f)) {
+                                RoundList(wearText("Órás mérések")) {
+                                    centerItem { WearMetricCard(wearText("Aktív mérési idő"), "125 s") }
+                                    centerItem { WearMetricCard(wearText("Távolság"), "235 m") }
+                                }
+                            }
+                        } else WearZoneControl(remember { mutableStateOf("") }, null)
                     }
                 }
             }

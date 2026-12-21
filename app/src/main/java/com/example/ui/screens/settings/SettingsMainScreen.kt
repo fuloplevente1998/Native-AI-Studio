@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.screens.settings.SettingsThemePanelState
 import com.example.ui.screens.settings.rememberSettingsThemePanelState
@@ -255,7 +256,7 @@ fun SettingsMainScreen(
                     .trainPilotAnimatedExpansion()
                     .testTag("settings_themes_group")
             ) {
-                Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(modifier = Modifier.padding(TrainPilotInsets.compact), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Surface(
                         shape = SoftShape(14.dp),
                         color = Color.Transparent,
@@ -265,7 +266,7 @@ fun SettingsMainScreen(
                         }.testTag("settings_open_palettes_row")
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(TrainPilotInsets.compact),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
@@ -297,7 +298,7 @@ fun SettingsMainScreen(
                         com.example.ui.components.CustomThemeSection(uiState.language)
                     }
                     if (expandedMainThemesSection) {
-                        Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp).testTag("settings_nav_position"),
+                        Column(Modifier.padding(TrainPilotInsets.compact).testTag("settings_nav_position"),
                             verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(tr(uiState.language, "Fő navigáció helye", "Main navigation position", "Position der Hauptnavigation", "Poziția navigației principale"),
                                 style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = palette.textPrimary)

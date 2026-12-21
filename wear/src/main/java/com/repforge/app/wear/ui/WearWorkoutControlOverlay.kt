@@ -171,7 +171,7 @@ internal fun WearWorkoutControlOverlay(
                 horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
                 if (wearOverlayHandoverInBottomRow(middle, handover, hasHandover))
                     WearHandoverPill(
-                        WearOwnershipText193.text(wearHandoverLabelKey(handover)),
+                        wearOverlayHandoverCaption(handover),
                         WearOwnershipText193.text(wearHandoverDescriptionKey(handover)),
                         wearHandoverChipTone(handover), Modifier.weight(1f), enabled = handoverEnabled,
                         onClick = { onHandover(); onDismiss() })
