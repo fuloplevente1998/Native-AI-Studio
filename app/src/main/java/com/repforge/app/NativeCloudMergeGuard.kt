@@ -42,6 +42,8 @@ internal object NativeCloudMergeGuard {
         val continuation = NativeDataReplacement.exclusively(app) {
             requireUnchanged(beforeNetwork, migrator.exportBackupJson(includeHealthJournal = false))
             val localInstall = JSONObject(acceptedJson)
+            // Synchronization metadata belongs only to the owner's cloudBase and Drive envelope.
+            localInstall.remove(DriveCollectionMerge.META)
             if (!TrainPilotSettingsStore(app).current().healthBackupConsent) {
                 // Network data remains health-free; only the local install recovers local caches.
                 val local = db.workoutHistoryDao().getAllWorkoutsWithDetails().map { LegacyWebViewMigrator.workoutJson(it) }

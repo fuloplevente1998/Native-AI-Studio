@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.viewportFade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -85,7 +86,8 @@ fun AddCustomExerciseModalDialog(
         title = trW(lang, "Új gyakorlat", "New exercise", "Neue Übung", "Exercițiu nou"),
         content = {
             val panelShape = SoftShape(14.dp)
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+            val scroll = rememberScrollState()
+            Column(Modifier.fillMaxWidth().viewportFade(scroll, !palette.isLiquidGlass).verticalScroll(scroll)) {
                 Surface(
                     shape = panelShape,
                     color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,

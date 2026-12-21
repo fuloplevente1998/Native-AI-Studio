@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.scrollableChipRow
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -127,7 +128,7 @@ internal fun HealthWeightEntrySheet(
                     com.example.ui.components.LiquidSegmentedTabs(presets.map { it.first }, presets.indexOfFirst { it.second == pickedDate },
                         { dateText = presets[it].second.format(dotFormatter) }, "health_weight_date_track",
                         itemTag = { "health_weight_date_preset_$it" }, scrollable = true) { _, label, _ -> Text(label, maxLines = 1) }
-                } else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                } else Row(Modifier.fillMaxWidth().scrollableChipRow(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     presets.forEachIndexed { idx, (presetTitle, presetDate) ->
                         com.example.ui.components.TrainPilotFilterChip(selected = pickedDate == presetDate,
                             onClick = { dateText = presetDate.format(dotFormatter) },

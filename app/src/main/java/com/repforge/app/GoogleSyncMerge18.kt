@@ -99,9 +99,18 @@ internal fun GoogleSyncRepository.mergeSync18(
             preferLocalOnConflict
         )
     )
+    val revisions = JSONObject()
+    val collections = setOf("programs", "exercises", NativeExerciseFavorites.KEY)
     val plannerAndGoalsKeys = setOf("plan", "plannerSettings", NativeCalendarBackup.STUDIO_SETTINGS_KEY,
         LegacyWebViewMigrator.USER_GOALS_KEY)
     for (key in listOf("settings", "exercises", "programs", "activeProgramId", "exerciseFavorites") + plannerAndGoalsKeys) {
+        if (key in collections) {
+            val rows = DriveCollectionMerge.merge(key, local, base, remotes, preferLocalOnConflict, revisions)
+            if (rows != null) {
+                out.put(key, rows)
+                continue
+            }
+        }
         var selected = local.opt(key)
         for (remote in remotes) {
             val x = remote.opt(key) ?: continue
@@ -128,6 +137,8 @@ internal fun GoogleSyncRepository.mergeSync18(
         }
         if (selected != null) out.put(key, selected)
     }
+    out.remove(DriveCollectionMerge.META)
+    if (revisions.length() > 0) out.put(DriveCollectionMerge.META, revisions)
     return out
 }
 

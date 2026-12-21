@@ -3,6 +3,12 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## Következő módosítások – fix/drive-release-scroll (alap 3be80643)
+- #579. A programok, gyakorlatok és kedvencek azonosítónként egyesülnek. A driveCollectionRevisions1 a felhőben és a fiók cloudBase állapotában marad. Törlést csak teljes helyi listából következtetünk. A jelölések nem járnak le. 50 000 revízió felett a szinkron leáll. Régi, azonosító nélküli vagy duplikált soroknál a korábbi teljes listás szabály marad. Régi kliens nem őrzi meg garantáltan a jelöléseket. Élesítés előtt két telefonnal is ellenőrizendő az offline módosítás, törlés és visszatérés.
+- #586. Az automatikus GitHub Release az igazoltan csak APK-t készítő futást kihagyja. A kézi kiadás teljes csomagot kér. Ellenőrzés: `node --test scripts/test_release_artifacts.mjs`.
+- #590. A hagyományos témák görgethető paneljein és szűrősorain csak a további tartalom irányában halványul a szél. A fix gombok és a Liquid Glass rétegek kimaradnak.
+- #577. `python3 scripts/verify_native_page_alignment.py phone.apk wear.apk`. Az 1.7.18-as #607 (07d2584d) APK-kban az arm64-v8a és x86_64 AndroidX graphics.path (mindkettő), illetve datastore_shared_counter (telefon) mind a hat példányának PT_LOAD igazítása 16384, a tömörítetlen ZIP-kezdetek ennek többszörösei. A readelf sem talált .symtab vagy .debug_info szakaszt. Az új kiadási csomagokat újra mérni kell. Az AAB-ból a Play által generált APK-k és a 16 KB-os készülékes futás külön ellenőrzést igényelnek.
+
 ## TrainPilot 1.7.18 – #607 és #608
 - A két ág közös integrációja a felhasználó kérésére build nélkül történt. A #607 (07d2584d) 1888, a #608 (161bc3a1) 1895 sikeres teszttel rendelkezik külön-külön. A #607-es APK és AAB még nem tartalmazza a #608 változásait. Kiadás előtt a közös main teljes ellenőrzése és új aláírt csomag szükséges.
 - A #606 a main ágba került (40c0d240). A 50761899827 futásban 1888 teszt sikeres, a 50762950961 aláírás és a 50764380282 GitHub Release még 1.7.17-es kódokkal készült.

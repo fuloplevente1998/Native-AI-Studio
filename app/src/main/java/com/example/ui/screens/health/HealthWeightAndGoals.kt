@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.scrollableChipRow
 import com.example.ui.components.TrainPilotIconButton
 
 import com.example.ui.components.TrainPilotMenuItem
@@ -320,7 +321,7 @@ internal fun WeightLogBody(
                 onSelect = onSelectRange, tag = "health_weight_range_track",
                 itemTag = { "health_weight_range_$it" }, scrollable = true
             ) { _, label, _ -> Text(label, maxLines = 1) }
-        } else Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        } else Row(Modifier.fillMaxWidth().scrollableChipRow(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             labels.forEachIndexed { idx, label ->
                 com.example.ui.components.TrainPilotFilterChip(selected = uiState.selectedWeightRangeIndex == idx, onClick = { onSelectRange(idx) }, label = { Text(label, maxLines = 1) },
                     modifier = Modifier.heightIn(min = 48.dp).testTag("health_weight_range_$idx"))

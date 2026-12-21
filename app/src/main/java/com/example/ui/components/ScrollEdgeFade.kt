@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -32,3 +33,43 @@ internal fun Modifier.scrollEdgeFade(top: Dp = 0.dp, bottom: Dp = 0.dp): Modifie
                 startY = size.height - b, endY = size.height),
                 topLeft = Offset(0f, size.height - b), size = Size(size.width, b), blendMode = BlendMode.DstIn)
         }
+
+/** Apply before the scrolling modifier, never to the pinned controls or a live glass backdrop. */
+internal fun Modifier.viewportFade(
+    state: androidx.compose.foundation.gestures.ScrollableState,
+    enabled: Boolean,
+    top: Boolean = true
+): Modifier = if (!enabled) this else scrollEdgeFade(
+    top = if (top && state.canScrollBackward) 16.dp else 0.dp,
+    bottom = if (state.canScrollForward) 24.dp else 0.dp
+)
+
+internal fun Modifier.chipEdgeFade(
+    state: androidx.compose.foundation.gestures.ScrollableState,
+    enabled: Boolean = true
+): Modifier {
+    if (!enabled) return this
+    val start = state.canScrollBackward
+    val end = state.canScrollForward
+    if (!start && !end) return this
+    return graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+        drawContent()
+        val rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+        val edge = 12.dp.toPx().coerceAtMost(size.width / 2f)
+        if (edge > 0 && (if (rtl) end else start)) {
+            drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), endX = edge),
+                size = Size(edge, size.height), blendMode = BlendMode.DstIn)
+        }
+        if (edge > 0 && (if (rtl) start else end)) {
+            drawRect(Brush.horizontalGradient(listOf(Color.Black, Color.Transparent),
+                startX = size.width - edge, endX = size.width), topLeft = Offset(size.width - edge, 0f),
+                size = Size(edge, size.height), blendMode = BlendMode.DstIn)
+        }
+    }
+}
+
+@androidx.compose.runtime.Composable
+internal fun Modifier.scrollableChipRow(): Modifier {
+    val scroll = androidx.compose.foundation.rememberScrollState()
+    return chipEdgeFade(scroll).horizontalScroll(scroll)
+}

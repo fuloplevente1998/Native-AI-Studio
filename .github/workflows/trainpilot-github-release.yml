@@ -53,7 +53,8 @@ jobs:
             const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
               owner, repo, run_id, per_page: 100, filter: 'latest'
             });
-            if (!jobs.some(job => job.name === 'Publish verified signed pair' && job.conclusion === 'success')) {
+            const publisher = jobs.find(job => job.name === 'Publish verified signed pair' && job.conclusion === 'success');
+            if (!publisher) {
               if (context.eventName === 'workflow_dispatch') throw new Error('Verified pair was not published');
               core.notice('No verified pair was published by the signing run');
               return;
@@ -64,8 +65,12 @@ jobs:
             const pair = name => artifacts.filter(asset => asset.name === name && !asset.expired);
             const apk = pair('trainpilot-persistent-signed-apk-pair');
             const aab = pair('trainpilot-play-internal-aab-pair');
-            if (context.eventName === 'workflow_run' && run.event === 'workflow_dispatch' &&
-                apk.length === 1 && aab.length === 0) {
+            // Only a deliberate APK-only build may omit both bundle steps. A lost or expired
+            // AAB is a release error even when the signing workflow itself succeeded.
+            const skippedBundle = ['Download staged Play Console AAB pair', 'Upload signed Play Console AAB pair']
+              .every(name => publisher.steps?.some(step => step.name === name && step.conclusion === 'skipped'));
+            if (context.eventName === 'workflow_run' && skippedBundle && apk.length === 1 && aab.length === 0 &&
+                !artifacts.some(asset => asset.name === 'trainpilot-play-internal-aab-pair')) {
               core.notice('APK-only signing run. No four-file GitHub Release.');
               return;
             }
