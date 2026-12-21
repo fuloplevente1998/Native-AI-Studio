@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.app.ui.theme.TrainPilotInsets
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -74,7 +76,7 @@ internal fun ExerciseDetailMetadata(exercise: ExerciseItem, language: AppLanguag
     val palette = LocalTrainPilotPalette.current
     val openVideo = com.example.ui.components.LocalOpenExerciseVideo.current
     val photoInteraction = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-    BoxWithConstraints(Modifier.padding(10.dp)) {
+    BoxWithConstraints(Modifier.padding(TrainPilotInsets.panel)) {
         val stacked = maxWidth < 270.dp || LocalDensity.current.fontScale >= 1.4f
         val photoSize = if (maxWidth < 340.dp) 84.dp else 96.dp
         val picture: @Composable () -> Unit = {
@@ -101,9 +103,22 @@ internal fun ExerciseDetailMetadata(exercise: ExerciseItem, language: AppLanguag
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(caption, style = MaterialTheme.typography.labelLarge, color = palette.primary)
                 field(metadata[0], Modifier)
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    field(metadata[1], Modifier.weight(1f, fill = false))
-                    field(metadata[2], Modifier.weight(1f, fill = false))
+                val labelStyle = MaterialTheme.typography.bodySmall
+                val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val widths = metadata.drop(1).map { (label, _) ->
+                        measurer.measure(label, style = labelStyle, softWrap = false).size.width
+                    }
+                    val available = constraints.maxWidth - with(LocalDensity.current) { 16.dp.roundToPx() }
+                    if (widths.max() * 2 <= available) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            field(metadata[1], Modifier.weight(1f))
+                            field(metadata[2], Modifier.weight(1f))
+                        }
+                    } else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        field(metadata[1], Modifier)
+                        field(metadata[2], Modifier)
+                    }
                 }
             }
         }

@@ -176,12 +176,12 @@ internal fun Pill(text: String, modifier: Modifier = Modifier, tone: Color = Gol
                  lines: Int = 2, onClick: () -> Unit) {
     val fontScale = LocalDensity.current.fontScale
     val captionScale = fontScale.coerceAtMost(1.35f) / fontScale
-    val shape = if (lines == Int.MAX_VALUE) RoundedCornerShape(18.dp) else CircleShape
+    val shape = if (lines > 2 || fontScale > 1.15f) RoundedCornerShape(18.dp) else CircleShape
     Box(modifier.fillMaxWidth().heightIn(min = height.dp)
         .background(if (enabled) tone else Secondary, shape)
         .then(if (tone == Danger || tone == SaveTone) Modifier.border(1.dp, if (tone == Danger) Color(0xFFEF6670) else Color(0xFF3ECF87), shape) else Modifier)
         .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-        .semantics { contentDescription = text }.padding(horizontal = 9.dp, vertical = 5.dp),
+        .semantics { contentDescription = text }.padding(horizontal = 12.dp, vertical = 5.dp),
         contentAlignment = Alignment.Center) {
         Text(text, color = if (!enabled) Muted else if (tone == Gold) LocalWearHomeTheme.current.onAccentColor else if (tone == Danger) DangerText else if (tone == SaveTone) SaveText else White,
             fontSize = (size * captionScale).sp, lineHeight = ((size + 2) * captionScale).sp,
@@ -191,15 +191,17 @@ internal fun Pill(text: String, modifier: Modifier = Modifier, tone: Color = Gol
 }
 
 @Composable
-internal fun RoundList(title: String, content: LazyListScope.() -> Unit) {
+internal fun RoundList(title: String, quickModes: Boolean = false, content: LazyListScope.() -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().testTag("wear-round-list")) {
         val state = rememberLazyListState()
+        // Keep 48 dp touch targets. On small watches reclaim space between the three start modes.
+        val compactModes = quickModes && maxHeight < 210.dp
         // No half-screen spacers or initial center offsets: opening starts at the first row.
         LazyColumn(
-            Modifier.fillMaxSize().padding(top = 32.dp).hierarchicalFocusGroup(active = true),
+            Modifier.fillMaxSize().padding(top = if (compactModes) 24.dp else 32.dp).hierarchicalFocusGroup(active = true),
             state = state,
-            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 4.dp, bottom = 40.dp), // 2777: rows stay inside the round edge
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = if (compactModes) 1.dp else 4.dp, bottom = 40.dp), // 2777: rows stay inside the round edge
+            verticalArrangement = Arrangement.spacedBy(if (compactModes) 2.dp else 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             content = content,
         )

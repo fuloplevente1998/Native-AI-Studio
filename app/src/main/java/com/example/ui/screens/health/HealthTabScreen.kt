@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassControlFill
 import com.example.ui.theme.trainPilotGlassRim
@@ -453,7 +454,7 @@ fun HealthTabScreen(
                         modifier = Modifier.testTag("health_weekly_goals_compact")
                     )
                     com.example.ui.components.TrainPilotAnimatedDisclosure(visible = uiState.expandedHealthWeeklyGoals) {
-                        Column(Modifier.padding(8.dp)) {
+                        Column(Modifier.padding(TrainPilotInsets.compact)) {
                             HealthWeeklyGoalsPanel(uiState)
                         }
                     }
@@ -466,7 +467,7 @@ fun HealthTabScreen(
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, shape).trainPilotBorder(1.dp, palette.cardBorder, shape)
                 ) {
-                    Box(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+                    Box(Modifier.padding(TrainPilotInsets.dense)) {
                         StudioBodyFitnessTiles(uiState, layout) { key, reading ->
                             selectedFitnessReading = reading
                             expandedTodayTileKey = key

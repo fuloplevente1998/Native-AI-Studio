@@ -378,7 +378,7 @@ fun StudioGoogleCloudSyncCard(
             ) {
                 OperationFeedbackLine(
                     if (feedback.failed) OperationFeedbackKind.FAILED else OperationFeedbackKind.SUCCESS,
-                    feedback.message, Modifier.fillMaxWidth().padding(horizontal = 8.dp)
+                    feedback.message, Modifier.fillMaxWidth().padding(horizontal = 12.dp)
                 )
             }
 
@@ -393,7 +393,7 @@ fun StudioGoogleCloudSyncCard(
                     text = "${tr(lang, "Utolsó mentés", "Last backup", "Letzte Sicherung", "Ultimul backup")}: ${gs.lastDriveSyncIso.take(19).replace('T', ' ')}",
                     style = MaterialTheme.typography.labelSmall, color = palette.textSecondary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 8.dp).testTag("backup_drive_last_sync")
+                    modifier = Modifier.padding(horizontal = 12.dp).testTag("backup_drive_last_sync")
                 )
             }
         }

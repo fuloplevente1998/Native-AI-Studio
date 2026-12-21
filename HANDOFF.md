@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## Felületi egységesítés – fix/visual-spacing-wear (alap 40c0d240)
+- Az 1.7.18-as #607 kiadásjelölttől független ág. Közös kártyamargók, tördelhető műveletek, mért szélesség alapján elrendezett heti célok, edzésösszesítő és gyakorlatadatok. AdaptiveSurfaceRegressionTest és a telefonos 160%-os előnézetek.
+- Wear OS-en mindhárom gyorsedzés elérése kis kijelzőn, rövid átadásfelirat, közös mérési kártyák. Ellenőrizendő a kerek kijelző széle és a görgetés valódi órán.
+
 ## Kültéri mérés – feat/outdoor-continuity (alap 5012f2ae)
 - #606 – A friss telefonos GPS-sebesség mellett a pillanatnyi tempó látszik. Az órás zónák csak élő pulzussal és saját megadott maximummal működnek. Közös kártyabelsők és azonos mezőháttér/körvonal. Vizuális ellenőrzéshez a Petrol és Menta témájú demó a PhoneVisualPreviewJvmTest-ben van.
 - #606 – Az egymás alatti sorozatmezők a közös 12 dp oldalsó térközt kapják. Izomterhelésnél a százalékos oszlop nagy betűkkel is egy sorban marad. Ellenőrzés 360 dp szélességgel és 160%-os betűmérettel a StudioStrengthSetCardRegressionTest és a StudioProgressUiRegressionTest osztályban.

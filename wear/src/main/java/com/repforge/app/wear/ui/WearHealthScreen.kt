@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -18,6 +19,19 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import org.json.JSONObject
+
+/** A measurement and its unit scroll together with the label on the round display. */
+@Composable
+internal fun WearMetricCard(label: String, value: String) {
+    Column(Modifier.fillMaxWidth().background(Card, RoundedCornerShape(16.dp))
+        .semantics(mergeDescendants = true) {}
+        .padding(horizontal = 12.dp, vertical = 7.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Label(label, size = 11, lines = 3)
+        Title(value, size = 17)
+    }
+}
 
 @Composable
 internal fun HealthScreen(
@@ -112,13 +126,11 @@ internal fun HealthScreen(
                 Triple(wearText("Távolság"), "distanceMeters", "m"),
                 Triple(wearText("Sebesség"), "speedMps", "m/s"),
             )) {
-            centerItem { Label(title, size = 10) }
-            centerItem { Title(value(metric, unit), 17) }
+            centerItem { WearMetricCard(title, value(metric, unit)) }
         }
         val speed = data?.optDouble("speedMps", 0.0) ?: 0.0
         if (speed > 0 && speed.isFinite()) {
-            centerItem { Label(wearText("Aktuális tempó")) }
-            centerItem { Title("${formatSeconds((1000/speed).toInt())} /km", 17) }
+            centerItem { WearMetricCard(wearText("Aktuális tempó"), "${formatSeconds((1000/speed).toInt())} /km") }
         }
         detailsItem(wearText("A hiányzó adatot az óra még nem adta át. Az összes kcal az alapanyagcserét is tartalmazza."))
         if (data?.optBoolean("partial") == true)

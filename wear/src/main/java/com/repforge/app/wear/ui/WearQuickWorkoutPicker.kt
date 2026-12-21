@@ -65,7 +65,8 @@ internal fun QuickWorkoutPicker(
     val pageCount = ((matches.size + 11) / 12).coerceAtLeast(1)
     val selectedPage = page.coerceIn(0, pageCount - 1)
     key(selected, selectedPage) {
-        RoundList(selected?.title() ?: WearMenu216.text(if (adding) "add" else "quick")) {
+        RoundList(selected?.title() ?: WearMenu216.text(if (adding) "add" else "quick"),
+            quickModes = selected == null && (adding || (active == null && canStart)) && catalog.isNotEmpty()) {
             if (active != null && !adding) {
                 centerItem {
                     Text(
@@ -98,7 +99,7 @@ internal fun QuickWorkoutPicker(
                     centerItem {
                         val outdoor = option == QuickKind.OUTDOOR
                         Pill(option.title() + if (outdoor) "  ·  GPS" else "",
-                            Modifier.testTag("wear-quick-${option.name}"), tone = if (outdoor) Gold else Card,
+                            Modifier.padding(horizontal = if (option == QuickKind.TIMED) 0.dp else 8.dp).testTag("wear-quick-${option.name}"), tone = if (outdoor) Gold else Card,
                             size = 13) { kind = option }
                     }
                 }
@@ -114,10 +115,11 @@ internal fun QuickWorkoutPicker(
                         textStyle = androidx.compose.ui.text.TextStyle(color = White, fontSize = 13.sp),
                         modifier =
                             Modifier.fillMaxWidth()
+                                .heightIn(min = 48.dp)
                                 .background(Secondary, RoundedCornerShape(14.dp))
-                                .padding(10.dp),
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
                         decorationBox = { content ->
-                            Box {
+                            Box(contentAlignment = androidx.compose.ui.Alignment.CenterStart) {
                                 if (query.isEmpty())
                                     Text(wearText("Gyakorlat keresése…"), color = Muted, fontSize = 13.sp)
                                 content()
@@ -138,7 +140,7 @@ internal fun QuickWorkoutPicker(
                 matches.drop(selectedPage * 12).take(12).forEach { exercise ->
                     centerItem {
                         Pill(exercise.name, Modifier.testTag("wear-quick-item-${exercise.id}"),
-                            tone = if (exercise.id == "walking") Gold else Card, height = 48, size = 12) { onSelect(exercise) }
+                            tone = if (exercise.id == "walking") Gold else Card, height = 48, size = 12, lines = 3) { onSelect(exercise) }
                     }
                 }
                 if (pageCount > 1) {

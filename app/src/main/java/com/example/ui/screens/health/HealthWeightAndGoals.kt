@@ -156,14 +156,25 @@ internal fun HealthWeeklyGoalsPanel(uiState: TrainPilotUiState) {
 
     @Composable
     fun GoalProgress(summary: String, fraction: Float, tag: String) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+        val title = tr(lang, "Célteljesítés", "Goal progress", "Zielfortschritt", "Progresul obiectivului")
+        val style = MaterialTheme.typography.labelMedium
+        val bold = style.copy(fontWeight = FontWeight.Bold)
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+        Column(Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr(lang, "Célteljesítés", "Goal progress", "Zielfortschritt", "Progresul obiectivului"),
-                    style = MaterialTheme.typography.labelMedium, color = palette.textSecondary,
-                    modifier = Modifier.weight(1f))
-                Text(summary, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
-                    color = palette.textPrimary, modifier = Modifier.testTag(tag))
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val needed = measurer.measure(title, style = style, softWrap = false).size.width +
+                    measurer.measure(summary, style = bold, softWrap = false).size.width
+                val room = constraints.maxWidth - with(androidx.compose.ui.platform.LocalDensity.current) { 8.dp.roundToPx() }
+                if (needed <= room) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(title, style = style, color = palette.textSecondary)
+                        Text(summary, style = bold, color = palette.textPrimary, modifier = Modifier.testTag(tag))
+                    }
+                } else Column {
+                    Text(title, style = style, color = palette.textSecondary)
+                    Text(summary, style = bold, color = palette.textPrimary, modifier = Modifier.testTag(tag))
+                }
             }
             LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth(),
                 color = palette.primary, trackColor = palette.surfaceElevated)
