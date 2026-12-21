@@ -24,24 +24,24 @@ internal class PhoneWorkoutExecutionStore(context: Context) :
         const val DATABASE: String = "trainpilot_phone_execution.db"
 
         @Throws(JSONException::class)
-        private fun current(db: SQLiteDatabase): JSONObject? {
+        internal fun current(db: SQLiteDatabase): JSONObject? {
             db.rawQuery("SELECT snapshot FROM execution WHERE slot=1", null).use { c ->
                 return if (c.moveToFirst()) JSONObject(c.getString(0)) else null
             }
         }
 
-        private fun save(db: SQLiteDatabase, frame: JSONObject) {
+        internal fun save(db: SQLiteDatabase, frame: JSONObject) {
             if (frame.optBoolean("active", true)) NativeCloudPhotoDeletion.requireUnreservedSnapshot(frame)
             db.execSQL("INSERT OR REPLACE INTO execution(slot,snapshot) VALUES(1,?)", arrayOf<Any>(frame.toString()))
         }
 
-        private fun blocked(db: SQLiteDatabase): Boolean {
+        internal fun blocked(db: SQLiteDatabase): Boolean {
             db.rawQuery("SELECT value FROM flags WHERE name='restore'", null).use { c ->
                 return c.moveToFirst() && c.getInt(0) != 0
             }
         }
 
-        private fun pending(db: SQLiteDatabase, workoutId: String, generation: Long): Boolean {
+        internal fun pending(db: SQLiteDatabase, workoutId: String, generation: Long): Boolean {
             db.rawQuery(
                 "SELECT seq FROM recordings WHERE workout_id=? AND generation=? AND imported=0 LIMIT 1",
                 arrayOf(workoutId, generation.toString())
@@ -1033,61 +1033,6 @@ internal class PhoneWorkoutExecutionStore(context: Context) :
     fun commandsSuspended(): Boolean {
         readableDatabase.rawQuery("SELECT value FROM flags WHERE name='suspended'", null).use { c ->
             return c.moveToFirst() && c.getInt(0) != 0
-        }
-    }
-
-    @Synchronized
-    fun restoreBlocked(): Boolean = blocked(readableDatabase)
-
-    @Synchronized
-    fun setRestoreBlocked(value: Boolean) {
-        writableDatabase.execSQL(
-            "INSERT OR REPLACE INTO flags(name,value) VALUES('restore',?)",
-            arrayOf<Any>(if (value) 1 else 0)
-        )
-    }
-
-    @Synchronized
-    @Throws(JSONException::class)
-    fun closeExecution(workoutId: String, generation: Long, expectedRevision: Long): Boolean {
-        return endExecution(workoutId, generation, expectedRevision, false)
-    }
-
-    /** Explicit confirmed discard may abandon pending events; ordinary close still requires reconciliation. */
-    @Synchronized
-    @Throws(JSONException::class)
-    fun discardExecution(workoutId: String, generation: Long, expectedRevision: Long): Boolean {
-        return endExecution(workoutId, generation, expectedRevision, true)
-    }
-
-    @Throws(JSONException::class)
-    private fun endExecution(
-        workoutId: String,
-        generation: Long,
-        expectedRevision: Long,
-        discard: Boolean
-    ): Boolean {
-        val db = writableDatabase
-        db.beginTransaction()
-        try {
-            val frame = current(db)
-            if (blocked(db) ||
-                frame == null ||
-                workoutId != frame.getString("workoutId") ||
-                generation != frame.getLong("generation") ||
-                expectedRevision != frame.getLong("executionRevision") ||
-                (!discard && pending(db, workoutId, generation))
-            ) {
-                return false
-            }
-            if (frame.getBoolean("active")) {
-                frame.put("active", false).put("executionRevision", PhoneWorkoutRecording.advance(expectedRevision))
-                save(db, frame)
-            }
-            db.setTransactionSuccessful()
-            return true
-        } finally {
-            db.endTransaction()
         }
     }
 
