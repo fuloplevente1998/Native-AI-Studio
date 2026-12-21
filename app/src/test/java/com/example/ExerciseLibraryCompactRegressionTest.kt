@@ -59,6 +59,12 @@ class ExerciseLibraryCompactRegressionTest {
                     onBack = {}, onOpenSettings = {}, onSearchQueryChange = {}, onSelectCategory = {}, onSelectExercise = {})
             }
         } }
+        val row = compose.onNodeWithTag("exercise_library_row_incline-db-press").getUnclippedBoundsInRoot()
+        for (part in listOf("name", "meta")) {
+            val text = compose.onNodeWithTag("exercise_library_${part}_incline-db-press", useUnmergedTree = true)
+                .getUnclippedBoundsInRoot()
+            assertTrue(part, row.right - text.right >= 12.dp)
+        }
         val toggle = compose.onNodeWithTag("exercise_library_view_toggle", useUnmergedTree = true)
             .assertIsDisplayed().getUnclippedBoundsInRoot()
         for ((key, label) in listOf("exercise_muscle_toggle" to "Izomtérkép", "exercise_equipment_filter" to "Felszerelés")) {
