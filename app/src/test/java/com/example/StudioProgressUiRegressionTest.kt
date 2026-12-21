@@ -37,6 +37,22 @@ class StudioProgressUiRegressionTest {
     private fun row(days: Long, kg: Int) = LoggedWorkoutEntry("$days", "", "Workout", 20, "", "", 1, kg, "",
         savedStartIso = LocalDate.now().minusDays(days).atTime(0, 10).atZone(ZoneId.systemDefault()).toInstant().toString())
 
+    @Test fun fullMusclePercentageFitsOneLineAtLargeFont() {
+        val loads = listOf(MuscleLoadItem("legs", "Láb", "3 sorozat", 100, 1f, "Nagyobb", emptyList(), ""))
+        compose.setContent { TrainPilotTheme(fontScaleMultiplier = 1.6f) {
+            Box(Modifier.width(360.dp)) { AnatomicalMuscleHeatmapCard(realMuscleLoads = loads, periodDays = null) }
+        } }
+        val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        compose.onNodeWithText("100%", useUnmergedTree = true)
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        val layout = layouts.single()
+        assertEquals(1, layout.lineCount)
+        assertFalse("size=${layout.size}, constraints=${layout.layoutInput.constraints}, " +
+            "width=${layout.didOverflowWidth}, height=${layout.didOverflowHeight}", layout.hasVisualOverflow)
+        assertEquals("100%".length, layout.getLineEnd(0, visibleEnd = true))
+        assertFalse(layout.isLineEllipsized(0))
+    }
+
     @Test fun periodButtonsChangeTheActualTotalAndDailyVersusWeeklyGraph() {
         var state by mutableStateOf(TrainPilotUiState(loggedWorkouts = listOf(row(0, 100), row(3, 200), row(20, 400), row(60, 800))))
         compose.setContent {

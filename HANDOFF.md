@@ -3,6 +3,13 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## Kültéri mérés – feat/outdoor-continuity (alap 5012f2ae)
+- #606 – A friss telefonos GPS-sebesség mellett a pillanatnyi tempó látszik. Az órás zónák csak élő pulzussal és saját megadott maximummal működnek. Közös kártyabelsők és azonos mezőháttér/körvonal. Vizuális ellenőrzéshez a Petrol és Menta témájú demó a PhoneVisualPreviewJvmTest-ben van.
+- #606 – Az egymás alatti sorozatmezők a közös 12 dp oldalsó térközt kapják. Izomterhelésnél a százalékos oszlop nagy betűkkel is egy sorban marad. Ellenőrzés 360 dp szélességgel és 160%-os betűmérettel a StudioStrengthSetCardRegressionTest és a StudioProgressUiRegressionTest osztályban.
+- #606 – Nagy betűnél külön sorba kerülnek a könyvtár nézetgombjai, szélesebbek a cserelehetőségek. Az edzésgombsor a lokalizált feliratok mért szélességéhez igazodik. Készülékpróba 160%-on a szűrőkkel, illetve a Következő → Mentés váltással.
+- A visszaigazolt órás gyorsedzés GPS-adatai után külön gomb indít telefonos szakaszt. Telefonon és órán külön kapcsolható a GPS-idő automatikus szünete. A napló útvonaltérképén a teljes kilométerek részideje a megőrzött GPS-szakaszokból újraszámolható. A kézi edzésszünet ettől független.
+- Készülékpróba: séta → átvétel → GPS folytatása → megállás → újraindulás → kilométerhatár → mentés, mindkét útvonal és az összesített táv ellenőrzése.
+
 ## Audit – Drive, Wear, Room és kódtakarítás (fix/audit-drive-wear-durability, alap a45cae99)
 - **6. kör** – A napló összes hónapjánál elmarad a dátumfeloldás, intervallumnál csak a megfelelő sorokban keresünk szöveget. JournalEntryFilterTest (1000 sor). A három mérőképernyő közös sorozatszámlálót használ (WorkoutSetProgressTest). A 50466864247 futás 1.json fájlja az app/schemas alatt, a CI az identityHash-t is figyeli. Testsúlynál az összesítő csak üres listára fut (LatestMeasuredKgTest). Az egészségnapló csak a következő hetet fogadja el egyszer (50473234133, duplikált napkulcs). Készüléken újratesztelendő a Kültéri → Séta → GPS → telefonos átvétel → mentés, majd a térkép és a helyreállítás. Az órás útvonal csak azonosított GPS-szakaszok idejével igazolhat üres sorozatot.
 - Hiányos Drive-lista és kért mentés hibájánál leállás, törlés előtt a megmaradó és a régi példányok ellenőrzése. Többletletöltés lehet, ha háromnál több mentés van.

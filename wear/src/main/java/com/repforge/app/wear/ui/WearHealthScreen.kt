@@ -32,6 +32,7 @@ internal fun HealthScreen(
     onRefresh: () -> Unit,
     onOpenJournal: () -> Unit,
     onSelectMeasurement: (MiniJournalWorkout) -> Unit,
+    gpsWorkout: WearWorkout? = null,
     onBack: () -> Unit,
 ) {
     fun value(key: String, unit: String, divisor: Double = 1.0): String {
@@ -39,7 +40,22 @@ internal fun HealthScreen(
         return if (number == null || !number.isFinite()) "—"
         else "${trimWearNumber(number/divisor)} $unit"
     }
+    val limit = LocalZoneLimit.current
+    val lap = WearGpsRouteService193.lastLap.collectAsState().value
+    val motion = WearGpsRouteService193.motionState.collectAsState().value?.takeIf {
+        it.matches(gpsWorkout)
+    }
     RoundList(wearText("Órás mérések")) {
+        if (motion != null) {
+            centerItem { GpsPauseButton(motion) }
+            centerItem {
+                Label("GPS · " + formatSeconds(motion.seconds.toInt()) +
+                    if (motion.paused) " · " + wearText("Szünet") else "")
+            }
+        }
+        if (motion != null && lap != null && lap.first == motion.workout) {
+            centerItem { Title(lap.second, 16) }
+        }
         if (!hasWorkout && data != null) centerItem { Label(wearText("Legutóbbi edzés mérése"), size = 10) }
         centerItem {
             Text(
@@ -79,6 +95,13 @@ internal fun HealthScreen(
                     (data.optLong("lastSampleAt", data.optLong("updatedAt"))) < 15000
         centerItem { Label(if (fresh) wearText("Élő pulzus") else wearText("Pulzus · utolsó mérés"), size = 10) }
         centerItem { Title(value("heartRate", "bpm"), 28) }
+        if (limit != null && gpsWorkout != null) centerItem {
+            var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+            LaunchedEffect(gpsWorkout.workoutId) {
+                while (true) { kotlinx.coroutines.delay(1000L); now = System.currentTimeMillis() }
+            }
+            WearZoneControl(limit, liveZone(wearWorkoutPulse(data, gpsWorkout.workoutId, now), limit.value))
+        }
         for ((title, metric, unit) in
             listOf(
                 Triple(wearText("Átlagpulzus"), "averageHeartRate", "bpm"),

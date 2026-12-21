@@ -270,7 +270,7 @@ internal object NativeWorkoutEditing {
             removedRecordedSet = target.takeIf { resolved.set.optBoolean("done") })
     }
 
-    fun startGps(context: Context, target: NativeWorkoutTarget): JSONObject {
+    fun startGps(context: Context, target: NativeWorkoutTarget, returned: WatchOutdoorReturn.Measurement? = null): JSONObject {
         var frame = project(context)
         target.resolve(frame)
         // The privacy switch is checked before any state change or service start.
@@ -291,7 +291,19 @@ internal object NativeWorkoutEditing {
         check(context.getSystemService(LocationManager::class.java)?.isProviderEnabled(LocationManager.GPS_PROVIDER) == true) {
             "Kapcsold be a telefon helyszolgáltatását."
         }
+        val previous = WatchOutdoorReturn.phonePart(frame)
         NativeGpsMeasurement.prepare(frame, target)
+        if (returned != null) {
+            check(returned.target == WatchOutdoorReturn.target(frame) && returned.generation == target.generation &&
+                returned.target.set == target.setId && returned.target.exercise == target.exerciseId)
+            val row = target.resolve(frame).set
+            check(previous != null || row.optString("gpsRouteKey163").isBlank())
+            // The watch timer can project seconds into reps. Only credit the two GPS sources.
+            frame.getJSONObject(NativeGpsMeasurement.FIELD).put("continuedRoute", returned.target.key)
+                .put("baseMeters", previous?.meters ?: 0.0).put("baseSeconds", previous?.seconds ?: 0L)
+                .put("priorPoints", previous?.points ?: 0)
+                .put("watchMeters", returned.meters).put("watchSeconds", returned.seconds)
+        }
         NativeSetStopwatch.sealPause(frame)
         frame.remove(NativeSetStopwatch.FIELD)
         val saved = commitEdit(context, frame, gpsEdit = true, clockEdit = true)

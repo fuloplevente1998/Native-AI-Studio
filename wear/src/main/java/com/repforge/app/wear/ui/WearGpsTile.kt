@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -25,7 +26,8 @@ internal fun WearWorkout.canStartRoute() = WearGps193.owns(this) && WearGps193.d
 internal fun WearGpsTile(workout: WearWorkout) {
     val shortcut = LocalGpsShortcut216.current ?: return
     if (!workout.hasRouteControl()) return
-    val code = shortcut.state.takeIf { it in listOf("idle","acquiring","recording","paused","stopped",
+    val motion = WearGpsRouteService193.motionState.collectAsState().value
+    val code = if (motion?.matches(workout) == true && motion.paused) "paused" else shortcut.state.takeIf { it in listOf("idle","acquiring","recording","paused","stopped",
         "permission","locationOff","storage","unavailable","interrupted","deleted") } ?: "idle"
     val start = shortcut.start?.takeIf { workout.canStartRoute() && code in listOf("idle","stopped","deleted") }
     val symbol = when {

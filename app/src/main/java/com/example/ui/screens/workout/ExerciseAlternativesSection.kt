@@ -94,24 +94,28 @@ internal fun ExerciseAlternativesSection(
                 Text(trW(state.language, "Nincs találat ezzel a szűrővel.", "No match for this filter.",
                     "Keine Treffer für diesen Filter.", "Niciun rezultat pentru acest filtru."),
                     style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-            } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(alternatives, key = { it.id }) { alt ->
-                    Row(Modifier.width(224.dp).clip(SoftShape(12.dp).contentSafeShape())
-                        .trainPilotClickable(SoftShape(12.dp)) { onPick(alt) }
-                        .padding(vertical = 4.dp)
-                        .testTag("exercise_alternative_${alt.id}"),
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ExerciseThumb(alt, 56.dp)
-                        Column(Modifier.weight(1f)) {
-                            Text(alt.localizedName(state.language), style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold, color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            Text(alt.localizedEquipment(state.language), style = MaterialTheme.typography.labelSmall,
-                                color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            } else androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+                val cardWidth = (224.dp * scale.coerceAtLeast(1f)).coerceAtMost(maxWidth)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(alternatives, key = { it.id }) { alt ->
+                        Row(Modifier.width(cardWidth).clip(SoftShape(12.dp).contentSafeShape())
+                            .trainPilotClickable(SoftShape(12.dp)) { onPick(alt) }
+                            .padding(vertical = 4.dp)
+                            .testTag("exercise_alternative_${alt.id}"),
+                            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            ExerciseThumb(alt, 56.dp)
+                            Column(Modifier.weight(1f)) {
+                                Text(alt.localizedName(state.language), style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold, color = palette.textPrimary, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                                Text(alt.localizedEquipment(state.language), style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            }
+                            // Video without leaving the swap list; the rest of the card still asks for the swap.
+                            com.example.ui.components.SmallExerciseVideoButton(exerciseName = alt.localizedName(state.language),
+                                exerciseId = alt.id, compactIconOnly = true)
                         }
-                        // Video without leaving the swap list; the rest of the card still asks for the swap.
-                        com.example.ui.components.SmallExerciseVideoButton(exerciseName = alt.localizedName(state.language),
-                            exerciseId = alt.id, compactIconOnly = true)
                     }
                 }
             }

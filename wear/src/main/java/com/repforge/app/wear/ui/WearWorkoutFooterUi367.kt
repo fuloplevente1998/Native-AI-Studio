@@ -72,9 +72,10 @@ internal fun WearPinnedPulse(workout: WearWorkout, health: JSONObject?) {
     val line = wearPulseLine(pulse, health, workout.workoutId, waitingSince, now)
     val fontScale = LocalDensity.current.fontScale
     val scale = fontScale.coerceAtMost(1.1f) / fontScale
+    val zone = liveZone(pulse, LocalZoneLimit.current?.value)
     Text(
-        wearPulseLineText(line, pulse.bpm),
-        color = if (line == WearPulseLine.VALUE && pulse.live) LocalWearHomeTheme.current.secondaryColor else Muted,
+        wearPulseLineText(line, pulse.bpm) + when (zone) { null -> ""; 0 -> " · <50%"; else -> " · Z$zone" },
+        color = if (zone != null) zoneColor(zone) else if (line == WearPulseLine.VALUE && pulse.live) LocalWearHomeTheme.current.secondaryColor else Muted,
         fontSize = (11.5f * scale).sp, lineHeight = (13f * scale).sp, fontWeight = FontWeight.SemiBold,
         // Visible: a descender or the larger heart glyph must never be clipped by the fixed 14 dp row.
         maxLines = 1, overflow = TextOverflow.Visible, modifier = Modifier.testTag("wear-live-pulse"),

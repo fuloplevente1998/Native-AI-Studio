@@ -49,7 +49,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
-import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -538,8 +537,8 @@ internal fun CompactJournalSearchField(
     }
     Row(
         modifier = modifier.fillMaxWidth().height(48.dp)
-            .clip(shape.contentSafeShape())
-            .background(palette.glassTintedTile(palette.surfaceCard))
+            .clip(shape)
+            .background(palette.glassTintedTile(palette.surfaceCard), shape)
             .then(if (palette.isLiquidGlass) Modifier.border(1.dp, edge, shape)
                 else if (focused) Modifier.trainPilotFrame(1.dp, palette.primary, shape)
                 else Modifier.trainPilotFrame(1.dp, palette.cardBorder, shape))

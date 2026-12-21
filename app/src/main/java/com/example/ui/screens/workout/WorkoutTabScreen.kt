@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -96,7 +97,7 @@ internal fun WorkoutModeTile(
             .trainPilotBorder(1.25.dp, palette.sectionBorder, shape)
             .testTag(testTag)
     ) {
-        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.padding(TrainPilotInsets.compact), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             // 2776: the arrow sits next to the title so subtitle and badge can use the full width (no "14…").
             // 2784: fixed title row height, so a smaller fitted font never moves the graphics below.
             Row(Modifier.fillMaxWidth().heightIn(min = 24.dp), verticalAlignment = Alignment.CenterVertically) {

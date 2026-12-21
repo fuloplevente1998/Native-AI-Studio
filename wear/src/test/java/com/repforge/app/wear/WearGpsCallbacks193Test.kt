@@ -132,4 +132,24 @@ class WearGpsCallbacks193Test {
         }
         assertFalse(called.get())
     }
+
+    @Test fun motionPauseKeepsWatchListeningButNeverBridgesTheStop() {
+        val sampler = GpsRouteSampler193 { }
+        val motion = com.repforge.shared.MotionPause()
+        fun fix(ms: Long, speed: Double, longitude: Double): Boolean {
+            if (motion.pauseRoute(sampler, ms, 4.0, speed)) return false
+            return sampler.add(0.0, longitude, 4.0, ms, ms + 100000L, speed)
+        }
+        assertTrue(fix(0, 1.4, 0.0))
+        assertTrue(fix(4000, 1.4, 0.00005))
+        val before = sampler.distanceMeters()
+        for (ms in 8000L..20000L step 4000L) assertFalse(fix(ms, 0.0, 0.00005))
+        assertTrue(motion.stopped)
+        assertFalse(fix(24000, 1.5, 0.00010))
+        assertTrue(fix(28000, 1.5, 0.00015))
+        assertEquals(2, sampler.segmentCount())
+        assertEquals(before, sampler.distanceMeters(), 0.001)
+        assertTrue(fix(32000, 1.5, 0.00020))
+        assertTrue(sampler.distanceMeters() > before)
+    }
 }

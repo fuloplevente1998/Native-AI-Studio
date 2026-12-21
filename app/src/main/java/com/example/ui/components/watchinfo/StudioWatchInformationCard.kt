@@ -1,5 +1,6 @@
 package com.example.ui.components.watchinfo
 
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotIconButton
 
@@ -166,7 +167,7 @@ private fun WatchInfoPanel(title: String, tag: String, modifier: Modifier = Modi
         modifier.fillMaxWidth()
             .trainPilotFrame(TrainPilotFrames.stroke(TrainPilotFrames.panelWidth, palette.sectionBorder), shape)
             .testTag(tag)
-            .padding(8.dp),
+            .padding(TrainPilotInsets.panel),
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         Text(title, style = MaterialTheme.typography.titleSmall,

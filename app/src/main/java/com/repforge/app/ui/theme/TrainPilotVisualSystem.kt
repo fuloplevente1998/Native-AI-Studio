@@ -1,10 +1,19 @@
 package com.repforge.app.ui.theme
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
 /** Shared presentation constants, independent of data and selected palette. */
+object TrainPilotInsets {
+    // Inside rounded surfaces, independent of screen gutters and gaps between cards.
+    val metric = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+    val panel = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
+    val compact = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+    val dense = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+}
+
 object TrainPilotDimensions {
     val Tight = 4.dp
     val Small = 8.dp

@@ -344,48 +344,54 @@ fun ExerciseLibraryScreen(
                                 trW(state.language, "Gyakorlat keresése…", "Search exercises…",
                                     "Übungen suchen…", "Caută exerciții…"), modifier)
                         }
-                        BoxWithConstraints(Modifier.fillMaxWidth()) {
-                            if (maxWidth < 280.dp) {
-                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    search(Modifier)
-                                    Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        filterActions()
-                                    }
-                                }
-                            } else Row(horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                verticalAlignment = Alignment.CenterVertically) {
-                                search(Modifier.weight(1f))
-                                filterActions()
-                            }
-                        }
-
-                        val muscleLabel = trW(state.language, "Izomtérkép", "Muscle map", "Muskelkarte", "Hartă musculară")
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            TrainPilotFilterChip(
-                                selected = activeRegion != null, onClick = { musclePickerOpen = true },
-                                label = {
-                                    Text(activeRegion?.let { "$muscleLabel · ${it.label(state.language)}" } ?: muscleLabel,
-                                        fontSize = MaterialTheme.typography.labelMedium.fontSize, maxLines = 1, softWrap = false,
-                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                                },
-                                leadingIcon = { Icon(Icons.Default.AccessibilityNew, null, modifier = Modifier.size(18.dp)) },
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("exercise_muscle_toggle"),
-                                liveGlass = false, prominentSelection = true, contentSpacing = 3.dp, horizontalPadding = 8.dp
-                            )
-                            if (availableEquipment.isNotEmpty()) {
-                                ExerciseEquipmentPicker(state.language, availableEquipment, selectedEquipment,
-                                    modifier = Modifier.weight(1f),
-                                    myEquipment = onSaveMyEquipment?.let {
-                                        MyEquipmentPickerState(state.userGearConfigured, mineActive,
-                                            myEquipmentSummary(state.language, state.userWorkoutLocationHu,
-                                                state.userSelectedEquipmentHu, state.userGearConfigured),
-                                            onSelect = { pendingGearSave = null; mineOnly = true; equipment = null },
-                                            onEdit = { pendingGearSave = null; myEquipmentSheet = true })
-                                    }) { pendingGearSave = null; mineOnly = false; equipment = it }
-                            }
+                        val viewToggle: @Composable () -> Unit = {
                             ExerciseViewModeToggle(viewMode, state.language) { mode ->
                                 viewScope.launch { saveLibraryViewMode(viewStore, mode) }
+                            }
+                        }
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val separateControls = maxWidth < 196.dp + 160.dp * fontScale ||
+                                activeRegion != null || selectedEquipment != null || mineActive
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                if (separateControls) {
+                                    search(Modifier.fillMaxWidth())
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically) {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { filterActions() }
+                                        viewToggle()
+                                    }
+                                } else Row(horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    verticalAlignment = Alignment.CenterVertically) {
+                                    search(Modifier.weight(1f))
+                                    filterActions()
+                                }
+                                val muscleLabel = trW(state.language, "Izomtérkép", "Muscle map", "Muskelkarte", "Hartă musculară")
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically) {
+                                    TrainPilotFilterChip(
+                                        selected = activeRegion != null, onClick = { musclePickerOpen = true },
+                                        label = {
+                                            Text(activeRegion?.let { "$muscleLabel · ${it.label(state.language)}" } ?: muscleLabel,
+                                                fontSize = MaterialTheme.typography.labelMedium.fontSize, maxLines = 3,
+                                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                        },
+                                        leadingIcon = { if (!separateControls) Icon(Icons.Default.AccessibilityNew, null, modifier = Modifier.size(18.dp)) },
+                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("exercise_muscle_toggle"),
+                                        liveGlass = false, prominentSelection = true, contentSpacing = 3.dp, horizontalPadding = 8.dp
+                                    )
+                                    if (availableEquipment.isNotEmpty()) {
+                                        ExerciseEquipmentPicker(state.language, availableEquipment, selectedEquipment,
+                                            modifier = Modifier.weight(1f), showIcon = !separateControls,
+                                            myEquipment = onSaveMyEquipment?.let {
+                                                MyEquipmentPickerState(state.userGearConfigured, mineActive,
+                                                    myEquipmentSummary(state.language, state.userWorkoutLocationHu,
+                                                        state.userSelectedEquipmentHu, state.userGearConfigured),
+                                                    onSelect = { pendingGearSave = null; mineOnly = true; equipment = null },
+                                                    onEdit = { pendingGearSave = null; myEquipmentSheet = true })
+                                            }) { pendingGearSave = null; mineOnly = false; equipment = it }
+                                    }
+                                    if (!separateControls) viewToggle()
+                                }
                             }
                         }
                     }

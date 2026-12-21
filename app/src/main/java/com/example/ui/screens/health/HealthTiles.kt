@@ -66,7 +66,7 @@ internal fun MainTodayStatusTile(
             .trainPilotClickable(shape, onClick = onClick)
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = if (compact) 5.dp else 6.dp),
+            modifier = Modifier.padding(if (compact) com.repforge.app.ui.theme.TrainPilotInsets.dense else com.repforge.app.ui.theme.TrainPilotInsets.compact),
             verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 4.dp)
         ) {
             Row(
@@ -88,12 +88,12 @@ internal fun MainTodayStatusTile(
                     modifier = Modifier.weight(1f).testTag(titleTag)
                 )
             }
-            Text(
+            com.example.ui.components.TrainPilotFitText(
                 text = value,
                 style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = palette.textPrimary,
-                maxLines = 1
+                minSize = 12.sp
             )
         }
     }
@@ -124,12 +124,12 @@ internal fun PulseInnerBox(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
+            com.example.ui.components.TrainPilotFitText(
                 text = value,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = palette.textPrimary,
-                maxLines = 1
+                minSize = 12.sp
             )
         }
     }

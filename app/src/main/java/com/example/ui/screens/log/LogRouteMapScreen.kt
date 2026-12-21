@@ -23,6 +23,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import com.repforge.app.ui.journal.RecordedKilometers
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -131,12 +142,41 @@ fun LogRouteMapScreen(
                     color = palette.textSecondary
                 )
                 HorizontalDivider(color = palette.cardBorder)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(trL(uiState.language, "Hitelesített részidőadat nem érhető el", "Verified split data unavailable", "Bestätigte Zwischenzeiten nicht verfügbar", "Datele intermediare verificate nu sunt disponibile"), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                    Text("—", style = MaterialTheme.typography.labelSmall, color = palette.primary, fontWeight = FontWeight.Bold)
+                val keys = workout?.routeKeys.orEmpty()
+                if (keys.isNotEmpty()) {
+                    val title = trL(uiState.language, "Kilométerenkénti részidők", "Kilometre splits", "Kilometerzeiten", "Timpi pe kilometru")
+                    var show by remember(workout?.id, keys) { mutableStateOf(false) }
+                    TextButton(onClick = { show = true }, modifier = Modifier.testTag("recorded_kilometers")) {
+                        Text(title)
+                    }
+                    if (show) {
+                        val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
+                        var loading by remember { mutableStateOf(true) }
+                        var rows by remember { mutableStateOf<List<String>?>(null) }
+                        androidx.compose.runtime.LaunchedEffect(keys) {
+                            rows = withContext(Dispatchers.IO) {
+                                runCatching { RecordedKilometers.read(context.noBackupFilesDir, keys) }.getOrNull()
+                            }
+                            loading = false
+                        }
+                        AlertDialog(onDismissRequest = { show = false }, title = { Text(title) },
+                            text = {
+                                val result = rows
+                                when {
+                                    loading -> Text("…")
+                                    result == null -> Text(trL(uiState.language, "Hiányos vagy nem elérhető GPS-útvonal.",
+                                        "GPS route incomplete or unavailable.", "GPS-Route unvollständig oder nicht verfügbar.",
+                                        "Traseu GPS incomplet sau indisponibil."))
+                                    result.isEmpty() -> Text(trL(uiState.language, "A GPS-útvonal rövidebb egy kilométernél.",
+                                        "The GPS route is shorter than one kilometre.", "Die GPS-Route ist kürzer als ein Kilometer.",
+                                        "Traseul GPS este mai scurt de un kilometru."))
+                                    else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        items(result) { row -> Text(row, style = MaterialTheme.typography.titleMedium) }
+                                    }
+                                }
+                            },
+                            confirmButton = { TextButton(onClick = { show = false }) { Text("OK") } })
+                    }
                 }
             }
         }

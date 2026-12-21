@@ -54,12 +54,7 @@ internal object ExternalWorkoutMetrics {
         if (maxBpm !in 80..250 || samples.isEmpty()) return null
         val counts = MutableList(6) { 0 }
         for (bpm in samples) {
-            if (!bpm.isFinite() || bpm <= 0) continue
-            val ratio = bpm / maxBpm
-            val zone = when {
-                ratio < .5 -> 0; ratio < .6 -> 1; ratio < .7 -> 2
-                ratio < .8 -> 3; ratio < .9 -> 4; else -> 5
-            }
+            val zone = com.repforge.shared.pulseZone(bpm, maxBpm) ?: continue
             counts[zone]++
         }
         return counts.takeIf { it.sum() > 0 }

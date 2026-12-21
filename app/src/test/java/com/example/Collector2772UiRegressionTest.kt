@@ -1,6 +1,10 @@
 package com.example
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -28,6 +32,33 @@ import java.io.File
 @LooperMode(LooperMode.Mode.PAUSED)
 class Collector2772UiRegressionTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test fun largeNavigationKeepsEveryLabelVisibleIncludingLastSave() {
+        var language by mutableStateOf(AppLanguage.HU)
+        var hasNext by mutableStateOf(true)
+        compose.setContent { TrainPilotTheme(fontScaleMultiplier = 1.6f) {
+            Box(Modifier.width(320.dp)) {
+                ActiveWorkoutBottomBar(language, true, hasNext, 1, 2, "", "active", {}, {}, {}, {})
+            }
+        } }
+        for (lang in AppLanguage.entries) for (more in listOf(true, false)) {
+            compose.runOnIdle { language = lang; hasNext = more }
+            val buttons = listOf("prev_exercise", "finish_menu", "next_exercise").map { id ->
+                val node = compose.onNodeWithTag("active_${id}_btn").assertIsDisplayed().assertHasClickAction()
+                val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                node.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                val layout = layouts.single()
+                assertEquals("$lang $id", 1, layout.lineCount)
+                assertFalse(layout.didOverflowHeight || layout.isLineEllipsized(0))
+                assertEquals(layout.layoutInput.text.length, layout.getLineEnd(0, visibleEnd = true))
+                node.getUnclippedBoundsInRoot().also { assertTrue(it.bottom - it.top >= 48.dp) }
+            }
+            if (lang == AppLanguage.HU) assertTrue(buttons[1].bottom <= buttons[0].top)
+            else assertTrue(buttons[1].bottom <= buttons[0].top ||
+                (buttons[0].right <= buttons[1].left && buttons[1].right <= buttons[2].left))
+            assertTrue(buttons[0].right <= buttons[2].left || buttons[0].bottom <= buttons[2].top)
+        }
+    }
 
     @Test fun bottomBarFinishSheetSavesOrDiscardsOnlyAfterConfirmationAndNextHasNoName() {
         var hasNext by mutableStateOf(true)

@@ -47,6 +47,7 @@ import com.example.ui.theme.fieldOutline
 import com.example.ui.theme.selectionColors
 import com.repforge.app.ui.theme.TrainPilotNegativeButton
 import com.repforge.app.ui.theme.TrainPilotFrames
+import com.repforge.app.ui.theme.TrainPilotInsets
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -117,22 +118,22 @@ internal fun StudioStrengthSetCard(
     ) {
         Column {
         BoxWithConstraints(Modifier.padding(if (columnarLabels) 10.dp else 8.dp)) {
-            val availableWidth = maxWidth
+            val stacked = maxWidth < 270.dp || LocalDensity.current.fontScale > 1.5f
             val singleRow = setRowsSingleLine(maxWidth + 12.dp, LocalDensity.current.fontScale)
             val hideLabels = columnarLabels && singleRow
                 val fields: @Composable (Modifier) -> Unit = { field ->
                     WorkoutSetValuePicker(identity + "/weight", weightLabel, item.weightKg.toString(), weights,
-                        enabled, language, "active_set_weight_${item.setNumber}", field, showLabel = !hideLabels,
+                        enabled, language, "active_set_weight_${item.setNumber}", field, showLabel = !hideLabels, stacked = stacked,
                         display = { it.toDoubleOrNull()?.let { n -> number.format(n) } ?: it },
                         customValid = { it.toFloatOrNull()?.let { n -> n.isFinite() && n >= 0f } == true },
                         onSelect = { onValues(it.toFloat(), item.reps, selectedRir) })
                     WorkoutSetValuePicker(identity + "/reps", repsLabel, item.reps.toString(),
                         ((1..100).map(Int::toString) + item.reps.toString()).distinct(), enabled, language,
-                        "active_set_reps_${item.setNumber}", field, showLabel = !hideLabels,
+                        "active_set_reps_${item.setNumber}", field, showLabel = !hideLabels, stacked = stacked,
                         onSelect = { onValues(item.weightKg, it.toInt(), selectedRir) })
                     WorkoutSetValuePicker(identity + "/rir", "RIR", selectedRir?.toString() ?: "—",
                         listOf("—") + (0..10).map(Int::toString), enabled, language,
-                        "active_set_rir_${item.setNumber}", field, showLabel = !hideLabels,
+                        "active_set_rir_${item.setNumber}", field, showLabel = !hideLabels, stacked = stacked,
                         onSelect = { onValues(item.weightKg, item.reps, it.toIntOrNull()) })
                 }
 
@@ -195,7 +196,7 @@ internal fun StudioStrengthSetCard(
                             modifier = Modifier.weight(1f), color = p.textPrimary, fontWeight = FontWeight.Bold)
                         actions()
                     }
-                    if (availableWidth >= 270.dp && LocalDensity.current.fontScale <= 1.5f)
+                    if (!stacked)
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { fields(Modifier.weight(1f)) }
                     else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { fields(Modifier.fillMaxWidth()) }
                 }
@@ -212,7 +213,7 @@ internal fun StudioStrengthSetCard(
 @Composable
 private fun WorkoutSetValuePicker(
     identity: String, label: String, value: String, choices: List<String>, enabled: Boolean,
-    language: AppLanguage, tag: String, modifier: Modifier = Modifier, showLabel: Boolean = true,
+    language: AppLanguage, tag: String, modifier: Modifier = Modifier, showLabel: Boolean = true, stacked: Boolean,
     display: (String) -> String = { it }, customValid: ((String) -> Boolean)? = null,
     onSelect: (String) -> Unit
 ) {
@@ -236,7 +237,9 @@ private fun WorkoutSetValuePicker(
                     .trainPilotClickable(SoftShape(10.dp), enabled = enabled) { custom = false; expanded = true }
                     .then(if (showLabel) Modifier else Modifier.semantics { contentDescription = label })
                     .testTag(tag)) {
-                Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                val inset = if (stacked) Modifier.padding(TrainPilotInsets.dense)
+                    else Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                Row(inset, verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
                         if (showLabel) Text(label, color = p.textSecondary, style = MaterialTheme.typography.labelSmall,
                             maxLines = 1)

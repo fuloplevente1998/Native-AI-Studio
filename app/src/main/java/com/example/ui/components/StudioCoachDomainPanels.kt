@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
@@ -57,7 +58,7 @@ import com.repforge.app.ui.theme.contentSafeShape
 @Composable
 private fun CoachStatTile(value: String, label: String, modifier: Modifier = Modifier) {
     val palette = LocalTrainPilotPalette.current
-    Column(modifier.background(palette.textPrimary.copy(alpha = .08f), SoftShape(20.dp)).padding(horizontal = 6.dp, vertical = 8.dp),
+    Column(modifier.background(palette.textPrimary.copy(alpha = .08f), SoftShape(20.dp)).padding(TrainPilotInsets.metric),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, color = palette.textPrimary, style = MaterialTheme.typography.titleMedium,
             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1)

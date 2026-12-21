@@ -134,6 +134,17 @@ class OutdoorGpsLayoutRegressionTest {
         assertEquals(1, finished)
     }
 
+    @Test fun largeLabelsKeepValueBaselinesAndSideInsets() {
+        show(393, 820, font = 1.3f, display = state.copy(distance = "3,10 km", pace = "6:00 /km"))
+        val values = listOf("3,10 km", "6:00 /km", "— kcal").mapIndexed { i, label ->
+            val tile = compose.onNodeWithTag("outdoor_metric_tile_$i", useUnmergedTree = true).getUnclippedBoundsInRoot()
+            val value = compose.onNodeWithText(label, useUnmergedTree = true).getUnclippedBoundsInRoot()
+            assertTrue(value.left - tile.left >= 11.dp && tile.right - value.right >= 11.dp)
+            value.top.value
+        }
+        assertTrue("misaligned values $values", values.max() - values.min() <= 1f)
+    }
+
     @Test fun compactMapLeavesRoomForDataInsteadOfGrowingWithTheScreen() {
         show(393, 780)
         val bounds = compose.onNodeWithTag("outdoor_compact_map_card").getUnclippedBoundsInRoot()

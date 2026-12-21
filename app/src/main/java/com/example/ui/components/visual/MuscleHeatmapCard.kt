@@ -32,6 +32,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.platform.LocalDensity
+import com.repforge.app.ui.theme.TrainPilotInsets
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
@@ -270,7 +272,9 @@ fun AnatomicalMuscleHeatmapCard(
             .trainPilotAnimatedExpansion()
             .testTag("anatomical_muscle_heatmap_card")
     ) {
-        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 9.dp)) {
+        Column(modifier = Modifier.padding(TrainPilotInsets.metric)) {
+            val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+            val chartWeight = (0.54f + (scale - 1f) * 0.12f).coerceAtMost(0.7f)
             // Compact header: 41dp visual period pill, but a 48dp tap target.
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -328,7 +332,7 @@ fun AnatomicalMuscleHeatmapCard(
                 // Left half: Dual Front & Back Anatomical Muscular Figures
                 Box(
                     modifier = Modifier
-                        .weight(0.46f)
+                        .weight(1f - chartWeight)
                         .height(114.dp)
                         .clip(SoftShape(10.dp).contentSafeShape()),
                     contentAlignment = Alignment.Center
@@ -352,7 +356,7 @@ fun AnatomicalMuscleHeatmapCard(
 
                 // Right half: 6 Compact Muscle Progress Bars (Mell, Hát, Váll, Láb, Kar, Core)
                 Column(
-                    modifier = Modifier.weight(0.54f),
+                    modifier = Modifier.weight(chartWeight),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     muscleLoads.forEach { m ->
@@ -406,7 +410,8 @@ fun AnatomicalMuscleHeatmapCard(
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSel) palette.primary else palette.textSecondary,
-                                modifier = Modifier.width(34.dp),
+                                modifier = Modifier.width(34.dp * scale),
+                                maxLines = 1,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.End
                             )
                         }

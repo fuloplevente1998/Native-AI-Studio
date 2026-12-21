@@ -66,6 +66,7 @@ private val wearTranslations = mapOf(
     "Jobb" to listOf("Right", "Rechts", "Dreapta"),
     "mp" to listOf("s", "Sek.", "s"),
     "ism." to listOf("reps", "Wdh.", "rep."),
+    "Saját maxpulzus" to listOf("Personal max HR", "Eigener Maximalpuls", "Puls maxim personal"),
     "Max. pulzus" to listOf("Max. heart rate", "Max. Puls", "Puls maxim"),
     "%d sorozat bekerül a naplóba.\nRészleges edzés is menthető." to listOf("%d sets will be saved to the journal.\nPartial workouts can be saved.", "%d Sätze werden im Tagebuch gespeichert.\nTeiltrainings können gespeichert werden.", "%d serii vor fi salvate în jurnal.\nSe pot salva și antrenamente parțiale."),
     "Mérés szünetel" to listOf("Recording paused", "Messung pausiert", "Măsurare întreruptă"),

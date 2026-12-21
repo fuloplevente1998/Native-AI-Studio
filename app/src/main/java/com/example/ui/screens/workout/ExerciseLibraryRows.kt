@@ -180,17 +180,19 @@ internal fun ExerciseListRow(ex: ExerciseItem, state: TrainPilotUiState, inQueue
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
             // A gombok a név mellett vannak; ha a leghosszabb szó így nem fér ki (keskeny kijelző, nagy betű), a gombok
             // a sor alá kerülnek, és csak szélsőséges esetben marad el a kép, hogy a szó ne törjön.
-            val inline = with(density) { (maxWidth - 48.dp - 56.dp - 10.dp - 96.dp - 4.dp).toPx() >= longestWord }
-            val stackedFits = with(density) { (maxWidth - 48.dp - 56.dp - 10.dp - 8.dp).toPx() >= longestWord }
+            val inline = density.fontScale <= 1.3f && with(density) { (maxWidth - 48.dp - 56.dp - 10.dp - 96.dp - 4.dp).toPx() >= longestWord }
+            // In a stacked row the title ends at the card outline instead of the action group.
+            val titleEnd = if (inline) 2.dp else 12.dp
+            val stackedFits = with(density) { (maxWidth - 48.dp - 56.dp - 10.dp - titleEnd).toPx() >= longestWord }
             val showThumb = inline || stackedFits
             val textBlock: @Composable (Int) -> Unit = { lines ->
-                Column(Modifier.padding(end = 2.dp)) {
+                Column(Modifier.padding(end = titleEnd)) {
                     Text(name, style = nameStyle, color = palette.textPrimary, maxLines = lines, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth().testTag("exercise_library_name_${ex.id}"))
                     // FIXES 198: up to two lines, so "2 kézisúlyzó" is no longer cut to "2 kézisú…".
                     Text(metadata, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp), color = palette.textSecondary,
                         maxLines = 2, overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.fillMaxWidth().testTag("exercise_library_meta_${ex.id}"))
+                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = if (inline) 6.dp else 0.dp, bottom = 4.dp).testTag("exercise_library_meta_${ex.id}"))
                 }
             }
             val actionGroup: @Composable () -> Unit = {
@@ -260,10 +262,10 @@ internal fun ExerciseGridCard(ex: ExerciseItem, state: TrainPilotUiState, inQueu
             }
             Text(name, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold),
                 color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("exercise_library_name_${ex.id}"))
+                modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 6.dp).testTag("exercise_library_name_${ex.id}"))
             Text(metadata, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp), color = palette.textSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth().testTag("exercise_library_meta_${ex.id}"))
+                modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, bottom = 4.dp).testTag("exercise_library_meta_${ex.id}"))
         }
     }
 }

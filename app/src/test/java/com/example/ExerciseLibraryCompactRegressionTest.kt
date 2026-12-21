@@ -50,6 +50,36 @@ import com.example.ui.viewmodel.selectLanguage
 class ExerciseLibraryCompactRegressionTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
+    @Test fun largeFiltersHaveFullLabelsAndKeepViewControlsAccessible() {
+        val exercise = ExerciseItem(id = "incline-db-press", nameHu = "Ferdepados nyomás",
+            category = com.example.model.ExerciseCategory.CHEST, equipmentHu = "2 kézisúlyzó")
+        compose.setContent { TrainPilotTheme(fontScaleMultiplier = 1.6f) {
+            Box(Modifier.width(320.dp)) {
+                ExerciseLibraryScreen(TrainPilotUiState(language = AppLanguage.HU, exercises = listOf(exercise)),
+                    onBack = {}, onOpenSettings = {}, onSearchQueryChange = {}, onSelectCategory = {}, onSelectExercise = {})
+            }
+        } }
+        val row = compose.onNodeWithTag("exercise_library_row_incline-db-press").getUnclippedBoundsInRoot()
+        for (part in listOf("name", "meta")) {
+            val text = compose.onNodeWithTag("exercise_library_${part}_incline-db-press", useUnmergedTree = true)
+                .getUnclippedBoundsInRoot()
+            assertTrue(part, row.right - text.right >= 12.dp)
+        }
+        val toggle = compose.onNodeWithTag("exercise_library_view_toggle", useUnmergedTree = true)
+            .assertIsDisplayed().getUnclippedBoundsInRoot()
+        for ((key, label) in listOf("exercise_muscle_toggle" to "Izomtérkép", "exercise_equipment_filter" to "Felszerelés")) {
+            val filter = compose.onNodeWithTag(key).assertHasClickAction().assertIsDisplayed().getUnclippedBoundsInRoot()
+            assertTrue(toggle.bottom <= filter.top && filter.bottom - filter.top >= 48.dp)
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(label, useUnmergedTree = true)
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            val layout = layouts.single()
+            assertEquals(1, layout.lineCount)
+            assertFalse(layout.didOverflowHeight || layout.isLineEllipsized(0))
+            assertEquals(label.length, layout.getLineEnd(0, visibleEnd = true))
+        }
+    }
+
     @Test fun posterCacheEvictsByAllocatedBytesAndKeepsVisibleImagesUsable() {
         val small = Bitmap.createBitmap(160, 160, Bitmap.Config.ARGB_8888)
         val large = Bitmap.createBitmap(320, 320, Bitmap.Config.ARGB_8888)

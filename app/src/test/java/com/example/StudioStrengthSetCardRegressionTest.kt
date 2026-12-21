@@ -25,6 +25,22 @@ import org.robolectric.annotation.*
 class StudioStrengthSetCardRegressionTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test fun stackedFieldsKeepLabelsAndValuesAwayFromTheOutline() {
+        compose.setContent { TrainPilotTheme(fontScaleMultiplier = 1.6f) { Box(Modifier.width(360.dp)) {
+            StudioStrengthSetCard(ExerciseSetItem(1, 19.7f, 15, 2, false, id = "set-a"),
+                "workout/1/exercise/set-a", AppLanguage.HU, "kg/kar", "ism.", true, true,
+                onValues = { _, _, _ -> }, onToggle = {}, onDelete = {})
+        } } }
+        for ((key, label) in listOf("weight" to "kg/kar", "reps" to "ism.", "rir" to "RIR")) {
+            val field = compose.onNodeWithTag("active_set_${key}_1").getUnclippedBoundsInRoot()
+            val title = compose.onNodeWithText(label, useUnmergedTree = true).getUnclippedBoundsInRoot()
+            assertTrue(label, title.left - field.left >= 12.dp && title.top - field.top >= 6.dp)
+        }
+        val value = compose.onNodeWithText("19,7", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val weight = compose.onNodeWithTag("active_set_weight_1").getUnclippedBoundsInRoot()
+        assertTrue(value.left - weight.left >= 12.dp && weight.bottom - value.bottom >= 6.dp)
+    }
+
     @Test fun dropdownsPreserveOtherValuesAndDoNotCompleteTheSet() {
         var item by mutableStateOf(ExerciseSetItem(1, 5.5f, 15, 2, false, id = "set-a"))
         var completions = 0

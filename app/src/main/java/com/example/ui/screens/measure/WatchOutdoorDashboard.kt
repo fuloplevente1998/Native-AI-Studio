@@ -14,9 +14,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.time.Instant
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.repforge.app.DistanceTrackingService
+import com.repforge.app.NativeGpsMeasurement
+import com.repforge.app.NativeWorkoutEditing
+import com.repforge.app.NativeWorkoutTarget
+import com.repforge.app.IntervalTimerService
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
-/** Show the transferred route without starting another phone GPS session. */
+/** Show the transferred route and require explicit consent for a separate phone segment. */
 @Composable
 internal fun WatchOutdoorDashboard(
     frame: JSONObject, target: WatchOutdoorReturn.Target, state: TrainPilotUiState, strings: LocalizedStrings,
@@ -27,14 +38,52 @@ internal fun WatchOutdoorDashboard(
     val key = remember(target) { target.key }
     var expanded by remember(target) { mutableStateOf(false) }
     var measurement by remember(target) { mutableStateOf<WatchOutdoorReturn.Measurement?>(null) }
-    var now by remember(target) { mutableStateOf(Instant.now()) }
-    LaunchedEffect(target) {
-        while (true) {
-            delay(1000)
-            now = Instant.now()
+    val editor: com.repforge.app.ui.workout.ActiveWorkoutViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val scope = rememberCoroutineScope()
+    val service by DistanceTrackingService.gpsStateFlow.collectAsState()
+    var error by remember(target) { mutableStateOf("") }
+    var starting by remember(target) { mutableStateOf(false) }
+    val ready = state.phoneControlsWorkout && !state.watchControlPending
+    val paused = frame.optBoolean("workoutPaused")
+    val phone = WatchOutdoorReturn.phonePart(frame, service)
+    val binding = frame.optJSONObject(NativeGpsMeasurement.FIELD)
+    val running = phone != null && service.optBoolean("active") &&
+        service.optString("measurementId") == binding?.optString("id")
+    fun startPhone() {
+        val watch = measurement ?: return
+        if (!ready || paused || starting || running) return
+        starting = true
+        error = ""
+        scope.launch {
+            try {
+                editor.onEditorVisible()
+                check(withTimeoutOrNull(5000L) {
+                    while (!IntervalTimerService.armed(target.workout, watch.generation)) delay(100)
+                    true
+                } == true)
+                val id = NativeWorkoutTarget(target.workout, watch.generation, target.exercise, target.set)
+                val saved = NativeWorkoutEditing.startGps(context, id, watch)
+                val token = saved.getJSONObject(NativeGpsMeasurement.FIELD).getString("id")
+                check(withTimeoutOrNull(10000L) {
+                    while (true) {
+                        val snap = DistanceTrackingService.snapshot(context)
+                        if (snap.optString("measurementId") == token && snap.optBoolean("active")) break
+                        delay(100)
+                    }
+                    true
+                } == true)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                error = e.localizedMessage.orEmpty().ifBlank { "GPS" }
+            } finally { starting = false }
         }
     }
-    val ready = state.phoneControlsWorkout && !state.watchControlPending
+    val fine = Manifest.permission.ACCESS_FINE_LOCATION
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        if (it[fine] == true) startPhone()
+        else error = tr(state.language, "Pontos hely szükséges", "Precise location required", "Genauer Standort erforderlich", "Este necesară locația precisă")
+    }
     LaunchedEffect(target, ready, state.activeWorkoutGeneration) {
         if (ready) while (true) {
             measurement = withContext(Dispatchers.IO) {
@@ -44,31 +93,48 @@ internal fun WatchOutdoorDashboard(
             delay(if (measurement == null) 3000L else 15000L)
         }
     }
-    val paused = frame.optBoolean("workoutPaused")
-    val time = StudioWorkoutSessionPresentation.elapsedSeconds(frame, now) ?: measurement?.seconds
-    val elapsed = time?.let(StudioWorkoutSessionPresentation::durationLabel) ?: "—"
-    val km = (measurement?.meters ?: 0.0) / 1000.0
-    val pace = measurement?.takeIf { km >= 0.01 }?.let {
-        StudioWorkoutSessionPresentation.durationLabel((it.seconds / km).toLong()) + " /km"
-    } ?: "—"
+    val time = (measurement?.seconds ?: 0L) + (phone?.seconds ?: 0L)
+    val elapsed = if (time > 0) StudioWorkoutSessionPresentation.durationLabel(time) else "—"
+    val km = ((measurement?.meters ?: 0.0) + (phone?.meters ?: 0.0)) / 1000.0
+    val pace = if (km >= 0.01) StudioWorkoutSessionPresentation.durationLabel((time / km).toLong()) + " /km" else "—"
+    val liveMotion = service.takeIf { running }
     val display = OutdoorGpsDisplay(
+        speed = outdoorSpeed(liveMotion?.optDouble("speedMps", Double.NaN) ?: Double.NaN,
+            com.example.localization.StudioLocale.forLanguage(state.language)),
+        motionId = liveMotion?.optString("measurementId").orEmpty(),
+        motionEnabled = liveMotion?.optBoolean("motionEnabled") == true,
+        motionStopped = liveMotion?.optBoolean("motionStopped") == true,
+        kmLap = liveMotion?.optString("kmLap").orEmpty(),
         title = state.activeWorkoutExercises.firstOrNull()?.nameHu ?: state.activeWorkoutTitleHu,
-        status = if (measurement == null) tr(state.language, "Óra • GPS-adatokra vár", "Watch • Waiting for GPS data",
+        status = if (running) tr(state.language, "Óra + telefon", "Watch + phone", "Uhr + Telefon", "Ceas + telefon") +
+            if (service.optBoolean("hasFix")) " • GPS ✓" else " • GPS …"
+        else if (measurement == null) tr(state.language, "Óra • GPS-adatokra vár", "Watch • Waiting for GPS data",
             "Uhr • Warten auf GPS-Daten", "Ceas • Se așteaptă date GPS")
         else tr(state.language, "Órán rögzített útvonal", "Route recorded on watch", "Auf der Uhr erfasste Route", "Traseu înregistrat pe ceas"),
-        gpsEnabled = false, started = true, paused = paused, elapsed = elapsed,
+        gpsEnabled = running, started = true, paused = paused, elapsed = elapsed,
         distance = if (measurement == null) "— km" else "%.2f km".format(km), pace = pace,
         calories = "— kcal", heartRate = if (state.currentHrBpm > 0) "♥ ${state.currentHrBpm} bpm" else "♥ — bpm",
-        pointCount = measurement?.points ?: 0, lapCount = 0, latestLap = "", error = "",
-        language = state.language, watchRoute = true, controlsReady = ready
+        pointCount = (measurement?.points ?: 0) + (phone?.points ?: 0), lapCount = 0, latestLap = "", error = error,
+        language = state.language, watchRoute = true, controlsReady = ready && !starting, canContinue = measurement != null && !paused && !running && ready && !starting
     )
-    val actions = OutdoorGpsActions(back, settings, {}, {}, {}, { pause(!paused) }, {}, {
-        update(elapsed, km.toFloat(), pace)
-        navigate(SubScreen.WORKOUT_SUMMARY)
+    val actions = OutdoorGpsActions(back, settings, {}, {}, {
+        if (ContextCompat.checkSelfPermission(context, fine) == PackageManager.PERMISSION_GRANTED) startPhone()
+        else permission.launch(arrayOf(fine, Manifest.permission.ACCESS_COARSE_LOCATION))
+    }, { pause(!paused) }, {}, {
+        try {
+            if (phone != null && NativeGpsMeasurement.busy(frame)) {
+                val current = NativeWorkoutEditing.project(context)
+                check(target == WatchOutdoorReturn.target(current) &&
+                    current.optJSONObject(NativeGpsMeasurement.FIELD)?.optString("id") == binding?.optString("id"))
+                NativeWorkoutEditing.interruptGps(context)
+            }
+            update(elapsed, km.toFloat(), pace)
+            navigate(SubScreen.WORKOUT_SUMMARY)
+        } catch (e: Exception) { error = e.localizedMessage ?: "GPS" }
     }, { expanded = true })
     val map: @Composable (Modifier) -> Unit = { modifier ->
         val padding = LocalOutdoorMapContentPadding.current
-        NativeWorkoutRouteMapBox(modifier, routeKeys = listOf(key), refreshToken = display.pointCount,
+        NativeWorkoutRouteMapBox(modifier, routeKeys = listOfNotNull(key, phone?.key), refreshToken = display.pointCount,
             mapContentPadding = padding, showZoomControls = padding.calculateTopPadding() > 0.dp,
             fitRecordedRoute = true, outdoorLiquidControls = true)
     }

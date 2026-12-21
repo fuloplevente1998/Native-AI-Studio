@@ -23,7 +23,20 @@ class WearGpsRouteService193 : Service() {
     )
     private var binding: Binding? = null
     private var sampler: GpsRouteSampler193?=null
+    private var lapTarget: Binding? = null
+    private var laps = com.repforge.shared.KilometerLaps()
+    private var priorMeters = 0.0
+    private var activeMs = 0L
+    private var previousFix = 0L
+    private var autoPause = false
+    private var motion = com.repforge.shared.MotionPause()
     private var listening=false
+
+    private fun publishMotion() {
+        val scope = binding ?: return
+        motionState.value = MotionUi(scope.workout, scope.setId, scope.epoch, autoPause, motion.stopped, activeMs / 1000)
+    }
+
     @Volatile private var stopping=false
     private var foregroundStarted=false
     private var totalPoints=0
@@ -101,12 +114,22 @@ class WearGpsRouteService193 : Service() {
                     .put("sourceNode",sourceNode).put("targetNode",targetNode).put("ownerEpoch193",current.ownerEpoch193)
                 if(WearGps193.spool(this).revoked(meta.getString("routeKey"))) { finish(false,"deleted");return }
                 WearGps193.spool(this).begin(meta,WearGps193.queue(this));binding=next
+                if (lapTarget != next) {
+                    lapTarget = next
+                    autoPause = false
+                    laps = com.repforge.shared.KilometerLaps()
+                    priorMeters = 0.0
+                    activeMs = 0L
+                    lastLap.value = null
+                }
+                motion = com.repforge.shared.MotionPause()
+                publishMotion()
                 sampler=GpsRouteSampler193 { point -> WearGps193.spool(this).append(point,WearGps193.queue(this)) }
                 WearGps193.update(this,workoutId,"acquiring",totalPoints)
             }
             if (!listening) {
                 val listener = callbacks.bind(::recordFix) { finish(true, "locationOff") }
-                manager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 4000L, 3f, callbacks, listener)
+                manager!!.requestLocationUpdates(LocationManager.GPS_PROVIDER, 4000L, if (autoPause) 0f else 3f, callbacks, listener)
                 listening = true
             }
         }catch(_:SecurityException){finish(true,"permission")}catch(_:Exception){finish(true,"storage")}
@@ -131,8 +154,29 @@ class WearGpsRouteService193 : Service() {
             val rejection=when {mock->"mock";location.provider!=LocationManager.GPS_PROVIDER->"provider";!location.hasAccuracy()->"accuracy";age !in 0..15000->"stale";else->""}
             if(rejection.isNotEmpty()) { WearGps193.received(this,workoutId,rejection);sampler?.breakSegment();return }
             WearGps193.received(this,workoutId,"filtered")
-            val accepted=sampler?.add(location.latitude,location.longitude,location.accuracy.toDouble(),elapsed,location.time,if(location.hasSpeed())location.speed.toDouble()else Double.NaN)==true
-            if(accepted) { totalPoints++;WearGps193.update(this,workoutId,"recording",totalPoints,location.accuracy.toDouble()) }
+            val capture = sampler ?: return
+            val speed = if (location.hasSpeed()) location.speed.toDouble() else Double.NaN
+            if (autoPause) {
+                val previous = motion.stopped
+                val stopped = motion.pauseRoute(capture, elapsed, location.accuracy.toDouble(), speed)
+                if (previous != stopped) publishMotion()
+                if (stopped) return
+            }
+            val segment = capture.segmentCount()
+            val accepted = capture.add(location.latitude, location.longitude, location.accuracy.toDouble(), elapsed, location.time, speed)
+            if (accepted) {
+                totalPoints++
+                WearGps193.update(this,workoutId,"recording",totalPoints,location.accuracy.toDouble())
+                if (segment == capture.segmentCount()) activeMs += elapsed - previousFix
+                previousFix = elapsed
+                publishMotion()
+                if (laps.update(priorMeters + capture.distanceMeters(), activeMs)) {
+                    lastLap.value = workoutId to laps.latest
+                    if (current.automation?.vibration != false) runCatching {
+                        getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createOneShot(180, VibrationEffect.DEFAULT_AMPLITUDE))
+                    }
+                }
+            }
             else if(sampler?.partial()==true)finish(true,"storage")
         }catch(_:SecurityException){finish(true,"permission")}catch(_:Exception){finish(true,"storage")}
     }
@@ -142,7 +186,13 @@ class WearGpsRouteService193 : Service() {
         try { manager?.removeUpdates(previous) }
         catch (_: Exception) { android.util.Log.w("TrainPilotGPS", "Location listener removal failed") }
     }
-    private fun close(partial: Boolean) { WearGps193.spool(this).close(partial,WearGps193.queue(this));sampler=null;binding=null }
+    private fun close(partial: Boolean) {
+        if (instance === this) motionState.value = null
+        WearGps193.spool(this).close(partial,WearGps193.queue(this))
+        priorMeters += sampler?.distanceMeters() ?: 0.0
+        sampler = null
+        binding = null
+    }
     @Synchronized private fun finish(partial: Boolean,state: String) {
         if(stopping)return;stopping=true;callbacks.stopPolling();stopLocations()
         var result=state;try{close(partial)}catch(_:Exception){result="storage"}
@@ -166,7 +216,33 @@ class WearGpsRouteService193 : Service() {
             super.onDestroy()
         }
     }
+    internal data class MotionUi(val workout: String, val setId: String, val epoch: Long, val enabled: Boolean,
+        val paused: Boolean, val seconds: Long) {
+        fun matches(current: WearWorkout?) = current != null && current.workoutId == workout &&
+            current.currentSet?.setId == setId && current.ownerEpoch193 == epoch && WearGps193.owns(current)
+    }
+
     companion object {
+        internal val motionState = kotlinx.coroutines.flow.MutableStateFlow<MotionUi?>(null)
+
+        internal fun setAutoPause(expected: MotionUi, enabled: Boolean) {
+            val service = instance ?: return
+            service.callbacks.execute {
+                synchronized(service) {
+                    val scope = service.binding ?: return@synchronized
+                    if (instance !== service || service.stopping || scope.workout != expected.workout ||
+                        scope.epoch != expected.epoch || scope.setId != expected.setId || service.autoPause == enabled) return@synchronized
+                    service.stopLocations()
+                    if (service.motion.stopped) service.sampler?.breakSegment()
+                    service.motion = com.repforge.shared.MotionPause()
+                    service.autoPause = enabled
+                    service.reconcile()
+                    service.publishMotion()
+                }
+            }
+        }
+
+        internal val lastLap = kotlinx.coroutines.flow.MutableStateFlow<Pair<String, String>?>(null)
         const val STOP="com.repforge.app.wear.STOP_ROUTE193"
         @Volatile private var instance: WearGpsRouteService193?=null
         fun active(workoutId: String)=instance?.let { it.workoutId==workoutId&&!it.stopping }==true
@@ -180,4 +256,15 @@ class WearGpsRouteService193 : Service() {
             context.startForegroundService(Intent(context,WearGpsRouteService193::class.java).putExtra("workoutId",workout.workoutId).putExtra("sourceNode",sourceNode).putExtra("targetNode",targetNode))
         }
     }
+}
+
+
+// Keep the listener active so movement can resume GPS. Manual workout pauses still win.
+internal fun com.repforge.shared.MotionPause.pauseRoute(
+    capture: GpsRouteSampler193, elapsed: Long, accuracy: Double, speed: Double
+): Boolean {
+    val previous = stopped
+    val paused = sample(elapsed, accuracy, speed)
+    if (previous != paused) capture.breakSegment()
+    return paused
 }
