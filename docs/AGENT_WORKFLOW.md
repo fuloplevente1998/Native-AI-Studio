@@ -51,13 +51,7 @@ A ritkán kellő eszközlista (SkillSpector, Ponytail, Context7, Superpowers, Co
 
 ## Alagent protokoll (minden modell)
 
-| Szerep | Hatókör és kimenet |
-| --- | --- |
-| Felderítő | Csak olvas: CODEMAP, szimbólumok, rövid fájl/sorlista, kockázat |
-| Implementáló | Csak a kiosztott írható fájlok; minimális diff, regresszió, statikus ellenőrzés |
-| Független reviewer | Csak olvas: követelmény, diff, releváns szerződés, tesztbizonyíték; hibák fájl/sor és súlyosság szerint |
-| CI-ellenőrző | Csak olvas: job, SHA, nyers XML, artifact, hash, verzió, signer; nincs kód/teszt átírás |
-| Főagent | Határok, engedély, kiosztás, integráció, diff, CI és átadás; közös fájlok egyetlen írója |
+A szereptábla (Felderítő / Implementáló / Független reviewer / CI-ellenőrző / Főagent hatóköre és kimenete) a [részletekben](AGENT_WORKFLOW_RESZLETEK.md#alagent-szerepek-táblája) van; alagent indítása előtt olvasd el.
 
 Egy fájlnak egyszerre egy írója van. Alagent nem delegál tovább, nem merge-el, nem emel verziót,
 nem indít külön CI-t, nem kommentel és nem változtat globális szabályt. Hatókörön kívüli függőség esetén
@@ -76,16 +70,7 @@ A főagent rögzíti a ténylegesen igazolható modellkiosztást (nem feltétele
 
 ## Párhuzamos munka és feladathatárok
 
-- Alagenteket csak felhasználói kérésre vagy az adott munkára szóló egyértelmű engedéllyel indíts. Párhuzamosítás előtt legyen
-  issue-, ág- és teljes fájlszintű tulajdonos; ugyanazt a monolit fájlt két agent
-  ne szerkessze egyszerre. Közös bekötést az integrátor végezze sorrendben.
-- Egy `main` marad, rövid funkció-/dizájnágakkal. A címkék: `type:functional`,
-  `type:design`, `type:data-ui`. [Részletes munkamenet](ISSUE_WORKFLOW_FUNCTION_DESIGN.md).
-- Közös okot vizsgálni lehet együtt, de bizonyíték nélkül ne állíts közös okot.
-  Példa: #128 stopper, #129 gyakorlatcsere, #130 kétszeri elvetés. #126 gombkontraszt
-  ettől külön dizájnfeladat; egy színcsere nem javítja a kettős elvetést.
-- A PR címéhez ne igazítsd utólag a követelményt: az issue elfogadási feltételeihez
-  mérd az eredményt. Másik funkció fejlesztése miatt ne jelents egy jegyet megoldottnak.
+Lényeg: tulajdonos (issue, ág, fájl) nélküli párhuzamos szerkesztés nincs, ugyanazt a monolit fájlt két agent egyszerre nem szerkeszti; az eredményt az issue elfogadási feltételeihez mérd, ne a PR címéhez. A teljes szabály a [részletekben](AGENT_WORKFLOW_RESZLETEK.md#párhuzamos-munka-és-feladathatárok).
 
 ## Natív architektúra és adatbiztonság
 

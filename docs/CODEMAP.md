@@ -6,6 +6,11 @@ közös szerződések `shared/` (`com.repforge.shared`). Rövidítések: `ex/` =
 `rf/` = `com/repforge/app/`. Új funkció, fájl, áthelyezés, átnevezés vagy megváltozott tesztleképezés → frissítés ide. A szétszedés (docs/REFACTOR_PLAN.md) után a
 nagy fájlok sorai frissülnek.
 
+## Tartalom
+
+Csak a feladathoz releváns szakaszt olvasd:
+[Belépés, keret](#belépés-keret) · [Kezdőlap, gyors edzés](#kezdőlap-gyors-edzés) · [Edzés fül, programok, naptár, könyvtár](#edzés-fül-programok-naptár-könyvtár) · [Aktív edzés, mérés](#aktív-edzés-mérés) · [Napló, fejlődés, statisztika](#napló-fejlődés-statisztika) · [Egészség, súly, Coach](#egészség-súly-coach) · [Beállítások, felhő, mentés](#beállítások-felhő-mentés) · [Telefon ↔ óra](#telefon--óra) · [Teszt, CI, kiadás](#teszt-ci-kiadás) · [Play kiadás és helyengedély](#play-kiadás-és-helyengedély)
+
 ## Belépés, keret
 | Funkció | Fájl |
 |---|---|

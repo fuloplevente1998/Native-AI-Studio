@@ -1,7 +1,7 @@
 # TrainPilot Native – munkarend-részletek (ritkán kellő szakaszok)
 
 A [közös munkarend](AGENT_WORKFLOW.md) ritkán kellő szakaszai, tartalmi változtatás nélkül
-kiszervezve (2026-12-21), hogy az induló olvasás rövidebb legyen. A fő fájl minden érintett
+kiszervezve (2026-12-21, két körben), hogy az induló olvasás rövidebb legyen. A fő fájl minden érintett
 helyen ide hivatkozik; a szabályok hatálya nem változott.
 
 ## Opcionális fejlesztői eszközök
@@ -116,3 +116,26 @@ Célzott ellenőrzés és visszaadandó eredmény:
 - Main merge, verzióemelés, kiadás, deploy, force push, adattörlés, új fizetős szolgáltatás,
   Drive-feltöltés, GitHub-komment és külső üzenet csak a rá vonatkozó engedéllyel.
   A fent dokumentált, szűk release-blokkoló kivétel megmarad. Háttérmunkát csak ténylegesen támogatott módban állíts.
+
+### Alagent szerepek táblája
+
+| Szerep | Hatókör és kimenet |
+| --- | --- |
+| Felderítő | Csak olvas: CODEMAP, szimbólumok, rövid fájl/sorlista, kockázat |
+| Implementáló | Csak a kiosztott írható fájlok; minimális diff, regresszió, statikus ellenőrzés |
+| Független reviewer | Csak olvas: követelmény, diff, releváns szerződés, tesztbizonyíték; hibák fájl/sor és súlyosság szerint |
+| CI-ellenőrző | Csak olvas: job, SHA, nyers XML, artifact, hash, verzió, signer; nincs kód/teszt átírás |
+| Főagent | Határok, engedély, kiosztás, integráció, diff, CI és átadás; közös fájlok egyetlen írója |
+
+## Párhuzamos munka és feladathatárok
+
+- Alagenteket csak felhasználói kérésre vagy az adott munkára szóló egyértelmű engedéllyel indíts. Párhuzamosítás előtt legyen
+  issue-, ág- és teljes fájlszintű tulajdonos; ugyanazt a monolit fájlt két agent
+  ne szerkessze egyszerre. Közös bekötést az integrátor végezze sorrendben.
+- Egy `main` marad, rövid funkció-/dizájnágakkal. A címkék: `type:functional`,
+  `type:design`, `type:data-ui`. [Részletes munkamenet](ISSUE_WORKFLOW_FUNCTION_DESIGN.md).
+- Közös okot vizsgálni lehet együtt, de bizonyíték nélkül ne állíts közös okot.
+  Példa: #128 stopper, #129 gyakorlatcsere, #130 kétszeri elvetés. #126 gombkontraszt
+  ettől külön dizájnfeladat; egy színcsere nem javítja a kettős elvetést.
+- A PR címéhez ne igazítsd utólag a követelményt: az issue elfogadási feltételeihez
+  mérd az eredményt. Másik funkció fejlesztése miatt ne jelents egy jegyet megoldottnak.
