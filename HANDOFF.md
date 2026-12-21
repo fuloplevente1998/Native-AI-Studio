@@ -1,9 +1,13 @@
-# TrainPilot – aktuális átadás (2026-12-19)
+# TrainPilot – aktuális átadás (2026-12-21)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## Kültéri mérés – feat/outdoor-continuity (alap 5012f2ae)
+## 1.7.18 előkészítése – release/1.7.18-2884
+- A #606 a main ágba került (40c0d240). A 50761899827 futásban 1888 teszt sikeres, a 50762950961 aláírás és a 50764380282 GitHub Release még 1.7.17-es kódokkal készült.
+- Az új ágon a telefon 288400, az óra 288402. A két négynyelvű leírás a [kiadási jegyzetben](docs/play-release-notes/1.7.18.md) található. A készülékes elfogadás és a Play Console feltöltése külön ellenőrzendő.
+
+## Kültéri mérés – #606 (40c0d240)
 - #606 – A friss telefonos GPS-sebesség mellett a pillanatnyi tempó látszik. Az órás zónák csak élő pulzussal és saját megadott maximummal működnek. Közös kártyabelsők és azonos mezőháttér/körvonal. Vizuális ellenőrzéshez a Petrol és Menta témájú demó a PhoneVisualPreviewJvmTest-ben van.
 - #606 – Az egymás alatti sorozatmezők a közös 12 dp oldalsó térközt kapják. Izomterhelésnél a százalékos oszlop nagy betűkkel is egy sorban marad. Ellenőrzés 360 dp szélességgel és 160%-os betűmérettel a StudioStrengthSetCardRegressionTest és a StudioProgressUiRegressionTest osztályban.
 - #606 – Nagy betűnél külön sorba kerülnek a könyvtár nézetgombjai, szélesebbek a cserelehetőségek. Az edzésgombsor a lokalizált feliratok mért szélességéhez igazodik. Készülékpróba 160%-on a szűrőkkel, illetve a Következő → Mentés váltással.
