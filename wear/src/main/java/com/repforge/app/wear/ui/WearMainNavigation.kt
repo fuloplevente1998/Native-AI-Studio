@@ -35,7 +35,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-internal val wearMainRoutes = listOf("home", "journal", "metrics", "calendar")
+internal val wearMainRoutes = listOf("home", "quick", "journal", "metrics", "calendar")
 
 internal fun wearAdjacentMainRoute(route: String?, direction: Int): String? {
     val index = wearMainRoutes.indexOf(route)
@@ -142,11 +142,10 @@ internal fun WearMainNavigation(
             content()
         }
         if (index >= 0) {
-            val pageNames = listOf("home", "journal", "metrics", "calendar")
             Row(
                 Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp)
                     .testTag("wear-main-page-indicator")
-                    .semantics { contentDescription = "${WearMenu216.text(pageNames[index])} · ${index + 1}/4" },
+                    .semantics { contentDescription = "${WearMenu216.text(wearMainRoutes[index])} · ${index + 1}/${wearMainRoutes.size}" },
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 repeat(wearMainRoutes.size) { page ->

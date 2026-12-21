@@ -50,7 +50,7 @@ internal fun WatchOutdoorDashboard(
     val running = phone != null && service.optBoolean("active") &&
         service.optString("measurementId") == binding?.optString("id")
     fun startPhone() {
-        val watch = measurement ?: return
+        val watch = measurement?.takeUnless { it.timeOnly } ?: return
         if (!ready || paused || starting || running) return
         starting = true
         error = ""
@@ -90,7 +90,7 @@ internal fun WatchOutdoorDashboard(
                 runCatching { WatchOutdoorReturn.read(context, frame) }.getOrNull()
             }
             // The final buffered Wear packets may arrive after the ownership ACK.
-            delay(if (measurement == null) 3000L else 15000L)
+            delay(if (measurement?.timeOnly != false) 3000L else 15000L)
         }
     }
     val time = (measurement?.seconds ?: 0L) + (phone?.seconds ?: 0L)
@@ -110,12 +110,14 @@ internal fun WatchOutdoorDashboard(
             if (service.optBoolean("hasFix")) " • GPS ✓" else " • GPS …"
         else if (measurement == null) tr(state.language, "Óra • GPS-adatokra vár", "Watch • Waiting for GPS data",
             "Uhr • Warten auf GPS-Daten", "Ceas • Se așteaptă date GPS")
+        else if (measurement?.timeOnly == true) tr(state.language, "Óra • Csak idő, GPS-adat nélkül", "Watch • Time only, no GPS data",
+            "Uhr • Nur Zeit, keine GPS-Daten", "Ceas • Doar timp, fără date GPS")
         else tr(state.language, "Órán rögzített útvonal", "Route recorded on watch", "Auf der Uhr erfasste Route", "Traseu înregistrat pe ceas"),
         gpsEnabled = running, started = true, paused = paused, elapsed = elapsed,
-        distance = if (measurement == null) "— km" else "%.2f km".format(km), pace = pace,
+        distance = if (measurement?.timeOnly != false) "— km" else "%.2f km".format(km), pace = pace,
         calories = "— kcal", heartRate = if (state.currentHrBpm > 0) "♥ ${state.currentHrBpm} bpm" else "♥ — bpm",
         pointCount = (measurement?.points ?: 0) + (phone?.points ?: 0), lapCount = 0, latestLap = "", error = error,
-        language = state.language, watchRoute = true, controlsReady = ready && !starting, canContinue = measurement != null && !paused && !running && ready && !starting
+        language = state.language, watchRoute = true, controlsReady = ready && !starting, canContinue = measurement?.timeOnly == false && !paused && !running && ready && !starting
     )
     val actions = OutdoorGpsActions(back, settings, {}, {}, {
         if (ContextCompat.checkSelfPermission(context, fine) == PackageManager.PERMISSION_GRANTED) startPhone()
