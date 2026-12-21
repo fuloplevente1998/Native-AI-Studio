@@ -180,7 +180,7 @@ internal fun ExerciseListRow(ex: ExerciseItem, state: TrainPilotUiState, inQueue
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
             // A gombok a név mellett vannak; ha a leghosszabb szó így nem fér ki (keskeny kijelző, nagy betű), a gombok
             // a sor alá kerülnek, és csak szélsőséges esetben marad el a kép, hogy a szó ne törjön.
-            val inline = with(density) { (maxWidth - 48.dp - 56.dp - 10.dp - 96.dp - 4.dp).toPx() >= longestWord }
+            val inline = density.fontScale <= 1.3f && with(density) { (maxWidth - 48.dp - 56.dp - 10.dp - 96.dp - 4.dp).toPx() >= longestWord }
             val stackedFits = with(density) { (maxWidth - 48.dp - 56.dp - 10.dp - 8.dp).toPx() >= longestWord }
             val showThumb = inline || stackedFits
             val textBlock: @Composable (Int) -> Unit = { lines ->

@@ -5,7 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -94,35 +95,63 @@ fun ActiveWorkoutBottomBar(
         colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_take_back_btn")
     ) { Text(workoutTakeBackLabel(language), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    val previousLabel = bb(language, "‹ Előző", "‹ Previous", "‹ Zurück", "‹ Anterior")
+    val finishLabel = bb(language, "Befejezés", "Finish", "Beenden", "Finalizare")
+    val nextLabel = bb(language, "Következő ›", "Next ›", "Weiter ›", "Următorul ›")
+    val saveLabel = bb(language, "Mentés ›", "Save ›", "Speichern ›", "Salvează ›")
+    val style = MaterialTheme.typography.labelLarge
+    val previous: @Composable (Modifier) -> Unit = { slot ->
         TrainPilotOutlinedButton(
             onClick = onPrevious, enabled = enabled,
             colors = WorkoutControlAppearance.secondaryColors(), border = WorkoutControlAppearance.secondaryBorder(),
-            shape = SoftShape(16.dp),
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("${tagPrefix}_prev_exercise_btn")
-        ) { Text(bb(language, "‹ Előző", "‹ Previous", "‹ Zurück", "‹ Anterior"), fontWeight = FontWeight.SemiBold, maxLines = 1) }
-        // 2775: theme-following secondary button with a drawn stop icon (no emoji square).
+            shape = SoftShape(16.dp), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+            modifier = slot.heightIn(min = 48.dp).testTag("${tagPrefix}_prev_exercise_btn")
+        ) { Text(previousLabel, style = style, fontWeight = FontWeight.SemiBold) }
+    }
+    val finish: @Composable (Modifier) -> Unit = { slot ->
         TrainPilotOutlinedButton(
             onClick = { showFinish = true }, enabled = enabled,
             colors = WorkoutControlAppearance.secondaryColors(), border = WorkoutControlAppearance.secondaryBorder(),
-            shape = SoftShape(16.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("${tagPrefix}_finish_menu_btn")
+            shape = SoftShape(16.dp), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+            modifier = slot.heightIn(min = 48.dp).testTag("${tagPrefix}_finish_menu_btn")
         ) {
             androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Stop, contentDescription = null,
                 tint = palette.primary, modifier = Modifier.size(18.dp).testTag("${tagPrefix}_finish_icon"))
             androidx.compose.foundation.layout.Spacer(Modifier.width(4.dp))
-            Text(bb(language, "Befejezés", "Finish", "Beenden", "Finalizare"), fontWeight = FontWeight.SemiBold, maxLines = 1,
-                overflow = TextOverflow.Ellipsis)
+            Text(finishLabel, style = style, fontWeight = FontWeight.SemiBold)
         }
+    }
+    val next: @Composable (Modifier) -> Unit = { slot ->
         TrainPilotGlassPrimaryButton(
             onClick = onNext, enabled = enabled, shape = SoftShape(16.dp),
             colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary),
-            modifier = Modifier.weight(1f).height(48.dp).testTag("${tagPrefix}_next_exercise_btn")
-        ) {
-            Text(if (hasNext) bb(language, "Következő ›", "Next ›", "Weiter ›", "Următorul ›")
-                else bb(language, "Mentés ›", "Save ›", "Speichern ›", "Salvează ›"),
-                fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+            modifier = slot.heightIn(min = 48.dp).testTag("${tagPrefix}_next_exercise_btn")
+        ) { Text(if (hasNext) nextLabel else saveLabel, style = style, fontWeight = FontWeight.Bold) }
+    }
+    // Reserve both next and save so navigating to the last exercise never shifts the controls.
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        fun labelWidth(text: String, weight: FontWeight) = with(density) {
+            measurer.measure(text, style = style.copy(fontWeight = weight), softWrap = false).size.width.toDp()
+        }
+        val left = labelWidth(previousLabel, FontWeight.SemiBold) + 24.dp
+        val middle = labelWidth(finishLabel, FontWeight.SemiBold) + 42.dp
+        val right = maxOf(labelWidth(nextLabel, FontWeight.Bold), labelWidth(saveLabel, FontWeight.Bold)) + 24.dp
+        val inline = left + middle + right + 16.dp <= maxWidth
+        val stackNavigation = left + right + 8.dp > maxWidth
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (!inline) finish(Modifier.fillMaxWidth())
+            if (stackNavigation) {
+                previous(Modifier.fillMaxWidth())
+                next(Modifier.fillMaxWidth())
+            } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                previous(Modifier.weight(left.value))
+                if (inline) finish(Modifier.weight(middle.value))
+                next(Modifier.weight(right.value))
+            }
         }
     }
     if (showFinish) WorkoutFinishSheet(language, enabled, completedSets, totalSets, elapsedLabel, tagPrefix,

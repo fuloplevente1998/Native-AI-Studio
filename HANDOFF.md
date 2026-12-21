@@ -6,6 +6,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.1
 ## Kültéri mérés – feat/outdoor-continuity (alap 5012f2ae)
 - #606 – A friss telefonos GPS-sebesség mellett a pillanatnyi tempó látszik. Az órás zónák csak élő pulzussal és saját megadott maximummal működnek. Közös kártyabelsők és azonos mezőháttér/körvonal. Vizuális ellenőrzéshez a Petrol és Menta témájú demó a PhoneVisualPreviewJvmTest-ben van.
 - #606 – Az egymás alatti sorozatmezők a közös 12 dp oldalsó térközt kapják. Izomterhelésnél a százalékos oszlop nagy betűkkel is egy sorban marad. Ellenőrzés 360 dp szélességgel és 160%-os betűmérettel a StudioStrengthSetCardRegressionTest és a StudioProgressUiRegressionTest osztályban.
+- #606 – Nagy betűnél külön sorba kerülnek a könyvtár nézetgombjai, szélesebbek a cserelehetőségek. Az edzésgombsor a lokalizált feliratok mért szélességéhez igazodik. Készülékpróba 160%-on a szűrőkkel, illetve a Következő → Mentés váltással.
 - A visszaigazolt órás gyorsedzés GPS-adatai után külön gomb indít telefonos szakaszt. Telefonon és órán külön kapcsolható a GPS-idő automatikus szünete. A napló útvonaltérképén a teljes kilométerek részideje a megőrzött GPS-szakaszokból újraszámolható. A kézi edzésszünet ettől független.
 - Készülékpróba: séta → átvétel → GPS folytatása → megállás → újraindulás → kilométerhatár → mentés, mindkét útvonal és az összesített táv ellenőrzése.
 
