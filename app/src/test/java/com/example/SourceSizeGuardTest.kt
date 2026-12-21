@@ -20,7 +20,7 @@ class SourceSizeGuardTest {
         "app/src/main/java/com/example/ui/components/common/PersonalPlannerModal.kt" to 1050,
         "app/src/main/java/com/example/MainActivity.kt" to 1393,
         "app/src/main/java/com/repforge/app/ui/workout/ActiveWorkoutViewModel.kt" to 1384,
-        "app/src/main/java/com/repforge/app/PhoneWorkoutExecutionStore.kt" to 1353,
+        "app/src/main/java/com/repforge/app/PhoneWorkoutExecutionStore.kt" to 1210,
         "app/src/main/java/com/example/model/TrainPilotModels.kt" to 1334,
         "app/src/main/java/com/repforge/app/HealthConnectRepository.kt" to 1288,
         "app/src/main/java/com/example/localization/TrainPilotStrings.kt" to 1273,
