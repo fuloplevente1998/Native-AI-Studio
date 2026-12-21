@@ -265,7 +265,7 @@ internal fun ExerciseGridCard(ex: ExerciseItem, state: TrainPilotUiState, inQueu
                 modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 6.dp).testTag("exercise_library_name_${ex.id}"))
             Text(metadata, style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp), color = palette.textSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = if (inline) 6.dp else 0.dp, bottom = 4.dp).testTag("exercise_library_meta_${ex.id}"))
+                modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, bottom = 4.dp).testTag("exercise_library_meta_${ex.id}"))
         }
     }
 }
