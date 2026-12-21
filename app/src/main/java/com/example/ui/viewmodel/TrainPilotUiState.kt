@@ -445,7 +445,6 @@ data class TrainPilotUiState(
     /** 2786: the big weekly goals view inside Health "Today". */
     val expandedHealthWeeklyGoals: Boolean = false,
     val expandedWeeklyWorkouts: Boolean = false,
-    val expandedHealthPulseTrend: Boolean = false,
     val expandedHealthWeightLog: Boolean = false,
     val expandedHealthExtraData: Boolean = false,
     val expandedHealthJournal: Boolean = false,
