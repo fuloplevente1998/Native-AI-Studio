@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## TrainPilot 1.8 – telefon 288500, Wear OS 288502
+- A #610, #611 és #612 a main ágba került. A [Play-szövegek](docs/play-release-notes/1.8.md) alapja a korábban átadott 288300/288302 AAB-pár (5012f2ae, mindkét SHA-256 egyezik). A későbbi 40c0d240 azonos kódokkal készült. Az 1.7.18 tesztverziót is lefedik.
+- A Play Console-feltöltést a tulajdonos végzi. A két AAB azonos forrásból készüljön.
+
 ## Következő módosítások – fix/drive-release-scroll (alap 3be80643)
 - #579. A programok, gyakorlatok és kedvencek azonosítónként egyesülnek. A driveCollectionRevisions1 a felhőben és a fiók cloudBase állapotában marad. Törlést csak teljes helyi listából következtetünk. A jelölések nem járnak le. 50 000 revízió felett a szinkron leáll. Régi, azonosító nélküli vagy duplikált soroknál a korábbi teljes listás szabály marad. Régi kliens nem őrzi meg garantáltan a jelöléseket. Élesítés előtt két telefonnal is ellenőrizendő az offline módosítás, törlés és visszatérés.
 - #586. Az automatikus GitHub Release az igazoltan csak APK-t készítő futást kihagyja. A kézi kiadás teljes csomagot kér. Ellenőrzés: `node --test scripts/test_release_artifacts.mjs`.
