@@ -426,6 +426,31 @@ class BackupImportValidationRegressionTest {
         }
     }
 
+    @Test fun driveFavoriteChangesSurviveInstallationAndOldSnapshotReplay() {
+        val db = TrainPilotDatabase.getInstance(context)
+        val migrator = LegacyWebViewMigrator(context, db, TrainPilotSettingsStore(context))
+        awaitNative {
+            val local = migrator.exportBackupJson(includeHealthJournal = false)
+            val base = JSONObject(local.toString()).put("exerciseFavorites", JSONArray().put("old"))
+            val remote = JSONObject(base.toString()).put("exerciseFavorites", JSONArray().put("old").put("added"))
+            val repo = GoogleSyncRepository(context)
+            val merged = repo.mergeSync18(local, listOf(remote), base, emptyList(), emptySet(), emptySet(), true)
+            NativeCloudPhotoStage(context, merged).use { photos ->
+                photos.prepare(upload = { _, _ -> error("Unexpected upload") },
+                    download = { _, _, _ -> error("Unexpected download") })
+                NativeCloudMergeGuard.installAndPublish(context, local, merged, photos, "fixture-owner") {
+                    assertTrue(it.has("driveCollectionRevisions1"))
+                }
+            }
+            val saved = JSONObject(requireNotNull(db.keyValueDocumentDao().getDocument("cloudBase:fixture-owner")).json)
+            val current = migrator.exportBackupJson(includeHealthJournal = false)
+            assertFalse(current.has("driveCollectionRevisions1"))
+            assertEquals(JSONArray().put("added").toString(), current.getJSONArray("exerciseFavorites").toString())
+            val replay = repo.mergeSync18(current, listOf(remote), saved, emptyList(), emptySet(), emptySet(), true)
+            assertEquals(current.getJSONArray("exerciseFavorites").toString(), replay.getJSONArray("exerciseFavorites").toString())
+        }
+    }
+
     @Test fun driveMergeInstallsPortableGoalsAndCalendarWithoutDailyHealth() {
         val db = TrainPilotDatabase.getInstance(context)
         val settings = TrainPilotSettingsStore(context)
