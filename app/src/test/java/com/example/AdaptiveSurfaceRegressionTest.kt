@@ -45,6 +45,26 @@ class AdaptiveSurfaceRegressionTest {
         }
     }
 
+    @Test fun largeMuscleNamesAndExplanationStayComplete() {
+        val loads = listOf(com.example.ui.components.MuscleLoadItem(
+            "shoulders", "Schultern", "3", 100, 1f, "", emptyList(), ""))
+        compose.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(
+                com.example.localization.LocalTrainPilotStrings provides
+                    com.example.localization.TrainPilotStrings.forLanguage(com.example.model.AppLanguage.DE)
+            ) {
+                TrainPilotTheme(fontScaleMultiplier = 1.6f) {
+                    Box(Modifier.width(320.dp)) {
+                        com.example.ui.components.AnatomicalMuscleHeatmapCard(realMuscleLoads = loads, periodDays = null)
+                    }
+                }
+            }
+        }
+        assertEquals(1, complete("Schultern").lineCount)
+        assertEquals(1, complete("100%").lineCount)
+        complete("Satzlast, keine Ermüdung · Details")
+    }
+
     @Test fun germanMetadataUsesFullWidthWhenTheLabelWouldBreak() {
         compose.setContent { TrainPilotTheme(fontScaleMultiplier = 1.6f) {
             Box(Modifier.width(288.dp)) { ExerciseMetaRow("Sekundärmuskeln", "Trizeps") }

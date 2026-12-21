@@ -198,7 +198,7 @@ internal fun RoundList(title: String, quickModes: Boolean = false, content: Lazy
         val compactModes = quickModes && maxHeight < 210.dp
         // No half-screen spacers or initial center offsets: opening starts at the first row.
         LazyColumn(
-            Modifier.fillMaxSize().padding(top = if (compactModes) 24.dp else 32.dp).hierarchicalFocusGroup(active = true),
+            Modifier.fillMaxSize().padding(top = if (compactModes) 28.dp else 32.dp).hierarchicalFocusGroup(active = true),
             state = state,
             contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = if (compactModes) 1.dp else 4.dp, bottom = 40.dp), // 2777: rows stay inside the round edge
             verticalArrangement = Arrangement.spacedBy(if (compactModes) 2.dp else 6.dp),
