@@ -138,9 +138,21 @@ class BackupCompactViewportRegressionTest {
             flow.value = flow.value.copy(googleSyncState = flow.value.googleSyncState.copy(isBusy = true))
         }
         quick.assertIsNotEnabled()
+        val progress = SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo)
+        compose.onAllNodes(progress, useUnmergedTree = true).assertCountEquals(1)
+        compose.onNode(progress and hasAnyAncestor(hasTestTag("settings_google_quick_sync")), useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("settings_google_expand").performClick()
+        compose.onAllNodes(progress, useUnmergedTree = true).assertCountEquals(1)
+        compose.runOnIdle {
+            flow.value = flow.value.copy(googleSyncState = flow.value.googleSyncState.copy(stageMessage = "Drive…"))
+        }
+        compose.onAllNodes(progress, useUnmergedTree = true).assertCountEquals(1)
+        compose.onNodeWithTag("operation_feedback_running", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("settings_google_expand").performClick()
         compose.runOnIdle {
             flow.value = flow.value.copy(googleSyncState = flow.value.googleSyncState.copy(isBusy = false))
         }
+        compose.onAllNodes(progress, useUnmergedTree = true).assertCountEquals(0)
         compose.onNodeWithTag("settings_google_expand").performClick()
         quick.assertDoesNotExist()
         compose.onNodeWithTag("settings_google_sync_now_btn").performClick()

@@ -146,6 +146,12 @@ fun StudioGoogleCloudSyncCard(
     val calendarStatus = cloudServiceStatus(connected, gs.lastCalendarSyncIso, calendarFailMessage != null, expectedAuto = autoSync.calendar)
     val headerStatus = if (connected && !gs.errorMessage.isNullOrBlank()) CloudSyncStatus.ERROR
         else cloudSyncHeaderStatus(listOf(driveStatus, calendarStatus))
+    val showQuickSync = !compact && !cloudExpanded && connected
+    val showSyncStage = !compact && cloudExpanded && gs.isBusy && gs.stageMessage.isNotBlank()
+    // Give progress to one visible control, keeping the previous result badge static.
+    val headerProgress = gs.isBusy && !showQuickSync && !showSyncStage
+    val busyLabel = tr(lang, "Szinkronizálás folyamatban…", "Sync in progress…",
+        "Synchronisierung läuft…", "Sincronizare în curs…")
     val busyAny = gs.isBusy || settingsState.replacementBusy || settingsState.maintenanceBusy
     val syncCloudNow: () -> Unit = {
         if (onSyncAllCloud != null) onSyncAllCloud()
@@ -165,9 +171,9 @@ fun StudioGoogleCloudSyncCard(
             CloudSyncStatus.ERROR -> Triple(palette.danger.copy(alpha = 0.18f), palette.danger, "!")
             CloudSyncStatus.NEUTRAL -> Triple(palette.surfaceElevated, palette.textSecondary, "–")
         }
-        Box(modifier.size(28.dp).clip(CircleShape).background(bg).semantics { contentDescription = statusLabel(st) },
+        Box(modifier.size(28.dp).clip(CircleShape).background(bg).semantics { contentDescription = if (headerProgress) busyLabel else statusLabel(st) },
             contentAlignment = Alignment.Center) {
-            if (gs.isBusy) CircularProgressIndicator(Modifier.size(16.dp), color = palette.primary, strokeWidth = 2.dp)
+            if (headerProgress) CircularProgressIndicator(Modifier.size(16.dp), color = palette.primary, strokeWidth = 2.dp)
             else Text(glyph, color = fg, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
         }
     }
@@ -233,14 +239,14 @@ fun StudioGoogleCloudSyncCard(
                         style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
                         color = palette.textPrimary, maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis
                     )
-                    if (!compact) Text(statusLabel(headerStatus), style = MaterialTheme.typography.bodySmall,
+                    if (!compact) Text(if (gs.isBusy) busyLabel else statusLabel(headerStatus), style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 StatusDot(headerStatus, Modifier.testTag("settings_google_status_${headerStatus.name.lowercase()}"))
                 Icon(if (cloudExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null, tint = palette.primary)
             }
 
-                if (!compact && !cloudExpanded && connected) {
+                if (showQuickSync) {
                     val enabled = !busyAny && activity != null
                     val syncLabel = tr(lang, "Google Cloud szinkronizálása", "Sync Google Cloud",
                         "Google Cloud synchronisieren", "Sincronizează Google Cloud")
@@ -356,7 +362,7 @@ fun StudioGoogleCloudSyncCard(
             }
 
             if (!compact) Text(driveHealthBackupSummary(lang), style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-            if (!compact && gs.isBusy && gs.stageMessage.isNotBlank()) {
+            if (showSyncStage) {
                 Surface(shape = SoftShape(10.dp), color = palette.primary.copy(alpha = 0.14f),
                     modifier = Modifier.fillMaxWidth().testTag("settings_google_sync_loading")) {
                     OperationFeedbackLine(OperationFeedbackKind.RUNNING, com.repforge.app.NativeStatusText.localize(gs.stageMessage, lang.code),
