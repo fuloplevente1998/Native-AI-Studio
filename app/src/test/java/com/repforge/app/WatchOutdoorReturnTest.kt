@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.shared.WorkoutOwnership193
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
@@ -77,5 +78,51 @@ class WatchOutdoorReturnTest {
         assertEquals(t.key, set.getString("gpsRouteKey193"))
         b.put("ownerEpoch193", t.epoch - 1)
         assertNull(WatchOutdoorReturn.phonePart(frame))
+    }
+
+    private fun returnWithoutFix(): JSONObject {
+        val watch = JSONObject(frame.toString()).put("timerOwner", "watch").put("ownerEpoch193", 0)
+            .put("started", "2026-01-01T10:00:00Z")
+            .put("activeIntervals", JSONArray()
+                .put(JSONObject().put("start", "2026-01-01T10:00:00Z").put("end", "2026-01-01T10:00:10Z"))
+                .put(JSONObject().put("start", "2026-01-01T10:01:00Z").put("end", JSONObject.NULL)))
+        watch.remove("handoff193")
+        watch.remove("ownershipImport193")
+        val cutoff = java.time.Instant.parse("2026-01-01T10:01:05Z").toEpochMilli()
+        val offer = WorkoutOwnership193.offer(watch, "watch", "w", "p", "ack", 0, cutoff)
+        val accepted = WorkoutOwnership193.accept(null, offer, "p", "w")
+        val committed = WorkoutOwnership193.commit(offer, accepted, "w", "p")
+        val received = WorkoutOwnership193.finish(accepted, committed, "p", "w")
+        journal.put("snapshot", received)
+        return JSONObject(received.toString()).put("generation", 5).put("ownershipImport193", frame.getJSONObject("ownershipImport193"))
+    }
+
+    @Test fun noFixUsesOnlyClosedWatchTimeWithoutInventingDistanceOrSets() {
+        val current = returnWithoutFix()
+        val time = requireNotNull(WatchOutdoorReturn.timeOnly(current, journal))
+        assertEquals(15L, time.seconds)
+        assertTrue(time.timeOnly)
+        val before = current.toString()
+        time.applyTo(current)
+        assertEquals(before, current.toString())
+    }
+
+    @Test fun missingOrAlteredTimeAndUninstalledTransferCannotUnlockSave() {
+        val current = returnWithoutFix()
+        fun copy() = JSONObject(current.toString())
+        assertNull(WatchOutdoorReturn.timeOnly(copy().put("activeIntervals", JSONArray()), journal))
+        assertNull(WatchOutdoorReturn.timeOnly(copy().put("ownershipImport193", JSONObject()), journal))
+        val changed = copy()
+        changed.getJSONArray("activeIntervals").getJSONObject(0).put("end", "2026-01-01T10:00:20Z")
+        assertNull(WatchOutdoorReturn.timeOnly(changed, journal))
+        assertNull(WatchOutdoorReturn.timeOnly(current, journal.put("stage", "offered")))
+    }
+
+    @Test fun stationaryGpsRemainsARealRouteEvenAtZeroMeters() {
+        val measured = requireNotNull(WatchOutdoorReturn.measure(frame, journal, route.put("distanceMeters", 0)))
+        assertFalse(measured.timeOnly)
+        measured.applyTo(frame)
+        assertTrue(set.getBoolean("done"))
+        assertFalse(set.has("distanceMeters"))
     }
 }

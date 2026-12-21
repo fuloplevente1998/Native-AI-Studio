@@ -98,6 +98,7 @@ internal fun TrainPilotWearApp(
     var editorField by rememberSaveable { mutableStateOf("reps") }
     var miniJournalId by rememberSaveable { mutableStateOf("") }
     var miniJournalBackRoute by rememberSaveable { mutableStateOf("journal") }
+    var quickBackRoute by rememberSaveable { mutableStateOf(if (initialRoute == "quick") "home" else "menu") }
     var journalBackRoute by rememberSaveable { mutableStateOf(if(initialRoute=="journal") "home" else "menu") }
     var calendarBackRoute by rememberSaveable { mutableStateOf(if(initialRoute=="calendar") "home" else "menu") }
     var calendarDetail by remember { mutableStateOf(false) }
@@ -164,7 +165,8 @@ internal fun TrainPilotWearApp(
                 }
                 "gpsStart216" -> { pendingGps216=null;gpsBack216 }
                 "gpsRoute193" -> "workout"
-                "planned216", "quick", "ownership193" -> "menu"
+                "planned216", "ownership193" -> "menu"
+                "quick" -> quickBackRoute
                 "calendar" -> calendarBackRoute
                 "days" -> daysBack216
                 "save-sync" -> syncBackRoute
@@ -197,6 +199,7 @@ internal fun TrainPilotWearApp(
         MaterialTheme(colorScheme = syncedTheme.materialColors(MaterialTheme.colorScheme)) {
             val mainRoute = if (workout.value != null || touchLocked) null else when {
                 route == "home" -> route
+                route == "quick" && quickBackRoute == "home" -> route
                 route == "journal" && journalBackRoute == "home" -> route
                 route == "metrics" && metricsBackRoute == "home" -> route
                 route == "calendar" && calendarBackRoute == "home" && !calendarDetail -> route
@@ -204,6 +207,7 @@ internal fun TrainPilotWearApp(
             }
             WearMainNavigation(mainRoute, onPage = { destination ->
                 when (destination) {
+                    "quick" -> quickBackRoute = "home"
                     "journal" -> journalBackRoute = "home"
                     "metrics" -> metricsBackRoute = "home"
                     "calendar" -> calendarBackRoute = "home"
@@ -279,6 +283,7 @@ internal fun TrainPilotWearApp(
                         MainMenuScreen(active != null, active?.quickWorkout == true, onOpenPhone) {
                             if (it == "journal") openJournal("menu")
                             else {
+                                if (it == "quick") quickBackRoute = "menu"
                                 if (it == "metrics") metricsBackRoute = "menu"
                                 if (it == "calendar") calendarBackRoute = "menu"
                                 if (it == "settings") settingsBackRoute = "menu"
@@ -320,7 +325,7 @@ internal fun TrainPilotWearApp(
                             active == null &&
                                 home.value?.hasDraft == false &&
                                 closure.value?.status !in listOf("pending", "error"),
-                            onBack = { route = "menu" },
+                            onBack = { route = quickBackRoute },
                         ) { exercise ->
                             if (active?.quickWorkout == true) onAddQuick(exercise)
                             else if (active == null) startWithGps216(exercise) {onStartQuick(exercise)}

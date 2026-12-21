@@ -5,7 +5,10 @@ import org.junit.Test
 
 class WearMainNavigationTest {
     @Test fun pagesHaveStableOrderAndDoNotWrap() {
-        assertEquals("journal", wearAdjacentMainRoute("home", 1))
+        assertEquals("quick", wearAdjacentMainRoute("home", 1))
+        assertEquals("home", wearAdjacentMainRoute("quick", -1))
+        assertEquals("journal", wearAdjacentMainRoute("quick", 1))
+        assertEquals("quick", wearAdjacentMainRoute("journal", -1))
         assertEquals("metrics", wearAdjacentMainRoute("journal", 1))
         assertEquals("calendar", wearAdjacentMainRoute("metrics", 1))
         assertEquals("metrics", wearAdjacentMainRoute("calendar", -1))
