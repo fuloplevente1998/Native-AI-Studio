@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.platform.LocalDensity
 import com.repforge.app.ui.theme.TrainPilotInsets
 import androidx.compose.foundation.shape.CircleShape
@@ -411,7 +410,7 @@ fun AnatomicalMuscleHeatmapCard(
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
                                 color = if (isSel) palette.primary else palette.textSecondary,
-                                modifier = Modifier.widthIn(min = 34.dp * scale),
+                                modifier = Modifier.width(34.dp * scale),
                                 maxLines = 1,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.End
                             )

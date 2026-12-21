@@ -45,8 +45,12 @@ class StudioProgressUiRegressionTest {
         val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
         compose.onNodeWithText("100%", useUnmergedTree = true)
             .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
-        assertEquals(1, layouts.single().lineCount)
-        assertFalse(layouts.single().hasVisualOverflow)
+        val layout = layouts.single()
+        assertEquals(1, layout.lineCount)
+        assertFalse("size=${layout.size}, constraints=${layout.layoutInput.constraints}, " +
+            "width=${layout.didOverflowWidth}, height=${layout.didOverflowHeight}", layout.hasVisualOverflow)
+        assertEquals("100%".length, layout.getLineEnd(0, visibleEnd = true))
+        assertFalse(layout.isLineEllipsized(0))
     }
 
     @Test fun periodButtonsChangeTheActualTotalAndDailyVersusWeeklyGraph() {
