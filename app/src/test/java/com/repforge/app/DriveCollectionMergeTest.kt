@@ -69,6 +69,28 @@ class DriveCollectionMergeTest {
             merge(old, old, result, old).get("exerciseFavorites")))
     }
 
+    @Test fun publishedConcurrentEditsConvergeRegardlessOfDeviceOrder() {
+        val old = snapshot("A")
+        val first = merge(snapshot("A1"), old, old)
+        val second = merge(snapshot("A2"), old, old)
+        val a = merge(snapshot("A1"), first, first, second)
+        val b = merge(snapshot("A2"), second, second, first)
+        assertEquals(names(a), names(b))
+        assertEquals(a.getJSONObject(DriveCollectionMerge.META).toString(),
+            b.getJSONObject(DriveCollectionMerge.META).toString())
+        val again = merge(snapshot(names(a).single()), a, first, second)
+        assertEquals(names(a), names(again))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun invalidDeletionOfPresentRowFailsClosed() {
+        val old = snapshot("A")
+        val edit = merge(snapshot("A1"), old, old)
+        edit.getJSONObject(DriveCollectionMerge.META).getJSONArray("programs")
+            .getJSONObject(0).put("deleted", true)
+        merge(old, old, edit)
+    }
+
     @Test fun duplicateLegacyIdsDoNotSilentlyCollapse() {
         val local = snapshot("A", "A2")
         assertEquals(listOf("A", "A2"), names(merge(local, null, snapshot("B"))))

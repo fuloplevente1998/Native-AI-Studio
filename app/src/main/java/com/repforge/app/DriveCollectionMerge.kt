@@ -78,10 +78,13 @@ internal object DriveCollectionMerge {
             }
             val latest = candidates.maxOfOrNull { it.revision } ?: baseRev
             val newest = candidates.filter { it.revision == latest }
-            val remote = newest.lastOrNull { it.value != null } ?: newest.lastOrNull()
+            // All replicas must settle already published conflicts identically, even if they
+            // receive the device heads in opposite order. Prefer a live edit over deletion.
+            val remote = if (latest == 0L) newest.lastOrNull() else
+                (newest + listOfNotNull(original?.takeIf { latest == baseRev && newest.isNotEmpty() }))
+                    .maxWithOrNull(compareBy<Version> { it.value != null }.thenBy { it.content })
             // Equal nonzero revisions with different payloads are concurrent writes.
-            val tied = baseRev > 0L && latest == baseRev && remote != null
-            val hasLocalClaim = changed || tied || (!before.complete && localRow != null && latest == 0L)
+            val hasLocalClaim = changed || (!before.complete && localRow != null && latest == 0L)
             val winner = when {
                 remote == null -> if (changed) localRow else original ?: localRow
                 !hasLocalClaim -> remote
