@@ -7,6 +7,8 @@ import com.repforge.app.BackupRestoreManager
 import com.repforge.app.NativeDataReplacement
 import com.repforge.app.NativeReplacementJournal
 import com.repforge.app.PhoneWorkoutExecution
+import com.repforge.app.restoreBlocked
+import com.repforge.app.setRestoreBlocked
 import com.repforge.app.data.db.KeyValueDocumentEntity
 import com.repforge.app.data.db.TrainPilotDatabase
 import kotlinx.coroutines.CompletableDeferred
