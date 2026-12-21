@@ -171,6 +171,12 @@ class Post2757PresentationRegressionTest {
             val sheet = compose.onNodeWithTag("health_today_tile_sheet")
             sheet.assertExists()
             compose.onNodeWithText(title, substring = true).assertExists()
+            if (tile == "pulse") {
+                val details = compose.onNodeWithTag("health_pulse_today_details")
+                details.assertDoesNotExist()
+                compose.onNodeWithTag("health_pulse_trend_header").performClick()
+                details.assertExists()
+            }
             compose.onNodeWithTag("health_today_tile_close").performClick()
             sheet.assertDoesNotExist()
             node.assertIsDisplayed()

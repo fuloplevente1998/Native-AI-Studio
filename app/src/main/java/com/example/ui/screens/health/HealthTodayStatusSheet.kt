@@ -77,13 +77,14 @@ internal fun StudioTodayStatusDetailSheet(
     today: java.time.LocalDate,
     onDismiss: () -> Unit,
     onOpenJournal: (Pair<String, String>?) -> Unit,
-    onTogglePulseTrend: () -> Unit,
     onOpenWeekly: () -> Unit,
     onOpenLoggedWorkout: (String) -> Unit,
     onNavigateToSubScreen: (SubScreen) -> Unit,
     fitnessReading: BodyFitnessReading? = null
 ) {
     val palette = LocalTrainPilotPalette.current
+    var pulseDetailsExpanded by remember(activeKey) { androidx.compose.runtime.mutableStateOf(false) }
+    val onTogglePulseTrend: () -> Unit = { pulseDetailsExpanded = !pulseDetailsExpanded }
     val maxDetailHeight = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.66f).dp
     com.example.ui.components.TrainPilotScreenSheet(
         onDismiss = onDismiss,
@@ -305,7 +306,7 @@ internal fun StudioTodayStatusDetailSheet(
                                 .trainPilotAnimatedExpansion()
                                 .trainPilotBorder(
                                     width = 1.dp,
-                                    color = if (uiState.expandedHealthPulseTrend) palette.primary.copy(alpha = 0.55f) else palette.cardBorder,
+                                    color = if (pulseDetailsExpanded) palette.primary.copy(alpha = 0.55f) else palette.cardBorder,
                                     shape = SoftShape(20.dp)
                                 )
                         ) {
@@ -314,7 +315,7 @@ internal fun StudioTodayStatusDetailSheet(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .heightIn(min = 48.dp)
-                                        .healthDetailsToggle(uiState.expandedHealthPulseTrend, uiState.language, SoftShape(14.dp)) {
+                                        .healthDetailsToggle(pulseDetailsExpanded, uiState.language, SoftShape(14.dp)) {
                                             onTogglePulseTrend()
                                         }
                                         .testTag("health_pulse_trend_header"),
@@ -353,7 +354,7 @@ internal fun StudioTodayStatusDetailSheet(
                                         )
                                     }
                                     Icon(
-                                        imageVector = if (uiState.expandedHealthPulseTrend) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                        imageVector = if (pulseDetailsExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                                         contentDescription = null,
                                         tint = palette.primary
                                     )
@@ -433,7 +434,7 @@ internal fun StudioTodayStatusDetailSheet(
                                         Modifier.testTag("health_pulse_chart_info"))
                                 }
 
-                                if (uiState.expandedHealthPulseTrend) {
+                                if (pulseDetailsExpanded) {
                                     Spacer(modifier = Modifier.height(12.dp))
                                     HorizontalDivider(color = palette.cardBorder)
                                     Spacer(modifier = Modifier.height(12.dp))
@@ -442,7 +443,7 @@ internal fun StudioTodayStatusDetailSheet(
                                         shape = SoftShape(16.dp),
                                         color = palette.glassTile(palette.surfaceCard),
                                         modifier = Modifier.trainPilotGlassRim(palette, SoftShape(16.dp))
-                                            .fillMaxWidth()
+                                            .fillMaxWidth().testTag("health_pulse_today_details")
                                             .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
                                     ) {
                                         Column(

@@ -1089,7 +1089,6 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                                         homeJournalFocus = focus
                                         viewModel.openHealthAndExpand(journal = true)
                                     },
-                                    onTogglePulseTrend = { viewModel.toggleHealthSection("pulse") },
                                     onOpenLoggedWorkout = viewModel::openLogWorkoutDetail,
                                     onNavigateFromToday = { viewModel.navigateToSubScreen(it) },
                                     onOpenCoachReadiness = {

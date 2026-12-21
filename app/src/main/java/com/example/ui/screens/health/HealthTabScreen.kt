@@ -429,7 +429,6 @@ fun HealthTabScreen(
                         StudioTodayStatusGrid(uiState, layout = layout) { key ->
                             selectedFitnessReading = null
                             expandedTodayTileKey = if (expandedTodayTileKey == key) null else key
-                            if (key == "pulse") onToggleHealthSection("pulse")
                         }
                         if (layout.draft == null) StudioTodaySyncFeedback(uiState, "health", onTriggerHealthSync)
 
@@ -643,7 +642,6 @@ fun HealthTabScreen(
                 journalFocusKey++
                 if (!uiState.expandedHealthJournal) onToggleHealthSection("journal")
             },
-            onTogglePulseTrend = { onToggleHealthSection("pulse") },
             onOpenWeekly = {
                 if (!uiState.expandedHealthWeeklyGoals) onToggleHealthSection("weekly")
                 coroutineScope.launch {

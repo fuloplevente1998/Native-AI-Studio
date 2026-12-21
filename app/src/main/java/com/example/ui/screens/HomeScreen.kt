@@ -121,7 +121,6 @@ fun HomeScreen(
     onOpenPersonalPlanner: () -> Unit,
     onDiscardWorkout: (String) -> Unit = {},
     onOpenHealthJournal: (Pair<String, String>?) -> Unit = {},
-    onTogglePulseTrend: () -> Unit = {},
     onOpenLoggedWorkout: (String) -> Unit = {},
     onNavigateFromToday: (com.example.model.SubScreen) -> Unit = {},
     /** 2786: Home weekly goals → Health with the weekly view open. */
@@ -502,7 +501,6 @@ fun HomeScreen(
                                         onRefresh = onTriggerHealthSync)
                                     StudioTodayStatusGrid(state, compact = true, layout = layout) { key ->
                                         todayTile = key
-                                        if (key == "pulse") onTogglePulseTrend()
                                     }
                                     if (layout.draft == null) StudioTodaySyncFeedback(state, "home", onTriggerHealthSync)
                                 }
@@ -533,7 +531,6 @@ fun HomeScreen(
             state, strings, tile, com.example.ui.components.rememberToday(),
             onDismiss = { todayTile = null },
             onOpenJournal = onOpenHealthJournal,
-            onTogglePulseTrend = onTogglePulseTrend,
             onOpenWeekly = onOpenWeeklyGoals,
             onOpenLoggedWorkout = onOpenLoggedWorkout,
             onNavigateToSubScreen = onNavigateFromToday

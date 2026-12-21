@@ -19,7 +19,6 @@ internal inline fun List<BodyWeightLogItem>.latestMeasuredKg(summaryKg: () -> Do
 
 // Health / Egészség Actions
 fun TrainPilotViewModel.openHealthAndExpand(
-    pulse: Boolean = false,
     weight: Boolean = false,
     extra: Boolean = false,
     journal: Boolean = false,
@@ -32,7 +31,6 @@ fun TrainPilotViewModel.openHealthAndExpand(
             currentTab = MainTab.HEALTH,
             currentSubScreen = SubScreen.NONE,
             backStack = back,
-            expandedHealthPulseTrend = pulse || state.expandedHealthPulseTrend,
             expandedHealthWeightLog = weight || state.expandedHealthWeightLog,
             expandedHealthWeeklyGoals = weeklyGoals ||
                 (state.currentTab == MainTab.HEALTH && state.expandedHealthWeeklyGoals),
@@ -49,7 +47,6 @@ fun TrainPilotViewModel.toggleHealthSection(section: String) {
             "weekly" -> state.copy(expandedHealthWeeklyGoals = !state.expandedHealthWeeklyGoals)
             "weekly_steps" -> state.copy(expandedWeeklySteps = !state.expandedWeeklySteps)
             "weekly_workouts" -> state.copy(expandedWeeklyWorkouts = !state.expandedWeeklyWorkouts)
-            "pulse" -> state.copy(expandedHealthPulseTrend = !state.expandedHealthPulseTrend)
             "weight" -> state.copy(expandedHealthWeightLog = !state.expandedHealthWeightLog)
             "extra" -> state.copy(expandedHealthExtraData = !state.expandedHealthExtraData)
             "journal" -> state.copy(expandedHealthJournal = !state.expandedHealthJournal, expandedHealthConnect = false)
