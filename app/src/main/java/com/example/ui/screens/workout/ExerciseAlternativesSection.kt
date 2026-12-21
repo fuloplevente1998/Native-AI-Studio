@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.chipEdgeFade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -77,7 +78,9 @@ internal fun ExerciseAlternativesSection(
                     if (expanded) "Restrânge" else "Extinde"), tint = palette.primary)
         }
         if (expanded) {
-            LazyRow(Modifier.padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val filters = androidx.compose.foundation.lazy.rememberLazyListState()
+            LazyRow(Modifier.padding(bottom = 4.dp).chipEdgeFade(filters, !palette.isLiquidGlass),
+                state = filters, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 items(listOf(
                     AlternativeFilter.SAME_MUSCLE to trW(state.language, "Ugyanaz az izom", "Same muscle", "Gleicher Muskel", "Același mușchi"),
                     AlternativeFilter.NO_EQUIPMENT to trW(state.language, "Eszköz nélkül", "No equipment", "Ohne Gerät", "Fără echipament"),

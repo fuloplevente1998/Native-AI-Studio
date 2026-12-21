@@ -169,6 +169,23 @@ class PhoneVisualPreviewJvmTest {
     @Test @Config(sdk = [34], qualifiers = "w360dp-h740dp-xhdpi")
     fun outdoorCompact() = capture("outdoor-compact") { OutdoorDemo(false) }
 
+    private fun queuePreview(name: String, palette: Int) = capture(name) {
+        TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(palette)) {
+            PageBackground {
+                val model = TrainPilotViewModel()
+                val items = com.repforge.app.data.db.TrainPilotDatabase.defaultExercises()
+                    .take(18).map { model.mapExerciseEntity(it) }
+                com.example.ui.screens.ExerciseLibraryScreen(
+                    TrainPilotUiState(language = AppLanguage.HU, exercises = items, quickWorkoutQueue = items.take(1)),
+                    {}, {}, {}, {}, {}
+                )
+            }
+        }
+    }
+
+    @Test fun queueDark() = queuePreview("queue-dark", 16)
+    @Test fun queueLight() = queuePreview("queue-light", 25)
+
     @Test fun homePetrol() = capture("home-petrol") {
         TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(16)) {
             PageBackground { HomeScreen(demoState(), strings, {}, {}, {}, {}, {}, {}, {}) }

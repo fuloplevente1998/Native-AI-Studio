@@ -208,7 +208,10 @@ fun TrainPilotFormSheet(
                         Modifier
                             .fillMaxWidth()
                             .weight(1f, fill = false)
-                            .then(if (scrollText) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                            .then(if (scrollText) {
+                                val scroll = rememberScrollState()
+                                Modifier.viewportFade(scroll, !palette.isLiquidGlass).verticalScroll(scroll)
+                            } else Modifier)
                     ) {
                         androidx.compose.runtime.CompositionLocalProvider(
                             androidx.compose.material3.LocalContentColor provides palette.textSecondary

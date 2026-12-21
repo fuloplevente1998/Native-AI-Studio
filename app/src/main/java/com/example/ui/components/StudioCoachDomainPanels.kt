@@ -311,8 +311,10 @@ internal fun StudioCoachRecommendations(
                             }
                         }
                     ) { scrollModifier, topInset, bottomInset ->
+                        val scroll = androidx.compose.foundation.lazy.rememberLazyListState()
                         LazyColumn(
-                            modifier = scrollModifier.testTag("studio_coach_advice_scroll"),
+                            state = scroll,
+                            modifier = scrollModifier.viewportFade(scroll, !palette.isLiquidGlass).testTag("studio_coach_advice_scroll"),
                             contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = topInset, bottom = bottomInset + 6.dp)
                         ) {
                             if (sharedReason != null) item(key = "shared_reason", contentType = "reason") { adviceReason() }

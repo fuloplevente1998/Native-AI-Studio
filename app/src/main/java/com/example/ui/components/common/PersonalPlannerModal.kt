@@ -299,8 +299,10 @@ fun PersonalPlannerModalDialog(
         },
         closeTestTag = "planner_skip_btn",
         content = {
+            val scroll = androidx.compose.foundation.lazy.rememberLazyListState()
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().testTag("personal_planner_scroll"),
+                state = scroll,
+                modifier = Modifier.fillMaxWidth().viewportFade(scroll, !palette.isLiquidGlass).testTag("personal_planner_scroll"),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 item(key = "measurements", contentType = "section") {
