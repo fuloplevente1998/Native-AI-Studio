@@ -57,6 +57,7 @@ import com.repforge.app.HealthBackgroundJob
 import com.repforge.app.HealthJournalStore
 import com.repforge.app.PhoneWorkoutExecution
 import com.repforge.app.WearSyncRepository
+import com.repforge.app.checkpointStopwatch
 import com.repforge.app.data.db.BodyWeightEntryEntity
 import com.repforge.app.data.db.CalendarScheduleEntity
 import com.repforge.app.data.db.ExerciseLibraryEntity
