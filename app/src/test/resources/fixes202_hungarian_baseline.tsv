@@ -94,7 +94,7 @@ app/src/main/java/com/example/ui/viewmodel/StudioProviderLabel324.kt	Nincs szink
 app/src/main/java/com/example/ui/viewmodel/StudioProviderLabel324.kt	Wear OS / BLE óra
 app/src/main/java/com/example/ui/viewmodel/TrainPilotUiState.kt	Nincs napi lépésadat
 app/src/main/java/com/example/ui/viewmodel/TrainPilotViewModel.kt	Edzés
-app/src/main/java/com/example/ui/viewmodel/TrainPilotViewModel.kt	Kültéri aktivitás
+app/src/main/java/com/example/ui/viewmodel/VmWorkoutHistory.kt	Kültéri aktivitás
 app/src/main/java/com/example/ui/viewmodel/VmBackupSettings.kt	Nincs óra kapcsolat
 app/src/main/java/com/example/ui/viewmodel/VmBackupSettings.kt	Nincs órakapcsolat
 app/src/main/java/com/example/ui/viewmodel/VmExerciseLibrary.kt	Egyedi felhasználói gyakorlat saját leírással és végrehajtási jegyzettel.
