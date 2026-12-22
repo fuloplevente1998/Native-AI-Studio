@@ -9,6 +9,7 @@ import com.repforge.app.NativeSetStopwatch
 import com.repforge.app.NativeMeasuredTime
 import com.repforge.app.NativeMeasuredSet
 import com.repforge.app.NativeWorkoutTarget
+import com.repforge.app.checkpointStopwatch
 import com.repforge.app.NativePhoneReturnInstallation
 import com.repforge.app.NativeWorkoutEditing
 import com.repforge.app.NativeWorkoutStartValues
