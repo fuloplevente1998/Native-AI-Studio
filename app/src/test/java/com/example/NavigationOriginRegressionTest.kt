@@ -29,6 +29,19 @@ import com.example.ui.viewmodel.updateLogSearch
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class NavigationOriginRegressionTest {
+    @Test fun privatePhotosReturnToProgressWithoutAnExtraDestination() {
+        val model = TrainPilotViewModel()
+        model.selectTab(MainTab.PROGRESS)
+        val before = model.uiState.value
+        model.navigateToSubScreen(SubScreen.PRIVATE_PHOTOS)
+        assertEquals(SubScreen.PRIVATE_PHOTOS, model.uiState.value.currentSubScreen)
+        model.navigateBack()
+        val after = model.uiState.value
+        assertEquals(MainTab.PROGRESS, after.currentTab)
+        assertEquals(before.currentSubScreen, after.currentSubScreen)
+        assertEquals(before.backStack, after.backStack)
+    }
+
     @Test fun mainTabSwitchResetsOnlyDestinationAndChildReturnKeepsItsKey() {
         val tabs = com.example.model.MainTab.entries
         val none = com.example.model.SubScreen.NONE

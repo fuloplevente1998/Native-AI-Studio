@@ -18,7 +18,7 @@ class SourceSizeGuardTest {
         "app/src/main/java/com/example/ui/screens/workout/CalendarPlannerScreen.kt" to 1100,
         // One 954-line composable (R5 kept it whole: splitting needs a real refactor, not a move).
         "app/src/main/java/com/example/ui/components/common/PersonalPlannerModal.kt" to 1050,
-        "app/src/main/java/com/example/MainActivity.kt" to 1393,
+        "app/src/main/java/com/example/MainActivity.kt" to 1202,
         "app/src/main/java/com/repforge/app/ui/workout/ActiveWorkoutViewModel.kt" to 1186,
         "app/src/main/java/com/repforge/app/PhoneWorkoutExecutionStore.kt" to 950,
         "app/src/main/java/com/example/model/TrainPilotModels.kt" to 1334,

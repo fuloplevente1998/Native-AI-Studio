@@ -77,23 +77,18 @@ import com.example.ui.screens.ActiveStrengthWorkoutScreen
 import com.example.ui.screens.ActiveTimedWorkoutScreen
 import com.example.ui.screens.AddCustomExerciseModalDialog
 import com.example.ui.screens.BackupRestoreScreen
-import com.example.ui.screens.CalendarPlannerScreen
 import com.example.ui.components.sheetHostState
 import com.example.ui.screens.ProgramEditorContent
-import com.example.ui.screens.CoachDetailScreen
 import com.example.ui.screens.ExerciseDetailScreen
 import com.example.ui.screens.ExerciseLibraryScreen
-import com.example.ui.screens.HealthTabScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.IntervalSettingsScreen
 import com.example.ui.screens.LogRouteMapScreen
-import com.example.ui.screens.LogTabScreen
 import com.example.ui.screens.LogWorkoutDetailScreen
 import com.example.ui.screens.PermissionsScreen
 import com.example.ui.screens.PrivatePhotosScreen
 import com.example.ui.screens.ProgramEditorScreen
 import com.example.ui.screens.ProgramsListScreen
-import com.example.ui.screens.ProgressTabScreen
 import com.example.ui.screens.SettingsMainScreen
 import com.example.ui.screens.StudioWorkoutModesDialog
 import com.example.ui.screens.WatchAndSyncScreen
@@ -113,16 +108,12 @@ import com.example.ui.viewmodel.addCustomExercise
 import com.example.ui.viewmodel.addEditorDay
 import com.example.ui.viewmodel.addExerciseToActiveProgramDay
 import com.example.ui.viewmodel.addExerciseToWorkoutQueue
-import com.example.ui.viewmodel.addPlannedWorkoutOnDay
 import com.example.ui.viewmodel.addSet
 import com.example.ui.viewmodel.adjustRestTimer
 import com.example.ui.viewmodel.adjustSetValues
-import com.example.ui.viewmodel.applyCalendarReplan
 import com.example.ui.viewmodel.approveProgressionSettings
 import com.example.ui.viewmodel.awaitStudioProgramWrites
-import com.example.ui.viewmodel.cancelCalendarClear
 import com.example.ui.viewmodel.clearBannerMessage
-import com.example.ui.viewmodel.clearCalendarPlans
 import com.example.ui.viewmodel.closeExerciseVideoModal
 import com.example.ui.viewmodel.consumeIntervalStart
 import com.example.ui.viewmodel.copyEditorProgram
@@ -130,8 +121,6 @@ import com.example.ui.viewmodel.copyProgram
 import com.example.ui.viewmodel.createNewCustomProgram
 import com.example.ui.viewmodel.customExerciseProgramTargetLabel
 import com.example.ui.viewmodel.cycleDefaultRestTimer
-import com.example.ui.viewmodel.deleteBodyWeightLog
-import com.example.ui.viewmodel.deleteCalendarEvent
 import com.example.ui.viewmodel.deleteEditorDay
 import com.example.ui.viewmodel.deleteEditorProgram
 import com.example.ui.viewmodel.deleteProgram
@@ -142,8 +131,6 @@ import com.example.ui.viewmodel.dismissSheetRoute
 import com.example.ui.viewmodel.exportBackup
 import com.example.ui.viewmodel.finishAndSaveWorkout
 import com.example.ui.viewmodel.importBackup
-import com.example.ui.viewmodel.modifyCalendarEvent
-import com.example.ui.viewmodel.moveCalendarEvent
 import com.example.ui.viewmodel.moveEditorExercise
 import com.example.ui.viewmodel.moveProgramOrder
 import com.example.ui.viewmodel.navigateBack
@@ -153,107 +140,82 @@ import com.example.ui.viewmodel.onLoggedWorkoutDeleted
 import com.example.ui.viewmodel.onLoggedWorkoutSaved
 import com.example.ui.viewmodel.onStudioCustomExerciseDeleted
 import com.example.ui.viewmodel.openActiveExerciseLibrary
-import com.example.ui.viewmodel.openCalendarEventWorkoutDetail
 import com.example.ui.viewmodel.openExerciseDetail
 import com.example.ui.viewmodel.openExerciseLibraryForProgramDay
 import com.example.ui.viewmodel.openExerciseVideoModal
 import com.example.ui.viewmodel.openHealthAndExpand
 import com.example.ui.viewmodel.openLogWorkoutDetail
 import com.example.ui.viewmodel.openLogWorkoutPhotos
-import com.example.ui.viewmodel.openLoggedWorkoutRouteMap
 import com.example.ui.viewmodel.openPlannedProgramDetails
 import com.example.ui.viewmodel.openProgramEditor
 import com.example.ui.viewmodel.openQuickWorkoutSheet
 import com.example.ui.viewmodel.pauseOutdoorMeasurement
-import com.example.ui.viewmodel.planMonthlyWorkouts
 import com.example.ui.viewmodel.previewProgressionSettings
 import com.example.ui.viewmodel.previousActiveExercise
 import com.example.ui.viewmodel.recordBilateralSideStop
 import com.example.ui.viewmodel.refreshAfterCloudSync
 import com.example.ui.viewmodel.refreshPrivatePhotoCount
-import com.example.ui.viewmodel.reloadHealthJournal
 import com.example.ui.viewmodel.removeEditorExercise
 import com.example.ui.viewmodel.removeExerciseFromWorkoutQueue
 import com.example.ui.viewmodel.removeCurrentExerciseFromWorkout
 import com.example.ui.viewmodel.renameEditorProgram
 import com.example.ui.viewmodel.renameProgram
-import com.example.ui.viewmodel.requestCalendarClear
 import com.example.ui.viewmodel.requestWatchDeviceInfo
 import com.example.ui.viewmodel.returnToActiveWorkout
 import com.example.ui.viewmodel.consumeFinishWorkoutRequest
 import com.example.ui.viewmodel.resumeActiveWorkoutInPlace
 import com.example.ui.viewmodel.saveAndStartIntervals
 import com.example.ui.viewmodel.saveEditorProgram
-import com.example.ui.viewmodel.saveNewBodyWeight
 import com.example.ui.viewmodel.selectBackupFormat
-import com.example.ui.viewmodel.selectCalendarDay
-import com.example.ui.viewmodel.selectCalendarMonth
 import com.example.ui.viewmodel.selectEditingDayIndex
 import com.example.ui.viewmodel.selectExerciseCategory
-import com.example.ui.viewmodel.selectExpandedStatsCard
 import com.example.ui.viewmodel.selectLanguage
 import com.example.ui.viewmodel.selectLanguageAuto; import com.example.ui.viewmodel.selectLanguageCode
 import com.example.ui.viewmodel.selectLibraryExercise
 import com.example.ui.viewmodel.selectLogDetailTab
 import com.example.ui.viewmodel.selectOutdoorActivityType
 import com.example.ui.viewmodel.selectPalette
-import com.example.ui.viewmodel.selectProgressExercise
-import com.example.ui.viewmodel.selectProgressMainSection
-import com.example.ui.viewmodel.selectProgressRange
 import com.example.ui.viewmodel.selectQuickWorkoutTab
-import com.example.ui.viewmodel.selectStatsSubTab
 import com.example.ui.viewmodel.selectTab
-import com.example.ui.viewmodel.selectVolumeBar
-import com.example.ui.viewmodel.selectWeightRange
 import com.example.ui.viewmodel.selectWorkoutSummaryMood
 import com.example.ui.viewmodel.setFontScaleMultiplier
 import com.example.ui.viewmodel.setPaletteFilterCategory
 import com.example.ui.viewmodel.setProgramsTabCustomOnly
 import com.example.ui.viewmodel.showBannerMessage
 import com.example.ui.viewmodel.skipRestTimer
-import com.example.ui.viewmodel.startCoachWorkout
 import com.example.ui.viewmodel.startGpsTrackingSession
 import com.example.ui.viewmodel.startOutdoorWorkout
-import com.example.ui.viewmodel.startCalendarWorkout
 import com.example.ui.viewmodel.startPlannedWorkout
 import com.example.ui.viewmodel.startQueuedWorkout
 import com.example.ui.viewmodel.stopActiveWorkoutSession
 import com.example.ui.viewmodel.switchCurrentActiveExercise
 import com.example.ui.viewmodel.toggleAddCustomExerciseDialog
-import com.example.ui.viewmodel.toggleAddWeightDialog
 import com.example.ui.viewmodel.toggleAutoMode
-import com.example.ui.viewmodel.toggleCardioFilterStepsMode
 import com.example.ui.viewmodel.toggleCompactPhoneMode
 import com.example.ui.viewmodel.toggleExerciseFavorite
 import com.example.ui.viewmodel.toggleExpandedEditorExercise
 import com.example.ui.viewmodel.toggleExpandedLogExercise
 import com.example.ui.viewmodel.toggleFavoriteExercisesOnly
 import com.example.ui.viewmodel.toggleGoalsDialog
-import com.example.ui.viewmodel.toggleHealthSection
 import com.example.ui.viewmodel.toggleIncludeHealthInBackup
 import com.example.ui.viewmodel.toggleInlineProgramEditor
 import com.example.ui.viewmodel.togglePalettePickerSheet
 import com.example.ui.viewmodel.togglePersonalPlannerModal
 import com.example.ui.viewmodel.toggleProgressionModal
 import com.example.ui.viewmodel.toggleQuickWorkoutSheet
-import com.example.ui.viewmodel.toggleReplanModal
 import com.example.ui.viewmodel.toggleRestTimerRunning
 import com.example.ui.viewmodel.toggleSetCompleted
 import com.example.ui.viewmodel.toggleSoundAlert
 import com.example.ui.viewmodel.toggleVibrationAlert
 import com.example.ui.viewmodel.toggleWatchControlMode
-import com.example.ui.viewmodel.undoCalendarAction
 import com.example.ui.viewmodel.undoLastCompletedSet
 import com.example.ui.viewmodel.undoProgressionSettings
 import com.example.ui.viewmodel.updateBilateralSetExact
 import com.example.ui.viewmodel.updateExerciseFeedback
 import com.example.ui.viewmodel.updateExerciseSearch
 import com.example.ui.viewmodel.updateGoals
-import com.example.ui.viewmodel.updateHealthSyncStatus
-import com.example.ui.viewmodel.updateLogSearch
 import com.example.ui.viewmodel.updateLoggedWorkoutHealthSources
 import com.example.ui.viewmodel.updateOutdoorWorkoutMetrics
-import com.example.ui.viewmodel.updatePlanningParameters
 import com.example.ui.viewmodel.updateProgramExercisePrescription
 import com.example.ui.viewmodel.updateSetValuesExact
 import com.example.ui.viewmodel.updateWorkoutSummaryNote
@@ -639,40 +601,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     }
 
                     SubScreen.CALENDAR_PLANNER -> {
-                        CalendarPlannerScreen(
-                            state = uiState,
-                            onBack = { viewModel.navigateBack() },
-                            onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
-                            onSelectDay = { viewModel.selectCalendarDay(it) },
-                                    onSelectMonth = { viewModel.selectCalendarMonth(it) },
-                            onOpenReplanModal = { viewModel.toggleReplanModal(it) },
-                            onStartPlannedWorkout = { viewModel.startCalendarWorkout(it) },
-                            onApplyReplan = { dateStr, firstDay, programId ->
-                                viewModel.applyCalendarReplan(dateStr, firstDay, programId)
-                            },
-                            onOpenWorkoutDetail = { eventId ->
-                                viewModel.openCalendarEventWorkoutDetail(eventId)
-                            },
-                            onUpdatePlanningParams = { rhythm, firstDay, startDate, time, dur, weeks ->
-                                viewModel.updatePlanningParameters(rhythm, firstDay, startDate, time, dur, weeks)
-                            },
-                            onPlanMonthlyWorkouts = { viewModel.planMonthlyWorkouts() },
-                            onRequestClearCalendar = viewModel::requestCalendarClear,
-                            onConfirmClearCalendar = viewModel::clearCalendarPlans,
-                            onCancelClearCalendar = viewModel::cancelCalendarClear,
-                            onModifyCalendarEvent = { id, title, split, time, dur ->
-                                viewModel.modifyCalendarEvent(id, title, split, time, dur)
-                            },
-                            onMoveCalendarEvent = { id, targetDay, cascade ->
-                                viewModel.moveCalendarEvent(id, targetDay, cascade)
-                            },
-                            onDeleteCalendarEvent = { id -> viewModel.deleteCalendarEvent(id) },
-                            onAddPlannedWorkoutOnDay = { day, split, time, dur ->
-                                viewModel.addPlannedWorkoutOnDay(day, split, time, dur)
-                            },
-                            onUndoCalendarAction = { viewModel.undoCalendarAction() },
-                            onActivateProgram = { id -> viewModel.activateProgram(id) }
-                        )
+                        StudioCalendarTabRoute(viewModel, uiState)
                     }
 
                     SubScreen.EXERCISE_LIBRARY -> {
@@ -918,19 +847,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     }
 
                     SubScreen.COACH_DETAIL -> {
-                        CoachDetailScreen(
-                            uiState = uiState,
-                            strings = strings,
-                            onBack = { viewModel.navigateBack() },
-                            onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
-                            onStartSuggestedWorkout = {
-                                viewModel.startPlannedWorkout()
-                            },
-                            onOpenExerciseDetail = { exId -> viewModel.openExerciseDetail(exId) },
-                            onStartCoachTarget = viewModel::startCoachWorkout,
-                            onOpenWorkout = { viewModel.selectTab(MainTab.WORKOUT) },
-                            onCoachProgramChanged = { viewModel.refreshAfterCloudSync(context) }
-                        )
+                        StudioCoachTabRoute(viewModel, uiState, strings, context)
                     }
 
                     SubScreen.SETTINGS_MAIN -> {
@@ -1142,87 +1059,19 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             }
 
                             MainTab.CALENDAR -> {
-                                CalendarPlannerScreen(
-                                    state = uiState,
-                                    onBack = { viewModel.navigateBack() },
-                                    onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
-                                    onSelectDay = { viewModel.selectCalendarDay(it) },
-                                    onSelectMonth = { viewModel.selectCalendarMonth(it) },
-                                    onOpenReplanModal = { viewModel.toggleReplanModal(it) },
-                                    onStartPlannedWorkout = { viewModel.startCalendarWorkout(it) },
-                                    onApplyReplan = { dateStr, firstDay, programId ->
-                                        viewModel.applyCalendarReplan(dateStr, firstDay, programId)
-                                    },
-                                    onOpenWorkoutDetail = { eventId ->
-                                        viewModel.openCalendarEventWorkoutDetail(eventId)
-                                    },
-                                    onUpdatePlanningParams = { rhythm, firstDay, startDate, time, dur, weeks ->
-                                        viewModel.updatePlanningParameters(rhythm, firstDay, startDate, time, dur, weeks)
-                                    },
-                                    onPlanMonthlyWorkouts = { viewModel.planMonthlyWorkouts() },
-                            onRequestClearCalendar = viewModel::requestCalendarClear,
-                            onConfirmClearCalendar = viewModel::clearCalendarPlans,
-                            onCancelClearCalendar = viewModel::cancelCalendarClear,
-                                    onModifyCalendarEvent = { id, title, split, time, dur ->
-                                        viewModel.modifyCalendarEvent(id, title, split, time, dur)
-                                    },
-                                    onMoveCalendarEvent = { id, targetDay, cascade ->
-                                        viewModel.moveCalendarEvent(id, targetDay, cascade)
-                                    },
-                                    onDeleteCalendarEvent = { id -> viewModel.deleteCalendarEvent(id) },
-                                    onAddPlannedWorkoutOnDay = { day, split, time, dur ->
-                                        viewModel.addPlannedWorkoutOnDay(day, split, time, dur)
-                                    },
-                                    onUndoCalendarAction = { viewModel.undoCalendarAction() },
-                                    onActivateProgram = { id -> viewModel.activateProgram(id) }
-                                )
+                                StudioCalendarTabRoute(viewModel, uiState)
                             }
 
                             MainTab.COACH -> {
-                                CoachDetailScreen(
-                                    uiState = uiState,
-                                    strings = strings,
-                                    onBack = { viewModel.navigateBack() },
-                                    onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
-                                    onStartSuggestedWorkout = {
-                                        viewModel.startPlannedWorkout()
-                                    },
-                                    onOpenExerciseDetail = { exId -> viewModel.openExerciseDetail(exId) },
-                                onStartCoachTarget = viewModel::startCoachWorkout,
-                                onOpenWorkout = { viewModel.selectTab(MainTab.WORKOUT) },
-                            onCoachProgramChanged = { viewModel.refreshAfterCloudSync(context) }
-                                )
+                                StudioCoachTabRoute(viewModel, uiState, strings, context)
                             }
 
                             MainTab.LOG -> {
-                                LogTabScreen(
-                                    uiState = uiState,
-                                    strings = strings,
-                                    onSearchChange = viewModel::updateLogSearch,
-                                    onOpenWorkoutDetail = viewModel::openLogWorkoutDetail,
-                                    onOpenRouteMap = viewModel::openLoggedWorkoutRouteMap,
-                                    onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
-                                    onOpenPalettePicker = { viewModel.togglePalettePickerSheet(true) },
-                                    onDeletedWorkout = viewModel::onLoggedWorkoutDeleted
-                                )
+                                StudioLogTabRoute(viewModel, uiState, strings)
                             }
 
                             MainTab.PROGRESS -> {
-                                ProgressTabScreen(
-                                    uiState = uiState,
-                                    strings = strings,
-                                    onSelectMainSection = { viewModel.selectProgressMainSection(it) },
-                                    onSelectExercise = { viewModel.selectProgressExercise(it) },
-                                    onSelectRange = { viewModel.selectProgressRange(it) },
-                                    onSelectVolumeBar = { viewModel.selectVolumeBar(it) },
-                                    onSelectExpandedStatsCard = { viewModel.selectExpandedStatsCard(it) },
-                                    onSelectStatsSubTab = { viewModel.selectStatsSubTab(it) },
-                                    onToggleCardioFilterStepsMode = { viewModel.toggleCardioFilterStepsMode(it) },
-                                    onOpenWorkoutDetail = { id -> viewModel.openLogWorkoutDetail(id) },
-                                    onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
-                                    onOpenPalettePicker = { viewModel.togglePalettePickerSheet(true) },
-                                    onOpenPhotos = { viewModel.navigateToSubScreen(SubScreen.PRIVATE_PHOTOS) }
-                                )
+                                StudioProgressTabRoute(viewModel, uiState, strings)
                             }
 
                             MainTab.HEALTH -> {
@@ -1231,44 +1080,8 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                                     nativeHealth.refreshSamsungGrants(activity)
                                     onDispose { nativeHealth.healthScreenHidden(activity) }
                                 }
-                                HealthTabScreen(
-                                    requestedJournalFocus = homeJournalFocus,
-                                    onJournalFocusConsumed = { homeJournalFocus = null },
-                                    onOpenLoggedWorkout = viewModel::openLogWorkoutDetail,
-                                    uiState = uiState.copy(primaryHealthSourceSamsung = false,
-                                        lastHealthSyncLabel = health.lastSyncByProvider[com.repforge.app.HealthJournalStore.HC] ?: "—", lastHealthReadLabel = com.repforge.app.HealthSyncText.readAt(health.lastReadAt),
-                                        healthLastSyncByProvider = health.lastSyncByProvider,
-                                        healthRefreshRevision = health.refreshRevision,
-                                        healthAutoOnOpen = health.autoOnOpen,
-                                        healthBackgroundOptedIn = health.hcBackground,
-                                        healthBackgroundScheduled = health.hcBackgroundScheduled,
-                                        samsungGrantedCount = health.samsungGrantedCount,
-                                        healthProviderStatus = com.repforge.app.HealthSyncText.providerStatus(health.hcSupported && health.hcGranted, health.language) + health.providerReadDetails.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()),
-                                    strings = strings,
-                                    onToggleHealthSection = { section ->
-                                        val returnToLog = section == "connect" && uiState.expandedHealthConnect &&
-                                            uiState.backStack.lastOrNull()?.subScreen == SubScreen.LOG_WORKOUT_DETAIL
-                                        viewModel.toggleHealthSection(section)
-                                        if (returnToLog) viewModel.navigateBack()
-                                    },
-                                    onSelectWeightRange = { viewModel.selectWeightRange(it) },
-                                    onToggleAddWeightDialog = { viewModel.toggleAddWeightDialog(it) },
-                                    onSaveNewWeight = { kg, dateStr -> viewModel.saveNewBodyWeight(kg, dateStr) },
-                                    onUpdateWeight = { id, kg, dateStr -> viewModel.saveNewBodyWeight(kg, dateStr, editingId = id) },
-                                    onWeightPhotosUpdated = viewModel::refreshPrivatePhotoCount,
-                                    onTogglePrimaryHealthSource = { requestPlatformPermission(if (uiState.permissionSamsungHealthEnabled) "samsung_off" else "samsung_on") },
-                                    onTriggerHealthSync = { nativeHealth.syncAllHealth(activity) },
-                                    onNavigateToSubScreen = { viewModel.navigateToSubScreen(it) },
-                                    onOpenPalettePicker = { viewModel.togglePalettePickerSheet(true) },
-                                    onOpenGoalsDialog = { viewModel.toggleGoalsDialog(true) },
-                                    onDeleteWeightLog = { id -> viewModel.deleteBodyWeightLog(id) },
-                                    onSelectHealthSource = { enabled -> requestPlatformPermission(if (enabled) "samsung_on" else "samsung_off") },
-                                    onRequestHealthPermissions = {
-                                        requestPlatformPermission(
-                                            com.example.ui.components.StudioHealthPermissionRouting.sourceManageAction(com.repforge.app.HealthJournalStore.HC)
-                                        )
-                                    }
-                                )
+                                StudioHealthTabRoute(viewModel, uiState, strings, health, homeJournalFocus,
+                                    { homeJournalFocus = null }, requestPlatformPermission, { nativeHealth.syncAllHealth(activity) })
                             }
                         }
                     }
