@@ -16,6 +16,9 @@ Csak a feladathoz releváns szakaszt olvasd:
 |---|---|
 | Indító Activity (manifest LAUNCHER) → `TrainPilotAppRoot` | `rf/MainActivity.kt` |
 | App gyökér, fül/képernyő-váltás, lapok, health/settings VM bekötés | `ex/MainActivity.kt` (`TrainPilotAppRoot`) |
+| Napló, Fejlődés, Naptár, Coach és Egészség bekötése | `ex/StudioTabRoutes.kt`. A gyökér kezeli a fókuszt, engedélyeket, életciklust és a felugró ablakokat. A visszahívásokat a ViewModel kezeli. Teszt: NavigationOriginRegressionTest |
+| Room-előzmény és aktív edzés JSON | `ex/ui/viewmodel/VmWorkoutHistory.kt` (WorkoutHistoryMappingTest), `VmSessionJson.kt`. A TrainPilotViewModel kezeli a lekérdezést, a programírás verzióját, a naptár érvényességét és a megfigyelők életciklusát. |
+| Aktív sorok és fotók | `rf/ui/workout/ActiveSnapshotMapping.kt` (ActiveSnapshotMappingTest), `ActivePhotoJson.kt`. Az ActiveWorkoutViewModel kezeli a szerkeszthetőség ellenőrzését, az írást és publikálást. A sorozatszerkesztés és a súlyjavaslat a privát állapothoz és az aktuális vezérléshez kötött. |
 | Állapot (UI state), navigáció enumok | `ex/ui/viewmodel/TrainPilotUiState.kt`, `ex/model/TrainPilotModels.kt` |
 | Fő ViewModel mag (állapotmezők, init, natív kötés/újratöltés, előzmény, perzisztencia, szünet) | `ex/ui/viewmodel/TrainPilotViewModel.kt` (1.4k) |
 | VM kiterjesztések (R6a): navigáció/vissza; téma, nyelv, célok, gyors edzés lap; programok (könyvtár-mutáció, átnevezés, másolás, törlés, aktiválás); programszerkesztő (napok, gyakorlatok, sorrend, új program); naptár (törlés, újratervezés, esemény, visszavonás); gyakorlatkönyvtár + saját gyakorlat | `ex/ui/viewmodel/VmNavigation.kt`, `VmAppearance.kt`, `VmPrograms.kt`, `VmProgramEditor.kt`, `VmCalendar.kt`, `VmExerciseLibrary.kt` |
