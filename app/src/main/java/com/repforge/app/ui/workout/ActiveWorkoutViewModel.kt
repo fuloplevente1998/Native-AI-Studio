@@ -318,59 +318,8 @@ class ActiveWorkoutViewModel(application: Application) : AndroidViewModel(applic
         val workoutId = snapshot.optString("workoutId", snapshot.optString("started"))
         val dayName = snapshot.optString("dayName", snapshot.optString("workout", "Edzés"))
         val title = snapshot.optString("programName").takeIf { it.isNotBlank() }?.let { "$it • $dayName" } ?: dayName
-        val isPaused = snapshot.optBoolean("workoutPaused", false)
-        val timerOwner = snapshot.optString("timerOwner", "phone")
-        val ownerEpoch = snapshot.optLong("ownerEpoch193", 0L)
-        val currentExIdx = snapshot.optInt("currentExercise", 0)
-
-        val exercisesList = ArrayList<ActiveExerciseUiModel>()
-        val exArray = snapshot.optJSONArray("exercises") ?: JSONArray()
-
-        for (i in 0 until com.repforge.shared.WorkoutExerciseQueue.activeCount(exArray)) {
-            val exObj = exArray.optJSONObject(i) ?: continue
-            val repUnit = exObj.optString("repUnit", "ism.")
-            val exId = exObj.optString("id", "ex-$i")
-            val isBilateral = WorkoutStatsCalculator.isBilateralUnit(repUnit, exId)
-            val isTimed = isBilateral || WorkoutStatsCalculator.isTimedUnit(repUnit, exId)
-
-            val setsList = ArrayList<ActiveSetUiModel>()
-            val setArray = exObj.optJSONArray("sets") ?: JSONArray()
-            for (j in 0 until setArray.length()) {
-                val sObj = setArray.optJSONObject(j) ?: continue
-                val setNum = sObj.optInt("set", sObj.optInt("number", j + 1))
-                val setId = sObj.optString("setId", "$workoutId:$exId:$setNum")
-                setsList.add(
-                    ActiveSetUiModel(
-                        setId = setId,
-                        setNumber = setNum,
-                        reps = sObj.opt("reps")?.toString().orEmpty(),
-                        weight = sObj.opt("weight")?.toString().orEmpty(),
-                        leftSeconds = sObj.optInt("leftSeconds", 0),
-                        rightSeconds = sObj.optInt("rightSeconds", 0),
-                        isCompleted = sObj.optBoolean("done", false),
-                        actualRir = SetEditorRules212.parseActualRir229(sObj),
-                        distanceMeters = sObj.optDouble("distanceMeters", 0.0),
-                        gpsRouteKey = sObj.optString("gpsRouteKey193").ifBlank { sObj.optString("gpsRouteKey163") }
-                    )
-                )
-            }
-
-            exercisesList.add(
-                ActiveExerciseUiModel(
-                    exerciseId = exId,
-                    name = exObj.optString("name", exObj.optString("hu", exId)),
-                    repUnit = repUnit,
-                    loadType = exObj.optString("loadType", "weight"),
-                    measurementType = exObj.optString("measurementType", "reps"),
-                    targetReps = exObj.optString("targetReps", "10"),
-                    isBilateral = isBilateral,
-                    isTimed = isTimed,
-                    sets = setsList,
-                    exerciseRir = SetEditorRules212.parseActualRir229(exObj),
-                    setRirEnabled = exObj.optBoolean("setRir229", false)
-                )
-            )
-        }
+        val (isPaused, timerOwner, ownerEpoch, currentExIdx, exercisesList) =
+            mapActiveSnapshot(snapshot, workoutId)
 
         // #188 Undo ellenőrzése
         var undoAvailable = false
@@ -1030,29 +979,7 @@ class ActiveWorkoutViewModel(application: Application) : AndroidViewModel(applic
 
     private fun savePhotosToActiveSnapshot(newId: String? = null, newLabel: String = "after") {
         val current = ActiveWorkoutStore.current(context) ?: return
-        val existingArr = current.optJSONArray("photos") ?: JSONArray()
-        val labelMap = HashMap<String, String>()
-        for (i in 0 until existingArr.length()) {
-            val obj = existingArr.optJSONObject(i) ?: continue
-            val id = obj.optString("id")
-            val lbl = obj.optString("label")
-            if (id.isNotBlank()) labelMap[id] = lbl
-        }
-        if (newId != null) labelMap[newId] = newLabel
-
-        val arr = JSONArray()
-        for (p in _uiState.value.attachedPhotos) {
-            arr.put(
-                JSONObject()
-                    .put("id", p.id)
-                    .put("label", labelMap[p.id].orEmpty().ifBlank { "after" })
-                    .put("createdAt", Instant.now().toString())
-                    .put("width", p.width)
-                    .put("height", p.height)
-                    .put("bytes", p.bytes)
-            )
-        }
-        current.put("photos", arr)
+        current.put("photos", activePhotoJson(current, newId, newLabel) { _uiState.value.attachedPhotos })
         saveAndPublish(current)
     }
 

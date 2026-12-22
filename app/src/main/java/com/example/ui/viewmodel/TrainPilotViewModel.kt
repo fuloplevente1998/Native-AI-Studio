@@ -517,90 +517,6 @@ class TrainPilotViewModel : ViewModel() {
         }
     }
 
-    internal fun buildCanonicalSessionJsonFromState(state: TrainPilotUiState): JSONObject {
-        val wId = state.activeWorkoutId.ifBlank { UUID.randomUUID().toString() }
-        val startedMs = if (state.workoutStartedEpochMs > 0L) state.workoutStartedEpochMs else System.currentTimeMillis()
-        val startedIso = Instant.ofEpochMilli(startedMs).toString()
-        val workoutExs = state.activeWorkoutExercises
-        val currentEx = workoutExs.getOrNull(state.activeExerciseIndex)
-        val allSetsMap = state.activeSetsByExerciseId.toMutableMap()
-        if (currentEx != null) {
-            allSetsMap[currentEx.id] = state.activeSets
-        }
-
-        val exercisesArray = JSONArray()
-        workoutExs.forEachIndexed { exIdx, exItem ->
-            val setsForEx = allSetsMap[exItem.id] ?: buildDefaultSetsForExercise(exItem)
-            val setsArray = JSONArray()
-            setsForEx.forEachIndexed { idx, s ->
-                setsArray.put(JSONObject().apply {
-                    put("setId", s.id.ifBlank { "${exItem.id}_set_${s.setNumber}" })
-                    put("set", idx + 1)
-                    put("setNumber", s.setNumber)
-                    put("weight", s.weightKg.toDouble())
-                    put("reps", s.reps.toString())
-                    put("done", s.completed)
-                    if (s.actualRirProvided) put("actualRir", s.rir)
-                    put("leftSec", s.leftSec)
-                    put("rightSec", s.rightSec)
-                    put("leftRecorded", s.leftRecorded)
-                    put("rightRecorded", s.rightRecorded)
-                })
-            }
-            exercisesArray.put(JSONObject().apply {
-                put("id", exItem.id)
-                put("exerciseId", exItem.id)
-                put("name", exItem.nameHu)
-                put("nameHu", exItem.nameHu)
-                put("nameEn", exItem.nameEn)
-                put("loadType", exItem.loadType.ifBlank { if (exItem.defaultWeightKg <= 0f) "bodyweight" else "weight" })
-                put("repUnit", exItem.repUnit.ifBlank { when {
-                    exItem.id == "outdoor_run_ex" && state.outdoorGpsEnabled -> "km"
-                    exItem.isBilateral -> "mp/oldal"
-                    exItem.isTimed -> "sec"
-                    else -> "reps"
-                } })
-                put("measurementType", exItem.measurementType.ifBlank { when {
-                    exItem.id == "outdoor_run_ex" && state.outdoorGpsEnabled -> "distance"
-                    exItem.isBilateral -> "bilateral_time"
-                    exItem.isTimed -> "time"
-                    else -> "reps"
-                } })
-                put("orderIndex", exIdx)
-                put("sets", setsArray)
-            })
-        }
-
-        val title = state.activeWorkoutTitleHu.ifBlank { "Edzés" }
-        return JSONObject().apply {
-            put("schema", 1)
-            put("active", state.isWorkoutSessionActive)
-            put("id", wId)
-            put("workoutId", wId)
-            put("workoutKey", wId)
-            put("syncId", wId)
-            put("started", startedIso)
-            put("startedEpochMs", startedMs)
-            put("activeIntervals", JSONArray().put(JSONObject().put("start", startedIso).put("end", JSONObject.NULL)))
-            put("programId", if (state.activeWorkoutSubScreen == SubScreen.ACTIVE_OUTDOOR_GPS) "outdoor" else state.editingProgramId.ifBlank { "program_custom" })
-            put("programName", title)
-            put("dayId", "session")
-            put("dayName", title)
-            put("workout", title)
-            put("currentExercise", state.activeExerciseIndex.coerceAtLeast(0))
-            put("timerOwner", if (state.phoneControlsWorkout) "phone" else "watch")
-            put("originDevice", "phone")
-            put("workoutPaused", false)
-            if (state.activeWorkoutSubScreen == SubScreen.ACTIVE_OUTDOOR_GPS) {
-                put("studioGpsKey", state.outdoorRouteKey)
-                put("studioIndoor", !state.outdoorGpsEnabled)
-            }
-            put("restSeconds", state.defaultRestSec)
-            put("restEndAt", if (state.restTimerRunning && state.restTimerEndEpochMs > 0L) state.restTimerEndEpochMs else 0L)
-            put("exercises", exercisesArray)
-        }
-    }
-
     internal fun persistCanonicalActiveSessionAsync(installNew: Boolean = false) {
         val ctx = nativeContext ?: return
         val scope = nativeScope ?: return
@@ -981,81 +897,7 @@ class TrainPilotViewModel : ViewModel() {
     internal suspend fun readNativeWorkoutHistory(database: TrainPilotDatabase,
         exercisesMap: Map<String, ExerciseItem>): List<LoggedWorkoutEntry> {
         val dbWorkouts = database.workoutHistoryDao().getAllWorkoutsWithDetails()
-        return dbWorkouts.map { detail ->
-            val w = detail.workout
-            val external = if (w.originDevice == "external")
-                runCatching { JSONObject(w.rawJson).optJSONObject("externalWorkout359") }.getOrNull() else null
-            val exerciseNames = detail.exercises.joinToString(", ") { exWithSets ->
-                val ex = exWithSets.exercise
-                ex.nameHu.ifBlank { exercisesMap[ex.exerciseId]?.nameHu.orEmpty() }.ifBlank { "Gyakorlat" }
-            }
-            val allSets = detail.exercises.flatMap { it.sets }
-            val completedDbSets = allSets.filter { it.done }
-            val isOutdoor = detail.exercises.any {
-                val ex = it.exercise
-                ex.measurementType == "distance" || ex.repUnit == "km"
-            } || runCatching { JSONObject(w.rawJson).has(com.repforge.app.NativeGpsMeasurement.FIELD) }.getOrDefault(false)
-            // Long pauses are already excluded from the canonical Room duration.
-            val elapsedSec = w.durationSeconds.coerceAtLeast(0)
-            val realDurationMin = if (elapsedSec > 0) (elapsedSec + 59) / 60 else 0
-            val realWorkLabel = if (elapsedSec > 0) String.format("%02d:%02d", elapsedSec / 60, elapsedSec % 60) else "—"
-            val mappedDetails = detail.exercises.map { exWithSets ->
-                val ex = exWithSets.exercise
-                val exName = ex.nameHu.ifBlank { exercisesMap[ex.exerciseId]?.nameHu.orEmpty() }.ifBlank { "Gyakorlat" }
-                val mappedSets = exWithSets.sets.mapIndexed { sIdx, sEntity ->
-                    ExerciseSetItem(
-                        setNumber = if (sEntity.setNumber > 0) sEntity.setNumber else (sIdx + 1),
-                        weightKg = (sEntity.weight ?: 0.0).toFloat(),
-                        reps = sEntity.reps.toIntOrNull() ?: 0,
-                        rir = sEntity.actualRir ?: 2, actualRirProvided = sEntity.actualRir != null,
-                        completed = sEntity.done,
-                        distanceMeters = sEntity.distanceMeters
-                    )
-                }
-                com.example.model.LoggedExerciseDetail(
-                    nameHu = exName,
-                    summaryPrescription = if (isOutdoor || ex.measurementType == "distance") "Kültéri aktivitás" else "${mappedSets.count { it.completed }}/${mappedSets.size} sorozat",
-                    sets = mappedSets,
-                    measurementType = ex.measurementType,
-                    repUnit = ex.repUnit
-                )
-            }
-            LoggedWorkoutEntry(
-                id = w.id,
-                dateLabelHu = w.started.take(16).replace('T', ' '),
-                titleHu = w.programName.ifBlank { w.dayName }.ifBlank { "Edzés" },
-                programId = w.programId, dayId = if (w.quickWorkout) "" else w.dayId,
-                dayName = if (w.quickWorkout) "" else w.dayName,
-                scheduleId = w.scheduleId.orEmpty(),
-                durationMinutes = realDurationMin,
-                workTimeLabel = if (w.originDevice == "external") "—" else realWorkLabel,
-                restTimeLabel = "—",
-                totalSets = if (w.completedSetsCount > 0) w.completedSetsCount else completedDbSets.size,
-                totalVolumeKg = if (w.totalVolumeKg > 0.0) w.totalVolumeKg.roundToInt() else completedDbSets.sumOf { (it.weight ?: 0.0) * (it.reps.toDoubleOrNull() ?: 0.0) }.roundToInt(),
-                summaryExercisesHu = if (isOutdoor) w.programName.ifBlank { "Kültéri aktivitás" } else exerciseNames.ifBlank { "Rögzített gyakorlatok" },
-                hasPr = w.hasPr226,
-                prRecordsJson = w.prRecordsJson226,
-                isOutdoorRun = isOutdoor,
-                routeKeys = detail.exercises.flatMap { it.sets }.flatMap {
-                    listOfNotNull(it.gpsRouteKey163, it.gpsRouteKey193)
-                }.filter(String::isNotBlank).distinct(),
-                sourceWatch = com.repforge.app.NativeSavedWearHealth.read(w) != null, sourceHealthConnect = !w.health240Json.isNullOrBlank(),
-                distanceKm = (completedDbSets.sumOf { it.distanceMeters ?: 0.0 } / 1000.0).toFloat(),
-                paceLabel = completedDbSets.sumOf { it.distanceMeters ?: 0.0 }.takeIf { it > 0 && elapsedSec > 0 }?.let { meters ->
-                    val secondsPerKm = (elapsedSec / (meters / 1000.0)).toInt()
-                    "%d:%02d /km".format(secondsPerKm / 60, secondsPerKm % 60)
-                } ?: "—",
-                originDevice = w.originDevice,
-                externalSource = external?.optString("source")?.takeIf { it.isNotBlank() },
-                externalProvider = external?.optString("provider")?.takeIf { it.isNotBlank() },
-                externalUserTitle = if (w.originDevice == "external") runCatching {
-                    com.repforge.app.NativeJournalEditor.savedTitle(JSONObject(w.rawJson)) }.getOrNull()?.takeIf { it.isNotBlank() } else null,
-                savedStartIso = w.started,
-                savedFinishIso = w.finished,
-                photoCount = detail.photos.size,
-                exerciseDetails = mappedDetails
-            )
-        }
+        return dbWorkouts.map { mapLoggedWorkout(it, exercisesMap) }
     }
 
     internal fun reloadNativeEnvironment(
@@ -1175,7 +1017,7 @@ class TrainPilotViewModel : ViewModel() {
                                 id = o.optString("id", "ev_$idx"),
                                 dayOfMonth = o.optInt("dayOfMonth", 1).coerceIn(1, 31),
                                 timeLabel = o.optString("timeLabel", "10:00"),
-                                titleHu = o.optString("titleHu", "Edzés"),
+                                titleHu = o.optString("titleHu", DEFAULT_SESSION_TITLE),
                                 exerciseCount = o.optInt("exerciseCount", 6),
                                 durationMinutes = o.optInt("durationMinutes", 60),
                                 status = runCatching { CalendarEventStatus.valueOf(o.optString("status", "PLANNED")) }.getOrDefault(CalendarEventStatus.PLANNED),
@@ -1199,7 +1041,7 @@ class TrainPilotViewModel : ViewModel() {
                                     id = o.optString("id", "ev_$idx"),
                                     dayOfMonth = o.optInt("dayOfMonth", 1).coerceIn(1, 31),
                                     timeLabel = o.optString("timeLabel", "10:00"),
-                                    titleHu = o.optString("titleHu", "Edzés"),
+                                    titleHu = o.optString("titleHu", DEFAULT_SESSION_TITLE),
                                     exerciseCount = o.optInt("exerciseCount", 6),
                                     durationMinutes = o.optInt("durationMinutes", 60),
                                     status = runCatching { CalendarEventStatus.valueOf(o.optString("status", "PLANNED")) }.getOrDefault(CalendarEventStatus.PLANNED),
@@ -1472,3 +1314,5 @@ class TrainPilotViewModel : ViewModel() {
     internal var pendingStudioComparison: com.repforge.app.ui.settings.NativeTrainingModeComparison.Snapshot? = null
     internal var studioModeGeneration = 0L
 }
+
+internal const val DEFAULT_SESSION_TITLE = "Edzés"
