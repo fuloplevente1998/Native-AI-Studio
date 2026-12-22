@@ -1,7 +1,12 @@
-# TrainPilot – aktuális átadás (2026-12-21)
+# TrainPilot – aktuális átadás (2026-12-22)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
+
+## TrainPilot 1.8.1 – telefon 288600, Wear OS 288602
+- A #615 rendszerbeli órás nyelvválasztása, a #621 [fájdalomjelzése](docs/FIXES_1.8.md) és a #618–620, #622 belső változásai együtt. [Play-szövegek](docs/play-release-notes/1.8.1.md).
+- Készüléken ellenőrizendő az órás alkalmazásnyelv és a fájdalomjelzés mindkét választása telefonos vezérlésnél.
+- A Play Console éles hozzáférési kérelme legkorábban 2026. december 30-án, az aktuális jogosultság ellenőrzése és külön jóváhagyás után.
 
 ## TrainPilot 1.8 – telefon 288500, Wear OS 288502 (aktív)
 - A #610, #611, #612 és #613 a main ágba került (`59120905`). A [Play-szövegek](docs/play-release-notes/1.8.md) elkészültek, a CI mind a 8 feladata zöld (`50852803628`), és az aláírt csomagpár megjelent a `v1.8-2885-591209055c83` GitHub Release-ben (mindkét APK + AAB).
