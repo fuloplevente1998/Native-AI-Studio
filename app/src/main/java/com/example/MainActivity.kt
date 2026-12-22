@@ -10,6 +10,7 @@ import com.repforge.app.ui.theme.TrainPilotFrames
 
 import com.repforge.app.ui.theme.trainPilotBorder
 
+import com.example.ui.components.matchesPainPrompt
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -548,12 +549,16 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                     .padding(1.dp)
             ) {
                 // #347: same host rule, so Next keeps working and its state survives an open sheet.
-                val nextWithFeedback = if (com.example.ui.components.isActiveMeasurementScreen(uiState.sheetHostState().currentSubScreen))
-                    com.example.ui.components.rememberExerciseFeedbackNext(uiState,
+                val activeFeedback = if (com.example.ui.components.isActiveMeasurementScreen(uiState.sheetHostState().currentSubScreen))
+                    com.example.ui.components.rememberActiveFeedback(uiState,
                         onNext = viewModel::nextActiveExercise,
                         onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
-                        onNote = { id, note -> viewModel.updateExerciseFeedback(id, note = note) })
-                    else ({})
+                        onNote = { id, note -> viewModel.updateExerciseFeedback(id, note = note) },
+                        onFinish = { shown ->
+                            if (viewModel.uiState.value.matchesPainPrompt(shown))
+                                viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY)
+                        })
+                    else com.example.ui.components.ActiveFeedbackActions()
                 // Inline program editor shared by the Programs list and the Home card: same
                 // callbacks, drafts and persistence path as the retired separate editor page.
                 val inlineProgramEditor: @Composable (
@@ -761,15 +766,13 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onAddSet = { viewModel.addSet() },
                             onToggleAutoMode = { enabled -> viewModel.toggleAutoMode(enabled) },
                             onPreviousExercise = { viewModel.previousActiveExercise() },
-                            onNextExercise = nextWithFeedback,
+                            onNextExercise = activeFeedback.onNext,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
                             onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
-                            exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
-                                onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
-                                onNote = { id, note -> viewModel.updateExerciseFeedback(id, note = note) }) },
+                            exerciseFeedback = activeFeedback.editor,
                             onSwitchExercise = { ex -> viewModel.switchCurrentActiveExercise(ex) },
                             onOpenExerciseLibrary = { viewModel.openActiveExerciseLibrary() }
                         )
@@ -784,15 +787,13 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onOpenSettings = { viewModel.navigateToSubScreen(SubScreen.SETTINGS_MAIN) },
                             onSelectMeasurementMode = { mode -> viewModel.navigateToSubScreen(mode, MainTab.WORKOUT) },
                             onPreviousExercise = { viewModel.previousActiveExercise() },
-                            onNextExercise = nextWithFeedback,
+                            onNextExercise = activeFeedback.onNext,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
                             onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
-                            exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
-                                onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
-                                onNote = { id, note -> viewModel.updateExerciseFeedback(id, note = note) }) },
+                            exerciseFeedback = activeFeedback.editor,
                             onSwitchExercise = { ex -> viewModel.switchCurrentActiveExercise(ex) },
                             onOpenExerciseDetail = { exId -> viewModel.openExerciseDetail(exId) },
                             onAdjustRestTimer = { delta -> viewModel.adjustRestTimer(delta) },
@@ -821,15 +822,13 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onToggleRestRunning = { viewModel.toggleRestTimerRunning() },
                             onSkipRest = { viewModel.skipRestTimer() },
                             onPreviousExercise = { viewModel.previousActiveExercise() },
-                            onNextExercise = nextWithFeedback,
+                            onNextExercise = activeFeedback.onNext,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
                             onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
-                            exerciseFeedback = { com.example.ui.components.StudioActiveExerciseFeedback(uiState,
-                                onEffort = { id, index -> viewModel.updateExerciseFeedback(id, index = index) },
-                                onNote = { id, note -> viewModel.updateExerciseFeedback(id, note = note) }) },
+                            exerciseFeedback = activeFeedback.editor,
                             onSwitchExercise = { ex -> viewModel.switchCurrentActiveExercise(ex) },
                             onOpenExerciseDetail = { exId -> viewModel.openExerciseDetail(exId) },
                             onOpenExerciseLibrary = { viewModel.openActiveExerciseLibrary() }

@@ -12,7 +12,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.model.ExerciseItem
 import com.example.model.SubScreen
 import com.example.ui.components.StudioActiveExerciseFeedback
-import com.example.ui.components.rememberExerciseFeedbackNext
+import com.example.ui.components.rememberActiveFeedback
+import com.example.ui.components.matchesPainPrompt
 import com.example.ui.components.StudioActiveWorkoutSessionInfo
 import com.example.ui.components.rememberStudioWorkoutCoachOwner
 import com.example.ui.components.StudioExerciseFeedbackReview
@@ -134,8 +135,8 @@ class StudioActiveFeedbackRegressionTest {
         var answers = 0
         compose.setContent { TrainPilotTheme {
             val state = initial().copy(exerciseFeedbackWorkoutId = "session", exerciseFeedbackChoices = mapOf("press" to 2))
-            val action = rememberExerciseFeedbackNext(state, { next++ }, { _, _ -> answers++ }, { _, _ -> answers++ })
-            Button(action, Modifier.testTag("next_trigger")) { Text("Next") }
+            val action = rememberActiveFeedback(state, { next++ }, { _, _ -> answers++ }, { _, _ -> answers++ }) { error("Unexpected finish") }
+            Button(action.onNext, Modifier.testTag("next_trigger")) { Text("Next") }
         } }
         compose.onNodeWithTag("next_trigger").performClick()
         compose.onNodeWithTag("active_feedback_prompt").assertDoesNotExist()
@@ -204,8 +205,8 @@ class StudioActiveFeedbackRegressionTest {
         var next = 0
         var answers = 0
         compose.setContent { TrainPilotTheme {
-            val action = rememberExerciseFeedbackNext(initial(), { next++ }, { _, _ -> answers++ }, { _, _ -> answers++ })
-            Button(action, Modifier.testTag("next_trigger")) { Text("Next") }
+            val action = rememberActiveFeedback(initial(), { next++ }, { _, _ -> answers++ }, { _, _ -> answers++ }) { error("Unexpected finish") }
+            Button(action.onNext, Modifier.testTag("next_trigger")) { Text("Next") }
         } }
         compose.onNodeWithTag("next_trigger").performClick()
         compose.onNodeWithTag("active_feedback_prompt").assertExists()
@@ -220,8 +221,8 @@ class StudioActiveFeedbackRegressionTest {
         var answer: Pair<String, Int>? = null
         var next = 0
         compose.setContent { TrainPilotTheme {
-            val action = rememberExerciseFeedbackNext(state.value, { next++ }, { id, effort -> answer = id to effort }, { _, _ -> })
-            Button(action, Modifier.testTag("next_trigger")) { Text("Next") }
+            val action = rememberActiveFeedback(state.value, { next++ }, { id, effort -> answer = id to effort }, { _, _ -> }) { error("Unexpected finish") }
+            Button(action.onNext, Modifier.testTag("next_trigger")) { Text("Next") }
         } }
         compose.onNodeWithTag("next_trigger").performClick()
         compose.onNodeWithTag("active_feedback_session_press_hard").performClick()
@@ -234,15 +235,17 @@ class StudioActiveFeedbackRegressionTest {
         compose.runOnIdle { assertEquals(1, next); assertEquals("press", answer?.first) }
     }
 
-    private fun withGraceHarness(onNext: () -> Unit): MutableState<TrainPilotUiState> {
+    private fun withGraceHarness(onFinish: () -> Unit = { error("Unexpected finish") }, onNext: () -> Unit): MutableState<TrainPilotUiState> {
         val state = mutableStateOf(initial())
         compose.setContent { TrainPilotTheme {
-            val action = rememberExerciseFeedbackNext(state.value, onNext,
+            val action = rememberActiveFeedback(state.value, onNext,
                 { id, effort -> state.value = state.value.copy(exerciseFeedbackWorkoutId = "session",
                     exerciseFeedbackChoices = mapOf(id to effort)) },
                 { id, note -> state.value = state.value.copy(exerciseFeedbackWorkoutId = "session",
-                    exerciseFeedbackNotes = mapOf(id to note)) })
-            Button(action, Modifier.testTag("next_trigger")) { Text("Next") }
+                    exerciseFeedbackNotes = mapOf(id to note)) }) { shown ->
+                if (state.value.matchesPainPrompt(shown)) onFinish()
+            }
+            Button(action.onNext, Modifier.testTag("next_trigger")) { Text("Next") }
         } }
         compose.mainClock.autoAdvance = false // manual clock: the grace countdown is driven by advanceTimeBy
         return state
@@ -295,5 +298,89 @@ class StudioActiveFeedbackRegressionTest {
         compose.mainClock.advanceTimeBy(6000)
         compose.runOnIdle { assertEquals(1, next) }
         compose.onNodeWithTag("active_feedback_prompt").assertDoesNotExist()
+    }
+
+    @Test fun painReplacesCountdownAndReturningKeepsTheAnswerUntilExplicitNext() {
+        var next = 0
+        val state = withGraceHarness { next++ }
+        tap("next_trigger")
+        tap("active_feedback_session_press_hard")
+        compose.mainClock.advanceTimeBy(1800)
+        tap("active_feedback_session_press_pain")
+        compose.mainClock.advanceTimeBy(6000)
+        compose.onNodeWithTag("active_feedback_prompt").assertDoesNotExist()
+        compose.onNodeWithTag("active_pain_prompt").assertExists()
+        tap("active_pain_return")
+        compose.mainClock.advanceTimeBy(6000)
+        compose.runOnIdle {
+            assertEquals(0, next)
+            assertEquals(5, state.value.exerciseFeedbackChoices["press"])
+        }
+        tap("next_trigger")
+        compose.runOnIdle { assertEquals(1, next) }
+    }
+
+    @Test fun inlinePainKeepsNoteAndOnlyExplicitConfirmationRequestsSummary() {
+        var state by mutableStateOf(initial().copy(exerciseFeedbackWorkoutId = "session",
+            exerciseFeedbackNotes = mapOf("press" to "Bal váll")))
+        var finishes = 0
+        compose.setContent { TrainPilotTheme {
+            val actions = rememberActiveFeedback(state, { error("Unexpected next") },
+                { id, index -> state = state.copy(exerciseFeedbackChoices = mapOf(id to index)) },
+                { _, _ -> }) { shown ->
+                assertTrue(state.matchesPainPrompt(shown))
+                finishes++
+            }
+            actions.editor()
+        } }
+        compose.onNodeWithTag("active_feedback_session_press_pain").performClick()
+        compose.runOnIdle { assertEquals(0, finishes) }
+        compose.onNodeWithTag("active_pain_finish").performClick()
+        compose.onNodeWithTag("active_pain_prompt").assertDoesNotExist()
+        compose.runOnIdle {
+            assertEquals(1, finishes)
+            assertEquals(5, state.exerciseFeedbackChoices["press"])
+            assertEquals("Bal váll", state.exerciseFeedbackNotes["press"])
+        }
+    }
+
+    @Test fun painFromNextOffersSummaryOnAllThreeExerciseScreensWithoutAdvancing() {
+        var finishes = 0
+        val state = withGraceHarness(onFinish = { finishes++ }) { error("Unexpected next") }
+        val screens = listOf(SubScreen.ACTIVE_STRENGTH, SubScreen.ACTIVE_BILATERAL, SubScreen.ACTIVE_TIMED)
+        screens.forEachIndexed { index, screen ->
+            compose.runOnIdle { state.value = initial().copy(currentSubScreen = screen) }
+            compose.mainClock.advanceTimeBy(100)
+            tap("next_trigger")
+            tap("active_feedback_session_press_pain")
+            compose.runOnIdle { assertEquals(index, finishes) }
+            tap("active_pain_finish")
+            compose.mainClock.advanceTimeBy(6000)
+            compose.runOnIdle { assertEquals(index + 1, finishes) }
+            compose.onNodeWithTag("active_pain_prompt").assertDoesNotExist()
+        }
+    }
+
+    @Test fun painPromptCannotFinishAfterHandoffOrSelectionChange() {
+        var finishes = 0
+        val state = withGraceHarness(onFinish = { finishes++ }) { error("Unexpected next") }
+        tap("next_trigger")
+        tap("active_feedback_session_press_pain")
+        compose.onNodeWithTag("active_pain_prompt").assertExists()
+        compose.runOnIdle {
+            val shown = state.value
+            assertTrue(shown.matchesPainPrompt(shown))
+            for (changed in listOf(shown.copy(activeExerciseIndex = 1), shown.copy(activeWorkoutId = "another"),
+                shown.copy(activeWorkoutGeneration = 8), shown.copy(isSavingWorkout = true),
+                shown.copy(isWorkoutSessionActive = false), shown.copy(phoneControlsWorkout = false),
+                shown.copy(currentSubScreen = SubScreen.WORKOUT_SUMMARY), shown.copy(watchControlPending = true),
+                shown.copy(exerciseFeedbackChoices = emptyMap()))) {
+                assertFalse(changed.matchesPainPrompt(shown))
+            }
+            state.value = shown.copy(watchControlPending = true)
+        }
+        compose.mainClock.advanceTimeBy(6000)
+        compose.onNodeWithTag("active_pain_prompt").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(0, finishes) }
     }
 }

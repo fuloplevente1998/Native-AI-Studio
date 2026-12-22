@@ -3,8 +3,8 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## 1.8 utáni visszajelzés – helyi előkészítés
-- A #605-höz érkezett fájdalomjelzés-javaslat [látványterve és elfogadási próbái](docs/FIXES_1.8.md) elkészültek. Alap a #620 utáni `1960d8ce`. Jóváhagyásra vár, az alkalmazás működése még változatlan.
+## 1.8 utáni visszajelzés – fix/pain-stop-prompt
+- A #605-höz érkezett [fájdalomjelzés-javaslat](docs/FIXES_1.8.md) jóváhagyott terve helyben megvalósítva a `1960d8ce` alapon. A telefonos értékelés megállítja a továbblépést és felajánlja az összegzést. Négy új Compose-teszt készült. A statikus szintaxis- és nyelvi ellenőrzés lefutott. A GitHubra küldés, CI és készülékpróba hátravan.
 
 ## TrainPilot 1.8 – telefon 288500, Wear OS 288502 (aktív)
 - A #610, #611, #612 és #613 a main ágba került (`59120905`). A [Play-szövegek](docs/play-release-notes/1.8.md) elkészültek, a CI mind a 8 feladata zöld (`50852803628`), és az aláírt csomagpár megjelent a `v1.8-2885-591209055c83` GitHub Release-ben (mindkét APK + AAB).

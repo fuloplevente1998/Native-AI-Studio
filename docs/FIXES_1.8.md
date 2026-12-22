@@ -2,13 +2,13 @@
 
 | Forrás | Felület | Javaslat | Állapot |
 | --- | --- | --- | --- |
-| [CrisalynApps, 2026-12-21](https://github.com/fuloplevente1998/Native-AI-Studio/pull/605#issuecomment-7932885544) | Aktív gyakorlat értékelése | Fájdalom jelzésekor az alkalmazás kérdezzen rá a befejezésre. | [Jóváhagyásra váró látványterv](design/pain-stop/mockup.png) |
+| [CrisalynApps, 2026-12-21](https://github.com/fuloplevente1998/Native-AI-Studio/pull/605#issuecomment-7932885544) | Aktív gyakorlat értékelése | Fájdalom jelzésekor az alkalmazás kérdezzen rá a befejezésre. | [Jóváhagyott látványterv](design/pain-stop/mockup.png) – helyben megvalósítva, CI előtt |
 
 ## Fájdalom jelzése edzés közben
 
-A `StudioActiveWorkoutPresentation.kt` fájlban a `rememberExerciseFeedbackNext` bármely kiválasztott válasznál három másodperc után továbblép, ha üres a megjegyzés. Ez a fájdalomra is vonatkozik. A közvetlenül a gyakorlat alatt adott visszajelzésnél nincs ilyen időzítő, de ott sem jelenik meg kérdés.
+Az 1.8-as verzióban a felugró értékelés három másodperc után fájdalom jelzésekor is továbblépett, ha üres volt a megjegyzés. A gyakorlat alatti értékelésnél nem volt visszaszámlálás, de ott sem jelent meg kérdés.
 
-A tervezett kérdés mindkét helyen csak új fájdalomjelzésre jelenik meg. Az edzésösszegzésben, a naplóban és az órán utólag adott értékelés nem indít új lezárást. A vázlat egy korábbi telefonos Compose-előnézeten mutatja a tervezett párbeszédablakot.
+A `rememberActiveFeedback` mindkét helyen csak új fájdalomjelzésre nyitja meg a kérdést, amikor a telefon vezérli az edzést. A szokásos összegzőhöz vezető művelet a telefon aktuális edzését és a gyakorlatot újból ellenőrzi. Az edzésösszegzésben, a naplóban és az órán utólag adott értékelés nem indít új lezárást. A vázlat egy korábbi telefonos Compose-előnézeten mutatja a tervezett párbeszédablakot.
 
 ### Elfogadási próbák
 
