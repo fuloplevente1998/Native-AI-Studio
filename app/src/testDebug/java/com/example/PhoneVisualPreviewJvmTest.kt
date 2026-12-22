@@ -13,6 +13,13 @@ import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.unit.dp
 import com.example.localization.TrainPilotStrings
 import com.example.model.AppLanguage
@@ -92,7 +99,10 @@ class PhoneVisualPreviewJvmTest {
     private fun capture(name: String, content: @Composable () -> Unit) {
         compose.setContent { TrainPilotTheme { PageBackground { content() } } }
         compose.waitForIdle()
-        val node = compose.onRoot().fetchSemanticsNode()
+        writeFrame(name, compose.onRoot().fetchSemanticsNode())
+    }
+
+    private fun writeFrame(name: String, node: SemanticsNode) {
         val file = File(outDir, "$name.png")
         compose.runOnIdle {
             val view = (node.root as ViewRootForTest).view
@@ -168,6 +178,40 @@ class PhoneVisualPreviewJvmTest {
 
     @Test @Config(sdk = [34], qualifiers = "w360dp-h740dp-xhdpi")
     fun outdoorCompact() = capture("outdoor-compact") { OutdoorDemo(false) }
+
+    private fun painPreview(name: String, palette: Int, scale: Float) {
+        val demo = workout(phoneControls = true).copy(currentSubScreen = com.example.model.SubScreen.ACTIVE_STRENGTH)
+        val state = androidx.compose.runtime.mutableStateOf(demo)
+        compose.setContent {
+            TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(palette), scale) {
+                val actions = com.example.ui.components.rememberActiveFeedback(state.value,
+                    onNext = { error("Pain cannot advance the exercise") },
+                    onEffort = { id, choice ->
+                        state.value = demo.copy(exerciseFeedbackWorkoutId = demo.activeWorkoutId,
+                            exerciseFeedbackChoices = mapOf(id to choice))
+                    }, onNote = { _, _ -> }, onFinish = { error("Preview cannot finish a workout") })
+                PageBackground { actions.editor() }
+            }
+        }
+        val exercise = demo.activeWorkoutExercises[demo.activeExerciseIndex]
+        val pain = compose.onNodeWithTag("active_feedback_${demo.activeWorkoutId}_${exercise.id}_pain")
+        pain.performClick()
+        // The dialog has its own Android window. Capture its root, not the editor behind it.
+        writeFrame(name, compose.onNodeWithTag("active_pain_prompt").fetchSemanticsNode())
+        for (tag in listOf("active_pain_finish", "active_pain_return")) {
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        }
+        compose.onNodeWithTag("active_pain_return").performClick()
+        compose.onNodeWithTag("active_pain_prompt").assertDoesNotExist()
+        pain.assertIsSelected()
+        pain.performClick()
+        compose.onNodeWithTag("active_pain_prompt").assertDoesNotExist()
+    }
+
+    @Test fun painPetrol() = painPreview("pain-petrol", 16, 1f)
+
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h740dp-xhdpi")
+    fun painLightLarge() = painPreview("pain-light-large", 25, 1.6f)
 
     private fun queuePreview(name: String, palette: Int) = capture(name) {
         TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(palette)) {

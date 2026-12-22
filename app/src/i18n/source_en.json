@@ -752,6 +752,10 @@
   "f": "CustomThemePreview",
   "hu": "Vissza a szerkesztéshez"
  },
+ "Back to exercise": {
+  "f": "StudioActiveWorkoutPresentation",
+  "hu": "Vissza a gyakorlathoz"
+ },
  "Back to library": {
   "f": "strings",
   "hu": "Vissza a könyvtárhoz"
@@ -2384,6 +2388,10 @@
   "f": "WatchAndSyncScreen",
   "hu": "Engedélyezd az adatforrást a beállításokban"
  },
+ "End your workout?": {
+  "f": "StudioActiveWorkoutPresentation",
+  "hu": "Befejezed az edzést?"
+ },
  "End: {0}": {
   "f": "strings",
   "hu": "Vége: {0}"
@@ -2740,6 +2748,10 @@
  },
  "Finish Workout": {
   "f": "TrainPilotStrings"
+ },
+ "Finish and review": {
+  "f": "StudioActiveWorkoutPresentation",
+  "hu": "Befejezés és összegzés"
  },
  "Finish handing over or taking back the workout first.": {
   "f": "NativeStatusRows202",
@@ -9734,6 +9746,10 @@
   "f": "HealthWeightEntrySheet",
   "hu": "Tegnap"
  },
+ "You can review and save your progress in the summary. Your pain report will be kept.": {
+  "f": "StudioActiveWorkoutPresentation",
+  "hu": "Az összegzésben átnézheted és elmentheted az eddigieket. A fájdalomjelzésed megmarad."
+ },
  "You can swap the last exercise or finish the workout.": {
   "f": "NativeStatusRows202",
   "hu": "Az utolsó gyakorlatot cserélheted, vagy befejezheted az edzést."
@@ -9741,6 +9757,10 @@
  "You reached the upper target. The next small load increase is a suggestion; repeat it consistently first.": {
   "f": "strings",
   "hu": "Elérted a felső célt. A következő kis súlylépés egyelőre javaslat; ismételd meg stabilan."
+ },
+ "You reported pain": {
+  "f": "StudioActiveWorkoutPresentation",
+  "hu": "Fájdalmat jeleztél"
  },
  "You reported pain today, so the load is not increased.": {
   "f": "StudioCoachDomainPanels",
