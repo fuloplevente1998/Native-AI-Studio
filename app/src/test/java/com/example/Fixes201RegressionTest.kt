@@ -96,6 +96,9 @@ class Fixes201RegressionTest {
         assertTrue(vm.contains("HealthConnectReadDiagnosis.describe(") && vm.contains("?: JSONObject(), language)"))
         val main = File("src/main/java/com/example/MainActivity.kt").readText()
         assertFalse(main.contains("olvasási hozzáférés engedélyezett"))
-        assertTrue(main.contains("HealthSyncText.readAt(health.lastReadAt)"))
+        val routes = File("src/main/java/com/example/StudioTabRoutes.kt").readText()
+        assertFalse(routes.contains("olvasási hozzáférés engedélyezett"))
+        assertTrue(main.contains("StudioHealthTabRoute("))
+        assertTrue(routes.contains("HealthSyncText.readAt(health.lastReadAt)"))
     }
 }
