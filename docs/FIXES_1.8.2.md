@@ -1,6 +1,6 @@
 # TrainPilot 1.8.1 utáni átnézés – javítások
 
-A verziószám még nincs emelve. A javítások kódja a `7f17db5` commiton zöld a GitHub Actionsben (futás `51626043288`, 1930 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
+Verzió: **1.8.2** – telefon `288700`, Wear OS `288702` ([Play-szövegek](play-release-notes/1.8.2.md)). A javítások kódja a `7f17db5` commiton zöld a GitHub Actionsben (futás `51626043288`, 1930 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
 
 | # | Hiba | Javítás | Teszt | Készülékes próba |
 | --- | --- | --- | --- | --- |
