@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## 1.8.1 utáni átnézés javításai (ág: `claude/exciting-keller-dppb27`)
+- Kilenc hiba javítva, lista: [FIXES_1.8.2](docs/FIXES_1.8.2.md). Verzióemelés, PR, main merge és kiadás nem történt.
+- CI: a workflow_dispatch futás eredménye és a készülékes próbák a FIXES táblában; a weboldal verziósora a `TrainPilot.io` azonos nevű ágán.
+
 ## TrainPilot 1.8.1 – telefon 288600, Wear OS 288602
 - A #615 rendszerbeli órás nyelvválasztása, a #621 [fájdalomjelzése](docs/FIXES_1.8.md) és a #618–620, #622 belső változásai együtt. [Play-szövegek](docs/play-release-notes/1.8.1.md).
 - Készüléken ellenőrizendő az órás alkalmazásnyelv és a fájdalomjelzés mindkét választása telefonos vezérlésnél.

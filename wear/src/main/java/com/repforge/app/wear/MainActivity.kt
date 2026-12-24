@@ -798,7 +798,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         val setIndex = current.currentSetIndex
         val set = exercise.sets.getOrNull(setIndex) ?: return
         val updated = when (field) {
-            "weight" -> set.copy(weight = trimNumber(max(0.0, (set.weight.toDoubleOrNull() ?: 0.0) + delta)))
+            "weight" -> if (delta == 0.0) set else set.copy(weight = wearStoredWeight(max(0.0, (set.weight.toDoubleOrNull() ?: 0.0) + delta)))
             "reps" -> {
                 val value = max(0, (set.reps.toIntOrNull() ?: 0) + delta.roundToInt())
                 set.copy(reps = if (value == 0) "" else value.toString())
@@ -1035,10 +1035,5 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
         val command = WearClosureStore.retry(this) ?: return
         closure.value = WearClosureStore.load(this)
         WearCommandOutbox.enqueue(this, command)
-    }
-
-    private fun trimNumber(value: Double): String {
-        val rounded = (value * 10.0).roundToInt() / 10.0
-        return if (rounded % 1.0 == 0.0) rounded.toInt().toString() else rounded.toString()
     }
 }

@@ -1087,6 +1087,7 @@ data class LoggedWorkoutEntry(
                 AppLanguage.HU -> summaryExercisesHu
             }
         }
+        storedHistoryLabel(summaryExercisesHu, lang)?.let { return it }
         val catalogEx = runCatching { com.repforge.app.data.db.NativeBuiltinCatalog.exercises }.getOrDefault(emptyList())
         val delimiter = if (summaryExercisesHu.contains("•")) " • " else ", "
         val splitRegex = if (summaryExercisesHu.contains("•")) Regex("\\s*•\\s*") else Regex("\\s*,\\s*")
@@ -1145,6 +1146,7 @@ data class LoggedExerciseDetail(
 
     fun localizedSummaryPrescription(lang: AppLanguage): String {
         if (lang == AppLanguage.HU) return summaryPrescription
+        storedHistoryLabel(summaryPrescription, lang)?.let { return it }
         val setWord = when (lang) {
             AppLanguage.EN -> I18nOverlay.en("sets")
             AppLanguage.DE -> "Sätze"
@@ -1152,6 +1154,27 @@ data class LoggedExerciseDetail(
             AppLanguage.HU -> "sorozat"
         }
         return summaryPrescription.replace("sorozat", setWord)
+    }
+}
+
+/** Fixed Hungarian labels that the history and record mappers put into saved-workout rows. */
+private fun storedHistoryLabel(hungarian: String, lang: AppLanguage): String? {
+    val (en, de, ro) = when (hungarian) {
+        "Kültéri aktivitás" -> Triple("Outdoor activity", "Outdoor-Aktivität", "Activitate în aer liber")
+        "Rögzített gyakorlatok" -> Triple("Recorded exercises", "Aufgezeichnete Übungen", "Exerciții înregistrate")
+        "Idő / ismétlés rekord" -> Triple("Time / rep record", "Zeit- / Wiederholungsrekord", "Record timp / repetări")
+        "Súlyrekord" -> Triple("Weight record", "Gewichtsrekord", "Record de greutate")
+        "Becsült 1RM rekord" -> Triple("Estimated 1RM record", "Geschätzter 1RM-Rekord", "Record 1RM estimat")
+        "Ismétlésrekord" -> Triple("Rep record", "Wiederholungsrekord", "Record de repetări")
+        "Távolságrekord" -> Triple("Distance record", "Distanzrekord", "Record de distanță")
+        "Rekord" -> Triple("Record", "Rekord", "Record")
+        else -> return null
+    }
+    return when (lang) {
+        AppLanguage.HU -> hungarian
+        AppLanguage.EN -> I18nOverlay.en(en)
+        AppLanguage.DE -> de
+        AppLanguage.RO -> ro
     }
 }
 
@@ -1187,15 +1210,7 @@ data class PrRecordEntry(
 
     fun localizedTypeLabel(lang: AppLanguage): String {
         if (lang == AppLanguage.HU) return typeLabelHu
-        if (typeLabelHu == "Idő / ismétlés rekord") {
-            return when (lang) {
-                AppLanguage.EN -> I18nOverlay.en("Time / rep record")
-                AppLanguage.DE -> "Zeit- / Wiederholungsrekord"
-                AppLanguage.RO -> "Record timp / repetări"
-                AppLanguage.HU -> typeLabelHu
-            }
-        }
-        return typeLabelHu
+        return storedHistoryLabel(typeLabelHu, lang) ?: typeLabelHu
     }
 
     fun localizedNewLabel(lang: AppLanguage): String {

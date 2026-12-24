@@ -18,12 +18,18 @@ internal fun LoggedWorkoutEntry.localWorkoutDate(zone: ZoneId = ZoneId.systemDef
 }
 
 /** Format the canonical instant in device-local time; legacy rows retain their label. */
-internal fun LoggedWorkoutEntry.localWorkoutDateTimeLabel(zone: ZoneId = ZoneId.systemDefault()): String {
+internal fun LoggedWorkoutEntry.localWorkoutDateTimeLabel(zone: ZoneId = ZoneId.systemDefault()): String =
+    formatLocalStart(savedStartIso, zone) ?: dateLabelHu
+
+/** A stored start as the device-local "yyyy-MM-dd HH:mm"; unknown formats keep their own text. */
+internal fun localStartLabel(started: String, zone: ZoneId = ZoneId.systemDefault()): String =
+    formatLocalStart(started, zone) ?: started.take(16).replace('T', ' ')
+
+private fun formatLocalStart(started: String, zone: ZoneId): String? {
     val formatter = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
-    return runCatching { Instant.parse(savedStartIso).atZone(zone).format(formatter) }.getOrNull()
-        ?: runCatching { java.time.OffsetDateTime.parse(savedStartIso).atZoneSameInstant(zone).format(formatter) }.getOrNull()
-        ?: runCatching { LocalDateTime.parse(savedStartIso.replace(' ', 'T')).format(formatter) }.getOrNull()
-        ?: dateLabelHu
+    return runCatching { Instant.parse(started).atZone(zone).format(formatter) }.getOrNull()
+        ?: runCatching { java.time.OffsetDateTime.parse(started).atZoneSameInstant(zone).format(formatter) }.getOrNull()
+        ?: runCatching { LocalDateTime.parse(started.replace(' ', 'T')).format(formatter) }.getOrNull()
 }
 
 private fun parseFlexibleWorkoutDate(raw: String): LocalDate? {

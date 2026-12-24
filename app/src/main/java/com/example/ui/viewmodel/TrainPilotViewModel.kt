@@ -975,24 +975,9 @@ class TrainPilotViewModel : ViewModel() {
                 loadedLoosePhotoCount = com.repforge.app.NativeLoosePhotos.count(database)
             } catch (_: Throwable) {}
 
-            var loadedWeeklyGoal = 0
-            var loadedStepsGoal = 0
-            var loadedGoalPeriod = com.example.model.WorkoutGoalPeriod.WEEKLY
-            try {
-                val goalsDoc = database.keyValueDocumentDao().getDocument("native:userGoals")
-                if (goalsDoc != null && goalsDoc.json.isNotBlank()) {
-                    val gObj = JSONObject(goalsDoc.json)
-                    loadedWeeklyGoal = if (gObj.has("workoutGoalTarget")) gObj.optInt("workoutGoalTarget", 0)
-                        else gObj.optInt("weeklyGoalTarget", 0)
-                    loadedStepsGoal = gObj.optInt("stepsGoal", 0)
-                    val periodStr = gObj.optString("workoutGoalPeriod", "")
-                    if (periodStr.isNotBlank()) {
-                        loadedGoalPeriod = runCatching {
-                            com.example.model.WorkoutGoalPeriod.valueOf(periodStr.uppercase())
-                        }.getOrDefault(com.example.model.WorkoutGoalPeriod.WEEKLY)
-                    }
-                }
-            } catch (_: Throwable) {}
+            val goals = loadSavedGoals(database)
+            // Without a goal of the user's own, the profile's weekly training days are the target.
+            val defaultGoal = savedProfile.optInt("daysPerWeek").takeIf { it in 1..7 }
 
             // 4b. Read persisted calendar schedule & undo stack from Room
             val plannerSettings = runCatching {
@@ -1227,12 +1212,13 @@ class TrainPilotViewModel : ViewModel() {
                         loggedWorkouts = mappedWorkouts,
                         privatePhotoCount = mappedWorkouts.sumOf { it.photoCount } +
                             loadedWeightLogs.sumOf { it.photoCount } + loadedLoosePhotoCount,
-                        workoutGoalPeriod = loadedGoalPeriod,
-                        workoutGoalTarget = if (loadedWeeklyGoal > 0) loadedWeeklyGoal else st.workoutGoalTarget,
-                        workoutGoalCompleted = mappedWorkouts.workoutsInPeriodToDate(loadedGoalPeriod, LocalDate.now()).size,
+                        workoutGoalPeriod = goals.period,
+                        workoutGoalTarget = goals.workouts ?: defaultGoal ?: st.workoutGoalTarget,
+                        workoutGoalSaved = goals.workouts != null,
+                        workoutGoalCompleted = mappedWorkouts.workoutsInPeriodToDate(goals.period, LocalDate.now()).size,
                         weeklyGoalCompleted = mappedWorkouts.workoutsInCalendarWeekToDate(LocalDate.now()).size,
-                        weeklyGoalTarget = if (loadedWeeklyGoal > 0) loadedWeeklyGoal else st.weeklyGoalTarget,
-                        stepsGoal = if (loadedStepsGoal > 0) loadedStepsGoal else st.stepsGoal,
+                        weeklyGoalTarget = goals.workouts ?: defaultGoal ?: st.weeklyGoalTarget,
+                        stepsGoal = goals.steps ?: st.stepsGoal,
                         currentBodyWeightKg = if (latestWeightKg > 0f) latestWeightKg else st.currentBodyWeightKg,
                         bodyWeightLogs = loadedWeightLogs,
                         dailySteps = if (sameHealthSource) stepsVal else st.dailySteps,

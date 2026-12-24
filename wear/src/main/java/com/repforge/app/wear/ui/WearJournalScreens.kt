@@ -177,7 +177,7 @@ internal fun MiniJournalDetailScreen(
                     val details = buildList {
                         if (set.reps.isNotBlank()) add("${set.reps} ${wearText("ism.")}")
                         if (set.weight != null && set.weight > 0.0)
-                            add("${miniNumber(set.weight, 1)} kg")
+                            add("${wearJournalWeight(set.weight)} kg")
                         if (
                             set.leftSeconds != null &&
                                 set.rightSeconds != null &&
@@ -203,3 +203,8 @@ internal fun MiniJournalDetailScreen(
         centerItem { Pill(backLabel, tone = Secondary, onClick = onBack) }
     }
 }
+
+/** One decimal as before, a second one only when the recorded weight has it (61.25 kg). */
+internal fun wearJournalWeight(value: Double): String =
+    java.text.NumberFormat.getNumberInstance(java.util.Locale.forLanguageTag("hu-HU"))
+        .apply { isGroupingUsed = false; minimumFractionDigits = 1; maximumFractionDigits = 2 }.format(value)

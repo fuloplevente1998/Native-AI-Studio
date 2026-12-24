@@ -33,3 +33,7 @@ internal class WearRotaryEditor212 {
                 (workout.automation?.counting != true || workout.automation.paused)
     }
 }
+
+/** A weight written back to the workout keeps its quarter-kilo (and finer) precision. */
+internal fun wearStoredWeight(value: Double): String =
+    java.math.BigDecimal.valueOf(value).setScale(4, java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()

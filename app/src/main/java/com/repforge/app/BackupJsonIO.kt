@@ -15,6 +15,8 @@ import java.io.OutputStreamWriter
 import java.io.Reader
 import java.io.Writer
 
+internal class BackupTooLargeException : IOException("Backup exceeds maximum size")
+
 /** JSON trees remain shared; never materialize a second whole-document string/byte array. */
 internal object BackupJsonIO {
     fun read(reader: Reader): Any = JsonReader(reader).use { json ->
@@ -94,7 +96,7 @@ internal object BackupJsonIO {
                 }
                 fun checkSize(length: Int) {
                     count += length
-                    if (count > maxBytes) throw IOException("Backup exceeds maximum size")
+                    if (count > maxBytes) throw BackupTooLargeException()
                 }
             }
             val writer = OutputStreamWriter(bounded, Charsets.UTF_8).buffered()

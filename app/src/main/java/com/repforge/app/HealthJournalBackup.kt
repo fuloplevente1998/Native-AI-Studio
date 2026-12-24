@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.IOException
 import java.util.UUID
 import com.repforge.app.HealthJournalStore.Companion.HC
 import com.repforge.app.HealthJournalStore.Companion.BLE
@@ -12,6 +13,33 @@ import com.repforge.app.HealthJournalStore.Companion.SAMSUNG
 import com.repforge.app.HealthJournalStore.Companion.LOCK
 import com.repforge.app.HealthJournalStore.Companion.time
 import com.repforge.app.HealthJournalStore.Companion.text
+
+/** Largest health journal a portable backup may carry. */
+private const val PORTABLE_CHARS = 18 * 1024 * 1024
+private val SYNC_KEYS = arrayOf("lastSyncAt", "lastFullSyncAt", "lastAttemptAt", "lastSyncAt_$HC", "lastSyncAt_$SAMSUNG")
+private val ROLLBACK_TABLES = arrayOf("records", "days", "deletions")
+
+internal class HealthJournalTooLargeException : IOException("Health journal exceeds 18 MB")
+
+private fun HealthJournalStore.readSyncMeta(db: SQLiteDatabase): JSONObject {
+    val sync = JSONObject()
+    for (key in SYNC_KEYS) {
+        val value = meta(db, key, "")
+        if (value.isNotEmpty()) sync.put(key, value)
+    }
+    return sync
+}
+
+private fun HealthJournalStore.writeSyncMeta(db: SQLiteDatabase, sync: JSONObject?) {
+    for (key in SYNC_KEYS) {
+        if (sync != null && !sync.isNull(key)) putMeta(db, key, sync.getString(key))
+        else db.delete("meta", "key=?", arrayOf(key))
+    }
+}
+
+private fun dropRollbackCopy(db: SQLiteDatabase) {
+    for (table in ROLLBACK_TABLES) db.execSQL("DROP TABLE IF EXISTS rollback_$table")
+}
 
 @Throws(Exception::class)
 internal fun HealthJournalStore.exportSnapshot(): JSONObject {
@@ -25,9 +53,7 @@ internal fun HealthJournalStore.exportSnapshot(): JSONObject {
             while (c.moveToNext()) {
                 val json = c.getString(0)
                 size += json.length
-                if (size > 18 * 1024 * 1024) {
-                    throw IllegalStateException("Health export exceeds 18 MB; choose a shorter period in a future export")
-                }
+                if (size > PORTABLE_CHARS) throw HealthJournalTooLargeException()
                 records.put(JSONObject(json))
             }
         }
@@ -47,13 +73,12 @@ internal fun HealthJournalStore.exportSnapshot(): JSONObject {
                 deleted.put(JSONObject().put("recordId", c.getString(0)).put("deletedMs", c.getLong(1)))
             }
         }
-        val sync = JSONObject()
-        for (key in arrayOf("lastSyncAt", "lastFullSyncAt", "lastAttemptAt", "lastSyncAt_$HC", "lastSyncAt_$SAMSUNG")) {
-            val value = meta(db, key, "")
-            if (value.isNotEmpty()) sync.put(key, value)
+        out.put("records", records).put("days", days).put("deletions", deleted).put("syncMeta", readSyncMeta(db))
+        try {
+            BackupJsonIO.requireWithinCharacters(out, PORTABLE_CHARS)
+        } catch (_: IOException) {
+            throw HealthJournalTooLargeException()
         }
-        out.put("records", records).put("days", days).put("deletions", deleted).put("syncMeta", sync)
-        BackupJsonIO.requireWithinCharacters(out, 18 * 1024 * 1024)
         out
     }
 }
@@ -69,7 +94,7 @@ private fun HealthJournalStore.replace(db: SQLiteDatabase, snapshot: JSONObject)
     if (records.length() > 100_000 || days.length() > 20_000) {
         throw IllegalArgumentException("Health backup too large")
     }
-    BackupJsonIO.requireWithinCharacters(snapshot, 18 * 1024 * 1024)
+    BackupJsonIO.requireWithinCharacters(snapshot, PORTABLE_CHARS)
     db.delete("records", null, null)
     db.delete("days", null, null)
     db.delete("deletions", null, null)
@@ -96,14 +121,7 @@ private fun HealthJournalStore.replace(db: SQLiteDatabase, snapshot: JSONObject)
         }
         saveDay(db, d.getString("day"), channel, source, d.getJSONObject("data"))
     }
-    val sync = snapshot.optJSONObject("syncMeta")
-    for (key in arrayOf("lastSyncAt", "lastFullSyncAt", "lastAttemptAt", "lastSyncAt_$HC", "lastSyncAt_$SAMSUNG")) {
-        if (sync != null && !sync.isNull(key)) {
-            putMeta(db, key, sync.getString(key))
-        } else {
-            db.delete("meta", "key=?", arrayOf(key))
-        }
-    }
+    writeSyncMeta(db, snapshot.optJSONObject("syncMeta"))
     putMeta(db, "migrated_v1", "true")
 }
 
@@ -113,7 +131,6 @@ internal fun HealthJournalStore.prepareRestore(snapshot: JSONObject): String {
         if (meta(db, "restore_pending", "").isNotEmpty()) {
             throw IllegalStateException("Restore already pending")
         }
-        val old = exportSnapshot()
         db.execSQL("SAVEPOINT validate_health")
         try {
             replace(db, snapshot)
@@ -122,7 +139,11 @@ internal fun HealthJournalStore.prepareRestore(snapshot: JSONObject): String {
             db.execSQL("RELEASE validate_health")
         }
         val token = UUID.randomUUID().toString()
-        putSnapshot(db, "restore_old", old)
+        // The device's own journal is kept as table copies: it has no portable size limit
+        // and is never held in memory, so a large journal does not block a restore.
+        dropRollbackCopy(db)
+        for (table in ROLLBACK_TABLES) db.execSQL("CREATE TABLE rollback_$table AS SELECT * FROM $table")
+        putMeta(db, "restore_old_sync", readSyncMeta(db).toString())
         putSnapshot(db, "restore_next", snapshot)
         putMeta(db, "restore_pending", token)
         token
@@ -141,17 +162,30 @@ internal fun HealthJournalStore.installRestore(token: String) {
     }
 }
 
+private fun HealthJournalStore.rollBack(db: SQLiteDatabase) {
+    val copied = db.rawQuery("SELECT 1 FROM sqlite_master WHERE type='table' AND name='rollback_records'", null)
+        .use { it.moveToFirst() }
+    // A restore left pending by an older app version holds its old data as a JSON snapshot.
+    if (!copied) return replace(db, readSnapshot(db, "restore_old"))
+    for (table in ROLLBACK_TABLES) {
+        db.delete(table, null, null)
+        db.execSQL("INSERT INTO $table SELECT * FROM rollback_$table")
+    }
+    db.delete("dirty_days", null, null)
+    writeSyncMeta(db, JSONObject(meta(db, "restore_old_sync", "{}")))
+    putMeta(db, "migrated_v1", "true")
+}
+
 @Throws(Exception::class)
 internal fun HealthJournalStore.finishRestore(token: String, commit: Boolean) {
     transaction { db ->
         if (token != meta(db, "restore_pending", "")) {
             throw IllegalArgumentException("Invalid restore token")
         }
-        if (!commit) {
-            replace(db, readSnapshot(db, "restore_old"))
-        }
-        db.delete("meta_parts", "key IN ('restore_old','restore_next')", null)
-        db.delete("meta", "key IN ('restore_pending','restore_old','restore_next')", null)
+        if (!commit) rollBack(db)
+        dropRollbackCopy(db)
+        db.delete("meta_parts", "key IN ('restore_old','restore_next','restore_old_sync')", null)
+        db.delete("meta", "key IN ('restore_pending','restore_old','restore_next','restore_old_sync')", null)
         putMeta(db, "generation", (generation() + 1L).toString())
         null
     }
@@ -172,6 +206,7 @@ internal fun HealthJournalStore.erase() {
         db.delete("meta", null, null)
         db.delete("deletions", null, null)
         db.delete("dirty_days", null, null)
+        dropRollbackCopy(db)
         putMeta(db, "generation", epoch.toString())
         putMeta(db, "migrated_v1", "true")
         null
