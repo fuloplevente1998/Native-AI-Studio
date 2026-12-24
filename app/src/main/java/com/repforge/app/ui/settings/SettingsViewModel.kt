@@ -328,13 +328,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             val r = backupManager.exportJsonBackupToUri(uri)
             _uiState.value = _uiState.value.copy(
-                statusMessage = if (r.isSuccess) "JSON mentés sikeres (${r.getOrNull()?.second} bájt)!" + omittedHealthNote() else "Hiba: ${r.exceptionOrNull()?.message}"
+                statusMessage = if (r.isSuccess) "JSON mentés sikeres (${r.getOrNull()?.second} bájt)!" else "Hiba: ${r.exceptionOrNull()?.message}"
             )
         }
     }
-
-    private fun omittedHealthNote() =
-        if (backupManager.healthJournalOmitted) " Az egészségnapló túl nagy, kimaradt." else ""
 
     fun onSafJsonImportCompleted(uri: Uri) {
         if (!canReplaceData()) return
@@ -346,7 +343,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             val r = backupManager.exportZipArchiveToUri(uri)
             _uiState.value = _uiState.value.copy(
-                statusMessage = if (r.isSuccess) "ZIP archívum mentve (${(r.getOrNull()?.second ?: 0L) / 1024} KB)!" + omittedHealthNote() else "Hiba: ${r.exceptionOrNull()?.message}"
+                statusMessage = if (r.isSuccess) "ZIP archívum mentve (${(r.getOrNull()?.second ?: 0L) / 1024} KB)!" else "Hiba: ${r.exceptionOrNull()?.message}"
             )
         }
     }
