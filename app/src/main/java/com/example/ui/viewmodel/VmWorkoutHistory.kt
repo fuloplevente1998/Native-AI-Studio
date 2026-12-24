@@ -50,7 +50,7 @@ internal fun mapLoggedWorkout(
     }
     return LoggedWorkoutEntry(
         id = w.id,
-        dateLabelHu = w.started.take(16).replace('T', ' '),
+        dateLabelHu = com.example.model.localStartLabel(w.started),
         titleHu = w.programName.ifBlank { w.dayName }.ifBlank { "Edzés" },
         programId = w.programId, dayId = if (w.quickWorkout) "" else w.dayId,
         dayName = if (w.quickWorkout) "" else w.dayName,

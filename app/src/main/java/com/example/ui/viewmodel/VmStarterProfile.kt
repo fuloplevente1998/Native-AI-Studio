@@ -128,6 +128,8 @@ fun TrainPilotViewModel.saveInitialProfileAndPlan(
                     userExperienceLevelHu = experienceHu, userWorkoutLocationHu = locationHu,
                     userSelectedEquipmentHu = gearLabels.joinToString(", "), userGearConfigured = gearLabels.isNotEmpty(),
                     userScheduleDaysPerWeek = daysPerWeek,
+                    workoutGoalTarget = if (it.workoutGoalSaved) it.workoutGoalTarget else daysPerWeek.coerceIn(1, 7),
+                    weeklyGoalTarget = if (it.workoutGoalSaved) it.weeklyGoalTarget else daysPerWeek.coerceIn(1, 7),
                     userWorkoutDurationMin = durationMin, userExcludedMusclesHu = excludedMuscles,
                     userExcludedExercisesHu = excludedExercises,
                     programs = if (recommended == null) listOf(newProgram) +

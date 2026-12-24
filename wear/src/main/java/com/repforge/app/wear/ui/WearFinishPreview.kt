@@ -14,7 +14,7 @@ data class WearSummaryOverview(val name: String, val sets: Int, val volumeKg: Do
 
 /** Follow the phone's completed-set volume convention. Timed sets are not repetitions. */
 internal fun wearSummaryOverview(workout: WearWorkout): WearSummaryOverview {
-    val exercises = workout.exercises.mapNotNull { exercise ->
+    val exercises = workout.recordedExercises.mapNotNull { exercise ->
         val sets = exercise.sets.filter { it.done }
         if (sets.isEmpty()) return@mapNotNull null
         val timed = exercise.id == "side-plank" || normalizeUnit(exercise.repUnit).startsWith("mp")

@@ -33,6 +33,9 @@ class WearWorkoutTest {
         assertEquals(listOf("plank"), watch.exercises.map { it.id })
         assertEquals(2, watch.completedSets)
         assertEquals(setOf("plank", "press"), watch.queuedOrRecordedExerciseIds)
+        // The finish preview counts the replaced exercise's recorded set as well.
+        assertEquals(watch.completedSets, wearSummaryOverview(watch).sets)
+        assertEquals(listOf("plank", "press"), watch.recordedExercises.map { it.id })
         assertEquals(removed.toString(), WorkoutSnapshotStore.encode(watch).getJSONArray("exercises").getJSONObject(1).toString())
     }
     @Test fun durationCannotBeNegative() { assertEquals(0, sample().elapsedSeconds(0L)); assertEquals(60, sample().elapsedSeconds(java.time.Instant.parse("2026-10-07T08:01:00Z").toEpochMilli())) }

@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import com.example.model.LoggedWorkoutEntry
 import com.example.model.PrRecordEntry
+import com.example.model.localWorkoutDate
 import org.json.JSONArray
 
 /**
@@ -23,13 +24,17 @@ internal fun loggedPrRecords(workouts: List<LoggedWorkoutEntry>): List<PrRecordE
                 id = "${workout.id}:${o.optString("exerciseId")}:${o.optString("kind")}",
                 exerciseNameHu = name,
                 typeLabelHu = prKindLabel(o.optString("kind")),
-                dateLabel = (workout.savedStartIso.ifBlank { workout.dateLabelHu }).take(10),
+                dateLabel = workout.localDayLabel(),
                 previousLabel = o.optString("previous").ifBlank { "—" },
                 newLabel = o.optString("value")
             )
         }
     }
 }
+
+// The device-local day of the workout (the stored instant is UTC).
+private fun LoggedWorkoutEntry.localDayLabel(): String =
+    localWorkoutDate()?.toString() ?: savedStartIso.ifBlank { dateLabelHu }.take(10)
 
 private fun prKindLabel(kind: String) = when (kind) {
     "maxWeight" -> "Súlyrekord"
@@ -63,7 +68,7 @@ internal fun replayedPrRecords(workouts: List<LoggedWorkoutEntry>): Map<String, 
                 }
             }
         }
-        val date = w.savedStartIso.ifBlank { w.dateLabelHu }.take(10)
+        val date = w.localDayLabel()
         sessionWeight.forEach { (name, best) ->
             val prev = bestWeight[name]
             if (prev != null && best.first > prev) found += PrRecordEntry("${w.id}:$name:maxWeight", name,

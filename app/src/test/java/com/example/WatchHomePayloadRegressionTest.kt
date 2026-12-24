@@ -5,6 +5,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.google.android.gms.wearable.DataMap
 import com.repforge.app.WearSyncRepository
+import com.repforge.app.data.db.CalendarScheduleEntity
 import com.repforge.app.data.db.TrainPilotDatabase
 import com.repforge.app.data.store.TrainPilotUserSettings
 import com.example.ui.theme.TrainPilotPalettes
@@ -18,6 +19,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.ByteArrayOutputStream
+import java.time.LocalDate
 import java.util.zip.GZIPOutputStream
 
 @RunWith(RobolectricTestRunner::class)
@@ -53,6 +55,22 @@ class WatchHomePayloadRegressionTest {
             assertEquals(home.getJSONArray("calendarDays").length(), received.getJSONArray("calendarDays").length())
             assertEquals(8, received.getJSONArray("recentWorkouts").length())
             println("Watch home fixture: decoded=${raw.toByteArray(Charsets.UTF_8).size}, DataMap=${wire.toByteArray().size}")
+        } finally { db.close() }
+    }
+
+    @Test fun cancelledPlansNeitherAppearNorCrowdOutLaterOnes() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val db = Room.inMemoryDatabaseBuilder(context, TrainPilotDatabase::class.java).allowMainThreadQueries().build()
+        try {
+            val today = LocalDate.now()
+            fun entry(id: String, offset: Long, status: String, raw: JSONObject) = CalendarScheduleEntity(
+                id, "", today.plusDays(offset).toString(), "${today.plusDays(offset)}T10:00:00Z",
+                "${today.plusDays(offset)}T11:00:00Z", "program", "Program", "day", "Day", status, 1L, raw.toString())
+            val cancelled = (0 until 30).map { entry("gone-$it", -6L, "skipped", JSONObject().put("cancelled", true)) }
+            db.calendarScheduleDao().upsertEntries(cancelled + entry("kept", 3L, "planned", JSONObject()))
+            val calendar = WearSyncRepository.buildWatchHomeSnapshot(context, database = db).getJSONArray("calendar")
+            assertEquals(1, calendar.length())
+            assertEquals("kept", calendar.getJSONObject(0).getString("scheduleId"))
         } finally { db.close() }
     }
 

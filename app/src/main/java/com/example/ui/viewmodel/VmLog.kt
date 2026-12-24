@@ -1,5 +1,6 @@
 package com.example.ui.viewmodel
 
+import com.example.model.localWorkoutDate
 import com.example.model.MainTab
 import com.example.model.SubScreen
 import kotlinx.coroutines.flow.update
@@ -52,7 +53,7 @@ fun TrainPilotViewModel.openCalendarEventWorkoutDetail(eventId: String) {
         ?: if (event != null && targetEventDate.isNotBlank()) {
             val sameDateUnboundWorkouts = state.loggedWorkouts.filter { entry ->
                 if (entry.scheduleId.isNotBlank() && entry.scheduleId != eventId) return@filter false
-                val entryDate = entry.savedStartIso.take(10).ifBlank {
+                val entryDate = entry.localWorkoutDate()?.toString() ?: entry.savedStartIso.take(10).ifBlank {
                     entry.dateLabelHu.take(10).replace(". ", "-").replace('.', '-').trim('-')
                 }
                 entryDate == targetEventDate

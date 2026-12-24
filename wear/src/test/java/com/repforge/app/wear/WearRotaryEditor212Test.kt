@@ -24,6 +24,20 @@ class WearRotaryEditor212Test {
         assertEquals(Int.MAX_VALUE.toDouble(),WearRotaryEditor212.adjust(Int.MAX_VALUE.toDouble(),1.0,20),0.0)
         assertEquals(0.0,WearRotaryEditor212.adjust(Double.NaN,1.0,1),0.0)
     }
+    @Test fun storedWeightKeepsFineIncrementsAndDropsFloatNoise() {
+        assertEquals("61.25",wearStoredWeight(61.25))
+        assertEquals("61.75",wearStoredWeight(61.25+.5))
+        assertEquals("0.125",wearStoredWeight(.125))
+        assertEquals("60",wearStoredWeight(60.0))
+        assertEquals("100",wearStoredWeight(99.5+.5))
+        assertEquals("0",wearStoredWeight(0.0))
+        assertEquals("61.2",wearStoredWeight(61.2f.toDouble()))
+    }
+    @Test fun journalWeightShowsTheSecondDecimalOnlyWhenRecorded() {
+        assertEquals("42,0",wearJournalWeight(42.0))
+        assertEquals("57,5",wearJournalWeight(57.5))
+        assertEquals("61,25",wearJournalWeight(61.25))
+    }
     @Test fun staleEditorsNeverFollowSetExerciseOrWorkoutChangesButReconnectKeepsTarget() {
         val w=workout();val target=WearRotaryEditor212.target(w)
         assertTrue(WearRotaryEditor212.editable(w,target))

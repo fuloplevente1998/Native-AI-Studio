@@ -394,3 +394,28 @@ internal fun TrainPilotViewModel.mapProgramRows(programs: List<ProgramEntity>, d
             )
         }
 }
+
+/** The user's own goals from `native:userGoals`; a missing or unusable value stays null. */
+internal data class SavedGoals(
+    val workouts: Int? = null,
+    val steps: Int? = null,
+    val period: com.example.model.WorkoutGoalPeriod = com.example.model.WorkoutGoalPeriod.WEEKLY
+)
+
+internal suspend fun loadSavedGoals(database: TrainPilotDatabase): SavedGoals = try {
+    val json = database.keyValueDocumentDao().getDocument("native:userGoals")?.json.orEmpty()
+    if (json.isBlank()) SavedGoals() else {
+        val goals = JSONObject(json)
+        val workouts = if (goals.has("workoutGoalTarget")) goals.optInt("workoutGoalTarget", 0)
+            else goals.optInt("weeklyGoalTarget", 0)
+        SavedGoals(
+            workouts = workouts.takeIf { it > 0 },
+            steps = goals.optInt("stepsGoal", 0).takeIf { it > 0 },
+            period = runCatching {
+                com.example.model.WorkoutGoalPeriod.valueOf(goals.optString("workoutGoalPeriod", "").uppercase())
+            }.getOrDefault(com.example.model.WorkoutGoalPeriod.WEEKLY)
+        )
+    }
+} catch (_: Throwable) {
+    SavedGoals()
+}

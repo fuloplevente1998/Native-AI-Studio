@@ -257,7 +257,7 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                     items(targets, key = { "target_" + it.id }) { target ->
                         TrainPilotOutlinedButton(enabled = !busy, onClick = { resolve(target.id, false) },
                             modifier = Modifier.fillMaxWidth()) {
-                            Text("${target.programName.ifBlank { target.dayName }} · ${target.started.take(16).replace('T', ' ')}")
+                            Text("${target.programName.ifBlank { target.dayName }} · ${com.example.model.localStartLabel(target.started)}")
                         }
                     }
                     item(key = "separate") {

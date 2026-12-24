@@ -206,6 +206,31 @@ fun TrainPilotViewModel.toggleAutoMode(enabled: Boolean) {
 
 fun TrainPilotViewModel.deleteSet(setNumber: Int) {
     if (!canEditActiveSets()) return
+    val current = _uiState.value
+    val target = current.activeSets.firstOrNull { it.setNumber == setNumber } ?: return
+    // The native store never drops a recorded set, and an exercise keeps at least one set.
+    // Refuse before the draft changes, so the screen cannot drift from the saved workout.
+    val refusal = when {
+        target.completed -> tr(
+            "Kész sorozat nem törölhető – előbb vedd ki a pipát.",
+            "A completed set can't be deleted – uncheck it first.",
+            "Ein abgeschlossener Satz kann nicht gelöscht werden – entferne zuerst den Haken.",
+            "O serie finalizată nu poate fi ștearsă – debifeaz-o mai întâi.",
+            current.language
+        )
+        current.activeSets.size <= 1 -> tr(
+            "Legalább egy sorozatnak meg kell maradnia.",
+            "At least one set must remain.",
+            "Mindestens ein Satz muss bleiben.",
+            "Trebuie să rămână cel puțin o serie.",
+            current.language
+        )
+        else -> null
+    }
+    if (refusal != null) {
+        showBannerMessage(refusal)
+        return
+    }
     _uiState.update { state ->
         val remaining = state.activeSets.filter { it.setNumber != setNumber }
         val renumbered = remaining.mapIndexed { idx, item ->

@@ -241,6 +241,7 @@ fun TrainPilotViewModel.updateGoals(
                         it.copy(
                             workoutGoalPeriod = period,
                             workoutGoalTarget = cleanWorkouts,
+                            workoutGoalSaved = true,
                             workoutGoalCompleted = it.loggedWorkouts.workoutsInPeriodToDate(period, LocalDate.now()).size,
                             weeklyGoalTarget = cleanWorkouts,
                             weeklyGoalCompleted = if (period == com.example.model.WorkoutGoalPeriod.WEEKLY) it.loggedWorkouts.workoutsInCalendarWeekToDate(LocalDate.now()).size

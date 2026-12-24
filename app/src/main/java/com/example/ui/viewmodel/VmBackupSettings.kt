@@ -26,7 +26,12 @@ fun TrainPilotViewModel.exportBackup(context: Context, uri: Uri, format: String)
         val manager = BackupRestoreManager(context)
         if (format.equals("ZIP", ignoreCase = true)) manager.exportZipArchiveToUri(uri).getOrThrow()
         else manager.exportJsonBackupToUri(uri).getOrThrow()
-        studioModesText("A mentés elkészült.", "Backup saved.", "Sicherung gespeichert.", "Backup-ul a fost salvat.")
+        if (manager.healthJournalOmitted) studioModesText(
+            "A mentés elkészült, de az egészségnapló túl nagy, ezért kimaradt.",
+            "Backup saved. The health journal is too large and was left out.",
+            "Sicherung gespeichert. Das Gesundheitsprotokoll ist zu groß und fehlt.",
+            "Backup salvat. Jurnalul de sănătate este prea mare și a fost omis.")
+        else studioModesText("A mentés elkészült.", "Backup saved.", "Sicherung gespeichert.", "Backup-ul a fost salvat.")
     }
 }
 

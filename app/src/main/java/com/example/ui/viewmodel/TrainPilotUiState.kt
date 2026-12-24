@@ -226,10 +226,12 @@ data class TrainPilotUiState(
     // Home Screen State (Mockup 1/4 #1 + main Home)
     val homeDemoMode: HomeDemoMode = HomeDemoMode.PLANNED_NEXT,
     val workoutGoalPeriod: com.example.model.WorkoutGoalPeriod = com.example.model.WorkoutGoalPeriod.WEEKLY,
-    val workoutGoalTarget: Int = 15,
+    val workoutGoalTarget: Int = 3,
+    /** False until the user has saved a goal of their own; the profile's weekly days fill in until then. */
+    val workoutGoalSaved: Boolean = false,
     val workoutGoalCompleted: Int = 0,
     val weeklyGoalCompleted: Int = 0,
-    val weeklyGoalTarget: Int = 15,
+    val weeklyGoalTarget: Int = 3,
     val showGoalsDialog: Boolean = false,
     val showPersonalPlannerModal: Boolean = false,
     val showQuickWorkoutSheet: Boolean = false,

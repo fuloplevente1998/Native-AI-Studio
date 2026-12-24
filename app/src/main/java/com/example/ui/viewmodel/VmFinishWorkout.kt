@@ -125,7 +125,7 @@ fun TrainPilotViewModel.finishAndSaveWorkout() {
 
                     val newEntry = LoggedWorkoutEntry(
                         id = finalWorkoutId,
-                        dateLabelHu = dbW.started.take(16).replace('T', ' '),
+                        dateLabelHu = com.example.model.localStartLabel(dbW.started),
                         titleHu = dbW.programName.ifBlank { workoutTitle },
                         programId = dbW.programId, dayId = if (dbW.quickWorkout) "" else dbW.dayId,
                         dayName = if (dbW.quickWorkout) "" else dbW.dayName,

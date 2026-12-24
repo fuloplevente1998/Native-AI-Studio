@@ -915,7 +915,9 @@ object WearSyncRepository {
             val today = LocalDate.now()
             val fromDate = today.minusDays(7).toString()
             val toDate = today.plusDays(21).toString()
-            val scheduleRows = db.calendarScheduleDao().getEntriesInRange(fromDate, toDate).take(28)
+            // Deleted/replaced plans are kept as cancelled tombstones; they are neither shown nor counted.
+            val scheduleRows = db.calendarScheduleDao().getEntriesInRange(fromDate, toDate)
+                .filterNot { com.repforge.app.ui.calendar.NativeCalendarRepository.cancelled(it) }.take(28)
             val calendarArray = JSONArray()
             var recommendedJson: JSONObject? = null
 

@@ -13,6 +13,10 @@ import com.repforge.app.NativeCloudPhotoStage
 import com.repforge.app.NativeDataReplacement
 import com.repforge.app.NativeReplacementJournal
 import com.repforge.app.HealthJournalStore
+import com.repforge.app.HealthJournalTooLargeException
+import com.repforge.app.finishRestore
+import com.repforge.app.installRestore
+import com.repforge.app.prepareRestore
 import com.repforge.app.NativeHealthBackupGate
 import com.repforge.app.data.db.TrainPilotDatabase
 import com.repforge.app.data.db.BodyWeightEntryEntity
@@ -246,6 +250,39 @@ class BackupImportValidationRegressionTest {
         assertFalse(JSONObject(file.readText()).has("nativeHealthJournal"))
         val records = awaitNative { HealthJournalStore.get(context).exportSnapshot().getJSONArray("records") }
         assertEquals("private-health", records.getJSONObject(0).getString("recordId"))
+    }
+
+    @Test fun oversizedHealthJournalBlocksNeitherBackupNorRestoreRollback() {
+        val filler = "h".repeat(1_600_000)
+        awaitNative {
+            val health = HealthJournalStore.get(context)
+            val rows = JSONArray()
+            repeat(13) { rows.put(healthRecord("big-$it", it).apply { getJSONObject("data").put("note", filler) }) }
+            health.importRecords(rows, health.generation())
+            TrainPilotSettingsStore(context).setHealthBackupConsent(true)
+            assertThrows(HealthJournalTooLargeException::class.java) { health.exportSnapshot() }
+        }
+        val file = File(context.cacheDir, "large-health.json")
+        val manager = BackupRestoreManager(context)
+        val result = awaitNative { manager.exportJsonBackupToUri(Uri.fromFile(file)) }
+        assertTrue(result.exceptionOrNull()?.message ?: "export failed", result.isSuccess)
+        assertTrue(manager.healthJournalOmitted)
+        val written = JSONObject(file.readText())
+        assertFalse(written.has("nativeHealthJournal"))
+        assertFalse(written.getBoolean("healthIncluded"))
+
+        awaitNative {
+            val health = HealthJournalStore.get(context)
+            fun count() = health.readableDatabase.rawQuery("SELECT COUNT(*) FROM records", null)
+                .use { it.moveToFirst(); it.getInt(0) }
+            val incoming = JSONObject().put("schemaVersion", 1).put("records", JSONArray().put(healthRecord("incoming", 1)))
+                .put("days", JSONArray()).put("deletions", JSONArray())
+            val token = health.prepareRestore(incoming)
+            health.installRestore(token)
+            assertEquals(1, count())
+            health.finishRestore(token, false)
+            assertEquals(13, count())
+        }
     }
 
     private val scheduledRows = listOf(

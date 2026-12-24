@@ -70,6 +70,9 @@ data class WearWorkout(
         (duration/1000L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
     } catch (_: Exception) { 0 }
 
+    /** The active exercises and the replaced ones that keep recorded sets: all of them are saved. */
+    val recordedExercises: List<WearExercise>
+        get() = exercises + removedExerciseRows.map { WorkoutSnapshotStore.parseExercise(JSONObject(it)) }
     val completedSets: Int = exercises.sumOf { ex -> ex.sets.count { it.done } } +
         removedExerciseRows.sumOf { raw ->
             val rows = JSONObject(raw).getJSONArray("sets")
@@ -299,6 +302,39 @@ object WorkoutSnapshotStore {
         return prefs.edit().putString(SNAPSHOT,raw).commit()
     }
 
+    internal fun parseExercise(exercise: JSONObject): WearExercise {
+        val setArray = exercise.optJSONArray("sets")
+        val sets = buildList {
+            if (setArray != null) for (j in 0 until setArray.length()) {
+                val set = setArray.optJSONObject(j) ?: continue
+                add(
+                    WearSet(
+                        number = set.optInt("set", j + 1),
+                        reps = set.opt("reps")?.toString().orEmpty(),
+                        weight = set.opt("weight")?.toString().orEmpty(),
+                        done = set.optBoolean("done", false),
+                        leftSeconds = set.optInt("leftSeconds", 0),
+                        rightSeconds = set.optInt("rightSeconds", 0),
+                        distanceMeters = set.optDouble("distanceMeters", 0.0),
+                        setId = set.optString("setId"),
+                        actualRir = actualRir229(set)
+                    )
+                )
+            }
+        }
+        return WearExercise(
+            id = exercise.optString("id"),
+            name = exercise.optString("name", exercise.optString("id")),
+            loadType = exercise.optString("loadType"),
+            repUnit = exercise.optString("repUnit"),
+            measurementType = exercise.optString("measurementType"),
+            sets = sets,
+            targetReps = exercise.optString("targetReps"),
+            actualRir = actualRir229(exercise),
+            setRir229 = exercise.optBoolean("setRir229", false)
+        )
+    }
+
     fun parse(raw: String): WearWorkout? {
         return try {
             val root = JSONObject(raw)
@@ -308,38 +344,7 @@ object WorkoutSnapshotStore {
             val exercises = buildList {
                 for (i in 0 until activeCount) {
                     val exercise = source.optJSONObject(i) ?: continue
-                    val setArray = exercise.optJSONArray("sets")
-                    val sets = buildList {
-                        if (setArray != null) for (j in 0 until setArray.length()) {
-                            val set = setArray.optJSONObject(j) ?: continue
-                            add(
-                                WearSet(
-                                    number = set.optInt("set", j + 1),
-                                    reps = set.opt("reps")?.toString().orEmpty(),
-                                    weight = set.opt("weight")?.toString().orEmpty(),
-                                    done = set.optBoolean("done", false),
-                                    leftSeconds = set.optInt("leftSeconds", 0),
-                                    rightSeconds = set.optInt("rightSeconds", 0),
-                                    distanceMeters = set.optDouble("distanceMeters", 0.0),
-                                    setId = set.optString("setId"),
-                                    actualRir = actualRir229(set)
-                                )
-                            )
-                        }
-                    }
-                    add(
-                        WearExercise(
-                            id = exercise.optString("id"),
-                            name = exercise.optString("name", exercise.optString("id")),
-                            loadType = exercise.optString("loadType"),
-                            repUnit = exercise.optString("repUnit"),
-                            measurementType = exercise.optString("measurementType"),
-                            sets = sets,
-                            targetReps = exercise.optString("targetReps"),
-                            actualRir = actualRir229(exercise),
-                            setRir229 = exercise.optBoolean("setRir229", false)
-                        )
-                    )
+                    add(parseExercise(exercise))
                 }
             }
             if (exercises.isEmpty()) return null

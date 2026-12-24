@@ -47,8 +47,9 @@ internal object StudioWorkoutJournalDisplay {
             }
         }
         if (row.weightKg > 0f && row.reps > 0) {
-            val weight = if (row.weightKg % 1f == 0f) row.weightKg.toInt().toString()
-                else String.format(Locale.forLanguageTag(localeTag), "%.1f", row.weightKg)
+            // Up to two decimals: quarter-kilo plates (61.25 kg) must not read as 61.3.
+            val weight = java.text.NumberFormat.getNumberInstance(Locale.forLanguageTag(localeTag))
+                .apply { isGroupingUsed = false; maximumFractionDigits = 2 }.format(row.weightKg.toDouble())
             return "$weight kg × ${row.reps}"
         }
         if (row.reps > 0) return when (lang) {

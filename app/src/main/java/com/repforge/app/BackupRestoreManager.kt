@@ -172,18 +172,42 @@ class BackupRestoreManager(context: Context) {
         return ids
     }
 
+    /** True after the last export left the health journal out because it did not fit. */
+    var healthJournalOmitted = false
+        private set
+
+    /** Writes backup.json. An oversized health journal never blocks the rest of the data. */
+    private suspend fun writeBackupJson(file: File, includeHealth: Boolean): JSONObject {
+        healthJournalOmitted = false
+        val health = if (!includeHealth) null else try {
+            HealthJournalStore.get(appContext).exportSnapshot()
+        } catch (_: HealthJournalTooLargeException) {
+            healthJournalOmitted = true
+            null
+        }
+        val data = migrator.exportBackupJson(includeHealth, health)
+        if (healthJournalOmitted) data.put("healthIncluded", false)
+        try {
+            BackupJsonIO.writeFile(file, data, JSON_LIMIT)
+        } catch (tooLarge: BackupTooLargeException) {
+            // The journal fits on its own but not together with everything else.
+            if (!data.has("nativeHealthJournal")) throw tooLarge
+            data.remove("nativeHealthJournal")
+            data.put("healthIncluded", false)
+            healthJournalOmitted = true
+            BackupJsonIO.writeFile(file, data, JSON_LIMIT)
+        }
+        return data
+    }
+
     /** Exports JSON backup to a user-selected SAF Uri and verifies the written bytes by reading back. */
     suspend fun exportJsonBackupToUri(uri: Uri): Result<Pair<String, Int>> = withContext(Dispatchers.IO) {
         NativeHealthBackupGate.begin()
         try {
             val settings = settingsStore.current()
-            val healthSnapshot = if (settings.healthBackupConsent) {
-                HealthJournalStore.get(appContext).exportSnapshot()
-            } else null
-            val jsonObj = migrator.exportBackupJson(settings.healthBackupConsent, healthSnapshot)
             val staged = File.createTempFile("trainpilot-json-", ".json", appContext.cacheDir)
             try {
-                BackupJsonIO.writeFile(staged, jsonObj, JSON_LIMIT)
+                writeBackupJson(staged, settings.healthBackupConsent)
                 appContext.contentResolver.openOutputStream(uri, "w").use { out ->
                     if (out == null) throw IOException("Nem nyitható meg írásra.")
                     FileInputStream(staged).use { ArchiveIO.copy(it, out, JSON_LIMIT.toLong()) }
@@ -396,13 +420,9 @@ class BackupRestoreManager(context: Context) {
         var stagedJson: File? = null
         try {
             val settings = settingsStore.current()
-            val healthSnapshot = if (settings.healthBackupConsent) {
-                HealthJournalStore.get(appContext).exportSnapshot()
-            } else null
-            val data = migrator.exportBackupJson(settings.healthBackupConsent, healthSnapshot)
             val jsonFile = File.createTempFile("trainpilot-payload-", ".json", appContext.cacheDir)
             stagedJson = jsonFile
-            BackupJsonIO.writeFile(jsonFile, data, JSON_LIMIT)
+            val data = writeBackupJson(jsonFile, settings.healthBackupConsent)
             val manifest = JSONObject()
                 .put("format", "TrainPilotArchive")
                 .put("version", 1)

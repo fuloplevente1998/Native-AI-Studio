@@ -94,8 +94,10 @@ internal object NativeProgressQuery {
                 if (!result.isFinite() || result <= 0.0) continue
                 val old = best[row.workoutId]
                 if (old == null || result > old.e1rmKg) {
+                    // The point is labelled with the local day; the stored start is UTC.
                     best[row.workoutId] = Exercise1RmPointUiModel(
-                        row.started.take(10), row.weightKg, reps, result)
+                        java.time.Instant.ofEpochMilli(row.startedEpochMs).atZone(zone).toLocalDate().toString(),
+                        row.weightKg, reps, result)
                 }
             }
             val last = page.last()

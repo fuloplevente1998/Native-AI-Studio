@@ -41,6 +41,8 @@ class StudioWorkoutJournalDisplayTest {
 
     @Test fun strengthStillShowsRealLoadAndRepetitions() {
         assertEquals("42 kg × 8", StudioWorkoutJournalDisplay.setLabel(set(weight = 42f, reps = 8), "reps", "rep", false))
+        assertEquals("57,5 kg × 8", StudioWorkoutJournalDisplay.setLabel(set(weight = 57.5f, reps = 8), "reps", "rep", false))
+        assertEquals("61,25 kg × 8", StudioWorkoutJournalDisplay.setLabel(set(weight = 61.25f, reps = 8), "reps", "rep", false))
     }
 
     @Test fun bodyweightAndTimeHaveTheirOwnUnits() {
