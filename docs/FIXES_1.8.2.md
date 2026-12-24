@@ -1,6 +1,6 @@
 # TrainPilot 1.8.1 utáni átnézés – javítások
 
-A verziószám még nincs emelve. Az „Állapot” a kódra vonatkozik; a fordítás és a tesztek a GitHub Actionsben futnak, a készülékes próba külön lépés.
+A verziószám még nincs emelve. A javítások kódja a `7f17db5` commiton zöld a GitHub Actionsben (futás `51626043288`, 1930 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
 
 | # | Hiba | Javítás | Teszt | Készülékes próba |
 | --- | --- | --- | --- | --- |
