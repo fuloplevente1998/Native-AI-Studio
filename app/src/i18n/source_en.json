@@ -10051,6 +10051,10 @@
   "f": "strings",
   "hu": "készenlét"
  },
+ "recent days synced; older days will follow in the next syncs": {
+  "f": "HealthSyncText",
+  "hu": "a friss napok szinkronja kész; a régebbi napokat a következő szinkronok olvassák be"
+ },
  "reps": {
   "f": "StudioCoachDomainPanels",
   "hu": "ismétlés"

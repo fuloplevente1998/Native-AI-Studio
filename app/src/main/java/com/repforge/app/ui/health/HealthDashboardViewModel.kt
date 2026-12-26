@@ -665,6 +665,7 @@ class HealthDashboardViewModel(application: Application) : AndroidViewModel(appl
                     syncMessage = if (allProviders && result.isSuccess) result.getOrThrow().getString("message")
                         else if (failure != null) com.repforge.app.HealthSyncText.failed(providerLabel, detail.orEmpty(), it.language)
                         else if (partial) com.repforge.app.HealthSyncText.partial(providerLabel, it.language)
+                        else if ((result.getOrNull()?.optInt("pendingDays") ?: 0) > 0) "$providerLabel: " + com.repforge.app.HealthSyncText.olderDaysPending(it.language)
                         else if (result.getOrNull()?.optBoolean("changeTrackingUnavailable") == true) "$providerLabel: " + com.repforge.app.HealthConnectSyncRecovery.limitedMessage(it.language)
                         else com.repforge.app.HealthSyncText.succeeded(providerLabel, it.language)) }
                 if (sceneCurrent()) {

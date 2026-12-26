@@ -44,7 +44,7 @@ class Fixes201RegressionTest {
             HealthSyncText.partial(label, language), HealthSyncText.failed(label, "x", language),
             HealthSyncText.notStarted(label, null, language), HealthSyncText.visibleScreenRequired(language),
             HealthSyncText.cannotStartNow(language), HealthSyncText.providerStatus(true, language),
-            HealthSyncText.providerStatus(false, language)) +
+            HealthSyncText.providerStatus(false, language), HealthSyncText.olderDaysPending(language)) +
             NativeHealthForegroundAdmission.Block.values().map { HealthSyncText.notStarted(label, it, language) } +
             statuses.map { HealthConnectReadDiagnosis.describe(JSONObject().put("status", it), language) }
     }

@@ -9,12 +9,10 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-1
 - Kiadva: [`v1.8.3-2888-f135541ea423`](https://github.com/fuloplevente1998/Native-AI-Studio/releases/tag/v1.8.3-2888-f135541ea423) (PR #625, main `f135541`, CI `51928168153`, 1934/0/0/0; aláírás `51928823575`). A négy fájl hash-e, verziója, aláírója (azonos az 1.8.2-vel) és a 16 KB-os igazítás ellenőrizve. A weboldal 1.8.3-at mutat. Play- és Drive-feltöltés nem történt.
 - Hátra: a FIXES tábla készülékes próbája (megszakított visszaállítás, majd szinkron).
 
-## Nyitott: túl sok függő nap megakasztja a Health Connect szinkront (tulajdonosi észrevétel, 2026-12-26)
-- Hiba: a `NativeHealthSync.run` `read()` 530 nap fölött az első nap olvasása **előtt** kivételt dob, a `HealthJournalStore.nativeSyncDirtyDays()` szintén. Egy nap sem fogy el, ezért a következő szinkron is ugyanígy hibázik. Adat nem vész el.
-- Határ: teljes szinkronnál 501, változásalapúnál 529 olyan függő nap, amely az olvasott utolsó 30, illetve 2 napon kívül esik. Csak Health Connect, Android 14-től. Kódból igazolt, készüléken nem próbált; az 1.8.3 előtt is megvolt.
-- Javaslat: a friss napok mindig, a régebbi függők futásonként korlátozott kötegben; a maradék a `dirty_days` táblában marad, és a jelentés ne mutasson kész állapotot. A korlát puszta emelése nem megoldás. Tartósan hibázó nap ne tartsa fel a többit. A változás-token csak akkor léphet, ha minden érintett nap vagy beolvasva, vagy tartósan függőként rögzítve van.
-- Teszt: 500, 501, 531 és 1200 függő nap; köteg közbeni megszakítás; tartósan hibázó nap; token. Minta: `HealthConnectSyncRecoveryRegressionTest`, `NativeHealthProviderBatchTest`.
-- Figyelem: a `hcDailySource` váltása minden tárolt napot függővé tesz. A `setDailySourcePreference`-t most egyetlen képernyő sem hívja; a kötegelés előtt ne kerüljön felületre.
+## 1.8.3 utáni javítás: sok függő nap a Health Connect szinkronban (`claude/exciting-keller-dppb27`, nincs PR és verzióemelés)
+- 530 nap fölött a szinkron kötegekben halad, nem áll le: [FIXES_egeszsegszinkron_kotegek](docs/FIXES_egeszsegszinkron_kotegek.md). A megoldás a `NativeHealthSync.run` `readWithinLimit` és `settled` része.
+- CI: a teljes futás eredménye még nincs ellenőrizve.
+- Hátra: készülékes próba; PR, verzióemelés és kiadás csak külön engedéllyel.
 
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
 - Az 1.8.1 utáni átnézés kilenc javítása: [FIXES_1.8.2](docs/FIXES_1.8.2.md). [Play-szövegek](docs/play-release-notes/1.8.2.md) (az 1.8.1 újdonságaival együtt, mert a Play-en az utolsó rögzített kiadás az 1.8).

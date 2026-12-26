@@ -252,6 +252,17 @@ internal object NativeHealthRefresh {
                     override suspend fun dirtyDays(): Set<LocalDate> = withContext(Dispatchers.IO) {
                         store.nativeSyncDirtyDays()
                     }
+                    // Not under the foreground guard: leaving the app is what interrupts a read.
+                    override suspend fun keepDirty(day: LocalDate) = withContext(Dispatchers.IO) {
+                        try { store.markExternalImportDirtyDay(day.toString(), prepared.journalGeneration) }
+                        catch (_: IllegalStateException) { } // A replaced journal has its own marks.
+                    }
+                    override suspend fun batchCursor(): LocalDate? = withContext(Dispatchers.IO) {
+                        store.nativeSyncBatchCursor()
+                    }
+                    override suspend fun saveBatchCursor(day: LocalDate) = withContext(Dispatchers.IO) {
+                        commitRead { store.nativeSyncBatchCursor(day, prepared.journalGeneration) }
+                    }
                     override suspend fun attempt(at: java.time.Instant) = withContext(Dispatchers.IO) {
                         commitRead { store.nativeSyncAttempt(prepared.journalGeneration, at.toString()) }
                     }
@@ -269,7 +280,7 @@ internal object NativeHealthRefresh {
                 val report = NativeHealthSync.run(provider, journal, scope, prepared.localDay, fullSync, guard,
                     { value -> withContext(Dispatchers.Main.immediate) { screenGuard(); progress(value) } })
                 JSONObject().put("partial", report.failedDays.isNotEmpty()).put("full", report.full).put("retryable", report.retryable)
-                    .put("changeTrackingUnavailable", report.changeTrackingUnavailable)
+                    .put("changeTrackingUnavailable", report.changeTrackingUnavailable).put("pendingDays", report.pendingDays)
                     .put("completedDays", report.completedDays).put("failedDays", org.json.JSONArray(report.failedDays.map { it.toString() }))
             }
             withContext(Dispatchers.IO) { requirePermissionIdentity(); requireCommitIdentity() }
