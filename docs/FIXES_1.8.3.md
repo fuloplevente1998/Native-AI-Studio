@@ -1,6 +1,6 @@
-# TrainPilot 1.8.2 utáni javítások – mentés, visszaállítás, Coach-teszt
+# TrainPilot 1.8.3 – mentés, visszaállítás, Coach-teszt
 
-Verzióemelés nélkül, a `claude/exciting-keller-dppb27` ágon. A kód a `3b2106a` commiton zöld a GitHub Actionsben (futás `51924457067`, 1934 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
+Verzió: **1.8.3** – telefon `288800`, Wear OS `288802` ([Play-szövegek](play-release-notes/1.8.3.md)). A javítások kódja a `3b2106a` commiton zöld a GitHub Actionsben (futás `51924457067`, 1934 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
 
 | # | Hiba | Javítás | Teszt | Készülékes próba |
 | --- | --- | --- | --- | --- |

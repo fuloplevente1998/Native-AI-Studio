@@ -3,10 +3,11 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## 1.8.2 utáni mentésjavítás (`claude/exciting-keller-dppb27`, nincs PR és verzióemelés)
-- Az egészségnapló export- és visszaállítási korlátja egységes, a sikertelen visszaállítás megőrzi a szinkronra váró napokat: [FIXES_mentes_visszaallitas](docs/FIXES_mentes_visszaallitas.md). Ugyanitt a Coach-teszt időtúllépésének valószínű oka és a tesztizoláció.
-- CI: a `3b2106a` kódcommiton zöld (`51924457067`, 1934/0/0/0, R8 és DEX is); utána csak dokumentáció változott.
-- Hátra: PR, verzióemelés és kiadás csak külön engedéllyel; készülékes próba.
+## TrainPilot 1.8.3 – telefon 288800, Wear OS 288802
+- Az egészségnapló export- és visszaállítási korlátja egységes, a sikertelen visszaállítás megőrzi a szinkronra váró napokat: [FIXES_1.8.3](docs/FIXES_1.8.3.md). [Play-szövegek](docs/play-release-notes/1.8.3.md) (az 1.8 óta minden újdonság, mert a Play-en az az utolsó rögzített kiadás). A FIXES-ben a Coach-teszt időtúllépésének valószínű oka és a tesztizoláció.
+- A javítások kódja a `3b2106a` commiton zöld (`51924457067`, 1934/0/0/0, R8 és DEX is).
+- Kiadás: a main merge utáni zöld CI → persistent signing → [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (`v1.8.3-2888-…`), utána a weboldal verziósora. Play- és Drive-feltöltés nem része.
+- Hátra: a FIXES tábla készülékes próbája (megszakított visszaállítás, majd szinkron).
 
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
 - Az 1.8.1 utáni átnézés kilenc javítása: [FIXES_1.8.2](docs/FIXES_1.8.2.md). [Play-szövegek](docs/play-release-notes/1.8.2.md) (az 1.8.1 újdonságaival együtt, mert a Play-en az utolsó rögzített kiadás az 1.8).
