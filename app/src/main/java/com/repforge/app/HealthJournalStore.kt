@@ -377,13 +377,26 @@ internal class HealthJournalStore(context: Context) :
         }
     }
 
+    /** All marked days: [NativeHealthSync] reads a large backlog in batches. */
     internal fun nativeSyncDirtyDays(): Set<java.time.LocalDate> = synchronized(LOCK) {
         val days = sortedSetOf<java.time.LocalDate>()
-        readableDatabase.rawQuery("SELECT day FROM dirty_days ORDER BY day LIMIT 531", null).use { c ->
+        readableDatabase.rawQuery("SELECT day FROM dirty_days", null).use { c ->
             while (c.moveToNext()) days.add(java.time.LocalDate.parse(c.getString(0)))
         }
-        check(days.size <= 530) { "Health dirty days exceed foreground budget" }
         days
+    }
+
+    /** Only the order of the next batch depends on it, never which days are still marked. */
+    internal fun nativeSyncBatchCursor(): java.time.LocalDate? = synchronized(LOCK) {
+        meta(readableDatabase, "native_sync_batch_cursor", "").takeIf { it.isNotEmpty() }?.let(java.time.LocalDate::parse)
+    }
+
+    internal fun nativeSyncBatchCursor(day: java.time.LocalDate, expectedGeneration: Long) {
+        transaction { db ->
+            writable(db, expectedGeneration)
+            putMeta(db, "native_sync_batch_cursor", day.toString())
+            null
+        }
     }
 
     internal fun nativeSyncLastSuccess(provider: String? = null): String = synchronized(LOCK) {

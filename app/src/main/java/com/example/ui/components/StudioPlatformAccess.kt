@@ -361,6 +361,7 @@ internal fun rememberStudioPermissionRequest(context: Context, model: TrainPilot
                         model.updateHealthSyncStatus(false, partial = partial,
                             message = "${if (provider == HealthJournalStore.HC) "Health Connect" else "Samsung Health"}: " +
                                 if (partial) "részleges szinkron • ${report.optInt("completedDays")} nap frissítve"
+                                else if (report.optInt("pendingDays") > 0) com.repforge.app.HealthSyncText.olderDaysPending(model.uiState.value.language.name)
                                 else if (report.optBoolean("changeTrackingUnavailable")) HealthConnectSyncRecovery.limitedMessage(model.uiState.value.language.name)
                                 else "szinkron befejezve")
                         }

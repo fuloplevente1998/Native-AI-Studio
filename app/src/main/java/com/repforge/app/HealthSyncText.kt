@@ -26,6 +26,13 @@ internal object HealthSyncText {
         "részleges szinkron; ellenőrizd az engedélyeket és a forrás hibáit", "partial sync; check permissions and source errors",
         "teilweise synchronisiert; Berechtigungen und Quellfehler prüfen", "sincronizare parțială; verifică permisiunile și erorile sursei")
 
+    /** Not an error: the recent days are read, and every following sync takes the next older ones. */
+    fun olderDaysPending(language: String): String = pick(language,
+        "a friss napok szinkronja kész; a régebbi napokat a következő szinkronok olvassák be",
+        "recent days synced; older days will follow in the next syncs",
+        "aktuelle Tage synchronisiert; ältere Tage folgen bei den nächsten Synchronisierungen",
+        "zilele recente sunt sincronizate; zilele mai vechi urmează la sincronizările următoare")
+
     fun failed(label: String, detail: String, language: String): String = "$label: " +
         pick(language, "sikertelen", "failed", "fehlgeschlagen", "eșuat") + " • $detail"
 

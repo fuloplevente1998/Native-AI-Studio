@@ -8,7 +8,7 @@ import org.json.JSONObject
 internal object NativeHealthProviderBatch {
     val providers = listOf(HealthJournalStore.HC, HealthJournalStore.SAMSUNG)
     enum class Status { SUCCESS, PARTIAL, UNAVAILABLE, FAILED }
-    data class Outcome(val provider: String, val status: Status, val message: String = "", val retryable: Boolean = false, val changeTrackingUnavailable: Boolean = false)
+    data class Outcome(val provider: String, val status: Status, val message: String = "", val retryable: Boolean = false, val changeTrackingUnavailable: Boolean = false, val pendingDays: Int = 0)
     data class Report(val outcomes: List<Outcome>) {
         val successful get() = outcomes.isNotEmpty() && outcomes.all { it.status == Status.SUCCESS }
         val failed get() = outcomes.none { it.status == Status.SUCCESS || it.status == Status.PARTIAL }
@@ -21,7 +21,8 @@ internal object NativeHealthProviderBatch {
             return JSONObject().put("partial", !successful)
             .put("failed", failed).put("message", outcomes.joinToString(" • ") { row ->
                 NativeWorkoutHealthSource.label(row.provider) + ": " + when (row.status) {
-                    Status.SUCCESS -> if (row.changeTrackingUnavailable) HealthConnectSyncRecovery.limitedMessage(language)
+                    Status.SUCCESS -> if (row.pendingDays > 0) HealthSyncText.olderDaysPending(language)
+                        else if (row.changeTrackingUnavailable) HealthConnectSyncRecovery.limitedMessage(language)
                         else tr("sikeres szinkron", "sync completed", "Synchronisierung abgeschlossen", "sincronizare finalizată")
                     Status.PARTIAL -> tr("részleges szinkron; ellenőrizd az engedélyeket és a forrás hibáit", "partial sync; check permissions and source errors", "teilweise synchronisiert; Berechtigungen und Quellfehler prüfen", "sincronizare parțială; verifică permisiunile și erorile sursei")
                     Status.UNAVAILABLE -> tr("nem elérhető vagy hiányzó olvasási engedély", "unavailable or missing read permission", "nicht verfügbar oder Leseberechtigung fehlt", "indisponibil sau fără permisiune de citire")
@@ -54,7 +55,8 @@ internal object NativeHealthProviderBatch {
             }, result.exceptionOrNull()?.message.orEmpty(),
                 com.repforge.app.ui.health.NativeHealthAppRefreshPolicy.transient(result.exceptionOrNull()) ||
                     result.getOrNull()?.optBoolean("retryable") == true,
-                result.getOrNull()?.optBoolean("changeTrackingUnavailable") == true))
+                result.getOrNull()?.optBoolean("changeTrackingUnavailable") == true,
+                result.getOrNull()?.optInt("pendingDays") ?: 0))
         }
         return Report(results)
     }

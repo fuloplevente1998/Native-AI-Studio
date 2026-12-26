@@ -6,8 +6,14 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-1
 ## TrainPilot 1.8.3 – telefon 288800, Wear OS 288802
 - Az egészségnapló export- és visszaállítási korlátja egységes, a sikertelen visszaállítás megőrzi a szinkronra váró napokat: [FIXES_1.8.3](docs/FIXES_1.8.3.md). [Play-szövegek](docs/play-release-notes/1.8.3.md) (az 1.8 óta minden újdonság, mert a Play-en az az utolsó rögzített kiadás). A FIXES-ben a Coach-teszt időtúllépésének valószínű oka és a tesztizoláció.
 - A javítások kódja a `3b2106a` commiton zöld (`51924457067`, 1934/0/0/0, R8 és DEX is).
-- Kiadás: a main merge utáni zöld CI → persistent signing → [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (`v1.8.3-2888-…`), utána a weboldal verziósora. Play- és Drive-feltöltés nem része.
+- Kiadva: [`v1.8.3-2888-f135541ea423`](https://github.com/fuloplevente1998/Native-AI-Studio/releases/tag/v1.8.3-2888-f135541ea423) (PR #625, main `f135541`, CI `51928168153`, 1934/0/0/0; aláírás `51928823575`). A négy fájl hash-e, verziója, aláírója (azonos az 1.8.2-vel) és a 16 KB-os igazítás ellenőrizve. A weboldal 1.8.3-at mutat. Play- és Drive-feltöltés nem történt.
 - Hátra: a FIXES tábla készülékes próbája (megszakított visszaállítás, majd szinkron).
+
+## TrainPilot 1.8.4 – telefon 288900, Wear OS 288902
+- 530 függő nap fölött a Health Connect szinkron kötegekben halad, nem áll le: [FIXES_1.8.4](docs/FIXES_1.8.4.md). [Play-szövegek](docs/play-release-notes/1.8.4.md) (az 1.8 óta minden újdonság). A megoldás a `NativeHealthSync.run` `readWithinLimit` és `settled` része.
+- A javítás kódja a `2deafe4` commiton zöld (`51931183426`, 1941/0/0/0, R8 és DEX is).
+- Kiadás: a main merge utáni zöld CI → persistent signing → [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (`v1.8.4-2889-…`), utána a weboldal verziósora. Play- és Drive-feltöltés nem része.
+- Hátra: a FIXES 1.8.2–1.8.4 táblák készülékes próbái ezen a verzión. Külön feladat: 14 korábbi angol szöveg hiányzik a 16 kiegészítő nyelv katalógusából (`tools/i18n/extract_en.py` kimutatja).
 
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
 - Az 1.8.1 utáni átnézés kilenc javítása: [FIXES_1.8.2](docs/FIXES_1.8.2.md). [Play-szövegek](docs/play-release-notes/1.8.2.md) (az 1.8.1 újdonságaival együtt, mert a Play-en az utolsó rögzített kiadás az 1.8).
