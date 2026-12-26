@@ -1,6 +1,6 @@
-# 1.8.3 utáni javítás – sok függő nap a Health Connect szinkronban
+# TrainPilot 1.8.4 – sok függő nap a Health Connect szinkronban
 
-Tulajdonosi észrevétel (2026-12-26). Verzióemelés nélkül, a `claude/exciting-keller-dppb27` ágon. A kód a `2deafe4` commiton zöld a GitHub Actionsben (futás `51931183426`, 1941 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
+Tulajdonosi észrevétel (2026-12-26). Verzió: **1.8.4** – telefon `288900`, Wear OS `288902` ([Play-szövegek](play-release-notes/1.8.4.md)). A javítás kódja a `2deafe4` commiton zöld a GitHub Actionsben (futás `51931183426`, 1941 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
 
 | # | Hiba | Javítás | Teszt | Készülékes próba |
 | --- | --- | --- | --- | --- |

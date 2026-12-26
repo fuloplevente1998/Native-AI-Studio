@@ -9,10 +9,11 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-1
 - Kiadva: [`v1.8.3-2888-f135541ea423`](https://github.com/fuloplevente1998/Native-AI-Studio/releases/tag/v1.8.3-2888-f135541ea423) (PR #625, main `f135541`, CI `51928168153`, 1934/0/0/0; aláírás `51928823575`). A négy fájl hash-e, verziója, aláírója (azonos az 1.8.2-vel) és a 16 KB-os igazítás ellenőrizve. A weboldal 1.8.3-at mutat. Play- és Drive-feltöltés nem történt.
 - Hátra: a FIXES tábla készülékes próbája (megszakított visszaállítás, majd szinkron).
 
-## 1.8.3 utáni javítás: sok függő nap a Health Connect szinkronban (`claude/exciting-keller-dppb27`, nincs PR és verzióemelés)
-- 530 nap fölött a szinkron kötegekben halad, nem áll le: [FIXES_egeszsegszinkron_kotegek](docs/FIXES_egeszsegszinkron_kotegek.md). A megoldás a `NativeHealthSync.run` `readWithinLimit` és `settled` része.
-- CI: a `2deafe4` kódcommiton zöld (`51931183426`, 1941/0/0/0, R8 és DEX is); utána csak dokumentáció változott.
-- Hátra: készülékes próba; PR, verzióemelés és kiadás csak külön engedéllyel.
+## TrainPilot 1.8.4 – telefon 288900, Wear OS 288902
+- 530 függő nap fölött a Health Connect szinkron kötegekben halad, nem áll le: [FIXES_1.8.4](docs/FIXES_1.8.4.md). [Play-szövegek](docs/play-release-notes/1.8.4.md) (az 1.8 óta minden újdonság). A megoldás a `NativeHealthSync.run` `readWithinLimit` és `settled` része.
+- A javítás kódja a `2deafe4` commiton zöld (`51931183426`, 1941/0/0/0, R8 és DEX is).
+- Kiadás: a main merge utáni zöld CI → persistent signing → [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (`v1.8.4-2889-…`), utána a weboldal verziósora. Play- és Drive-feltöltés nem része.
+- Hátra: a FIXES 1.8.2–1.8.4 táblák készülékes próbái ezen a verzión. Külön feladat: 14 korábbi angol szöveg hiányzik a 16 kiegészítő nyelv katalógusából (`tools/i18n/extract_en.py` kimutatja).
 
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
 - Az 1.8.1 utáni átnézés kilenc javítása: [FIXES_1.8.2](docs/FIXES_1.8.2.md). [Play-szövegek](docs/play-release-notes/1.8.2.md) (az 1.8.1 újdonságaival együtt, mert a Play-en az utolsó rögzített kiadás az 1.8).
