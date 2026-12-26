@@ -1,6 +1,6 @@
 # 1.8.3 utáni javítás – sok függő nap a Health Connect szinkronban
 
-Tulajdonosi észrevétel (2026-12-26). Verzióemelés nélkül, a `claude/exciting-keller-dppb27` ágon. A készülékes próba még hátravan.
+Tulajdonosi észrevétel (2026-12-26). Verzióemelés nélkül, a `claude/exciting-keller-dppb27` ágon. A kód a `2deafe4` commiton zöld a GitHub Actionsben (futás `51931183426`, 1941 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
 
 | # | Hiba | Javítás | Teszt | Készülékes próba |
 | --- | --- | --- | --- | --- |

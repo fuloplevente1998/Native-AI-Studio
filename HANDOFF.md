@@ -11,7 +11,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-1
 
 ## 1.8.3 utáni javítás: sok függő nap a Health Connect szinkronban (`claude/exciting-keller-dppb27`, nincs PR és verzióemelés)
 - 530 nap fölött a szinkron kötegekben halad, nem áll le: [FIXES_egeszsegszinkron_kotegek](docs/FIXES_egeszsegszinkron_kotegek.md). A megoldás a `NativeHealthSync.run` `readWithinLimit` és `settled` része.
-- CI: a teljes futás eredménye még nincs ellenőrizve.
+- CI: a `2deafe4` kódcommiton zöld (`51931183426`, 1941/0/0/0, R8 és DEX is); utána csak dokumentáció változott.
 - Hátra: készülékes próba; PR, verzióemelés és kiadás csak külön engedéllyel.
 
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
