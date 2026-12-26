@@ -1,6 +1,6 @@
 # TrainPilot 1.8.2 utáni javítások – mentés, visszaállítás, Coach-teszt
 
-Verzióemelés nélkül, a `claude/exciting-keller-dppb27` ágon. A készülékes próba még hátravan.
+Verzióemelés nélkül, a `claude/exciting-keller-dppb27` ágon. A kód a `3b2106a` commiton zöld a GitHub Actionsben (futás `51924457067`, 1934 teszt, 0 hiba, 0 kihagyás). A készülékes próba még hátravan.
 
 | # | Hiba | Javítás | Teszt | Készülékes próba |
 | --- | --- | --- | --- | --- |
@@ -13,5 +13,6 @@ Verzióemelés nélkül, a `claude/exciting-keller-dppb27` ágon. A készüléke
 - Az edzésmentés háttérben frissíti az óra kezdőlapját. Tesztben nincs órakapcsolat, ezért 1, majd 2 másodperc múlva újrapróbálja, és túléli az őt indító tesztet.
 - A frissítés a folyamatszintű `ActiveWorkoutStore.snapshotFlow`-ba a saját, régi tesztjének edzését teszi. A Coach így más edzést lát, mint amit a teszt vár, és hibát jelez.
 - A hibás futásban a mentés 16:32:10,1–10,7 között történt, a harmadik próba így 13,1–13,7-től esedékes. A Coach-figyelő tesztje 13,7-kor indult.
-- Az ok a kódból és az időbélyegekből következik; az eredeti ütközés nincs megismételve. Azt, hogy idegen edzésnél a Coach hibát jelez, majd a saját edzésnél magától helyreáll, teszt igazolja.
+- A `51924457067` futás naplója szerint az edzésmentő teszt után valóban maradt futó frissítés, és a Coach-tesztosztály indulásakor is volt egy. Mindkettőt leállította a tesztizoláció.
+- Az eredeti ütközés nincs megismételve, ezért az ok valószínű, nem bizonyított. Azt, hogy idegen edzésnél a Coach hibát jelez, majd a saját edzésnél magától helyreáll, teszt igazolja.
 - Az alkalmazásban egyetlen edzéstároló van, ott a frissítés ugyanazt az edzést olvassa vissza. Éles kódot ezért nem kellett módosítani.

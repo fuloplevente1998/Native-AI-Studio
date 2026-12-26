@@ -5,7 +5,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-1
 
 ## 1.8.2 utáni mentésjavítás (`claude/exciting-keller-dppb27`, nincs PR és verzióemelés)
 - Az egészségnapló export- és visszaállítási korlátja egységes, a sikertelen visszaállítás megőrzi a szinkronra váró napokat: [FIXES_mentes_visszaallitas](docs/FIXES_mentes_visszaallitas.md). Ugyanitt a Coach-teszt időtúllépésének valószínű oka és a tesztizoláció.
-- CI: a `3b2106a` kódcommit teljes futása (`51924457067`) még tart, eredménye nincs ellenőrizve.
+- CI: a `3b2106a` kódcommiton zöld (`51924457067`, 1934/0/0/0, R8 és DEX is); utána csak dokumentáció változott.
 - Hátra: PR, verzióemelés és kiadás csak külön engedéllyel; készülékes próba.
 
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
