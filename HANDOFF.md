@@ -1,13 +1,19 @@
-# TrainPilot – aktuális átadás (2026-12-24)
+# TrainPilot – aktuális átadás (2026-12-26)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## TrainPilot 1.8.3 – telefon 288800, Wear OS 288802
+- Az egészségnapló export- és visszaállítási korlátja egységes, a sikertelen visszaállítás megőrzi a szinkronra váró napokat: [FIXES_1.8.3](docs/FIXES_1.8.3.md). [Play-szövegek](docs/play-release-notes/1.8.3.md) (az 1.8 óta minden újdonság, mert a Play-en az az utolsó rögzített kiadás). A FIXES-ben a Coach-teszt időtúllépésének valószínű oka és a tesztizoláció.
+- A javítások kódja a `3b2106a` commiton zöld (`51924457067`, 1934/0/0/0, R8 és DEX is).
+- Kiadás: a main merge utáni zöld CI → persistent signing → [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (`v1.8.3-2888-…`), utána a weboldal verziósora. Play- és Drive-feltöltés nem része.
+- Hátra: a FIXES tábla készülékes próbája (megszakított visszaállítás, majd szinkron).
+
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
 - Az 1.8.1 utáni átnézés kilenc javítása: [FIXES_1.8.2](docs/FIXES_1.8.2.md). [Play-szövegek](docs/play-release-notes/1.8.2.md) (az 1.8.1 újdonságaival együtt, mert a Play-en az utolsó rögzített kiadás az 1.8).
-- Kiadás: a main merge utáni zöld CI → persistent signing → [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (`v1.8.2-2887-…`). Play-feltöltés és Drive nem része.
-- A javítások kódja zöld volt a `7f17db5` commiton (`51626043288`, 1930/0/0/0). Az első körben (`51624741408`) a `WorkoutCoachAdviceRegressionTest` figyelő tesztje egyszer időtúllépett (`error=true`); az oka nincs azonosítva.
-- Hátra: a FIXES tábla készülékes próbái; a weboldal (`TrainPilot.io`) verziósora a kiadás után frissül 1.8.2-re.
+- Kiadva: [`v1.8.2-2887-cf95fda28dc4`](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (main `cf95fda`, CI `51631759676`, 1930/0/0/0). Play- és Drive-feltöltés nem történt.
+- A javítások kódja zöld volt a `7f17db5` commiton (`51626043288`, 1930/0/0/0). Az első körben (`51624741408`) a `WorkoutCoachAdviceRegressionTest` figyelő tesztje egyszer időtúllépett (`error=true`), lásd fent.
+- A weboldal (`TrainPilot.io`) 1.8.2-re frissült. Hátra: a FIXES tábla készülékes próbái.
 
 ## TrainPilot 1.8.1 – telefon 288600, Wear OS 288602
 - A #615 rendszerbeli órás nyelvválasztása, a #621 [fájdalomjelzése](docs/FIXES_1.8.md) és a #618–620, #622 belső változásai együtt. [Play-szövegek](docs/play-release-notes/1.8.1.md).

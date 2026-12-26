@@ -14,10 +14,10 @@ import com.repforge.app.HealthJournalStore.Companion.LOCK
 import com.repforge.app.HealthJournalStore.Companion.time
 import com.repforge.app.HealthJournalStore.Companion.text
 
-/** Largest health journal a portable backup may carry. */
+/** Largest health journal a portable backup may carry: the one limit that export and restore share. */
 private const val PORTABLE_CHARS = 18 * 1024 * 1024
 private val SYNC_KEYS = arrayOf("lastSyncAt", "lastFullSyncAt", "lastAttemptAt", "lastSyncAt_$HC", "lastSyncAt_$SAMSUNG")
-private val ROLLBACK_TABLES = arrayOf("records", "days", "deletions")
+private val ROLLBACK_TABLES = arrayOf("records", "days", "deletions", "dirty_days")
 
 internal class HealthJournalTooLargeException : IOException("Health journal exceeds 18 MB")
 
@@ -91,14 +91,11 @@ private fun HealthJournalStore.replace(db: SQLiteDatabase, snapshot: JSONObject)
     val records = snapshot.getJSONArray("records")
     val days = snapshot.getJSONArray("days")
     val deleted = snapshot.optJSONArray("deletions")
-    if (records.length() > 100_000 || days.length() > 20_000) {
-        throw IllegalArgumentException("Health backup too large")
-    }
+    // No separate row limit: export does not have one, so such a backup could never be restored.
     BackupJsonIO.requireWithinCharacters(snapshot, PORTABLE_CHARS)
     db.delete("records", null, null)
     db.delete("days", null, null)
     db.delete("deletions", null, null)
-    db.delete("dirty_days", null, null)
     if (deleted != null) {
         for (i in 0 until deleted.length()) {
             val d = deleted.getJSONObject(i)
@@ -157,21 +154,24 @@ internal fun HealthJournalStore.installRestore(token: String) {
             throw IllegalArgumentException("Invalid restore token")
         }
         replace(db, readSnapshot(db, "restore_next"))
+        db.delete("dirty_days", null, null) // They describe the replaced journal.
         putMeta(db, "generation", (generation() + 1L).toString())
         null
     }
 }
 
 private fun HealthJournalStore.rollBack(db: SQLiteDatabase) {
-    val copied = db.rawQuery("SELECT 1 FROM sqlite_master WHERE type='table' AND name='rollback_records'", null)
-        .use { it.moveToFirst() }
-    // A restore left pending by an older app version holds its old data as a JSON snapshot.
-    if (!copied) return replace(db, readSnapshot(db, "restore_old"))
-    for (table in ROLLBACK_TABLES) {
+    // An older version's pending restore lacks some copies (1.8.2: dirty_days) or all of them (a JSON snapshot).
+    // Its dirty_days then stay as they are: a pending restore blocks every other journal write.
+    val copied = ROLLBACK_TABLES.filter { table ->
+        db.rawQuery("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", arrayOf("rollback_$table"))
+            .use { it.moveToFirst() }
+    }
+    if (copied.isEmpty()) return replace(db, readSnapshot(db, "restore_old"))
+    for (table in copied) {
         db.delete(table, null, null)
         db.execSQL("INSERT INTO $table SELECT * FROM rollback_$table")
     }
-    db.delete("dirty_days", null, null)
     writeSyncMeta(db, JSONObject(meta(db, "restore_old_sync", "{}")))
     putMeta(db, "migrated_v1", "true")
 }
