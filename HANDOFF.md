@@ -12,7 +12,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-1
 ## TrainPilot 1.8.4 – telefon 288900, Wear OS 288902
 - 530 függő nap fölött a Health Connect szinkron kötegekben halad, nem áll le: [FIXES_1.8.4](docs/FIXES_1.8.4.md). [Play-szövegek](docs/play-release-notes/1.8.4.md) (az 1.8 óta minden újdonság). A megoldás a `NativeHealthSync.run` `readWithinLimit` és `settled` része.
 - A javítás kódja a `2deafe4` commiton zöld (`51931183426`, 1941/0/0/0, R8 és DEX is).
-- Kiadás: a main merge utáni zöld CI → persistent signing → [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (`v1.8.4-2889-…`), utána a weboldal verziósora. Play- és Drive-feltöltés nem része.
+- Kiadva: [`v1.8.4-2889-4c74654860c0`](https://github.com/fuloplevente1998/Native-AI-Studio/releases/tag/v1.8.4-2889-4c74654860c0) (PR #626, main `4c74654`, CI `51941311672`, 1941/0/0/0; aláírás `51941965962`). A négy fájl hash-e, verziója, aláírója (azonos az 1.8.3-mal) és a 16 KB-os igazítás ellenőrizve. Play- és Drive-feltöltés nem történt.
 - Hátra: a FIXES 1.8.2–1.8.4 táblák készülékes próbái ezen a verzión. Külön feladat: 14 korábbi angol szöveg hiányzik a 16 kiegészítő nyelv katalógusából (`tools/i18n/extract_en.py` kimutatja).
 
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
