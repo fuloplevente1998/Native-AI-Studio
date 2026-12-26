@@ -44,6 +44,7 @@ class WorkoutCoachAdviceRegressionTest {
     private fun <T> native(block: suspend () -> T): T = runBlocking(Dispatchers.IO) { block() }
 
     @Before fun open() {
+        BackgroundWatchRefresh.stop() // An earlier test's late refresh would replace the workout observed here.
         originalZone = TimeZone.getDefault(); TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
         db = Room.inMemoryDatabaseBuilder(context, TrainPilotDatabase::class.java).build()
         migrator = LegacyWebViewMigrator(context, db, TrainPilotSettingsStore(context))
@@ -314,7 +315,9 @@ class WorkoutCoachAdviceRegressionTest {
             val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30)
             while (!condition()) {
                 shadowOf(Looper.getMainLooper()).idle()
-                check(System.nanoTime() < deadline) { "Coach observer timed out: ${model.state.value}" }
+                check(System.nanoTime() < deadline) {
+                    "Coach observer timed out: ${model.state.value}, workout: ${ActiveWorkoutStore.snapshotFlow.value}"
+                }
                 Thread.sleep(5)
             }
         }
@@ -335,6 +338,15 @@ class WorkoutCoachAdviceRegressionTest {
             assertEquals(listOf(10.0, 10.0), model.state.value.row!!.advice.nextReps)
             assertEquals(1, native { db.workoutHistoryDao().getWorkoutCount() })
             assertEquals(1, model.state.value.row!!.advice.historyCount)
+            // Another workout's frame has no advice for this exercise; the own frame brings it back without a reload.
+            val other = frame().put("workoutId", "other")
+            other.getJSONArray("exercises").getJSONObject(0).put("id", "programmed-press")
+            ActiveWorkoutStore.saveOwned(context, other)
+            await { model.state.value.error }
+            assertFalse(model.state.value.loading)
+            assertNull(model.state.value.row)
+            ActiveWorkoutStore.saveOwned(context, frame())
+            await { model.state.value.row?.advice?.action == "reps" }
         } finally {
             owner.clear()
             ActiveWorkoutStore.clear(context)

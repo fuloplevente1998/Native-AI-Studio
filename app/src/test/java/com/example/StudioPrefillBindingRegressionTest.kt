@@ -78,7 +78,7 @@ class StudioPrefillBindingRegressionTest {
             settings.setActiveProgramId("studio-test")
         }
     }
-    @After fun close() { parent.cancel(); await { parent.isCompleted }; db.close() }
+    @After fun close() { parent.cancel(); await { parent.isCompleted }; BackgroundWatchRefresh.stop(); db.close() }
 
     private fun <T> native(operation: suspend () -> T): T {
         val worker = Executors.newSingleThreadExecutor()
