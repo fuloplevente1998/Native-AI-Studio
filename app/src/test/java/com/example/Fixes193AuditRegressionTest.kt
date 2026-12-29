@@ -264,12 +264,16 @@ class Fixes193AuditRegressionTest {
         assertEquals("72.5", String.format(StudioLocale.forLanguage(AppLanguage.EN), "%.1f", 72.5f))
         assertEquals("72,5", String.format(StudioLocale.forLanguage(AppLanguage.DE), "%.1f", 72.5f))
         assertEquals("72,5", String.format(StudioLocale.forLanguage(AppLanguage.RO), "%.1f", 72.5f))
-        listOf(
-            "com/example/ui/screens/health/HealthTabScreen.kt", "com/example/ui/screens/health/HealthWeightAndGoals.kt",
-            "com/example/ui/screens/progress/ProgressVolumeAndMuscle.kt", "com/example/ui/screens/log/LogWorkoutDetailScreen.kt"
-        ).forEach { path ->
+        val formatters = mapOf(
+            "com/example/ui/screens/health/HealthTabScreen.kt" to "weightUnit.label(item.kg, uiState.language",
+            "com/example/ui/screens/health/HealthWeightAndGoals.kt" to "StudioLocale.forLanguage(lang)",
+            "com/example/ui/screens/progress/ProgressVolumeAndMuscle.kt" to "unit.label(loggedTotalKg, uiState.language)",
+            "com/example/ui/screens/log/LogWorkoutDetailScreen.kt" to "units.distance.label(workout.distanceKm * 1000.0, uiState.language)",
+            "com/example/model/MeasurementDisplay.kt" to "StudioLocale.forLanguage(language)"
+        )
+        formatters.forEach { (path, formatter) ->
             val source = app(path)
-            assertTrue("$path must format with the app language", source.contains("StudioLocale.forLanguage("))
+            assertTrue("$path must format with the app language", source.contains(formatter))
             assertFalse("$path must not force a decimal comma", source.contains("replace('.', ',')"))
         }
         val log = app("com/example/ui/screens/log/LogTabScreen.kt")

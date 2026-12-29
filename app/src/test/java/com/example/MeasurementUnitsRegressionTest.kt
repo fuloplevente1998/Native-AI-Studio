@@ -5,6 +5,7 @@ import com.example.model.BodyWeightInput
 import com.example.model.ExerciseSetItem
 import com.example.model.StudioWorkoutJournalDisplay
 import com.example.model.savedPaceLabel
+import com.example.model.label
 import com.repforge.app.StudioWorkoutBridge
 import com.repforge.shared.DistanceUnit
 import com.repforge.shared.MeasurementUnits
@@ -21,6 +22,13 @@ class MeasurementUnitsRegressionTest {
         assertEquals(2414.0, StudioWorkoutBridge.validateManualDistanceKm("1,5", DistanceUnit.MI)!!, 0.001)
         assertEquals(1500.0, StudioWorkoutBridge.validateManualDistanceKm("1,5")!!, 0.001)
         assertNull(StudioWorkoutBridge.validateManualDistanceKm("2000", DistanceUnit.MI))
+    }
+
+    @Test fun choosingPoundsStillUsesTheAppLanguageForDecimalSeparators() {
+        assertEquals("135.03 lb", WeightUnit.LB.label(61.25, AppLanguage.EN))
+        for (language in listOf(AppLanguage.HU, AppLanguage.DE, AppLanguage.RO)) {
+            assertEquals("135,03 lb", WeightUnit.LB.label(61.25, language))
+        }
     }
 
     @Test fun oneSavedSetCanBeShownInEitherUnitWithoutChangingItsWeight() {

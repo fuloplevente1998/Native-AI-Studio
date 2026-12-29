@@ -326,7 +326,7 @@ fun PersonalPlannerModalDialog(
                     ) {
                         PlannerDropdownBox(
                             dropdownKey = "height",
-                            label = tr(lang, "Magasság", "Height", "Größe", "Înălțime"),
+                            label = tr(lang, "Magasság", "Height", "Größe", "Înălțime") + " (${units.height.symbol})",
                             selectedValue = units.height.label(heightCm),
                             options = remember(heightPresets, units.height) { heightPresets.map(units.height::label) },
                             onSelect = { idx, _ -> heightCm = heightPresets[idx] },
@@ -336,7 +336,7 @@ fun PersonalPlannerModalDialog(
     
                         PlannerDropdownBox(
                             dropdownKey = "weight",
-                            label = tr(lang, "Testsúly", "Body weight", "Körpergewicht", "Greutate"),
+                            label = tr(lang, "Testsúly", "Body weight", "Körpergewicht", "Greutate") + " (${units.weight.symbol})",
                             selectedValue = units.weight.label(weightKg, lang),
                             options = remember(weightPresets, units.weight, lang) { weightPresets.map { units.weight.label(it, lang) } },
                             onSelect = { idx, _ -> weightKg = weightPresets[idx] },
