@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.shared.WeightUnit
 import com.repforge.app.localization.I18nOverlay
 import com.example.model.AppLanguage
 import com.example.model.ExerciseItem
@@ -12,15 +13,15 @@ internal data class StrengthColumnLabels(val weight: String, val repetitions: St
 internal fun exerciseFullyCompleted(sets: List<ExerciseSetItem>?): Boolean =
     !sets.isNullOrEmpty() && sets.all { it.completed }
 
-internal fun strengthColumnLabels(exercise: ExerciseItem?, language: AppLanguage): StrengthColumnLabels {
+internal fun strengthColumnLabels(exercise: ExerciseItem?, language: AppLanguage, unit: WeightUnit = WeightUnit.KG): StrengthColumnLabels {
     fun word(hu: String, en: String, de: String, ro: String) = when (language) {
         AppLanguage.HU -> hu; AppLanguage.EN -> I18nOverlay.en(en); AppLanguage.DE -> de; AppLanguage.RO -> ro
     }
     val weight = when (exercise?.loadType) {
-        "per_hand" -> word("kg/kar", "kg/hand", "kg/Hand", "kg/braț")
+        "per_hand" -> word("${unit.symbol}/kar", "${unit.symbol}/hand", "${unit.symbol}/Hand", "${unit.symbol}/braț")
         "bodyweight" -> word("Saját súly", "Bodyweight", "Körpergewicht", "Greutate proprie")
-        "assisted" -> word("kg segítség", "kg assist", "kg Hilfe", "kg asist.")
-        else -> "kg" // total and single_dumbbell are the actual entered load, not a derived sum.
+        "assisted" -> word("${unit.symbol} segítség", "${unit.symbol} assist", "${unit.symbol} Hilfe", "${unit.symbol} asist.")
+        else -> unit.symbol // total and single_dumbbell are the actual entered load, not a derived sum.
     }
     val timed = exercise?.measurementType == "time" || exercise?.repUnit?.trim()?.startsWith("mp") == true
     return StrengthColumnLabels(weight, if (timed) word("mp", "sec", "Sek.", "sec")

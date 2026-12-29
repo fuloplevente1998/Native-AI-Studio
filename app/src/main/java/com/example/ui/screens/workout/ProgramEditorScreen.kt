@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.model.measurementNumber
+import com.example.model.label
+import com.example.ui.components.LocalMeasurementUnits
 import com.example.ui.components.TrainPilotIconButton
 
 import com.example.ui.theme.trainPilotGlassRim
@@ -180,6 +183,9 @@ internal fun ProgramEditorContent(
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
+    val unit = LocalMeasurementUnits.current.weight
+    val stepKg = unit.toKilograms(2.0).toFloat()
+    val weightLocale = com.example.localization.StudioLocale.forLanguage(state.language)
     val dayIndex = state.editingDayIndex.coerceIn(0, (program.days.size - 1).coerceAtLeast(0))
     val currentDay = program.days.getOrNull(dayIndex)
     val initialProgramName = program.localizedName(state.language)
@@ -330,7 +336,7 @@ internal fun ProgramEditorContent(
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                             val weightLabel = when {
-                                ex.defaultWeightKg > 0f -> "${ex.defaultWeightKg.toString().removeSuffix(".0")} kg"
+                                ex.defaultWeightKg > 0f -> unit.label(ex.defaultWeightKg, state.language)
                                 ex.loadType == "bodyweight" -> trW(state.language, "Testsúly", "Bodyweight", "Körpergewicht", "Greutatea corpului")
                                 else -> trW(state.language, "Súly nincs megadva", "Load not set", "Gewicht offen", "Greutate nesetată")
                             }
@@ -370,7 +376,7 @@ internal fun ProgramEditorContent(
                             val fieldLabels = listOf(
                                 Triple("sets", strings.setsLabel, "$sets"),
                                 Triple("reps", strings.repsLabel, "$reps"),
-                                Triple("weight", "${strings.weightLabel} (kg)", "${weight.toInt()}"),
+                                Triple("weight", "${strings.weightLabel} (${unit.symbol})", measurementNumber(unit.fromKilograms(weight.toDouble()), weightLocale)),
                                 Triple("rest", "${strings.restLabel} (s)", "$restSec"))
                             Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 fieldLabels.forEach { (key, label, value) ->
@@ -382,9 +388,9 @@ internal fun ProgramEditorContent(
                                 "reps" -> EditorStepperBox(Modifier.testTag("editor_reps_${ex.id}"), strings.repsLabel, "$reps",
                                     { editPrescription { it.copy(reps = (it.reps - 1).coerceAtLeast(1)) } },
                                     { editPrescription { it.copy(reps = (it.reps + 1).coerceAtMost(50)) } }, prominent = true)
-                                "weight" -> EditorStepperBox(Modifier.testTag("editor_weight_${ex.id}"), "${strings.weightLabel} (kg)", "${weight.toInt()}",
-                                    { editPrescription { it.copy(weightKg = (it.weightKg - 2f).coerceAtLeast(0f)) } },
-                                    { editPrescription { it.copy(weightKg = it.weightKg + 2f) } }, prominent = true)
+                                "weight" -> EditorStepperBox(Modifier.testTag("editor_weight_${ex.id}"), "${strings.weightLabel} (${unit.symbol})", measurementNumber(unit.fromKilograms(weight.toDouble()), weightLocale),
+                                    { editPrescription { it.copy(weightKg = (it.weightKg - stepKg).coerceAtLeast(0f)) } },
+                                    { editPrescription { it.copy(weightKg = it.weightKg + stepKg) } }, prominent = true)
                                 "rest" -> EditorStepperBox(Modifier.testTag("editor_rest_${ex.id}"), "${strings.restLabel} (s)", "$restSec",
                                     { editPrescription { it.copy(restSec = (it.restSec - 15).coerceAtLeast(15)) } },
                                     { editPrescription { it.copy(restSec = (it.restSec + 15).coerceAtMost(300)) } }, prominent = true)

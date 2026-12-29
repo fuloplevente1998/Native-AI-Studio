@@ -1627,6 +1627,10 @@
   "f": "TrainPilotPageLayout",
   "hu": "A sorrend mentése sikertelen."
  },
+ "Couldn’t save the setting.": {
+  "f": "MeasurementUnitsRow",
+  "hu": "A beállítást nem sikerült menteni."
+ },
  "Countdown running • Vibrates at end": {
   "f": "StudioRestTimerDock",
   "hu": "Visszaszámlálás fut • Rezgés a végén"
@@ -4594,6 +4598,10 @@
  "Measurement results": {
   "f": "HealthRecordBrowser",
   "hu": "Mérési eredmények"
+ },
+ "Measurement units": {
+  "f": "MeasurementUnitsRow",
+  "hu": "Mértékegységek"
  },
  "Measures only the current set. It does not advance or complete it; review and confirm the time afterwards.": {
   "f": "strings",

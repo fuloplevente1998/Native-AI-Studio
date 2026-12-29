@@ -1,5 +1,6 @@
 package com.repforge.app.wear
 
+import com.repforge.shared.MeasurementUnits
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -186,6 +187,7 @@ internal fun TrainPilotWearApp(
                 routeStatus?.optBoolean("running") == true }) { route="gpsRoute193" },
         // 2808: stored phone palette stays as received; the watch renders its contrast-guarded dark copy.
         LocalWearHomeTheme provides remember(home.value?.theme) { (home.value?.theme ?: WearHomeTheme.DEFAULT).forWatch() },
+        LocalWearMeasurementUnits provides (home.value?.measurementUnits ?: MeasurementUnits.METRIC),
         LocalAutomaticToggle provides onToggleAutomatic,
         LocalAutomaticCommand provides onAutomaticCommand,
         LocalEditorSave provides onEditorSave,

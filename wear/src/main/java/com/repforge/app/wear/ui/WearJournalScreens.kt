@@ -1,5 +1,7 @@
 package com.repforge.app.wear
 
+import com.repforge.shared.DistanceUnit
+import com.repforge.shared.WeightUnit
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -128,6 +130,7 @@ internal fun MiniJournalDetailScreen(
     backLabel: String,
     onBack: () -> Unit,
 ) {
+    val units = LocalWearMeasurementUnits.current
     RoundList(wearText("Edzésnapló")) {
         if (item == null) {
             centerItem {
@@ -177,7 +180,7 @@ internal fun MiniJournalDetailScreen(
                     val details = buildList {
                         if (set.reps.isNotBlank()) add("${set.reps} ${wearText("ism.")}")
                         if (set.weight != null && set.weight > 0.0)
-                            add("${wearJournalWeight(set.weight)} kg")
+                            add("${wearJournalWeight(set.weight, units.weight)} ${units.weight.symbol}")
                         if (
                             set.leftSeconds != null &&
                                 set.rightSeconds != null &&
@@ -188,7 +191,8 @@ internal fun MiniJournalDetailScreen(
                                 "${miniNumber(set.leftSeconds)} / ${miniNumber(set.rightSeconds)} s"
                             )
                         if (set.distanceMeters != null && set.distanceMeters > 0.0)
-                            add("${miniNumber(set.distanceMeters)} m")
+                            add(if (units.distance == DistanceUnit.KM) "${miniNumber(set.distanceMeters)} m"
+                                else units.distance.wearDistanceLabel(set.distanceMeters))
                     }
                     centerItem {
                         JournalText(
@@ -205,6 +209,6 @@ internal fun MiniJournalDetailScreen(
 }
 
 /** One decimal as before, a second one only when the recorded weight has it (61.25 kg). */
-internal fun wearJournalWeight(value: Double): String =
+internal fun wearJournalWeight(value: Double, unit: WeightUnit = WeightUnit.KG): String =
     java.text.NumberFormat.getNumberInstance(java.util.Locale.forLanguageTag("hu-HU"))
-        .apply { isGroupingUsed = false; minimumFractionDigits = 1; maximumFractionDigits = 2 }.format(value)
+        .apply { isGroupingUsed = false; minimumFractionDigits = 1; maximumFractionDigits = 2 }.format(unit.fromKilograms(value))

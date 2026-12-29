@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.LocalMeasurementUnits
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotMenuItem
@@ -367,7 +368,7 @@ private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: Outdoor
                     color = if (state.hasManualDistance) palette.primary else palette.textPrimary
                 )
                 Text(
-                    text = "km",
+                    text = LocalMeasurementUnits.current.distance.symbol,
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary
                 )
@@ -562,10 +563,10 @@ private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, sh
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(tr(state.language, "Most", "Now", "Jetzt", "Acum"), style = MaterialTheme.typography.labelMedium,
                         color = palette.textSecondary, modifier = Modifier.weight(1f))
-                    Text(speed?.pace ?: "— /km", style = MaterialTheme.typography.titleMedium, color = palette.primary,
+                    Text(speed?.pace ?: "— /${LocalMeasurementUnits.current.distance.symbol}", style = MaterialTheme.typography.titleMedium, color = palette.primary,
                         fontWeight = FontWeight.Bold, modifier = Modifier.testTag("outdoor_current_pace"))
                     Text("·", color = palette.textSecondary)
-                    Text(speed?.kmh ?: "— km/h", style = MaterialTheme.typography.titleMedium,
+                    Text(speed?.kmh ?: "— ${LocalMeasurementUnits.current.distance.symbol}/h", style = MaterialTheme.typography.titleMedium,
                         color = palette.textPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("outdoor_current_speed"))
                 }
             }

@@ -1,5 +1,6 @@
 package com.repforge.app.wear
 
+import com.repforge.shared.MeasurementUnits
 import android.content.Context
 import org.json.JSONObject
 
@@ -62,6 +63,7 @@ data class WatchHomeSnapshot(
     val controlProtocol367: Int = 0,
     /** #367/9: phone-aggregated sleep total of the selected provider (same value as the phone Today tile). */
     val sleepSummary: WatchPhoneSleepSummary? = null,
+    val measurementUnits: MeasurementUnits = MeasurementUnits.METRIC,
 ) {
     fun toWearExercise(exercise: WatchHomeExercise): WearExercise = WearExercise(
         id = exercise.id,
@@ -206,7 +208,8 @@ object WatchHomeStore {
                 pendingFeedback = WatchWorkoutFeedback.parse(root.optJSONObject("pendingFeedback")),
                 dailyStepsGoal = root.optInt("dailyStepsGoal", 0).takeIf { it > 0 },
                 controlProtocol367 = root.optInt("controlProtocol367", 0),
-                sleepSummary = WatchPhoneSleepSummary.parse(root.optJSONObject(com.repforge.shared.SleepNightTotal.HOME_KEY))
+                sleepSummary = WatchPhoneSleepSummary.parse(root.optJSONObject(com.repforge.shared.SleepNightTotal.HOME_KEY)),
+                measurementUnits = MeasurementUnits.decode(root.optString(MeasurementUnits.WATCH_HOME_KEY))
             )
         } catch (_: Exception) { null }
     }

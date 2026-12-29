@@ -1,5 +1,8 @@
 package com.repforge.app.ui.journal
 
+import com.example.ui.components.LocalMeasurementUnits
+import com.repforge.shared.WeightUnit
+import com.repforge.shared.DistanceUnit
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotModalBottomSheet
 import com.example.ui.components.OperationFeedbackKind
@@ -70,6 +73,7 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
     var invalid by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
     var search by remember { mutableStateOf("") }
+    val units = LocalMeasurementUnits.current
     fun replaceExercise(index: Int, value: NativeJournalEditor.Exercise) {
         onChange(draft.copy(exercises = draft.exercises.mapIndexed { i, ex -> if (i == index) value else ex }))
     }
@@ -200,8 +204,19 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                         val customLabel = when (language) { "en" -> I18nOverlay.en("Custom"); "de" -> "Eigener Wert"; "ro" -> "Personalizat"; else -> "Egyéni" }
                                         val values = mutableListOf<@Composable () -> Unit>()
                                         if (!bodyweight) values.add {
-                                            JournalSetValueDropdown(set.weight, shortLabel("Súly (kg)", "Weight (kg)", "Gewicht (kg)", "Greutate (kg)"), "journal_editor_weight_${e}_$s", !state.saving,
-                                                (0..40).map { (it * 2.5).let { n -> if (n % 1 == 0.0) n.toInt().toString() else n.toString() } }, customLabel) { editSet(e, s, set.copy(weight = it)) }
+                                            val unit = units.weight.symbol
+                                            val label = shortLabel("Súly ($unit)", "Weight ($unit)", "Gewicht ($unit)", "Greutate ($unit)")
+                                            val tag = "journal_editor_weight_${e}_$s"
+                                            if (units.weight == WeightUnit.KG) {
+                                                JournalSetValueDropdown(set.weight, label, tag, !state.saving,
+                                                    (0..40).map { (it * 2.5).let { n -> if (n % 1 == 0.0) n.toInt().toString() else n.toString() } },
+                                                    customLabel) { editSet(e, s, set.copy(weight = it)) }
+                                            } else {
+                                                JournalMeasurementDropdown(set.weight, label, tag, !state.saving,
+                                                    units.weight.toKilograms(1.0), (0..40).map { (it * 5).toString() }, customLabel) {
+                                                    editSet(e, s, set.copy(weight = it))
+                                                }
+                                            }
                                         }
                                         if (bilateral) {
                                             values.add { JournalSetValueDropdown(set.left, shortLabel("Bal (mp)", "Left (s)", "Links (s)", "Stânga (s)"), "journal_editor_left_${e}_$s", !state.saving,
@@ -213,8 +228,20 @@ internal fun JournalEditorDialog(state: JournalEditState, language: String,
                                                 shortLabel("Idő (mp)", "Time (s)", "Zeit (s)", "Timp (s)") else shortLabel("Ism.", "Reps", "Wdh.", "Rep."), "journal_editor_reps_${e}_$s", !state.saving,
                                                 (0..60).map(Int::toString), customLabel) { editSet(e, s, set.copy(reps = it)) }
                                         }
-                                        if (distance) values.add { JournalSetValueDropdown(set.distance, shortLabel("Táv (m)", "Distance (m)", "Distanz (m)", "Distanță (m)"), "journal_editor_distance_${e}_$s", !state.saving,
-                                            (0..20).map(Int::toString), customLabel) { editSet(e, s, set.copy(distance = it)) } }
+                                        if (distance) values.add {
+                                            val unit = if (units.distance == DistanceUnit.KM) "m" else units.distance.symbol
+                                            val label = shortLabel("Táv ($unit)", "Distance ($unit)", "Distanz ($unit)", "Distanță ($unit)")
+                                            val tag = "journal_editor_distance_${e}_$s"
+                                            if (units.distance == DistanceUnit.KM) {
+                                                JournalSetValueDropdown(set.distance, label, tag, !state.saving,
+                                                    (0..20).map(Int::toString), customLabel) { editSet(e, s, set.copy(distance = it)) }
+                                            } else {
+                                                JournalMeasurementDropdown(set.distance, label, tag, !state.saving,
+                                                    units.distance.metersPerUnit, (0..20).map { (it / 2.0).toString() }, customLabel) {
+                                                    editSet(e, s, set.copy(distance = it))
+                                                }
+                                            }
+                                        }
                                         values.add { JournalSetValueDropdown(set.rir, "RIR", "journal_editor_rir_${e}_$s", !state.saving,
                                             listOf("") + (0..10).map(Int::toString), customLabel) { editSet(e, s, set.copy(rir = it)) } }
                                         val doneChip: @Composable () -> Unit = {

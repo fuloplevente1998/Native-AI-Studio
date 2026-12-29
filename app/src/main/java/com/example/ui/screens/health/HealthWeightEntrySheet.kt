@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.repforge.shared.WeightUnit
+import com.example.ui.components.LocalMeasurementUnits
 import com.example.ui.components.scrollableChipRow
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -52,13 +54,16 @@ internal fun HealthWeightEntrySheet(
 ) {
     val palette = LocalTrainPilotPalette.current
     val dotFormatter = remember { java.time.format.DateTimeFormatter.ofPattern("yyyy. MM. dd.") }
-    val initialVal = editing?.weightValue?.toString()
-        ?: if (uiState.currentBodyWeightKg > 0f) uiState.currentBodyWeightKg.toString() else ""
-    var weightText by remember(editing, uiState.showAddWeightDialog) { mutableStateOf(initialVal) }
+    val unit = LocalMeasurementUnits.current.weight
+    val originalKg = editing?.weightValue ?: uiState.currentBodyWeightKg.takeIf { it > 0f }
+    val initialVal = originalKg?.let { if (unit == WeightUnit.KG) it.toString() else
+        com.example.model.measurementNumber(unit.fromKilograms(it.toDouble()), java.util.Locale.ROOT, decimals = 4) }.orEmpty()
+    var weightText by remember(editing, uiState.showAddWeightDialog, unit) { mutableStateOf(initialVal) }
     var dateText by remember(editing, uiState.showAddWeightDialog) {
-        mutableStateOf(editing?.dateLabel ?: today.format(dotFormatter))
+        mutableStateOf((editing?.parsedDate ?: today).format(dotFormatter))
     }
-    val weight = BodyWeightInput.parse(weightText)
+    val weight = if (originalKg != null && weightText == initialVal)
+        BodyWeightInput.parse(originalKg.toString()) else BodyWeightInput.parse(weightText, unit)
     val dateLabel = tr(uiState.language, "Mérés dátuma", "Measurement date", "Messdatum", "Data măsurătorii")
     com.example.ui.components.TrainPilotFormSheet(
         onDismissRequest = onDismiss,
@@ -80,13 +85,13 @@ internal fun HealthWeightEntrySheet(
                 Text(
                     tr(
                         uiState.language,
-                        "Testsúly (kg) és a mérés dátuma (a grafikon ezen dátum alapján rendezi):",
-                        "Body weight (kg) and measurement date (sorted chronologically on chart):",
-                        "Körpergewicht (kg) und Messdatum (im Diagramm chronologisch sortiert):",
-                        "Greutate (kg) și data măsurătorii (ordonate cronologic pe grafic):"
+                        "Testsúly (${unit.symbol}) és a mérés dátuma (a grafikon ezen dátum alapján rendezi):",
+                        "Body weight (${unit.symbol}) and measurement date (sorted chronologically on chart):",
+                        "Körpergewicht (${unit.symbol}) und Messdatum (im Diagramm chronologisch sortiert):",
+                        "Greutate (${unit.symbol}) și data măsurătorii (ordonate cronologic pe grafic):"
                     )
                 )
-                val weightError = BodyWeightInput.errorText(weight.problem, uiState.language)
+                val weightError = BodyWeightInput.errorText(weight.problem, uiState.language, unit)
                 com.example.ui.components.TrainPilotTextField(
                     value = weightText,
                     onValueChange = { weightText = it },
@@ -95,7 +100,7 @@ internal fun HealthWeightEntrySheet(
                     supportingText = if (weightError != null) { { Text(weightError) } } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.testTag("health_weight_input"),
-                    label = { Text(tr(uiState.language, "Testsúly (kg)", "Weight (kg)", "Gewicht (kg)", "Greutate (kg)")) }
+                    label = { Text(tr(uiState.language, "Testsúly (${unit.symbol})", "Weight (${unit.symbol})", "Gewicht (${unit.symbol})", "Greutate (${unit.symbol})")) }
                 )
                 // 2785: the date opens a calendar; quick chips for the usual days.
                 var datePickerOpen by remember { mutableStateOf(false) }

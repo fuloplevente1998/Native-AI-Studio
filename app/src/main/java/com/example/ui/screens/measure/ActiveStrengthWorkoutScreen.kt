@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.LocalMeasurementUnits
 import com.example.ui.components.activeWorkoutFrame
 import com.example.ui.theme.trainPilotScreenBackdrop
 import com.example.ui.theme.GlassScrollChrome
@@ -121,7 +122,8 @@ fun ActiveStrengthWorkoutScreen(
     val lastSets = remember(uiState.loggedWorkouts, currentExercise, uiState.activeWorkoutId) {
         com.example.ui.components.lastLoggedSets(uiState.loggedWorkouts, currentExercise, uiState.activeWorkoutId)
     }
-    val columnLabels = com.example.ui.components.strengthColumnLabels(currentExercise, uiState.language)
+    val weightUnit = LocalMeasurementUnits.current.weight
+    val columnLabels = com.example.ui.components.strengthColumnLabels(currentExercise, uiState.language, weightUnit)
 
     val listState = rememberLazyListState()
     val restVisible = com.repforge.app.StudioRestTimer.visible(uiState)
@@ -248,7 +250,7 @@ fun ActiveStrengthWorkoutScreen(
                 onDelete = { onDeleteSet(setItem.setNumber) },
                 lastLabel = lastSets.firstOrNull { it.setNumber == setItem.setNumber }
                     ?.takeIf { com.example.ui.components.lastSetDiffers(it, setItem) }
-                    ?.let { com.example.ui.components.lastSetLabel(it, lang) }
+                    ?.let { com.example.ui.components.lastSetLabel(it, lang, weightUnit) }
             )
         }
 

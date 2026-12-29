@@ -1,5 +1,6 @@
 package com.repforge.app.wear
 
+import com.repforge.shared.WeightUnit
 import android.view.ViewConfiguration
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.FocusRequester
@@ -97,8 +98,12 @@ internal fun ValueEditor(
     val target = rememberSaveable(field) { WearRotaryEditor212.target(workout) }
     val editable = WearRotaryEditor212.editable(workout, target)
     val save = LocalEditorSave.current
-    var edited by rememberSaveable(target, field) { mutableDoubleStateOf(fieldValue(set, field)) }
-    val step = WearRotaryEditor212.step(field, workout.exercise?.repUnit.orEmpty())
+    val unit = if (field == "weight") LocalWearMeasurementUnits.current.weight else WeightUnit.KG
+    val original = rememberSaveable(target, field, unit) { fieldValue(set, field) }
+    val initialValue = unit.fromKilograms(original)
+    var edited by rememberSaveable(target, field, unit) { mutableDoubleStateOf(initialValue) }
+    val step = if (unit == WeightUnit.LB) 1.0 else WearRotaryEditor212.step(field, workout.exercise?.repUnit.orEmpty())
+    val editedLabel = if (unit == WeightUnit.LB) wearMeasurementNumber(edited) else numberText(edited)
     val rotary = remember(target, field) { WearRotaryEditor212() }
     val focus = remember { FocusRequester() }
     var focused by remember { mutableStateOf(false) }
@@ -142,7 +147,8 @@ internal fun ValueEditor(
                 Row(horizontalArrangement = Arrangement.spacedBy(layout.gap.dp)) {
                     RoundControl("×", caption = wearText("Mégse"), description = wearText("Mégse"), onClick = onBack)
                     RoundControl("✓", SaveTone, enabled=editable && foreground,caption = wearText("Mentés"), description = wearText("✓ Mentés")) {
-                        if(save!=null&&!save(field,edited,target))return@RoundControl
+                        val canonical = if (unit == WeightUnit.LB && edited == initialValue) original else unit.toKilograms(edited)
+                        if (save != null && !save(field, canonical, target)) return@RoundControl
                         if (
                             field.endsWith("Seconds") ||
                                 (field == "reps" &&
@@ -158,7 +164,7 @@ internal fun ValueEditor(
                                 ),
                             )
                         }
-                        if(save==null)onChange(field, edited - fieldValue(workout.currentSet ?: set, field))
+                        if(save==null)onChange(field, canonical - fieldValue(workout.currentSet ?: set, field))
                         onBack()
                     }
                 }
@@ -185,17 +191,17 @@ internal fun ValueEditor(
                     val valueLine = if (compact) 28f / fontScale else 28f
                     val style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = valueSize.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)
-                    val naturalWidth = measurer.measure(numberText(edited), style).size.width
+                    val naturalWidth = measurer.measure(editedLabel, style).size.width
                     val available = with(LocalDensity.current) { (maxWidth - 4.dp).toPx() }
                     val fit = (available / naturalWidth.coerceAtLeast(1)).coerceAtMost(1f)
-                    Text(numberText(edited), style = style, color = White,
+                    Text(editedLabel, style = style, color = White,
                         fontSize = (valueSize * fit).sp, lineHeight = (valueLine * fit).sp,
                         maxLines = 1, modifier = Modifier.testTag("wear-edited-value"))
                 }
-                val unit = if (field == "weight") "kg" else if (step == 5.0) "mp" else "ism."
-                if (compact) Text(unit, color = Muted, fontSize = (9f / fontScale).sp,
+                val suffix = if (field == "weight") unit.symbol else if (step == 5.0) "mp" else "ism."
+                if (compact) Text(suffix, color = Muted, fontSize = (9f / fontScale).sp,
                     lineHeight = (11f / fontScale).sp, textAlign = TextAlign.Center)
-                else Label(unit, size = 9)
+                else Label(suffix, size = 9)
             }
             RoundControl("+", enabled=editable,description = wearFormat("%s növelése", title)) { rotary.reset(); edited = WearRotaryEditor212.adjust(edited, step, 1) }
         }

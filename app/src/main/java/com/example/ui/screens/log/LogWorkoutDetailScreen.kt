@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.components.LocalMeasurementUnits
+import com.example.model.savedPaceLabel
+import com.example.model.label
 import com.example.ui.components.TrainPilotListDivider
 import com.example.ui.components.trainPilotListPanel
 
@@ -86,6 +89,7 @@ fun LogWorkoutDetailScreen(
     deleteActions: (@Composable () -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
+    val units = LocalMeasurementUnits.current
     val workout = uiState.loggedWorkouts.find { it.id == uiState.selectedLogWorkoutId }
 
     if (workout == null) {
@@ -308,7 +312,7 @@ fun LogWorkoutDetailScreen(
                                             color = palette.textSecondary
                                         )
                                         Text(
-                                            text = com.example.model.StudioWorkoutJournalDisplay.setLabel(setRow, exDetail.measurementType, exDetail.repUnit, workout.isOutdoorRun, uiState.language),
+                                            text = com.example.model.StudioWorkoutJournalDisplay.setLabel(setRow, exDetail.measurementType, exDetail.repUnit, workout.isOutdoorRun, uiState.language, units),
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = palette.textPrimary
@@ -341,9 +345,9 @@ fun LogWorkoutDetailScreen(
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(trL(uiState.language, "Kültéri edzés mért adatai", "Outdoor workout measured data", "Gemessene Daten des Outdoor-Trainings", "Date măsurate ale antrenamentului exterior"), style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
                             Text("${trL(uiState.language, "Aktív idő", "Active time", "Aktive Zeit", "Timp activ")}: ${workout.workTimeLabel}", color = palette.textPrimary)
-                            val distVal = if (workout.distanceKm > 0f) "%.2f km".format(com.example.localization.StudioLocale.forLanguage(uiState.language), workout.distanceKm) else trL(uiState.language, "Nincs GPS-adat", "No GPS data", "Keine GPS-Daten", "Fără date GPS")
+                            val distVal = if (workout.distanceKm > 0f) units.distance.label(workout.distanceKm * 1000.0, uiState.language) else trL(uiState.language, "Nincs GPS-adat", "No GPS data", "Keine GPS-Daten", "Fără date GPS")
                             Text("${strings.distanceLabel}: $distVal", color = palette.textPrimary)
-                            val paceVal = workout.paceLabel.takeUnless { it.isBlank() || it == "—" } ?: trL(uiState.language, "Nincs adat", "No data", "Keine Daten", "Fără date")
+                            val paceVal = workout.paceLabel.takeUnless { it.isBlank() || it == "—" }?.let(units.distance::savedPaceLabel) ?: trL(uiState.language, "Nincs adat", "No data", "Keine Daten", "Fără date")
                             Text("${strings.avgPaceLabel}: $paceVal", color = palette.textPrimary)
                         }
                     }

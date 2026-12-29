@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.components.LocalMeasurementUnits
+import com.example.model.savedPaceLabel
+import com.example.model.label
 import com.repforge.app.ui.theme.TrainPilotCardSpacing
 
 import com.repforge.app.ui.theme.trainPilotBorder
@@ -58,6 +61,7 @@ fun LogRouteMapScreen(
     onBack: () -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
+    val unit = LocalMeasurementUnits.current.distance
     val workout = uiState.loggedWorkouts.firstOrNull { it.id == uiState.selectedLogWorkoutId }
     Column(
         modifier = Modifier
@@ -112,7 +116,7 @@ fun LogRouteMapScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = workout?.distanceKm?.takeIf { it > 0 }?.let { "%.2f km".format(it) } ?: "— km",
+                            text = workout?.distanceKm?.takeIf { it > 0 }?.let { unit.label(it * 1000.0, uiState.language) } ?: "— ${unit.symbol}",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = palette.textPrimary
@@ -123,7 +127,7 @@ fun LogRouteMapScreen(
                         color = palette.success.copy(alpha = 0.16f)
                     ) {
                         Text(
-                            text = workout?.paceLabel?.takeIf(String::isNotBlank) ?: "— /km",
+                            text = workout?.paceLabel?.takeIf(String::isNotBlank)?.let(unit::savedPaceLabel) ?: "— /${unit.symbol}",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = palette.success,

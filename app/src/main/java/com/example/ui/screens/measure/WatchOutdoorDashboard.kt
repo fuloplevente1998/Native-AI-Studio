@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.repforge.shared.DistanceUnit
+import com.example.ui.components.LocalMeasurementUnits
+import com.example.model.paceLabel
+import com.example.model.label
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -95,12 +99,13 @@ internal fun WatchOutdoorDashboard(
     }
     val time = (measurement?.seconds ?: 0L) + (phone?.seconds ?: 0L)
     val elapsed = if (time > 0) StudioWorkoutSessionPresentation.durationLabel(time) else "—"
-    val km = ((measurement?.meters ?: 0.0) + (phone?.meters ?: 0.0)) / 1000.0
-    val pace = if (km >= 0.01) StudioWorkoutSessionPresentation.durationLabel((time / km).toLong()) + " /km" else "—"
+    val unit = LocalMeasurementUnits.current.distance
+    val meters = (measurement?.meters ?: 0.0) + (phone?.meters ?: 0.0)
+    val pace = if (meters >= 10.0) unit.paceLabel(time.toDouble(), meters) else "— /${unit.symbol}"
     val liveMotion = service.takeIf { running }
     val display = OutdoorGpsDisplay(
         speed = outdoorSpeed(liveMotion?.optDouble("speedMps", Double.NaN) ?: Double.NaN,
-            com.example.localization.StudioLocale.forLanguage(state.language)),
+            com.example.localization.StudioLocale.forLanguage(state.language), unit),
         motionId = liveMotion?.optString("measurementId").orEmpty(),
         motionEnabled = liveMotion?.optBoolean("motionEnabled") == true,
         motionStopped = liveMotion?.optBoolean("motionStopped") == true,
@@ -114,7 +119,7 @@ internal fun WatchOutdoorDashboard(
             "Uhr • Nur Zeit, keine GPS-Daten", "Ceas • Doar timp, fără date GPS")
         else tr(state.language, "Órán rögzített útvonal", "Route recorded on watch", "Auf der Uhr erfasste Route", "Traseu înregistrat pe ceas"),
         gpsEnabled = running, started = true, paused = paused, elapsed = elapsed,
-        distance = if (measurement?.timeOnly != false) "— km" else "%.2f km".format(km), pace = pace,
+        distance = if (measurement?.timeOnly != false) "— ${unit.symbol}" else unit.label(meters, state.language), pace = pace,
         calories = "— kcal", heartRate = if (state.currentHrBpm > 0) "♥ ${state.currentHrBpm} bpm" else "♥ — bpm",
         pointCount = (measurement?.points ?: 0) + (phone?.points ?: 0), lapCount = 0, latestLap = "", error = error,
         language = state.language, watchRoute = true, controlsReady = ready && !starting, canContinue = measurement?.timeOnly == false && !paused && !running && ready && !starting
@@ -130,7 +135,7 @@ internal fun WatchOutdoorDashboard(
                     current.optJSONObject(NativeGpsMeasurement.FIELD)?.optString("id") == binding?.optString("id"))
                 NativeWorkoutEditing.interruptGps(context)
             }
-            update(elapsed, km.toFloat(), pace)
+            update(elapsed, (meters / 1000.0).toFloat(), DistanceUnit.KM.paceLabel(time.toDouble(), meters))
             navigate(SubScreen.WORKOUT_SUMMARY)
         } catch (e: Exception) { error = e.localizedMessage ?: "GPS" }
     }, { expanded = true })

@@ -522,6 +522,7 @@ fun HomeScreen(
                 }
             }
         }
+        if (layout.draft == null) com.example.ui.components.MeasurementUnitsRow("home_measurement_units")
         PageLayoutFooter(layout, state.language)
     }
 }

@@ -1,0 +1,36 @@
+package com.example
+
+import com.example.model.AppLanguage
+import com.example.model.BodyWeightInput
+import com.example.model.ExerciseSetItem
+import com.example.model.StudioWorkoutJournalDisplay
+import com.example.model.savedPaceLabel
+import com.repforge.app.StudioWorkoutBridge
+import com.repforge.shared.DistanceUnit
+import com.repforge.shared.MeasurementUnits
+import com.repforge.shared.WeightUnit
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class MeasurementUnitsRegressionTest {
+    @Test fun alternateInputsStoreMetricValuesAndKeepTheExistingValidation() {
+        assertEquals(90.718474f, BodyWeightInput.parse("200", WeightUnit.LB).kg!!, 0.00001f)
+        assertNull(BodyWeightInput.parse("20", WeightUnit.LB).kg)
+        assertNull(BodyWeightInput.parse("200 lbs", WeightUnit.LB).kg)
+        assertEquals(2414.0, StudioWorkoutBridge.validateManualDistanceKm("1,5", DistanceUnit.MI)!!, 0.001)
+        assertEquals(1500.0, StudioWorkoutBridge.validateManualDistanceKm("1,5")!!, 0.001)
+        assertNull(StudioWorkoutBridge.validateManualDistanceKm("2000", DistanceUnit.MI))
+    }
+
+    @Test fun oneSavedSetCanBeShownInEitherUnitWithoutChangingItsWeight() {
+        val set = ExerciseSetItem(setNumber = 1, weightKg = 61.25f, reps = 8, rir = 2, completed = true)
+        val metric = StudioWorkoutJournalDisplay.setLabel(set, "reps", "reps", false, AppLanguage.EN)
+        val pounds = StudioWorkoutJournalDisplay.setLabel(set, "reps", "reps", false, AppLanguage.EN,
+            MeasurementUnits(weight = WeightUnit.LB))
+        assertEquals("61.25 kg × 8", metric)
+        assertEquals("135.03 lb × 8", pounds)
+        assertEquals(61.25f, set.weightKg, 0f)
+        assertEquals("8:03 /mi", DistanceUnit.MI.savedPaceLabel("5:00 /km"))
+    }
+}

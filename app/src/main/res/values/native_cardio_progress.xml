@@ -14,7 +14,7 @@
     <string name="cardio_progress_time_only">Csak időmérés: %1$s</string>
     <string name="cardio_progress_records">Azonos távú rekordok</string>
     <string name="cardio_progress_no_records">Még nincs mért távhoz tartozó időrekord.</string>
-    <string name="cardio_progress_record_distance">%1$d m • %2$d alkalom</string>
+    <string name="cardio_progress_record_distance">%1$s • %2$d alkalom</string>
     <string name="cardio_progress_record_best">Legjobb: %1$s (%2$s)</string>
     <string name="cardio_progress_record_second">Második: %1$s (%2$s)</string>
     <string name="cardio_progress_more">További %1$d rekord</string>

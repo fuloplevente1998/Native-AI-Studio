@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.repforge.shared.DistanceUnit
+import com.example.ui.components.LocalMeasurementUnits
+import com.example.model.savedPaceLabel
+import com.example.model.label
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotIconButton
@@ -588,6 +592,7 @@ internal fun LogWorkoutCard(
     val palette = LocalTrainPilotPalette.current
     val shape = SoftShape(16.dp)
     val external = entry.originDevice == "external"
+    val units = LocalMeasurementUnits.current
     val iconTint = if (!external && entry.isOutdoorRun) palette.success else palette.primary
     val lang = com.example.localization.LocalTrainPilotStrings.current.language
     Surface(
@@ -630,8 +635,12 @@ internal fun LogWorkoutCard(
                 val duration = "${entry.durationMinutes} ${trL(lang, "perc", "min", "Min.", "min")}"
                 val summary = when {
                     external -> duration
-                    entry.isOutdoorRun -> "$duration · ${entry.distanceKm} km · ${entry.paceLabel}"
-                    else -> "$duration · ${entry.totalSets} ${trL(lang, "sorozat", "sets", "Sätze", "serii")} · ${entry.totalVolumeKg} kg"
+                    entry.isOutdoorRun -> {
+                        val distance = if (units.distance == DistanceUnit.KM) "${entry.distanceKm} km"
+                            else units.distance.label(entry.distanceKm * 1000.0, lang)
+                        "$duration · $distance · ${units.distance.savedPaceLabel(entry.paceLabel)}"
+                    }
+                    else -> "$duration · ${entry.totalSets} ${trL(lang, "sorozat", "sets", "Sätze", "serii")} · ${units.weight.label(entry.totalVolumeKg, lang)}"
                 }
                 Text(
                     text = listOf(entry.localWorkoutDateTimeLabel(), summary).filter { it.isNotBlank() }.joinToString(" · "),

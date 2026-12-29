@@ -14,7 +14,7 @@
     <string name="cardio_progress_time_only">Nur Zeitmessung: %1$s</string>
     <string name="cardio_progress_records">Rekorde über gleiche Distanz</string>
     <string name="cardio_progress_no_records">Noch keine Zeitrekorde für gemessene Strecken.</string>
-    <string name="cardio_progress_record_distance">%1$d m • %2$d Versuche</string>
+    <string name="cardio_progress_record_distance">%1$s • %2$d Versuche</string>
     <string name="cardio_progress_record_best">Bestzeit: %1$s (%2$s)</string>
     <string name="cardio_progress_record_second">Zweitbeste: %1$s (%2$s)</string>
     <string name="cardio_progress_more">Weitere %1$d Rekorde anzeigen</string>

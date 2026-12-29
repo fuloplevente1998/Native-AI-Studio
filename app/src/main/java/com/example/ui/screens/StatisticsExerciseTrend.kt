@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.repforge.shared.WeightUnit
 import com.repforge.app.localization.I18nOverlay
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
@@ -53,17 +54,19 @@ internal fun exerciseTrendUnit(kind: ExerciseTrendKind, lang: String): String = 
 }
 
 /** 2785: chart info line, e.g. "2026. nov. 18. · 92,5 kg". */
-internal fun exerciseTrendPointLabel(point: ExerciseTrendPoint, kind: ExerciseTrendKind, lang: String): String {
-    val rounded = Math.round(point.value * 10) / 10.0
+internal fun exerciseTrendPointLabel(point: ExerciseTrendPoint, kind: ExerciseTrendKind, lang: String, weightUnit: WeightUnit = WeightUnit.KG): String {
+    val shownValue = if (kind == ExerciseTrendKind.E1RM) weightUnit.fromKilograms(point.value) else point.value
+    val rounded = Math.round(shownValue * 10) / 10.0
     val value = (if (kind == ExerciseTrendKind.E1RM && rounded % 1.0 != 0.0) "%.1f" else "%.0f").format(rounded).replace('.', ',')
-    return "${com.example.ui.components.chartDateLabel(point.date, lang)} · $value ${exerciseTrendUnit(kind, lang)}"
+    return "${com.example.ui.components.chartDateLabel(point.date, lang)} · $value ${if (kind == ExerciseTrendKind.E1RM) weightUnit.symbol else exerciseTrendUnit(kind, lang)}"
 }
 
 /** "▲ +2,5 kg", "± 0", "▼ −3 ism." – first vs last of the shown points; null with fewer than two. */
-internal fun exerciseTrendChange(points: List<ExerciseTrendPoint>, kind: ExerciseTrendKind, lang: String): String? {
+internal fun exerciseTrendChange(points: List<ExerciseTrendPoint>, kind: ExerciseTrendKind, lang: String, weightUnit: WeightUnit = WeightUnit.KG): String? {
     if (points.size < 2) return null
-    val delta = points.last().value - points.first().value
-    val unit = exerciseTrendUnit(kind, lang)
+    val metricDelta = points.last().value - points.first().value
+    val delta = if (kind == ExerciseTrendKind.E1RM) weightUnit.fromKilograms(metricDelta) else metricDelta
+    val unit = if (kind == ExerciseTrendKind.E1RM) weightUnit.symbol else exerciseTrendUnit(kind, lang)
     val rounded = Math.round(delta * 10) / 10.0
     if (rounded == 0.0) return "± 0"
     val text = (if (rounded % 1.0 == 0.0) "%.0f" else "%.1f").format(kotlin.math.abs(rounded)).replace('.', ',')

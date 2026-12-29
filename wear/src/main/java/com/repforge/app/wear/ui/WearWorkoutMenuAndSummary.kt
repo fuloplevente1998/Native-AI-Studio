@@ -270,7 +270,7 @@ internal fun SummaryScreen(
                 }
             }
             result.overview?.let { overview ->
-                Label(wearSummaryText("volume") + ": " + wearSummaryVolume(overview.volumeKg), size = 10)
+                Label(wearSummaryText("volume") + ": " + wearSummaryVolume(overview.volumeKg, LocalWearMeasurementUnits.current.weight), size = 10)
             }
             run {
                 Label(
@@ -290,7 +290,7 @@ internal fun SummaryScreen(
         if (result.action == "finishWorkout") {
             result.overview?.exercises?.forEach { exercise ->
                 Label(exercise.name, size = 11, lines = 2)
-                Label("${exercise.sets} ${wearSummaryText("sets")} · ${wearSummaryVolume(exercise.volumeKg)}", size = 10)
+                Label("${exercise.sets} ${wearSummaryText("sets")} · ${wearSummaryVolume(exercise.volumeKg, LocalWearMeasurementUnits.current.weight)}", size = 10)
             }
             val metrics = wearMeasuredTotals(health, result.workoutId)
             if (metrics.isNotEmpty()) {
