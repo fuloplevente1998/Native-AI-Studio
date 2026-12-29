@@ -30,6 +30,8 @@ class ProgramSubtitleLocalizationRegressionTest {
     @Test fun oldProfileFormatAndUserDescriptionStillWork() {
         assertEquals("Beginner • 2 days/week • 30 min",
             programCardShortSubtitle(restore("Kezdő • 2 nap/hét • 30 perc"), AppLanguage.EN))
+        assertEquals("Beginner • 2 days/week • 30 min • Mixed (home + gym)",
+            programCardShortSubtitle(restore("Kezdő • Heti 2 nap • 30 perc • Vegyes (Otthon + Terem)"), AppLanguage.EN))
         assertEquals("Saját megjegyzésem • 1 workout days",
             programCardShortSubtitle(restore("Saját megjegyzésem"), AppLanguage.EN))
     }
