@@ -71,9 +71,9 @@ class Fixes201RegressionTest {
     }
 
     @Test fun lastReadTimeIsLocalDateTimeAndThePlaceholderStays() {
-        assertTrue(Regex("""\d{4}\.\d{2}\.\d{2}\. \d{2}:\d{2}""")
-            .matches(HealthSyncText.readAt("2026-12-16T22:23:17.560371Z")))
-        assertEquals("—", HealthSyncText.readAt("—"))
+        assertTrue(Regex("""\d{4}\. \d{2}\. \d{2}\. \d{2}:\d{2}""")
+            .matches(HealthSyncText.readAt("2026-12-16T22:23:17.560371Z", "hu")))
+        assertEquals("—", HealthSyncText.readAt("—", "hu"))
     }
 
     @Test fun aReadWithoutDailyBasicsIsReportedInsteadOfSilentlyPresent() {
@@ -99,6 +99,6 @@ class Fixes201RegressionTest {
         val routes = File("src/main/java/com/example/StudioTabRoutes.kt").readText()
         assertFalse(routes.contains("olvasási hozzáférés engedélyezett"))
         assertTrue(main.contains("StudioHealthTabRoute("))
-        assertTrue(routes.contains("HealthSyncText.readAt(health.lastReadAt)"))
+        assertTrue(routes.contains("HealthSyncText.readAt(health.lastReadAt, uiState.language.code)"))
     }
 }

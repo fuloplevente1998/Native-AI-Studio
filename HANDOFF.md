@@ -3,6 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
+## #605 tesztelői visszajelzések
+- A személyre szabott program alatti szint, edzésnapok, időtartam és felszerelés követi a kiválasztott nyelvet mentés után is. A napló, a térkép, a fejlődés és az egészségadatok érintett dátumcímkéi közös formázót használnak.
+- Az edzés közbeni fájdalomjelzést korábban a #621 javította. A Crusoe-jelzések a külön alkalmazáshoz tartoznak.
+
 ## TrainPilot 1.8.3 – telefon 288800, Wear OS 288802
 - Az egészségnapló export- és visszaállítási korlátja egységes, a sikertelen visszaállítás megőrzi a szinkronra váró napokat: [FIXES_1.8.3](docs/FIXES_1.8.3.md). [Play-szövegek](docs/play-release-notes/1.8.3.md) (az 1.8 óta minden újdonság, mert a Play-en az az utolsó rögzített kiadás). A FIXES-ben a Coach-teszt időtúllépésének valószínű oka és a tesztizoláció.
 - A javítások kódja a `3b2106a` commiton zöld (`51924457067`, 1934/0/0/0, R8 és DEX is).

@@ -67,16 +67,14 @@ fun TrainPilotViewModel.saveInitialProfileAndPlan(
         val locEn = com.example.localization.StudioProfileOptionLabels.location(locationHu, AppLanguage.EN)
         val locDe = com.example.localization.StudioProfileOptionLabels.location(locationHu, AppLanguage.DE)
         val locRo = com.example.localization.StudioProfileOptionLabels.location(locationHu, AppLanguage.RO)
-        val expEn = com.example.localization.StudioProfileOptionLabels.experience(experienceHu, AppLanguage.EN)
-        val expDe = com.example.localization.StudioProfileOptionLabels.experience(experienceHu, AppLanguage.DE)
-        val expRo = com.example.localization.StudioProfileOptionLabels.experience(experienceHu, AppLanguage.RO)
+        val profileSubtitle = "$experienceHu • Heti $daysPerWeek nap • $durationMin perc • $shortGearTag"
 
         TrainingProgramModel(
             id = generatedProgramId,
             nameHu = "Egyéni $goalHu Terv ($locationHu)",
             nameEn = "Personalized $goalEn Plan ($locEn)",
-            subtitleHu = "$experienceHu • Heti $daysPerWeek nap • $durationMin perc • $shortGearTag",
-            subtitleEn = "$expEn • $daysPerWeek days/week • $durationMin min",
+            subtitleHu = profileSubtitle,
+            subtitleEn = com.example.model.translateProgramSubtitle(profileSubtitle, AppLanguage.EN),
             tagsHu = listOf(goalHu, locationHu, shortGearTag, "Egyéni").distinct(),
             isCustom = true,
             isActive = true,
@@ -96,8 +94,8 @@ fun TrainPilotViewModel.saveInitialProfileAndPlan(
             },
             nameDe = "Individueller $goalDe-Plan ($locDe)",
             nameRo = "Plan personalizat $goalRo ($locRo)",
-            subtitleDe = "$expDe • $daysPerWeek Tage/Woche • $durationMin Min.",
-            subtitleRo = "$expRo • $daysPerWeek zile/săpt. • $durationMin min",
+            subtitleDe = com.example.model.translateProgramSubtitle(profileSubtitle, AppLanguage.DE),
+            subtitleRo = com.example.model.translateProgramSubtitle(profileSubtitle, AppLanguage.RO),
             tagsEn = listOf(goalEn, locEn, "Custom").distinct(),
             tagsDe = listOf(goalDe, locDe, "Individuell").distinct(),
             tagsRo = listOf(goalRo, locRo, "Personalizat").distinct()

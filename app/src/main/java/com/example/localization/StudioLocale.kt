@@ -24,6 +24,11 @@ internal object StudioLocale {
             .withLocale(locale)
     }
 
+    fun displayDateTime(language: String): java.time.format.DateTimeFormatter {
+        val date = displayDate(language)
+        return java.time.format.DateTimeFormatterBuilder().append(date).appendPattern(" HH:mm").toFormatter(date.locale)
+    }
+
     fun durationMinutes(minutes: Int, language: AppLanguage): String = when (language) {
         AppLanguage.HU -> "${minutes / 60} ó ${minutes % 60} p"
         AppLanguage.EN -> I18nOverlay.en("${minutes / 60} h ${minutes % 60} min")

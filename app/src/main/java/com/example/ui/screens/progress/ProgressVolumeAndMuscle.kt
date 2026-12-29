@@ -1,4 +1,6 @@
 package com.example.ui.screens
+
+import com.example.model.localWorkoutDateTimeLabel
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -495,7 +497,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                                 .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
+                                                            Text("${w.localWorkoutDateTimeLabel(uiState.language)} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
                                                             Text("${w.durationMinutes} min >", style = MaterialTheme.typography.labelSmall, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }
@@ -531,7 +533,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                                 .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                                            Text("${w.localWorkoutDateTimeLabel(uiState.language)} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                                                             Text("${w.totalVolumeKg} kg >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }
@@ -567,7 +569,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                                 .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                                            Text("${w.localWorkoutDateTimeLabel(uiState.language)} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                                                             Text("${w.durationMinutes} min >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }

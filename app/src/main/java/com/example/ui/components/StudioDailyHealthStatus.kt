@@ -15,7 +15,6 @@ import com.repforge.app.HealthJournalStore
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 internal val LocalSyncDailyHealth = staticCompositionLocalOf<(String) -> Unit> { {} }
 
@@ -32,7 +31,7 @@ internal fun StudioDailyHealthStatus(state: TrainPilotUiState, showRefreshButton
     }
     val current = state.dailyHealthDate == rememberToday().toString()
     val fields = if (current) state.dailyHealthAvailableFields else emptySet()
-    val last = runCatching { DateTimeFormatter.ofPattern("yyyy.MM.dd. HH:mm")
+    val last = runCatching { com.example.localization.StudioLocale.displayDateTime(state.language.code)
         .withZone(ZoneId.systemDefault()).format(Instant.parse(state.dailyHealthLastSyncIso)) }.getOrDefault(
         word("Még nincs igazolt szinkron", "No verified sync yet", "Noch keine bestätigte Synchronisierung", "Încă nu există o sincronizare verificată")
     )

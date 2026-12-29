@@ -4,7 +4,6 @@ import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.health.NativeHealthForegroundAdmission
 import java.time.Instant
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
@@ -56,8 +55,8 @@ internal object HealthSyncText {
         "nicht unterstützt oder Berechtigung fehlt", "neacceptat sau permisiune lipsă")
 
     /** The stored read time is an ISO instant; show it like the last successful sync line, in local time. */
-    fun readAt(raw: String): String = runCatching {
-        DateTimeFormatter.ofPattern("yyyy.MM.dd. HH:mm").withZone(ZoneId.systemDefault()).format(Instant.parse(raw))
+    fun readAt(raw: String, language: String): String = runCatching {
+        com.example.localization.StudioLocale.displayDateTime(language).withZone(ZoneId.systemDefault()).format(Instant.parse(raw))
     }.getOrDefault(raw)
 
     fun blockMessage(block: NativeHealthForegroundAdmission.Block, language: String): String = when (block) {
