@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.example.model.label
+import com.example.model.localWorkoutDateTimeLabel
+import com.example.model.savedPaceLabel
+import com.example.ui.components.LocalMeasurementUnits
 import com.repforge.app.ui.theme.TrainPilotCardSpacing
 
 import com.repforge.app.ui.theme.trainPilotBorder
@@ -58,6 +62,7 @@ fun LogRouteMapScreen(
     onBack: () -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
+    val unit = LocalMeasurementUnits.current.distance
     val workout = uiState.loggedWorkouts.firstOrNull { it.id == uiState.selectedLogWorkoutId }
     Column(
         modifier = Modifier
@@ -112,7 +117,7 @@ fun LogRouteMapScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = workout?.distanceKm?.takeIf { it > 0 }?.let { "%.2f km".format(it) } ?: "— km",
+                            text = workout?.distanceKm?.takeIf { it > 0 }?.let { unit.label(it * 1000.0, uiState.language) } ?: "— ${unit.symbol}",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = palette.textPrimary
@@ -123,7 +128,7 @@ fun LogRouteMapScreen(
                         color = palette.success.copy(alpha = 0.16f)
                     ) {
                         Text(
-                            text = workout?.paceLabel?.takeIf(String::isNotBlank) ?: "— /km",
+                            text = workout?.paceLabel?.takeIf(String::isNotBlank)?.let(unit::savedPaceLabel) ?: "— /${unit.symbol}",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = palette.success,
@@ -137,7 +142,7 @@ fun LogRouteMapScreen(
                     color = palette.textPrimary
                 )
                 Text(
-                    text = workout?.dateLabelHu ?: trL(uiState.language, "Nincs dátum", "No date", "Kein Datum", "Fără dată"),
+                    text = workout?.localWorkoutDateTimeLabel(uiState.language) ?: trL(uiState.language, "Nincs dátum", "No date", "Kein Datum", "Fără dată"),
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )

@@ -1,5 +1,6 @@
 package com.repforge.app.wear
 
+import com.repforge.shared.WeightUnit
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
@@ -34,7 +35,7 @@ internal fun wearV2Text(key: String, language: String = java.util.Locale.getDefa
 }
 
 /** The journal projection has names, not exercise IDs. Ambiguous names never supply a previous value. */
-internal fun wearPreviousSetV2(items: List<MiniJournalWorkout>, currentId: String, exerciseName: String, setNumber: Int): String? {
+internal fun wearPreviousSetV2(items: List<MiniJournalWorkout>, currentId: String, exerciseName: String, setNumber: Int, unit: WeightUnit = WeightUnit.KG): String? {
     if (exerciseName.isBlank() || setNumber <= 0) return null
     for (item in items.filter { it.workoutId != currentId }.sortedByDescending {
         runCatching { java.time.Instant.parse(it.started).toEpochMilli() }.getOrDefault(Long.MIN_VALUE)
@@ -44,7 +45,7 @@ internal fun wearPreviousSetV2(items: List<MiniJournalWorkout>, currentId: Strin
         val set = matches.single().sets.singleOrNull { it.number == setNumber } ?: continue
         val reps = set.reps.takeIf { it.isNotBlank() } ?: continue
         val weight = set.weight?.takeIf { it.isFinite() && it >= 0.0 }
-        return if (weight == null) reps else "${weight.toString().removeSuffix(".0")} kg × $reps"
+        return if (weight == null) reps else "${unit.workoutWeightLabel(weight.toString().removeSuffix(".0"))} ${unit.symbol} × $reps"
     }
     return null
 }

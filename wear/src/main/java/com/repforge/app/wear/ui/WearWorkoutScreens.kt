@@ -493,6 +493,7 @@ internal fun CurrentSetScreen(
     val automatic = workout.automation
     val editable = set?.done == false && !WearUndo188.blocked(workout) &&
         (automatic?.counting != true || automatic.paused) && automatic?.awaitingPhone != true
+    val weightUnit = LocalWearMeasurementUnits.current.weight
     val specialised = automatic?.enabled == true || WearGps193.distance(workout.exercise)
     val footer: @Composable () -> Unit = {
         WearWorkoutFooter(workout, restRemaining,
@@ -510,20 +511,20 @@ internal fun CurrentSetScreen(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 WearGpsTile(workout)
                 if (workout.exercise?.loadType != "bodyweight")
-                    ValueTile(set?.weight?.ifBlank { "0" } ?: "0", "kg", Modifier.weight(1f), editable) { onEdit("weight") }
+                    ValueTile(weightUnit.workoutWeightLabel(set?.weight), weightUnit.symbol, Modifier.weight(1f), editable) { onEdit("weight") }
                 ValueTile(set?.reps?.ifBlank { "0" } ?: "0", wearText("ismétlés"), Modifier.weight(1f), editable) { onEdit("reps") }
             }
         }
         return
     }
     val previous = wearPreviousSetV2(home?.recentWorkouts.orEmpty(), workout.workoutId,
-        workout.exercise?.name.orEmpty(), set?.number ?: 0)
+        workout.exercise?.name.orEmpty(), set?.number ?: 0, weightUnit)
     WorkoutPanel(workout, health, onMenu, footer) { compact, showPrevious ->
         SetHeading(workout, restRemaining, compact = compact)
         Row(Modifier.fillMaxWidth(.9f), horizontalArrangement = Arrangement.spacedBy(3.dp),
             verticalAlignment = Alignment.CenterVertically) {
             if (workout.exercise?.loadType != "bodyweight") {
-                WearV2Value(set?.weight?.ifBlank { "0" } ?: "0", "kg", Modifier.weight(1f), editable) { onEdit("weight") }
+                WearV2Value(weightUnit.workoutWeightLabel(set?.weight), weightUnit.symbol, Modifier.weight(1f), editable) { onEdit("weight") }
                 Text("×", color = Muted, fontSize = 18.sp)
             }
             WearV2Value(set?.reps?.ifBlank { "0" } ?: "0", wearText("ismétlés"), Modifier.weight(1f), editable) { onEdit("reps") }

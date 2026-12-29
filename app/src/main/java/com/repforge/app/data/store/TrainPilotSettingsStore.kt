@@ -30,7 +30,7 @@ import com.example.ui.theme.withGlassClarity
 import org.json.JSONObject
 import java.util.UUID
 
-private val Context.trainPilotDataStore: DataStore<Preferences> by preferencesDataStore(
+internal val Context.trainPilotDataStore: DataStore<Preferences> by preferencesDataStore(
     name = "trainpilot_native_settings"
 )
 

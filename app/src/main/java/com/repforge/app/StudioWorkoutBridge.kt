@@ -1,5 +1,6 @@
 package com.repforge.app
 
+import com.repforge.shared.DistanceUnit
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
@@ -163,12 +164,13 @@ internal object StudioWorkoutBridge {
      * Valid range: > 0.0 km and <= 2000.0 km (2,000,000 meters).
      * Returns positive distance in meters, or null if invalid.
      */
-    fun validateManualDistanceKm(rawInput: String): Double? {
+    fun validateManualDistanceKm(rawInput: String, unit: DistanceUnit = DistanceUnit.KM): Double? {
         val normalized = rawInput.trim().replace(',', '.')
         if (normalized.isEmpty()) return null
-        val km = normalized.toDoubleOrNull() ?: return null
-        if (!km.isFinite() || km <= 0.0 || km > 2000.0) return null
-        val meters = kotlin.math.round(km * 10000.0) / 10.0
+        val raw = normalized.toDoubleOrNull() ?: return null
+        val requestedMeters = unit.toMeters(raw)
+        if (!requestedMeters.isFinite() || requestedMeters <= 0.0 || requestedMeters > 2_000_000.0) return null
+        val meters = kotlin.math.round(requestedMeters * 10.0) / 10.0
         return if (meters > 0.0 && meters <= 2_000_000.0) meters else null
     }
 

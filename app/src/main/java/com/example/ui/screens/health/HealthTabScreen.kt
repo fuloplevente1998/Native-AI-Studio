@@ -1,4 +1,6 @@
 package com.example.ui.screens
+import com.example.ui.components.LocalMeasurementUnits
+import com.example.model.label
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassControlFill
@@ -137,17 +139,18 @@ fun HealthTabScreen(
     }
     val coroutineScope = rememberCoroutineScope()
 
-    var recentMeasurements by remember(uiState.bodyWeightLogs, uiState.language) {
+    val weightUnit = LocalMeasurementUnits.current.weight
+    var recentMeasurements by remember(uiState.bodyWeightLogs, uiState.language, weightUnit) {
         if (uiState.bodyWeightLogs.isNotEmpty()) {
             mutableStateOf(
                 uiState.bodyWeightLogs.map { item ->
-                    val parsed = runCatching { java.time.LocalDate.parse(item.dayKey.take(10)) }.getOrElse { today }
+                    val parsed = runCatching { java.time.LocalDate.parse(item.dayKey.take(10)) }.getOrNull()
                     WeightMeasurementEntry(
                         id = item.id,
-                        weightLabel = "${String.format(com.example.localization.StudioLocale.forLanguage(uiState.language), "%.1f", item.kg)} kg",
+                        weightLabel = weightUnit.label(item.kg, uiState.language, minimumDecimals = 1),
                         weightValue = item.kg,
-                        dateLabel = item.dateLabelHu,
-                        parsedDate = parsed,
+                        dateLabel = parsed?.format(com.example.localization.StudioLocale.displayDate(uiState.language.code)) ?: item.dateLabelHu,
+                        parsedDate = parsed ?: today,
                         photoCount = item.photoCount
                     )
                 }.sortedByDescending { it.parsedDate }

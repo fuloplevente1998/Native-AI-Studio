@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.shared.WeightUnit
 import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.components.WorkoutEditorDropdownMenu as DropdownMenu
@@ -96,10 +97,16 @@ internal fun StudioStrengthSetCard(
         maximumFractionDigits = 6; isGroupingUsed = false
     } }
     val selectedRir = item.rir.takeIf { item.actualRirProvided }
-    val weights = remember(item.weightKg) {
+    val unit = LocalMeasurementUnits.current.weight
+    val shownWeight = if (unit == WeightUnit.KG) item.weightKg.toString() else unit.fromKilograms(item.weightKg.toDouble()).toString()
+    val weights = remember(shownWeight, unit) {
         // Suggestions do not round or replace unusual imported/previous weights.
-        ((0..80).map { it / 2f } + listOf(50f, 60f, 70f, 80f, 100f, 120f, 150f, 200f, item.weightKg))
-            .distinct().sorted().map { it.toString() }
+        val presets = if (unit == WeightUnit.KG) {
+            (0..80).map { (it / 2f).toString() } + listOf(50f, 60f, 70f, 80f, 100f, 120f, 150f, 200f).map(Float::toString)
+        } else {
+            (0..80).map(Int::toString) + listOf(85, 90, 95, 100, 120, 150, 200, 300, 400).map(Int::toString)
+        }
+        (presets + shownWeight).distinctBy(String::toDouble).sortedBy(String::toDouble)
     }
     val shape = SoftShape(14.dp)
     Surface(
@@ -122,11 +129,14 @@ internal fun StudioStrengthSetCard(
             val singleRow = setRowsSingleLine(maxWidth + 12.dp, LocalDensity.current.fontScale)
             val hideLabels = columnarLabels && singleRow
                 val fields: @Composable (Modifier) -> Unit = { field ->
-                    WorkoutSetValuePicker(identity + "/weight", weightLabel, item.weightKg.toString(), weights,
+                    WorkoutSetValuePicker(identity + "/weight/" + unit.name, weightLabel, shownWeight, weights,
                         enabled, language, "active_set_weight_${item.setNumber}", field, showLabel = !hideLabels, stacked = stacked,
                         display = { it.toDoubleOrNull()?.let { n -> number.format(n) } ?: it },
-                        customValid = { it.toFloatOrNull()?.let { n -> n.isFinite() && n >= 0f } == true },
-                        onSelect = { onValues(it.toFloat(), item.reps, selectedRir) })
+                        customValid = { it.toDoubleOrNull()?.let { n -> unit.toKilograms(n).toFloat().let { kg -> kg.isFinite() && kg >= 0f } } == true },
+                        onSelect = { entered ->
+                            val kg = if (entered == shownWeight) item.weightKg else unit.toKilograms(entered.toDouble()).toFloat()
+                            onValues(kg, item.reps, selectedRir)
+                        })
                     WorkoutSetValuePicker(identity + "/reps", repsLabel, item.reps.toString(),
                         ((1..100).map(Int::toString) + item.reps.toString()).distinct(), enabled, language,
                         "active_set_reps_${item.setNumber}", field, showLabel = !hideLabels, stacked = stacked,

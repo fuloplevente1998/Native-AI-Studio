@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.repforge.shared.MeasurementUnits
+import com.example.ui.components.LocalMeasurementUnits
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotListDivider
 import com.example.ui.components.trainPilotListPanel
@@ -121,6 +123,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
     val palette = LocalTrainPilotPalette.current
     val strings = TrainPilotStrings.forLanguage(state.language)
     val lang = state.language
+    val units = LocalMeasurementUnits.current
     val number = remember(state.language) { NumberFormat.getNumberInstance(Locale.forLanguageTag(state.language.name.lowercase()))
         .apply { maximumFractionDigits = 2 } }
     var selectedRecord by rememberSaveable { mutableStateOf<String?>(null) }
@@ -202,7 +205,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                         Text(recordTitle,
                                             color = palette.textPrimary, style = MaterialTheme.typography.titleMedium.copy(lineHeight = 22.sp),
                                             maxLines = 3, overflow = TextOverflow.Ellipsis)
-                                        Text(savedRecordLabel(record, number, lang), color = palette.textSecondary,
+                                        Text(savedRecordLabel(record, number, lang, units), color = palette.textSecondary,
                                             style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 2.dp))
                                     }
                                     if (trendKind != ExerciseTrendKind.NONE) {
@@ -210,7 +213,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                         if (mini.size >= 2) Column(horizontalAlignment = Alignment.End,
                                             modifier = Modifier.width(82.dp).padding(end = 4.dp).testTag("statistics_record_mini_${record.exerciseId}")) {
                                             ExerciseSparkline(mini, palette.primary)
-                                            val change = exerciseTrendChange(mini, trendKind, lang.name.lowercase()).orEmpty()
+                                            val change = exerciseTrendChange(mini, trendKind, lang.name.lowercase(), units.weight).orEmpty()
                                             Text(change, style = MaterialTheme.typography.labelSmall,
                                                 color = if (change.startsWith("▲")) palette.success else if (change.startsWith("▼")) palette.danger else palette.textSecondary,
                                                 modifier = Modifier.testTag("statistics_record_change_${record.exerciseId}"))
@@ -236,7 +239,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                     if (shown.size >= 2) {
                                         // 2785: tap a point → highlighted, info line shows date + value (default: latest).
                                         var sel by remember(record.exerciseId, periodDays, shown) { mutableIntStateOf(shown.lastIndex) }
-                                        val selectedLabel = exerciseTrendPointLabel(shown[sel], trendKind, lang.code)
+                                        val selectedLabel = exerciseTrendPointLabel(shown[sel], trendKind, lang.code, units.weight)
                                         Box(Modifier.fillMaxWidth().height(160.dp).testTag("statistics_record_chart_${record.exerciseId}")
                                             .trainPilotChartTap(shown, { x, w -> chartNearestIndex(x, w, shown.size) }, selectedLabel, shown.size, sel) { sel = it }) {
                                             TrendCanvas(remember(shown) { shown.map { it.value } }, sel)
@@ -246,10 +249,10 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                     } else Text(statsTr(lang, "Ebben az időszakban kevés a mérés.", "Too few entries in this period.", "Zu wenige Messungen in diesem Zeitraum.", "Prea puține măsurători în această perioadă."),
                                         color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
                                     Text(when (trendKind) {
-                                        ExerciseTrendKind.E1RM -> statsTr(lang, "Becsült 1RM (Epley), kg", "Estimated 1RM (Epley), kg", "Geschätztes 1RM (Epley), kg", "1RM estimat (Epley), kg")
+                                        ExerciseTrendKind.E1RM -> statsTr(lang, "Becsült 1RM (Epley), ${units.weight.symbol}", "Estimated 1RM (Epley), ${units.weight.symbol}", "Geschätztes 1RM (Epley), ${units.weight.symbol}", "1RM estimat (Epley), ${units.weight.symbol}")
                                         ExerciseTrendKind.SECONDS -> statsTr(lang, "Legjobb idő edzésenként, mp", "Best time per workout, s", "Beste Zeit je Training, Sek.", "Cel mai bun timp pe antrenament, sec")
                                         else -> statsTr(lang, "Legtöbb ismétlés edzésenként", "Most reps per workout", "Meiste Wdh. je Training", "Cele mai multe repetări pe antrenament")
-                                    } + exerciseTrendChange(shown, trendKind, lang.name.lowercase())?.let { " · $it" }.orEmpty(),
+                                    } + exerciseTrendChange(shown, trendKind, lang.name.lowercase(), units.weight)?.let { " · $it" }.orEmpty(),
                                         color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
                                 } else if (expanded) {
                                     HorizontalDivider(color = palette.cardBorder)
@@ -259,11 +262,11 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                         else if (native.strengthError) Text(statsTr(lang, "Az 1RM-adatsor nem olvasható.", "1RM series could not be read.", "1RM-Datenreihe nicht lesbar.", "Seria 1RM nu poate fi citită."), color = palette.danger)
                                         else if (native.exercise1RmTrend.isEmpty()) Text(statsTr(lang, "Nincs érvényes súly/ismétlés alapú 1RM-adat.", "No valid weight/reps 1RM data.", "Keine gültigen 1RM-Daten vorhanden.", "Fără date 1RM valide bazate pe greutate/repetări."), color = palette.textSecondary)
                                         else {
-                                            Text(statsTr(lang, "Legutóbbi becslés: ${number.format(native.exercise1RmTrend.last().e1rmKg)} kg", "Latest estimate: ${number.format(native.exercise1RmTrend.last().e1rmKg)} kg", "Letzte Schätzung: ${number.format(native.exercise1RmTrend.last().e1rmKg)} kg", "Ultima estimare: ${number.format(native.exercise1RmTrend.last().e1rmKg)} kg"), color = palette.textPrimary)
+                                            Text(statsTr(lang, "Legutóbbi becslés: ${number.format(units.weight.fromKilograms(native.exercise1RmTrend.last().e1rmKg))} ${units.weight.symbol}", "Latest estimate: ${number.format(units.weight.fromKilograms(native.exercise1RmTrend.last().e1rmKg))} ${units.weight.symbol}", "Letzte Schätzung: ${number.format(units.weight.fromKilograms(native.exercise1RmTrend.last().e1rmKg))} ${units.weight.symbol}", "Ultima estimare: ${number.format(units.weight.fromKilograms(native.exercise1RmTrend.last().e1rmKg))} ${units.weight.symbol}"), color = palette.textPrimary)
                                             val points = native.exercise1RmTrend
                                             var sel by remember(record.exerciseId, points) { mutableIntStateOf(points.lastIndex) }
                                             val point = points[sel]
-                                            val selectedLabel = "${point.date} · ${number.format(point.e1rmKg)} kg"
+                                            val selectedLabel = "${point.date} · ${number.format(units.weight.fromKilograms(point.e1rmKg))} ${units.weight.symbol}"
                                             Box(Modifier.fillMaxWidth().height(160.dp)
                                                 .testTag("statistics_record_chart_${record.exerciseId}")
                                                 .trainPilotChartTap(points, { x, w -> chartNearestIndex(x, w, points.size) }, selectedLabel, points.size, sel) { sel = it }) {
@@ -274,7 +277,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
                                         }
                                     } else if (record.distanceMeters != null || record.measurementType == "distance" || record.repUnit in listOf("km", "m")) {
                                         NativeCardioProgressPanel(native, onRetry)
-                                    } else Text(savedRecordLabel(record, number, lang), color = palette.textPrimary)
+                                    } else Text(savedRecordLabel(record, number, lang, units), color = palette.textPrimary)
                                 }
                             }
                         }
@@ -354,14 +357,15 @@ private fun StatisticsTabs(
 internal fun savedRecordLabel(
     record: SavedExerciseBest,
     number: NumberFormat,
-    language: com.example.model.AppLanguage = com.example.model.AppLanguage.HU
+    language: com.example.model.AppLanguage = com.example.model.AppLanguage.HU,
+    units: MeasurementUnits = MeasurementUnits.METRIC
 ): String = when {
     record.distanceMeters != null -> statsTr(
         language,
-        "Leghosszabb táv: ${number.format(record.distanceMeters / 1000)} km",
-        "Longest distance: ${number.format(record.distanceMeters / 1000)} km",
-        "Längste Distanz: ${number.format(record.distanceMeters / 1000)} km",
-        "Cea mai lungă distanță: ${number.format(record.distanceMeters / 1000)} km"
+        "Leghosszabb táv: ${number.format(units.distance.fromMeters(record.distanceMeters))} ${units.distance.symbol}",
+        "Longest distance: ${number.format(units.distance.fromMeters(record.distanceMeters))} ${units.distance.symbol}",
+        "Längste Distanz: ${number.format(units.distance.fromMeters(record.distanceMeters))} ${units.distance.symbol}",
+        "Cea mai lungă distanță: ${number.format(units.distance.fromMeters(record.distanceMeters))} ${units.distance.symbol}"
     )
     record.measurementType == "distance" || record.repUnit in listOf("km", "m") -> statsTr(
         language,
@@ -379,10 +383,10 @@ internal fun savedRecordLabel(
     )
     record.weightKg != null -> statsTr(
         language,
-        "Legnagyobb súly: ${number.format(record.weightKg)} kg",
-        "Heaviest weight: ${number.format(record.weightKg)} kg",
-        "Höchstes Gewicht: ${number.format(record.weightKg)} kg",
-        "Cea mai mare greutate: ${number.format(record.weightKg)} kg"
+        "Legnagyobb súly: ${number.format(units.weight.fromKilograms(record.weightKg))} ${units.weight.symbol}",
+        "Heaviest weight: ${number.format(units.weight.fromKilograms(record.weightKg))} ${units.weight.symbol}",
+        "Höchstes Gewicht: ${number.format(units.weight.fromKilograms(record.weightKg))} ${units.weight.symbol}",
+        "Cea mai mare greutate: ${number.format(units.weight.fromKilograms(record.weightKg))} ${units.weight.symbol}"
     )
     record.repetitions != null -> statsTr(
         language,

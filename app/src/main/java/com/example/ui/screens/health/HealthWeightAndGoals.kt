@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.model.measurementNumber
+import com.example.ui.components.LocalMeasurementUnits
 import com.example.ui.components.scrollableChipRow
 import com.example.ui.components.TrainPilotIconButton
 
@@ -310,7 +312,8 @@ internal fun WeightLogBody(
 ) {
     val palette = LocalTrainPilotPalette.current
     val lang = uiState.language
-    val kg: (Float) -> String = { String.format(com.example.localization.StudioLocale.forLanguage(lang), "%.1f", it) }
+    val unit = LocalMeasurementUnits.current.weight
+    val weightLabel: (Float) -> String = { measurementNumber(unit.fromKilograms(it.toDouble()), com.example.localization.StudioLocale.forLanguage(lang), minimumDecimals = 1) }
     Spacer(Modifier.height(8.dp))
     if (expanded) {
         val labels = listOf(tr(lang, "7 nap", "7 days", "7 Tage", "7 zile"), tr(lang, "30 nap", "30 days", "30 Tage", "30 zile"),
@@ -358,7 +361,7 @@ internal fun WeightLogBody(
                 Row(Modifier.fillMaxWidth()) {
                     if (expanded) Column(Modifier.height(150.dp).padding(end = 6.dp), verticalArrangement = Arrangement.SpaceBetween) {
                         listOf(maxW, (maxW + minW) / 2f, minW).forEach {
-                            Text(kg(it), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                            Text(weightLabel(it), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                         }
                     }
                     val lineColor = trainPilotChartMarkColor(!expanded, palette.primary, palette.textSecondary)

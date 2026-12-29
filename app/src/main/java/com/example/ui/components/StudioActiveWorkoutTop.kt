@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.shared.WeightUnit
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.liquidDropMaterial
 import com.example.ui.theme.GlassMaterialRole
@@ -185,11 +186,11 @@ internal fun lastSetDiffers(last: ExerciseSetItem, current: ExerciseSetItem): Bo
     Math.round(last.weightKg * 100.0) != Math.round(current.weightKg * 100.0) || last.reps != current.reps
 
 /** "legutóbb: 5,5 × 12" (weight omitted when none was logged). */
-internal fun lastSetLabel(set: ExerciseSetItem, language: AppLanguage): String {
+internal fun lastSetLabel(set: ExerciseSetItem, language: AppLanguage, unit: WeightUnit = WeightUnit.KG): String {
     val number = NumberFormat.getNumberInstance(Locale.forLanguageTag(language.name.lowercase())).apply {
         maximumFractionDigits = 2; isGroupingUsed = false
     }
     val prefix = topTr(language, "legutóbb", "last time", "letztes Mal", "ultima dată")
-    val value = if (set.weightKg > 0f) "${number.format(set.weightKg.toDouble())} × ${set.reps}" else "× ${set.reps}"
+    val value = if (set.weightKg > 0f) "${number.format(unit.fromKilograms(set.weightKg.toDouble()))} × ${set.reps}" else "× ${set.reps}"
     return "$prefix: $value"
 }

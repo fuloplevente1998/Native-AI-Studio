@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.example.ui.components.LocalMeasurementUnits
+import com.example.model.measurementNumber
+import com.example.model.paceLabel
+import com.example.model.label
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 
 import androidx.compose.foundation.background
@@ -72,6 +76,7 @@ fun ActiveOutdoorGpsScreen(
 ) {
     val palette = LocalTrainPilotPalette.current
     val context = LocalContext.current
+    val distanceUnit = LocalMeasurementUnits.current.distance
 
     val frame by ActiveWorkoutStore.snapshotFlow.collectAsState()
     val returned = frame?.takeIf { it.optBoolean("active") && it.optString("workoutId") == uiState.activeWorkoutId }
@@ -102,10 +107,10 @@ fun ActiveOutdoorGpsScreen(
     }
     var distanceMeters by remember { mutableFloatStateOf(activeSnap.optDouble("distanceMeters", 0.0).toFloat()) }
     var manualDistanceMetersState by remember(uiState.activeWorkoutId) { mutableStateOf<Float?>(initialManualMeters) }
-    var manualDistanceInput by androidx.compose.runtime.saveable.rememberSaveable(uiState.activeWorkoutId) {
-        mutableStateOf(
-            initialManualMeters?.let { String.format(java.util.Locale.US, "%.2f", it / 1000f).trimEnd('0').trimEnd('.') } ?: ""
-        )
+    fun manualDistanceText(meters: Float): String =
+        measurementNumber(distanceUnit.fromMeters(meters.toDouble()), java.util.Locale.ROOT, decimals = 5)
+    var manualDistanceInput by androidx.compose.runtime.saveable.rememberSaveable(uiState.activeWorkoutId, distanceUnit) {
+        mutableStateOf(manualDistanceMetersState?.let(::manualDistanceText).orEmpty())
     }
     var manualDistanceError by androidx.compose.runtime.saveable.rememberSaveable(uiState.activeWorkoutId) { mutableStateOf("") }
     var realGpsFixesCount by remember { mutableIntStateOf(activeSnap.optInt("routePointCount", 0)) }
@@ -136,7 +141,7 @@ fun ActiveOutdoorGpsScreen(
         if (persistedManual != null && persistedManual > 0f) {
             manualDistanceMetersState = persistedManual
             if (manualDistanceInput.isBlank()) {
-                manualDistanceInput = String.format(java.util.Locale.US, "%.2f", persistedManual / 1000f).trimEnd('0').trimEnd('.')
+                manualDistanceInput = manualDistanceText(persistedManual)
             }
         }
     }
@@ -285,14 +290,17 @@ fun ActiveOutdoorGpsScreen(
     }
 
     val applyManualDistanceInput = { markDone: Boolean ->
-        val validMeters = com.repforge.app.StudioWorkoutBridge.validateManualDistanceKm(manualDistanceInput)
+        val savedMeters = manualDistanceMetersState?.takeIf { manualDistanceText(it) == manualDistanceInput.trim() }
+        val validMeters = savedMeters?.toDouble()
+            ?: com.repforge.app.StudioWorkoutBridge.validateManualDistanceKm(manualDistanceInput, distanceUnit)
         if (validMeters == null) {
+            val maxDistance = distanceUnit.label(2_000_000.0, lang)
             manualDistanceError = tr(
                 lang,
-                "Adj meg érvényes, pozitív távolságot (0,01 – 2000 km).",
-                "Enter a valid positive distance (0.01 – 2000 km).",
-                "Gib eine gültige positive Distanz ein (0,01 – 2000 km).",
-                "Introdu o distanță pozitivă validă (0,01 – 2000 km)."
+                "Adj meg érvényes, pozitív távolságot (legfeljebb $maxDistance).",
+                "Enter a valid positive distance (up to $maxDistance).",
+                "Gib eine gültige positive Distanz ein (maximal $maxDistance).",
+                "Introdu o distanță pozitivă validă (cel mult $maxDistance)."
             )
             false
         } else {
@@ -478,14 +486,10 @@ fun ActiveOutdoorGpsScreen(
 
     val formattedElapsed = String.format("%02d:%02d", elapsedSec / 60, elapsedSec % 60)
     val effectiveDistanceMeters = manualDistanceMetersState ?: distanceMeters
-    val distanceKm = effectiveDistanceMeters / 1000f
-    val formattedDistance = String.format(com.example.localization.StudioLocale.forLanguage(lang), "%.2f km", distanceKm)
-    val formattedPace = if (distanceKm >= 0.01f && elapsedSec > 0) {
-        val paceSecPerKm = (elapsedSec / distanceKm).toInt()
-        String.format("%d:%02d /km", (paceSecPerKm / 60).coerceIn(1, 59), (paceSecPerKm % 60).coerceIn(0, 59))
-    } else {
-        "— /km"
-    }
+    val formattedDistance = distanceUnit.label(effectiveDistanceMeters, lang)
+    val formattedPace = if (effectiveDistanceMeters >= 10f) {
+        distanceUnit.paceLabel(elapsedSec.toDouble(), effectiveDistanceMeters.toDouble())
+    } else "— /${distanceUnit.symbol}"
 
     // Real sensor HR only (from WearLiveHealthStore or Health sync) — never fabricated
     val wearLiveHr = remember(elapsedSec) {
@@ -498,7 +502,7 @@ fun ActiveOutdoorGpsScreen(
     val liveMotion = serviceState.takeIf { gpsActive && serviceState.optBoolean("active") && serviceState.optString("key") == routeOwnerKey }
     val display = OutdoorGpsDisplay(
         speed = outdoorSpeed(liveMotion?.optDouble("speedMps", Double.NaN) ?: Double.NaN,
-            com.example.localization.StudioLocale.forLanguage(lang)),
+            com.example.localization.StudioLocale.forLanguage(lang), distanceUnit),
         motionId = liveMotion?.optString("measurementId").orEmpty(),
         motionEnabled = liveMotion?.optBoolean("motionEnabled") == true,
         motionStopped = liveMotion?.optBoolean("motionStopped") == true,

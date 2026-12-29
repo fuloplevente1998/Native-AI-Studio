@@ -1,5 +1,6 @@
 package com.repforge.app.ui.journal
 
+import com.example.ui.components.LocalMeasurementUnits
 import com.repforge.app.localization.I18nOverlay
 import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,7 @@ internal fun JournalExternalWorkoutMetrics(detail: WorkoutHistoryWithDetails, te
     val source = remember(workout.rawJson) {
         runCatching { JSONObject(workout.rawJson).optJSONObject("externalWorkout359") }.getOrNull()
     }
+    val units = LocalMeasurementUnits.current
     val number = remember(language) { NumberFormat.getNumberInstance(Locale.forLanguageTag(language)).apply { maximumFractionDigits = 1 } }
     fun local(hu: String, en: String, de: String, ro: String) = when (language.lowercase(Locale.ROOT).substringBefore('-')) {
         "hu" -> hu; "de" -> de; "ro" -> ro; else -> I18nOverlay.en(en)
@@ -78,7 +80,7 @@ internal fun JournalExternalWorkoutMetrics(detail: WorkoutHistoryWithDetails, te
                 val reps = (segment.opt("repetitions") as? Number)?.toInt()
                 val type = segment.optInt("segmentType")
                 val extra = listOfNotNull(
-                    (segment.opt("weightKg") as? Number)?.let { "${number.format(it)} kg" },
+                    (segment.opt("weightKg") as? Number)?.let { "${number.format(units.weight.fromKilograms(it.toDouble()))} ${units.weight.symbol}" },
                     (segment.opt("setIndex") as? Number)?.let { local("Sorozatindex", "Set index", "Satzindex", "Index serie") + ": " + it },
                     (segment.opt("rpe") as? Number)?.let { "RPE ${number.format(it)}/10" }
                 )
@@ -110,10 +112,10 @@ internal fun JournalExternalWorkoutMetrics(detail: WorkoutHistoryWithDetails, te
             metrics["recordedPauseSeconds"]?.let { Text(local("Rögzített szünet", "Recorded pause", "Erfasste Pause", "Pauză înregistrată") +
                 ": ${number.format(it)} s", color = colors.muted) }
             metrics["averageSpeedMps"]?.takeIf { it > 0 }?.let { speed ->
-                val pace = (1000.0 / speed).takeIf { it.isFinite() && it < 86400 }?.toInt()
+                val pace = (units.distance.metersPerUnit / speed).takeIf { it.isFinite() && it < 86400 }?.toInt()
                 if (pace != null) Text(local("Tempó (átlagsebességből)", "Pace (from average speed)",
                     "Tempo (aus Durchschnittsgeschwindigkeit)", "Ritm (din viteza medie)") +
-                    ": ${pace / 60}:${(pace % 60).toString().padStart(2, '0')} min/km", color = colors.muted)
+                    ": ${pace / 60}:${(pace % 60).toString().padStart(2, '0')} min/${units.distance.symbol}", color = colors.muted)
             }
             source?.optJSONObject("metrics")?.optJSONObject("series")?.optJSONArray("HeartRate")?.let {
                 ExternalHeartRateZones(it, language)

@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.model.label
+import com.example.ui.components.LocalMeasurementUnits
 import com.example.ui.theme.trainPilotGlassRim
 
 import com.example.ui.theme.glassStateTile
@@ -83,6 +85,7 @@ internal fun StudioTodayStatusDetailSheet(
     fitnessReading: BodyFitnessReading? = null
 ) {
     val palette = LocalTrainPilotPalette.current
+    val estimatedDistance = LocalMeasurementUnits.current.distance.label(uiState.dailySteps * 0.75, uiState.language)
     var pulseDetailsExpanded by remember(activeKey) { androidx.compose.runtime.mutableStateOf(false) }
     val onTogglePulseTrend: () -> Unit = { pulseDetailsExpanded = !pulseDetailsExpanded }
     val maxDetailHeight = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.66f).dp
@@ -163,10 +166,10 @@ internal fun StudioTodayStatusDetailSheet(
                     "steps" -> listOf(
                         tr(uiState.language, "Lépések részletek • ${if ("steps" in uiState.dailyHealthAvailableFields) "${uiState.dailySteps}" else "—"} / ${uiState.stepsGoal}", "Steps Details • ${if ("steps" in uiState.dailyHealthAvailableFields) "${uiState.dailySteps}" else "—"} / ${uiState.stepsGoal}", "Schritte Details • ${if ("steps" in uiState.dailyHealthAvailableFields) "${uiState.dailySteps}" else "—"} / ${uiState.stepsGoal}", "Detalii pași • ${if ("steps" in uiState.dailyHealthAvailableFields) "${uiState.dailySteps}" else "—"} / ${uiState.stepsGoal}"),
                         if ("steps" in uiState.dailyHealthAvailableFields) {
-                            tr(uiState.language, "Teljesítés: ${((uiState.dailySteps.toFloat() / uiState.stepsGoal.coerceAtLeast(1)) * 100).toInt()}% • Becsült táv: ${"%.1f".format(uiState.dailySteps * 0.00075f)} km",
-                                "Completion: ${((uiState.dailySteps.toFloat() / uiState.stepsGoal.coerceAtLeast(1)) * 100).toInt()}% • Est. distance: ${"%.1f".format(uiState.dailySteps * 0.00075f)} km",
-                                "Erfüllung: ${((uiState.dailySteps.toFloat() / uiState.stepsGoal.coerceAtLeast(1)) * 100).toInt()}% • Gesch. Distanz: ${"%.1f".format(uiState.dailySteps * 0.00075f)} km",
-                                "Progres: ${((uiState.dailySteps.toFloat() / uiState.stepsGoal.coerceAtLeast(1)) * 100).toInt()}% • Dist. est.: ${"%.1f".format(uiState.dailySteps * 0.00075f)} km")
+                            tr(uiState.language, "Teljesítés: ${((uiState.dailySteps.toFloat() / uiState.stepsGoal.coerceAtLeast(1)) * 100).toInt()}% • Becsült táv: $estimatedDistance",
+                                "Completion: ${((uiState.dailySteps.toFloat() / uiState.stepsGoal.coerceAtLeast(1)) * 100).toInt()}% • Est. distance: $estimatedDistance",
+                                "Erfüllung: ${((uiState.dailySteps.toFloat() / uiState.stepsGoal.coerceAtLeast(1)) * 100).toInt()}% • Gesch. Distanz: $estimatedDistance",
+                                "Progres: ${((uiState.dailySteps.toFloat() / uiState.stepsGoal.coerceAtLeast(1)) * 100).toInt()}% • Dist. est.: $estimatedDistance")
                         } else {
                             tr(uiState.language, "Ma még nem érkezett lépésadat a kiválasztott szolgáltatótól (${if (uiState.primaryHealthSourceSamsung) "Samsung Health" else "Health Connect"}). Napi cél: ${uiState.stepsGoal} lépés.",
                                 "No steps data fetched yet today from ${if (uiState.primaryHealthSourceSamsung) "Samsung Health" else "Health Connect"}. Daily target: ${uiState.stepsGoal} steps.",
@@ -215,7 +218,7 @@ internal fun StudioTodayStatusDetailSheet(
                         } ?: "—"
                         val measurementLabel = reading?.let {
                             val at = java.time.Instant.ofEpochMilli(it.atMs).atZone(java.time.ZoneId.systemDefault())
-                            "$providerLabel · " + at.format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+                            "$providerLabel · " + at.format(com.example.localization.StudioLocale.displayDateTime(uiState.language.code))
                         } ?: tr(uiState.language, "Nincs elérhető, naplózott mérés a kiválasztott szolgáltatótól.",
                             "No recorded measurement available from the selected provider.",
                             "Keine gespeicherte Messung vom gewählten Dienst verfügbar.",

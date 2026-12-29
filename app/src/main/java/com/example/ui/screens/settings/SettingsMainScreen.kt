@@ -334,6 +334,10 @@ fun SettingsMainScreen(
             }
         }
 
+        item(key = "settings_measurement_units", contentType = "action") {
+            com.example.ui.components.MeasurementUnitsRow("settings_measurement_units")
+        }
+
         item(key = "settings_workout", contentType = "section") {
             Surface(
                 shape = SoftShape(22.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,

@@ -1,5 +1,6 @@
 package com.repforge.app.wear
 
+import com.repforge.shared.WeightUnit
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -46,8 +47,11 @@ internal fun wearSummaryText(key: String, language: String = java.util.Locale.ge
     return labels[when (language) { "hu" -> 0; "de" -> 2; "ro" -> 3; else -> 1 }]
 }
 
-internal fun wearSummaryVolume(value: Double?): String = value?.takeIf { it.isFinite() }
-    ?.let { trimWearNumber(it) + " kg" } ?: "–"
+internal fun wearSummaryVolume(value: Double?, unit: WeightUnit = WeightUnit.KG): String =
+    value?.takeIf { it.isFinite() }?.let {
+        val number = if (unit == WeightUnit.KG) trimWearNumber(it) else wearMeasurementNumber(unit.fromKilograms(it))
+        "$number ${unit.symbol}"
+    } ?: "–"
 
 @Composable
 internal fun WearFinishPreview(workout: WearWorkout, health: JSONObject?, onBack: () -> Unit, onSave: () -> Unit) {
@@ -62,7 +66,7 @@ internal fun WearFinishPreview(workout: WearWorkout, health: JSONObject?, onBack
     RoundList(wearSummaryText("preview")) {
         centerItem { Title(overview.name, 17) }
         centerItem { Label("${formatSeconds(workout.elapsedSeconds(now))} · ${overview.sets} ${wearSummaryText("sets")}", size = 12) }
-        centerItem { Label(wearSummaryText("volume") + ": " + wearSummaryVolume(overview.volumeKg), size = 12) }
+        centerItem { Label(wearSummaryText("volume") + ": " + wearSummaryVolume(overview.volumeKg, LocalWearMeasurementUnits.current.weight), size = 12) }
         centerItem { Label("♥ " + wearSummaryText("pulse") + ": " + (metric("averageHeartRate", 20.0, 250.0) ?: "–") + " bpm", lines = 2) }
         centerItem { Label(wearSummaryText("activeCalories") + ": " + (metric("activeCalories", 0.0, 100000.0) ?: "–") + " kcal", lines = 2) }
         centerItem { Label(wearSummaryText("totalCalories") + ": " + (metric("totalCalories", 0.0, 100000.0) ?: "–") + " kcal", lines = 2) }
@@ -71,7 +75,7 @@ internal fun WearFinishPreview(workout: WearWorkout, health: JSONObject?, onBack
         overview.exercises.forEach { exercise ->
             centerItem {
                 Label(exercise.name, color = White, lines = 2)
-                Label("${exercise.sets} ${wearSummaryText("sets")} · ${wearSummaryVolume(exercise.volumeKg)}")
+                Label("${exercise.sets} ${wearSummaryText("sets")} · ${wearSummaryVolume(exercise.volumeKg, LocalWearMeasurementUnits.current.weight)}")
             }
         }
         centerItem { Pill(WearMenu216.text("back"), tone = Secondary, onClick = onBack) }

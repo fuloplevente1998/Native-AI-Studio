@@ -1,7 +1,12 @@
-# TrainPilot – aktuális átadás (2026-12-26)
+# TrainPilot – aktuális átadás (2026-12-29)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
+
+## TrainPilot 1.8.4 – telefon 289000, Wear OS 289002
+- A Kezdőlapon és a Beállításokban egymástól függetlenül választható kg vagy lb, cm vagy ft + in, illetve km vagy mi. Az óra szinkron után átveszi a választást. A tárolt adatok és a telefon–óra edzésparancsok metrikus egységeket használnak. A GPS részidői a mért kilométerekhez tartoznak.
+- A #627 a #605 visszajelzései alapján egységesíti a napló, a térkép, a fejlődés és az egészségadatok dátumait, és a mentett, személyre szabott program adatait a kiválasztott nyelven jeleníti meg. Az edzés közbeni fájdalomjelzést korábban a #621 javította. A Crusoe-jelzések a külön alkalmazáshoz tartoznak.
+- [Play-szövegek](docs/play-release-notes/1.8.4.md). Készülékpróba: lb-ben rögzített edzéssúly, ft + in magasság és mi-ben bevitt kültéri táv, valamint az óraszinkron.
 
 ## TrainPilot 1.8.3 – telefon 288800, Wear OS 288802
 - Az egészségnapló export- és visszaállítási korlátja egységes, a sikertelen visszaállítás megőrzi a szinkronra váró napokat: [FIXES_1.8.3](docs/FIXES_1.8.3.md). [Play-szövegek](docs/play-release-notes/1.8.3.md) (az 1.8 óta minden újdonság, mert a Play-en az az utolsó rögzített kiadás). A FIXES-ben a Coach-teszt időtúllépésének valószínű oka és a tesztizoláció.

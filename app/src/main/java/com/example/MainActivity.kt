@@ -314,6 +314,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
     val chrome = com.example.ui.components.rememberMainChrome(uiState.currentTab, uiState.sheetHostState().currentSubScreen)
     CompositionLocalProvider(
         LocalTrainPilotStrings provides strings,
+        com.example.ui.components.LocalMeasurementUnits provides com.example.ui.components.rememberMeasurementUnits(),
         com.example.ui.components.LocalToday provides com.example.ui.components.rememberToday(),
         com.example.ui.components.LocalPageLayoutRequest provides chrome.request,
         com.example.ui.components.LocalOpenWorkoutHealth provides { showLiveHealth = true },

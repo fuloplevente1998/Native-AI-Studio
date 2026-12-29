@@ -187,7 +187,7 @@ internal fun HealthSourcesContent(
         }.forEach { provider ->
             val lastSuccess = uiState.healthLastSyncByProvider[provider]
             val time = runCatching {
-                java.time.format.DateTimeFormatter.ofPattern("yyyy.MM.dd. HH:mm")
+                com.example.localization.StudioLocale.displayDateTime(uiState.language.code)
                     .withZone(java.time.ZoneId.systemDefault()).format(java.time.Instant.parse(lastSuccess))
             }.getOrDefault(tr(uiState.language, "Még nincs sikeres szinkron", "No successful sync yet", "Noch kein erfolgreicher Sync", "Nicio sincronizare reușită încă"))
             Text("${com.repforge.app.NativeWorkoutHealthSource.label(provider)} • ${tr(uiState.language, "Utolsó sikeres szinkron", "Last successful sync", "Letzter erfolgreicher Sync", "Ultima sincronizare reușită")}: $time",

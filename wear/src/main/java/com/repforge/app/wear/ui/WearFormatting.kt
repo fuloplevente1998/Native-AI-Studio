@@ -1,5 +1,10 @@
 package com.repforge.app.wear
 
+import java.util.Locale
+import java.text.NumberFormat
+import com.repforge.shared.DistanceUnit
+import com.repforge.shared.WeightUnit
+import com.repforge.shared.MeasurementUnits
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import java.time.Instant
@@ -39,3 +44,18 @@ internal fun wearDayInitial(name: String): String {
     val tokens = name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
     return (tokens.firstOrNull { it.length <= 2 && it.all(Char::isLetterOrDigit) } ?: tokens.firstOrNull() ?: "?").take(2).replaceFirstChar { it.uppercase() }
 }
+
+internal val LocalWearMeasurementUnits = staticCompositionLocalOf { MeasurementUnits.METRIC }
+
+internal fun wearMeasurementNumber(value: Double): String =
+    NumberFormat.getNumberInstance(Locale.getDefault()).apply {
+        isGroupingUsed = false
+        maximumFractionDigits = 2
+    }.format(value)
+
+internal fun WeightUnit.workoutWeightLabel(kg: String?): String =
+    if (this == WeightUnit.KG) kg?.ifBlank { "0" } ?: "0"
+    else wearMeasurementNumber(fromKilograms(kg?.toDoubleOrNull() ?: 0.0))
+
+internal fun DistanceUnit.wearDistanceLabel(meters: Double): String =
+    "${wearMeasurementNumber(fromMeters(meters))} $symbol"

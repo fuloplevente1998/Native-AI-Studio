@@ -1,4 +1,9 @@
 package com.example.ui.screens
+
+import com.example.model.label
+import com.example.model.localWorkoutDateTimeLabel
+import com.example.ui.components.LocalMeasurementUnits
+import com.repforge.shared.WeightUnit
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -108,7 +113,9 @@ internal fun MainProgressVolumeAndMuscleSection(
     val expandedWeeklyBars = volumeBars
     val loggedTotalKg = periodWorkouts.sumOf { it.totalVolumeKg }
     val volumeChange = period.volumeChangePercent(uiState.loggedWorkouts)
-    val totalVolumeText = "%,d kg".format(java.util.Locale.US, loggedTotalKg).replace(',', ' ')
+    val unit = LocalMeasurementUnits.current.weight
+    val totalVolumeText = if (unit == WeightUnit.KG) "%,d kg".format(java.util.Locale.US, loggedTotalKg).replace(',', ' ')
+        else unit.label(loggedTotalKg, uiState.language)
     val dateSubtitle = "${period.start.format(compactDateFmt)} – ${period.end.format(compactDateFmt)}"
     val prRecords = remember(uiState.loggedWorkouts) { loggedPrRecords(uiState.loggedWorkouts) }
     // 2783: the sheet lists exactly the records the tile counts (selected period only).
@@ -119,7 +126,7 @@ internal fun MainProgressVolumeAndMuscleSection(
     val workoutCountValue = periodWorkouts.size.toString()
     // An empty period has no average: "—", never a measured-looking 0.
     val avgVolumeValue = if (periodWorkouts.isEmpty()) "—" else
-        "${String.format(com.example.localization.StudioLocale.forLanguage(uiState.language), "%.1f", loggedTotalKg.toFloat() / periodWorkouts.size)} kg"
+        unit.label(loggedTotalKg.toDouble() / periodWorkouts.size, uiState.language, minimumDecimals = 1)
     val avgDurationValue = if (periodWorkouts.isEmpty()) "—" else
         "${periodWorkouts.sumOf { it.durationMinutes } / periodWorkouts.size} min"
 
@@ -316,10 +323,10 @@ internal fun MainProgressVolumeAndMuscleSection(
                                             text = if (selectedBar != null) {
                                                 trL(
                                                     uiState.language,
-                                                    "Kiválasztott ${if (isWeeklyBucket) "hét" else "nap"} (${selectedBar.first}): ${selectedBar.second} kg összvolumen",
-                                                    "Selected ${if (isWeeklyBucket) "week" else "day"} (${selectedBar.first}): ${selectedBar.second} kg total volume",
-                                                    "Ausgewählte(r) ${if (isWeeklyBucket) "Woche" else "Tag"} (${selectedBar.first}): ${selectedBar.second} kg Gesamtvolumen",
-                                                    "${if (isWeeklyBucket) "Săptămâna selectată" else "Ziua selectată"} (${selectedBar.first}): ${selectedBar.second} kg volum total"
+                                                    "Kiválasztott ${if (isWeeklyBucket) "hét" else "nap"} (${selectedBar.first}): ${unit.label(selectedBar.second, uiState.language)} összvolumen",
+                                                    "Selected ${if (isWeeklyBucket) "week" else "day"} (${selectedBar.first}): ${unit.label(selectedBar.second, uiState.language)} total volume",
+                                                    "Ausgewählte(r) ${if (isWeeklyBucket) "Woche" else "Tag"} (${selectedBar.first}): ${unit.label(selectedBar.second, uiState.language)} Gesamtvolumen",
+                                                    "${if (isWeeklyBucket) "Săptămâna selectată" else "Ziua selectată"} (${selectedBar.first}): ${unit.label(selectedBar.second, uiState.language)} volum total"
                                                 )
                                             } else {
                                                 trL(uiState.language, "Válassz egy oszlopot a részletekhez.", "Select a bar for details.", "Wähle einen Balken für Details.", "Selectează o coloană pentru detalii.")
@@ -495,7 +502,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                                 .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
+                                                            Text("${w.localWorkoutDateTimeLabel(uiState.language)} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
                                                             Text("${w.durationMinutes} min >", style = MaterialTheme.typography.labelSmall, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }
@@ -531,8 +538,8 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                                 .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                                                            Text("${w.totalVolumeKg} kg >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
+                                                            Text("${w.localWorkoutDateTimeLabel(uiState.language)} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                                            Text("${unit.label(w.totalVolumeKg, uiState.language)} >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }
                                                 }
@@ -567,7 +574,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                                 .padding(TrainPilotInsets.compact),
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
-                                                            Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
+                                                            Text("${w.localWorkoutDateTimeLabel(uiState.language)} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
                                                             Text("${w.durationMinutes} min >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }

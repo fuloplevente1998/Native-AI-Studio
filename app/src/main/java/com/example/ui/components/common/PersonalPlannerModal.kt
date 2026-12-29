@@ -1,4 +1,8 @@
 package com.example.ui.components
+import com.repforge.shared.WeightUnit
+import com.repforge.shared.HeightUnit
+import com.example.ui.components.LocalMeasurementUnits
+import com.example.model.label
 import com.repforge.app.ui.theme.trainPilotFrame
 
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -101,6 +105,7 @@ fun PersonalPlannerModalDialog(
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
     val lang = strings.language
+    val units = LocalMeasurementUnits.current
     fun option(value: String) = com.example.localization.StudioProfileOptionLabels.label(value, lang)
     fun detail(value: String) = com.example.localization.StudioProfileOptionLabels.description(value, lang)
     var heightCm by remember { mutableIntStateOf(initialHeightCm) }
@@ -161,8 +166,15 @@ fun PersonalPlannerModalDialog(
     val daysOptions = listOf(2, 3, 4, 5, 6)
     val durationOptions = listOf(30, 45, 60, 75, 90)
 
-    val heightPresets = remember { (150..205).toList() }
-    val weightPresets = remember { (45..130).map { it.toFloat() } }
+    val heightPresets = remember(units.height, initialHeightCm) {
+        if (units.height == HeightUnit.CM) (150..205).toList()
+        else ((59..81).map { HeightUnit.centimetersForInches(it) } + initialHeightCm)
+            .sorted().distinctBy(units.height::label)
+    }
+    val weightPresets = remember(units.weight, initialWeightKg) {
+        if (units.weight == WeightUnit.KG) (45..130).map(Int::toFloat)
+        else ((99..287).map { units.weight.toKilograms(it.toDouble()).toFloat() } + initialWeightKg).distinct().sorted()
+    }
 
     val muscleOptions = listOf("Láb", "Mell", "Hát", "Váll", "Kar", "Törzs", "Alsó hát", "Térdkímélő")
     val exerciseOptions = listOf(
@@ -314,9 +326,9 @@ fun PersonalPlannerModalDialog(
                     ) {
                         PlannerDropdownBox(
                             dropdownKey = "height",
-                            label = tr(lang, "Magasság (cm)", "Height (cm)", "Größe (cm)", "Înălțime (cm)"),
-                            selectedValue = "$heightCm cm",
-                            options = remember(heightPresets) { heightPresets.map { "$it cm" } },
+                            label = tr(lang, "Magasság", "Height", "Größe", "Înălțime") + " (${units.height.symbol})",
+                            selectedValue = units.height.label(heightCm),
+                            options = remember(heightPresets, units.height) { heightPresets.map(units.height::label) },
                             onSelect = { idx, _ -> heightCm = heightPresets[idx] },
                             modifier = Modifier.weight(1f),
                             testTag = "profile_height_box"
@@ -324,9 +336,9 @@ fun PersonalPlannerModalDialog(
     
                         PlannerDropdownBox(
                             dropdownKey = "weight",
-                            label = tr(lang, "Testsúly (kg)", "Body weight (kg)", "Körpergewicht (kg)", "Greutate (kg)"),
-                            selectedValue = "${weightKg.toInt()} kg",
-                            options = remember(weightPresets) { weightPresets.map { "${it.toInt()} kg" } },
+                            label = tr(lang, "Testsúly", "Body weight", "Körpergewicht", "Greutate") + " (${units.weight.symbol})",
+                            selectedValue = units.weight.label(weightKg, lang),
+                            options = remember(weightPresets, units.weight, lang) { weightPresets.map { units.weight.label(it, lang) } },
                             onSelect = { idx, _ -> weightKg = weightPresets[idx] },
                             modifier = Modifier.weight(1f),
                             testTag = "profile_weight_box"

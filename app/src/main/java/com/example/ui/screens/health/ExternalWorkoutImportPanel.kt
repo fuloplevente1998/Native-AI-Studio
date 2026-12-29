@@ -31,7 +31,7 @@ import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import com.example.localization.StudioLocale
 
 /** Reads only candidates already published by the existing health sync. No separate provider worker. */
 @Composable
@@ -169,7 +169,7 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                 items(page?.workouts.orEmpty(), key = { "workout_" + ExternalWorkoutImport.localId(it.identity) }) { workout ->
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             HorizontalDivider(color = palette.cardBorder.copy(alpha = .55f))
-                            val date = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(ZoneId.systemDefault())
+                            val date = StudioLocale.displayDateTime(language.code).withZone(ZoneId.systemDefault())
                                 .format(Instant.ofEpochMilli(workout.startMs))
                             Text(workout.title ?: tr(language, "Külső edzés", "External workout", "Externes Training", "Antrenament extern"),
                                 style = MaterialTheme.typography.titleSmall, color = palette.textPrimary, fontWeight = FontWeight.SemiBold)
@@ -257,7 +257,7 @@ private fun ExternalWorkoutImportDialog(language: AppLanguage, context: android.
                     items(targets, key = { "target_" + it.id }) { target ->
                         TrainPilotOutlinedButton(enabled = !busy, onClick = { resolve(target.id, false) },
                             modifier = Modifier.fillMaxWidth()) {
-                            Text("${target.programName.ifBlank { target.dayName }} · ${com.example.model.localStartLabel(target.started)}")
+                            Text("${target.programName.ifBlank { target.dayName }} · ${com.example.model.displayWorkoutStart(target.started, language) ?: target.started}")
                         }
                     }
                     item(key = "separate") {

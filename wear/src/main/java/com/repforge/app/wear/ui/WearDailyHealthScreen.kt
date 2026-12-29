@@ -80,7 +80,7 @@ internal fun WearDailyHealthScreen(daily: WearDailyUi, goal: Int?, health: JSONO
         centerItem { Label(dailyText("Lépés · cél", "Steps · goal", "Schritte · Ziel", "Pași · obiectiv") + " " + (goal?.toString() ?: "–")) }
         centerItem { Label("♥ " + wearHomePulseText(pulse)) }
         centerItem { Label((daily.data.calories?.let(::trimWearNumber) ?: "–") + " kcal · " + dailyText("összes", "total", "gesamt", "total")) }
-        centerItem { Label(dailyText("Távolság", "Distance", "Distanz", "Distanță") + " " + (daily.data.distanceMeters?.let { trimWearNumber(it / 1000.0) + " km" } ?: "–")) }
+        centerItem { Label(dailyText("Távolság", "Distance", "Distanz", "Distanță") + " " + (daily.data.distanceMeters?.let { LocalWearMeasurementUnits.current.distance.wearDistanceLabel(it) } ?: "–")) }
         // #367/9: the phone's aggregated total (same source/window) or the sum of the watch's observed intervals.
         val sleep = wearSleepDisplay(phoneSleep, daily.data.sleepIntervalMinutes, now, java.time.ZoneId.systemDefault())
         centerItem { Label(dailyText("Alvás", "Sleep", "Schlaf", "Somn") + " " + (sleep?.minutes?.let { "${it / 60} h ${it % 60} min" } ?: "–")) }

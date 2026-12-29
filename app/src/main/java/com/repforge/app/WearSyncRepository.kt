@@ -1,5 +1,8 @@
 package com.repforge.app
 
+import kotlinx.coroutines.flow.first
+import com.repforge.app.data.store.MeasurementUnitPreferences
+import com.repforge.shared.MeasurementUnits
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -1030,6 +1033,7 @@ object WearSyncRepository {
                 } ?: "TrainPilot")
                 .put("restSeconds", settings.restSeconds)
                 .put("dailyStepsGoal", dailyStepsGoal)
+                .put(MeasurementUnits.WATCH_HOME_KEY, MeasurementUnitPreferences.observe(appContext).first().encode())
                 .put("controlProtocol367", 6)
                 .put("hasDraft", hasDraft)
                 .put("days", activeDaysArray)

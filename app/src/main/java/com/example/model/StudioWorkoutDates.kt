@@ -1,5 +1,6 @@
 package com.example.model
 
+import com.example.localization.StudioLocale
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -17,20 +18,32 @@ internal fun LoggedWorkoutEntry.localWorkoutDate(zone: ZoneId = ZoneId.systemDef
     return parseFlexibleWorkoutDate(dateLabelHu)
 }
 
-/** Format the canonical instant in device-local time; legacy rows retain their label. */
-internal fun LoggedWorkoutEntry.localWorkoutDateTimeLabel(zone: ZoneId = ZoneId.systemDefault()): String =
-    formatLocalStart(savedStartIso, zone) ?: dateLabelHu
+/** Display the local workout time using the app language. Stored timestamps drive date grouping. */
+internal fun LoggedWorkoutEntry.localWorkoutDateTimeLabel(
+    language: AppLanguage,
+    zone: ZoneId = ZoneId.systemDefault()
+): String = displayWorkoutStart(savedStartIso.ifBlank { dateLabelHu }, language, zone)
+    ?: localWorkoutDate(zone)?.let { date ->
+        val legacyTime = if (savedStartIso.isBlank()) legacyDisplayTime.find(dateLabelHu)?.value else null
+        date.format(StudioLocale.displayDate(language.code)) + legacyTime?.let { " ${it.trim()}" }.orEmpty()
+    }
+    ?: dateLabelHu
 
-/** A stored start as the device-local "yyyy-MM-dd HH:mm"; unknown formats keep their own text. */
+private val legacyDisplayTime = Regex("""(?:^|\s)\d{1,2}:\d{2}$""")
+
+internal fun displayWorkoutStart(raw: String, language: AppLanguage, zone: ZoneId = ZoneId.systemDefault()): String? =
+    parseLocalStart(raw, zone)?.format(StudioLocale.displayDateTime(language.code))
+        ?: runCatching { LocalDate.parse(raw).format(StudioLocale.displayDate(language.code)) }.getOrNull()
+
+/** Keep the legacy label format for data mappings and fallbacks that still consume it. */
 internal fun localStartLabel(started: String, zone: ZoneId = ZoneId.systemDefault()): String =
-    formatLocalStart(started, zone) ?: started.take(16).replace('T', ' ')
+    parseLocalStart(started, zone)?.format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+        ?: started.take(16).replace('T', ' ')
 
-private fun formatLocalStart(started: String, zone: ZoneId): String? {
-    val formatter = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
-    return runCatching { Instant.parse(started).atZone(zone).format(formatter) }.getOrNull()
-        ?: runCatching { java.time.OffsetDateTime.parse(started).atZoneSameInstant(zone).format(formatter) }.getOrNull()
-        ?: runCatching { LocalDateTime.parse(started.replace(' ', 'T')).format(formatter) }.getOrNull()
-}
+private fun parseLocalStart(started: String, zone: ZoneId): LocalDateTime? =
+    runCatching { Instant.parse(started).atZone(zone).toLocalDateTime() }.getOrNull()
+        ?: runCatching { java.time.OffsetDateTime.parse(started).atZoneSameInstant(zone).toLocalDateTime() }.getOrNull()
+        ?: runCatching { LocalDateTime.parse(started.replace(' ', 'T')) }.getOrNull()
 
 private fun parseFlexibleWorkoutDate(raw: String): LocalDate? {
     val text = raw.trim()

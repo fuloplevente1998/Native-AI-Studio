@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.repforge.shared.WeightUnit
+import com.example.ui.components.LocalMeasurementUnits
+import com.example.model.label
 import com.example.ui.theme.trainPilotGlassRim
 
 import com.example.ui.theme.trainPilotScreenBackdrop
@@ -120,6 +123,7 @@ fun WorkoutSummaryScreen(
 ) {
     val palette = LocalTrainPilotPalette.current
     val lang = uiState.language
+    val units = LocalMeasurementUnits.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val photoRepo = remember(context) { WorkoutPhotoRepository(context) }
@@ -253,7 +257,7 @@ fun WorkoutSummaryScreen(
 
         val summarySubtitle = if (isOutdoor) {
             val distLabel = if (effectiveOutdoorDistanceKm > 0f) {
-                String.format(com.example.localization.StudioLocale.forLanguage(lang), "%.2f km", effectiveOutdoorDistanceKm)
+                units.distance.label(effectiveOutdoorDistanceKm * 1000.0, lang)
             } else {
                 uiState.outdoorElapsedLabel.ifBlank { "00:00" }
             }
@@ -292,13 +296,13 @@ fun WorkoutSummaryScreen(
         val volumeOrDistHeader: String
         if (isOutdoor) {
             volumeOrDistHeader = strings.distanceLabel
-            volumeOrDistLabel = String.format(com.example.localization.StudioLocale.forLanguage(lang), "%.2f km", effectiveOutdoorDistanceKm)
+            volumeOrDistLabel = units.distance.label(effectiveOutdoorDistanceKm * 1000.0, lang)
         } else {
             val totalVolKg = uiState.activeSetsByExerciseId.values.flatten().filter { it.completed }.sumOf { (it.weightKg * it.reps).toDouble() }
             val totalReps = uiState.activeSetsByExerciseId.values.flatten().filter { it.completed }.sumOf { it.reps }
             if (totalVolKg > 0.0) {
                 volumeOrDistHeader = tr(lang, "Volumen", "Volume", "Volumen", "Volum")
-                volumeOrDistLabel = "${totalVolKg.toInt()} kg"
+                volumeOrDistLabel = if (units.weight == WeightUnit.KG) "${totalVolKg.toInt()} kg" else units.weight.label(totalVolKg, lang)
             } else {
                 volumeOrDistHeader = tr(lang, "Ismétlések", "Repetitions", "Wiederholungen", "Repetări")
                 volumeOrDistLabel = "$totalReps ${tr(lang, "ism.", "reps", "Wdh.", "rep.")}"
