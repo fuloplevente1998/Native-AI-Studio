@@ -544,8 +544,10 @@ internal fun StudioWorkoutCoachPanel(exerciseId: String,
                 if (state.modeProposalForExercise == exerciseId) {
                     Text(state.modeReason, color = palette.textPrimary)
                     Text(coachTr(lang, "Megfelelő előzmény: ${state.modeHistoryCount}", "Matching history: ${state.modeHistoryCount}", "Passender Verlauf: ${state.modeHistoryCount}", "Istoric relevant: ${state.modeHistoryCount}"), color = palette.textSecondary)
-                    if (state.modeSuggestedWeight != null && state.modeBaselineWeight != null) {
-                        Text("${coachWeight(state.modeBaselineWeight, weightUnit, lang)} → ${coachWeight(state.modeSuggestedWeight, weightUnit, lang)}", color = palette.textPrimary)
+                    val baseline = state.modeBaselineWeight
+                    val suggested = state.modeSuggestedWeight
+                    if (baseline != null && suggested != null) {
+                        Text("${coachWeight(baseline, weightUnit, lang)} → ${coachWeight(suggested, weightUnit, lang)}", color = palette.textPrimary)
                         Button(onClick = model::reviewTrainingModeWeight,
                             enabled = !state.modeProposalLoading && !state.isPaused && state.timerOwner == "phone",
                             modifier = Modifier.testTag("studio_active_coach_review")) { Text(coachTr(lang, "Javaslat áttekintése", "Review Proposal", "Vorschlag prüfen", "Revizuiește propunerea")) }
