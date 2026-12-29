@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.repforge.shared.WeightUnit
+import com.example.model.measurementNumber
+import com.example.ui.components.LocalMeasurementUnits
 import androidx.compose.foundation.background
 import com.example.ui.components.trainPilotChartClick
 import androidx.compose.foundation.horizontalScroll
@@ -30,6 +33,8 @@ import com.example.ui.theme.LocalTrainPilotPalette
 internal fun StudioVolumeChart(bars: List<Pair<String, Int>>, period: StudioProgressWindow,
     selected: Int, expanded: Boolean, onSelect: (Int) -> Unit) {
     val palette = LocalTrainPilotPalette.current
+    val unit = LocalMeasurementUnits.current.weight
+    val locale = com.example.localization.StudioLocale.forLanguage(com.example.localization.LocalTrainPilotStrings.current.language)
     val scroll = rememberScrollState()
     val scrollable = period.days == 90
     val mode = if (expanded) "expanded" else "compact"
@@ -54,7 +59,10 @@ internal fun StudioVolumeChart(bars: List<Pair<String, Int>>, period: StudioProg
             Column(Modifier.width(42.dp).height(plotHeight),
                 verticalArrangement = Arrangement.SpaceBetween, horizontalAlignment = Alignment.End) {
                 (4 downTo 0).forEach { tick ->
-                    Text((axisMax * tick / 4).toString(), color = palette.textSecondary,
+                    val kg = axisMax * tick / 4
+                    val value = if (unit == WeightUnit.KG) kg.toString()
+                        else measurementNumber(unit.fromKilograms(kg.toDouble()), locale, decimals = 0)
+                    Text(value, color = palette.textSecondary,
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = labelSize), maxLines = 1)
                 }
             }
@@ -77,7 +85,7 @@ internal fun StudioVolumeChart(bars: List<Pair<String, Int>>, period: StudioProg
                             val mark = trainPilotChartMarkColor(isSelected, palette.primary, palette.textSecondary)
                             Column(Modifier.weight(1f).fillMaxHeight().trainPilotChartClick { onSelect(index) }
                                 .testTag("progress_${mode}_column_$index")
-                                .trainPilotChartSelection(isSelected, "$date · $kg kg"),
+                                .trainPilotChartSelection(isSelected, "$date · ${if (unit == WeightUnit.KG) kg.toString() else measurementNumber(unit.fromKilograms(kg.toDouble()), locale)} ${unit.symbol}"),
                                 verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally) {
                                 Box(Modifier.widthIn(max = if (expanded) 48.dp else 32.dp).fillMaxWidth()
                                     .height(if (ratio == 0f) 2.dp else plotHeight * ratio)

@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.model.measurementNumber
+import com.example.ui.components.LocalMeasurementUnits
 import com.repforge.app.localization.I18nOverlay
 import androidx.compose.ui.semantics.selected
 
@@ -136,6 +138,10 @@ internal fun StudioWorkoutModesDialog(
     onUndo: () -> Unit,
     embedded: Boolean = false
 ) {
+    val weightUnit = LocalMeasurementUnits.current.weight
+    fun weightNumber(kg: Double?): String = kg?.let {
+        measurementNumber(weightUnit.fromKilograms(it), com.example.localization.StudioLocale.forLanguage(state.language))
+    } ?: "—"
     val p = LocalTrainPilotPalette.current
     val lang = state.language
     val context = LocalContext.current
@@ -214,8 +220,8 @@ internal fun StudioWorkoutModesDialog(
                                         "${row.beforeReps} → ${row.afterReps}",
                                     color = p.textPrimary)
                                 Text(
-                                    workoutModeText(lang, "Súly (kg): ", "Weight (kg): ", "Gewicht (kg): ", "Greutate (kg): ") +
-                                        "${row.beforeWeight ?: "—"} → ${row.afterWeight ?: "—"}",
+                                    workoutModeText(lang, "Súly (${weightUnit.symbol}): ", "Weight (${weightUnit.symbol}): ", "Gewicht (${weightUnit.symbol}): ", "Greutate (${weightUnit.symbol}): ") +
+                                        "${weightNumber(row.beforeWeight)} → ${weightNumber(row.afterWeight)}",
                                     color = p.textPrimary)
                                 Text(
                                     workoutModeText(lang, "Pihenő: ", "Rest: ", "Pause: ", "Pauză: ") +

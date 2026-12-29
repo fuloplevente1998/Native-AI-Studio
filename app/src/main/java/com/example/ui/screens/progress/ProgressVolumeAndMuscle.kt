@@ -537,7 +537,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                             horizontalArrangement = Arrangement.SpaceBetween
                                                         ) {
                                                             Text("${w.dateLabelHu} • ${w.localizedTitle(uiState.language, uiState.programs, uiState.exercises)}", modifier = Modifier.weight(1f).padding(end = 6.dp), style = MaterialTheme.typography.bodySmall, color = palette.textPrimary)
-                                                            Text("${w.totalVolumeKg} kg >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
+                                                            Text("${unit.label(w.totalVolumeKg, uiState.language)} >", style = MaterialTheme.typography.labelMedium, color = palette.primary, fontWeight = FontWeight.Bold)
                                                         }
                                                     }
                                                 }

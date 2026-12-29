@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.repforge.shared.WeightUnit
+import com.example.model.measurementNumber
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.liquidDropMaterial
@@ -119,6 +121,10 @@ private fun coachTr(lang: String, hu: String, en: String, de: String, ro: String
     }
 
 /** Studio presentation of the canonical Coach; no local advice formula or silent prescription edits. */
+private fun coachWeight(kg: Double, unit: WeightUnit, language: String): String =
+    if (unit == WeightUnit.KG) "$kg kg"
+    else "${measurementNumber(unit.fromKilograms(kg), java.util.Locale.forLanguageTag(language))} ${unit.symbol}"
+
 @Composable
 internal fun StudioCoachRecommendations(
     state: CoachUiState,
@@ -137,6 +143,7 @@ internal fun StudioCoachRecommendations(
     val lang = state.language.ifBlank { com.example.localization.LocalTrainPilotStrings.current.language.code }
     val context = LocalContext.current
     val text = remember(context, lang) { nativeResources(context, lang) }
+    val weightUnit = LocalMeasurementUnits.current.weight
     state.variationPreview?.let { preview ->
         TrainPilotFormSheet(onDismissRequest = onCloseVariation,
             title = { Text(coachTr(lang, "Programmódosítás előnézete", "Preview program change", "Programmanpassung prüfen", "Previzualizare modificare program")) },
@@ -147,7 +154,7 @@ internal fun StudioCoachRecommendations(
                         val number = java.text.NumberFormat.getNumberInstance(java.util.Locale.forLanguageTag(lang)).apply {
                             maximumFractionDigits = 2
                         }
-                        val oldWeight = if (change.before > 0) "${number.format(change.before)} kg"
+                        val oldWeight = if (change.before > 0) "${number.format(weightUnit.fromKilograms(change.before))} ${weightUnit.symbol}"
                             else coachTr(lang, "nincs beállítva", "unset", "nicht festgelegt", "nesetat")
                         val unit = when (change.loadType) {
                             "per_hand" -> coachTr(lang, " kézenként", " per hand", " pro Hand", " pe mână")
@@ -156,7 +163,7 @@ internal fun StudioCoachRecommendations(
                             else -> ""
                         }
                         Text(change.exerciseName)
-                        Text("$oldWeight → ${number.format(change.after)} kg$unit")
+                        Text("$oldWeight → ${number.format(weightUnit.fromKilograms(change.after))} ${weightUnit.symbol}$unit")
                     }
                     preview.next?.let { Text(NativeCoachAdviceText.variation(text, it)) }
                     Text(coachTr(lang, "A módosítás az aktuális program ezen edzésnapjára kerül.",
@@ -251,7 +258,7 @@ internal fun StudioCoachRecommendations(
                             }
                             val targetText = if (row.advice.target.text.isNotBlank()) coachTargetText(row.advice.target, row.repUnit, lang) else ""
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                if (showWeight) CoachStatTile("${row.advice.weight} kg", loadSuffix.ifBlank { coachTr(lang, "javasolt súly", "suggested weight", "empfohlenes Gewicht", "greutate recomandată") },
+                                if (showWeight) CoachStatTile(coachWeight(row.advice.weight, weightUnit, lang), loadSuffix.ifBlank { coachTr(lang, "javasolt súly", "suggested weight", "empfohlenes Gewicht", "greutate recomandată") },
                                     Modifier.weight(1f).testTag("studio_coach_tile_weight_${row.id}"))
                                 if (targetText.isNotBlank()) CoachStatTile(targetText, coachTr(lang, "ismétlés", "reps", "Wdh.", "repetări"),
                                     Modifier.weight(1f).testTag("studio_coach_tile_reps_${row.id}"))
@@ -441,6 +448,7 @@ internal fun StudioWorkoutCoachAdvice(state: WorkoutCoachAdviceState, onReload: 
     val palette = LocalTrainPilotPalette.current
     val lang = com.example.localization.LocalTrainPilotStrings.current.language.code
     val text = nativeResources(LocalContext.current, lang)
+    val weightUnit = LocalMeasurementUnits.current.weight
     when {
         state.loading && state.row == null -> {
             CircularProgressIndicator(Modifier.size(24.dp).testTag("studio_active_coach_loading"))
@@ -470,7 +478,7 @@ internal fun StudioWorkoutCoachAdvice(state: WorkoutCoachAdviceState, onReload: 
                 color = palette.textSecondary, modifier = Modifier.testTag("studio_active_coach_no_history"))
             if (row.advice.target.text.isNotBlank()) Text("${coachTr(lang, "Cél", "Target", "Ziel", "Țintă")}: ${coachTargetText(row.advice.target, row.repUnit, lang)}", color = palette.textSecondary)
             if (row.advice.action in setOf("increase", "reduce", "start") && row.advice.weight > 0)
-                Text("${coachTr(lang, "Javasolt súly", "Suggested weight", "Empfohlenes Gewicht", "Greutate recomandată")}: ${row.advice.weight} kg" + when (row.loadType) {
+                Text("${coachTr(lang, "Javasolt súly", "Suggested weight", "Empfohlenes Gewicht", "Greutate recomandată")}: ${coachWeight(row.advice.weight, weightUnit, lang)}" + when (row.loadType) {
                     "per_hand" -> coachTr(lang, " kézenként", " per hand", " pro Hand", " pe mână")
                     "total" -> coachTr(lang, " összesen", " total", " gesamt", " total")
                     "single_dumbbell" -> coachTr(lang, " egy súlyzóval", " single dumbbell", " mit einer Kurzhantel", " cu o ganteră")
@@ -513,6 +521,7 @@ internal fun StudioWorkoutCoachPanel(exerciseId: String,
     val adviceState by adviceModel.state.collectAsStateWithLifecycle()
     val palette = LocalTrainPilotPalette.current
     val lang = com.example.localization.LocalTrainPilotStrings.current.language.code
+    val weightUnit = LocalMeasurementUnits.current.weight
     if (state.modeReviewOpen) AlertDialog(
         onDismissRequest = model::cancelTrainingModeReview,
         title = { Text(coachTr(lang, "Coach-javaslat jóváhagyása", "Approve Coach Proposal", "Coach-Vorschlag bestätigen", "Aprobă propunerea Coach")) },
@@ -536,7 +545,7 @@ internal fun StudioWorkoutCoachPanel(exerciseId: String,
                     Text(state.modeReason, color = palette.textPrimary)
                     Text(coachTr(lang, "Megfelelő előzmény: ${state.modeHistoryCount}", "Matching history: ${state.modeHistoryCount}", "Passender Verlauf: ${state.modeHistoryCount}", "Istoric relevant: ${state.modeHistoryCount}"), color = palette.textSecondary)
                     if (state.modeSuggestedWeight != null && state.modeBaselineWeight != null) {
-                        Text("${state.modeBaselineWeight} → ${state.modeSuggestedWeight} kg", color = palette.textPrimary)
+                        Text("${coachWeight(state.modeBaselineWeight, weightUnit, lang)} → ${coachWeight(state.modeSuggestedWeight, weightUnit, lang)}", color = palette.textPrimary)
                         Button(onClick = model::reviewTrainingModeWeight,
                             enabled = !state.modeProposalLoading && !state.isPaused && state.timerOwner == "phone",
                             modifier = Modifier.testTag("studio_active_coach_review")) { Text(coachTr(lang, "Javaslat áttekintése", "Review Proposal", "Vorschlag prüfen", "Revizuiește propunerea")) }

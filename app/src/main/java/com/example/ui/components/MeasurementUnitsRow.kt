@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.localization.LocalTrainPilotStrings
 import com.example.model.AppLanguage
-import com.example.ui.screens.settings.SettingsActionRowCard
+import com.example.ui.screens.SettingsActionRowCard
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.repforge.app.data.store.MeasurementUnitPreferences
 import com.repforge.app.localization.I18nOverlay

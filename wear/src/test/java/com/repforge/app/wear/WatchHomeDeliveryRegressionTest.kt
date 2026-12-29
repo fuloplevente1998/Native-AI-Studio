@@ -1,5 +1,8 @@
 package com.repforge.app.wear
 
+import com.repforge.shared.MeasurementUnits
+import com.repforge.shared.WeightUnit
+import com.repforge.shared.DistanceUnit
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.google.android.gms.wearable.DataMap
@@ -29,10 +32,14 @@ class WatchHomeDeliveryRegressionTest {
     @Test fun compressedNewHomeRefreshesJournalThemeAndVersionAndSurvivesRecreation() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         context.getSharedPreferences("trainpilot_wear_home", Context.MODE_PRIVATE).edit().clear().commit()
-        val map = DataMap(); WatchHomePayload.write(map, home(200, "newest", purple()).toString())
+        val units = MeasurementUnits(weight = WeightUnit.LB, distance = DistanceUnit.MI)
+        val snapshot = home(200, "newest", purple()).put(MeasurementUnits.WATCH_HOME_KEY, units.encode())
+        val map = DataMap()
+        WatchHomePayload.write(map, snapshot.toString())
         val current = WatchHomeStore.save(context, WatchHomePayload.read(map), 200)!!
         assertEquals("newest", current.recentWorkouts.single().workoutId)
         assertEquals("1.1-beta", current.phoneVersion)
+        assertEquals(units, current.measurementUnits)
         assertEquals("phone-purple", current.theme.key)
         assertEquals(current.theme.accentColor, current.theme.materialColors().primary)
         assertEquals(current.theme.surfaceColor, current.theme.materialColors().surfaceContainer)
@@ -45,6 +52,7 @@ class WatchHomeDeliveryRegressionTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         context.getSharedPreferences("trainpilot_wear_home", Context.MODE_PRIVATE).edit().clear().commit()
         val latest = WatchHomeStore.save(context, home(200, "latest", purple()).toString())!!
+        assertEquals(MeasurementUnits.METRIC, latest.measurementUnits)
         val old = DataMap(); WatchHomePayload.write(old, home(100, "old", WearHomeTheme.DEFAULT.toJson()).toString())
         assertEquals(latest, WatchHomeStore.save(context, WatchHomePayload.read(old)))
         assertNull(WatchHomeStore.save(context, WatchHomePayload.read(DataMap())))
