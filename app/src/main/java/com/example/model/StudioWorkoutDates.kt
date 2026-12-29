@@ -23,8 +23,13 @@ internal fun LoggedWorkoutEntry.localWorkoutDateTimeLabel(
     language: AppLanguage,
     zone: ZoneId = ZoneId.systemDefault()
 ): String = displayWorkoutStart(savedStartIso.ifBlank { dateLabelHu }, language, zone)
-    ?: localWorkoutDate(zone)?.format(StudioLocale.displayDate(language.code))
+    ?: localWorkoutDate(zone)?.let { date ->
+        val legacyTime = if (savedStartIso.isBlank()) legacyDisplayTime.find(dateLabelHu)?.value else null
+        date.format(StudioLocale.displayDate(language.code)) + legacyTime?.let { " ${it.trim()}" }.orEmpty()
+    }
     ?: dateLabelHu
+
+private val legacyDisplayTime = Regex("""(?:^|\s)\d{1,2}:\d{2}$""")
 
 internal fun displayWorkoutStart(raw: String, language: AppLanguage, zone: ZoneId = ZoneId.systemDefault()): String? =
     parseLocalStart(raw, zone)?.format(StudioLocale.displayDateTime(language.code))

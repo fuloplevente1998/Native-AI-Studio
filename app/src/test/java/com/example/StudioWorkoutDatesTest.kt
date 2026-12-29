@@ -31,6 +31,8 @@ class StudioWorkoutDatesTest {
             val label = date.format(StudioLocale.displayDate(lang.code))
             assertEquals("$label 00:15", entry.localWorkoutDateTimeLabel(lang, zone))
             assertEquals(label, entry.copy(savedStartIso = "", dateLabelHu = "2026.dec.19.").localWorkoutDateTimeLabel(lang, zone))
+            assertEquals("$label 07:15", entry.copy(savedStartIso = "", dateLabelHu = "2026.dec.19. 07:15")
+                .localWorkoutDateTimeLabel(lang, zone))
         }
         assertEquals("2026. 12. 19.", entry.copy(savedStartIso = "2026-12-19").localWorkoutDateTimeLabel(AppLanguage.HU, zone))
     }
