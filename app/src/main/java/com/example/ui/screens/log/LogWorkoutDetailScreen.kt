@@ -161,7 +161,7 @@ fun LogWorkoutDetailScreen(
                             Text(workout.localizedTitle(uiState.language, uiState.programs, uiState.exercises), style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold, color = palette.textPrimary,
                                 maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            Text(workout.localWorkoutDateTimeLabel(), style = MaterialTheme.typography.bodySmall,
+                            Text(workout.localWorkoutDateTimeLabel(uiState.language), style = MaterialTheme.typography.bodySmall,
                                 color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         com.example.ui.components.TrainPilotRedCloseButton(onClick = onBack, testTag = "subscreen_back_button")

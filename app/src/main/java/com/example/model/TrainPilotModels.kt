@@ -614,6 +614,13 @@ fun translateProgramTitle(rawTitle: String, lang: AppLanguage): String {
     return translatedBase + localizedSuffix
 }
 
+// Saved profile plans use both the current “Heti … nap” and the older “… nap/hét” forms.
+private val profileProgramSubtitle = Regex(
+    """(.+?)\s*•\s*(?:Heti\s+(\d+)\s+nap|(\d+)\s*nap/hét)\s*•\s*(\d+)\s*perc(?:\s*•\s*(.+))?""",
+    RegexOption.IGNORE_CASE
+)
+private val additionalProgramEquipment = Regex(""" \(\+\d+\)$""")
+
 fun translateProgramSubtitle(rawSubtitle: String, lang: AppLanguage): String {
     if (lang == AppLanguage.HU || rawSubtitle.isBlank()) return rawSubtitle
     val trimmed = rawSubtitle.trim()
@@ -631,17 +638,25 @@ fun translateProgramSubtitle(rawSubtitle: String, lang: AppLanguage): String {
         }
     }
 
-    val expDaysMinsMatch = Regex("^(.+?)\\s*•\\s*(\\d+)\\s*nap/hét\\s*•\\s*(\\d+)\\s*perc$", RegexOption.IGNORE_CASE).find(trimmed)
-    if (expDaysMinsMatch != null) {
-        val exp = translateProgramTag(expDaysMinsMatch.groupValues[1].trim(), lang)
-        val days = expDaysMinsMatch.groupValues[2]
-        val mins = expDaysMinsMatch.groupValues[3]
-        return when (lang) {
-            AppLanguage.EN -> I18nOverlay.en("$exp • $days days/week • $mins min")
-            AppLanguage.DE -> "$exp • $days Tage/Woche • $mins Min."
-            AppLanguage.RO -> "$exp • $days zile/săpt. • $mins min"
+    val profileSummary = profileProgramSubtitle.matchEntire(trimmed)
+    if (profileSummary != null) {
+        val labels = com.example.localization.StudioProfileOptionLabels
+        val experience = labels.experience(profileSummary.groupValues[1].trim(), lang)
+        val days = profileSummary.groupValues[2].ifBlank { profileSummary.groupValues[3] }
+        val minutes = profileSummary.groupValues[4]
+        val gear = profileSummary.groupValues[5].trim()
+        val extraGear = additionalProgramEquipment.find(gear)?.value.orEmpty()
+        val gearSummary = gear.removeSuffix(extraGear)
+        val wholeGearLabel = labels.label(gearSummary, lang)
+        val localizedGear = if (wholeGearLabel != gearSummary) wholeGearLabel else
+            gearSummary.split(" + ").joinToString(" + ") { labels.label(it.trim(), lang) }
+        val summary = when (lang) {
+            AppLanguage.EN -> I18nOverlay.en("$experience • $days days/week • $minutes min")
+            AppLanguage.DE -> "$experience • $days Tage/Woche • $minutes Min."
+            AppLanguage.RO -> "$experience • $days zile/săpt. • $minutes min"
             AppLanguage.HU -> trimmed
         }
+        return if (gear.isEmpty()) summary else "$summary • $localizedGear$extraGear"
     }
 
     return when (trimmed.lowercase()) {

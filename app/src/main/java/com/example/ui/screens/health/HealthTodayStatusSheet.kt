@@ -218,7 +218,7 @@ internal fun StudioTodayStatusDetailSheet(
                         } ?: "—"
                         val measurementLabel = reading?.let {
                             val at = java.time.Instant.ofEpochMilli(it.atMs).atZone(java.time.ZoneId.systemDefault())
-                            "$providerLabel · " + at.format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+                            "$providerLabel · " + at.format(com.example.localization.StudioLocale.displayDateTime(uiState.language.code))
                         } ?: tr(uiState.language, "Nincs elérhető, naplózott mérés a kiválasztott szolgáltatótól.",
                             "No recorded measurement available from the selected provider.",
                             "Keine gespeicherte Messung vom gewählten Dienst verfügbar.",

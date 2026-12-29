@@ -85,7 +85,7 @@ class StudioCompactJournalUiRegressionTest {
         assertTrue("Journal row must be compact enough for 5–6 entries", bounds.bottom - bounds.top < 90.dp)
         val title = compose.onNodeWithText("Otthoni A/B • B nap", useUnmergedTree = true).assertExists()
         val summary = compose.onNodeWithTag("journal_list_summary_w1", useUnmergedTree = true)
-        summary.assertTextEquals("2026-11-02 08:00 · 54 perc · 15 sorozat · 1254 kg")
+        summary.assertTextEquals("2026. 11. 02. 08:00 · 54 perc · 15 sorozat · 1254 kg")
         assertTrue(title.getUnclippedBoundsInRoot().bottom <= summary.getUnclippedBoundsInRoot().top)
         compose.onNodeWithText("Hosszú, elhagyandó gyakorlatlista").assertDoesNotExist()
         row.performClick()

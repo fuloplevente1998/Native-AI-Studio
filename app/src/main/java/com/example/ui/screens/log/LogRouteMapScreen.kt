@@ -1,8 +1,9 @@
 package com.example.ui.screens
 
-import com.example.ui.components.LocalMeasurementUnits
-import com.example.model.savedPaceLabel
 import com.example.model.label
+import com.example.model.localWorkoutDateTimeLabel
+import com.example.model.savedPaceLabel
+import com.example.ui.components.LocalMeasurementUnits
 import com.repforge.app.ui.theme.TrainPilotCardSpacing
 
 import com.repforge.app.ui.theme.trainPilotBorder
@@ -141,7 +142,7 @@ fun LogRouteMapScreen(
                     color = palette.textPrimary
                 )
                 Text(
-                    text = workout?.dateLabelHu ?: trL(uiState.language, "Nincs dátum", "No date", "Kein Datum", "Fără dată"),
+                    text = workout?.localWorkoutDateTimeLabel(uiState.language) ?: trL(uiState.language, "Nincs dátum", "No date", "Kein Datum", "Fără dată"),
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary
                 )

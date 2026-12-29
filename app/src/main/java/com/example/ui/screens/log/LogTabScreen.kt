@@ -643,7 +643,7 @@ internal fun LogWorkoutCard(
                     else -> "$duration · ${entry.totalSets} ${trL(lang, "sorozat", "sets", "Sätze", "serii")} · ${units.weight.label(entry.totalVolumeKg, lang)}"
                 }
                 Text(
-                    text = listOf(entry.localWorkoutDateTimeLabel(), summary).filter { it.isNotBlank() }.joinToString(" · "),
+                    text = listOf(entry.localWorkoutDateTimeLabel(lang), summary).filter { it.isNotBlank() }.joinToString(" · "),
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary,
                     maxLines = 2, overflow = TextOverflow.Ellipsis,

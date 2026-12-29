@@ -74,7 +74,7 @@ internal fun JournalDateTimeField(value: String, zone: ZoneId, language: String,
     tag: String, enabled: Boolean, onDate: () -> Unit, onTime: () -> Unit) {
     val p = LocalTrainPilotPalette.current
     val dateTime = Instant.parse(value).atZone(zone)
-    val dateLabel = DateTimeFormatter.ofPattern("yyyy. MM. dd.", locale(language)).format(dateTime)
+    val dateLabel = com.example.localization.StudioLocale.displayDate(language).format(dateTime)
     val timeLabel = DateTimeFormatter.ofPattern("HH:mm", locale(language)).format(dateTime)
     val shape = if (p.isLiquidGlass) RoundedCornerShape(50) else SoftShape(12.dp)
     Column(Modifier.fillMaxWidth().testTag(tag), verticalArrangement = Arrangement.spacedBy(3.dp)) {

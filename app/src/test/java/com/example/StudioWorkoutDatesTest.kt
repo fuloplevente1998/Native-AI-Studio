@@ -1,5 +1,7 @@
 package com.example
 
+import com.example.model.AppLanguage
+import com.example.localization.StudioLocale
 import com.example.model.LoggedWorkoutEntry
 import com.example.model.localWorkoutDate
 import com.example.model.localWorkoutDateTimeLabel
@@ -17,9 +19,22 @@ class StudioWorkoutDatesTest {
         distanceKm = km, savedStartIso = started)
 
     @Test fun journalHeaderUsesLocalWinterSummerAndMidnightTime() {
-        assertEquals("2026-11-25 22:57", workout("winter", "2026-11-25T21:57:36Z").localWorkoutDateTimeLabel(zone))
-        assertEquals("2026-07-26 00:57", workout("summer", "2026-07-25T22:57:36Z").localWorkoutDateTimeLabel(zone))
-        assertEquals("2026-11-25 22:57", workout("offset", "2026-11-25T22:57:36+01:00").localWorkoutDateTimeLabel(zone))
+        assertEquals("2026. 11. 25. 22:57", workout("winter", "2026-11-25T21:57:36Z").localWorkoutDateTimeLabel(AppLanguage.HU, zone))
+        assertEquals("2026. 07. 26. 00:57", workout("summer", "2026-07-25T22:57:36Z").localWorkoutDateTimeLabel(AppLanguage.HU, zone))
+        assertEquals("2026. 11. 25. 22:57", workout("offset", "2026-11-25T22:57:36+01:00").localWorkoutDateTimeLabel(AppLanguage.HU, zone))
+    }
+
+    @Test fun journalUsesTheSelectedLanguageAndHandlesLegacyLabels() {
+        val date = LocalDate.of(2026, 12, 19)
+        val entry = workout("local", "2026-12-18T23:15:00Z")
+        for (lang in listOf(AppLanguage.EN, AppLanguage.DE, AppLanguage.RO)) {
+            val label = date.format(StudioLocale.displayDate(lang.code))
+            assertEquals("$label 00:15", entry.localWorkoutDateTimeLabel(lang, zone))
+            assertEquals(label, entry.copy(savedStartIso = "", dateLabelHu = "2026.dec.19.").localWorkoutDateTimeLabel(lang, zone))
+            assertEquals("$label 07:15", entry.copy(savedStartIso = "", dateLabelHu = "2026.dec.19. 07:15")
+                .localWorkoutDateTimeLabel(lang, zone))
+        }
+        assertEquals("2026. 12. 19.", entry.copy(savedStartIso = "2026-12-19").localWorkoutDateTimeLabel(AppLanguage.HU, zone))
     }
 
     @Test fun weeklyDistanceIncludesSevenLocalDaysAndExcludesOlderFutureAndUndatedRows() {

@@ -144,13 +144,13 @@ fun HealthTabScreen(
         if (uiState.bodyWeightLogs.isNotEmpty()) {
             mutableStateOf(
                 uiState.bodyWeightLogs.map { item ->
-                    val parsed = runCatching { java.time.LocalDate.parse(item.dayKey.take(10)) }.getOrElse { today }
+                    val parsed = runCatching { java.time.LocalDate.parse(item.dayKey.take(10)) }.getOrNull()
                     WeightMeasurementEntry(
                         id = item.id,
                         weightLabel = weightUnit.label(item.kg, uiState.language, minimumDecimals = 1),
                         weightValue = item.kg,
-                        dateLabel = item.dateLabelHu,
-                        parsedDate = parsed,
+                        dateLabel = parsed?.format(com.example.localization.StudioLocale.displayDate(uiState.language.code)) ?: item.dateLabelHu,
+                        parsedDate = parsed ?: today,
                         photoCount = item.photoCount
                     )
                 }.sortedByDescending { it.parsedDate }

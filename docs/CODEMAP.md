@@ -51,6 +51,7 @@ Csak a feladathoz releváns szakaszt olvasd:
 | Szövegek (4 nyelv) | `ex/localization/TrainPilotStrings.kt`; képernyőkben `tr(lang, hu, en, de, ro)` (`ex/ui/screens/ScreenText.kt`) |
 
 | Mentett edzés helyi ideje és rögzített magyar feliratainak fordítása | `ex/model/StudioWorkoutDates.kt` (`localStartLabel`, `localWorkoutDate`), `ex/model/TrainPilotModels.kt` (`storedHistoryLabel`); teszt `SavedHistoryDisplayRegressionTest` |
+| Dátum és idő a naplóban, a fejlődésnél és az egészségadatoknál | `ex/localization/StudioLocale.kt` (`displayDate`, `displayDateTime`), `ex/model/StudioWorkoutDates.kt` (`localWorkoutDateTimeLabel`); teszt `StudioWorkoutDatesTest` |
 
 ## Kezdőlap, gyors edzés
 | Funkció | Fájl |
@@ -68,6 +69,7 @@ Csak a feladathoz releváns szakaszt olvasd:
 | Edzés fül, módcsempék és Liquid következő nap | `ex/ui/screens/workout/WorkoutTabScreen.kt`, `ex/ui/screens/WorkoutTabDayCards.kt` |
 | Aktiválás, függő szerkesztés, aktív azonosító mentése | `ex/ui/viewmodel/VmPrograms.kt`, `ex/ui/viewmodel/TrainPilotViewModel.kt` (persistProgramsToRoomAsync), `EditedProgramSaveRegressionTest.kt` |
 | Programlista, programkártya, szerkesztő | `ex/ui/screens/workout/ProgramsListScreen.kt`, `ex/ui/screens/workout/ProgramCard.kt`, `ex/ui/screens/workout/ProgramEditorScreen.kt`; mentés `rf/StudioProgramSave.kt`, `rf/NativeProgramEditor.kt` |
+| Személyre szabott terv összefoglalója | `ex/model/TrainPilotModels.kt` (`translateProgramSubtitle`), `ex/ui/viewmodel/VmStarterProfile.kt`, `VmMappers.kt`; teszt `ProgramSubtitleLocalizationRegressionTest` a mentett programkártyához |
 | Szerkesztő megjelenése (FIXES 192): számkorong, összefoglaló címkék, mezőcsempe, léptető (az ovális −/+ `CapsuleStepperButton` változatlan; a naptár áthelyezés párbeszéd ugyanazt a `EditorStepperBox`-ot régi külsővel használja), Mégse/Mentés; törlés-csempe | `ex/ui/screens/workout/ProgramEditorControls.kt` (+ `ProgramEditorScreen.kt`), `ex/ui/components/StudioProgramManagementControls.kt`, glow-s ovális −/+ `ex/ui/components/common/HeaderCapsule.kt` (`glow`), Programok lap szélessége `ProgramsListScreen.kt` (`ProgramsPageGutter`), edzés óra/telefon váltó `ex/ui/components/StudioWorkoutHandoverBar.kt`; teszt `Fixes192RegressionTest.kt`, `Fixes193RegressionTest.kt` |
 | Kezdőlap aktív-program kártya és a beágyazott szerkesztő (nyitva: korlátos festék `liquidDropMaterial(…, Panel, live = false)` + egy `TrainPilotAnimatedDisclosure`; zárva: üveg-lencse) | `ex/ui/screens/HomeScreen.kt` (`homeEditorOpen`), `ex/ui/theme/LiquidDropMaterial.kt`, `ex/ui/components/TrainPilotScreenSheet.kt`; `Fixes192RegressionTest.kt` |
 | Naptár tervező és tartalomhoz igazodó Liquid hónaprács | `ex/ui/screens/workout/CalendarPlannerScreen.kt`, `ex/ui/screens/workout/PlannerControls.kt` (előnézet és vezérlők); logika `ex/model/StudioCalendarPlanning.kt`, `rf/ui/calendar/*` |
