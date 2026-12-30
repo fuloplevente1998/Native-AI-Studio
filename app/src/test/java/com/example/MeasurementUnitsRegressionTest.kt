@@ -5,6 +5,7 @@ import com.example.model.BodyWeightInput
 import com.example.model.ExerciseSetItem
 import com.example.model.StudioWorkoutJournalDisplay
 import com.example.model.savedPaceLabel
+import com.example.model.savedRecordLabel
 import com.example.model.label
 import com.repforge.app.StudioWorkoutBridge
 import com.repforge.shared.DistanceUnit
@@ -40,5 +41,18 @@ class MeasurementUnitsRegressionTest {
         assertEquals("135.03 lb × 8", pounds)
         assertEquals(61.25f, set.weightKg, 0f)
         assertEquals("8:03 /mi", DistanceUnit.MI.savedPaceLabel("5:00 /km"))
+    }
+
+    @Test fun savedRecordsFollowTheChosenUnitsAndMetricTextStaysAsStored() {
+        val saved = "95 kg → 100,5 kg (100,5 kg × 8)"
+        assertEquals(saved, MeasurementUnits.METRIC.savedRecordLabel(saved, AppLanguage.HU))
+        val imperial = MeasurementUnits(weight = WeightUnit.LB, distance = DistanceUnit.MI)
+        // 100 lb was stored as 45.4 kg (rounded to 0.1 kg); 60 kg is not a half-pound load.
+        assertEquals("100 lb (100 lb × 8)", imperial.savedRecordLabel("45.4 kg (45.4 kg × 8)", AppLanguage.EN))
+        assertEquals("132,3 lb", imperial.savedRecordLabel("60 kg", AppLanguage.HU))
+        assertEquals("— → 102.5 lb e1RM", imperial.savedRecordLabel("— → 46.5 kg e1RM", AppLanguage.EN))
+        assertEquals("3.11 mi", imperial.savedRecordLabel("5.0 km", AppLanguage.EN))
+        assertEquals("5.0 km", MeasurementUnits(weight = WeightUnit.LB).savedRecordLabel("5.0 km", AppLanguage.EN))
+        assertEquals("10 → 12", imperial.savedRecordLabel("10 → 12", AppLanguage.EN))
     }
 }

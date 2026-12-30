@@ -308,7 +308,7 @@ internal fun NativeProgressPhotoGallery(
                                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text(date.format(Instant.ofEpochMilli(photo.workoutStartedEpochMs)), color = colors.text)
                                     val label = if (photo.kind == "weight") {
-                                        val weightLabel = photo.weightKg?.let { "${it.toString().replace('.', ',')} kg" }.orEmpty()
+                                        val weightLabel = photoWeightLabel(photo.weightKg, state.language)
                                         when (state.language) {
                                             "hu" -> listOf("Testsúlynapló", weightLabel).filter { it.isNotBlank() }.joinToString(" · ")
                                             "de" -> listOf("Gewichtslog", weightLabel).filter { it.isNotBlank() }.joinToString(" · ")
@@ -364,7 +364,7 @@ internal fun NativeProgressPhotoGallery(
                                 PrivateProgressPhoto(photo.id, 256, state.language,
                                     Modifier.size(112.dp))
                             val label = if (photo.kind == "weight") {
-                                val weightLabel = photo.weightKg?.let { "${it.toString().replace('.', ',')} kg" }.orEmpty()
+                                val weightLabel = photoWeightLabel(photo.weightKg, state.language)
                                 when (state.language) {
                                     "hu" -> listOf("Testsúlynapló", weightLabel).filter { it.isNotBlank() }.joinToString(" · ")
                                     "de" -> listOf("Gewichtslog", weightLabel).filter { it.isNotBlank() }.joinToString(" · ")
@@ -424,7 +424,7 @@ internal fun NativeProgressPhotoGallery(
                                 "ro" -> "Jurnal greutate"
                                 else -> "Weight log"
                             }
-                            val weight = selected.weightKg?.let { "${it.toString().replace('.', ',')} kg" }.orEmpty()
+                            val weight = photoWeightLabel(selected.weightKg, state.language)
                             Text(listOf(heading, selected.dayName, weight).filter { it.isNotBlank() }.joinToString(" · "), color = colors.muted)
                         } else {
                             Text(
@@ -499,4 +499,15 @@ private fun PhotoPageArrow(previous: Boolean, label: String, enabled: Boolean, m
                 label, tint = Color.White.copy(alpha = if (enabled) 1f else .55f), modifier = Modifier.size(24.dp))
         }
     }
+}
+
+/** Metric text as before; another unit follows the app language's number format. */
+@Composable
+private fun photoWeightLabel(kg: Double?, language: String): String {
+    val unit = com.example.ui.components.LocalMeasurementUnits.current.weight
+    if (kg == null) return ""
+    if (unit == com.repforge.shared.WeightUnit.KG) return "${kg.toString().replace('.', ',')} kg"
+    val locale = if (language == "en") com.example.localization.StudioLocale.forLanguage(com.example.model.AppLanguage.EN)
+        else Locale.forLanguageTag(language)
+    return "${com.example.model.measurementNumber(unit.fromKilograms(kg), locale)} ${unit.symbol}"
 }

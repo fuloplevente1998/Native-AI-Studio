@@ -25,7 +25,7 @@
  },
  "%d. hét": {
   "en": "Week %d",
-  "f": "WearCalendarLayout"
+  "f": "WearLocalizedText"
  },
  "%d. sorozat • %s": {
   "en": "Set %d • %s",
@@ -453,7 +453,7 @@
  },
  "Beáll.": {
   "en": "Settings",
-  "f": "raw"
+  "f": "WearLocalizedText"
  },
  "Beállít.": {
   "en": "Settings",
@@ -1061,7 +1061,7 @@
  },
  "Mérés indul…": {
   "en": "Starting…",
-  "f": "WearWorkoutHandoverHr"
+  "f": "WearLocalizedText"
  },
  "Mérés indítása…": {
   "en": "Starting recording…",
@@ -1291,6 +1291,10 @@
   "en": "SAT",
   "f": "WearLocalizedText"
  },
+ "Saját maxpulzus": {
+  "en": "Personal max HR",
+  "f": "WearLocalizedText"
+ },
  "Sebesség": {
   "en": "Speed",
   "f": "WearLocalizedText"
@@ -1375,8 +1379,8 @@
   "en": "Weight",
   "f": "WearLocalizedText"
  },
- "Súly: %s kg": {
-  "en": "Weight: %s kg",
+ "Súly: %s": {
+  "en": "Weight: %s",
   "f": "WearLocalizedText"
  },
  "Tartsd lenyomva a lakatot megszakítás nélkül 3 mp-ig": {

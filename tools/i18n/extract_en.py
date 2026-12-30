@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """FIXES 205 – extracts the English source texts that reach I18nOverlay.en(...) at runtime.
 
-Run from the repo root: python3 tools/i18n/extract_en.py [--write]
+Run from the repo root: python3 tools/i18n/extract_en.py [--write | --check]
+--check (CI) fails when a text in the code is missing from the catalog, so it cannot stay English unnoticed.
 The result (app/src/i18n/source_en.json) is the input of every overlay language table
-(app/src/main/assets/i18n/<code>.json). Fixes205I18nCatalogTest mirrors these rules in Kotlin.
+(app/src/main/assets/i18n/<code>.json). Fixes205I18nOverlayTest checks the tables against it.
 
 An English text is:
   A) a literal right after `EN ->` or `"en" ->` on the same line, or the argument of `I18nOverlay.en(`;
@@ -11,7 +12,8 @@ An English text is:
   C) a literal `prop = t("...")` inside `enStrings` (the English LocalizedStrings of TrainPilotStrings.kt);
   D) the 2nd literal of a run of exactly four single-literal arguments (hu, en, de, ro) of one call;
   E) every string of app/src/main/res/values-en/strings.xml (tools/i18n/gen_res.py writes values-<code>);
-  G) the first literal of `"hu" to listOf("en", "de", "ro")` in LABEL_TABLE_FILES;
+  G) the first literal of `"hu" to listOf("en", "de", "ro")`, and of `-> Triple("en", "de", "ro")` or
+     `to Triple(...)`, in LABEL_TABLE_FILES;
   F) every "en" text of the bundled exercise/program catalog (names, notes, locations, levels, day names).
 Kotlin templates become numbered placeholders: "Set ${i + 1} of $n" -> "Set {0} of {1}"; Android
 format arguments likewise: "%1$s of %2$d" -> "{0} of {1}". Code identifiers (EXCLUDED_TEXTS) are skipped.
@@ -27,6 +29,7 @@ EXCLUDED_CALLS = {"setOf", "arrayOf", "mutableListOf", "mutableSetOf", "hashSetO
 EXCLUDED_TEXTS = re.compile(r"^(READ_[A-Z_]+|<html></html>|[a-z]{2}-[A-Z]{2})$")
 LABEL_TABLE_FILES = {"StudioProfileOptionLabels.kt", "TrainPilotModels.kt"}
 R_LABEL_ROW = re.compile(r'"(?:[^"\\]|\\.)*"\s+to\s+listOf\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"(?:[^"\\]|\\.)*"\s*,\s*"(?:[^"\\]|\\.)*"\s*\)')
+R_LABEL_TRIPLE = re.compile(r'(?:->|\bto)\s*Triple\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"(?:[^"\\]|\\.)*"\s*,\s*"(?:[^"\\]|\\.)*"\s*\)')
 EXCLUDED_FILES = {"AppLanguageOptions.kt", "I18nOverlay.kt"}  # language names are shown in their own language
 RES_EN = "app/src/main/res/values-en/strings.xml"
 RES_HU = "app/src/main/res/values/strings.xml"
@@ -183,7 +186,8 @@ def extract(root="."):
                     if R_BRANCH.search(before) or R_NAMED.search(before): add(raw, rel); continue
                     if en_block and en_block[0] <= s < en_block[1] and R_PROP_T.search(before): add(raw, rel)
                 if f in LABEL_TABLE_FILES:
-                    for m in R_LABEL_ROW.finditer(src): add(m.group(1), rel)
+                    for row in (R_LABEL_ROW, R_LABEL_TRIPLE):
+                        for m in row.finditer(src): add(m.group(1), rel)
                 for name, args in calls(src, lits):
                     if name in EXCLUDED_CALLS: continue
                     if name == "listOf" and f != "NativeStatusRows202.kt": continue
@@ -211,6 +215,13 @@ def extract(root="."):
 
 if __name__ == "__main__":
     data = extract(".")
+    if "--check" in sys.argv:
+        stored = json.load(open(OUT, encoding="utf-8"))
+        missing, unused = sorted(set(data) - set(stored)), sorted(set(stored) - set(data))
+        for key in missing: print("not in the catalog |", key)
+        for key in unused: print("no longer in the code |", key)
+        if missing or unused:
+            sys.exit("%s is out of date: run extract_en.py --write, then translate the 16 tables (docs/FIXES_205_maradek_nyelvek.md)" % OUT)
     if "--write" in sys.argv:
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         with open(OUT, "w", encoding="utf-8") as fh:

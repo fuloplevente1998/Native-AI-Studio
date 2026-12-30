@@ -779,9 +779,8 @@ class TrainPilotSettingsStore(private val context: Context,
             if (importedScale is Number && importedScale.toDouble().isFinite()) {
                 prefs[KEY_FONT_SCALE_MULTIPLIER] = normalizeFontScale(importedScale.toDouble().coerceIn(1.0, 2.0).toFloat())
             }
-            if (source.opt("compactPhoneMode") is Boolean) {
-                prefs[KEY_COMPACT_PHONE_MODE] = source.getBoolean("compactPhoneMode")
-            }
+            if (source.opt("compactPhoneMode") is Boolean) prefs[KEY_COMPACT_PHONE_MODE] = source.getBoolean("compactPhoneMode")
+            MeasurementUnitPreferences.importPortable(prefs, source)
             if (language in AppLanguagePreference.SUPPORTED) AppLanguagePreference.write(prefs, language, source.optBoolean(AppLanguagePreference.EXPORT_KEY, false))
             if (data.optString("activeProgramId").isNotBlank()) prefs[KEY_ACTIVE_PROGRAM_ID] = data.getString("activeProgramId")
             val importedClarity = source.opt("glassClarity350")
