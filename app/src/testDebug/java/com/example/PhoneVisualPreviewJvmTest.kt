@@ -143,12 +143,12 @@ class PhoneVisualPreviewJvmTest {
     }
 
     @Composable
-    private fun LandscapeFrame(tab: com.example.model.MainTab, elapsedSeconds: Long = 14 * 60L, content: @Composable () -> Unit) {
+    private fun LandscapeFrame(tab: com.example.model.MainTab, elapsedSeconds: Long = 14 * 60L, live: Boolean = true, content: @Composable () -> Unit) {
         androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
             com.example.ui.components.TrainPilotGlobalTopHeaderAndNav(
                 tab, com.example.model.SubScreen.NONE, AppLanguage.HU, 1, strings,
                 {}, { _, _ -> }, {}, {}, {}, onCustomize = {})
-            if (tab == com.example.model.MainTab.WORKOUT) {
+            if (live && tab == com.example.model.MainTab.WORKOUT) {
                 com.example.ui.components.StudioWorkoutHandoverBar(workout(phoneControls = true, elapsedSeconds = elapsedSeconds), strings) {}
             }
             Box(Modifier.weight(1f)) { content() }
@@ -164,6 +164,46 @@ class PhoneVisualPreviewJvmTest {
         }
         compose.onNodeWithTag("landscape_inline_tabs").assertIsDisplayed()
         compose.onNodeWithTag("landscape_home").assertIsDisplayed()
+        val advice = compose.onNodeWithTag("home_coach_advice_card").fetchSemanticsNode().boundsInRoot
+        val status = compose.onNodeWithTag("home_today_status_group").fetchSemanticsNode().boundsInRoot
+        assertTrue(advice.right <= status.left)
+        for (key in listOf("sleep", "calories", "pulse", "steps", "workout", "recovery")) {
+            compose.onNodeWithTag("home_today_$key", useUnmergedTree = true).assertIsDisplayed()
+        }
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
+    fun landscapeTrainingChoices() {
+        capture("landscape-training") {
+            LandscapeFrame(com.example.model.MainTab.WORKOUT, live = false) {
+                com.example.ui.screens.WorkoutTabScreen(demoState(), {}, {}, {}, {}, {},
+                    onOpenProgramEditor = { _, _ -> }, onStartWorkoutDay = {}, onOpenCalendar = {},
+                    onOpenCoach = {}, onOpenProgressionModal = {})
+            }
+        }
+        val quick = compose.onNodeWithTag("workout_tab_quick_title").fetchSemanticsNode().boundsInRoot
+        val program = compose.onNodeWithTag("workout_tab_program_title").fetchSemanticsNode().boundsInRoot
+        assertTrue(quick.right <= program.left && kotlin.math.abs(quick.center.y - program.center.y) <= 2f)
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
+    fun landscapeStepStatistics() {
+        val today = java.time.LocalDate.now()
+        val days = (13 downTo 0).map { back ->
+            com.example.ui.viewmodel.WeeklyHealthDaySummary(today.minusDays(back.toLong()).toString(), "",
+                4743 + back * 3507 % 6500, 0, "", 0, 0, "Health Connect", stepsAvailable = true, stepsSourceLabelHu = "Health Connect")
+        }
+        capture("landscape-steps") {
+            LandscapeFrame(com.example.model.MainTab.PROGRESS) {
+                com.example.ui.screens.StudioStatisticsContent(demoState().copy(statsSubTab = 1,
+                    cardioFilterStepsMode = true, dailyActivityDays = days),
+                    com.repforge.app.ui.progress.ProgressUiState(), {}, {}, {}, {}, {}, {})
+            }
+        }
+        val selection = compose.onNodeWithTag("statistics_steps_selected").fetchSemanticsNode().boundsInRoot
+        val chart = compose.onNodeWithTag("statistics_steps_chart").fetchSemanticsNode().boundsInRoot
+        assertTrue(selection.right <= chart.left)
+
     }
 
     @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")

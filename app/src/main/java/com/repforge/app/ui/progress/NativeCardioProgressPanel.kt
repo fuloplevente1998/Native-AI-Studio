@@ -87,15 +87,16 @@ internal fun NativeCardioProgressPanel(state: ProgressUiState, onRetry: () -> Un
                     val current = model.weeks.lastOrNull()
                     val previous = model.weeks.getOrNull(model.weeks.size - 2)
                     fun sessions(n: Int?) = n?.let { tr("$it edzés", "$it workouts", "$it Trainings", "$it antrenamente") } ?: "—"
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        StatisticsMetricTile(tr("Ez a hét", "This week", "Diese Woche", "Săpt. aceasta") + " · " + sessions(current?.workoutCount),
-                            "${distanceLabel(model.currentWeek.meters, state.language, unit)}", Modifier.weight(1f), "progress_cardio_week_distance")
-                        StatisticsMetricTile(tr("Előző hét", "Previous week", "Vorwoche", "Săpt. trecută") + " · " + sessions(previous?.workoutCount),
-                            "${distanceLabel(model.previousWeek.meters, state.language, unit)}", Modifier.weight(1f), "progress_cardio_previous_week_distance")
-                        StatisticsMetricTile(tr("Összesen", "Total", "Gesamt", "Total"),
-                            "${distanceLabel(model.totals.meters, state.language, unit)}", Modifier.weight(1f), "progress_cardio_total_distance")
+                    val metrics: @Composable () -> Unit = {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            StatisticsMetricTile(tr("Ez a hét", "This week", "Diese Woche", "Săpt. aceasta") + " · " + sessions(current?.workoutCount),
+                                "${distanceLabel(model.currentWeek.meters, state.language, unit)}", Modifier.weight(1f), "progress_cardio_week_distance")
+                            StatisticsMetricTile(tr("Előző hét", "Previous week", "Vorwoche", "Săpt. trecută") + " · " + sessions(previous?.workoutCount),
+                                "${distanceLabel(model.previousWeek.meters, state.language, unit)}", Modifier.weight(1f), "progress_cardio_previous_week_distance")
+                            StatisticsMetricTile(tr("Összesen", "Total", "Gesamt", "Total"),
+                                "${distanceLabel(model.totals.meters, state.language, unit)}", Modifier.weight(1f), "progress_cardio_total_distance")
+                        }
                     }
-                    Text(strings.getString(R.string.cardio_progress_eight_weeks), color = colors.muted, fontSize = 13.sp)
                     if (model.weeks.isNotEmpty()) {
                         var selectedWeek by remember(model.weeks.size, model.weeks.last().weekStartDate) {
                             mutableIntStateOf(model.weeks.lastIndex)
@@ -105,22 +106,28 @@ internal fun NativeCardioProgressPanel(state: ProgressUiState, onRetry: () -> Un
                             else tr("nincs edzés", "no workout", "kein Training", "fără antrenament")
                         val week = model.weeks[selectedWeek.coerceIn(0, model.weeks.lastIndex)]
                         val end = week.weekStartDate.plusDays(6)
-                        Column(Modifier.fillMaxWidth().background(tileFill, SoftShape(10.dp))
-                            .padding(horizontal = 10.dp, vertical = 6.dp).testTag("progress_cardio_selected_week")) {
-                            Row(Modifier.fillMaxWidth()) {
-                                Text("${week.weekStartDate.monthValue}.${"%02d".format(week.weekStartDate.dayOfMonth)}.–" +
-                                    "${end.monthValue}.${"%02d".format(end.dayOfMonth)}.", color = colors.text,
-                                    fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                                Text(weekLabel(week),
-                                    color = if (week.meters > 0.0) colors.accentText else colors.muted,
-                                    fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.testTag("progress_cardio_selected_week_value"))
-                            }
-                            if (week.workoutCount > 0) Text("${sessions(week.workoutCount)} · ${cardioDuration(week.seconds)} · " +
-                                (if (unit == DistanceUnit.KM) "${NativeCardioModel.tp107FormatPace(week.pace)} min/km"
-                                else unit.savedPaceLabel(NativeCardioModel.tp107FormatPace(week.pace))), color = colors.muted, fontSize = 11.sp)
-                        }
-                        CardioEightWeekChart(model.weeks, selectedWeek, state.language, ::weekLabel) { selectedWeek = it }
-                    }
+                        StatisticsPanes(metrics = metrics, selectionFirst = true,
+                            selection = {
+                                Column(Modifier.fillMaxWidth().background(tileFill, SoftShape(10.dp))
+                                    .padding(horizontal = 10.dp, vertical = 6.dp).testTag("progress_cardio_selected_week")) {
+                                    Row(Modifier.fillMaxWidth()) {
+                                        Text("${week.weekStartDate.monthValue}.${"%02d".format(week.weekStartDate.dayOfMonth)}.–" +
+                                            "${end.monthValue}.${"%02d".format(end.dayOfMonth)}.", color = colors.text,
+                                            fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                                        Text(weekLabel(week),
+                                            color = if (week.meters > 0.0) colors.accentText else colors.muted,
+                                            fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.testTag("progress_cardio_selected_week_value"))
+                                    }
+                                    if (week.workoutCount > 0) Text("${sessions(week.workoutCount)} · ${cardioDuration(week.seconds)} · " +
+                                        (if (unit == DistanceUnit.KM) "${NativeCardioModel.tp107FormatPace(week.pace)} min/km"
+                                        else unit.savedPaceLabel(NativeCardioModel.tp107FormatPace(week.pace))), color = colors.muted, fontSize = 11.sp)
+                                }
+                            },
+                            chart = {
+                                Text(strings.getString(R.string.cardio_progress_eight_weeks), color = colors.muted, fontSize = 13.sp)
+                                CardioEightWeekChart(model.weeks, selectedWeek, state.language, ::weekLabel) { selectedWeek = it }
+                            })
+                    } else metrics()
                     if (model.totals.timeOnlySeconds > 0) {
                         Text(strings.getString(R.string.cardio_progress_time_only,
                             cardioDuration(model.totals.timeOnlySeconds)),

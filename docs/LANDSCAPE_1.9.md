@@ -1,6 +1,13 @@
-# TrainPilot 1.9.0 – fekvő nézet, első fejlesztési kör
+# TrainPilot 1.9.0 – fekvő nézet, második készülékpróba
 
 Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. A -test<PR> aláírt APK-pár külön csomagként (com.TrainPilot.com.sandbox, TrainPilot Test) települ. Az éles verzió megtartja az eredeti csomagazonosítót.
+
+## A 289300 / 289302 tesztpár
+- Az első indításkor bal oldalt az útmutató és a továbblépés, jobb oldalt a nyelv és a téma vagy a profilmezők láthatók. Az engedélykérések alatt külön sávban maradnak a műveletek.
+- Az alapértelmezett kezdőlapon a rövid Coach-javaslat a program alatt van, a hat állapotcsempe a jobb oszlop tetején. A részleteket a javaslatra koppintva lehet megnyitni.
+- A Programok bal oldalán választható ki a terv. Jobb oldalt felül az aktív program, alatta a kiválasztott nap gyakorlatai és a szerkesztés érhető el. A megtekintés önmagában nem aktivál programot.
+- Az Edzés két címének közös a magassága. A Lépések és Kardió statisztikában balra kerülnek a kisebb összesítők és a kijelölt időszak, jobbra a grafikon.
+- A Beállítások bal oldalán hét kategória közül választhatunk, jobb oldalt a kiválasztott rész jelenik meg. A külön ablakok és rendszerengedélyek megmaradnak.
 
 ## Döntések
 
@@ -13,17 +20,17 @@ Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális 
 | Nézet | Változás |
 |---|---|
 | Kezdőlap, Edzés, Fejlődés, Egészség | Két oszlop közös görgetéssel. A napi állapot és a heti célok az alapértelmezett egészségoldalon egymás mellett jelennek meg. |
-| Programok, Napló, Gyakorlatkönyvtár | Választó vagy szűrők balra, tartalom jobbra. A programlista meglévő beágyazott szerkesztője marad. |
+| Napló, Gyakorlatkönyvtár | Választó vagy szűrők balra, tartalom jobbra. |
 | Naptár | Külön görgethető hónap és tervezés, visszaállítható naptárpiszkozatok. |
 | Súlyzós, időzített, kétoldali mérés | Gyakorlat és mérési adatok külön listában, közös alsó vezérléssel. |
 | GPS és naplózott útvonal | Térkép balra, adatok jobbra. Élő GPS-nél a vezérlés a mérőszámok görgetése közben is látható. |
-| Coach, Beállítások, profil, összegzés, intervallumok, eszközök, mentés, engedélyek, naplórészletek | Két listapanel a megfelelő szélességű teljes oldalakon. A keskeny, beágyazott lapokon marad az eredeti elrendezés. |
+| Coach, profil, összegzés, intervallumok, eszközök, mentés, engedélyek, naplórészletek | Két listapanel a megfelelő szélességű teljes oldalakon. A keskeny, beágyazott lapokon marad az eredeti elrendezés. |
 | Gyakorlat részletei | Adatlap és végrehajtás egymás mellett teljes oldalon. |
 
 ## Ellenőrzés és következő kör
 
 1. GitHub Actionsben az aktuális SHA-n fusson a teljes regresszió. Ellenőrizd a nyers JUnit XML-eket, külön a LandscapeNavigationRegressionTest és a CalendarCompactViewportRegressionTest eseteit.
-2. A telefonos előnézeti workflow-ban a PhoneVisualPreviewJvmTest három fekvő képet készít 852 × 393 dp méretben. A landscape-home, landscape-strength és landscape-gps kimeneteket ellenőrizd. Az aktív nézetekben a felső mérési sávot is kirajzoljuk. A képek demóadatokat használnak.
+2. A telefonos előnézeti workflow-ban a PhoneVisualPreviewJvmTest öt fekvő képet készít 852 × 393 és 852 × 363 dp méretben. A landscape-home, landscape-training, landscape-steps, landscape-strength és landscape-gps kimeneteket ellenőrizd. Az aktív nézetekben a felső mérési sávot is kirajzoljuk. A képek demóadatokat használnak.
 3. Valódi telefonon próbáld mindkét forgásirányt, kamerakivágással, navigációs gombokkal, nagy betűkkel és megnyitott billentyűzettel. Ellenőrizd a profilmezőket, az aktív szerkesztést, a sorozatokat, a stopper és a GPS folytonosságát, valamint az órás vezérlést. A forgatás után ne induljon dupla mérés, és ne változzon az edzésazonosító.
 4. További vizuális munka a külön lapokon és párbeszédablakokon, a nyelv- és témaválasztón, a privát fotókon, a pulzus- és testsúlyrészleteken, a teljes képernyős térképen és az alsó navigáción. Ellenőrizd a széles listák görgetési pozícióját is, ha nyitott szerkesztés közben szűkül az ablak.
 

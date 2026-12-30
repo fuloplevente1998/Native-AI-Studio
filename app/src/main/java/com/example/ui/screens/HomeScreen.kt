@@ -168,7 +168,7 @@ fun HomeScreen(
             verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(5.dp, shown) } }
         ) {
         com.example.ui.components.LandscapeBlocks(
-            layout, layout.order, listOf("program", "profile", "quick_watch"), 5.dp
+            layout, layout.order, listOf("program", "advice", "quick_watch", "profile"), 5.dp
         ) { id ->
             key(id) {
                 PageLayoutTile(layout, id, hasHorizontalTiles = id == "quick_watch" || id == "daily_health") {
@@ -550,7 +550,7 @@ private fun HomeCompactShortcut(modifier: Modifier, icon: androidx.compose.ui.gr
         modifier = modifier.trainPilotSoftGlow(p.primary, shape, 3.dp).trainPilotGlassMaterial(p, shape)
             .trainPilotBorder(1.dp, Brush.linearGradient(listOf(p.sectionBorder, p.cardBorder)), shape)
             .trainPilotClickable(shape, enabled = enabled, onClick = onClick)) {
-        Column(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(TrainPilotInsets.dense), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
+        Column(Modifier.fillMaxWidth().heightIn(min = if (com.example.ui.components.landscapeWindow()) 48.dp else 60.dp).padding(TrainPilotInsets.dense), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(icon, null, tint = p.primary, modifier = Modifier.size(18.dp))
                 Text(title, color = p.textPrimary, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),

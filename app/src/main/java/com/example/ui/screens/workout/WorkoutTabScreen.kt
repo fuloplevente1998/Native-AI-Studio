@@ -186,8 +186,12 @@ fun WorkoutTabScreen(
                     when (id) {
                         "modes" -> {
                             Column(verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)) {
-                            Text(strings.quickWorkoutTitle, style = MaterialTheme.typography.titleMedium,
+                            val wide = com.example.ui.components.landscapeWindow()
+                            Box(if (wide) Modifier.fillMaxWidth().heightIn(min = 48.dp) else Modifier,
+                                contentAlignment = Alignment.CenterStart) {
+                            Text(strings.quickWorkoutTitle, style = if (wide) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
                                 color = palette.textPrimary, modifier = Modifier.testTag("workout_tab_quick_title"))
+                            }
                             // 2. Three tall tiles (2772): Strength / Timed / Outdoor, title on top, big icon below.
                             //    Each opens the Quick workout sheet on its own tab (no separate page).
                             val timedCount = quickWorkoutExercisePool(state.exercises, timedOnly = true).size
@@ -270,7 +274,7 @@ fun WorkoutTabScreen(
                                     text = strings.currentProgramTitle,
                                     style = MaterialTheme.typography.titleLarge,
                                     color = palette.textPrimary,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f).testTag("workout_tab_program_title")
                                 )
                                 Row(
                                     modifier = Modifier

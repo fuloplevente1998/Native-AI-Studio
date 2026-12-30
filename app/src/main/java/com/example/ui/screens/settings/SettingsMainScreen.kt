@@ -2,6 +2,8 @@ package com.example.ui.screens
 
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
+import com.example.ui.screens.settings.SettingsCategory
+import androidx.compose.foundation.lazy.LazyColumn
 import com.example.ui.screens.settings.SettingsThemePanelState
 import com.example.ui.screens.settings.rememberSettingsThemePanelState
 
@@ -171,7 +173,10 @@ fun SettingsMainScreen(
         )
     }
 
-    val settingsListState = themePanelState.listState
+    val split = com.example.ui.components.landscapeWindow() && !com.example.ui.components.LocalTrainPilotInSheet.current
+    val category = themePanelState.category.takeIf { split }
+    val settingsListState = if (split) themePanelState.detailList else themePanelState.listState
+    val themeIndex = if (split) 0 else 2
     val topInset = LocalGlassTopInset.current
     var revealReadyId by androidx.compose.runtime.remember { mutableStateOf<Int?>(null) }
     var previousPaletteId by rememberSaveable { mutableStateOf(palette.id) }
@@ -184,12 +189,12 @@ fun SettingsMainScreen(
                 themePanelState.revealId = palette.id
         }
     }
-    androidx.compose.runtime.LaunchedEffect(revealThemeId, uiState.selectedPaletteId, palette.id, expandedMainThemesSection, topInset) {
+    androidx.compose.runtime.LaunchedEffect(revealThemeId, uiState.selectedPaletteId, palette.id, expandedMainThemesSection, topInset, category) {
         revealReadyId = null
         val requested = revealThemeId
-        if (expandedMainThemesSection && requested != null &&
+        if ((category == null || category == SettingsCategory.THEMES) && expandedMainThemesSection && requested != null &&
             requested == uiState.selectedPaletteId && requested == palette.id) {
-            snapshotFlow { settingsListState.layoutInfo.totalItemsCount }.first { it > 2 }
+            snapshotFlow { settingsListState.layoutInfo.totalItemsCount }.first { it > themeIndex }
             androidx.compose.runtime.withFrameNanos { }
             // Re-anchor the group after the new root has a viewport. A child requester
             // must not finish and clear the request before the parent is measured.
@@ -197,28 +202,35 @@ fun SettingsMainScreen(
             val group = layout.visibleItemsInfo.firstOrNull { it.key == "settings_themes" }
             if (group == null || group.offset < layout.viewportStartOffset ||
                 group.offset + group.size > layout.viewportEndOffset) {
-                settingsListState.scrollToItem(2)
+                settingsListState.scrollToItem(themeIndex)
             }
             androidx.compose.runtime.withFrameNanos { }
             revealReadyId = requested
         }
     }
 
-    com.example.ui.components.TrainPilotScrollableListBox(
-        lazyListState = settingsListState,
-        modifier = Modifier.fillMaxSize()
-    ) {
-        com.example.ui.components.AdaptiveLazyPage(
-            state = settingsListState,
-            modifier = Modifier
-                .fillMaxSize()
-                .trainPilotPageBackdrop(palette)
-                .testTag("settings_main_screen"),
-            contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
-                top = 6.dp + LocalGlassTopInset.current, bottom = 6.dp + com.example.ui.theme.LocalGlassBottomInset.current),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
-            leading = {
-        item(key = "settings_header", contentType = "section") {
+    val bottomInset = com.example.ui.theme.LocalGlassBottomInset.current
+    Row(Modifier.fillMaxSize().trainPilotPageBackdrop(palette)) {
+        if (split) {
+            Column(Modifier.weight(0.36f).padding(start = TrainPilotCardSpacing.ScreenGutter, top = 6.dp + topInset)) {
+                SubScreenTopBar(title = strings.settingsTitle, onBack = onBack, onOpenSettings = {})
+                SettingsCategories(uiState.language, strings, themePanelState, bottomInset)
+            }
+        }
+        // Each scroll helper remembers its own list. Rotation must not leave the
+        // landscape detail indicator observing the full portrait list.
+        androidx.compose.runtime.key(split) {
+            com.example.ui.components.TrainPilotScrollableListBox(
+                lazyListState = settingsListState, modifier = Modifier.weight(0.64f).fillMaxSize()
+            ) {
+                LazyColumn(
+                    state = settingsListState,
+                    modifier = Modifier.fillMaxSize().testTag("settings_main_screen"),
+                    contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
+                        top = 6.dp + topInset, bottom = 6.dp + bottomInset),
+                    verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
+                ) {
+        if (!split) item(key = "settings_header", contentType = "section") {
             SubScreenTopBar(
                 title = strings.settingsTitle,
                 onBack = onBack,
@@ -227,15 +239,16 @@ fun SettingsMainScreen(
         }
 
         // Google Cloud Szinkron (Drive appDataFolder + Managed Naptár)
-        item(key = "settings_cloud", contentType = "section") {
+        if (category == null || category == SettingsCategory.CLOUD) item(key = "settings_cloud", contentType = "section") {
             StudioGoogleCloudSyncCard(
                 onShowBanner = onShowBanner,
-                onCloudSyncCompleted = onCloudSyncCompleted
+                onCloudSyncCompleted = onCloudSyncCompleted,
+                initiallyExpanded = split
             )
         }
 
         // One shared frame owns the compact header and the expanded category panels.
-        item(key = "settings_themes", contentType = "section") {
+        if (category == null || category == SettingsCategory.THEMES) item(key = "settings_themes", contentType = "section") {
             val navPosition by com.example.ui.components.rememberNavBarPosition()
             val navContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
             val navScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -316,7 +329,7 @@ fun SettingsMainScreen(
             }
         }
 
-        item(key = "settings_language", contentType = "section") {
+        if (category == null || category == SettingsCategory.LANGUAGE) item(key = "settings_language", contentType = "section") {
             Surface(
                 shape = SoftShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
@@ -333,13 +346,11 @@ fun SettingsMainScreen(
             }
         }
 
-        item(key = "settings_measurement_units", contentType = "action") {
+        if (category == null || category == SettingsCategory.UNITS) item(key = "settings_measurement_units", contentType = "action") {
             com.example.ui.components.MeasurementUnitsRow("settings_measurement_units")
         }
 
-            }
-        ) {
-        item(key = "settings_workout", contentType = "section") {
+        if (category == null || category == SettingsCategory.WORKOUT) item(key = "settings_workout", contentType = "section") {
             Surface(
                 shape = SoftShape(22.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                 modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(22.dp)).testTag("settings_workout_group")
@@ -404,11 +415,11 @@ fun SettingsMainScreen(
         }
 
         // Eszközök és adatok (Óra, Mentés, Engedélyek, Privát fotók, Adatvédelem)
-        item(key = "settings_devices_heading", contentType = "section") {
+        if (category == null || category == SettingsCategory.DEVICES) item(key = "settings_devices_heading", contentType = "section") {
             Text(tr(uiState.language, "Eszközök és adatok", "Devices & Data", "Geräte & Daten", "Dispozitive și date"), style = MaterialTheme.typography.labelLarge, color = palette.textSecondary)
         }
 
-        item(key = "settings_devices_actions", contentType = "action_group") {
+        if (category == null || category == SettingsCategory.DEVICES) item(key = "settings_devices_actions", contentType = "action_group") {
             val shape = SoftShape(18.dp)
             Surface(
                 shape = shape,
@@ -472,7 +483,7 @@ fun SettingsMainScreen(
         }
 
         // 2781: About / version – the installed build, developer and contact; opens the website.
-        item(key = "settings_about", contentType = "action") {
+        if (category == null || category == SettingsCategory.ABOUT) item(key = "settings_about", contentType = "action") {
             val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
             SettingsActionRowCard(
                 title = tr(uiState.language, "Névjegy", "About", "Über", "Despre"),
@@ -482,8 +493,63 @@ fun SettingsMainScreen(
                 testTag = "settings_about_row"
             )
         }
+                }
+            }
+        }
     }
 }
+
+@Composable
+private fun SettingsCategories(
+    language: AppLanguage,
+    strings: LocalizedStrings,
+    panel: SettingsThemePanelState,
+    bottomInset: androidx.compose.ui.unit.Dp
+) {
+    val palette = LocalTrainPilotPalette.current
+    LazyColumn(
+        state = panel.categoryList,
+        modifier = Modifier.fillMaxSize().testTag("settings_categories"),
+        contentPadding = PaddingValues(top = 6.dp, bottom = 6.dp + bottomInset),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        SettingsCategory.entries.forEach { category ->
+            item(key = category.name) {
+                val active = category == panel.category
+                val shape = SoftShape(16.dp)
+                val label = when (category) {
+                    SettingsCategory.CLOUD -> tr(language, "Google Cloud szinkron", "Google Cloud Sync", "Google Cloud-Sync", "Sincronizare Google Cloud")
+                    SettingsCategory.THEMES -> customThemeText(language, "Téma és testreszabás", "Theme and layout", "Design und Anpassung", "Temă și personalizare")
+                    SettingsCategory.LANGUAGE -> strings.languageTitle
+                    SettingsCategory.UNITS -> tr(language, "Mértékegységek", "Measurement units", "Maßeinheiten", "Unități de măsură")
+                    SettingsCategory.WORKOUT -> tr(language, "Edzés beállításai", "Workout settings", "Trainingseinstellungen", "Setări antrenament")
+                    SettingsCategory.DEVICES -> tr(language, "Eszközök és adatok", "Devices & Data", "Geräte & Daten", "Dispozitive și date")
+                    SettingsCategory.ABOUT -> tr(language, "Névjegy", "About", "Über", "Despre")
+                }
+                Surface(
+                    shape = shape,
+                    color = if (active) palette.primary else palette.glassCardFill(palette.surfaceCard),
+                    modifier = Modifier.fillMaxWidth().semantics { selected = active }
+                        .testTag("settings_category_${category.name}")
+                        .trainPilotClickable(shape) {
+                            if (panel.category != category) {
+                                panel.detailList.requestScrollToItem(0)
+                                panel.category = category
+                            }
+                            if (category == SettingsCategory.THEMES) panel.expanded = true
+                        }
+                ) {
+                    Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        val tint = if (active) palette.onPrimary else palette.textPrimary
+                        Text(label, Modifier.weight(1f), color = tint, style = MaterialTheme.typography.titleSmall,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
+                        if (active) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = tint)
+                    }
+                }
+            }
+        }
+    }
 }
 
 /** 2781: "TrainPilot 1.4.0 (278000) · FulTechStudios · e-mail" from the build itself, never typed by hand. */

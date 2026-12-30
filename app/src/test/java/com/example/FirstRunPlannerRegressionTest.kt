@@ -157,6 +157,24 @@ class FirstRunPlannerRegressionTest {
         assertEquals("LB,FEET_INCHES,MI", runBlocking { MeasurementUnitPreferences.observe(context).first().encode() })
     }
 
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h360dp-land-mdpi")
+    fun landscapeFirstRunKeepsProfileFieldsAndPermissionActionsAccessible() {
+        show()
+        awaitTag("onboarding_welcome")
+        fun bounds(tag: String) = compose.onNodeWithTag(tag).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue(bounds("onboarding_begin").right <= bounds("onboarding_language_panel").left)
+        compose.onNodeWithTag("onboarding_begin").performClick()
+        awaitTag("profile_height_box")
+        assertTrue(bounds("full_height_form_footer").right <= bounds("profile_height_box").left)
+        bounds("onboarding_measurement_units")
+        compose.onNodeWithTag("personal_planner_scroll").performScrollToNode(hasTestTag("profile_days_box"))
+        compose.onNodeWithTag("profile_days_box").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("onboarding_skip").performScrollTo().performClick()
+        awaitTag("first_run_permissions")
+        assertTrue(bounds("first_run_permissions_skip").right <= bounds("first_run_permissions_continue").left)
+        assertTrue(bounds("permissions_screen").bottom <= bounds("first_run_permissions_continue").top)
+    }
+
     @Test fun persistedUnitsApplyBeforeEditingAndSurviveSkippingTheProfile() {
         val mixed = MeasurementUnits.decode("LB,CM,MI")
         runBlocking { MeasurementUnitPreferences.save(context, mixed) }

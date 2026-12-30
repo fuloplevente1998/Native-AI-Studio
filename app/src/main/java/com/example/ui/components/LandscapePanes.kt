@@ -65,10 +65,11 @@ internal fun AdaptiveLazyPage(
     verticalArrangement: Arrangement.Vertical,
     state: LazyListState = rememberLazyListState(),
     stateOnRight: Boolean = false,
+    alreadyInPane: Boolean = false,
     leading: LazyListScope.() -> Unit,
     trailing: LazyListScope.() -> Unit
 ) {
-    if (!landscapeWindow() || LocalTrainPilotInSheet.current) {
+    if (alreadyInPane || !landscapeWindow() || LocalTrainPilotInSheet.current) {
         LazyColumn(modifier, state, contentPadding,
             verticalArrangement = verticalArrangement) {
             leading()

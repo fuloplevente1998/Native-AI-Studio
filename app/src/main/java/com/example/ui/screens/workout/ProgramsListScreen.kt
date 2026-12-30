@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.components.TrainPilotListDivider
+import com.example.ui.components.landscapeWindow
 import com.example.ui.components.trainPilotListPanel
 import com.example.ui.components.scrollEdgeFade
 import com.example.ui.theme.glassHeaderMaterial
@@ -133,6 +134,12 @@ fun ProgramsListScreen(
     val activeAlsoInList = state.programsTabCustomOnly && activeProgram?.isCustom == true
     val activeTagPrefix = if (activeAlsoInList) "active_hero_" else ""
     val activeHost = if (activeAlsoInList) "${INLINE_EDITOR_HOST_PROGRAMS}_hero" else INLINE_EDITOR_HOST_PROGRAMS
+    val landscape = landscapeWindow()
+    var landscapeProgramId by rememberSaveable { mutableStateOf<String?>(null) }
+    val openProgram = programById[state.inlineEditorProgramId]
+    val openInPrograms = state.inlineEditorHost == INLINE_EDITOR_HOST_PROGRAMS ||
+        state.inlineEditorHost == "${INLINE_EDITOR_HOST_PROGRAMS}_hero"
+    val detailProgram = openProgram?.takeIf { openInPrograms } ?: programById[landscapeProgramId] ?: activeProgram
     val programScroll = rememberScrollState()
     var showCreateCustomProgramDialog by remember { mutableStateOf(false) }
     var actionSheetProgramId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
@@ -142,21 +149,29 @@ fun ProgramsListScreen(
     val inlinePending = remember(state.inlineEditorProgramId, state.inlineEditorHost) {
         mutableStateMapOf<Pair<String, String>, com.example.model.StudioProgramPrescriptionDraft>()
     }
-    var pendingInlineSwitch by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var pendingInlineSwitch by remember { mutableStateOf<(() -> Unit)?>(null) }
     val programReorder = com.example.ui.components.rememberTrainPilotReorderState()
     var renameTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     fun isInlineOpen(programId: String, host: String) =
         state.inlineEditorProgramId == programId && state.inlineEditorHost == host
+    fun withPrescriptionGuard(switch: () -> Unit) {
+        if (openProgram != null && hasUnsavedPrescriptionDrafts(openProgram, inlinePending)) pendingInlineSwitch = switch
+        else switch()
+    }
     // toggle = card tap; otherwise (menu "Edit") only opens the requested card.
     fun requestInlineEditor(programId: String, host: String, toggle: Boolean = true) {
         if (!toggle && isInlineOpen(programId, host)) return
-        val openProgram = programById[state.inlineEditorProgramId]
-        if (openProgram != null && hasUnsavedPrescriptionDrafts(openProgram, inlinePending)) pendingInlineSwitch = programId to host
-        else onToggleInlineEditor(programId, host)
+        withPrescriptionGuard { onToggleInlineEditor(programId, host) }
+    }
+    fun selectLandscapeProgram(programId: String) {
+        if (detailProgram?.id == programId) return
+        withPrescriptionGuard {
+            if (openInPrograms && openProgram != null) onToggleInlineEditor(openProgram.id, state.inlineEditorHost)
+            landscapeProgramId = programId
+        }
     }
 
-    pendingInlineSwitch?.let { (targetId, targetHost) ->
-        val openProgram = programById[state.inlineEditorProgramId]
+    pendingInlineSwitch?.let { switch ->
         AlertDialog(
             onDismissRequest = { pendingInlineSwitch = null },
             containerColor = palette.surface,
@@ -192,7 +207,7 @@ fun ProgramsListScreen(
                         onClick = {
                             inlinePending.clear()
                             pendingInlineSwitch = null
-                            onToggleInlineEditor(targetId, targetHost)
+                            switch()
                         },
                         modifier = Modifier.testTag("program_inline_unsaved_discard")
                     ) { Text(trW(state.language, "Elvetés", "Discard", "Verwerfen", "Renunță"), color = palette.textPrimary) }
@@ -570,9 +585,12 @@ fun ProgramsListScreen(
                 }
             }
 
+        }
+        }
+        val activeCard: @Composable () -> Unit = {
             if (activeProgram != null) {
                 val activeName = activeProgram.localizedName(state.language)
-                val activeExpanded = isInlineOpen(activeProgram.id, activeHost)
+                val activeExpanded = if (landscape) detailProgram?.id == activeProgram.id else isInlineOpen(activeProgram.id, activeHost)
                 Surface(
                     shape = SoftShape(16.dp),
                     color = palette.glassTile(palette.surface, elevated = activeExpanded),
@@ -589,6 +607,7 @@ fun ProgramsListScreen(
                         tagPrefix = activeTagPrefix,
                         emblemSize = 40.dp,
                         emphasizeActiveBadge = true,
+                        detailSelection = landscape,
                         onActivateProgram = { onActivateProgram(activeProgram.id) },
                         onOpenMoreActions = {
                             actionSheetSnapshot = activeProgram
@@ -601,13 +620,14 @@ fun ProgramsListScreen(
                                 actionSheetSnapshot = activeProgram
                                 actionSheetProgramId = activeProgram.id
                             },
-                            onClick = { requestInlineEditor(activeProgram.id, activeHost) }
+                            onClick = {
+                                if (landscape) selectLandscapeProgram(activeProgram.id)
+                                else requestInlineEditor(activeProgram.id, activeHost)
+                            }
                         )
                     )
                 }
             }
-
-        }
 
         }
         val programs: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
@@ -721,7 +741,7 @@ fun ProgramsListScreen(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Spacer(Modifier.height(topInset))
-                if (activeProgram != null && isInlineOpen(activeProgram.id, activeHost)) {
+                if (!landscape && activeProgram != null && isInlineOpen(activeProgram.id, activeHost)) {
                     LaunchedEffect(activeProgram.id, activeHost) { programScroll.scrollTo(0) }
                     ProgramCardEditorContent(activeProgram, state.language, activeTagPrefix) {
                         inlineEditor(activeProgram, inlinePending)
@@ -775,7 +795,7 @@ fun ProgramsListScreen(
                 Column(Modifier.fillMaxWidth()) {
                     filteredPrograms.forEachIndexed { index, program -> key(program.id) {
                         val progName = program.localizedName(state.language)
-                        val isExpanded = isInlineOpen(program.id, INLINE_EDITOR_HOST_PROGRAMS)
+                        val isExpanded = if (landscape) detailProgram?.id == program.id else isInlineOpen(program.id, INLINE_EDITOR_HOST_PROGRAMS)
                         if (index > 0) TrainPilotListDivider()
                         // FIXES 196 (B): no outline around the open program. Measured on 1.7.13 at 393x852 dp the
                         // open card is 1273 dp tall inside a 674 dp window, so a frame around it can never close on
@@ -797,6 +817,7 @@ fun ProgramsListScreen(
                                 isExpanded = isExpanded,
                                 tagPrefix = "",
                                 emblemSize = 36.dp,
+                                detailSelection = landscape,
                                 onActivateProgram = { onActivateProgram(program.id) },
                                 onOpenMoreActions = {
                                     actionSheetSnapshot = program
@@ -809,9 +830,12 @@ fun ProgramsListScreen(
                                         actionSheetSnapshot = program
                                         actionSheetProgramId = program.id
                                     },
-                                    onClick = { requestInlineEditor(program.id, INLINE_EDITOR_HOST_PROGRAMS) }
+                                    onClick = {
+                                        if (landscape) selectLandscapeProgram(program.id)
+                                        else requestInlineEditor(program.id, INLINE_EDITOR_HOST_PROGRAMS)
+                                    }
                                 ),
-                                expandedContent = { inlineEditor(program, inlinePending) },
+                                expandedContent = if (landscape) null else ({ inlineEditor(program, inlinePending) }),
                                 reorderSlot = {
                                     com.example.ui.components.TrainPilotReorderHandle(
                                         state = programReorder,
@@ -842,13 +866,32 @@ fun ProgramsListScreen(
             }
         }
         }
-        if (com.example.ui.components.landscapeWindow()) {
+        if (landscape) {
             Row(Modifier.fillMaxSize().testTag("programs_landscape"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Column(Modifier.weight(0.9f).verticalScroll(rememberScrollState())) { selector() }
-                Column(Modifier.weight(1.1f)) { programs() }
+                Column(Modifier.weight(0.9f)) {
+                    selector()
+                    programs()
+                }
+                Column(Modifier.weight(1.1f).padding(end = ProgramsPageGutter), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    activeCard()
+                    if (detailProgram != null) key(detailProgram.id) {
+                        val editing = openInPrograms && openProgram?.id == detailProgram.id
+                        ProgramLandscapeDetails(detailProgram, state.language, editing, onToggleEdit = {
+                            if (editing) withPrescriptionGuard {
+                                landscapeProgramId = detailProgram.id
+                                onToggleInlineEditor(detailProgram.id, state.inlineEditorHost)
+                            } else requestInlineEditor(detailProgram.id,
+                                if (detailProgram.id == activeProgram?.id) activeHost else INLINE_EDITOR_HOST_PROGRAMS,
+                                toggle = false)
+                        }) { inlineEditor(detailProgram, inlinePending) }
+                    }
+                }
             }
         } else {
-            selector()
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                selector()
+                if (activeProgram != null) Box(Modifier.padding(horizontal = ProgramsPageGutter)) { activeCard() }
+            }
             programs()
         }
     }

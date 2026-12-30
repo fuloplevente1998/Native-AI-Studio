@@ -28,6 +28,34 @@ import org.robolectric.annotation.LooperMode
 class SettingsThemePressFeedbackRegressionTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test
+    @Config(qualifiers = "w852dp-h393dp-land-mdpi")
+    fun landscapeCategoryListKeepsTheCloseActionAndShowsOnlyTheSelectedDetail() {
+        var selected by mutableIntStateOf(9)
+        compose.setContent {
+            TrainPilotTheme(palette = TrainPilotPalettes.getById(selected)) {
+                SettingsMainScreen(uiState = TrainPilotUiState(selectedPaletteId = selected),
+                    strings = TrainPilotStrings.forLanguage(AppLanguage.HU), onBack = {}, onOpenPalettePicker = {},
+                    onSelectPalette = { selected = it }, onSelectLanguage = {}, onCycleRestTimer = {},
+                    onToggleSoundAlert = {}, onToggleProgressionModal = {}, onToggleVibration = {},
+                    onNavigateToSubScreen = {}, onShowBanner = {})
+            }
+        }
+        val categories = compose.onNodeWithTag("settings_categories")
+        compose.onNodeWithTag("settings_category_CLOUD").assertIsSelected()
+        categories.performScrollToNode(hasTestTag("settings_category_WORKOUT"))
+        compose.onNodeWithTag("settings_category_WORKOUT").performClick().assertIsSelected()
+        compose.onNodeWithTag("settings_workout_toggle").assertIsDisplayed()
+        val left = categories.fetchSemanticsNode().boundsInRoot
+        val right = compose.onNodeWithTag("settings_main_screen").fetchSemanticsNode().boundsInRoot
+        assertTrue(left.right <= right.left)
+        categories.performScrollToNode(hasTestTag("settings_category_ABOUT"))
+        compose.onNodeWithTag("settings_category_ABOUT").performClick().assertIsSelected()
+        compose.onNodeWithTag("settings_about_row").assertIsDisplayed()
+        compose.onNodeWithTag("settings_workout_toggle").assertDoesNotExist()
+        compose.onNodeWithTag("subscreen_back_button").assertIsDisplayed()
+    }
+
     @Test fun allThemeCategoryHeadersRespondToATapInTheirSidePadding() {
         var selected by mutableIntStateOf(9)
         compose.setContent {

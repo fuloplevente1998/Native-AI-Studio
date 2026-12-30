@@ -18,13 +18,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -36,10 +41,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.testTag
@@ -48,11 +58,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.AppLanguage
+import com.example.model.TrainingProgramModel
 import com.example.ui.components.ProgramTypeEmblemIcon
+import com.example.ui.components.TrainPilotFilterChip
 import com.example.ui.components.programEquipmentSummary
 import com.example.ui.components.programEquipmentCategoryLabel
 import com.example.localization.LocalTrainPilotStrings
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 
 @Composable
 internal fun ProgramCardContent(
@@ -66,7 +79,8 @@ internal fun ProgramCardContent(
     headerModifier: Modifier = Modifier,
     reorderSlot: (@Composable () -> Unit)? = null,
     emphasizeActiveBadge: Boolean = false,
-    expandedContent: (@Composable () -> Unit)? = null
+    expandedContent: (@Composable () -> Unit)? = null,
+    detailSelection: Boolean = false
 ) {
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
@@ -80,7 +94,7 @@ internal fun ProgramCardContent(
                 .fillMaxWidth()
                 .then(headerModifier)
                 .semantics {
-                    stateDescription = trW(
+                    if (detailSelection) this.selected = isExpanded else stateDescription = trW(
                         language,
                         if (isExpanded) "Kinyitva" else "Összecsukva",
                         if (isExpanded) "Expanded" else "Collapsed",
@@ -117,7 +131,11 @@ internal fun ProgramCardContent(
                         modifier = Modifier.weight(1f, fill = false).testTag("${tagPrefix}program_title_${program.id}")
                     )
                     Icon(
-                        imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        imageVector = when {
+                            detailSelection -> Icons.AutoMirrored.Filled.KeyboardArrowRight
+                            isExpanded -> Icons.Default.KeyboardArrowUp
+                            else -> Icons.Default.KeyboardArrowDown
+                        },
                         contentDescription = null,
                         tint = if (isExpanded) (if (palette.isLiquidGlass) markedChevron.rim else palette.primary) else palette.textSecondary,
                         modifier = Modifier.padding(start = 2.dp).size(20.dp).testTag("${tagPrefix}program_chevron_${program.id}")
@@ -276,6 +294,63 @@ internal fun ProgramCardEditorContent(
                 .testTag("${tagPrefix}program_details_equipment_${program.id}")
         )
         expandedContent()
+    }
+}
+
+@Composable
+internal fun ProgramLandscapeDetails(
+    program: TrainingProgramModel,
+    language: AppLanguage,
+    editing: Boolean,
+    onToggleEdit: () -> Unit,
+    editor: @Composable () -> Unit
+) {
+    val palette = LocalTrainPilotPalette.current
+    val shape = SoftShape(16.dp)
+    var dayIndex by rememberSaveable(program.id) { mutableIntStateOf(0) }
+    val selectedDay = dayIndex.coerceIn(0, program.days.lastIndex.coerceAtLeast(0))
+    Surface(
+        shape = shape,
+        color = palette.glassTile(palette.surface),
+        modifier = Modifier.fillMaxWidth().trainPilotGlassRim(palette, shape)
+            .testTag("programs_detail_pane")
+    ) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(program.localizedName(language), Modifier.weight(1f).testTag("programs_detail_title"),
+                    color = palette.textPrimary, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                TrainPilotOutlinedButton(onClick = onToggleEdit,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("programs_detail_edit")) {
+                    Text(if (editing) trW(language, "Bezárás", "Close", "Schließen", "Închide")
+                        else trW(language, "Szerkesztés", "Edit", "Bearbeiten", "Editează"))
+                }
+            }
+            ProgramCardEditorContent(program, language, "landscape_") {
+                if (editing) editor() else {
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        program.days.forEachIndexed { index, day ->
+                            TrainPilotFilterChip(selected = index == selectedDay, onClick = { dayIndex = index },
+                                label = { Text(day.localizedDayCode(language)) },
+                                modifier = Modifier.heightIn(min = 48.dp).testTag("programs_detail_day_$index"))
+                        }
+                    }
+                    program.days.getOrNull(selectedDay)?.exercises?.forEach { exercise ->
+                        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Text(exercise.localizedName(language), Modifier.weight(1f), color = palette.textPrimary,
+                                style = MaterialTheme.typography.bodyMedium)
+                            val target = if (exercise.isTimed) "${exercise.targetSeconds} ${trW(language, "mp", "sec", "Sek.", "sec")}"
+                                else exercise.targetRepsText.ifBlank { exercise.defaultReps.toString() }
+                            Text("${exercise.defaultSets} × $target", color = palette.textSecondary,
+                                style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

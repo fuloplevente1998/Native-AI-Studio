@@ -315,6 +315,7 @@ fun PersonalPlannerModalDialog(
             val scroll = androidx.compose.foundation.lazy.rememberLazyListState()
             com.example.ui.components.AdaptiveLazyPage(
                 state = scroll,
+                alreadyInPane = onOnboardingSkip != null,
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
                 modifier = Modifier.fillMaxWidth().viewportFade(scroll, !palette.isLiquidGlass).testTag("personal_planner_scroll"),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
