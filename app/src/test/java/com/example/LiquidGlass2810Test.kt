@@ -187,12 +187,15 @@ class LiquidGlass2810Test {
             coach.contains("top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp + bottomInset"))
         // The journal's local capture starts below navigation. Its measured header
         // remains inside that window so only the local bars receive the scrolling rows.
-        val journalChrome = journal.substringAfter("GlassScrollChrome(").substringBefore("LazyColumn(")
+        val filters = journal.substringAfter("val filters:").substringBefore("val entries:")
+        val journalList = journal.substringAfter("val entries:").substringBefore("val frame =")
+        val journalChrome = journal.substringAfter("val frame =").substringBefore("internal fun CompactJournalSearchField(")
         assertTrue(journalChrome.contains("top = LocalGlassTopInset.current"))
-        assertTrue(journalChrome.contains(".clipToBounds()") && journalChrome.contains("rootInset = 0.dp"))
-        assertTrue(journalChrome.contains("top = {") && journalChrome.contains("log_fixed_header"))
-        assertTrue(journalChrome.contains("{ scrollModifier, topInset, bottomInset ->"))
-        val journalList = journal.substringAfter("LazyColumn(").substringBefore("internal fun CompactJournalSearchField(")
+        assertTrue(journalChrome.contains(".clipToBounds()") &&
+            journalChrome.contains("GlassScrollChrome(modifier = frame, rootInset = 0.dp"))
+        assertTrue(filters.contains("log_fixed_header") && journalChrome.contains("localWindow = true, top = filters, content = entries"))
+        assertTrue(journalChrome.contains("Row(frame,") && journalChrome.contains("entries(Modifier.weight(1.1f), 0.dp,"))
+        assertTrue(journalList.contains("{ scrollModifier, topInset, bottomInset ->"))
         assertTrue(journalList.contains("contentPadding = PaddingValues(") &&
             journalList.contains("top = 4.dp + topInset, bottom = 24.dp + bottomInset"))
         assertFalse("No duplicate root inset in the journal list", journalList.contains("LocalGlassTopInset.current"))
