@@ -180,10 +180,11 @@ class LiquidGlass2810Test {
             "ui/screens/health/HealthTabScreen.kt", "ui/screens/settings/SettingsMainScreen.kt",
             "ui/screens/health/CoachDetailScreen.kt", "ui/screens/log/LogTabScreen.kt"))
             assertTrue(path, src(path).contains("LocalGlassTopInset.current"))
-        // LazyColumn content padding is the in-scroll spacer, not an outer Modifier.padding.
-        val coach = src("ui/screens/health/CoachDetailScreen.kt").substringAfter("LazyColumn(").substringBefore("if (uiState.currentSubScreen")
+        // Content padding keeps the safe-area spacing inside the scrolling panes.
+        val coach = src("ui/screens/health/CoachDetailScreen.kt").substringAfter("AdaptiveLazyPage(").substringBefore("leading =")
         val journal = src("ui/screens/log/LogTabScreen.kt")
-        assertTrue(coach.contains("contentPadding = PaddingValues(") && coach.contains("top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp"))
+        assertTrue(coach.contains("contentPadding = PaddingValues(") &&
+            coach.contains("top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp + bottomInset"))
         // The journal's local capture starts below navigation. Its measured header
         // remains inside that window so only the local bars receive the scrolling rows.
         val journalChrome = journal.substringAfter("GlassScrollChrome(").substringBefore("LazyColumn(")

@@ -12,6 +12,9 @@ android {
     defaultConfig {
         // Data Layer requires matching phone identity and signer.
         applicationId = "com.TrainPilot.com"
+        manifestPlaceholders["trainPilotLabel"] = "@string/app_name"
+        manifestPlaceholders["trainPilotScheme"] = "trainpilot"
+        manifestPlaceholders["trainPilotSurfaceLabel"] = "TrainPilot"
         minSdk = 30
         targetSdk = 36
         versionCode = 289202 // Play scheme: release 2892, Wear suffix 02
@@ -38,6 +41,15 @@ android {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("phoneDebug")
             matchingFallbacks += listOf("release")
+        }
+    }
+    // A signed device test must coexist with the Play installation.
+    if (defaultConfig.versionName?.matches(Regex("[0-9]+[.][0-9]+[.][0-9]+-test[0-9]+")) == true) {
+        buildTypes.getByName("release").apply {
+            applicationIdSuffix = ".sandbox"
+            manifestPlaceholders["trainPilotLabel"] = "TrainPilot Test"
+            manifestPlaceholders["trainPilotSurfaceLabel"] = "TrainPilot Test"
+            manifestPlaceholders["trainPilotScheme"] = "trainpilot-test"
         }
     }
     buildFeatures { compose = true }

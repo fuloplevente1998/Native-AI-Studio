@@ -203,6 +203,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val tile = state.showWatchHandoverTile
     val watchUnavailable = tile && !state.showWatchWorkoutControls
     val watchUnavailableLabel = word("Óra nem elérhető", "Watch unavailable", "Uhr nicht verfügbar", "Ceas indisponibil")
+    val compact = landscapeWindow()
     val shape = SoftShape(26.dp)
     val fill = if (palette.isLiquidGlass) palette.glassTintedTile(selection.surface) else selection.surface
     val foreground = if (palette.isLiquidGlass) palette.textPrimary else selection.foreground
@@ -211,7 +212,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
             .paletteGradientChrome(palette, SoftShape(14.dp))
             .testTag("workout_sticky_handover")) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = if (compact) 2.dp else 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (state.isWorkoutSessionActive) {
                 val statusContent: @Composable (Boolean) -> Unit = { indicatorInRow ->
                     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -248,7 +249,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 val timeSize = measurer.measure(elapsedText, style = timeStyle, maxLines = 1).size
                 // 1.7.8 (mockup m29): the [phone | watch] capsule is longer with a clear gap between the two buttons; the elapsed time sits at the right end.
                 val frameWidth = 136.dp
-                val frameHeight = 52.dp
+                val frameHeight = if (compact) 48.dp else 52.dp
                 val timeWidth = maxOf(116.dp, with(density) { timeSize.width.toDp() } + 28.dp)
                 val timeHeight = maxOf(48.dp, with(density) { timeSize.height.toDp() } + 10.dp)
                 val elapsedFrame: @Composable () -> Unit = {
@@ -302,6 +303,9 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val framesWidth = (if (tile) frameWidth else 0.dp) + timeWidth
                     val inRow = !(fontScale > 1.3f || maxWidth < framesWidth + 6.dp)
+                    // Without Wear the owner label fits beside the timer. With Wear, keep
+                    // the switch, live metrics and any additional warning text intact.
+                    val inlineOwner = compact && inRow && !tile && maxWidth >= timeWidth + 180.dp
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         if (!inRow) {
                             androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(),
@@ -312,7 +316,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                         } else {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                transferFrame()
+                                if (inlineOwner) statusContent(true) else transferFrame()
                                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                                     if (state.showWatchWorkoutControls && measurementLevel in 1..3) {
                                         val dot = when (measurementLevel) { 1 -> palette.success; 2 -> palette.warning; else -> palette.danger }
@@ -337,7 +341,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                                 elapsedFrame()
                             }
                         }
-                        statusContent(inRow)
+                        if (!inlineOwner) statusContent(inRow)
                     }
                 }
             }

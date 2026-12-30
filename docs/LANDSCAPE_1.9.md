@@ -1,6 +1,6 @@
 # TrainPilot 1.9.0 – fekvő nézet, első fejlesztési kör
 
-Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. Play-kiadás előtt a tesztkódoknál (289200 és 289202) nagyobb kódok szükségesek a frissítéshez.
+Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. A -test<PR> aláírt APK-pár külön csomagként (com.TrainPilot.com.sandbox, TrainPilot Test) települ. Az éles verzió megtartja az eredeti csomagazonosítót.
 
 ## Döntések
 
@@ -26,3 +26,8 @@ Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális 
 2. A telefonos előnézeti workflow-ban a PhoneVisualPreviewJvmTest három fekvő képet készít 852 × 393 dp méretben. A landscape-home, landscape-strength és landscape-gps kimeneteket ellenőrizd. Az aktív nézetekben a felső mérési sávot is kirajzoljuk. A képek demóadatokat használnak.
 3. Valódi telefonon próbáld mindkét forgásirányt, kamerakivágással, navigációs gombokkal, nagy betűkkel és megnyitott billentyűzettel. Ellenőrizd a profilmezőket, az aktív szerkesztést, a sorozatokat, a stopper és a GPS folytonosságát, valamint az órás vezérlést. A forgatás után ne induljon dupla mérés, és ne változzon az edzésazonosító.
 4. További vizuális munka a külön lapokon és párbeszédablakokon, a nyelv- és témaválasztón, a privát fotókon, a pulzus- és testsúlyrészleteken, a teljes képernyős térképen és az alsó navigáción. Ellenőrizd a széles listák görgetési pozícióját is, ha nyitott szerkesztés közben szűkül az ablak.
+
+### Elkülönített készülékpróba
+- Mindkét eszközön a TrainPilot Test induljon. A telefon és az óra közötti megnyitást a `trainpilot-test://wear` séma választja el a Play-verziótól. Az engedélyek és a helyi adatbázis külön élnek.
+- A próba idejére maradjon kikapcsolva a Drive-szinkron, az egészségadatok írása és a naptárexport. A külső fiók nem válik külön a csomagváltástól. A Google-térképhez és a bejelentkezéshez szükség lehet az új csomag és a tanúsítvány regisztrálására.
+- Próbáld ki az álló–fekvő váltást edzés közben és a visszaváltást is. Az idő, a kiválasztott gyakorlat és a mérés vezérlése maradjon meg.

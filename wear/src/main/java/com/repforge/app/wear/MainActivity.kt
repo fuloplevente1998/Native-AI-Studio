@@ -13,6 +13,7 @@ import android.widget.Toast
 import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.wear.remote.interactions.RemoteActivityHelper
+import com.repforge.shared.WearRemoteLinks
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.VibrationEffect
@@ -354,7 +355,8 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
     }
     private fun readLaunchIntent(intent: Intent) {
         val uri=intent.data
-        if(intent.action==Intent.ACTION_VIEW&&uri?.scheme=="trainpilot"&&uri.host=="wear"&&uri.path=="/automatic-command"){
+        val scheme = WearRemoteLinks.scheme(packageName)
+        if(intent.action==Intent.ACTION_VIEW&&uri?.scheme==scheme&&uri.host=="wear"&&uri.path=="/automatic-command"){
             val raw=uri.getQueryParameter("command")
             if(raw!=null&&raw.length<16000)try {
                 val command=JSONObject(raw);val current=WorkoutSnapshotStore.load(this);val a=current?.automation
@@ -380,7 +382,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
             }catch(_:Exception){}
             setTurnScreenOn(true);uiHandler.postDelayed({setTurnScreenOn(false)},5000);routeRequest.value="workout";return
         }
-        remoteMeasurementRequested=intent.action==Intent.ACTION_VIEW && uri?.scheme=="trainpilot" && uri?.host=="wear" && uri?.path=="/start-measurement"
+        remoteMeasurementRequested=intent.action==Intent.ACTION_VIEW && uri?.scheme==scheme && uri?.host=="wear" && uri?.path=="/start-measurement"
         remoteMeasurementStart=if(remoteMeasurementRequested)WearMeasurementStart.parse(uri?.getQueryParameter("workoutId"),uri?.getQueryParameter("revision"))else null
         remoteOwnershipRequested=remoteMeasurementStart!=null && uri?.getQueryParameter("ownership")=="watch"
         remoteOwnershipSent=false
@@ -406,7 +408,7 @@ class MainActivity : ComponentActivity(), DataClient.OnDataChangedListener {
 
     private fun openOnPhone() {
         try {
-            val task=RemoteActivityHelper(this,mainExecutor).startRemoteActivity(Intent(Intent.ACTION_VIEW).setData(Uri.parse("trainpilot://wear/open")).addCategory(Intent.CATEGORY_BROWSABLE),null)
+            val task=RemoteActivityHelper(this,mainExecutor).startRemoteActivity(Intent(Intent.ACTION_VIEW).setData(Uri.parse("${WearRemoteLinks.scheme(packageName)}://wear/open")).addCategory(Intent.CATEGORY_BROWSABLE),null)
             task.addListener({ try { task.get();Toast.makeText(this,wearText("Megnyitva a telefonon"),Toast.LENGTH_SHORT).show() }catch(_:Exception) { Toast.makeText(this,wearText("A telefon nem érhető el. Ellenőrizd a kapcsolatot."),Toast.LENGTH_LONG).show() } },mainExecutor)
         }catch(_:Exception) { Toast.makeText(this,wearText("A telefon nem érhető el."),Toast.LENGTH_LONG).show() }
     }

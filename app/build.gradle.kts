@@ -68,6 +68,9 @@ android {
   defaultConfig {
     applicationId = "com.TrainPilot.com"
     manifestPlaceholders["TRAINPILOT_MAPS_API_KEY"] = mapsApiKey
+    manifestPlaceholders["trainPilotLabel"] = "@string/app_name"
+    manifestPlaceholders["trainPilotScheme"] = "trainpilot"
+    manifestPlaceholders["trainPilotSurfaceLabel"] = "@string/workout_widget_label"
     minSdk = 26
     targetSdk = 36
     versionCode = 289200 // Play scheme: release 2892, mobile suffix 00
@@ -118,6 +121,15 @@ android {
       if (exerciseVideoPreviewApk) {
         applicationIdSuffix = ".preview"
       }
+    }
+  }
+  // A signed device test must coexist with the Play installation.
+  if (defaultConfig.versionName?.matches(Regex("[0-9]+[.][0-9]+[.][0-9]+-test[0-9]+")) == true) {
+    buildTypes.getByName("release").apply {
+      applicationIdSuffix = ".sandbox"
+      manifestPlaceholders["trainPilotLabel"] = "TrainPilot Test"
+      manifestPlaceholders["trainPilotSurfaceLabel"] = "TrainPilot Test"
+      manifestPlaceholders["trainPilotScheme"] = "trainpilot-test"
     }
   }
   compileOptions {

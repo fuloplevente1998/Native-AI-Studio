@@ -86,11 +86,11 @@ class PhoneVisualPreviewJvmTest {
     }
 
     /** Running demo workout: 2nd set of the first exercise is current, the first is done. */
-    private fun workout(phoneControls: Boolean): TrainPilotUiState {
+    private fun workout(phoneControls: Boolean, elapsedSeconds: Long = 14 * 60L): TrainPilotUiState {
         val base = demoState()
         return base.copy(activeWorkoutExercises = base.exercises, activeWorkoutId = "visual-preview-demo",
             activeWorkoutGeneration = 1L, isWorkoutSessionActive = true, phoneControlsWorkout = phoneControls,
-            workoutStartedEpochMs = System.currentTimeMillis() - 14 * 60_000L,
+            workoutStartedEpochMs = System.currentTimeMillis() - elapsedSeconds * 1000L,
             activeSets = listOf(ExerciseSetItem(1, 12.5f, 12, 2, true, id = "demo-1"),
                 ExerciseSetItem(2, 12.5f, 12, 2, false, id = "demo-2"),
                 ExerciseSetItem(3, 12.5f, 12, 2, false, id = "demo-3")))
@@ -143,13 +143,13 @@ class PhoneVisualPreviewJvmTest {
     }
 
     @Composable
-    private fun LandscapeFrame(tab: com.example.model.MainTab, content: @Composable () -> Unit) {
+    private fun LandscapeFrame(tab: com.example.model.MainTab, elapsedSeconds: Long = 14 * 60L, content: @Composable () -> Unit) {
         androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
             com.example.ui.components.TrainPilotGlobalTopHeaderAndNav(
                 tab, com.example.model.SubScreen.NONE, AppLanguage.HU, 1, strings,
                 {}, { _, _ -> }, {}, {}, {}, onCustomize = {})
             if (tab == com.example.model.MainTab.WORKOUT) {
-                com.example.ui.components.StudioWorkoutHandoverBar(workout(phoneControls = true), strings) {}
+                com.example.ui.components.StudioWorkoutHandoverBar(workout(phoneControls = true, elapsedSeconds = elapsedSeconds), strings) {}
             }
             Box(Modifier.weight(1f)) { content() }
         }
@@ -181,8 +181,13 @@ class PhoneVisualPreviewJvmTest {
     @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")
     fun landscapeGps() {
         capture("landscape-gps") {
-            LandscapeFrame(com.example.model.MainTab.WORKOUT) { OutdoorDemo(true) }
+            TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(16)) {
+                LandscapeFrame(com.example.model.MainTab.WORKOUT, elapsedSeconds = 18 * 60L + 36) { OutdoorDemo(true) }
+            }
         }
+        val owner = compose.onNodeWithTag("workout_control_owner").fetchSemanticsNode().boundsInRoot
+        val clock = compose.onNodeWithTag("active_workout_elapsed").fetchSemanticsNode().boundsInRoot
+        assertTrue(owner.right <= clock.left && owner.center.y in clock.top..clock.bottom)
         val map = compose.onNodeWithTag("outdoor_compact_map_viewport").fetchSemanticsNode().boundsInRoot
         val finish = compose.onNodeWithTag("gps_finish_workout_btn").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
         assertTrue(map.height > 0 && map.right <= finish.left)

@@ -191,6 +191,7 @@ Csak a feladathoz releváns szakaszt olvasd:
 | FIXES 194/195 regressziók (Programok lista ablakzárás, törlés csempe, közös oldalszélesség) | `app/src/test/java/com/example/Fixes194RegressionTest.kt`, `Fixes193RegressionTest.kt` (`allMainPagesShareOneScreenGutter`); leírás: `docs/FIXES_194_gyujto.md` |
 | Fájlméret-őr, áthelyezés-ellenőrzés | `app/src/test/java/com/example/SourceSizeGuardTest.kt`, `scripts/verify_move.py` |
 | Opcionális Android-emulátoros vizuális előnézet (#477) | `.github/workflows/trainpilot-visual-preview.yml`, `scripts/run_visual_preview.sh`, `app/src/debug/AndroidManifest.xml`, `app/src/debug/java/com/repforge/app/VisualPreviewActivity.kt`, `app/src/androidTest/java/com/repforge/app/VisualPreviewTest.kt`; [leírás](VISUAL_PREVIEW.md) |
+| Külön telepíthető teszt-APK (telefon és Wear) | `{app,wear}/build.gradle.kts`, manifestek, `scripts/verify_android_apk_metadata.py`, `WorkoutSharedContracts.kt` (WearRemoteLinks) → `shared/src/test/java/com/repforge/shared/WearRemoteLinksTest.kt` |
 | CI, aláírt kiadás, Play | `.github/workflows/trainpilot-android-ci.yml`, `trainpilot-persistent-signing.yml`, `trainpilot-play-internal-aab.yml` |
 | Verzió; natív hibakeresési szimbólumok (`ndk { debugSymbolLevel }` a release típusban, FIXES 192) | `app/build.gradle.kts`, `wear/build.gradle.kts` |
 | Play áruházi adatlap és helyengedély-nyilatkozati forrás | `docs/PLAY_LISTING.md`, `docs/PLAY_HEALTH_DECLARATIONS_2026-11-13.md` |
