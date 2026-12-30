@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import com.example.model.label
+import com.example.model.savedRecordLabel
 import com.example.model.localWorkoutDateTimeLabel
 import com.example.ui.components.LocalMeasurementUnits
 import com.repforge.shared.WeightUnit
@@ -113,7 +114,8 @@ internal fun MainProgressVolumeAndMuscleSection(
     val expandedWeeklyBars = volumeBars
     val loggedTotalKg = periodWorkouts.sumOf { it.totalVolumeKg }
     val volumeChange = period.volumeChangePercent(uiState.loggedWorkouts)
-    val unit = LocalMeasurementUnits.current.weight
+    val units = LocalMeasurementUnits.current
+    val unit = units.weight
     val totalVolumeText = if (unit == WeightUnit.KG) "%,d kg".format(java.util.Locale.US, loggedTotalKg).replace(',', ' ')
         else unit.label(loggedTotalKg, uiState.language)
     val dateSubtitle = "${period.start.format(compactDateFmt)} – ${period.end.format(compactDateFmt)}"
@@ -463,7 +465,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                                 exerciseId = uiState.exercises.filter { it.nameHu.equals(pr.exerciseNameHu, ignoreCase = true) }.singleOrNull()?.id
                                                             )
                                                             Spacer(modifier = Modifier.width(6.dp))
-                                                            Text("${pr.previousLabel} → ${pr.localizedNewLabel(uiState.language)}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = palette.primary)
+                                                            Text(units.savedRecordLabel("${pr.previousLabel} → ${pr.localizedNewLabel(uiState.language)}", uiState.language), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = palette.primary)
                                                         }
                                                     }
                                                 }
@@ -730,7 +732,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                 trL(lang, "Legutóbbi csúcs", "Latest personal best", "Letzte Bestleistung", "Ultimul record"),
                                                 if (latestPr != null) {
                                                     val prExName = latestPr.localizedExerciseName(lang, uiState.exercises)
-                                                    val prNewLbl = latestPr.localizedNewLabel(lang)
+                                                    val prNewLbl = units.savedRecordLabel(latestPr.localizedNewLabel(lang), lang)
                                                     val prTypeLbl = latestPr.localizedTypeLabel(lang)
                                                     "$prExName ($prNewLbl • $prTypeLbl)"
                                                 } else trL(lang, "Még nincs rögzített csúcsteljesítmény.", "No personal best logged yet.",

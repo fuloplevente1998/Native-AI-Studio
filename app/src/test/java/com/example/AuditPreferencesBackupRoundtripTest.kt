@@ -6,7 +6,13 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.repforge.app.data.db.TrainPilotDatabase
 import com.repforge.app.data.migration.LegacyWebViewMigrator
+import com.repforge.app.data.store.MeasurementUnitPreferences
 import com.repforge.app.data.store.TrainPilotSettingsStore
+import com.repforge.shared.DistanceUnit
+import com.repforge.shared.HeightUnit
+import com.repforge.shared.MeasurementUnits
+import com.repforge.shared.WeightUnit
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -69,6 +75,27 @@ class AuditPreferencesBackupRoundtripTest {
                 assertEquals(73, restored.workSeconds); assertEquals(4, restored.rounds)
                 assertFalse(restored.soundEnabled); assertTrue(restored.vibrationEnabled)
                 assertFalse(restored.intervalAutoAdvance); assertFalse(restored.healthBackupConsent)
+            }
+        } finally { db.close() }
+    }
+
+    @Test fun measurementUnitsSurviveABackupAndAnOlderBackupKeepsTheCurrentChoice() {
+        val db = Room.inMemoryDatabaseBuilder(context, TrainPilotDatabase::class.java).build()
+        val settings = TrainPilotSettingsStore(context, publishTheme = {})
+        val chosen = MeasurementUnits(WeightUnit.LB, HeightUnit.FEET_INCHES, DistanceUnit.MI)
+        try {
+            native {
+                settings.resetAllSettingsForEraseLocal()
+                MeasurementUnitPreferences.save(context, chosen)
+                val backup = LegacyWebViewMigrator(context, db, settings).exportBackupJson(includeHealthJournal = false)
+                settings.resetAllSettingsForEraseLocal()
+                assertEquals(MeasurementUnits.METRIC, MeasurementUnitPreferences.observe(context).first())
+                settings.importPortableSettings(backup, replaceTrainingModesOnMissing = true)
+                assertEquals(chosen, MeasurementUnitPreferences.observe(context).first())
+                backup.getJSONObject("settings").remove(MeasurementUnitPreferences.EXPORT_KEY)
+                settings.importPortableSettings(backup, replaceTrainingModesOnMissing = true)
+                assertEquals(chosen, MeasurementUnitPreferences.observe(context).first())
+                settings.resetAllSettingsForEraseLocal()
             }
         } finally { db.close() }
     }

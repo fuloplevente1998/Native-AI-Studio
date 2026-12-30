@@ -47,6 +47,7 @@ data class ExternalProgressSummary(val count: Int, val elapsedSeconds: Long, val
 @Composable
 internal fun ExternalProgressPanel(summary: ExternalProgressSummary, language: String) {
     val colors = LocalTrainPilotColors.current
+    val distanceUnit = com.example.ui.components.LocalMeasurementUnits.current.distance
     val locale = Locale.forLanguageTag(language)
     val number = NumberFormat.getNumberInstance(locale).apply { maximumFractionDigits = 2 }
     fun tr(hu: String, en: String, de: String, ro: String) = when (language.lowercase(Locale.ROOT).take(2)) {
@@ -58,7 +59,7 @@ internal fun ExternalProgressPanel(summary: ExternalProgressSummary, language: S
             "${summary.count} workouts · elapsed ${summary.elapsedSeconds / 60} min",
             "${summary.count} Trainings · verstrichen ${summary.elapsedSeconds / 60} Min.",
             "${summary.count} antrenamente · timp scurs ${summary.elapsedSeconds / 60} min"), color = colors.muted)
-        val distance = summary.meters?.let { "${number.format(it / 1000)} km (${summary.distanceCount}/${summary.count})" } ?: "—"
+        val distance = summary.meters?.let { "${number.format(distanceUnit.fromMeters(it))} ${distanceUnit.symbol} (${summary.distanceCount}/${summary.count})" } ?: "—"
         Text(tr("Tárolt részleges távolság", "Cached partial distance", "Gespeicherte Teildistanz", "Distanță parțială stocată") + ": $distance", color = colors.muted)
         Text(tr("A külső mérés nem súlyzós sorozat.", "External measurement is not a strength set.",
             "Externe Messung ist kein Krafttrainingssatz.", "Măsurarea externă nu este o serie de forță."), color = colors.muted)
