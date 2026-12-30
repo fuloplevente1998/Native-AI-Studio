@@ -167,6 +167,8 @@ fun HomeScreen(
                 .padding(top = com.example.ui.theme.MainTabContentGap + LocalGlassTopInset.current, bottom = 6.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(5.dp, shown) } }
         ) {
+        val unitsInRightPane = layout.draft == null && layout.order == layout.defaults &&
+            com.example.ui.components.landscapeWindow()
         com.example.ui.components.LandscapeBlocks(
             layout, layout.order, listOf("program", "advice", "quick_watch", "profile"), 5.dp
         ) { id ->
@@ -516,6 +518,7 @@ fun HomeScreen(
                                     com.example.ui.components.WeeklyGoalsCompact(state, framed = true,
                                         onOpen = onOpenWeeklyGoals, onGoals = onOpenGoalsDialog,
                                         modifier = Modifier.testTag("home_goals_row_card"))
+                                    if (unitsInRightPane) com.example.ui.components.MeasurementUnitsRow("home_measurement_units")
 
                                 }
                             }
@@ -524,7 +527,7 @@ fun HomeScreen(
                 }
             }
         }
-        if (layout.draft == null) com.example.ui.components.MeasurementUnitsRow("home_measurement_units")
+        if (layout.draft == null && !unitsInRightPane) com.example.ui.components.MeasurementUnitsRow("home_measurement_units")
         PageLayoutFooter(layout, state.language)
     }
 }

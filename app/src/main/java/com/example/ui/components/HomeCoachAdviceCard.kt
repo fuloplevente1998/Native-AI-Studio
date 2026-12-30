@@ -107,7 +107,7 @@ internal fun HomeCoachAdviceCard(state: TrainPilotUiState, strings: LocalizedStr
                     modifier = Modifier.padding(end = 4.dp))
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = p.primary, modifier = Modifier.size(18.dp))
             }
-            Text(heading, color = p.textPrimary, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(if (compact && score == null) summary.substringBefore(". ") else heading, color = p.textPrimary, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             if (!compact) {
                 Text(summary, color = p.textSecondary, style = MaterialTheme.typography.bodySmall,
                     maxLines = if (summaryExpanded) Int.MAX_VALUE else 4,
