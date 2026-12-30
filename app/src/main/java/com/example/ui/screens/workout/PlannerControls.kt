@@ -192,6 +192,7 @@ internal fun PlannerFieldTile(
     showCalendarIcon: Boolean = false,
     dropdownOptions: List<String>? = null,
     onSelectOption: ((String) -> Unit)? = null,
+    multiline: Boolean = false,
     onClick: () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -236,14 +237,14 @@ internal fun PlannerFieldTile(
                             text = label,
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.textSecondary,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis
+                            maxLines = if (multiline) 2 else 1, overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = value,
                             style = (if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge)
                                 .copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 1,
+                            maxLines = if (multiline) 3 else 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }

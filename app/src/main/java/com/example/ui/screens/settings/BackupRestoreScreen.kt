@@ -41,7 +41,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
@@ -196,7 +195,7 @@ fun BackupRestoreScreen(
     }
 
     Column(Modifier.then(com.example.ui.components.sheetAwareFillMaxSize()).trainPilotScreenBackdrop(palette)) {
-        LazyColumn(
+        com.example.ui.components.AdaptiveLazyPage(
             modifier = Modifier
                 .fillMaxWidth().weight(1f, fill = !inSheet)
                 // In the sheet the JSON / ZIP / DRIVE tabs share one stable height (the tallest, Drive),
@@ -208,8 +207,8 @@ fun BackupRestoreScreen(
                 .then(if (palette.isLiquidGlass) Modifier else Modifier.background(palette.background))
                 .testTag("backup_restore_screen"),
             contentPadding = PaddingValues(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-        ) {
+            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+            leading = {
             item(key = "header") {
                 SubScreenTopBar(
                     title = strings.backupRestoreTitle,
@@ -263,6 +262,8 @@ fun BackupRestoreScreen(
                     compact = true
                 )
             }
+            }
+        ) {
             item(key = "contents") {
                 Surface(
                     shape = SoftShape(18.dp),

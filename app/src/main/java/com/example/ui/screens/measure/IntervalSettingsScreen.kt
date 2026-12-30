@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
@@ -79,16 +78,16 @@ fun IntervalSettingsScreen(
     var vibration by remember { mutableStateOf(uiState.vibrationEnabled) }
     var autoStep by remember { mutableStateOf(uiState.autoStepIntervals) }
 
-    LazyColumn(
+    val lang = uiState.language
+    com.example.ui.components.AdaptiveLazyPage(
         modifier = Modifier
             .fillMaxSize()
             // 2811/G4: glass = the shared (static on this screen) page backdrop instead of an opaque panel.
             .trainPilotScreenBackdrop(palette)
             .testTag("interval_settings_screen"),
         contentPadding = PaddingValues(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-    ) {
-        val lang = uiState.language
+        verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+        leading = {
         val secWord = tr(lang, "mp", "s", "Sek.", "sec")
         item {
             SubScreenTopBar(
@@ -125,6 +124,8 @@ fun IntervalSettingsScreen(
                 onPlus = { rounds = (rounds + 1).coerceAtMost(20) }
             )
         }
+        }
+    ) {
         item {
             Surface(
                 shape = SoftShape(18.dp),

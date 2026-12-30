@@ -167,7 +167,9 @@ fun HomeScreen(
                 .padding(top = com.example.ui.theme.MainTabContentGap + LocalGlassTopInset.current, bottom = 6.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(5.dp, shown) } }
         ) {
-        layout.order.forEach { id ->
+        com.example.ui.components.LandscapeBlocks(
+            layout, layout.order, listOf("program", "profile", "quick_watch"), 5.dp
+        ) { id ->
             key(id) {
                 PageLayoutTile(layout, id, hasHorizontalTiles = id == "quick_watch" || id == "daily_health") {
                     when (id) {

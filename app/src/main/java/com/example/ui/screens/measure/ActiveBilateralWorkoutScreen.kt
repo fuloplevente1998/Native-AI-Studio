@@ -45,7 +45,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.shape.CircleShape
@@ -330,14 +329,15 @@ fun ActiveBilateralWorkoutScreen(
         }
         }
     ) { scrollModifier, topInset, bottomInset ->
-        LazyColumn(
+        com.example.ui.components.AdaptiveLazyPage(
             state = bilateralListState,
             modifier = scrollModifier
                 .nestedScroll(userScrollSizesRest),
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
                  top = 16.dp + topInset, bottom = 16.dp + bottomInset),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-        ) {
+            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+            stateOnRight = true,
+            leading = {
             if (liveChrome && (native.statusMessage != null || target == null)) item(key = "measurement_status") {
                 Column(Modifier.fillMaxWidth()) {
         native.statusMessage?.let { Text(com.repforge.app.NativeStatusText.localize(it, uiState.language.code), color = palette.danger) }
@@ -363,6 +363,8 @@ fun ActiveBilateralWorkoutScreen(
                 }
             }
 
+            }
+        ) {
             // 1. ONE STOPWATCH FOR BOTH SIDES (A+C): left first, then right; optional automatic side switch.
             item {
                 val targetSetObj = uiState.activeSets.find { it.setNumber == selectedTargetSetNumber }

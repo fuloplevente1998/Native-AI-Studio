@@ -1,0 +1,28 @@
+# TrainPilot 1.9.0 – fekvő nézet, első fejlesztési kör
+
+Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az ág nem emeli a kiadási verziókat.
+
+## Döntések
+
+- A felső navigáció 660 dp hasznos szélességtől egy sorba kerül fekvő ablakban. Az alsó navigáció felhasználói beállítása elsőbbséget kap. A kijelzőkivágás melletti helyet a fejléc levonja.
+- A kétpaneles töréspont 680 dp, 100% feletti betűméretnél arányosan nő. A blokkátrendezés egysoros listán marad. A mentett egyéni sorrendet balról jobbra, oszloponként olvassuk.
+- A fő Activity kezeli a tájolás és ablakméret változását. A Compose az új ablakhoz igazodik. A nyelv- és témaváltás, a folyamat újraindítása és a mérés tulajdonjoga külön eset. A GPS és az óra mérési logikája nem változott.
+
+## Lefedettség
+
+| Nézet | Változás |
+|---|---|
+| Kezdőlap, Edzés, Fejlődés, Egészség | Két oszlop közös görgetéssel. A napi állapot és a heti célok az alapértelmezett egészségoldalon egymás mellett jelennek meg. |
+| Programok, Napló, Gyakorlatkönyvtár | Választó vagy szűrők balra, tartalom jobbra. A programlista meglévő beágyazott szerkesztője marad. |
+| Naptár | Külön görgethető hónap és tervezés, visszaállítható naptárpiszkozatok. |
+| Súlyzós, időzített, kétoldali mérés | Gyakorlat és mérési adatok külön listában, közös alsó vezérléssel. |
+| GPS és naplózott útvonal | Térkép balra, adatok jobbra. Élő GPS-nél a vezérlés a mérőszámok görgetése közben is látható. |
+| Coach, Beállítások, profil, összegzés, intervallumok, eszközök, mentés, engedélyek, naplórészletek | Két listapanel a megfelelő szélességű teljes oldalakon. A keskeny, beágyazott lapokon marad az eredeti elrendezés. |
+| Gyakorlat részletei | Adatlap és végrehajtás egymás mellett teljes oldalon. |
+
+## Ellenőrzés és következő kör
+
+1. GitHub Actionsben az aktuális SHA-n fusson a teljes regresszió. Ellenőrizd a nyers JUnit XML-eket, külön a LandscapeNavigationRegressionTest és a CalendarCompactViewportRegressionTest eseteit.
+2. A telefonos előnézeti workflow-ban a PhoneVisualPreviewJvmTest három fekvő képet készít 852 × 393 dp méretben. A landscape-home, landscape-strength és landscape-gps kimeneteket ellenőrizd. Az aktív nézetekben a felső mérési sávot is kirajzoljuk. A képek demóadatokat használnak.
+3. Valódi telefonon próbáld mindkét forgásirányt, kamerakivágással, navigációs gombokkal, nagy betűkkel és megnyitott billentyűzettel. Ellenőrizd a profilmezőket, az aktív szerkesztést, a sorozatokat, a stopper és a GPS folytonosságát, valamint az órás vezérlést. A forgatás után ne induljon dupla mérés, és ne változzon az edzésazonosító.
+4. További vizuális munka a külön lapokon és párbeszédablakokon, a nyelv- és témaválasztón, a privát fotókon, a pulzus- és testsúlyrészleteken, a teljes képernyős térképen és az alsó navigáción. Ellenőrizd a széles listák görgetési pozícióját is, ha nyitott szerkesztés közben szűkül az ablak.

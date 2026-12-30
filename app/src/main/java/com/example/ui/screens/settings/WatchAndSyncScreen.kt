@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.filled.Watch
@@ -78,14 +77,14 @@ fun WatchAndSyncScreen(
     onRefreshWatchInfo: () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
-    LazyColumn(
+    com.example.ui.components.AdaptiveLazyPage(
         modifier = Modifier
             .then(com.example.ui.components.sheetAwareFillMaxSize())
             .trainPilotScreenBackdrop(palette)
             .testTag("watch_and_sync_screen"),
         contentPadding = PaddingValues(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-    ) {
+        verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+        leading = {
         item(key = "header") {
             SubScreenTopBar(
                 title = strings.watchAndSyncTitle,
@@ -311,6 +310,8 @@ fun WatchAndSyncScreen(
         }
 
         // Section 3: Egészségügyi szinkron (Mockup 4/4 #2: Health Connect & Samsung Health cards)
+        }
+    ) {
         item(key = "health-sync") {
             Text(
                 text = tr(uiState.language, "Egészségügyi szinkron", "Health Sync", "Gesundheitssynchronisierung", "Sincronizare sănătate"),

@@ -44,7 +44,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
@@ -257,12 +256,13 @@ fun ActiveTimedWorkoutScreen(
         }
         }
     ) { scrollModifier, topInset, bottomInset ->
-        LazyColumn(
+        com.example.ui.components.AdaptiveLazyPage(
             modifier = scrollModifier.testTag("active_timed_content"),
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
                  top = 16.dp + topInset, bottom = 16.dp + bottomInset),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-        ) {
+            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+            stateOnRight = true,
+            leading = {
             if (liveChrome && (native.statusMessage != null || target == null)) item(key = "measurement_status") {
                 Column(Modifier.fillMaxWidth()) {
         native.statusMessage?.let { Text(com.repforge.app.NativeStatusText.localize(it, uiState.language.code), color = palette.danger) }
@@ -284,6 +284,8 @@ fun ActiveTimedWorkoutScreen(
                         onOpenExerciseLibrary, onOpenExerciseDetail, currentExercise?.id ?: uiState.selectedExerciseId, coachOwner)
                 }
             }
+            }
+        ) {
             item {
                 val lang = uiState.language
                 val secWord = tr(lang, "mp", "s", "Sek.", "sec")

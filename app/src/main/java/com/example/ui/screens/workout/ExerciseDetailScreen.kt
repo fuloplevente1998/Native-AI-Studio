@@ -117,6 +117,7 @@ fun ExerciseDetailScreen(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
+            val overview: @Composable () -> Unit = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -192,6 +193,8 @@ fun ExerciseDetailScreen(
                     onOpenAlternative, startExpanded = false, compactTitle = true)
             }
 
+            }
+            val instructions: @Composable () -> Unit = {
             // Dual Front & Back Anatomical Muscle Map highlighting the target & secondary muscles of this exercise
             val mappedMuscleId = when (exercise.category) {
                 ExerciseCategory.LEGS -> "legs"
@@ -336,6 +339,16 @@ fun ExerciseDetailScreen(
                     Text(if (state.exerciseSwapMode) trW(state.language, "Csere", "Swap", "Tauschen", "Schimbă")
                         else trW(state.language, "Edzés indítása ezzel", "Start workout with this", "Training damit starten", "Începe antrenamentul cu acesta"), fontWeight = FontWeight.Bold)
                 }
+            }
+            }
+            if (com.example.ui.components.landscapeWindow() && !com.example.ui.components.LocalTrainPilotInSheet.current) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)) { overview() }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)) { instructions() }
+                }
+            } else {
+                overview()
+                instructions()
             }
         }
     }

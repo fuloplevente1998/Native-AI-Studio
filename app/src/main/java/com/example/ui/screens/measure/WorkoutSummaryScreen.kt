@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -245,15 +244,16 @@ fun WorkoutSummaryScreen(
         lazyListState = summaryListState,
         modifier = Modifier.weight(1f).fillMaxWidth()
     ) {
-        LazyColumn(
+        com.example.ui.components.AdaptiveLazyPage(
             state = summaryListState,
             modifier = Modifier
                 .fillMaxSize()
                 .trainPilotScreenBackdrop(palette)
                 .testTag("workout_summary_screen"),
             contentPadding = PaddingValues(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-        ) {
+            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+            stateOnRight = true,
+            leading = {
 
         val summarySubtitle = if (isOutdoor) {
             val distLabel = if (effectiveOutdoorDistanceKm > 0f) {
@@ -368,6 +368,8 @@ fun WorkoutSummaryScreen(
             }
         }
 
+            }
+        ) {
         if (uiState.activeWorkoutExercises.isNotEmpty()) item(key = "exercise_feedback_heading") {
             val shape = SoftShape(16.dp)
             Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),

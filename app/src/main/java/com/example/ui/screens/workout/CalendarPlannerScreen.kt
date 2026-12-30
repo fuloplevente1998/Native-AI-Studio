@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -54,8 +55,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import com.repforge.app.ui.theme.TrainPilotButton as Button
 import androidx.compose.material3.ButtonDefaults
@@ -65,6 +64,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import com.example.ui.components.StudioAdaptiveControlRow
+import com.example.ui.components.useLandscapePanes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -78,6 +78,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -92,7 +93,7 @@ import com.example.ui.viewmodel.TrainPilotUiState
 
 internal val calendarDurationOptions = (15..240 step 15).map(Int::toString)
 
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CalendarPlannerScreen(
     state: TrainPilotUiState,
@@ -133,14 +134,14 @@ fun CalendarPlannerScreen(
         displayedYearMonth.format(java.time.format.DateTimeFormatter.ofPattern("LLLL yyyy",
             java.util.Locale.forLanguageTag(state.language.code)))
     }
-    var openedDay by androidx.compose.runtime.saveable.rememberSaveable(state.calendarYearMonth) { mutableStateOf<Int?>(null) }
+    var openedDay by rememberSaveable(state.calendarYearMonth) { mutableStateOf<Int?>(null) }
     val selectedDay = openedDay ?: state.selectedCalendarDay
     val dayEvents = state.calendarEvents.filter { it.dayOfMonth == selectedDay && it.dateIso.startsWith(displayedYearMonth.toString()) }
     val activeProgram = state.programs.firstOrNull { it.isActive } ?: state.programs.firstOrNull()
     val activeProgramTitle = activeProgram?.localizedName(state.language) ?: trW(state.language, "Otthoni A/B (személyre szabott)", "Home A/B (personalized)", "Zuhause A/B (personalisiert)", "Acasă A/B (personalizat)")
 
-    var editingEvent by remember { mutableStateOf<com.example.model.CalendarDayEvent?>(null) }
-    var movingEvent by remember { mutableStateOf<com.example.model.CalendarDayEvent?>(null) }
+    var editingEventId by rememberSaveable(state.calendarYearMonth) { mutableStateOf<String?>(null) }
+    var movingEventId by rememberSaveable(state.calendarYearMonth) { mutableStateOf<String?>(null) }
     var activeFieldDialog by remember { mutableStateOf<String?>(null) }
 
     val localizeCadenceLabel: (String) -> String = { raw ->
@@ -161,12 +162,12 @@ fun CalendarPlannerScreen(
     }
 
     // 1. Modify Event Dialog
-    editingEvent?.let { ev ->
-        var splitSel by remember(ev.id) { mutableStateOf(ev.splitBadge) }
-        var timeSel by remember(ev.id) { mutableStateOf(ev.timeLabel) }
-        var durSel by remember(ev.id) { mutableIntStateOf(ev.durationMinutes) }
+    editingEventId?.let { id -> state.calendarEvents.firstOrNull { it.id == id } }?.let { ev ->
+        var splitSel by rememberSaveable(ev.id) { mutableStateOf(ev.splitBadge) }
+        var timeSel by rememberSaveable(ev.id) { mutableStateOf(ev.timeLabel) }
+        var durSel by rememberSaveable(ev.id) { mutableIntStateOf(ev.durationMinutes) }
         com.example.ui.components.TrainPilotFormSheet(
-            onDismissRequest = { editingEvent = null },
+            onDismissRequest = { editingEventId = null },
             containerColor = palette.surface,
             titleContentColor = palette.textPrimary,
             title = {
@@ -244,13 +245,13 @@ fun CalendarPlannerScreen(
                 com.repforge.app.ui.theme.TrainPilotSaveButton(
                     onClick = {
                         onModifyCalendarEvent(ev.id, "$activeProgramTitle • ${trW(state.language, "Alap", "Day", "Tag", "Ziua")} $splitSel", splitSel, timeSel, durSel)
-                        editingEvent = null
+                        editingEventId = null
                     }) {
                     Text(strings.saveBtn, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
-                TrainPilotOutlinedButton(onClick = { editingEvent = null }) {
+                TrainPilotOutlinedButton(onClick = { editingEventId = null }) {
                     Text(strings.cancelBtn, color = palette.textPrimary)
                 }
             }
@@ -258,11 +259,11 @@ fun CalendarPlannerScreen(
     }
 
     // 2. Move / Reschedule Day Event Dialog
-    movingEvent?.let { ev ->
-        var targetDay by remember(ev.id) { mutableIntStateOf((ev.dayOfMonth + 1).coerceAtMost(displayedYearMonth.lengthOfMonth())) }
-        var shiftAllFollowing by remember(ev.id) { mutableStateOf(true) }
+    movingEventId?.let { id -> state.calendarEvents.firstOrNull { it.id == id } }?.let { ev ->
+        var targetDay by rememberSaveable(ev.id) { mutableIntStateOf((ev.dayOfMonth + 1).coerceAtMost(displayedYearMonth.lengthOfMonth())) }
+        var shiftAllFollowing by rememberSaveable(ev.id) { mutableStateOf(true) }
         com.example.ui.components.TrainPilotFormSheet(
-            onDismissRequest = { movingEvent = null },
+            onDismissRequest = { movingEventId = null },
             containerColor = palette.surface,
             titleContentColor = palette.textPrimary,
             title = {
@@ -324,7 +325,7 @@ fun CalendarPlannerScreen(
                 com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton(
                     onClick = {
                         onMoveCalendarEvent(ev.id, targetDay, shiftAllFollowing)
-                        movingEvent = null
+                        movingEventId = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = palette.primary, contentColor = palette.onPrimary)
                 ) {
@@ -332,7 +333,7 @@ fun CalendarPlannerScreen(
                 }
             },
             dismissButton = {
-                TrainPilotOutlinedButton(onClick = { movingEvent = null }) {
+                TrainPilotOutlinedButton(onClick = { movingEventId = null }) {
                     Text(strings.cancelBtn, color = palette.textPrimary)
                 }
             }
@@ -413,26 +414,23 @@ fun CalendarPlannerScreen(
         )
     }
 
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val fontScale = LocalDensity.current.fontScale
+        val landscape = useLandscapePanes(maxWidth, maxHeight, fontScale)
+        val pageScroll = rememberScrollState()
+        val monthScroll = rememberScrollState()
+        val plannerScroll = rememberScrollState()
+        val cardPadding = if (landscape) 8.dp else 6.dp
         val daysInMonth = displayedYearMonth.lengthOfMonth()
         val firstDayOffset = displayedYearMonth.atDay(1).dayOfWeek.value - 1
         val calendarWeeks = if (palette.isLiquidGlass) (firstDayOffset + daysInMonth + 6) / 7 else 6
         // Keep the tap targets equally sized across month changes.
-        val largeFont = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f
-        val calendarCellHeight = ((maxHeight - 410.dp) / 6f).coerceIn(
+        val largeFont = fontScale > 1.2f
+        val calendarCellHeight = if (landscape) (29.dp * fontScale + 6.dp).coerceAtLeast(48.dp)
+        else ((maxHeight - 410.dp) / 6f).coerceIn(
             if (largeFont) 48.dp else 40.dp, if (largeFont) 52.dp else 44.dp)
-        val plannerGroup = if (palette.isLiquidGlass) Modifier else Modifier.heightIn(min = maxHeight - 8.dp)
-        Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 4.dp)
-                .testTag("calendar_compact_page"),
-            verticalArrangement = Arrangement.spacedBy(3.dp)
-        ) {
-          Column(
-            Modifier.fillMaxWidth().then(plannerGroup).testTag("calendar_pinned_layout"),
-            verticalArrangement = if (palette.isLiquidGlass) Arrangement.spacedBy(8.dp) else Arrangement.SpaceBetween
-          ) {
-            // 1. EXACT SCREENSHOT 7 CALENDAR CARD
+
+        val monthPanel: @Composable () -> Unit = {
             Surface(
                 shape = SoftShape(22.dp),
                 color = palette.glassCardFill(palette.surfaceCard),
@@ -464,7 +462,7 @@ fun CalendarPlannerScreen(
                     }
             ) {
                 Column(
-                    modifier = Modifier.padding(6.dp),
+                    modifier = Modifier.padding(cardPadding),
                     verticalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
                     // Header row: [ < ]   2026. Október 01.   [ > ]   [ X ]
@@ -641,20 +639,22 @@ fun CalendarPlannerScreen(
                     }
                 }
             }
-            // The planner follows the month panel and scrolls with it on short windows.
+        }
+        // The planner follows the month panel in the compact layout.
+        val plannerPanel: @Composable () -> Unit = {
             Surface(
                 shape = SoftShape(22.dp),
                 color = palette.glassCardFill(palette.surfaceCard),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = if (palette.isLiquidGlass) 0.dp else 4.dp)
+                    .padding(top = if (landscape || palette.isLiquidGlass) 0.dp else 4.dp)
                     .testTag("calendar_planning_block")
                     .trainPilotGlassMaterial(palette, SoftShape(22.dp))
                     .trainPilotBorder(TrainPilotFrames.panelWidth, palette.cardBorder, SoftShape(22.dp))
             ) {
                 Column(
-                    modifier = Modifier.padding(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                    modifier = Modifier.padding(cardPadding),
+                    verticalArrangement = Arrangement.spacedBy(if (landscape) 6.dp else 3.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -664,10 +664,10 @@ fun CalendarPlannerScreen(
                         Column(Modifier.weight(1f)) {
                             Text(activeProgramTitle, color = palette.textPrimary,
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                maxLines = if (landscape) 2 else 1, overflow = TextOverflow.Ellipsis)
                             Text("${localizeCadenceLabel(state.planningCadenceHu)} • ${state.planningTime}",
                                 color = palette.textSecondary, style = MaterialTheme.typography.labelSmall,
-                                maxLines = if (palette.isLiquidGlass) 2 else 1, overflow = TextOverflow.Ellipsis)
+                                maxLines = if (landscape || palette.isLiquidGlass) 2 else 1, overflow = TextOverflow.Ellipsis)
                         }
                         if (state.calendarUndoStack.isNotEmpty()) TrainPilotIconButton(onClick = onUndoCalendarAction,
                             modifier = Modifier.size(48.dp).testTag("calendar_undo_action")) {
@@ -700,6 +700,7 @@ fun CalendarPlannerScreen(
                         PlannerFieldTile(
                             modifier = Modifier.weight(1f).testTag("calendar_field_cadence"),
                             compact = true,
+                            multiline = landscape,
                             label = trW(state.language, "Tervezési ritmus", "Planning cadence", "Planungsrhythmus", "Ritm de planificare"),
                             value = localizeCadenceLabel(state.planningCadenceHu),
                             showChevron = true,
@@ -712,6 +713,7 @@ fun CalendarPlannerScreen(
                         PlannerFieldTile(
                             modifier = Modifier.weight(1f).testTag("calendar_field_first_day"),
                             compact = true,
+                            multiline = landscape,
                             label = trW(state.language, "Első edzésnap", "First workout day", "Erster Trainingstag", "Prima zi de antrenament"),
                             value = localizeFirstDayLabel(state.planningFirstDayHu),
                             showChevron = true,
@@ -726,6 +728,7 @@ fun CalendarPlannerScreen(
                         PlannerFieldTile(
                             modifier = Modifier.weight(1f).testTag("calendar_field_start_date"),
                             compact = true,
+                            multiline = landscape,
                             label = trW(state.language, "Kezdőnap", "Start date", "Startdatum", "Data de început"),
                             value = state.planningStartDate,
                             showCalendarIcon = true,
@@ -737,6 +740,7 @@ fun CalendarPlannerScreen(
                         PlannerFieldTile(
                             modifier = Modifier.weight(1f).testTag("calendar_field_time"),
                             compact = true,
+                            multiline = landscape,
                             label = trW(state.language, "Időpont", "Time", "Uhrzeit", "Ora"),
                             value = state.planningTime,
                             dropdownOptions = listOf("07:00", "08:30", "10:00", "16:00", "17:30", "18:00", "19:30"),
@@ -749,6 +753,7 @@ fun CalendarPlannerScreen(
                         PlannerFieldTile(
                             modifier = Modifier.weight(1f).testTag("calendar_field_duration"),
                             compact = true,
+                            multiline = landscape,
                             label = trW(state.language, "Időtartam (perc)", "Duration (min)", "Dauer (Min.)", "Durată (min)"),
                             value = "${state.planningDurationMin}",
                             dropdownOptions = calendarDurationOptions,
@@ -759,6 +764,7 @@ fun CalendarPlannerScreen(
                         PlannerFieldTile(
                             modifier = Modifier.weight(1f).testTag("calendar_field_weeks"),
                             compact = true,
+                            multiline = landscape,
                             label = trW(state.language, "Hetek száma", "Weeks count", "Anzahl Wochen", "Număr săptămâni"),
                             value = "${state.planningWeeksCount}",
                             dropdownOptions = listOf("1", "2", "4", "6", "8", "12"),
@@ -784,8 +790,29 @@ fun CalendarPlannerScreen(
                     }
                 }
             }
-                  }
-}
+        }
+        if (landscape) {
+            val pagePadding = 8.dp
+            val paneGap = 12.dp
+            val availableWidth = maxWidth - pagePadding * 2 - paneGap
+            val minMonthWidth = 48.dp * 7 + calendarDayColumnGap * 6 + cardPadding * 2
+            val monthWidth = (availableWidth * .53f).coerceAtLeast(minMonthWidth)
+            Row(Modifier.fillMaxSize().padding(pagePadding), horizontalArrangement = Arrangement.spacedBy(paneGap)) {
+                Column(Modifier.width(monthWidth).fillMaxHeight().verticalScroll(monthScroll)) { monthPanel() }
+                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(plannerScroll)) { plannerPanel() }
+            }
+        } else {
+            val plannerGroup = if (palette.isLiquidGlass) Modifier else Modifier.heightIn(min = maxHeight - 8.dp)
+            Column(Modifier.fillMaxSize().verticalScroll(pageScroll)
+                .padding(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 4.dp)
+                .testTag("calendar_compact_page"), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Column(Modifier.fillMaxWidth().then(plannerGroup).testTag("calendar_pinned_layout"),
+                    verticalArrangement = if (palette.isLiquidGlass) Arrangement.spacedBy(8.dp) else Arrangement.SpaceBetween) {
+                    monthPanel()
+                    plannerPanel()
+                }
+            }
+        }
     }
     if (state.showCalendarClearDialog) {
         AlertDialog(onDismissRequest = onCancelClearCalendar,
@@ -909,13 +936,13 @@ fun CalendarPlannerScreen(
                                         label = trW(state.language, "Módosítás", "Modify", "Ändern", "Modifică"),
                                         color = palette.primary,
                                         modifier = Modifier.weight(1f),
-                                        onClick = { openedDay = null; editingEvent = ev }
+                                        onClick = { openedDay = null; editingEventId = ev.id }
                                     )
                                     CalendarActionChip(
                                         label = trW(state.language, "Áthelyezés", "Move", "Verschieben", "Mută"),
                                         color = palette.textPrimary,
                                         modifier = Modifier.weight(1f),
-                                        onClick = { openedDay = null; movingEvent = ev }
+                                        onClick = { openedDay = null; movingEventId = ev.id }
                                     )
                                     CalendarActionChip(
                                         label = trW(state.language, "Törlés", "Delete", "Löschen", "Șterge"),
@@ -941,12 +968,12 @@ fun CalendarPlannerScreen(
 
     // 4. EXACT SCREENSHOT 8 "Edzések újratervezése" MODAL DIALOG
     if (state.showReplanModal) {
-        var selectedProgId by remember { mutableStateOf(activeProgram?.id ?: "") }
-        var selectedFirstDay by remember { mutableStateOf("Automatikus") }
+        var selectedProgId by rememberSaveable { mutableStateOf(activeProgram?.id ?: "") }
+        var selectedFirstDay by rememberSaveable { mutableStateOf("Automatikus") }
         val defaultTomorrow = remember {
             today.plusDays(1).format(java.time.format.DateTimeFormatter.ofPattern("yyyy. MM. dd."))
         }
-        var selectedNewStartDate by remember { mutableStateOf(defaultTomorrow) }
+        var selectedNewStartDate by rememberSaveable { mutableStateOf(defaultTomorrow) }
 
         val selectedProgObj = state.programs.firstOrNull { it.id == selectedProgId } ?: activeProgram
         val selectedProgName = selectedProgObj?.localizedName(state.language) ?: activeProgramTitle

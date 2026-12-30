@@ -32,6 +32,9 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -196,6 +199,18 @@ fun TrainPilotGlobalTopHeaderAndNav(
             .then(if (palette.isLiquidGlass) Modifier else Modifier.trainPilotBorder(
                 width = 0.5.dp, color = palette.cardBorder.copy(alpha = 0.5f)))
     ) {
+        BoxWithConstraints(Modifier.fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+        val brandWidth = if (maxWidth >= 860.dp) 136.dp else 90.dp
+        val inlineTabs = !navAtBottom && maxWidth >= 660.dp &&
+            androidx.compose.ui.platform.LocalConfiguration.current.run { screenWidthDp > screenHeightDp }
+        val navRow: @Composable () -> Unit = {
+            if (pillTrack != null) {
+                Box(Modifier.fillMaxWidth().glassPillRow(pillTrack, 1).padding(2.dp)) {
+                    MainNavRow(tabSelected, strings, pillTrack, trackShape, onSelectTab)
+                }
+            } else MainNavRow(tabSelected, strings, pillTrack, trackShape, onSelectTab)
+        }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -210,7 +225,7 @@ fun TrainPilotGlobalTopHeaderAndNav(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 BoxWithConstraints(
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                    modifier = (if (inlineTabs) Modifier.width(brandWidth) else Modifier.weight(1f)).heightIn(min = 48.dp)
                         .trainPilotClickable(SoftShape(10.dp)) { onSelectTab(MainTab.HOME) }
                         .padding(horizontal = 4.dp)
                         .testTag("top_bar_brand_home"),
@@ -236,6 +251,11 @@ fun TrainPilotGlobalTopHeaderAndNav(
                     }
                 }
 
+                if (inlineTabs) {
+                    Box(Modifier.weight(1f).padding(horizontal = 6.dp).testTag("landscape_inline_tabs")) {
+                        navRow()
+                    }
+                }
                 if (onCustomize != null) {
                     val editLabel = when (currentLanguage) {
                         AppLanguage.HU -> "Oldal testreszabása"; AppLanguage.EN -> I18nOverlay.en("Customize page")
@@ -327,17 +347,8 @@ fun TrainPilotGlobalTopHeaderAndNav(
                 }
             }
 
-            // 2. Fő navigációs sor: Kezdőlap | Programok | Edzés | Fejlődés | Egészség (5 optimális fül)
-            // Liquid Glass: one shared glass pill slides between the tabs (spring, liquid stretch).
-            val navRow: @Composable () -> Unit = {
-                MainNavRow(tabSelected, strings, pillTrack, trackShape, onSelectTab)
-            }
-            if (navAtBottom) Unit
-            else if (pillTrack != null) {
-                Box(Modifier.fillMaxWidth().glassPillRow(pillTrack, 1).padding(2.dp)) {
-                    navRow()
-                }
-            } else navRow()
+            if (!navAtBottom && !inlineTabs) navRow()
+        }
         }
     }
     }

@@ -506,6 +506,7 @@ fun ProgramsListScreen(
         } else {
             Spacer(Modifier.height(com.example.ui.theme.LocalGlassTopInset.current + com.example.ui.theme.MainTabContentGap))
         }
+        val selector: @Composable () -> Unit = {
         Column(
             modifier = Modifier.padding(horizontal = ProgramsPageGutter),
             verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -608,6 +609,8 @@ fun ProgramsListScreen(
 
         }
 
+        }
+        val programs: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         Spacer(Modifier.height(4.dp))
         // FIXES 193: one fully rounded frame (the square bottom corners read as a white rectangle) and a gutter as narrow as the header.
         val listTopShape = RoundedCornerShape(26.dp)
@@ -837,6 +840,16 @@ fun ProgramsListScreen(
                 }
                 Spacer(Modifier.height(4.dp))
             }
+        }
+        }
+        if (com.example.ui.components.landscapeWindow()) {
+            Row(Modifier.fillMaxSize().testTag("programs_landscape"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.weight(0.9f).verticalScroll(rememberScrollState())) { selector() }
+                Column(Modifier.weight(1.1f)) { programs() }
+            }
+        } else {
+            selector()
+            programs()
         }
     }
 }

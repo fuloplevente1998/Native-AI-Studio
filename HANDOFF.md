@@ -3,7 +3,10 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## TrainPilot 1.8.4 – előkészítve, telefon 289100, Wear OS 289102
+## 1.9.0 – fekvő nézet, fejlesztői ág
+- [Első kör és tesztlista](docs/LANDSCAPE_1.9.md). Alap a lezárt 1.8.4, `cf1ae97e`. A verziókód és a Wear modul változatlan. Az Android-futtatás, a renderelt előnézet és a készülékpróba külön ellenőrzendő.
+
+## TrainPilot 1.8.4 – lezárva, telefon 289100, Wear OS 289102
 - Az első indítás Profil lépésében a Magasság és Testsúly felett nyílik a Mértékegységek sor. A választás azonnal mentődik, a profil kihagyásakor is megmarad. A terv cm és kg értékeket kap. A közös beállítást a telefon az órára is továbbítja.
 - Ellenőrzéshez a FirstRunPlannerRegressionTest mellett próbáld ki az egységváltást nagy betűmérettel és az óraszinkront.
 

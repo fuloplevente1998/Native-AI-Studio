@@ -178,7 +178,9 @@ fun WorkoutTabScreen(
                 .padding(top = com.example.ui.theme.MainTabContentGap + com.example.ui.theme.LocalGlassTopInset.current, bottom = 12.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(TrainPilotCardSpacing.CardGap, shown) } }
         ) {
-        layout.order.forEach { id ->
+        com.example.ui.components.LandscapeBlocks(
+            layout, layout.order, listOf("modes", "library"), TrainPilotCardSpacing.CardGap
+        ) { id ->
             key(id) {
                 PageLayoutTile(layout, id, hasHorizontalTiles = id == "modes" || id == "program") {
                     when (id) {

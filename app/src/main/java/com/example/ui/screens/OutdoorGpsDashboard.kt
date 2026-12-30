@@ -259,16 +259,9 @@ internal fun OutdoorGpsDashboard(
         // This card also contains the activity/GPS row (~56 dp). Reserve enough
         // height for the *map itself*, instead of counting that row as map area.
         val compactMapHeight = (maxHeight * 0.36f).coerceIn(245.dp, 290.dp)
-        Column(Modifier.fillMaxSize().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            DashboardHeader(state, actions, fullscreen)
-            Column(
-                    Modifier.weight(1f).then(if (scrollSecondary) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                        .testTag("outdoor_dashboard_body"),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
+        val mapCard: @Composable (Modifier) -> Unit = { mapModifier ->
                     Surface(shape = SoftShape(20.dp), color = palette.surfaceCard,
-                        modifier = Modifier.fillMaxWidth()
-                            .height(compactMapHeight).testTag("outdoor_compact_map_card")
+                        modifier = mapModifier.testTag("outdoor_compact_map_card")
                             .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.45f), SoftShape(20.dp))) {
                         Column(Modifier.padding(6.dp)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -287,6 +280,8 @@ internal fun OutdoorGpsDashboard(
                             }
                         }
                     }
+        }
+        val readings: @Composable () -> Unit = {
                     MetricsPanel(state, strings, showTimer = !fullscreen)
                     if (state.motionId.isNotBlank()) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -305,6 +300,35 @@ internal fun OutdoorGpsDashboard(
                     if (!state.watchRoute) OutdoorManualDistanceCard(state, actions)
                     if (state.error.isNotBlank()) Text(state.error, color = palette.danger,
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("outdoor_finish_error"))
+        }
+        // Keep a single map and recorder. In short windows only the readings scroll;
+        // the map and the finish action remain reachable without scrolling over the map.
+        if (com.example.ui.components.useLandscapePanes(maxWidth, maxHeight, LocalDensity.current.fontScale)
+            && maxHeight >= 140.dp) {
+            Row(Modifier.fillMaxSize().padding(6.dp).testTag("outdoor_landscape"),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                mapCard(Modifier.weight(1f).fillMaxHeight())
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).testTag("outdoor_dashboard_body"),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        DashboardHeader(state, actions, fullscreen)
+                        readings()
+                        restSlot()
+                    }
+                    DashboardControls(state, strings, actions)
+                }
+            }
+            return@BoxWithConstraints
+        }
+        Column(Modifier.fillMaxSize().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            DashboardHeader(state, actions, fullscreen)
+            Column(
+                    Modifier.weight(1f).then(if (scrollSecondary) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                        .testTag("outdoor_dashboard_body"),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    mapCard(Modifier.fillMaxWidth().height(compactMapHeight))
+                    readings()
             }
             restSlot()
             DashboardControls(state, strings, actions)

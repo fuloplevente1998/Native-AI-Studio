@@ -142,6 +142,54 @@ class PhoneVisualPreviewJvmTest {
             onToggleRestRunning = {}, onSkipRest = {}, onOpenExerciseDetail = {}, onTakeBackWorkout = {})
     }
 
+    @Composable
+    private fun LandscapeFrame(tab: com.example.model.MainTab, content: @Composable () -> Unit) {
+        androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+            com.example.ui.components.TrainPilotGlobalTopHeaderAndNav(
+                tab, com.example.model.SubScreen.NONE, AppLanguage.HU, 1, strings,
+                {}, { _, _ -> }, {}, {}, {}, onCustomize = {})
+            if (tab == com.example.model.MainTab.WORKOUT) {
+                com.example.ui.components.StudioWorkoutHandoverBar(workout(phoneControls = true), strings) {}
+            }
+            Box(Modifier.weight(1f)) { content() }
+        }
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")
+    fun landscapeHome() {
+        capture("landscape-home") {
+            LandscapeFrame(com.example.model.MainTab.HOME) {
+                HomeScreen(demoState(), strings, {}, {}, {}, {}, {}, {}, {})
+            }
+        }
+        compose.onNodeWithTag("landscape_inline_tabs").assertIsDisplayed()
+        compose.onNodeWithTag("landscape_home").assertIsDisplayed()
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")
+    fun landscapeStrength() {
+        capture("landscape-strength") {
+            LandscapeFrame(com.example.model.MainTab.WORKOUT) {
+                ActiveWorkout(workout(phoneControls = true))
+            }
+        }
+        val left = compose.onNodeWithTag("landscape_leading").fetchSemanticsNode().boundsInRoot
+        val right = compose.onNodeWithTag("landscape_trailing").fetchSemanticsNode().boundsInRoot
+        assertTrue(left.width > 0 && right.width > 0 && left.right <= right.left)
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")
+    fun landscapeGps() {
+        capture("landscape-gps") {
+            LandscapeFrame(com.example.model.MainTab.WORKOUT) { OutdoorDemo(true) }
+        }
+        val map = compose.onNodeWithTag("outdoor_compact_map_viewport").fetchSemanticsNode().boundsInRoot
+        val finish = compose.onNodeWithTag("gps_finish_workout_btn").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue(map.height > 0 && map.right <= finish.left)
+        compose.onNodeWithTag("outdoor_manual_distance_input").performScrollTo().assertIsDisplayed()
+        assertTrue(finish == compose.onNodeWithTag("gps_finish_workout_btn").fetchSemanticsNode().boundsInRoot)
+    }
+
     @Test fun p1HomeIdle() = capture("p1-home-idle") { HomeScreen(demoState(), strings, {}, {}, {}, {}, {}, {}, {}) }
 
     @Test fun p2HomeLiveBarWatchOwned() = capture("p2-home-livebar-watch-owned") { HomeWithLiveBar(workout(phoneControls = false)) }

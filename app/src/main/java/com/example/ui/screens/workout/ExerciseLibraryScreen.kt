@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -282,11 +283,7 @@ fun ExerciseLibraryScreen(
             bottom = 8.dp
         )
     ) {
-        com.example.ui.theme.GlassScrollChrome(
-            modifier = Modifier.weight(1f).fillMaxWidth().clipToBounds(),
-            rootInset = 0.dp,
-            localWindow = true,
-            top = {
+        val filters: @Composable () -> Unit = {
                 Surface(
                     shape = SoftShape(18.dp),
                     color = if (palette.isLiquidGlass) Color.Transparent else palette.surface,
@@ -397,7 +394,20 @@ fun ExerciseLibraryScreen(
                         }
                     }
                 }
-            },
+        }
+        val wide = !embedded && !com.example.ui.components.LocalTrainPilotInSheet.current &&
+            com.example.ui.components.landscapeWindow()
+        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (wide) {
+                Column(Modifier.weight(0.9f).verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                    filters()
+                }
+            }
+        com.example.ui.theme.GlassScrollChrome(
+            modifier = Modifier.weight(1.1f).fillMaxSize().clipToBounds(),
+            rootInset = 0.dp,
+            localWindow = true,
+            top = if (wide) null else filters,
             bottom = {
         if (!state.exerciseSwapMode && state.quickWorkoutQueue.isNotEmpty()) {
             Surface(
@@ -500,6 +510,7 @@ fun ExerciseLibraryScreen(
 
         }
 
+    }
     }
 }
 

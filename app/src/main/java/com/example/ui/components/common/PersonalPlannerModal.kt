@@ -62,7 +62,6 @@ import com.example.ui.theme.TrainPilotPalette
 
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import com.example.ui.components.TrainPilotDropdownMenu as DropdownMenu
 import androidx.compose.ui.semantics.contentDescription
 import com.example.localization.LocalTrainPilotStrings
@@ -314,11 +313,12 @@ fun PersonalPlannerModalDialog(
         closeTestTag = "planner_skip_btn",
         content = {
             val scroll = androidx.compose.foundation.lazy.rememberLazyListState()
-            LazyColumn(
+            com.example.ui.components.AdaptiveLazyPage(
                 state = scroll,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
                 modifier = Modifier.fillMaxWidth().viewportFade(scroll, !palette.isLiquidGlass).testTag("personal_planner_scroll"),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                leading = {
                 if (editor != null) {
                     item(key = "measurement_units", contentType = "section") {
                         val shape = SoftShape(14.dp)
@@ -362,6 +362,8 @@ fun PersonalPlannerModalDialog(
                         )
                     }
                 }
+                }
+            ) {
                 item(key = "goal", contentType = "section") {
                     // 1. Cél és edzettség
                     Surface(

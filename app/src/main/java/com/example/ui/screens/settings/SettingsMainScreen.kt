@@ -50,7 +50,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
@@ -209,7 +208,7 @@ fun SettingsMainScreen(
         lazyListState = settingsListState,
         modifier = Modifier.fillMaxSize()
     ) {
-        LazyColumn(
+        com.example.ui.components.AdaptiveLazyPage(
             state = settingsListState,
             modifier = Modifier
                 .fillMaxSize()
@@ -217,8 +216,8 @@ fun SettingsMainScreen(
                 .testTag("settings_main_screen"),
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
                 top = 6.dp + LocalGlassTopInset.current, bottom = 6.dp + com.example.ui.theme.LocalGlassBottomInset.current),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-        ) {
+            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+            leading = {
         item(key = "settings_header", contentType = "section") {
             SubScreenTopBar(
                 title = strings.settingsTitle,
@@ -338,6 +337,8 @@ fun SettingsMainScreen(
             com.example.ui.components.MeasurementUnitsRow("settings_measurement_units")
         }
 
+            }
+        ) {
         item(key = "settings_workout", contentType = "section") {
             Surface(
                 shape = SoftShape(22.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,

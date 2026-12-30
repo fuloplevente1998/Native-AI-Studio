@@ -41,6 +41,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -304,13 +305,7 @@ fun LogTabScreen(
 
     val logListState = androidx.compose.foundation.lazy.rememberLazyListState()
 
-    com.example.ui.theme.GlassScrollChrome(
-        modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette)
-            .padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = LocalGlassTopInset.current)
-            .clipToBounds().testTag("log_fixed_chrome"),
-        rootInset = 0.dp,
-        localWindow = true,
-        top = {
+    val filters: @Composable () -> Unit = {
             val shape = SoftShape(18.dp)
             Surface(
                 shape = shape,
@@ -473,7 +468,8 @@ fun LogTabScreen(
                 }
             }
         }
-    ) { scrollModifier, topInset, bottomInset ->
+    val entries: @Composable (Modifier, androidx.compose.ui.unit.Dp, androidx.compose.ui.unit.Dp) -> Unit =
+        { scrollModifier, topInset, bottomInset ->
         com.example.ui.components.TrainPilotScrollableListBox(
             lazyListState = logListState,
             modifier = scrollModifier
@@ -520,6 +516,19 @@ fun LogTabScreen(
         }
             }
         }
+    }
+    val frame = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette)
+        .padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = LocalGlassTopInset.current)
+        .clipToBounds().testTag("log_fixed_chrome")
+    if (com.example.ui.components.landscapeWindow()) {
+        Row(frame, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState())
+                .padding(bottom = com.example.ui.theme.LocalGlassBottomInset.current)) { filters() }
+            entries(Modifier.weight(1.1f), 0.dp, com.example.ui.theme.LocalGlassBottomInset.current)
+        }
+    } else {
+        com.example.ui.theme.GlassScrollChrome(modifier = frame, rootInset = 0.dp,
+            localWindow = true, top = filters, content = entries)
     }
 }
 

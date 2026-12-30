@@ -134,7 +134,9 @@ internal fun MainProgressVolumeAndMuscleSection(
 
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         val order = layout?.order ?: listOf("volume", "metrics", "muscles", "advice")
-        order.forEach { id ->
+        com.example.ui.components.LandscapeBlocks(
+            layout, order, listOf("volume", "metrics"), 3.dp
+        ) { id ->
             key(id) {
                 PageLayoutTile(layout, id, hasHorizontalTiles = id == "metrics") {
                     when (id) {

@@ -342,8 +342,9 @@ fun HealthTabScreen(
     )
     val layout = rememberPageLayout("health", blocks.map { it.id },
         newBlockPlacements = listOf("body_fitness" to "today", "weekly" to "today"))
-    LaunchedEffect(Unit) {
-        if (uiState.expandedHealthWeeklyGoals && healthListState.firstVisibleItemIndex == 0 &&
+    val wideHealth = com.example.ui.components.landscapeWindow() && layout.draft == null
+    LaunchedEffect(wideHealth) {
+        if (!wideHealth && uiState.expandedHealthWeeklyGoals && healthListState.firstVisibleItemIndex == 0 &&
             healthListState.firstVisibleItemScrollOffset == 0) {
             healthListState.scrollToItem(layout.saved.indexOf("weekly"))
         }
@@ -616,7 +617,13 @@ fun HealthTabScreen(
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = com.example.ui.theme.MainTabContentGap + LocalGlassTopInset.current, bottom = 28.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
-        if (layout.draft == null) {
+        if (wideHealth) {
+            item(key = "health_panes") {
+                com.example.ui.components.LandscapeBlocks(
+                    layout, layout.order, listOf("today", "journal", "sources"), TrainPilotCardSpacing.CardGap, healthBlock
+                )
+            }
+        } else if (layout.draft == null) {
             layout.order.forEach { id ->
                 item(key = id) { healthBlock(id) }
             }
