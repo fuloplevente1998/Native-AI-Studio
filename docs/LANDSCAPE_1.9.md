@@ -1,6 +1,6 @@
 # TrainPilot 1.9.0 – fekvő nézet, első fejlesztési kör
 
-Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az ág nem emeli a kiadási verziókat.
+Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. Play-kiadás előtt a tesztkódoknál (289200 és 289202) nagyobb kódok szükségesek a frissítéshez.
 
 ## Döntések
 
