@@ -1,7 +1,11 @@
-# TrainPilot – aktuális átadás (2026-12-29)
+# TrainPilot – aktuális átadás (2026-12-30)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
+
+## TrainPilot 1.8.4 – előkészítve, telefon 289100, Wear OS 289102
+- Az első indítás Profil lépésében a Magasság és Testsúly felett nyílik a Mértékegységek sor. A választás azonnal mentődik, a profil kihagyásakor is megmarad. A terv cm és kg értékeket kap. A közös beállítást a telefon az órára is továbbítja.
+- Ellenőrzéshez a FirstRunPlannerRegressionTest mellett próbáld ki az egységváltást nagy betűmérettel és az óraszinkront.
 
 ## TrainPilot 1.8.4 – telefon 289000, Wear OS 289002
 - A Kezdőlapon és a Beállításokban egymástól függetlenül választható kg vagy lb, cm vagy ft + in, illetve km vagy mi. Az óra szinkron után átveszi a választást. A tárolt adatok és a telefon–óra edzésparancsok metrikus egységeket használnak. A GPS részidői a mért kilométerekhez tartoznak.

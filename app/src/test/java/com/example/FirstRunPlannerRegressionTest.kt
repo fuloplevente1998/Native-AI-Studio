@@ -17,7 +17,10 @@ import com.repforge.app.data.store.NativeTrainingModes
 import com.repforge.app.data.store.TrainPilotSettingsStore
 import com.repforge.app.ui.onboarding.NativeFirstLaunchGate
 import com.repforge.app.ui.onboarding.NativeOnboardingPolicy
+import com.repforge.app.data.store.MeasurementUnitPreferences
+import com.repforge.shared.MeasurementUnits
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.first
 import org.json.JSONObject
 import org.junit.*
 import org.junit.Assert.*
@@ -110,6 +113,65 @@ class FirstRunPlannerRegressionTest {
         compose.onNode(skip).performClick()
         awaitTag("gated_home")
         assertFalse(runBlocking { store.current().onboardingPermissionsPending })
+    }
+
+    @Test fun profileUnitsSwitchIndependentlyAndSaveTheOriginalMetricValues() {
+        show()
+        beginAndEdit()
+        awaitTag("onboarding_measurement_units")
+        val header = compose.onNodeWithTag("onboarding_measurement_units")
+        header.assertIsDisplayed().assertTextContains("kg · cm · km")
+        compose.onNodeWithTag("measurement_units_weight_LB").assertDoesNotExist()
+        compose.onNodeWithTag("profile_height_box").performClick()
+        compose.onNodeWithText("181 cm").performScrollTo().performClick()
+        compose.onNodeWithTag("profile_weight_box").performClick()
+        compose.onNodeWithText("75 kg").performScrollTo().performClick()
+        header.performClick()
+
+        fun choose(tag: String, summary: String) {
+            val selector = hasTestTag("measurement_units_$tag") and isEnabled()
+            await { compose.onAllNodes(selector).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNode(selector).performScrollTo().performClick()
+            await {
+                compose.onAllNodes(selector and isSelected()).fetchSemanticsNodes().isNotEmpty()
+            }
+            header.assertTextContains(summary)
+        }
+        choose("distance_MI", "kg · cm · mi")
+        compose.onNodeWithTag("profile_height_box").assertTextContains("181 cm")
+        compose.onNodeWithTag("profile_weight_box").assertTextContains("75 kg")
+        choose("height_FEET_INCHES", "kg · ft + in · mi")
+        compose.onNodeWithTag("profile_height_box").assertTextContains("5 ft 11 in")
+        choose("weight_LB", "lb · ft + in · mi")
+        compose.onNodeWithTag("profile_weight_box").assertTextContains("165,35 lb")
+        choose("weight_KG", "kg · ft + in · mi")
+        compose.onNodeWithTag("profile_weight_box").assertTextContains("75 kg")
+        choose("weight_LB", "lb · ft + in · mi")
+        header.performClick()
+        compose.onNodeWithTag("measurement_units_weight_LB").assertDoesNotExist()
+        compose.onNodeWithTag("planner_save_button").performClick()
+        finishPermissions()
+        val profile = JSONObject(runBlocking { store.current().profileJson })
+        assertEquals(181, profile.getInt("height"))
+        assertEquals(75.0, profile.getDouble("weight"), 0.00001)
+        assertEquals("LB,FEET_INCHES,MI", runBlocking { MeasurementUnitPreferences.observe(context).first().encode() })
+    }
+
+    @Test fun persistedUnitsApplyBeforeEditingAndSurviveSkippingTheProfile() {
+        val mixed = MeasurementUnits.decode("LB,CM,MI")
+        runBlocking { MeasurementUnitPreferences.save(context, mixed) }
+        show()
+        beginAndEdit()
+        await {
+            compose.onAllNodes(hasTestTag("onboarding_measurement_units") and hasText("lb · cm · mi"))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("profile_height_box").assertTextContains("179 cm")
+        compose.onNodeWithTag("profile_weight_box").assertTextContains("lb", substring = true)
+        compose.onNodeWithTag("onboarding_skip").performClick()
+        awaitTag("first_run_permissions")
+        assertEquals(mixed, runBlocking { MeasurementUnitPreferences.observe(context).first() })
+        assertEquals("{}", runBlocking { store.current().profileJson })
     }
 
     @Test fun continueUsesApprovedPlannerAndCommitsProfileAndPlanBeforeHome() {
