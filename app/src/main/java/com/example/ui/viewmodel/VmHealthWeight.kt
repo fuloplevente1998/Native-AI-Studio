@@ -3,6 +3,9 @@ package com.example.ui.viewmodel
 import com.example.model.BodyWeightLogItem
 import com.example.model.MainTab
 import com.example.model.SubScreen
+import com.example.model.label
+import com.repforge.shared.WeightUnit
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.CancellationException
 import com.repforge.app.NativeDataReplacement
@@ -133,6 +136,10 @@ fun TrainPilotViewModel.saveNewBodyWeight(weightKg: Float, dateStr: String = "",
                 val mappedLogs = mapBodyWeightEntitiesToLogItems(allWeights)
                 val loosePhotoCount = com.repforge.app.NativeLoosePhotos.count(db)
                 val latestByDayKey = mappedLogs.latestMeasuredKg { db.bodyWeightDao().getWeightJournalSummary().currentKg } ?: weightKg
+                // The entry is already stored: an unreadable unit preference only affects this message.
+                val unit = runCatching { com.repforge.app.data.store.MeasurementUnitPreferences.observe(context).first().weight }
+                    .getOrDefault(WeightUnit.KG)
+                val savedLabel = if (unit == WeightUnit.KG) "$weightKg kg" else unit.label(weightKg, _uiState.value.language)
                 withContext(Dispatchers.Main) {
                     _uiState.update {
                         it.copy(
@@ -142,10 +149,10 @@ fun TrainPilotViewModel.saveNewBodyWeight(weightKg: Float, dateStr: String = "",
                                 mappedLogs.sumOf { weight -> weight.photoCount } + loosePhotoCount,
                             showAddWeightDialog = false,
                             statusBannerMessage = tr(
-                                "Testsúlymérés sikeresen elmentve ($dayKey): $weightKg kg",
-                                "Body weight saved ($dayKey): $weightKg kg",
-                                "Körpergewicht gespeichert ($dayKey): $weightKg kg",
-                                "Greutate corporală salvată ($dayKey): $weightKg kg",
+                                "Testsúlymérés sikeresen elmentve ($dayKey): $savedLabel",
+                                "Body weight saved ($dayKey): $savedLabel",
+                                "Körpergewicht gespeichert ($dayKey): $savedLabel",
+                                "Greutate corporală salvată ($dayKey): $savedLabel",
                                 it.language
                             )
                         )

@@ -78,7 +78,7 @@ internal fun WorkoutMenu(
         if (workout.exercise?.loadType != "bodyweight") {
             centerItem {
                 Pill(
-                    wearFormat("Súly: %s kg", workout.currentSet?.weight?.ifBlank { "0" } ?: "0"),
+                    wearFormat("Súly: %s", LocalWearMeasurementUnits.current.weight.let { "${it.workoutWeightLabel(workout.currentSet?.weight)} ${it.symbol}" }),
                     tone = Secondary,
                     enabled = !workout.exerciseComplete,
                 ) {

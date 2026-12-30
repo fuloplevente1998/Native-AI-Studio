@@ -1,7 +1,6 @@
 package com.example.ui.components
 import com.repforge.shared.WeightUnit
 import com.repforge.shared.HeightUnit
-import com.example.ui.components.LocalMeasurementUnits
 import com.example.model.label
 import com.repforge.app.ui.theme.trainPilotFrame
 
@@ -105,7 +104,10 @@ fun PersonalPlannerModalDialog(
     val palette = LocalTrainPilotPalette.current
     val strings = LocalTrainPilotStrings.current
     val lang = strings.language
-    val units = LocalMeasurementUnits.current
+    // First run precedes TrainPilotAppRoot. Keep the editor outside recycled list items.
+    val editor = if (onOnboardingSkip != null) rememberProfileUnitEditor() else null
+    val units = editor?.units ?: LocalMeasurementUnits.current
+    val busy = saving || editor?.saving == true
     fun option(value: String) = com.example.localization.StudioProfileOptionLabels.label(value, lang)
     fun detail(value: String) = com.example.localization.StudioProfileOptionLabels.description(value, lang)
     var heightCm by remember { mutableIntStateOf(initialHeightCm) }
@@ -298,13 +300,13 @@ fun PersonalPlannerModalDialog(
 
     TrainPilotFullHeightFormSheet(
         onDismiss = onDismiss,
-        dismissEnabled = !saving,
+        dismissEnabled = !busy,
         title = if (onOnboardingSkip != null) tr(lang, "Kezdőprofil beállítása", "Initial profile", "Startprofil einrichten", "Configurare profil inițial")
             else tr(lang, "Profil és új terv", "Profile and new plan", "Profil und neuer Plan", "Profil și plan nou"),
         headerExtra = onboardingHeader,
         inline = onOnboardingSkip != null,
         footerExtra = if (onOnboardingSkip == null) null else {
-            { com.repforge.app.ui.theme.TrainPilotTextButton(onClick = onOnboardingSkip, enabled = !saving,
+            { com.repforge.app.ui.theme.TrainPilotTextButton(onClick = onOnboardingSkip, enabled = !busy,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("onboarding_skip")) {
                 Text(tr(lang, "Most kihagyom", "Skip for now", "Jetzt überspringen", "Omite acum"))
             } }
@@ -317,6 +319,21 @@ fun PersonalPlannerModalDialog(
                 modifier = Modifier.fillMaxWidth().viewportFade(scroll, !palette.isLiquidGlass).testTag("personal_planner_scroll"),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                if (editor != null) {
+                    item(key = "measurement_units", contentType = "section") {
+                        val shape = SoftShape(14.dp)
+                        Surface(
+                            shape = shape,
+                            color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceElevated,
+                            modifier = Modifier.fillMaxWidth().plannerGlassSection(palette)
+                                .trainPilotBorder(1.dp, palette.cardBorder, shape)
+                        ) {
+                            Column {
+                                ProfileUnitPicker(editor, enabled = !busy)
+                            }
+                        }
+                    }
+                }
                 item(key = "measurements", contentType = "section") {
                     // Top row: Magasság (cm) & Testsúly (kg) — each opens its own floating dropdown list
                     Row(
@@ -918,7 +935,7 @@ fun PersonalPlannerModalDialog(
             }
             if (onUseRecommendedPlan != null && recommendation != null) {
                 com.repforge.app.ui.theme.TrainPilotOutlinedButton(
-                    enabled = !saving,
+                    enabled = !busy,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("planner_recommended_button"),
                     onClick = { onUseRecommendedPlan(heightCm, weightKg, selectedGoal, selectedExperience,
                         selectedLocation, selectedEquipment, selectedDays, selectedDuration, excludedMuscles, excludedExercises) }
@@ -947,7 +964,7 @@ fun PersonalPlannerModalDialog(
                 modifier = Modifier.testTag("planner_save_error")
             )
             com.repforge.app.ui.theme.TrainPilotSaveButton(
-                enabled = !saving,
+                enabled = !busy,
                 onClick = {
                     onSaveAndOpenPlan(
                         heightCm,

@@ -68,6 +68,7 @@ internal fun WearRestV2(workout: WearWorkout, remaining: Int, onSkip: () -> Unit
     val next = if (automatic != null) nextExercise?.sets?.getOrNull(automatic.targetSet)
         else nextExercise?.sets?.firstOrNull { !it.done }
     val nextName = nextExercise?.name
+    val weightUnit = LocalWearMeasurementUnits.current.weight
     val undo = LocalUndo.current
     val blocked = WearUndo188.blocked(workout) || WearOwnership193.pending(workout)
     val canUndo = undo != null && WearUndo188.available(workout)
@@ -82,7 +83,7 @@ internal fun WearRestV2(workout: WearWorkout, remaining: Int, onSkip: () -> Unit
             if (!(compactAction && small)) Label(wearText("Pihenő"), size = 12)
             Text(formatSeconds(remaining), color = White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
             Label(wearV2Text("next") + ": " + (next?.let {
-                listOfNotNull(nextName, it.weight.takeIf { w -> w.isNotBlank() }?.let { w -> "$w kg" },
+                listOfNotNull(nextName, it.weight.takeIf { w -> w.isNotBlank() }?.let { w -> "${weightUnit.workoutWeightLabel(w)} ${weightUnit.symbol}" },
                     it.reps.takeIf { reps -> reps.isNotBlank() }?.let { reps -> "× $reps" }).joinToString(" ")
             } ?: "–"), size = 10, lines = if (compactAction) 1 else 2)
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {

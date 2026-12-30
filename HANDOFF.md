@@ -1,7 +1,11 @@
-# TrainPilot – aktuális átadás (2026-12-29)
+# TrainPilot – aktuális átadás (2026-12-30)
 
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
+
+## TrainPilot 1.8.4 – előkészítve, telefon 289100, Wear OS 289102
+- Az első indítás Profil lépésében a Magasság és Testsúly felett nyílik a Mértékegységek sor. A választás azonnal mentődik, a profil kihagyásakor is megmarad. A terv cm és kg értékeket kap. A közös beállítást a telefon az órára is továbbítja.
+- Ellenőrzéshez a FirstRunPlannerRegressionTest mellett próbáld ki az egységváltást nagy betűmérettel és az óraszinkront.
 
 ## TrainPilot 1.8.4 – telefon 289000, Wear OS 289002
 - A Kezdőlapon és a Beállításokban egymástól függetlenül választható kg vagy lb, cm vagy ft + in, illetve km vagy mi. Az óra szinkron után átveszi a választást. A tárolt adatok és a telefon–óra edzésparancsok metrikus egységeket használnak. A GPS részidői a mért kilométerekhez tartoznak.
@@ -18,7 +22,7 @@ A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-1
 - 530 függő nap fölött a Health Connect szinkron kötegekben halad, nem áll le: [FIXES_1.8.4](docs/FIXES_1.8.4.md). [Play-szövegek](docs/play-release-notes/1.8.4.md) (az 1.8 óta minden újdonság). A megoldás a `NativeHealthSync.run` `readWithinLimit` és `settled` része.
 - A javítás kódja a `2deafe4` commiton zöld (`51931183426`, 1941/0/0/0, R8 és DEX is).
 - Kiadás: a main merge utáni zöld CI → persistent signing → [GitHub Releases](https://github.com/fuloplevente1998/Native-AI-Studio/releases) (`v1.8.4-2889-…`), utána a weboldal verziósora. Play- és Drive-feltöltés nem része.
-- Hátra: a FIXES 1.8.2–1.8.4 táblák készülékes próbái ezen a verzión. Külön feladat: 14 korábbi angol szöveg hiányzik a 16 kiegészítő nyelv katalógusából (`tools/i18n/extract_en.py` kimutatja).
+- Hátra: a FIXES 1.8.2–1.8.4 táblák készülékes próbái ezen a verzión. A kimaradt fordítások, az lb/mi kijelzés és a mértékegységek mentése javítva: [FIXES_1.8.4](docs/FIXES_1.8.4.md) alsó táblája.
 
 ## TrainPilot 1.8.2 – telefon 288700, Wear OS 288702
 - Az 1.8.1 utáni átnézés kilenc javítása: [FIXES_1.8.2](docs/FIXES_1.8.2.md). [Play-szövegek](docs/play-release-notes/1.8.2.md) (az 1.8.1 újdonságaival együtt, mert a Play-en az utolsó rögzített kiadás az 1.8).

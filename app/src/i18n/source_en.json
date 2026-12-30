@@ -1,7 +1,13 @@
 {
+ " (copy)": {
+  "f": "TrainPilotModels"
+ },
  " (no request arrived from the watch)": {
   "f": "NativeStatusRows202",
   "hu": " (az órától nem érkezett kérés)"
+ },
+ " (personalized)": {
+  "f": "TrainPilotModels"
  },
  " (watch request: ": {
   "f": "NativeStatusRows202",
@@ -36,7 +42,7 @@
   "hu": " · nincs mérés"
  },
  " – copy": {
-  "f": "VmPrograms",
+  "f": "TrainPilotModels",
   "hu": " – másolat"
  },
  "#229 Enter RIR": {
@@ -166,6 +172,10 @@
  "A cloud photo deletion is in progress. Try the restore or erase again afterwards.": {
   "f": "NativeStatusRows202",
   "hu": "Felhős fotótörlés van folyamatban. A visszaállítást vagy törlést utána próbáld újra."
+ },
+ "A completed set can't be deleted – uncheck it first.": {
+  "f": "VmActiveSets",
+  "hu": "Kész sorozat nem törölhető – előbb vedd ki a pipát."
  },
  "A data restore is in progress.": {
   "f": "NativeStatusRows202",
@@ -487,10 +497,6 @@
   "f": "ActiveTimedWorkoutScreen",
   "hu": "Minden sorozat rögzítve."
  },
- "All sources": {
-  "f": "HealthRecordBrowser",
-  "hu": "Összes forrás"
- },
  "Allow Health Connect reads using Refresh before enabling background sync.": {
   "f": "strings",
   "hu": "Előbb engedélyezd a Health Connect adatok olvasását a Frissítés gombbal."
@@ -557,9 +563,6 @@
  },
  "App language": {
   "f": "StudioLanguageSelector"
- },
- "Appearance": {
-  "f": "NativeThemePicker"
  },
  "Apply": {
   "f": "StudioCoachDomainPanels",
@@ -823,6 +826,10 @@
   "f": "VmBackupSettings",
   "hu": "A mentés elkészült."
  },
+ "Backup saved. The health journal is too large and was left out.": {
+  "f": "VmBackupSettings",
+  "hu": "A mentés elkészült, de az egészségnapló túl nagy, ezért kimaradt."
+ },
  "Balance": {
   "f": "ProgressVolumeAndMuscle",
   "hu": "Egyensúly"
@@ -914,9 +921,6 @@
  },
  "Basic bodyweight movements (push-ups, plank, squats)": {
   "f": "StudioProfileOptionLabels"
- },
- "Basic colors": {
-  "f": "NativeThemePicker"
  },
  "Battery": {
   "f": "StudioWatchInformationCard",
@@ -1023,15 +1027,16 @@
   "hu": "Testvíz"
  },
  "Body weight": {
-  "f": "StudioProfileOptionLabels"
+  "f": "PersonalPlannerModal",
+  "hu": "Testsúly"
  },
  "Body weight (kg)": {
-  "f": "PersonalPlannerModal",
+  "f": "strings",
   "hu": "Testsúly (kg)"
  },
- "Body weight (kg) and measurement date (sorted chronologically on chart):": {
+ "Body weight ({0}) and measurement date (sorted chronologically on chart):": {
   "f": "HealthWeightEntrySheet",
-  "hu": "Testsúly (kg) és a mérés dátuma (a grafikon ezen dátum alapján rendezi):"
+  "hu": "Testsúly ({0}) és a mérés dátuma (a grafikon ezen dátum alapján rendezi):"
  },
  "Body weight database is unavailable.": {
   "f": "VmHealthWeight",
@@ -1044,9 +1049,12 @@
  "Body weight must be between 20 and 350 kg.": {
   "f": "BodyWeightInput"
  },
- "Body weight saved ({0}): {1} kg": {
+ "Body weight must be between 44.1 and 771.6 lb.": {
+  "f": "BodyWeightInput"
+ },
+ "Body weight saved ({0}): {1}": {
   "f": "VmHealthWeight",
-  "hu": "Testsúlymérés sikeresen elmentve ({0}): {1} kg"
+  "hu": "Testsúlymérés sikeresen elmentve ({0}): {1}"
  },
  "Bodyweight": {
   "f": "TrainPilotModels",
@@ -1386,9 +1394,9 @@
   "f": "strings",
   "hu": "A körök végén elkészíti a sorozatot és továbblép. Pihenőt nem számít sorozatidőnek."
  },
- "Completion: {0}% • Est. distance: {1} km": {
+ "Completion: {0}% • Est. distance: {1}": {
   "f": "HealthTodayStatusSheet",
-  "hu": "Teljesítés: {0}% • Becsült táv: {1} km"
+  "hu": "Teljesítés: {0}% • Becsült táv: {1}"
  },
  "Concentration Curl": {
   "f": "catalog",
@@ -1448,6 +1456,10 @@
  "Continue": {
   "f": "NativeOnboardingPermissions",
   "hu": "Tovább"
+ },
+ "Continue GPS on phone": {
+  "f": "OutdoorGpsDashboard",
+  "hu": "GPS folytatása telefonon"
  },
  "Continue your paused workout!": {
   "f": "TrainPilotStrings"
@@ -1533,7 +1545,7 @@
   "hu": "Az adatokat nem sikerült betölteni. Próbáld újra."
  },
  "Could not load data. Try again.": {
-  "f": "StudioHealthMetricsBrowser",
+  "f": "MeasurementUnitsRow",
   "hu": "Az adatok nem tölthetők be. Próbáld újra."
  },
  "Could not load exercises.": {
@@ -1973,10 +1985,6 @@
   "f": "strings",
   "hu": "Biztosan törölsz minden edzést, programot, testsúlyt, fotót és egészségügyi adatot erről a készülékről? A felhőben vagy exportált fájlokban lévő adatok megmaradnak."
  },
- "Delete local route": {
-  "f": "ExternalRoutePreview",
-  "hu": "Helyi útvonal törlése"
- },
  "Delete program": {
   "f": "StudioProgramManagementControls",
   "hu": "Program törlése"
@@ -2060,10 +2068,6 @@
  "Description / Execution steps": {
   "f": "AddCustomExerciseDialog",
   "hu": "Leírás / Végrehajtási lépések"
- },
- "Detailed Health Measurements": {
-  "f": "HealthRecordBrowser",
-  "hu": "Részletes egészségmérések"
  },
  "Details": {
   "f": "StudioActiveWorkoutTop",
@@ -2162,20 +2166,23 @@
   "hu": "Felfedezett eszközök ({0})"
  },
  "Distance": {
-  "f": "TrainPilotStrings",
+  "f": "MeasurementUnitsRow",
   "hu": "Távolság"
  },
  "Distance (km)": {
   "f": "strings",
   "hu": "Távolság (km)"
  },
- "Distance (m)": {
+ "Distance ({0})": {
   "f": "JournalEditorDialog",
-  "hu": "Táv (m)"
+  "hu": "Táv ({0})"
  },
  "Distance could not be saved in this workout state.": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "A távolság nem menthető ebben az edzésállapotban."
+ },
+ "Distance record": {
+  "f": "TrainPilotModels"
  },
  "Do not increase load due to reported pain. Check the per-exercise restrictions.": {
   "f": "StudioCoachReadinessText",
@@ -2421,9 +2428,9 @@
   "f": "NativeStatusText",
   "hu": "Pozitív egész másodpercet adj meg (legfeljebb 24 óra); kétoldali sorozatnál mindkét oldal szükséges."
  },
- "Enter a valid positive distance (0.01 – 2000 km).": {
+ "Enter a valid positive distance (up to {0}).": {
   "f": "ActiveOutdoorGpsScreen",
-  "hu": "Adj meg érvényes, pozitív távolságot (0,01 – 2000 km)."
+  "hu": "Adj meg érvényes, pozitív távolságot (legfeljebb {0})."
  },
  "Enter a value between 30 and 300 kg.": {
   "f": "strings",
@@ -2488,13 +2495,16 @@
   "f": "VmFinishWorkout",
   "hu": "Hiba: Az edzés mentése nem igazolható vissza a Room adatbázisból!"
  },
- "Estimated 1RM (Epley), kg": {
+ "Estimated 1RM (Epley), {0}": {
   "f": "StudioStatisticsScreen",
-  "hu": "Becsült 1RM (Epley), kg"
+  "hu": "Becsült 1RM (Epley), {0}"
  },
  "Estimated 1RM progression from workouts": {
   "f": "strings",
   "hu": "Kalkulált 1RM fejlődés az edzések alapján"
+ },
+ "Estimated 1RM record": {
+  "f": "TrainPilotModels"
  },
  "Estimated 1RM • Epley • last 90 days": {
   "f": "StudioStatisticsScreen",
@@ -3002,6 +3012,10 @@
   "f": "PermissionsScreen",
   "hu": "GPS és értesítések"
  },
+ "GPS auto-pause": {
+  "f": "OutdoorGpsDashboard",
+  "hu": "GPS automatikus szünete"
+ },
  "GPS distance tracking": {
   "f": "DistanceTrackingService",
   "hu": "GPS-távolságmérés"
@@ -3029,9 +3043,17 @@
   "f": "strings",
   "hu": "A GPS-pontok privát tárhelyen maradnak, felhőmentés nélkül."
  },
+ "GPS route incomplete or unavailable.": {
+  "f": "LogRouteMapScreen",
+  "hu": "Hiányos vagy nem elérhető GPS-útvonal."
+ },
  "GPS service did not confirm startup.": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "A GPS-szolgáltatás nem igazolta vissza az indítást."
+ },
+ "GPS timer paused": {
+  "f": "OutdoorGpsDashboard",
+  "hu": "GPS-idő szünetel"
  },
  "GPS tracking could not start. Check precise location permission and GPS.": {
   "f": "DistanceTrackingService",
@@ -3435,12 +3457,16 @@
   "f": "strings",
   "hu": "Pulzusminták"
  },
- "Heaviest weight: {0} kg": {
+ "Heaviest weight: {0} {1}": {
   "f": "StudioStatisticsScreen",
-  "hu": "Legnagyobb súly: {0} kg"
+  "hu": "Legnagyobb súly: {0} {1}"
+ },
+ "Height": {
+  "f": "MeasurementUnitsRow",
+  "hu": "Magasság"
  },
  "Height (cm)": {
-  "f": "PersonalPlannerModal",
+  "f": "strings",
   "hu": "Magasság (cm)"
  },
  "Hi, Levente!": {
@@ -3995,6 +4021,10 @@
  "Kettlebell swings, goblet squats and presses": {
   "f": "StudioProfileOptionLabels"
  },
+ "Kilometre splits": {
+  "f": "LogRouteMapScreen",
+  "hu": "Kilométerenkénti részidők"
+ },
  "Knee-friendly": {
   "f": "StudioProfileOptionLabels"
  },
@@ -4096,9 +4126,9 @@
  "Lateral Raise": {
   "f": "DemoDataProvider"
  },
- "Latest estimate: {0} kg": {
+ "Latest estimate: {0} {1}": {
   "f": "StudioStatisticsScreen",
-  "hu": "Legutóbbi becslés: {0} kg"
+  "hu": "Legutóbbi becslés: {0} {1}"
  },
  "Latest estimated 1RM": {
   "f": "strings",
@@ -4422,9 +4452,9 @@
   "f": "strings",
   "hu": "Hosszabb erőkarú változat"
  },
- "Longest distance: {0} km": {
+ "Longest distance: {0} {1}": {
   "f": "StudioStatisticsScreen",
-  "hu": "Leghosszabb táv: {0} km"
+  "hu": "Leghosszabb táv: {0} {1}"
  },
  "Lower": {
   "f": "MuscleHeatmapCard"
@@ -4579,10 +4609,6 @@
   "f": "ActiveOutdoorGpsScreen",
   "hu": "A mérés nem rögzíthető."
  },
- "Measurement data": {
-  "f": "HealthRecordBrowser",
-  "hu": "Mérési adatok"
- },
  "Measurement date": {
   "f": "HealthWeightEntrySheet",
   "hu": "Mérés dátuma"
@@ -4594,10 +4620,6 @@
  "Measurement recorded": {
   "f": "strings",
   "hu": "Mérés rögzítve"
- },
- "Measurement results": {
-  "f": "HealthRecordBrowser",
-  "hu": "Mérési eredmények"
  },
  "Measurement units": {
   "f": "MeasurementUnitsRow",
@@ -4686,10 +4708,6 @@
  "Modified at source: {0}": {
   "f": "strings",
   "hu": "Forrásban módosítva: {0}"
- },
- "Modified in source": {
-  "f": "HealthRecordBrowser",
-  "hu": "Forrásban módosítva"
  },
  "Modify": {
   "f": "CalendarPlannerScreen",
@@ -5146,10 +5164,6 @@
  "No set data recorded": {
   "f": "StudioWorkoutJournalDisplay"
  },
- "No shared route or access not granted.": {
-  "f": "ExternalRoutePreview",
-  "hu": "Nincs megosztott útvonal, vagy a hozzáférés nem engedélyezett."
- },
  "No single-sided timed exercise is available.": {
   "f": "VmRestAndIntervals",
   "hu": "Nincs elérhető egyoldali időalapú gyakorlat."
@@ -5157,10 +5171,6 @@
  "No sleep data fetched yet today from {0}.": {
   "f": "HealthTodayStatusSheet",
   "hu": "Ma még nem érkezett alvásadat a kiválasztott szolgáltatótól ({0})."
- },
- "No sleep stages available to determine actual sleep time.": {
-  "f": "HealthRecordBrowser",
-  "hu": "Tényleges alvásidőhöz nincs elérhető fázisadat."
  },
  "No steps data fetched yet today from {0}. Daily target: {1} steps.": {
   "f": "HealthTodayStatusSheet",
@@ -5368,6 +5378,10 @@
  "November": {
   "f": "LogTabScreen"
  },
+ "Now": {
+  "f": "OutdoorGpsDashboard",
+  "hu": "Most"
+ },
  "Number of weeks": {
   "f": "CalendarPlannerScreen",
   "hu": "Hetek száma"
@@ -5510,10 +5524,6 @@
   "f": "LogTabScreen",
   "hu": "Rögzített útvonal megnyitása"
  },
- "Open saved route": {
-  "f": "ExternalRoutePreview",
-  "hu": "Mentett útvonal megnyitása"
- },
  "Open weight journal": {
   "f": "strings",
   "hu": "Testsúlynapló megnyitása"
@@ -5584,6 +5594,9 @@
  },
  "Outdoor Workout": {
   "f": "TrainPilotStrings"
+ },
+ "Outdoor activity": {
+  "f": "TrainPilotModels"
  },
  "Outdoor hike": {
   "f": "OutdoorGpsDashboard"
@@ -5873,6 +5886,10 @@
  "Precise location permission is required for GPS tracking. Without permission, 0 m will be recorded.": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "A GPS-méréshez pontos helymeghatározási engedély szükséges. Engedély nélkül 0 m kerül rögzítésre."
+ },
+ "Precise location required": {
+  "f": "WatchOutdoorDashboard",
+  "hu": "Pontos hely szükséges"
  },
  "Preparing…": {
   "f": "StudioCoachDomainPanels",
@@ -6305,7 +6322,7 @@
   "hu": "Fiók újrakapcsolása"
  },
  "Record": {
-  "f": "ActiveBilateralWorkoutScreen",
+  "f": "TrainPilotModels",
   "hu": "Rögzítés"
  },
  "Record GPS route": {
@@ -6323,6 +6340,9 @@
  "Recorded duration": {
   "f": "strings",
   "hu": "Rögzített időtartam"
+ },
+ "Recorded exercises": {
+  "f": "TrainPilotModels"
  },
  "Recorded pause": {
   "f": "JournalExternalWorkoutMetrics",
@@ -6458,6 +6478,9 @@
  "Reopen this screen.": {
   "f": "BackupRestoreScreen",
   "hu": "Nyisd meg újra ezt a képernyőt."
+ },
+ "Rep record": {
+  "f": "TrainPilotModels"
  },
  "Repetitions": {
   "f": "WorkoutSummaryScreen",
@@ -6739,6 +6762,10 @@
   "f": "strings",
   "hu": "Útvonal"
  },
+ "Route recorded on watch": {
+  "f": "WatchOutdoorDashboard",
+  "hu": "Órán rögzített útvonal"
+ },
  "Run": {
   "f": "OutdoorGpsDashboard"
  },
@@ -6852,10 +6879,6 @@
   "f": "ProgramEditorScreen",
   "hu": "Programnév mentése"
  },
- "Save route on this device": {
-  "f": "ExternalRoutePreview",
-  "hu": "Útvonal mentése erre az eszközre"
- },
  "Save separately": {
   "f": "ExternalWorkoutImportPanel",
   "hu": "Külön edzésként mentés"
@@ -6875,10 +6898,6 @@
  "Save ›": {
   "f": "ActiveWorkoutBottomBar",
   "hu": "Mentés ›"
- },
- "Saved only on this device; not included in backups.": {
-  "f": "ExternalRoutePreview",
-  "hu": "A mentés csak ezen az eszközön történik; nem kerül biztonsági mentésbe."
  },
  "Saved to journal": {
   "f": "ExternalWorkoutImportPanel",
@@ -7018,9 +7037,9 @@
   "f": "TrainPilotViewModel",
   "hu": "A kiválasztott program már nem található."
  },
- "Selected {0} ({1}): {2} kg total volume": {
+ "Selected {0} ({1}): {2} total volume": {
   "f": "ProgressVolumeAndMuscle",
-  "hu": "Kiválasztott {0} ({1}): {2} kg összvolumen"
+  "hu": "Kiválasztott {0} ({1}): {2} összvolumen"
  },
  "Sending the watch resume request failed. Try again.": {
   "f": "NativeStatusRows202",
@@ -7035,10 +7054,6 @@
  "Session energy, active/total split unavailable.": {
   "f": "JournalExternalWorkoutMetrics",
   "hu": "Edzésenergia, aktív/teljes bontás nélkül."
- },
- "Session window (including awake time)": {
-  "f": "HealthRecordBrowser",
-  "hu": "Időszak (ébrenléttel együtt)"
  },
  "Set": {
   "f": "WorkoutNotificationClock",
@@ -7309,10 +7324,6 @@
  "Sleep score": {
   "f": "strings",
   "hu": "Alváspontszám"
- },
- "Sleep stages": {
-  "f": "HealthRecordBrowser",
-  "hu": "Alvásfázisok"
  },
  "Sleep stages recorded (deep, REM, light)": {
   "f": "VmHealthJournal",
@@ -7820,7 +7831,7 @@
   "f": "HealthConnectSyncRecovery"
  },
  "Sync in progress…": {
-  "f": "WatchAndSyncScreen",
+  "f": "GoogleCloudSyncCard",
   "hu": "Szinkronizálás folyamatban…"
  },
  "Sync now": {
@@ -7877,10 +7888,6 @@
  "TODAY'S ADVICE": {
   "f": "TrainPilotStrings"
  },
- "TRAINPILOT / HEALTH": {
-  "f": "HealthRecordBrowser",
-  "hu": "TRAINPILOT / EGÉSZSÉG"
- },
  "Take a wide stance with toes pointed out and grip the bar inside your legs. Brace your core and drive the floor away while keeping the bar close to your shins.": {
   "f": "catalog",
   "hu": "Széles terpeszben, kifelé néző lábfejjel fogd meg a rudat a lábszárak között. Feszes törzzsel, a rudat a sípcsont mentén vezetve állj fel."
@@ -7936,6 +7943,10 @@
  "The GPS measurement state changed in the meantime.": {
   "f": "NativeStatusText",
   "hu": "A GPS-mérés állapota időközben megváltozott."
+ },
+ "The GPS route is shorter than one kilometre.": {
+  "f": "LogRouteMapScreen",
+  "hu": "A GPS-útvonal rövidebb egy kilométernél."
  },
  "The GPS workout cannot be started.": {
   "f": "NativeStatusRows202",
@@ -9163,10 +9174,6 @@
   "f": "strings",
   "hu": "VO₂max"
  },
- "Verified split data unavailable": {
-  "f": "LogRouteMapScreen",
-  "hu": "Hitelesített részidőadat nem érhető el"
- },
  "Version": {
   "f": "SettingsMainScreen"
  },
@@ -9201,10 +9208,6 @@
   "f": "SettingsMainScreen",
   "hu": "Megnyitás"
  },
- "View GPS route": {
-  "f": "ExternalRoutePreview",
-  "hu": "GPS-útvonal megtekintése"
- },
  "View Route": {
   "f": "TrainPilotStrings"
  },
@@ -9227,9 +9230,6 @@
  "View {0} workout days": {
   "f": "strings",
   "hu": "{0} edzésnap megtekintése"
- },
- "Vivid colors": {
-  "f": "NativeThemePicker"
  },
  "Volume": {
   "f": "WorkoutSummaryScreen",
@@ -9279,6 +9279,10 @@
  "Watch": {
   "f": "StudioWorkoutHandoverBar",
   "hu": "Óra"
+ },
+ "Watch + phone": {
+  "f": "WatchOutdoorDashboard",
+  "hu": "Óra + telefon"
  },
  "Watch connection": {
   "f": "TrainPilotStrings"
@@ -9375,6 +9379,14 @@
   "f": "StudioWorkoutHandoverBar",
   "hu": "Óra vár"
  },
+ "Watch • Time only, no GPS data": {
+  "f": "WatchOutdoorDashboard",
+  "hu": "Óra • Csak idő, GPS-adat nélkül"
+ },
+ "Watch • Waiting for GPS data": {
+  "f": "WatchOutdoorDashboard",
+  "hu": "Óra • GPS-adatokra vár"
+ },
  "Watch!": {
   "f": "StudioWorkoutHandoverBar",
   "hu": "Óra!"
@@ -9442,16 +9454,20 @@
   "hu": "Hetek száma"
  },
  "Weight": {
-  "f": "CustomThemePreview",
+  "f": "MeasurementUnitsRow",
   "hu": "Súly"
  },
  "Weight (kg)": {
-  "f": "JournalEditorDialog",
+  "f": "strings",
   "hu": "Súly (kg)"
  },
- "Weight (kg): ": {
+ "Weight ({0})": {
+  "f": "JournalEditorDialog",
+  "hu": "Súly ({0})"
+ },
+ "Weight ({0}): ": {
   "f": "StudioWorkoutModesDialog",
-  "hu": "Súly (kg): "
+  "hu": "Súly ({0}): "
  },
  "Weight Log": {
   "f": "TrainPilotStrings"
@@ -9472,6 +9488,9 @@
  },
  "Weight loss / definition": {
   "f": "StudioProfileOptionLabels"
+ },
+ "Weight record": {
+  "f": "TrainPilotModels"
  },
  "Weighted variation": {
   "f": "strings",
@@ -9940,14 +9959,6 @@
   "f": "ProgramEquipmentSummary",
   "hu": "kettlebell"
  },
- "kg assist": {
-  "f": "WorkoutPresentationLabels",
-  "hu": "kg segítség"
- },
- "kg/hand": {
-  "f": "WorkoutPresentationLabels",
-  "hu": "kg/kar"
- },
  "lap": {
   "f": "ActiveOutdoorGpsScreen",
   "hu": "kör"
@@ -10245,6 +10256,10 @@
   "f": "VmProgramEditor",
   "hu": "{0} hozzáadva az edzésnaphoz"
  },
+ "{0} assist": {
+  "f": "WorkoutPresentationLabels",
+  "hu": "{0} segítség"
+ },
  "{0} days": {
   "f": "ExternalWorkoutImportPanel",
   "hu": "{0} nap"
@@ -10292,7 +10307,7 @@
   "f": "StudioLocale"
  },
  "{0} hr {1} min": {
-  "f": "HealthRecordBrowser"
+  "f": "HealthRecordFormatters"
  },
  "{0} items": {
   "f": "MyEquipmentSheet",
@@ -10307,7 +10322,7 @@
   "hu": "{0} rögzített edzés"
  },
  "{0} min": {
-  "f": "HealthRecordBrowser",
+  "f": "HealthRecordFormatters",
   "hu": "{0} perc"
  },
  "{0} planned workouts cleared. Workout history was kept.": {
@@ -10388,6 +10403,10 @@
  },
  "{0} • {1} • {2} workout days": {
   "f": "TrainPilotModels"
+ },
+ "{0}/hand": {
+  "f": "WorkoutPresentationLabels",
+  "hu": "{0}/kar"
  },
  "{0}/{1} done": {
   "f": "strings",

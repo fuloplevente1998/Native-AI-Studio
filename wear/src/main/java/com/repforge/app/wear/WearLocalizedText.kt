@@ -53,7 +53,7 @@ private val wearTranslations = mapOf(
     "Pontos idő: %s" to listOf("Current time: %s", "Uhrzeit: %s", "Ora curentă: %s"),
     "Cél: %s mp" to listOf("Target: %s s", "Ziel: %s Sek.", "Țintă: %s s"),
     "Stopper" to listOf("Stopwatch", "Stoppuhr", "Cronometru"),
-    "Súly: %s kg" to listOf("Weight: %s kg", "Gewicht: %s kg", "Greutate: %s kg"),
+    "Súly: %s" to listOf("Weight: %s", "Gewicht: %s", "Greutate: %s"),
     "Túl könnyű" to listOf("Too easy", "Zu leicht", "Prea ușor"),
     "Kicsit könnyű" to listOf("A little easy", "Etwas leicht", "Puțin ușor"),
     "Pont jó" to listOf("Just right", "Genau richtig", "Potrivit"),
