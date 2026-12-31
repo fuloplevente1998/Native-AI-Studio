@@ -105,7 +105,7 @@ internal fun EditorSummaryChips(texts: List<String>, modifier: Modifier = Modifi
                 color = palette.textPrimary.copy(alpha = .92f),
                 modifier = Modifier
                     .background(palette.textPrimary.copy(alpha = .10f), CircleShape)
-                    .padding(horizontal = 5.dp, vertical = 3.dp)
+                    .padding(horizontal = 4.dp, vertical = 3.dp)
             )
         }
     }
