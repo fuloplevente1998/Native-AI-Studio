@@ -1,4 +1,5 @@
 package com.example.ui.components
+import com.example.ui.theme.liquidWindowMaterial
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalGlassScene
@@ -119,7 +120,10 @@ internal fun TrainPilotModalBottomSheet(
         // journal/library frame instead of recording a second copy of the sheet.
         val sharedWallpaper = frozen?.bundledWallpaper == true && frozen.image != null &&
             androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated
-        val layer = if (glass && (!cacheFrozenScene || sharedWallpaper) && KyantGlass.active(palette) && LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current)
+        val awaitingWallpaper = frozen?.image == null &&
+            (frozen?.bundledWallpaper == true || com.example.ui.theme.liquidWallpaperResource(palette.key) != null)
+        val layer = if (glass && !awaitingWallpaper && (!cacheFrozenScene || sharedWallpaper) && KyantGlass.active(palette) &&
+            LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current)
             rememberKyantSceneBackdrop(palette, frozen, cap) else null
         val scene = if (layer != null) rememberKyantScene(layer) else null
         CompositionLocalProvider(
@@ -134,7 +138,10 @@ internal fun TrainPilotModalBottomSheet(
             if (glass) {
                 val background = Modifier.matchParentSize().clip(shape)
                     .graphicsLayer { alpha = sheetSceneOpacity(palette.glassClarity) }
-                if (cacheFrozenScene && layer == null) {
+                if (awaitingWallpaper) {
+                    // A wallpaper that has not decoded yet uses this palette's glass surface.
+                    Box(background.liquidWindowMaterial(palette, shape))
+                } else if (cacheFrozenScene && layer == null) {
                     // One display list, owned by this sheet. A size / palette / frozen source
                     // change invalidates drawWithCache; scrolling children never rerecord it.
                     val cachedLayer = rememberGraphicsLayer()
