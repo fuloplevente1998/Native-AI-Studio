@@ -143,7 +143,7 @@ class LiquidGlass2810Test {
             "ui/screens/workout/ProgramsListScreen.kt", "ui/screens/progress/ProgressVolumeAndMuscle.kt",
             "ui/components/HomeCoachAdviceCard.kt", "ui/components/QuickWorkoutHubSheet.kt", "ui/screens/StudioStatisticsScreen.kt")) {
             val text = src(path)
-            val material = if (path.contains("/measure/")) "paletteGradientChrome(" else "trainPilotGlassMaterial("
+            val material = if (path.contains("/measure/")) "stickyBarGlass(" else "trainPilotGlassMaterial("
             assertTrue(path, text.contains("glassCardFill(") &&
                 (text.contains(material) || (!path.contains("/measure/") && text.contains("liquidViewport("))))
         }
