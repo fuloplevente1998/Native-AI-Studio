@@ -2,6 +2,8 @@ package com.example.ui.theme
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -26,6 +28,35 @@ internal class GlassScenePaintCache {
     private data class BlobKey(val tone: ToneKey, val origin: Offset, val width: Float,
         val height: Float, val seconds: Float)
     private data class CropKey(val imageWidth: Int, val imageHeight: Int, val width: Float, val height: Float)
+    internal data class Band(val path: Path, val brush: Brush, val stroke: Stroke)
+    private val satin = Slot<Triple<Float, Float, Float>, List<Band>>()
+
+    // Root-space paths match the two cubic profiles in SCENE. Relative coordinates
+    // keep the same highlight behind every panel, including a frozen sheet.
+    fun satin(width: Float, height: Float, cap: Float): List<Band> =
+        satin.get(Triple(width, height, cap)) {
+            fun curve(start: Float, a: Float, b: Float, end: Float) = Path().apply {
+                moveTo(0f, height * start)
+                cubicTo(width / 3, height * a, width * 2 / 3, height * b, width, height * end)
+            }
+            val lower = curve(.98f, .59f, 1.12f, .37f)
+            val upper = curve(.44f, -.06f, .54f, .08f)
+            val wine = GlassScene.guard(Color(0xFF450924), cap)
+            val berry = GlassScene.guard(Color(0xFFDC164F), cap)
+            val peach = GlassScene.guard(Color(0xFFFF926E), cap)
+            fun band(path: Path, scale: Float, color: Color, strength: Float) =
+                Band(path, Brush.horizontalGradient(
+                    0f to color.copy(alpha = strength * .28f),
+                    .48f to color.copy(alpha = strength * .55f),
+                    .82f to color.copy(alpha = strength),
+                    1f to color.copy(alpha = strength * .60f), endX = width),
+                    Stroke((height * scale).coerceAtLeast(1f)))
+            listOf(band(upper, .32f, wine, .48f), band(upper, .065f, berry, .27f),
+                band(upper, .009f, peach, .27f), band(lower, .48f, wine, .56f),
+                band(lower, .19f, berry, .52f), band(lower, .068f, berry, .67f),
+                band(lower, .026f, peach, .62f), band(lower, .005f, peach, .82f))
+        }
+
     private val tones = Slot<ToneKey, List<Color>>()
     private val base = Slot<BaseKey, Brush>()
     private val blobs = Slot<BlobKey, List<Brush>>()

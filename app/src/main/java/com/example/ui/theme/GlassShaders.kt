@@ -59,6 +59,7 @@ internal object GlassPrograms33 {
             shader.setInputShader("photo", photo)
             return shader
         }
+        shader.setFloatUniform("satin", if (GlassScene.satin(palette)) 1f else 0f)
         val tones = GlassScene.tones(palette)
         GlassScene.blobs(sceneWidth, sceneHeight, seconds).forEachIndexed { i, blob ->
             shader.setFloatUniform("blob$i", blob.x, blob.y, blob.radius, blob.strength)
@@ -267,6 +268,7 @@ internal object GlassShaderSource {
     /** Living backdrop: a top-lit palette base and four soft palette blobs that drift slowly. */
     const val SCENE = """
         $SCENE_GUARD
+        uniform float satin;
         uniform float4 blob0;
         uniform float4 blob1;
         uniform float4 blob2;
@@ -290,6 +292,19 @@ internal object GlassShaderSource {
             c = addBlob(c, p, blob1, tone1);
             c = addBlob(c, p, blob2, tone2);
             c = addBlob(c, p, blob3, tone3);
+            // Shared by the root and refracting lenses. finish() applies the
+            // existing luminance budget. Photo shaders never sample this scene.
+            if (satin > 0.5) {
+                float x = clamp(p.x / screen.x, 0.0, 1.0);
+                float y = 1.0 - x;
+                float4 basis = float4(y*y*y, 3.0*y*y*x, 3.0*y*x*x, x*x*x);
+                float d = abs(v - dot(basis, float4(0.98, 0.59, 1.12, 0.37)));
+                float u = abs(v - dot(basis, float4(0.44, -0.06, 0.54, 0.08)));
+                float k = 0.28 + 0.72 * smoothstep(0.12, 0.84, x);
+                c = mix(c, float3(0.27, 0.035, 0.14), 0.52 * (1.0 - smoothstep(0.0, 0.27, min(d,u))));
+                c = mix(c, float3(0.86, 0.086, 0.31), k * (1.0 - smoothstep(0.0, 0.135, min(d, 1.8*u+0.06))));
+                c = mix(c, float3(1.0, 0.57, 0.43), k * (1.0 - smoothstep(0.0, 0.025, min(d, 1.6*u+0.015))));
+            }
             return half4(half3(finish(c, v)), 1.0);
         }
     """

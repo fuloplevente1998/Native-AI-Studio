@@ -40,6 +40,9 @@ import com.repforge.app.ui.theme.trainPilotClickable
 import com.repforge.app.ui.theme.trainPilotBorder
 
 import androidx.compose.foundation.background
+import com.example.ui.theme.GlassScene
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -224,8 +227,13 @@ fun SettingsMainScreen(
     val divider = if (palette.isLiquidGlass) palette.textPrimary.copy(alpha = .32f) else palette.cardBorder
     Row(Modifier.fillMaxSize().trainPilotPageBackdrop(palette)) {
         if (split) {
-            Column(Modifier.weight(0.36f).padding(horizontal = gutter).padding(top = 6.dp + topInset)) {
-                SubScreenTopBar(title = strings.settingsTitle, onBack = onBack, onOpenSettings = {})
+            val panelShape = SoftShape(24.dp)
+            val satin = GlassScene.satin(palette)
+            Column(Modifier.weight(0.36f).padding(horizontal = gutter).padding(top = 6.dp + topInset)
+                .then(if (satin) Modifier.padding(bottom = 6.dp).trainPilotGlassMaterial(palette, panelShape)
+                    .clip(panelShape).padding(horizontal = 6.dp, vertical = 4.dp) else Modifier)) {
+                SubScreenTopBar(title = strings.settingsTitle, onBack = onBack, onOpenSettings = {},
+                    headerInset = if (satin) 10.dp else 0.dp)
                 SettingsCategories(uiState.language, strings, themePanelState, bottomInset)
             }
             VerticalDivider(Modifier.padding(top = 8.dp + topInset, bottom = 8.dp + bottomInset)
@@ -524,11 +532,15 @@ private fun SettingsCategories(
 ) {
     val palette = LocalTrainPilotPalette.current
     val paint = androidx.compose.runtime.remember(palette) { palette.markedSelectionPaint() }
+    val satin = GlassScene.satin(palette)
+    val peach = androidx.compose.runtime.remember {
+        Brush.linearGradient(listOf(Color(0xFFFFBBA0), Color(0xFFFFE7CC), Color(0xFFFFBE9E)))
+    }
     LazyColumn(
         state = panel.categoryList,
         modifier = Modifier.fillMaxSize().testTag("settings_categories"),
         contentPadding = PaddingValues(top = 6.dp, bottom = 6.dp + bottomInset),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(if (satin) 0.dp else 6.dp)
     ) {
         SettingsCategory.entries.forEach { category ->
             item(key = category.name) {
@@ -537,7 +549,7 @@ private fun SettingsCategories(
                         color = palette.textPrimary.copy(alpha = 0.26f))
                 }
                 val active = category == panel.category
-                val shape = SoftShape(16.dp)
+                val shape = SoftShape(if (satin) 26.dp else 16.dp)
                 val label = when (category) {
                     SettingsCategory.CLOUD -> tr(language, "Google Cloud szinkron", "Google Cloud Sync", "Google Cloud-Sync", "Sincronizare Google Cloud")
                     SettingsCategory.THEMES -> customThemeText(language, "Téma és testreszabás", "Theme and layout", "Design und Anpassung", "Temă și personalizare")
@@ -558,6 +570,8 @@ private fun SettingsCategories(
                 }
                 val marked = active && palette.isLiquidGlass
                 val frame = when {
+                    satin && active -> Modifier.background(peach, shape).border(1.dp, Color(0xFFFFF1D9), shape)
+                    satin -> Modifier
                     marked -> Modifier.markedSelectionSurface(paint, shape)
                     active -> Modifier
                     palette.isLiquidGlass -> Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Button)
@@ -566,7 +580,7 @@ private fun SettingsCategories(
                 Surface(
                     shape = shape,
                     color = when {
-                        marked -> Color.Transparent
+                        satin || marked -> Color.Transparent
                         active -> palette.primary
                         else -> palette.glassTile(palette.surfaceCard, elevated = true)
                     },
@@ -583,6 +597,7 @@ private fun SettingsCategories(
                     Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         val tint = when {
+                            satin && active -> Color(0xFF36101D)
                             marked -> paint.onFill
                             active -> palette.onPrimary
                             else -> palette.textPrimary
@@ -592,7 +607,7 @@ private fun SettingsCategories(
                         Spacer(Modifier.width(10.dp))
                         Text(label, Modifier.weight(1f), color = tint, style = MaterialTheme.typography.titleSmall,
                             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
-                        if (active) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = tint)
+                        if (active || satin) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = tint)
                     }
                 }
             }

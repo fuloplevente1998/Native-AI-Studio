@@ -153,6 +153,21 @@ class PhoneVisualPreviewJvmTest {
     }
 
     @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
+    fun landscapeLiquidSettings() {
+        capture("landscape-liquid-settings") {
+            TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(40)) {
+                LandscapeFrame(com.example.model.MainTab.HOME) {
+                    com.example.ui.screens.SettingsMainScreen(uiState = TrainPilotUiState(selectedPaletteId = 40),
+                        strings = strings, onBack = {}, onOpenPalettePicker = {}, onSelectPalette = {},
+                        onSelectLanguage = {}, onCycleRestTimer = {}, onToggleSoundAlert = {},
+                        onToggleProgressionModal = {}, onToggleVibration = {}, onNavigateToSubScreen = {}, onShowBanner = {})
+                }
+            }
+        }
+        compose.onNodeWithTag("settings_category_CLOUD").assertIsSelected()
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
     fun landscapeLiveRail() {
         capture("landscape-live") {
             LandscapeFrame(com.example.model.MainTab.HOME) { HomeWithLiveBar(workout(phoneControls = true)) }

@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.Lifecycle
@@ -68,6 +69,8 @@ internal object GlassScene {
         38 to listOf(265f, 245f, 310f, 183f), // Amethyst: violet / indigo / magenta / cyan
         39 to listOf(350f, 326f, 300f, 215f) // Rose: coral / pink / magenta / cobalt
     )
+    fun satin(palette: TrainPilotPalette) = palette.isLiquidGlass && palette.key == "glass_amber"
+
     // The multicolor Graphite preset retained its original blue page base when
     // the living scene was replaced. Its solid chrome must instead follow the
     // scene's violet light, while the actual page base and saved key stay intact.
@@ -305,6 +308,12 @@ internal fun DrawScope.drawGlassSceneCompose(palette: TrainPilotPalette, scene: 
     } else {
         for (brush in cache.blobBrushes(palette, origin, sceneWidth, sceneHeight, scene?.seconds ?: 0f, cap))
             drawRect(brush)
+        if (GlassScene.satin(palette)) {
+            val waves = cache.satin(sceneWidth, sceneHeight, cap)
+            translate(-origin.x, -origin.y) {
+                for (band in waves) drawPath(band.path, band.brush, style = band.stroke)
+            }
+        }
     }
     // One continuous page light falloff, also captured by every lens. Not a navbar panel.
     drawRect(cache.topShadeBrush(origin.y, sceneHeight))

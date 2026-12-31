@@ -104,7 +104,11 @@ private fun Modifier.glassSceneModifier(palette: TrainPilotPalette, shape: Shape
                     // No AGSL: API 31–32, compile failure or an active measurement screen paint the guarded
                     // Compose backdrop (cards: limited to the glass backdrop cap) + the thin white-ish tint +
                     // the vector rim. API < 31 / software: the previous opaque gradient + paint.
-                    if (path == null) { if (!paintComposeScene(GlassScene.lumaCap)) drawRect(fallback) } else clipPath(path) {
+                    if (path == null) { if (!paintComposeScene(GlassScene.lumaCap)) {
+                            if (GlassScene.satin(palette) && scene?.imageBitmap == null)
+                                drawGlassSceneCompose(palette, scene, origin.value, sceneWidth, sceneHeight)
+                            else drawRect(fallback)
+                        } } else clipPath(path) {
                         if (paintComposeScene(optics.backdropCap)) drawRect(GlassOptics.TINT.copy(alpha = optics.coat))
                         else {
                             drawRect(fallback)
@@ -188,7 +192,10 @@ internal fun Modifier.trainPilotGlassRim(palette: TrainPilotPalette, shape: Shap
         val light = Color.White.copy(alpha = strength)
         val mid = Color.White.copy(alpha = strength * .40f)
         val dim = Color.White.copy(alpha = strength * .27f)
-        val shine = if (role == GlassMaterialRole.Button || role == GlassMaterialRole.Selection) {
+        val shine = if (prism && GlassScene.satin(palette)) {
+            Brush.linearGradient(0f to light, .22f to Color(0xFFFFD6B2).copy(alpha = strength),
+                .45f to dim, .71f to mid, .92f to light, 1f to dim, end = Offset(size.width, size.height))
+        } else if (role == GlassMaterialRole.Button || role == GlassMaterialRole.Selection) {
             Brush.linearGradient(0f to light, .55f to mid, 1f to dim,
                 end = Offset(size.width * .70f, size.height))
         } else if (tileEdge) {

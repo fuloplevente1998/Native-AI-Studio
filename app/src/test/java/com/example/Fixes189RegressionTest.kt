@@ -149,7 +149,10 @@ class Fixes189RegressionTest {
         assertTrue(src("ui/components/common/ScrollHelpers.kt").contains("indicatorBottomPadding + LocalGlassBottomInset.current"))
         val root = src("MainActivity.kt")
         assertTrue(root.contains("bottomBarShown = chrome.navAtBottom"))
-        assertTrue(root.contains("+ glassBottomInset"))
+        assertTrue(root.contains("WorkoutLiveHost(") && root.contains("glassBottomInset = glassBottomInset"))
+        val live = src("ui/components/ActiveWorkoutLiveBar.kt")
+        assertTrue(live.contains("66.dp else 14.dp) + glassBottomInset"))
+        assertTrue(live.contains("top = glassTopInset + 4.dp, bottom = glassBottomInset + 4.dp"))
         assertTrue(root.contains(".padding(bottom = glassBottomInset)"))
     }
 
