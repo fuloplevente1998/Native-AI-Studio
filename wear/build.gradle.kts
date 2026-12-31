@@ -17,7 +17,7 @@ android {
         manifestPlaceholders["trainPilotSurfaceLabel"] = "TrainPilot"
         minSdk = 30
         targetSdk = 36
-        versionCode = 289502 // Play scheme: release 2895, Wear suffix 02
+        versionCode = 289602 // Play scheme: release 2896, Wear suffix 02
         versionName = "1.9.0-test631"
         // Debug-only visual preview instrumentation (trainpilot-wear-visual-preview.yml); no release effect.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -1,8 +1,9 @@
-# TrainPilot 1.9.0 – fekvő nézet, negyedik készülékpróba
+# TrainPilot 1.9.0 – fekvő nézet, ötödik készülékpróba
 
 Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. A -test<PR> aláírt APK-pár külön csomagként (com.TrainPilot.com.sandbox, TrainPilot Test) települ. Az éles verzió megtartja az eredeti csomagazonosítót.
 
-## A 289500 / 289502 tesztpár
+## A 289600 / 289602 tesztpár
+- A gyakorlatvideók a könyvtár indítógombjával közös ▶ kapszulát használnak. A könyvtár listájában ez továbbra is edzést indít, a videó a ⋮ menüben van. Ellenőrizd az offline klipet és a YouTube-forrást edzés közben és a részleteknél is.
 - A Programokban a gyakorlatnév saját sort, a videó ikon külön érintési területet kapott. Ellenőrizd a súly nélküli és egyoldalas gyakorlatokat és a videóforrásokat. A Kezdőlap és a Beállítások görgethető törzsében az üvegpanelek külön fénytörés nélkül készülnek. Hasonlítsd össze a görgetést az előző tesztpárral.
 - Fekvő módban a fő blokkokat a bal oldali listán húzd át, a belső csempéket a jobb oldali előnézetben rendezd. Próbáld ki a mentést, visszaállítást és elvetést.
 - A naptár hathetes hónappal is a rendelkezésre álló helyhez igazodik. Nagy betűnél és alacsony ablaknál továbbra is görgethető.

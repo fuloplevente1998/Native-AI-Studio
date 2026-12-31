@@ -39,7 +39,6 @@ internal fun ExerciseStartCapsule(
     width: Dp = 46.dp,
     height: Dp = 32.dp
 ) {
-    val palette = LocalTrainPilotPalette.current
     val shape = RoundedCornerShape(50)
     Box(
         contentAlignment = Alignment.Center,
@@ -48,16 +47,23 @@ internal fun ExerciseStartCapsule(
             .semantics { contentDescription = description }
             .testTag(tag)
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.size(width, height).clip(shape)
-                .background(palette.glassControlFill(palette.primary, GlassMaterialRole.Selection))
-                .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Selection) else Modifier)
-                .testTag("${tag}_visual")
-        ) {
-            Icon(if (swap) Icons.Default.SwapHoriz else Icons.Rounded.PlayArrow, contentDescription = null,
-                tint = if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary,
-                modifier = Modifier.size(if (swap) 20.dp else 22.dp))
-        }
+        ExerciseCapsuleFace(swap, width, height, Modifier.testTag("${tag}_visual"))
+    }
+}
+
+/** Non-interactive face for menu rows where the whole row handles the click. */
+@Composable
+internal fun ExerciseCapsuleFace(swap: Boolean, width: Dp, height: Dp, modifier: Modifier = Modifier) {
+    val palette = LocalTrainPilotPalette.current
+    val shape = RoundedCornerShape(50)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.size(width, height).clip(shape)
+            .background(palette.glassControlFill(palette.primary, GlassMaterialRole.Selection))
+            .then(if (palette.isLiquidGlass) Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Selection) else Modifier)
+    ) {
+        Icon(if (swap) Icons.Default.SwapHoriz else Icons.Rounded.PlayArrow, contentDescription = null,
+            tint = if (palette.isLiquidGlass) palette.textPrimary else palette.onPrimary,
+            modifier = Modifier.size(if (swap) 20.dp else 22.dp))
     }
 }

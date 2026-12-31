@@ -127,7 +127,6 @@ fun ExerciseDetailScreen(
                     SmallExerciseVideoButton(
                         exerciseName = exercise.localizedName(state.language),
                         exerciseId = exercise.id,
-                        reservedWidth = 184.dp,
                     )
                     Surface(
                         shape = SoftShape(12.dp),

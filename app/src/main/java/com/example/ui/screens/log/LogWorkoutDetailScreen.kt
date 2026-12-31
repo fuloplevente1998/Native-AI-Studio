@@ -281,7 +281,6 @@ fun LogWorkoutDetailScreen(
                                 }
                                 SmallExerciseVideoButton(
                                     exerciseName = exerciseName,
-                                    chooseSource = true,
                                     exerciseId = uiState.exercises.filter { it.nameHu.equals(exDetail.nameHu, ignoreCase = true) }.singleOrNull()?.id
                                 )
                                 Icon(

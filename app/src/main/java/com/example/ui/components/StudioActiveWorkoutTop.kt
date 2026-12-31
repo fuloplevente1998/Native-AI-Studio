@@ -139,7 +139,6 @@ internal fun StudioActiveExerciseTitleRow(
             SmallExerciseVideoButton(
                 exerciseName = name,
                 exerciseId = exerciseId,
-                reservedWidth = if (coachOwner != null && !coachExerciseId.isNullOrBlank()) 212.dp else 112.dp,
             )
             if (coachOwner != null && !coachExerciseId.isNullOrBlank()) StudioWorkoutCoachChip(coachExerciseId, coachOwner)
             val shape = SoftShape(12.dp)

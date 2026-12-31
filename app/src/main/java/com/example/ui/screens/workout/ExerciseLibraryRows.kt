@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.MoreVert
-import com.example.ui.components.ExerciseLibraryVideoIcon
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Icon
@@ -114,7 +113,7 @@ private fun ExerciseMoreMenu(ex: ExerciseItem, name: String, inQueue: Boolean, s
             val videoLabel = "${strings.videoLabel}: $name"
             TrainPilotMenuItem(
                 text = { Text(strings.videoLabel, color = palette.textPrimary) },
-                leadingIcon = { ExerciseLibraryVideoIcon() },
+                leadingIcon = { ExerciseCapsuleFace(false, 46.dp, 32.dp) },
                 onClick = { onOpenChange(false); openVideo(name, ex.id) },
                 modifier = Modifier.semantics { contentDescription = videoLabel }.testTag("exercise_video_btn_${name.hashCode()}")
             )

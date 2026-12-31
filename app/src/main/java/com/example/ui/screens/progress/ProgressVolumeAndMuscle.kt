@@ -463,7 +463,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                             }
                                                             SmallExerciseVideoButton(
                                                                 exerciseName = locPrName,
-                                                                compactIconOnly = true,
+                                                                offlineOnly = true,
                                                                 exerciseId = uiState.exercises.filter { it.nameHu.equals(pr.exerciseNameHu, ignoreCase = true) }.singleOrNull()?.id
                                                             )
                                                             Spacer(modifier = Modifier.width(6.dp))

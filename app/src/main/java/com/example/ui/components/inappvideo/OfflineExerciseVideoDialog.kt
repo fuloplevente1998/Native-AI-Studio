@@ -39,7 +39,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.ui.draw.alpha
+import com.example.ui.screens.ExerciseCapsuleFace
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.CircularProgressIndicator
@@ -266,8 +267,10 @@ private fun ExerciseVideoControls(playback: OfflineExercisePlayback, fullscreen:
     Row(Modifier.fillMaxWidth().clip(SoftShape(14.dp).contentSafeShape())
         .background(if (fullscreen) Color(0xFF171A22) else palette.surfaceElevated), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = playback::togglePlayback, enabled = ready, modifier = Modifier.testTag("exercise_video_play_pause")) {
-            Icon(if (playback.playing) Icons.Default.Pause else Icons.Default.PlayArrow, playLabel,
+            if (playback.playing) Icon(Icons.Default.Pause, playLabel,
                 tint = foreground.copy(alpha = if (ready) 1f else .45f))
+            else ExerciseCapsuleFace(false, 46.dp, 32.dp, Modifier.alpha(if (ready) 1f else .45f)
+                .semantics { contentDescription = playLabel })
         }
         Slider(value = seekPreview ?: playback.positionMs.toFloat(),
             onValueChange = { seekPreview = it },

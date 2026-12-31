@@ -351,7 +351,7 @@ internal fun ProgramEditorContent(
                                 EditorSummaryChips(listOf("${ex.defaultSets} × $reps", weightLabel, "${ex.defaultRestSec} s"),
                                     Modifier.weight(1f).testTag("editor_stats_${ex.id}")
                                         .clearAndSetSemantics { contentDescription = "${ex.defaultSets} × $reps, $loadDescription, ${ex.defaultRestSec} s" })
-                                SmallExerciseVideoButton(exerciseName = ex.localizedName(state.language), exerciseId = ex.id, chooseSource = true, compactIconOnly = true)
+                                SmallExerciseVideoButton(exerciseName = ex.localizedName(state.language), exerciseId = ex.id)
                                 Box(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
