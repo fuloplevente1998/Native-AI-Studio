@@ -59,9 +59,9 @@ class StudioProgramManagementControlsTest {
         fun bounds(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).getUnclippedBoundsInRoot()
         val video = "exercise_video_btn_${name.hashCode()}"
         val info = "editor_exercise_details_press"
-        assertTrue(bounds("editor_name_press").height < 30.dp)
-        assertTrue(bounds("editor_stats_press").height < 32.dp)
-        assertTrue(bounds(video).width == 48.dp && bounds(video).right <= bounds(info).left)
+        assertTrue(bounds("editor_name_press").bottom - bounds("editor_name_press").top < 30.dp)
+        assertTrue(bounds("editor_stats_press").bottom - bounds("editor_stats_press").top < 32.dp)
+        assertTrue(bounds(video).right - bounds(video).left == 48.dp && bounds(video).right <= bounds(info).left)
         compose.onNodeWithTag(info).performClick()
         assertEquals("press", details)
         compose.onNodeWithTag(video).performClick()
