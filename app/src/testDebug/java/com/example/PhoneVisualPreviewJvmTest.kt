@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -149,6 +150,33 @@ class PhoneVisualPreviewJvmTest {
                 com.example.ui.components.StudioWorkoutHandoverBar(workout(phoneControls = true, elapsedSeconds = elapsedSeconds), strings) {}
             }
             Box(Modifier.weight(1f)) { content() }
+        }
+    }
+
+    /** Design comparison only. Scope the text tint to the glyph, never the surrounding labels. */
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h276dp-land-xxhdpi")
+    fun videoTriangleTints() = capture("video-triangle-tints") {
+        val gold = com.example.ui.theme.TrainPilotPalettes.getById(40)
+        val choices = listOf("Világos" to gold.textPrimary, "Piros" to Color(0xFFFF3038), "Korall" to Color(0xFFFF7979))
+        TrainPilotTheme(gold) {
+            androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().background(Color(0xFF200E17)).padding(12.dp),
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceEvenly) {
+                for (tone in listOf(0xFF523833, 0xFF80243F, 0xFF341325)) {
+                    androidx.compose.foundation.layout.Row(
+                        Modifier.fillMaxWidth().background(Color(tone), androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
+                            .padding(vertical = 5.dp),
+                        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceEvenly) {
+                        for ((title, ink) in choices) {
+                            androidx.compose.foundation.layout.Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                androidx.compose.material3.Text(title, color = gold.textPrimary, style = androidx.compose.material3.MaterialTheme.typography.labelMedium)
+                                androidx.compose.runtime.CompositionLocalProvider(LocalTrainPilotPalette provides gold.copy(textPrimary = ink)) {
+                                    com.example.ui.screens.ExerciseStartCapsule(false, title, "preview_${tone}_$title", {})
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
