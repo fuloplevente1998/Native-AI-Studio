@@ -17,7 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.*
-import com.repforge.app.ui.theme.TrainPilotButton as Button
+import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -145,7 +145,7 @@ internal val LocalOpenWorkoutHealth = staticCompositionLocalOf<() -> Unit> { {} 
             if (message.isNotBlank()) Text(message, modifier = Modifier.testTag("live_health_result"))
         }
     }, confirmButton = {
-        Button(enabled = !busy && activity != null, onClick = {
+        TrainPilotGlassPrimaryButton(liveMaterial = false, enabled = !busy && activity != null, onClick = {
             busy = true; result = null; message = word("Lekérdezés…", "Querying…", "Abfrage läuft…", "Interogare…")
             scope.launch {
                 try {

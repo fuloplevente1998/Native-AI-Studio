@@ -251,6 +251,21 @@ class PhoneVisualPreviewJvmTest {
     }
 
     @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
+    fun landscapeLiquidLiveRail() {
+        val scene = wallpaper(40, true)
+        capture("landscape-liquid-live") {
+            androidx.compose.runtime.CompositionLocalProvider(LocalGlassScene provides scene) {
+                TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(40)) {
+                    LandscapeFrame(com.example.model.MainTab.HOME) {
+                        HomeWithLiveBar(workout(phoneControls = true, elapsedSeconds = 3723).copy(selectedPaletteId = 40))
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("live_workout_rail", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
     fun landscapeLiveRail() {
         capture("landscape-live") {
             LandscapeFrame(com.example.model.MainTab.HOME) { HomeWithLiveBar(workout(phoneControls = true)) }

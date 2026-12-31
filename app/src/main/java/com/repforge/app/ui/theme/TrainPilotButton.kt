@@ -167,3 +167,22 @@ fun TrainPilotTextButton(
         TextButton(onClick, modifier.glassPressMotion(source, enabled, shape, stretchOnDrag = true), enabled, shape, feedbackColors, elevation, border, contentPadding, source, content)
     }
 }
+
+/** Camera and gallery share a neutral drop, including in the frozen sheet window. */
+@Composable
+internal fun TrainPilotPhotoButton(
+    onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
+    shape: Shape = ButtonDefaults.shape, outlined: Boolean = false,
+    content: @Composable RowScope.() -> Unit
+) {
+    val p = LocalTrainPilotPalette.current
+    if (p.isLiquidGlass && enabled) {
+        TrainPilotOutlinedButton(onClick, modifier, shape = shape, content = content)
+    } else if (outlined) {
+        TrainPilotOutlinedButton(onClick, modifier, enabled, shape, colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = p.surfaceElevated, contentColor = p.textPrimary), content = content)
+    } else {
+        TrainPilotButton(onClick, modifier, enabled, shape, colors = ButtonDefaults.buttonColors(
+            containerColor = p.surfaceElevated, contentColor = p.textPrimary), content = content)
+    }
+}

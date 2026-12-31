@@ -65,8 +65,7 @@ import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Sync
-import com.repforge.app.ui.theme.TrainPilotButton as Button
-import androidx.compose.material3.ButtonDefaults
+import com.repforge.app.ui.theme.TrainPilotPhotoButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -258,7 +257,7 @@ fun HealthTabScreen(
                         )
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
+                        TrainPilotPhotoButton(
                             onClick = {
                                 try {
                                     pendingWeightPhoto = com.repforge.app.NativeWeightPhotos.prepare(context, measurement.id)
@@ -271,13 +270,12 @@ fun HealthTabScreen(
                             },
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("health_weight_photo_camera"),
                             shape = SoftShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = palette.surfaceElevated, contentColor = palette.textPrimary)
                         ) {
                             Icon(Icons.Default.PhotoCamera, contentDescription = null, tint = palette.primary)
                             Spacer(Modifier.width(6.dp))
                             Text(tr(uiState.language, "Kamera", "Camera", "Kamera", "Cameră"))
                         }
-                        Button(
+                        TrainPilotPhotoButton(
                             onClick = {
                                 try {
                                     pendingWeightPhoto = com.repforge.app.NativeWeightPhotos.prepare(context, measurement.id)
@@ -290,7 +288,6 @@ fun HealthTabScreen(
                             },
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("health_weight_photo_gallery"),
                             shape = SoftShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = palette.surfaceElevated, contentColor = palette.textPrimary)
                         ) {
                             Icon(Icons.Default.PhotoLibrary, contentDescription = null, tint = palette.primary)
                             Spacer(Modifier.width(6.dp))

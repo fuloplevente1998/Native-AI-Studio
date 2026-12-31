@@ -47,8 +47,7 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Pause
-import com.repforge.app.ui.theme.TrainPilotButton as Button
-import androidx.compose.material3.ButtonDefaults
+import com.repforge.app.ui.theme.TrainPilotPhotoButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -480,7 +479,7 @@ fun WorkoutSummaryScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Button(
+                        TrainPilotPhotoButton(
                             onClick = {
                                 try {
                                     pendingPhoto = com.repforge.app.NativeWorkoutPhotos.prepare(context,
@@ -496,10 +495,6 @@ fun WorkoutSummaryScreen(
                             },
                             enabled = !uiState.isSavingWorkout && !photoBusy,
                             shape = SoftShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = palette.surfaceElevated,
-                                contentColor = palette.textPrimary
-                            ),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(44.dp)
@@ -510,7 +505,7 @@ fun WorkoutSummaryScreen(
                             Text(tr(lang, "Kamera", "Camera", "Kamera", "Cameră"), fontWeight = FontWeight.SemiBold)
                         }
 
-                        Button(
+                        TrainPilotPhotoButton(
                             onClick = {
                                 try {
                                     pendingPhoto = com.repforge.app.NativeWorkoutPhotos.prepare(context,
@@ -526,10 +521,6 @@ fun WorkoutSummaryScreen(
                             },
                             enabled = !uiState.isSavingWorkout && !photoBusy,
                             shape = SoftShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = palette.surfaceElevated,
-                                contentColor = palette.textPrimary
-                            ),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(44.dp)

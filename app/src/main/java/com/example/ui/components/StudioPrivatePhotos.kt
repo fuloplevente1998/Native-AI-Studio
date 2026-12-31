@@ -8,9 +8,7 @@ import com.example.ui.theme.trainPilotGlassRim
 
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassTile
-import com.example.ui.theme.glassOverlayFill
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotScreenBackdrop
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -43,8 +41,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.PhotoLibrary
-import com.repforge.app.ui.theme.TrainPilotButton as Button
-import androidx.compose.material3.ButtonDefaults
+import com.repforge.app.ui.theme.TrainPilotPhotoButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -153,9 +150,6 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
         state.privatePhotoWorkoutId == null || (it.kind == "workout" && it.workoutId == state.privatePhotoWorkoutId)
     }
     val lang = state.language
-    val photoActionFill = if (palette.isLiquidGlass) {
-        lerp(palette.glassOverlayFill(palette.surfaceElevated), Color.Black, .22f).copy(alpha = .88f)
-    } else palette.surfaceElevated
     CompositionLocalProvider(LocalTrainPilotColors provides nativeColors) {
         Column(Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("private_photos_screen")
             .padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -198,7 +192,8 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                             )
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            com.repforge.app.ui.theme.TrainPilotOutlinedButton(
+                            TrainPilotPhotoButton(
+                                outlined = true,
                                 onClick = {
                                     try {
                                         pendingLoosePhoto = NativeLoosePhotos.prepare(context)
@@ -210,10 +205,6 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                     }
                                 },
                                 shape = SoftShape(12.dp),
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    containerColor = photoActionFill,
-                                    contentColor = palette.textPrimary
-                                ),
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                     .testTag("other_camera_button")
                             ) {
@@ -222,7 +213,8 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                 Text(trL(lang, "Kamera", "Camera", "Kamera", "Cameră"),
                                     style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                             }
-                            com.repforge.app.ui.theme.TrainPilotOutlinedButton(
+                            TrainPilotPhotoButton(
+                                outlined = true,
                                 onClick = {
                                     try {
                                         pendingLoosePhoto = NativeLoosePhotos.prepare(context)
@@ -234,10 +226,6 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                     }
                                 },
                                 shape = SoftShape(12.dp),
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    containerColor = photoActionFill,
-                                    contentColor = palette.textPrimary
-                                ),
                                 modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                                     .testTag("other_gallery_button")
                             ) {
@@ -320,10 +308,10 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Button(
+                            TrainPilotPhotoButton(
                                 onClick = {
                                     try {
-                                        val workoutId = state.privatePhotoWorkoutId ?: return@Button
+                                        val workoutId = state.privatePhotoWorkoutId ?: return@TrainPilotPhotoButton
                                         pendingPhoto = NativeJournalPhotos.prepare(context, workoutId, selectedCategory)
                                         photoError = false
                                         cameraLauncher.launch(photoRepo.prepareCameraCaptureIntent())
@@ -333,10 +321,6 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                     }
                                 },
                                 shape = SoftShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = photoActionFill,
-                                    contentColor = palette.textPrimary
-                                ),
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(42.dp)
@@ -347,10 +331,10 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                 Text(trL(lang, "Kamera", "Camera", "Kamera", "Cameră"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                             }
 
-                            Button(
+                            TrainPilotPhotoButton(
                                 onClick = {
                                     try {
-                                        val workoutId = state.privatePhotoWorkoutId ?: return@Button
+                                        val workoutId = state.privatePhotoWorkoutId ?: return@TrainPilotPhotoButton
                                         pendingPhoto = NativeJournalPhotos.prepare(context, workoutId, selectedCategory)
                                         photoError = false
                                         galleryLauncher.launch(photoRepo.createPickImageIntent())
@@ -360,10 +344,6 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                                     }
                                 },
                                 shape = SoftShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = photoActionFill,
-                                    contentColor = palette.textPrimary
-                                ),
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(42.dp)
