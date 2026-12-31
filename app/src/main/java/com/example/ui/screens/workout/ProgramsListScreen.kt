@@ -1,5 +1,4 @@
 package com.example.ui.screens
-
 import com.example.ui.theme.liquidViewport
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.components.TrainPilotListDivider
@@ -20,7 +19,6 @@ import com.example.ui.theme.markedSelectionPaint
 import com.example.ui.theme.markedSelectionSurface
 import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
-
 import com.example.ui.components.TrainPilotModalBottomSheet
 import com.example.ui.components.trainPilotAnimatedExpansion
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -30,7 +28,6 @@ import com.example.ui.components.trainPilotReorderItem
 import com.example.ui.components.TrainPilotDeleteButton
 import com.example.ui.components.TrainPilotRedCloseButton
 import com.example.ui.components.trainPilotSheetTopSafeArea
-
 import com.repforge.app.ui.theme.TrainPilotCardSpacing
 
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
@@ -663,7 +660,7 @@ fun ProgramsListScreen(
                     )
                 }
             },
-            bottom = {
+            bottom = if (landscape) null else {
         // FIXES 200: the action sits on the shared panel background (no own material, divider or corners);
         // the list fades out just above it instead of running under a separate bar.
         val singleAction = !state.programsTabCustomOnly
@@ -869,6 +866,8 @@ fun ProgramsListScreen(
         }
         if (landscape) {
             Row(Modifier.fillMaxSize().testTag("programs_landscape"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                ProgramSideActions(state.language, state.programsTabCustomOnly, strings.exercisePickerTitle,
+                    { showCreateCustomProgramDialog = true }, onOpenAddCustomExercise, onOpenExerciseLibrary)
                 Column(Modifier.weight(0.9f)) {
                     selector()
                     programs()

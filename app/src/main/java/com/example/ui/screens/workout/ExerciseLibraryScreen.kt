@@ -275,7 +275,7 @@ fun ExerciseLibraryScreen(
             (!state.favoriteExercisesOnly || ex.id in state.favoriteExerciseIds)
     } }
 
-    Column(
+    BoxWithConstraints(
         modifier = Modifier.fillMaxSize().padding(
             start = TrainPilotCardSpacing.ScreenGutter,
             end = TrainPilotCardSpacing.ScreenGutter,
@@ -283,6 +283,10 @@ fun ExerciseLibraryScreen(
             bottom = 8.dp
         )
     ) {
+        // Use the sheet's measured width. Keep room for a search field and full-size touch targets.
+        val wide = maxWidth >= 600.dp && com.example.ui.components.landscapeWindow()
+        val filterWidth = if (embedded) 272.dp else (maxWidth * .36f).coerceIn(224.dp, 304.dp)
+        val resultsWidth = if (wide) maxWidth - filterWidth - 10.dp else maxWidth
         val filters: @Composable () -> Unit = {
                 Surface(
                     shape = SoftShape(18.dp),
@@ -296,6 +300,7 @@ fun ExerciseLibraryScreen(
                         if (!embedded) {
                             SubScreenTopBar(
                                 title = if (state.exerciseSwapMode) strings.exercisePickerTitle else strings.exerciseLibraryTitle,
+                                headerInset = if (wide) 4.dp else if (com.example.ui.components.LocalTrainPilotInSheet.current) 12.dp else 0.dp,
                                 onBack = onBack,
                                 onOpenSettings = onOpenSettings,
                                 rightExtraContent = {
@@ -348,7 +353,7 @@ fun ExerciseLibraryScreen(
                             }
                         }
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
-                            val separateControls = maxWidth < 196.dp + 160.dp * fontScale ||
+                            val separateControls = wide || maxWidth < 196.dp + 160.dp * fontScale ||
                                 activeRegion != null || selectedEquipment != null || mineActive
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 if (separateControls) {
@@ -364,9 +369,14 @@ fun ExerciseLibraryScreen(
                                     filterActions()
                                 }
                                 val muscleLabel = trW(state.language, "Izomtérkép", "Muscle map", "Muskelkarte", "Hartă musculară")
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                                     verticalAlignment = Alignment.CenterVertically) {
-                                    TrainPilotFilterChip(
+                                    if (wide) {
+                                        com.example.ui.components.LandscapeIconAction(
+                                            activeRegion?.let { "$muscleLabel · ${it.label(state.language)}" } ?: muscleLabel,
+                                            Icons.Default.AccessibilityNew, "exercise_muscle_toggle",
+                                            selected = activeRegion != null) { musclePickerOpen = true }
+                                    } else TrainPilotFilterChip(
                                         selected = activeRegion != null, onClick = { musclePickerOpen = true },
                                         label = {
                                             Text(activeRegion?.let { "$muscleLabel · ${it.label(state.language)}" } ?: muscleLabel,
@@ -379,7 +389,7 @@ fun ExerciseLibraryScreen(
                                     )
                                     if (availableEquipment.isNotEmpty()) {
                                         ExerciseEquipmentPicker(state.language, availableEquipment, selectedEquipment,
-                                            modifier = Modifier.weight(1f), showIcon = !separateControls,
+                                            modifier = if (wide) Modifier.size(48.dp) else Modifier.weight(1f), showIcon = !separateControls, iconOnly = wide,
                                             myEquipment = onSaveMyEquipment?.let {
                                                 MyEquipmentPickerState(state.userGearConfigured, mineActive,
                                                     myEquipmentSummary(state.language, state.userWorkoutLocationHu,
@@ -395,11 +405,9 @@ fun ExerciseLibraryScreen(
                     }
                 }
         }
-        val wide = !embedded && !com.example.ui.components.LocalTrainPilotInSheet.current &&
-            com.example.ui.components.landscapeWindow()
         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (wide) {
-                Column(Modifier.weight(0.9f).verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                Column(Modifier.width(filterWidth).testTag("library_side_filters").verticalScroll(androidx.compose.foundation.rememberScrollState())) {
                     filters()
                 }
             }
@@ -482,7 +490,7 @@ fun ExerciseLibraryScreen(
                 onOpen = onSelectExercise, onToggleFavorite = onToggleFavorite, onStart = requestStart,
                 onAddToQueue = onAddExerciseToQueue, onRemoveFromQueue = onRemoveExerciseFromQueue,
                 onDelete = if (onDeleteCustomExercise != null) { ex -> pendingDelete = ex } else null)
-            val gridColumns = if (viewMode == ExerciseLibraryViewMode.GRID) ExerciseLibraryViewMode.gridColumns(fontScale) else 0
+            val gridColumns = if (viewMode == ExerciseLibraryViewMode.GRID) ExerciseLibraryViewMode.gridColumns(fontScale, if (wide) resultsWidth.value else 0f) else 0
             if (gridColumns > 0) {
                 val chunks = filtered.chunked(gridColumns)
                 items(chunks, key = { chunk -> "grid_${chunk.first().id}" }, contentType = { "exercise_grid" }) { chunk ->

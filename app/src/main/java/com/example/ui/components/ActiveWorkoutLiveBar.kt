@@ -22,6 +22,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import com.repforge.app.ui.theme.contentSafeShape
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -70,7 +72,7 @@ fun rememberWorkoutElapsed(state: TrainPilotUiState): Pair<String, Boolean> {
 
 // Reserve space for the rail before laying out routes and status messages. The
 // underlying screen stays at the same composition position across rotation.
-private val workoutRailWidth = 140.dp
+private val workoutRailWidth = 112.dp
 internal val LocalWorkoutRailInset = compositionLocalOf { 0.dp }
 
 @Composable
@@ -159,9 +161,9 @@ fun ActiveWorkoutLiveBar(
                 tint = palette.primary, modifier = Modifier.size(22.dp).testTag("live_bar_paused_icon"))
             else Box(Modifier.size(9.dp).clip(SoftShape(5.dp).contentSafeShape()).background(palette.success))
             Column(Modifier.weight(1f)) {
-                Text(elapsed, style = MaterialTheme.typography.titleMedium.copy(
+                TrainPilotFitText(elapsed, style = MaterialTheme.typography.titleMedium.copy(
                     fontFamily = com.repforge.app.ui.theme.TrainPilotNumericFont, fontFeatureSettings = "tnum"),
-                    fontWeight = FontWeight.Bold, color = palette.primary, maxLines = 1,
+                    fontWeight = FontWeight.Bold, color = palette.primary,
                     modifier = Modifier.testTag("live_bar_elapsed"))
                 Text((if (paused) lb(lang, "Szünetel", "Paused", "Pausiert", "În pauză") else lb(lang, "Fut", "In progress", "Läuft", "În curs")) +
                     (if (day.isNotBlank()) " · $day" else ""),
@@ -206,7 +208,17 @@ fun ActiveWorkoutLiveBar(
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp), content = status)
-                actions()
+                LandscapeIconAction(lb(lang, "Befejezés", "Finish", "Beenden", "Finalizare"),
+                    androidx.compose.material.icons.Icons.Rounded.Stop, "live_bar_finish",
+                    Modifier.align(Alignment.CenterHorizontally), enabled = enabled) { showFinish = true }
+                LandscapeIconAction(
+                    if (takeBack) lb(lang, "Visszavétel", "Take back", "Zurückholen", "Preia")
+                    else lb(lang, "Folytatás", "Continue", "Weiter", "Continuă"),
+                    if (takeBack) androidx.compose.material.icons.Icons.Rounded.PhoneAndroid
+                    else androidx.compose.material.icons.Icons.Rounded.PlayArrow,
+                    if (takeBack) "live_bar_take_back" else "live_bar_continue",
+                    Modifier.align(Alignment.CenterHorizontally), selected = true
+                ) { if (takeBack) onTakeBack() else onContinue() }
             }
         } else {
             Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),

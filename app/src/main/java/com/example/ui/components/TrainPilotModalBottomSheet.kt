@@ -81,6 +81,7 @@ internal fun TrainPilotModalBottomSheet(
     cacheFrozenScene: Boolean = false,
     /** 1.7.5: a floating sheet keeps the 12 dp page margin and a 26 dp corner on all sides. */
     floating: Boolean = false,
+    wideLibrary: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = if (floating) com.repforge.app.ui.theme.SoftShape(26.dp) else BottomSheetDefaults.ExpandedShape
@@ -103,6 +104,7 @@ internal fun TrainPilotModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = if (floating) modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp) else modifier,
         sheetState = sheetState,
+        sheetMaxWidth = if (wideLibrary) 960.dp else BottomSheetDefaults.SheetMaxWidth,
         shape = shape,
         containerColor = fill,
         tonalElevation = androidx.compose.ui.unit.Dp(0f),

@@ -41,8 +41,6 @@ import com.repforge.app.ui.theme.trainPilotBorder
 
 import androidx.compose.foundation.background
 import com.example.ui.theme.GlassScene
-import com.example.ui.theme.goldGlassEdge
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,8 +71,8 @@ import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.VerticalDivider
-import com.example.ui.theme.markedSelectionPaint
-import com.example.ui.theme.markedSelectionSurface
+import com.example.ui.theme.selectionColors
+import com.example.ui.theme.glassHeaderControl
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import com.repforge.app.ui.theme.TrainPilotButton as Button
@@ -534,12 +532,8 @@ private fun SettingsCategories(
     bottomInset: androidx.compose.ui.unit.Dp
 ) {
     val palette = LocalTrainPilotPalette.current
-    val paint = androidx.compose.runtime.remember(palette) { palette.markedSelectionPaint() }
+    val paint = androidx.compose.runtime.remember(palette) { palette.selectionColors() }
     val satin = GlassScene.satin(palette)
-    val peach = androidx.compose.runtime.remember {
-        Brush.verticalGradient(0f to Color(0xFFFFAB91), .22f to Color(0xFFFFD1AF),
-            .62f to Color(0xFFFFE3C9), 1f to Color(0xFFFFB990))
-    }
     LazyColumn(
         state = panel.categoryList,
         modifier = Modifier.fillMaxSize().testTag("settings_categories"),
@@ -574,9 +568,8 @@ private fun SettingsCategories(
                 }
                 val marked = active && palette.isLiquidGlass
                 val frame = when {
-                    satin && active -> Modifier.goldGlassEdge(palette, shape, shadow = true).background(peach, shape).border(1.dp, Color(0xFFFFF1D9), shape)
+                    marked -> Modifier.glassHeaderControl(palette, shape, GlassMaterialRole.Selection)
                     satin -> Modifier
-                    marked -> Modifier.markedSelectionSurface(paint, shape)
                     active -> Modifier
                     palette.isLiquidGlass -> Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Button)
                     else -> Modifier.trainPilotBorder(1.dp, palette.sectionBorder, shape)
@@ -601,8 +594,7 @@ private fun SettingsCategories(
                     Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         val tint = when {
-                            satin && active -> Color(0xFF36101D)
-                            marked -> paint.onFill
+                            marked -> paint.foreground
                             active -> palette.onPrimary
                             else -> palette.textPrimary
                         }

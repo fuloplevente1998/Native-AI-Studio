@@ -143,7 +143,8 @@ fun WeeklyGoalsCompact(
                 else Modifier.healthDetailsToggle(expanded, lang, shape, onOpen)
             )) {
         val headerPadding = if (expanded == true) PaddingValues(start = 12.dp, end = 6.dp, top = 3.dp, bottom = 3.dp)
-            else PaddingValues(start = 16.dp, end = 10.dp, top = 12.dp, bottom = 12.dp)
+            else if (expanded == false) PaddingValues(start = 16.dp, end = 10.dp, top = 12.dp, bottom = 12.dp)
+            else PaddingValues(start = 16.dp, end = 10.dp, top = 7.dp, bottom = 5.dp)
         Row(Modifier.padding(headerPadding), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {

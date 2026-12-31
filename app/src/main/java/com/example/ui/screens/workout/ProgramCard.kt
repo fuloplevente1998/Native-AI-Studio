@@ -29,6 +29,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.automirrored.filled.ViewList
+import com.example.ui.components.LandscapeIconAction
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Home
@@ -65,7 +71,6 @@ import com.example.ui.components.programEquipmentSummary
 import com.example.ui.components.programEquipmentCategoryLabel
 import com.example.localization.LocalTrainPilotStrings
 import com.example.ui.theme.LocalTrainPilotPalette
-import com.repforge.app.ui.theme.TrainPilotOutlinedButton
 
 @Composable
 internal fun ProgramCardContent(
@@ -321,11 +326,10 @@ internal fun ProgramLandscapeDetails(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(program.localizedName(language), Modifier.weight(1f).testTag("programs_detail_title"),
                     color = palette.textPrimary, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                TrainPilotOutlinedButton(onClick = onToggleEdit,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("programs_detail_edit")) {
-                    Text(if (editing) trW(language, "Bezárás", "Close", "Schließen", "Închide")
-                        else trW(language, "Szerkesztés", "Edit", "Bearbeiten", "Editează"))
-                }
+                com.example.ui.components.LandscapeIconAction(
+                    if (editing) trW(language, "Bezárás", "Close", "Schließen", "Închide")
+                    else trW(language, "Szerkesztés", "Edit", "Bearbeiten", "Editează"),
+                    if (editing) Icons.Default.Close else Icons.Default.Edit, "programs_detail_edit", onClick = onToggleEdit)
             }
             ProgramCardEditorContent(program, language, "landscape_") {
                 if (editing) editor() else {
@@ -444,4 +448,24 @@ internal fun programDetailsLocationAndEquipment(
         rawEquipment
     }
     return locationValue to equipmentValue
+}
+
+@Composable
+internal fun ProgramSideActions(
+    language: AppLanguage, custom: Boolean, pickerTitle: String,
+    onCreate: () -> Unit, onOpenAddCustomExercise: () -> Unit, onOpenExerciseLibrary: () -> Unit
+) {
+    Column(Modifier.verticalScroll(rememberScrollState()).testTag("programs_side_actions"),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        LandscapeIconAction(trW(language, "Új program", "New program", "Neues Programm", "Program nou"),
+            Icons.Default.Add, "programs_create_custom_program_button", selected = true) {
+            onCreate()
+        }
+        if (custom) {
+            LandscapeIconAction(trW(language, "Új gyakorlat", "New exercise", "Neue Übung", "Exercițiu nou"),
+                Icons.Default.FitnessCenter, "programs_create_custom_exercise_button", onClick = onOpenAddCustomExercise)
+            LandscapeIconAction(pickerTitle, Icons.AutoMirrored.Filled.ViewList,
+                "programs_exercise_picker", onClick = onOpenExerciseLibrary)
+        }
+    }
 }

@@ -73,21 +73,25 @@ internal fun ExerciseEquipmentPicker(
     selected: ExerciseEquipmentFilter?,
     modifier: Modifier = Modifier,
     showIcon: Boolean = true,
+    iconOnly: Boolean = false,
     myEquipment: MyEquipmentPickerState? = null,
     onSelect: (ExerciseEquipmentFilter?) -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
     val selection = palette.selectionColors()
     var expanded by remember { mutableStateOf(false) }
+    val isSelected = selected != null || myEquipment?.selected == true
+    val equipmentLabel = if (myEquipment?.selected == true)
+        trW(language, "Felszerelés · Az enyém", "Equipment · Mine", "Ausrüstung · Meine", "Echipament · Al meu")
+        else selected?.label(language) ?: trW(language, "Felszerelés", "Equipment", "Ausrüstung", "Echipament")
     Box(modifier) {
-        TrainPilotFilterChip(
+        if (iconOnly) com.example.ui.components.LandscapeIconAction(equipmentLabel, Icons.Default.FitnessCenter,
+            "exercise_equipment_filter", selected = isSelected) { expanded = true }
+        else TrainPilotFilterChip(
             onClick = { expanded = true },
-            selected = selected != null || myEquipment?.selected == true,
-            label = { Text(when {
-                myEquipment?.selected == true -> trW(language, "Felszerelés · Az enyém", "Equipment · Mine",
-                    "Ausrüstung · Meine", "Echipament · Al meu")
-                else -> selected?.label(language) ?: trW(language, "Felszerelés", "Equipment", "Ausrüstung", "Echipament")
-            }, fontSize = MaterialTheme.typography.labelMedium.fontSize, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+            selected = isSelected,
+            label = { Text(equipmentLabel, fontSize = MaterialTheme.typography.labelMedium.fontSize,
+                maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
             leadingIcon = { if (showIcon) Icon(Icons.Default.FitnessCenter, null, modifier = Modifier.size(18.dp)) },
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("exercise_equipment_filter"),
             liveGlass = false, prominentSelection = true, contentSpacing = 3.dp, horizontalPadding = 8.dp
