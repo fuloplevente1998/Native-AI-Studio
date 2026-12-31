@@ -278,6 +278,16 @@ internal object GlassShaderSource {
         layout(color) uniform half4 tone2;
         layout(color) uniform half4 tone3;
 
+        // A narrow crest with a deeper shadow below it, in page coordinates.
+        float3 foldLight(float3 c, float delta, float strength) {
+            float d = abs(delta);
+            float shade = 1.0 - smoothstep(0.075, delta > 0.0 ? 0.18 : 0.24, d);
+            float glow = 1.0 - smoothstep(0.008, delta > 0.0 ? 0.075 : 0.10, d);
+            c = mix(c, float3(0.15, 0.0, 0.09), strength * 0.9 * shade);
+            c = mix(c, float3(0.99, 0.09, 0.38), strength * glow);
+            return mix(c, float3(1.0, 0.38, 0.44), strength * (1.0 - smoothstep(0.0, 0.016, d)));
+        }
+
         float3 addBlob(float3 c, float2 p, float4 b, half4 tone) {
             float2 d = (p - b.xy) / max(b.z, 1.0);
             float w = clamp(b.w * (1.0 - smoothstep(0.20, 1.0, length(d))), 0.0, 1.0);
@@ -298,12 +308,9 @@ internal object GlassShaderSource {
                 float x = clamp(p.x / screen.x, 0.0, 1.0);
                 float y = 1.0 - x;
                 float4 basis = float4(y*y*y, 3.0*y*y*x, 3.0*y*x*x, x*x*x);
-                float d = abs(v - dot(basis, float4(0.98, 0.59, 1.12, 0.37)));
-                float u = abs(v - dot(basis, float4(0.44, -0.06, 0.54, 0.08)));
-                float k = 0.28 + 0.72 * smoothstep(0.12, 0.84, x);
-                c = mix(c, float3(0.27, 0.035, 0.14), 0.52 * (1.0 - smoothstep(0.0, 0.27, min(d,u))));
-                c = mix(c, float3(0.86, 0.086, 0.31), k * (1.0 - smoothstep(0.0, 0.135, min(d, 1.8*u+0.06))));
-                c = mix(c, float3(1.0, 0.57, 0.43), k * (1.0 - smoothstep(0.0, 0.025, min(d, 1.6*u+0.015))));
+                c = foldLight(c, v - dot(basis, float4(0.44, -0.06, 0.54, 0.08)), 0.48);
+                c = foldLight(c, v - dot(basis, float4(0.99, 1.16, 0.72, 0.31)), 0.72 + 0.28*x);
+                c = foldLight(c, v - dot(basis, float4(1.42, 0.65, 1.26, 0.56)), 0.95 * smoothstep(0.27, 0.59, x));
             }
             return half4(half3(finish(c, v)), 1.0);
         }

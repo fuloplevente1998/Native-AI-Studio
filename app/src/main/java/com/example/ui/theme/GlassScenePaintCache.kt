@@ -33,25 +33,33 @@ internal class GlassScenePaintCache {
         private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
             color = android.graphics.Color.WHITE
         }
-        private val steps = 64
+        private val steps = 96
+        private val layers = 3
         private val stops = floatArrayOf(-.24f, -.10f, -.045f, -.016f, -.004f, 0f, .008f, .025f, .075f, .18f)
-        private val points = FloatArray(2 * (steps + 1) * stops.size * 2)
+        private val points = FloatArray(layers * (steps + 1) * stops.size * 2)
         private val colors = IntArray(points.size / 2)
-        private val triangles = ShortArray(2 * steps * (stops.size - 1) * 6)
+        private val triangles = ShortArray(layers * steps * (stops.size - 1) * 6)
 
         init {
-            val wine = GlassScene.guard(Color(0xFF450924), cap)
-            val berry = GlassScene.guard(Color(0xFFDC164F), cap)
-            val peach = GlassScene.guard(Color(0xFFFF926E), cap)
+            val wine = GlassScene.guard(Color(0xFF260017), cap)
+            val berry = GlassScene.guard(Color(0xFFFC1762), cap)
+            val peach = GlassScene.guard(Color(0xFFFF6171), cap)
             val tones = listOf(wine, wine, berry, berry, peach, peach, berry, berry, wine, wine)
-            val opacity = floatArrayOf(0f, .46f, .42f, .83f, .82f, 1f, .95f, .58f, .34f, 0f)
+            val opacity = floatArrayOf(0f, .82f, .50f, .89f, .92f, 1f, .95f, .70f, .90f, 0f)
             var cursor = 0
-            for (layer in 0..1) for (i in 0..steps) {
+            for (layer in 0 until layers) for (i in 0..steps) {
                 val x = i.toFloat() / steps
                 val y = 1f - x
-                val v = if (layer == 0) .44f*y*y*y - .18f*y*y*x + 1.62f*y*x*x + .08f*x*x*x
-                    else .98f*y*y*y + 1.77f*y*y*x + 3.36f*y*x*x + .37f*x*x*x
-                val strength = if (layer == 0) .32f else .28f + .72f * (x / .84f).coerceAtMost(1f)
+                val v = when (layer) {
+                    0 -> .44f*y*y*y - .18f*y*y*x + 1.62f*y*x*x + .08f*x*x*x
+                    1 -> .99f*y*y*y + 3.48f*y*y*x + 2.16f*y*x*x + .31f*x*x*x
+                    else -> 1.42f*y*y*y + 1.95f*y*y*x + 3.78f*y*x*x + .56f*x*x*x
+                }
+                val strength = when (layer) {
+                    0 -> .48f
+                    1 -> .72f + .28f*x
+                    else -> .95f * ((x - .27f) / .32f).coerceIn(0f, 1f)
+                }
                 for (j in stops.indices) {
                     val n = (layer * (steps + 1) + i) * stops.size + j
                     points[2*n] = width*x
