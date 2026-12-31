@@ -101,6 +101,26 @@ class PhoneVisualPreviewJvmTest {
                 ExerciseSetItem(2, 12.5f, 12, 2, false, id = "demo-2"),
                 ExerciseSetItem(3, 12.5f, 12, 2, false, id = "demo-3")))
     }
+    @Test
+    fun silverWorkoutFinishAndDiscard() {
+        compose.setContent {
+            TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(33)) {
+                androidx.compose.runtime.CompositionLocalProvider(com.example.ui.theme.LocalGlassOpticsEnabled provides false) {
+                    PageBackground {
+                        com.example.ui.components.WorkoutFinishSheet(
+                            language = AppLanguage.HU, enabled = true, completedSets = 0, totalSets = 3,
+                            elapsedLabel = "", tagPrefix = "preview", onFinish = {}, onDiscard = {}, onDismiss = {})
+                    }
+                }
+            }
+        }
+        val keepTraining = compose.onNodeWithTag("preview_finish_continue").assertIsDisplayed()
+        writeFrame("silver-workout-finish", keepTraining.fetchSemanticsNode())
+        compose.onNodeWithTag("preview_finish_discard").performClick()
+        val confirm = compose.onNodeWithTag("preview_discard_confirm").assertIsDisplayed()
+        writeFrame("silver-workout-discard", confirm.fetchSemanticsNode())
+    }
+
 
     private fun capture(name: String, content: @Composable () -> Unit) {
         compose.setContent { TrainPilotTheme { PageBackground { content() } } }

@@ -59,7 +59,7 @@ class Fixes198RegressionTest {
     @Test fun keepTrainingCoversTheDockOnLiquidAndTheDockLineIsFlatOnly() {
         val bar = src("com/example/ui/components/ActiveWorkoutBottomBar.kt")
         val sheet = bar.substringAfter("fun WorkoutFinishSheet(")
-        assertTrue(sheet.contains("containerColor = palette.surfaceElevated.copy(alpha = .94f)"))
+        assertTrue(sheet.contains(".liquidWindowMaterial(palette, continueShape, GlassMaterialRole.Button)"))
         assertTrue(sheet.contains("_finish_continue"))
         val dock = bar.substringAfter("fun Modifier.activeWorkoutDockFrame(")
         assertTrue(dock.substringBefore("drawLine(").contains("if (!glass)"))

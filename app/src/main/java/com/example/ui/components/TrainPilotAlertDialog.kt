@@ -1,9 +1,7 @@
 package com.example.ui.components
-import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.LocalGlassOverlay
 import com.example.ui.theme.sheetUsesGlass
-import com.example.ui.theme.glassOverlayFill
-import com.example.ui.theme.trainPilotGlassRim
+import com.example.ui.theme.liquidWindowMaterial
 import com.example.ui.theme.LocalGlassOpticsEnabled
 import com.example.ui.theme.KyantGlass
 import com.example.ui.theme.KyantWindowOverlay
@@ -69,7 +67,7 @@ internal fun TrainPilotAlertDialog(
                         .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * maxHeightFraction)
                         .then(overlay)
                         .then(if (workoutEditor) Modifier.trainPilotSoftGlow(p.primary, shape, 4.dp)
-                            else if (glass) Modifier.trainPilotGlassRim(p, shape, GlassMaterialRole.Overlay)
+                            else if (glass) Modifier
                             else Modifier.trainPilotSoftGlow(p.primary, shape, 4.dp)
                                 .trainPilotFrame(TrainPilotFrames.page(p.sectionBorder, p.primary), shape))) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -104,12 +102,12 @@ internal fun TrainPilotAlertDialog(
         // Only the explicitly opted-in workout dialog gets the static local lens. The
         // measurement cards and the general optics gate remain untouched.
         val workoutOptics = workoutEditor && LocalGlassChromeUnderlap.current && !LocalGlassPowerSave.current
-        if (glass && (LocalGlassOpticsEnabled.current || workoutOptics) && KyantGlass.active(p)) {
+        if (glass && !LocalGlassPowerSave.current && (LocalGlassOpticsEnabled.current || workoutOptics) && KyantGlass.active(p)) {
             KyantWindowOverlay(p, shape, staticSheet = workoutEditor) { overlay -> panel(overlay, Color.Transparent) }
         } else {
             CompositionLocalProvider(LocalGlassOverlay provides glass) {
-                panel(Modifier, if (workoutEditor) workoutEditorFill(p, background)
-                    else if (glass) p.glassOverlayFill(background) else background)
+                panel(if (glass) Modifier.liquidWindowMaterial(p, shape) else Modifier,
+                    if (glass) Color.Transparent else if (workoutEditor) workoutEditorFill(p, background) else background)
             }
         }
     }

@@ -21,10 +21,10 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalTrainPilotPalette
-import com.example.ui.theme.glassOverlayFill
+import com.example.ui.theme.liquidWindowMaterial
 import com.repforge.app.ui.theme.trainPilotPressIndication
 
-/** Popup windows use a single bounded matte fill: no capture, blur or per-row lens. */
+/** Popup windows share the static Liquid surface. */
 @Composable
 internal fun TrainPilotDropdownMenu(
     expanded: Boolean,
@@ -38,10 +38,11 @@ internal fun TrainPilotDropdownMenu(
 ) {
     val p = LocalTrainPilotPalette.current
     if (p.isLiquidGlass) {
+        val popupShape = shape ?: SoftShape(12.dp)
         DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest,
-            modifier = modifier, scrollState = scrollState,
-            shape = shape ?: SoftShape(12.dp),
-            containerColor = p.glassOverlayFill(p.surfaceCard), tonalElevation = 0.dp,
+            modifier = modifier.liquidWindowMaterial(p, popupShape), scrollState = scrollState,
+            shape = popupShape,
+            containerColor = Color.Transparent, tonalElevation = 0.dp,
             border = border ?: BorderStroke(1.dp, p.cardBorder.copy(alpha = .60f))) {
             CompositionLocalProvider(LocalContentColor provides p.textPrimary) { content() }
         }
@@ -66,10 +67,12 @@ internal fun WorkoutEditorDropdownMenu(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val p = LocalTrainPilotPalette.current
+    val popupShape = SoftShape(14.dp)
     DropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest,
-        modifier = modifier, scrollState = scrollState,
-        shape = SoftShape(14.dp),
-        containerColor = workoutEditorFill(p, p.surfaceElevated), tonalElevation = 0.dp,
+        modifier = modifier.liquidWindowMaterial(p, popupShape), scrollState = scrollState,
+        shape = popupShape,
+        containerColor = if (p.isLiquidGlass) Color.Transparent else workoutEditorFill(p, p.surfaceElevated),
+        tonalElevation = 0.dp,
         border = workoutEditorFrame(p)) {
         CompositionLocalProvider(LocalContentColor provides p.textPrimary) { content() }
     }

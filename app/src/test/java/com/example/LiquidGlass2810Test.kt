@@ -151,7 +151,7 @@ class LiquidGlass2810Test {
         assertTrue(dialog.substringBefore("Column(").contains("CalendarReplanSurface"))
         val replanSurface = src("ui/screens/workout/PlannerControls.kt").substringAfter("fun CalendarReplanSurface(")
         assertTrue(replanSurface.contains("KyantWindowOverlay(palette, shape, staticSheet = true)"))
-        assertTrue(replanSurface.contains("palette.glassOverlayFill(palette.surfaceCard)"))
+        assertTrue(replanSurface.contains("Modifier.liquidWindowMaterial(palette, shape)"))
     }
 
     @Test fun previousOpaquePathStaysForOldDevices() {

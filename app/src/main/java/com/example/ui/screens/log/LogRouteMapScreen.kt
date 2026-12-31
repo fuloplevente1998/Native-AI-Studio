@@ -34,7 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
+import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 import androidx.compose.material3.TextButton
 import com.repforge.app.ui.journal.RecordedKilometers
 import kotlinx.coroutines.Dispatchers
