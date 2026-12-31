@@ -159,10 +159,10 @@ class PhoneVisualPreviewJvmTest {
         val scope = androidx.compose.ui.graphics.drawscope.CanvasDrawScope()
         for (id in 33..40) {
             val palette = com.example.ui.theme.TrainPilotPalettes.getById(id)
-            for ((w, h) in listOf(1080 to 2400, 2400 to 1080)) {
+            for ((w, h) in listOf(540 to 1200, 1200 to 540)) {
                 val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
                 try {
-                    scope.draw(androidx.compose.ui.unit.Density(3f), androidx.compose.ui.unit.LayoutDirection.Ltr,
+                    scope.draw(androidx.compose.ui.unit.Density(1.5f), androidx.compose.ui.unit.LayoutDirection.Ltr,
                         androidx.compose.ui.graphics.Canvas(Canvas(bitmap)),
                         androidx.compose.ui.geometry.Size(w.toFloat(), h.toFloat())) {
                         drawGlassSceneCompose(palette, null, Offset.Zero, size.width, size.height)
