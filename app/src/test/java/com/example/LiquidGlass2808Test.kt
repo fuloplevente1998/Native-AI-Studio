@@ -100,7 +100,7 @@ class LiquidGlass2808Test {
             assertTrue(file, text.contains(".glassTouchBubble(source, enabled, shape"))
         }
         val actions = java.io.File("src/main/java/com/repforge/app/ui/theme/TrainPilotActionButtons.kt").readText()
-        assertTrue(actions.contains(".glassPressMotion(source, enabled, shape, stretchOnDrag = true)"))
+        assertTrue(actions.contains(".glassPressMotion(source, enabled, buttonShape, stretchOnDrag = true)"))
     }
 
     @Test fun localDomeRequiresEveryOpticalGateAndOnlyOneWindowOwner() {
