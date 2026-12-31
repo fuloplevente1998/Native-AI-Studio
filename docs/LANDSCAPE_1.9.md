@@ -1,8 +1,9 @@
-# TrainPilot 1.9.0 – fekvő nézet, tizedik készülékpróba
+# TrainPilot 1.9.0 – fekvő nézet, tizenegyedik készülékpróba
 
 Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. A -test<PR> aláírt APK-pár külön csomagként (com.TrainPilot.com.sandbox, TrainPilot Test) települ. Az éles verzió megtartja az eredeti csomagazonosítót.
 
-## A 290100 / 290102 tesztpár
+## A 290200 / 290202 tesztpár
+- Fekvő ismétléses, időzített és kétoldalas edzésnél az eszközváltó, az idő és a három művelet a közös alsó sávban van. Szűk helyen a sávon belül tördel. A Kezdőlap, Beállítások, Egészség, Naptár és Statisztika kijelölt csoportjai közös háttérlencsét kapnak. A sorok, mérési mezők és átméreteződő panelek könnyített rajzolást használnak.
 - A színes műveletgombok Liquid alatt kapszula alakot és a saját színükhöz igazodó üvegfelületet kapnak. Ellenőrizd az Edzés elvetése megerősítést, a Folytatom az edzést gombot, a lenyíló menüket és a naptár, a nyelvválasztó, valamint a videó ablakait. A külön ablakok sötét, fedő felületet és fényes peremet kapnak.
 - A Mai állapot otthoni csempéi sötétített üveget és közös háttérlencsét kapnak. Ellenőrizd a görgetést és az edzés felső, alsó és pihenőidős sávjait témaváltás és forgatás után. Fekvő kétoszlopos edzésnél a sávok külön helyet kapnak.
 - Fekvő módban az aktív edzés jobb sávja alapméreten 112 helyett 76 dp. Az idő külön sorba került, a 48 dp-s gombok megmaradtak. Próbáld egyórás edzésnél és nagy betűkkel is.

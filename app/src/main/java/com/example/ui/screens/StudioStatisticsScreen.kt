@@ -8,6 +8,7 @@ import com.example.ui.components.trainPilotListPanel
 
 
 import com.example.ui.theme.GlassScrollChrome
+import com.example.ui.theme.liquidViewport
 import com.example.ui.theme.glassHeaderMaterial
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -152,7 +153,8 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
             enabled = fixedTabs,
             rootInset = if (fixedTabs) topInset else 0.dp,
             localWindow = true,
-            panel = if (sharedPanel) Modifier.trainPilotListPanel().testTag("statistics_shared_panel") else null,
+            panel = if (sharedPanel) Modifier.liquidViewport(palette, SoftShape(24.dp))
+                .testTag("statistics_shared_panel") else null,
             wrapBody = sharedPanel,
             top = {
                 if (fixedTabs) {

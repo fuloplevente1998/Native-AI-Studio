@@ -32,6 +32,5 @@ internal fun Modifier.expandableGlassMaterial(palette: TrainPilotPalette, shape:
             settled = true
         }
     }
-    return if (expandableGlassIsLive(expanded, settled)) trainPilotGlassMaterial(palette, shape)
-    else liquidDropMaterial(palette, shape, GlassMaterialRole.Panel, live = false)
+    return liquidViewport(palette, shape, resizing = !expandableGlassIsLive(expanded, settled))
 }

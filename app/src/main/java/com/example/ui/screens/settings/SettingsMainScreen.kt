@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.screens.settings.SettingsCategory
@@ -20,7 +21,6 @@ import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.glassControlFill
 
 import com.example.ui.theme.glassStateTile
-import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.expandableGlassMaterial
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.glassTile
@@ -229,7 +229,7 @@ fun SettingsMainScreen(
             val panelShape = SoftShape(24.dp)
             val satin = GlassScene.satin(palette)
             Column(Modifier.weight(0.36f).padding(horizontal = gutter).padding(top = 6.dp + topInset)
-                .then(if (satin) Modifier.padding(bottom = 6.dp).trainPilotGlassMaterial(palette, panelShape)
+                .then(if (satin) Modifier.padding(bottom = 6.dp).liquidViewport(palette, panelShape)
                     .clip(panelShape).padding(horizontal = 6.dp, vertical = 4.dp) else Modifier)) {
                 SubScreenTopBar(title = strings.settingsTitle, onBack = onBack, onOpenSettings = {},
                     headerInset = if (satin) 10.dp else 0.dp)
@@ -357,7 +357,7 @@ fun SettingsMainScreen(
                 shape = SoftShape(18.dp),
                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                 modifier = Modifier
-                    .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                    .fillMaxWidth().liquidViewport(palette, SoftShape(18.dp))
                     .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
@@ -376,7 +376,7 @@ fun SettingsMainScreen(
         if (category == null || category == SettingsCategory.WORKOUT) item(key = "settings_workout", contentType = "section") {
             Surface(
                 shape = SoftShape(22.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(22.dp)).testTag("settings_workout_group")
+                modifier = Modifier.fillMaxWidth().liquidViewport(palette, SoftShape(22.dp)).testTag("settings_workout_group")
                     .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(22.dp))
             ) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -448,7 +448,7 @@ fun SettingsMainScreen(
             Surface(
                 shape = shape,
                 color = palette.glassCardFill(palette.surfaceCard),
-                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, shape)
+                modifier = Modifier.fillMaxWidth().liquidViewport(palette, shape)
                     .trainPilotBorder(1.dp, palette.sectionBorder, shape).testTag("settings_devices_actions")
             ) {
                 Column {
@@ -640,7 +640,7 @@ internal fun SettingsActionRowCard(
     val palette = LocalTrainPilotPalette.current
     val shape = SoftShape(if (inGroup) 8.dp else 18.dp)
     val panel = if (inGroup) Modifier else Modifier
-        .trainPilotGlassMaterial(palette, shape)
+        .liquidViewport(palette, shape)
         .trainPilotBorder(if (subtleBorder) 0.75.dp else 1.25.dp,
             if (subtleBorder) palette.cardBorder.copy(alpha = 0.45f) else palette.sectionBorder, shape)
         .clip(shape.contentSafeShape())

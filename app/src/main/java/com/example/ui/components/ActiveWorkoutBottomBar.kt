@@ -80,7 +80,8 @@ fun ActiveWorkoutBottomBar(
     onResume: (() -> Unit)? = null,
     /** Értesítés „Leállítás”: egyszer megnyitja a befejezés megerősítő lapot. */
     openFinishRequest: Boolean = false,
-    onFinishRequestConsumed: () -> Unit = {}
+    onFinishRequestConsumed: () -> Unit = {},
+    handover: (@Composable () -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
     var showFinish by rememberSaveable { mutableStateOf(false) }
@@ -143,13 +144,22 @@ fun ActiveWorkoutBottomBar(
         val right = maxOf(labelWidth(nextLabel, FontWeight.Bold), labelWidth(saveLabel, FontWeight.Bold)) + 24.dp
         val inline = left + middle + right + 16.dp <= maxWidth
         val stackNavigation = left + right + 8.dp > maxWidth
+        // Fit all controls in one row when both the measured labels and the device
+        // controls fit. Large text can wrap within the same bottom surface.
+        val handoverWidth = (maxWidth - left - middle - right - 28.dp).coerceIn(0.dp, 278.dp)
+        val combinedRow = handover != null && handoverWidth >= 224.dp
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (handover != null && !combinedRow) handover()
             if (!inline) finish(Modifier.fillMaxWidth())
             if (stackNavigation) {
                 previous(Modifier.fillMaxWidth())
                 next(Modifier.fillMaxWidth())
             } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically) {
+                if (combinedRow && handover != null) {
+                    Box(Modifier.width(handoverWidth)) { handover() }
+                    androidx.compose.material3.VerticalDivider(Modifier.size(1.dp, 36.dp), color = palette.cardBorder)
+                }
                 previous(Modifier.weight(left.value))
                 if (inline) finish(Modifier.weight(middle.value))
                 next(Modifier.weight(right.value))

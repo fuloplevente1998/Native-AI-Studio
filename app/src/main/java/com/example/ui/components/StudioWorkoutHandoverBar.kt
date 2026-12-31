@@ -93,7 +93,12 @@ internal fun workoutResumeAction(state: TrainPilotUiState, onResume: () -> Unit)
 /** Compact presentation only. The native ownership, ACK and command guards remain unchanged. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: LocalizedStrings, onToggle: () -> Unit) {
+internal fun StudioWorkoutHandoverBar(
+    state: TrainPilotUiState,
+    strings: LocalizedStrings,
+    inDock: Boolean = false,
+    onToggle: () -> Unit
+) {
     val palette = LocalTrainPilotPalette.current
     val banner = state.statusBannerMessage?.takeIf { it.isNotBlank() }
     if (!state.isWorkoutSessionActive && banner == null) return
@@ -207,14 +212,10 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val shape = SoftShape(26.dp)
     val fill = if (palette.isLiquidGlass) palette.glassTintedTile(selection.surface) else selection.surface
     val foreground = if (palette.isLiquidGlass) palette.textPrimary else selection.foreground
-    Surface(color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard, shape = SoftShape(14.dp),
-        border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.stroke(0.75.dp, palette.cardBorder)),
-        modifier = Modifier.fillMaxWidth()
-            .then(if (compact) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)) else Modifier)
-            .padding(horizontal = if (compact) 5.dp else 12.dp, vertical = 4.dp)
-            .paletteGradientChrome(palette, SoftShape(14.dp))
-            .testTag("workout_sticky_handover")) {
-        Column(Modifier.padding(horizontal = 14.dp, vertical = if (compact) 2.dp else 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    val controls: @Composable () -> Unit = {
+        Column(Modifier.padding(horizontal = if (inDock) 0.dp else 14.dp,
+            vertical = if (inDock) 0.dp else if (compact) 2.dp else 6.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (state.isWorkoutSessionActive) {
                 val statusContent: @Composable (Boolean) -> Unit = { indicatorInRow ->
                     Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -245,14 +246,16 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 val fontScale = LocalDensity.current.fontScale
                 // The two visible frames share a single geometry. The button's outer touch
                 // target is larger than its paint; the timer can grow with accessibility text.
-                val timeStyle = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
+                val timeStyle = (if (inDock) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall)
+                    .copy(fontWeight = FontWeight.Bold)
                 val measurer = androidx.compose.ui.text.rememberTextMeasurer()
                 val density = LocalDensity.current
                 val timeSize = measurer.measure(elapsedText, style = timeStyle, maxLines = 1).size
                 // 1.7.8 (mockup m29): the [phone | watch] capsule is longer with a clear gap between the two buttons; the elapsed time sits at the right end.
-                val frameWidth = 136.dp
+                val frameWidth = if (inDock) 92.dp else 136.dp
                 val frameHeight = if (compact) 48.dp else 52.dp
-                val timeWidth = maxOf(116.dp, with(density) { timeSize.width.toDp() } + 28.dp)
+                val timeWidth = maxOf(if (inDock) 66.dp else 116.dp,
+                    with(density) { timeSize.width.toDp() } + if (inDock) 12.dp else 28.dp)
                 val timeHeight = maxOf(48.dp, with(density) { timeSize.height.toDp() } + 10.dp)
                 val elapsedFrame: @Composable () -> Unit = {
                         Surface(shape = shape, color = fill, border = TrainPilotFrames.stroke(1.dp, selection.border),
@@ -307,7 +310,7 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                     val inRow = !(fontScale > 1.3f || maxWidth < framesWidth + 6.dp)
                     // Without Wear the owner label fits beside the timer. With Wear, keep
                     // the switch, live metrics and any additional warning text intact.
-                    val inlineOwner = compact && inRow && !tile && maxWidth >= timeWidth + 180.dp
+                    val inlineOwner = compact && inRow && !tile && maxWidth >= timeWidth + if (inDock) 110.dp else 180.dp
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         if (!inRow) {
                             androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(),
@@ -353,6 +356,19 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
                 Text(it, color = if (workoutBannerIsError(state)) palette.danger else palette.textPrimary,
                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("workout_inline_status"))
             }
+        }
+    }
+    if (inDock) {
+        Box(Modifier.fillMaxWidth().testTag("workout_handover_in_dock")) { controls() }
+    } else {
+        Surface(color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard, shape = SoftShape(14.dp),
+            border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.stroke(0.75.dp, palette.cardBorder)),
+            modifier = Modifier.fillMaxWidth()
+                .then(if (compact) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)) else Modifier)
+                .padding(horizontal = if (compact) 5.dp else 12.dp, vertical = 4.dp)
+                .paletteGradientChrome(palette, SoftShape(14.dp))
+                .testTag("workout_sticky_handover")) {
+            controls()
         }
     }
 }

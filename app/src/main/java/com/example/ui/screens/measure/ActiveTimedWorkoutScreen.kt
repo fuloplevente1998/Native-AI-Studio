@@ -106,6 +106,7 @@ fun ActiveTimedWorkoutScreen(
     onDiscardWorkout: () -> Unit = {},
     /** Existing take-back entry point (toggleWatchControlMode); offered only while the watch owns the workout. */
     onTakeBackWorkout: () -> Unit = {},
+    onToggleWorkoutDevice: (() -> Unit)? = null,
     onResumeWorkout: () -> Unit = {},
     onFinishRequestConsumed: () -> Unit = {}
 ) {
@@ -253,7 +254,10 @@ fun ActiveTimedWorkoutScreen(
                     onTakeBack = onTakeBackWorkout.takeIf { com.example.ui.components.workoutNeedsPhoneTakeBack(uiState) },
                     onResume = com.example.ui.components.workoutResumeAction(uiState, onResumeWorkout),
                     openFinishRequest = uiState.finishWorkoutRequest,
-                    onFinishRequestConsumed = onFinishRequestConsumed
+                    onFinishRequestConsumed = onFinishRequestConsumed,
+                    handover = if (splitWorkout && onToggleWorkoutDevice != null) ({
+                        com.example.ui.components.StudioWorkoutHandoverBar(uiState, strings, inDock = true, onToggle = onToggleWorkoutDevice)
+                    }) else null
                 )
             }
         }

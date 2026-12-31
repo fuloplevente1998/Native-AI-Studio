@@ -225,8 +225,9 @@ class Fixes193AuditRegressionTest {
             "com/example/ui/components/visual/MuscleHeatmapCard.kt" to 1
         ).forEach { (path, expected) -> assertEquals(path, expected, count(app(path), ".expandableGlassMaterial(")) }
         val material = app("com/example/ui/theme/ExpandableGlassMaterial.kt")
-        assertTrue(material.contains("liquidDropMaterial(palette, shape, GlassMaterialRole.Panel, live = false)"))
-        assertTrue(material.contains("trainPilotGlassMaterial(palette, shape)"))
+        assertTrue(material.contains("liquidViewport(palette, shape, resizing = !expandableGlassIsLive(expanded, settled))"))
+        val viewport = app("com/example/ui/theme/LiquidViewport.kt")
+        assertTrue(viewport.contains("liquidDropMaterial(palette, shape, GlassMaterialRole.Panel, live = false)"))
     }
 
     // ---- E. Durable writes survive a cancelled screen scope ----

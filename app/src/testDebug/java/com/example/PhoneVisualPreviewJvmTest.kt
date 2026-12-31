@@ -159,10 +159,10 @@ class PhoneVisualPreviewJvmTest {
     }
 
     @Composable
-    private fun ActiveWorkout(state: TrainPilotUiState) {
+    private fun ActiveWorkout(state: TrainPilotUiState, onToggleDevice: (() -> Unit)? = null) {
         ActiveStrengthWorkoutScreen(state, strings, onBack = {}, onOpenSettings = {}, onSelectMeasurementMode = {},
             onToggleSetCompleted = {}, onAdjustSetValues = { _, _, _, _ -> }, onUndoLastSet = {}, onAdjustRestTimer = {},
-            onToggleRestRunning = {}, onSkipRest = {}, onOpenExerciseDetail = {}, onTakeBackWorkout = {})
+            onToggleRestRunning = {}, onSkipRest = {}, onOpenExerciseDetail = {}, onTakeBackWorkout = {}, onToggleWorkoutDevice = onToggleDevice)
     }
 
     @Composable
@@ -363,22 +363,32 @@ class PhoneVisualPreviewJvmTest {
     }
 
     @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")
-    fun landscapeSilverStrength() {
-        val scene = wallpaper(33, true)
-        capture("landscape-silver-strength") {
+    fun landscapeGoldWorkoutDock() {
+        val scene = wallpaper(40, true)
+        val state = workout(phoneControls = true, elapsedSeconds = 65)
+        capture("landscape-gold-workout-dock") {
             androidx.compose.runtime.CompositionLocalProvider(LocalGlassScene provides scene) {
-                TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(33)) {
-                    LandscapeFrame(com.example.model.MainTab.WORKOUT) {
-                        ActiveWorkout(workout(phoneControls = true).copy(selectedPaletteId = 33))
+                TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(40)) {
+                    LandscapeFrame(com.example.model.MainTab.WORKOUT, live = false) {
+                        ActiveWorkout(state.copy(selectedPaletteId = 40,
+                            permissionAccess = state.permissionAccess.copy(trainPilotWearEnabled = true))) {}
                     }
                 }
             }
         }
-        val header = compose.onNodeWithTag("workout_sticky_handover", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
-        val body = compose.onNodeWithTag("landscape_trailing").fetchSemanticsNode().boundsInRoot
-        val dock = compose.onNodeWithTag("active_workout_dock", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        fun bounds(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true)
+            .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithTag("workout_sticky_handover").assertDoesNotExist()
+        val dock = bounds("active_workout_dock")
+        val body = bounds("landscape_trailing")
+        val timer = bounds("active_workout_elapsed")
+        val previous = bounds("active_prev_exercise_btn")
+        val finish = bounds("active_finish_menu_btn")
+        val next = bounds("active_next_exercise_btn")
         assertTrue(body.bottom <= dock.top)
-        assertTrue(header.bottom <= body.top && body.height > 0)
+        assertTrue(timer.top >= dock.top && timer.right < previous.left)
+        assertTrue(previous.right < finish.left && finish.right < next.left)
+        assertTrue(kotlin.math.abs(timer.center.y - previous.center.y) < 16f)
     }
 
     @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")

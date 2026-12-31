@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.components.TrainPilotIconButton
@@ -9,7 +10,6 @@ import com.example.model.StudioCalendarDates
 import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 
 import com.example.ui.theme.glassCardFill
-import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.trainPilotGlassRim
@@ -434,7 +434,7 @@ fun CalendarPlannerScreen(
                 color = palette.glassCardFill(palette.surfaceCard),
                 modifier = Modifier
                     .fillMaxWidth().testTag("calendar_month_panel")
-                    .trainPilotGlassMaterial(palette, SoftShape(22.dp))
+                    .liquidViewport(palette, SoftShape(22.dp))
                     .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(22.dp))
                     // Horizontal swipe changes month (left = next, right = previous); the arrows stay.
                     // Only horizontal drags past the touch slop are consumed: day taps and vertical
@@ -646,7 +646,7 @@ fun CalendarPlannerScreen(
                     .fillMaxWidth()
                     .padding(top = if (landscape || palette.isLiquidGlass) 0.dp else 4.dp)
                     .testTag("calendar_planning_block")
-                    .trainPilotGlassMaterial(palette, SoftShape(22.dp))
+                    .liquidViewport(palette, SoftShape(22.dp))
                     .trainPilotBorder(TrainPilotFrames.panelWidth, palette.cardBorder, SoftShape(22.dp))
             ) {
                 Column(
@@ -841,7 +841,7 @@ fun CalendarPlannerScreen(
                 color = palette.glassCardFill(palette.surfaceCard),
                 modifier = Modifier
                     .fillMaxWidth().testTag("calendar_day_actions")
-                    .trainPilotGlassMaterial(palette, SoftShape(18.dp))
+                    .liquidViewport(palette, SoftShape(18.dp))
                     .trainPilotBorder(TrainPilotFrames.panelWidth, palette.cardBorder, SoftShape(18.dp))
             ) {
                 Column(

@@ -485,7 +485,9 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                 )
                     // #347: decided by the screen under an open sheet (e.g. the exercise library during a
                     // swap), so the workout bar stays in place instead of disappearing and jumping back.
-                    if (com.example.ui.components.isActiveMeasurementScreen(uiState.sheetHostState().currentSubScreen)) {
+                    val workoutRoute = uiState.sheetHostState().currentSubScreen
+                    val combinedDock = com.example.ui.components.landscapeWindow() && workoutRoute != SubScreen.ACTIVE_OUTDOOR_GPS
+                    if (com.example.ui.components.isActiveMeasurementScreen(workoutRoute) && !combinedDock) {
                         com.example.ui.components.StudioWorkoutHandoverBar(uiState, strings) {
                             viewModel.toggleWatchControlMode(context as? android.app.Activity)
                         }
@@ -705,6 +707,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onNextExercise = activeFeedback.onNext,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+                            onToggleWorkoutDevice = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
                             onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
@@ -726,6 +729,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onNextExercise = activeFeedback.onNext,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+                            onToggleWorkoutDevice = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
                             onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
@@ -761,6 +765,7 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             onNextExercise = activeFeedback.onNext,
                             onFinishWorkout = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY) },
                             onTakeBackWorkout = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+                            onToggleWorkoutDevice = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
                             onResumeWorkout = { viewModel.resumeActiveWorkoutInPlace() },
                             onFinishRequestConsumed = { viewModel.consumeFinishWorkoutRequest() },
                             onDiscardWorkout = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },

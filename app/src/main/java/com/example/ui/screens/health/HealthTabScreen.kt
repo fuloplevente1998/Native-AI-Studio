@@ -1,8 +1,8 @@
 package com.example.ui.screens
+import com.example.ui.theme.liquidViewport
 import com.example.ui.components.LocalMeasurementUnits
 import com.example.model.label
 import com.repforge.app.ui.theme.TrainPilotInsets
-import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassControlFill
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.GlassMaterialRole
@@ -359,7 +359,7 @@ fun HealthTabScreen(
                     shape = SoftShape(24.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier
-                        .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(24.dp))
+                        .fillMaxWidth().liquidViewport(palette, SoftShape(24.dp))
                         .trainPilotBorder(1.2.dp, palette.primary.copy(alpha = 0.55f), SoftShape(24.dp))
                 ) {
                     Column(
@@ -443,7 +443,7 @@ fun HealthTabScreen(
                         .trainPilotBorder(1.dp, palette.sectionBorder, goalShape)
                         .clip(goalShape)
                         .background(if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard)
-                        .trainPilotGlassMaterial(palette, goalShape)
+                        .liquidViewport(palette, goalShape, resizing = uiState.expandedHealthWeeklyGoals)
                 ) {
                     com.example.ui.components.WeeklyGoalsCompact(
                         uiState,
@@ -465,7 +465,7 @@ fun HealthTabScreen(
                 Surface(
                     shape = shape,
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                    modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, shape).trainPilotBorder(1.dp, palette.cardBorder, shape)
+                    modifier = Modifier.fillMaxWidth().liquidViewport(palette, shape).trainPilotBorder(1.dp, palette.cardBorder, shape)
                 ) {
                     Box(Modifier.padding(TrainPilotInsets.dense)) {
                         StudioBodyFitnessTiles(uiState, layout) { key, reading ->
@@ -480,7 +480,7 @@ fun HealthTabScreen(
                     shape = SoftShape(20.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier
-                        .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(20.dp))
+                        .fillMaxWidth().liquidViewport(palette, SoftShape(20.dp))
                         .testTag("health_weight_card")
                         .trainPilotBorder(
                             width = 1.dp,
