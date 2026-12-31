@@ -10,7 +10,7 @@ import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import com.example.ui.theme.trainPilotScreenBackdrop
 import com.example.ui.theme.GlassScrollChrome
 import com.example.ui.theme.LocalGlassChromeUnderlap
-import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.stickyBarGlass
 import com.example.ui.theme.glassTile
 
 import com.example.ui.theme.glassCardFill
@@ -275,10 +275,9 @@ fun ActiveBilateralWorkoutScreen(
     }
 
     val liveChrome = LocalGlassChromeUnderlap.current
-    // Both landscape panes must end before the fixed controls, even mid-scroll.
+    // 1.9 (#631): in landscape both panes also run under the glass controls; their end padding clears the bar.
     val splitWorkout = com.example.ui.components.landscapeWindow()
     GlassScrollChrome(
-        enabled = !splitWorkout,
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_bilateral_screen"),
         top = {
             if (!liveChrome) Column(Modifier.fillMaxWidth()) {
@@ -297,7 +296,7 @@ fun ActiveBilateralWorkoutScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .activeWorkoutDockFrame(palette.background, palette.primary, 18.dp, glass = palette.isLiquidGlass)
-                .paletteGradientChrome(palette, SoftShape(18.dp))
+                .stickyBarGlass(palette, SoftShape(18.dp))
         ) {
             Column(
                 modifier = Modifier

@@ -55,11 +55,24 @@ class LiquidGlassG4Test {
             assertFalse(glassOpticsEnabledFor(screen))
             assertTrue(file, source("ui/screens/$file").contains("trainPilotScreenBackdrop(palette)"))
         }
-        for (file in listOf("StudioRestTimerDock.kt", "StudioWorkoutHandoverBar.kt")) {
+        // The rest dock sits inside the bottom bar and keeps its opaque paint; the fixed bars are near-opaque glass (#631).
+        for ((file, material) in listOf("StudioRestTimerDock.kt" to ".paletteGradientChrome(palette,",
+                "StudioWorkoutHandoverBar.kt" to ".stickyBarGlass(palette,")) {
             val text = source("ui/components/$file")
-            assertTrue(file, text.contains(".paletteGradientChrome(palette,"))
+            assertTrue(file, text.contains(material))
             assertFalse(file, text.contains("Modifier.glassHeaderMaterial(palette"))
         }
+        for (file in listOf("Strength", "Timed", "Bilateral")) {
+            val screen = source("ui/screens/measure/Active${file}WorkoutScreen.kt")
+            assertTrue(file, screen.contains(".stickyBarGlass(palette,"))
+            // Landscape panes run under the shared bar as well.
+            assertFalse(file, screen.contains("enabled = !splitWorkout"))
+        }
+        val sticky = source("ui/theme/GlassContentBackdrop.kt").substringAfter("internal fun Modifier.stickyBarGlass(")
+            .substringBefore("@Composable")
+        assertTrue(sticky.contains("return paletteGradientChrome(palette, shape)"))
+        assertTrue(sticky.contains("pinnedRefraction = true"))
+        for (clarity in listOf(0, 50, 100)) assertTrue(com.example.ui.theme.stickyBarShadeAlpha(clarity) in .8f.. .9f)
         val shared = source("ui/theme/GlassSurfaces.kt").substringAfter("internal fun Modifier.paletteGradientChrome(")
         assertTrue(shared.contains("if (!palette.isLiquidGlass) return this"))
         assertTrue(shared.contains("showRim: Boolean = true"))

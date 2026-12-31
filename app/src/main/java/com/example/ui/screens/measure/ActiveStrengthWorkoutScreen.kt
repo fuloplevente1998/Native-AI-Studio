@@ -4,7 +4,7 @@ import com.example.ui.components.LocalMeasurementUnits
 import com.example.ui.components.activeWorkoutFrame
 import com.example.ui.theme.trainPilotScreenBackdrop
 import com.example.ui.theme.GlassScrollChrome
-import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.stickyBarGlass
 
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -136,10 +136,9 @@ fun ActiveStrengthWorkoutScreen(
 
     StudioRestCountdown(uiState, onAdjustRestTimer)
 
-    // Both landscape panes must end before the fixed controls, even mid-scroll.
+    // 1.9 (#631): in landscape both panes also run under the glass controls; their end padding clears the bar.
     val splitWorkout = com.example.ui.components.landscapeWindow()
     GlassScrollChrome(
-        enabled = !splitWorkout,
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_strength_screen"),
         // FIXES_handover_resume A: the status banner is shown once, in the sticky handover bar above the screen.
         top = {},
@@ -153,7 +152,7 @@ fun ActiveStrengthWorkoutScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .activeWorkoutDockFrame(palette.background, palette.primary, 20.dp, glass = palette.isLiquidGlass)
-                .paletteGradientChrome(palette, SoftShape(20.dp))
+                .stickyBarGlass(palette, SoftShape(20.dp))
                 .pointerInput(restVisible, isRestTimerLargeMode) {
                     if (!restVisible) return@pointerInput
                     detectVerticalDragGestures { _, dragAmount ->

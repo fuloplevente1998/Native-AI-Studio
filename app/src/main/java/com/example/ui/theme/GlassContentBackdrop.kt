@@ -67,6 +67,24 @@ internal fun refractiveChromeShadeAlpha(clarity: Int): Float =
 internal fun refractiveChromeMinimumBlurDp(clarity: Int): Float =
     12f - 7f * (clarity.coerceIn(0, 100) / 100f)
 
+/** 1.9 (#631): the coat of the fixed workout bars is almost opaque, so content only glimmers through. */
+internal fun stickyBarShadeAlpha(clarity: Int): Float = fixedGlassChromeShadeAlpha(clarity)
+private const val STICKY_BAR_BLUR_DP = 8f
+
+/** Fixed workout bars: near-opaque Liquid glass that slightly refracts what scrolls under it.
+ * The measuring routes keep the general optics gate closed, so this asks only for their captured
+ * content. Without that capture (older API, battery saver, padded layout) the opaque paint stays. */
+@Composable
+internal fun Modifier.stickyBarGlass(palette: TrainPilotPalette, shape: Shape): Modifier {
+    if (!palette.isLiquidGlass) return this
+    val scene = (LocalPinnedGlassChrome.current ?: LocalKyantHeader.current).forThisWindow()
+    if (scene == null || !scene.samplesContent || !LocalGlassChromeUnderlap.current ||
+        LocalGlassPowerSave.current || Build.VERSION.SDK_INT < 33) return paletteGradientChrome(palette, shape)
+    val coat = remember(palette) { liquidChromeTint(palette).copy(alpha = stickyBarShadeAlpha(palette.glassClarity)) }
+    return kyantGlass(scene, palette, shape, GlassMaterialRole.Navigation,
+        minimumBlurDp = STICKY_BAR_BLUR_DP, chromeCoat = coat, pinnedRefraction = true)
+}
+
 /** One lens over the local scrolling viewport; retain the cheap palette paint when no local capture is active. */
 @Composable
 internal fun Modifier.pinnedListGlassMaterial(palette: TrainPilotPalette, shape: Shape,

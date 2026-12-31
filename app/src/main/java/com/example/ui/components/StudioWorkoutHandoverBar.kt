@@ -4,7 +4,7 @@ import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassTintedTile
 import com.example.ui.theme.markedSelectionPaint
 import com.example.ui.theme.markedSelectionSurface
-import com.example.ui.theme.paletteGradientChrome
+import com.example.ui.theme.stickyBarGlass
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.LocalGlassChromeUnderlap
 import com.example.ui.theme.glassHeaderMaterial
@@ -366,7 +366,7 @@ internal fun StudioWorkoutHandoverBar(
             modifier = Modifier.fillMaxWidth()
                 .then(if (compact) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)) else Modifier)
                 .padding(horizontal = if (compact) 5.dp else 12.dp, vertical = 4.dp)
-                .paletteGradientChrome(palette, SoftShape(14.dp))
+                .stickyBarGlass(palette, SoftShape(14.dp))
                 .testTag("workout_sticky_handover")) {
             controls()
         }
