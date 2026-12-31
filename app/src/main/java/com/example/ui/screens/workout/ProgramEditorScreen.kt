@@ -325,42 +325,44 @@ internal fun ProgramEditorContent(
                             onMove = onMoveExercise,
                             modifier = Modifier.padding(end = 6.dp)
                         )
-                        EditorNumberBadge(index + 1, selected = isExpanded, modifier = Modifier.padding(end = 8.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = ex.localizedName(state.language),
-                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, lineHeight = 18.sp,
-                                    fontSize = 15.sp),
-                                color = palette.textPrimary,
-                                maxLines = 2,
-                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                            )
+                        Column(Modifier.weight(1f).padding(top = 4.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                EditorNumberBadge(index + 1, selected = isExpanded, modifier = Modifier.padding(end = 8.dp))
+                                Text(
+                                    text = ex.localizedName(state.language),
+                                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold, lineHeight = 18.sp,
+                                        fontSize = 15.sp),
+                                    color = palette.textPrimary,
+                                    modifier = Modifier.weight(1f).testTag("editor_name_${ex.id}")
+                                )
+                            }
                             val weightLabel = when {
                                 ex.defaultWeightKg > 0f -> unit.label(ex.defaultWeightKg, state.language)
                                 ex.loadType == "bodyweight" -> trW(state.language, "Testsúly", "Bodyweight", "Körpergewicht", "Greutatea corpului")
-                                else -> trW(state.language, "Súly nincs megadva", "Load not set", "Gewicht offen", "Greutate nesetată")
+                                else -> "— ${unit.symbol}"
                             }
                             val reps = ex.targetRepsText.ifBlank { ex.defaultReps.toString() }
-                            EditorSummaryChips(listOf("${ex.defaultSets} × $reps", weightLabel, "${ex.defaultRestSec} s"),
-                                Modifier.padding(top = 2.dp))
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                EditorSummaryChips(listOf("${ex.defaultSets}×$reps", weightLabel, "${ex.defaultRestSec} s"),
+                                    Modifier.weight(1f).testTag("editor_stats_${ex.id}"))
+                                SmallExerciseVideoButton(exerciseName = ex.localizedName(state.language), exerciseId = ex.id, chooseSource = true, compactIconOnly = true)
+                                Box(
+                                    contentAlignment = Alignment.Center,
+                                    modifier = Modifier
+                                        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                                        .trainPilotClickable(SoftShape(12.dp)) { onOpenExerciseDetail(ex.id) }
+                                        .semantics { contentDescription = "${strings.detailsAction}: ${ex.localizedName(state.language)}" }
+                                        .testTag("editor_exercise_details_${ex.id}")
+                                ) {
+                                    Icon(Icons.Outlined.Info, contentDescription = null, tint = palette.primary, modifier = Modifier.size(20.dp))
+                                }
+                            }
                             if (isExpanded) Text(
                                 text = ex.localizedEquipment(state.language),
                                 style = MaterialTheme.typography.labelSmall.copy(lineHeight = 14.sp),
                                 color = palette.textSecondary, maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
-                        }
-                        SmallExerciseVideoButton(exerciseName = ex.localizedName(state.language), exerciseId = ex.id, chooseSource = true)
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                .trainPilotClickable(SoftShape(12.dp)) { onOpenExerciseDetail(ex.id) }
-                                .semantics { contentDescription = "${strings.detailsAction}: ${ex.localizedName(state.language)}" }
-                                .testTag("editor_exercise_details_${ex.id}")
-                        ) {
-                            Icon(Icons.Outlined.Info, contentDescription = null, tint = palette.primary, modifier = Modifier.size(20.dp))
                         }
                     }
 

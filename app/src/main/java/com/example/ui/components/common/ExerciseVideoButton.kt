@@ -68,7 +68,7 @@ fun SmallExerciseVideoButton(
 ) {
     val openVideo = LocalOpenExerciseVideo.current
     val label = LocalTrainPilotStrings.current.videoLabel
-    val openYouTube = if (compactIconOnly) null else LocalExerciseYouTubeAction.current(exerciseName, exerciseId)
+    val openYouTube = if (compactIconOnly && !chooseSource) null else LocalExerciseYouTubeAction.current(exerciseName, exerciseId)
     if (openYouTube == null) {
         ExerciseVideoPill(exerciseName, label, compactIconOnly, modifier = modifier) {
             openVideo(exerciseName, exerciseId)
@@ -82,7 +82,7 @@ fun SmallExerciseVideoButton(
             else -> "Offline clip"
         }
         Box(modifier) {
-            ExerciseVideoPill(exerciseName, label) { expanded = true }
+            ExerciseVideoPill(exerciseName, label, compactIconOnly) { expanded = true }
             TrainPilotDropdownMenu(expanded, onDismissRequest = { expanded = false }) {
                 TrainPilotMenuItem(text = { Text(offlineLabel) }, onClick = {
                     expanded = false

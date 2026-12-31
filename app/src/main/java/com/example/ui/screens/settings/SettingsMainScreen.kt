@@ -242,6 +242,7 @@ fun SettingsMainScreen(
         }
         // Each scroll helper remembers its own list. Rotation must not leave the
         // landscape detail indicator observing the full portrait list.
+        androidx.compose.runtime.CompositionLocalProvider(com.example.ui.theme.LocalBoundedGlassPanels provides true) {
         androidx.compose.runtime.key(split) {
             com.example.ui.components.TrainPilotScrollableListBox(
                 lazyListState = settingsListState, modifier = Modifier.weight(0.64f).fillMaxSize()
@@ -520,6 +521,7 @@ fun SettingsMainScreen(
         }
                 }
             }
+        }
         }
     }
 }

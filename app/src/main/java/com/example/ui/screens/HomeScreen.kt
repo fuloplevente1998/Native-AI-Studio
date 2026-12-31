@@ -155,6 +155,7 @@ fun HomeScreen(
     )
     val layout = rememberPageLayout("home", blocks.map { it.id })
     PageLayoutFrame(layout, state.language, blocks, scrollState, 5.dp) {
+    androidx.compose.runtime.CompositionLocalProvider(com.example.ui.theme.LocalBoundedGlassPanels provides true) {
     com.example.ui.components.TrainPilotScrollableBox(
         scrollState = scrollState,
         modifier = Modifier.fillMaxSize().trainPilotPageBackdrop(palette)
@@ -531,6 +532,7 @@ fun HomeScreen(
         PageLayoutFooter(layout, state.language)
     }
 }
+    }
     }
     todayTile?.let { tile ->
         StudioTodayStatusDetailSheet(

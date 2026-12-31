@@ -17,6 +17,10 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 
+// Dense scrolling bodies can share the page backdrop without a separate
+// refracting layer per panel. Chrome outside the provider retains live optics.
+internal val LocalBoundedGlassPanels = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 /**
  * Controlled backdrop: the page background is a procedural scene drawn in root coordinates, and
  * every glass surface on that page samples the SAME scene at its own root position. A card in a
@@ -37,7 +41,8 @@ internal fun Modifier.trainPilotGlassMaterial(palette: TrainPilotPalette, shape:
     if (role == GlassMaterialRole.Tile) return trainPilotGlassRim(palette, shape, role)
     // Dense/measurement surfaces keep a bounded paint with a curved vector edge. Actual
     // lenses are admitted through the explicit shared drop path, never by opening the route gate.
-    if (!LocalGlassOpticsEnabled.current || role == GlassMaterialRole.Button ||
+    if ((role == GlassMaterialRole.Panel && LocalBoundedGlassPanels.current) ||
+        !LocalGlassOpticsEnabled.current || role == GlassMaterialRole.Button ||
         role == GlassMaterialRole.Input || role == GlassMaterialRole.Performance)
         return liquidDropMaterial(palette, shape, role, live = false)
     return kyantGlassOrNull(palette, shape, role) ?: goldGlassEdge(palette, shape, shadow = false).glassSceneModifier(palette, shape)
