@@ -1,8 +1,9 @@
-# TrainPilot 1.9.0 – fekvő nézet, hetedik készülékpróba
+# TrainPilot 1.9.0 – fekvő nézet, nyolcadik készülékpróba
 
 Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. A -test<PR> aláírt APK-pár külön csomagként (com.TrainPilot.com.sandbox, TrainPilot Test) települ. Az éles verzió megtartja az eredeti csomagazonosítót.
 
-## A 289800 / 289802 tesztpár
+## A 289900 / 289902 tesztpár
+- Fekvő módban az aktív edzés jobb sávja alapméreten 112 helyett 76 dp. Az idő külön sorba került, a 48 dp-s gombok megmaradtak. Próbáld egyórás edzésnél és nagy betűkkel is.
 - Ellenőrizd a Fekete–ezüst témában a sablon alatti magyarázatot, a Mentés és Törlés fényét, a csukott Heti célok belső térközét és a Statisztika mindhárom lapjának igazítását álló és fekvő helyzetben.
 - Fekvő módban a Programok és az aktív edzés oldalsó ikonjain hosszú nyomással megjelenik a művelet neve. Próbáld a könyvtár oldalsó szűrőit és a 3–4 oszlopos rácsot, valamint a Beállítások üveges kijelölését.
 - Közös üvegkeret a Napló, Programok, egészségnapló és gyakorlatkönyvtár listáihoz. A Coach rögzített listája, gyors módok közös háttere, intervallum-előnézet és az edzés felső összesítője is csoportonként kap felületet. A mérés, energiatakarékosság és ablakhatár korlátozza az új optikát. A kezdőlap és a beállítások gyorsítása marad. Próbáld a gyors görgetést, keresést, sorok nyitását és átrendezését állva és fekve is.

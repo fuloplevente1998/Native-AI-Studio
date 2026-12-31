@@ -73,7 +73,10 @@ fun rememberWorkoutElapsed(state: TrainPilotUiState): Pair<String, Boolean> {
 
 // Reserve space for the rail before laying out routes and status messages. The
 // underlying screen stays at the same composition position across rotation.
-private val workoutRailWidth = 112.dp
+@Composable
+private fun workoutRailWidth(): Dp =
+    76.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+
 internal val LocalWorkoutRailInset = compositionLocalOf { 0.dp }
 
 @Composable
@@ -97,7 +100,7 @@ internal fun WorkoutLiveHost(
     val rail = useWorkoutRail()
     val screen = if (rail) state.sheetHostState().currentSubScreen else state.currentSubScreen
     val visible = state.isWorkoutSessionActive && !isActiveMeasurementScreen(screen) && screen != SubScreen.WORKOUT_SUMMARY
-    val inset = if (rail && visible) workoutRailWidth + 8.dp else 0.dp
+    val inset = if (rail && visible) workoutRailWidth() + 8.dp else 0.dp
     Box(modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalWorkoutRailInset provides inset) {
             Box(Modifier.fillMaxSize().padding(end = inset), contentAlignment = Alignment.TopCenter, content = content)
@@ -151,24 +154,29 @@ fun ActiveWorkoutLiveBar(
         shape = shape,
         color = palette.glassCardFill(palette.surfaceElevated.copy(alpha = 0.98f)),
         shadowElevation = if (palette.isLiquidGlass) 0.dp else 8.dp,
-        modifier = (if (rail) modifier.width(workoutRailWidth) else modifier.fillMaxWidth())
+        modifier = (if (rail) modifier.width(workoutRailWidth()) else modifier.fillMaxWidth())
             .trainPilotGlassMaterial(palette, shape, GlassMaterialRole.Panel)
             .trainPilotBorder(1.5.dp, palette.primary, shape)
             .trainPilotClickable(shape) { onContinue() }.testTag("floating_return_to_active_workout_bar")
     ) {
-        val status: @Composable RowScope.() -> Unit = {
-            // 2778: drawn pause icon in the theme colour (like the home card), not the orange emoji square.
-            if (paused) androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Pause, contentDescription = null,
-                tint = palette.primary, modifier = Modifier.size(22.dp).testTag("live_bar_paused_icon"))
+        val statusLabel = if (paused) lb(lang, "Szünetel", "Paused", "Pausiert", "În pauză")
+            else lb(lang, "Fut", "In progress", "Läuft", "În curs")
+        val indicator: @Composable () -> Unit = {
+            if (paused) Icon(androidx.compose.material.icons.Icons.Rounded.Pause, contentDescription = null,
+                tint = palette.primary, modifier = Modifier.size(if (rail) 16.dp else 22.dp).testTag("live_bar_paused_icon"))
             else Box(Modifier.size(9.dp).clip(SoftShape(5.dp).contentSafeShape()).background(palette.success))
+        }
+        val timer: @Composable () -> Unit = {
+            Text(elapsed, maxLines = 1, style = MaterialTheme.typography.titleMedium.copy(
+                fontSize = if (rail) 13.sp else MaterialTheme.typography.titleMedium.fontSize,
+                fontFamily = com.repforge.app.ui.theme.TrainPilotNumericFont, fontFeatureSettings = "tnum"),
+                fontWeight = FontWeight.Bold, color = palette.primary, modifier = Modifier.testTag("live_bar_elapsed"))
+        }
+        val status: @Composable RowScope.() -> Unit = {
+            indicator()
             Column(Modifier.weight(1f)) {
-                Text(elapsed, maxLines = 1, style = MaterialTheme.typography.titleMedium.copy(
-                    fontSize = if (rail) 14.sp else MaterialTheme.typography.titleMedium.fontSize,
-                    fontFamily = com.repforge.app.ui.theme.TrainPilotNumericFont, fontFeatureSettings = "tnum"),
-                    fontWeight = FontWeight.Bold, color = palette.primary,
-                    modifier = Modifier.testTag("live_bar_elapsed"))
-                Text((if (paused) lb(lang, "Szünetel", "Paused", "Pausiert", "În pauză") else lb(lang, "Fut", "In progress", "Läuft", "În curs")) +
-                    (if (day.isNotBlank()) " · $day" else ""),
+                timer()
+                Text(statusLabel + (if (day.isNotBlank()) " · $day" else ""),
                     style = MaterialTheme.typography.labelSmall, color = if (paused) palette.primary else palette.textSecondary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("live_bar_status"))
             }
@@ -205,10 +213,20 @@ fun ActiveWorkoutLiveBar(
         }
         if (rail) {
             Column(Modifier.fillMaxWidth().testTag("live_workout_rail")
-                .verticalScroll(rememberScrollState()).padding(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp), content = status)
+                .verticalScroll(rememberScrollState()).padding(horizontal = 4.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Give the clock its own line even for hour-long sessions.
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    timer()
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        indicator()
+                        Text(statusLabel, style = MaterialTheme.typography.labelSmall,
+                            color = if (paused) palette.primary else palette.textSecondary,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.testTag("live_bar_status"))
+                    }
+                    if (day.isNotBlank()) Text(day, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                }
                 LandscapeIconAction(lb(lang, "Befejezés", "Finish", "Beenden", "Finalizare"),
                     androidx.compose.material.icons.Icons.Rounded.Stop, "live_bar_finish",
                     Modifier.align(Alignment.CenterHorizontally), enabled = enabled) { showFinish = true }
