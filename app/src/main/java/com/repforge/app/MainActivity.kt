@@ -233,7 +233,7 @@ class MainActivity : ComponentActivity() {
                     CompositionLocalProvider(LocalCustomThemeAccess provides customThemeAccess, LocalGlassThemeAccess provides glassAccess,
                         LocalGlassOpticsEnabled provides glassOpticsEnabledFor(uiState)) {
                         // FIXES 189: the own-background-image feature is gone; a photo saved earlier stays stored (no deletion,
-                        // backups keep it) but is no longer drawn, so the scene is always the living backdrop.
+                        // backups keep it) but is no longer drawn, so the built-in theme owns the backdrop.
                         GlassSceneHost("", { null }) {
                             com.repforge.app.ui.onboarding.NativeFirstLaunchGate(viewModel) {
                                 LaunchedEffect(widgetOpenPending) {

@@ -145,7 +145,7 @@ private fun Modifier.glassSceneModifier(palette: TrainPilotPalette, shape: Shape
                     // the vector rim. API < 31 / software: the previous opaque gradient + paint.
                     if (path == null) {
                         if (!paintComposeScene(GlassScene.lumaCap)) {
-                            if (GlassScene.satin(palette) && scene?.imageBitmap == null)
+                            if (scene?.bundledWallpaper == true || (GlassScene.satin(palette) && scene?.imageBitmap == null))
                                 drawGlassSceneCompose(palette, scene, origin.value, sceneWidth, sceneHeight)
                             else drawRect(fallback)
                         }

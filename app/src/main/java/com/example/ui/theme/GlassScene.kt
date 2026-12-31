@@ -4,6 +4,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Matrix
 import android.graphics.Shader
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -72,12 +74,8 @@ internal object GlassScene {
     )
     fun satin(palette: TrainPilotPalette) = palette.isLiquidGlass && palette.key == "glass_amber"
 
-    // The multicolor Graphite preset retained its original blue page base when
-    // the living scene was replaced. Its solid chrome must instead follow the
-    // scene's violet light, while the actual page base and saved key stay intact.
-    // Other presets already have a compatible material seed (including Gold).
-    fun materialHue(palette: TrainPilotPalette): Float =
-        if (palette.id == 33) paletteHues.getValue(33)[2] else hueOf(palette.background)
+    // The silver artwork uses the cool blue-grey seed of the original stored palette.
+    fun materialHue(palette: TrainPilotPalette): Float = hueOf(palette.background)
 
     // Mockup scene colors in anchor order. Both rendering paths use the same guarded sources.
     private val copperAndRaspberryTones = listOf(
@@ -203,7 +201,7 @@ internal object GlassScene {
 
 /** Shared drift time and the decoded user image. Read only while drawing: a tick redraws, never recomposes. */
 @Stable
-internal class GlassSceneState {
+internal class GlassSceneState(val bundledWallpaper: Boolean = false) {
     // UI-thread cache shared by the visible and recorded scene; no bitmap or view references.
     val paintCache = GlassScenePaintCache()
     var seconds by mutableFloatStateOf(0f)
@@ -248,7 +246,7 @@ internal class GlassSceneState {
 }
 
 /** A sheet captures the scene once; the root drift clock cannot invalidate that capture. */
-internal fun freezeSheetScene(source: GlassSceneState?): GlassSceneState = GlassSceneState().apply {
+internal fun freezeSheetScene(source: GlassSceneState?): GlassSceneState = GlassSceneState(source?.bundledWallpaper == true).apply {
     seconds = source?.seconds ?: 0f
     image = source?.image
 }
@@ -263,7 +261,13 @@ internal val LocalGlassScene = staticCompositionLocalOf<GlassSceneState?> { null
 @Composable
 internal fun GlassSceneHost(imagePath: String, loadImage: suspend (String) -> Bitmap?, content: @Composable () -> Unit) {
     val palette = LocalTrainPilotPalette.current
-    val state = remember { GlassSceneState() }
+    val resources = LocalContext.current.resources
+    val wantImage = GlassScene.usesImage(palette.isLiquidGlass, imagePath)
+    val wallpaper = if (palette.isLiquidGlass && !wantImage) liquidWallpaperResource(palette.key) else null
+    val orientation = if (wallpaper != null) LocalConfiguration.current.orientation else null
+    val state = remember(wallpaper, orientation, wantImage, imagePath) {
+        GlassSceneState(bundledWallpaper = wallpaper != null)
+    }
     val powerSave = rememberGlassPowerSave(palette.isLiquidGlass)
     val mode = GlassScene.mode(palette.isLiquidGlass, LocalGlassOpticsEnabled.current,
         rememberGlassMotionEnabled(), powerSave)
@@ -271,11 +275,18 @@ internal fun GlassSceneHost(imagePath: String, loadImage: suspend (String) -> Bi
     val ticking = GlassScene.ticks(
         mode, lifecycle.isAtLeast(Lifecycle.State.STARTED) && !state.coveredBySheet, hasPhoto = state.image != null
     )
-    val wantImage = GlassScene.usesImage(palette.isLiquidGlass, imagePath)
-    LaunchedEffect(wantImage, imagePath) {
-        state.image = if (!wantImage) null else withContext(Dispatchers.IO) { runCatching { loadImage(imagePath) }.getOrNull() }
+    LaunchedEffect(state) {
+        if (wantImage || wallpaper != null) state.image = withContext(Dispatchers.IO) {
+            try {
+                if (wallpaper != null) loadLiquidWallpaper(resources, wallpaper) else loadImage(imagePath)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null // Retain the procedural scene on a resource or decoder failure.
+            }
+        }
     }
-    LaunchedEffect(ticking, mode) {
+    LaunchedEffect(state, ticking, mode) {
         if (mode == GlassBackdropMode.STATIC) state.seconds = 0f
         if (!ticking) return@LaunchedEffect
         var last = System.nanoTime()
@@ -305,7 +316,7 @@ internal fun DrawScope.drawGlassSceneCompose(palette: TrainPilotPalette, scene: 
         drawImage(image, srcOffset = IntOffset.Zero, srcSize = IntSize(image.width, image.height),
             dstOffset = IntOffset((at.x - origin.x).roundToInt(), (at.y - origin.y).roundToInt()),
             dstSize = IntSize((image.width * scale).roundToInt(), (image.height * scale).roundToInt()),
-            colorFilter = cache.photoFilter(cap))
+            colorFilter = if (scene?.bundledWallpaper == true) cache.wallpaperFilter(cap) else cache.photoFilter(cap))
     } else {
         for (brush in cache.blobBrushes(palette, origin, sceneWidth, sceneHeight, scene?.seconds ?: 0f, cap))
             drawRect(brush)

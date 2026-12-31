@@ -41,6 +41,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.theme.drawGlassSceneCompose
+import com.example.ui.theme.GlassSceneState
+import com.example.ui.theme.LocalGlassScene
+import com.example.ui.theme.liquidWallpaperResource
+import com.example.ui.theme.loadLiquidWallpaper
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.viewmodel.TrainPilotViewModel
@@ -154,24 +158,37 @@ class PhoneVisualPreviewJvmTest {
         }
     }
 
+    private fun wallpaper(id: Int, landscape: Boolean): GlassSceneState {
+        val config = android.content.res.Configuration().apply {
+            orientation = if (landscape) android.content.res.Configuration.ORIENTATION_LANDSCAPE
+                else android.content.res.Configuration.ORIENTATION_PORTRAIT
+        }
+        val resources = org.robolectric.RuntimeEnvironment.getApplication().createConfigurationContext(config).resources
+        val resource = requireNotNull(liquidWallpaperResource(com.example.ui.theme.TrainPilotPalettes.getById(id).key))
+        return GlassSceneState(true).apply {
+            image = requireNotNull(kotlinx.coroutines.runBlocking { loadLiquidWallpaper(resources, resource) })
+        }
+    }
+
     /** The same Compose pass as the Kyant backdrop, frozen at t=0 without controls or user data. */
     @Test fun liquidWallpaperReferences() {
         val scope = androidx.compose.ui.graphics.drawscope.CanvasDrawScope()
         for (id in 33..40) {
             val palette = com.example.ui.theme.TrainPilotPalettes.getById(id)
-            for ((w, h) in listOf(540 to 1200, 1200 to 540)) {
+            for ((w, h) in listOf(360 to 800, 800 to 360)) {
+                val scene = wallpaper(id, w > h)
                 val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
                 try {
                     scope.draw(androidx.compose.ui.unit.Density(1.5f), androidx.compose.ui.unit.LayoutDirection.Ltr,
                         androidx.compose.ui.graphics.Canvas(Canvas(bitmap)),
                         androidx.compose.ui.geometry.Size(w.toFloat(), h.toFloat())) {
-                        drawGlassSceneCompose(palette, null, Offset.Zero, size.width, size.height)
+                        drawGlassSceneCompose(palette, scene, Offset.Zero, size.width, size.height)
                     }
                     assertTrue(bitmap.getPixel(w/2, h/8) != bitmap.getPixel(w/2, h*7/8))
                     File(outDir, "liquid-$id-${palette.key}-${w}x$h.png").outputStream().use {
                         check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
                     }
-                } finally { bitmap.recycle() }
+                } finally { bitmap.recycle(); scene.image?.recycle() }
             }
         }
     }
@@ -217,13 +234,16 @@ class PhoneVisualPreviewJvmTest {
 
     @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
     fun landscapeLiquidSettings() {
+        val scene = wallpaper(40, true)
         capture("landscape-liquid-settings") {
-            TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(40)) {
-                LandscapeFrame(com.example.model.MainTab.HOME) {
-                    com.example.ui.screens.SettingsMainScreen(uiState = TrainPilotUiState(selectedPaletteId = 40),
-                        strings = strings, onBack = {}, onOpenPalettePicker = {}, onSelectPalette = {},
-                        onSelectLanguage = {}, onCycleRestTimer = {}, onToggleSoundAlert = {},
-                        onToggleProgressionModal = {}, onToggleVibration = {}, onNavigateToSubScreen = {}, onShowBanner = {})
+            androidx.compose.runtime.CompositionLocalProvider(LocalGlassScene provides scene) {
+                TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(40)) {
+                    LandscapeFrame(com.example.model.MainTab.HOME) {
+                        com.example.ui.screens.SettingsMainScreen(uiState = TrainPilotUiState(selectedPaletteId = 40),
+                            strings = strings, onBack = {}, onOpenPalettePicker = {}, onSelectPalette = {},
+                            onSelectLanguage = {}, onCycleRestTimer = {}, onToggleSoundAlert = {},
+                            onToggleProgressionModal = {}, onToggleVibration = {}, onNavigateToSubScreen = {}, onShowBanner = {})
+                    }
                 }
             }
         }

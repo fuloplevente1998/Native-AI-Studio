@@ -133,6 +133,14 @@ internal class GlassScenePaintCache {
             GlassScene.crop(imageWidth, imageHeight, width, height)
         }
 
+    // Bundled art has already passed the luminance guard. Linear sRGB scaling by
+    // cap / pageCap is conservative because decoding sRGB is convex and f(0)=0.
+    private val wallpaper = Slot<Float, ColorFilter>()
+    fun wallpaperFilter(cap: Float): ColorFilter? = if (cap >= GlassScene.lumaCap) null else wallpaper.get(cap) {
+        val dim = (cap / GlassScene.lumaCap).coerceIn(0f, 1f)
+        ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(dim, dim, dim, 1f) })
+    }
+
     fun photoFilter(cap: Float): ColorFilter = photo.get(cap) {
         val dim = GlassScene.imageScaleFor(cap)
         ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(dim, dim, dim, 1f) })

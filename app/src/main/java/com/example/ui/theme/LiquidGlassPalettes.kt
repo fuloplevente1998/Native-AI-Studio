@@ -14,14 +14,14 @@ internal object LiquidGlassPalettes {
     private data class Tone(val key: String, val hu: String, val en: String, val de: String, val ro: String,
         val accent: Long, val backdrop: Long)
     private val tones = listOf(
-        Tone("graphite", "Grafit", "Graphite", "Graphit", "Grafit", 0xFFAAB7CA, 0xFF172333),
+        Tone("graphite", "Fekete–ezüst", "Black Silver", "Schwarz-Silber", "Negru-argintiu", 0xFFAAB7CA, 0xFF172333),
         // Keep the stored glass_ice key and id 34 for existing backups and Wear sync.
         Tone("ice", "Aurora", "Aurora", "Aurora", "Aurora", 0xFF35CBFF, 0xFF142C3D),
         Tone("sapphire", "Zafír", "Sapphire", "Saphir", "Safir", 0xFF557BFF, 0xFF172952),
         Tone("turquoise", "Türkiz", "Turquoise", "Türkis", "Turcoaz", 0xFF28E0CB, 0xFF123B43),
         Tone("emerald", "Smaragd", "Emerald", "Smaragd", "Smarald", 0xFF4BEBA3, 0xFF12392E),
         Tone("amethyst", "Ametiszt", "Amethyst", "Amethyst", "Ametist", 0xFFAB79FF, 0xFF35234F),
-        Tone("rose", "Rózsaszín", "Rose", "Rosé", "Roz", 0xFFFF73B4, 0xFF41253B),
+        Tone("rose", "Feketecseresznye", "Black Cherry", "Schwarzkirsche", "Cireașă neagră", 0xFFFF73B4, 0xFF41253B),
         Tone("amber", "Arany", "Gold", "Gold", "Auriu", 0xFFFFD2A0, 0xFF301B18)
     )
     // Swatches are decorative samples, not foreground text. Keep the vivid seed

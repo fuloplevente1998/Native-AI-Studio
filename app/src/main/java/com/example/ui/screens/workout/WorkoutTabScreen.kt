@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.ui.theme.liquidViewport
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
@@ -201,7 +202,8 @@ fun WorkoutTabScreen(
                                 PageLayoutBlock("outdoor", trW(state.language, "Kültéri", "Outdoor", "Outdoor", "Exterior"))
                             )
                             PageLayoutHorizontalRow(layout, "workout_modes", modes, 8.dp,
-                                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) { tile, modifier ->
+                                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+                                    .liquidViewport(palette, SoftShape(20.dp), resizing = layout.draft != null)) { tile, modifier ->
                                 when (tile) {
                                     "reps" -> WorkoutModeTile(
                                     title = trW(state.language, "Ismétléses", "Reps", "Wiederholungen", "Repetări"),

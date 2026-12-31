@@ -28,7 +28,7 @@ internal fun KyantWindowOverlay(
     content: @Composable (Modifier) -> Unit
 ) {
     val parentScene = LocalGlassScene.current
-    val sceneState = if (staticSheet) remember(parentScene) { freezeSheetScene(parentScene) } else parentScene
+    val sceneState = if (staticSheet) remember(parentScene, parentScene?.image) { freezeSheetScene(parentScene) } else parentScene
     val layer = rememberKyantSceneBackdrop(palette, sceneState)
     val source = remember(layer, staticSheet) {
         if (staticSheet) SheetLocalBackdrop(layer) else layer

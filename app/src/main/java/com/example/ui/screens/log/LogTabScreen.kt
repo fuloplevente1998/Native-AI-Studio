@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.shared.DistanceUnit
 import com.example.ui.components.LocalMeasurementUnits
 import com.example.model.savedPaceLabel
@@ -17,7 +18,6 @@ import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.glassTile
 
-import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
 import com.example.ui.theme.trainPilotScreenBackdrop
 import androidx.compose.runtime.key
@@ -476,7 +476,7 @@ fun LogTabScreen(
         ) {
             LazyColumn(
                 state = logListState,
-                modifier = Modifier.fillMaxSize().then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel()).testTag("log_tab_screen"),
+                modifier = Modifier.fillMaxSize().then(if (palette.isLiquidGlass) Modifier.liquidViewport(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel()).testTag("log_tab_screen"),
                 contentPadding = PaddingValues(start = 8.dp,
                     end = 8.dp, top = 4.dp + topInset, bottom = 24.dp + bottomInset)
             ) {

@@ -1,12 +1,12 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.components.TrainPilotListDivider
 import com.example.ui.components.landscapeWindow
 import com.example.ui.components.trainPilotListPanel
 import com.example.ui.components.scrollEdgeFade
 import com.example.ui.theme.glassHeaderMaterial
-import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
 import com.example.ui.theme.glassStateTile
 import androidx.compose.foundation.background
@@ -643,7 +643,7 @@ fun ProgramsListScreen(
             rootInset = 0.dp,
             localWindow = true,
             bottomInPanel = true,
-            panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel(),
+            panel = if (palette.isLiquidGlass) Modifier.liquidViewport(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel(),
             top = {
                 Column(
                     Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, listTopShape)
@@ -755,7 +755,7 @@ fun ProgramsListScreen(
                         color = palette.glassCardFill(palette.surface),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .trainPilotGlassMaterial(palette, SoftShape(16.dp))
+                            .trainPilotGlassMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Performance)
                             .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
                     ) {
                         Column(

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.liquidViewport
 import com.example.ui.components.viewportFade
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.components.TrainPilotMenuItem
@@ -47,7 +48,6 @@ import com.example.model.MyEquipment
 import com.example.ui.components.ExerciseThumb
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.PaddingValues
-import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessibilityNew
@@ -458,7 +458,7 @@ fun ExerciseLibraryScreen(
         LazyColumn(
             state = scroll,
             modifier = scrollModifier.padding(top = 4.dp)
-                .then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp))
+                .then(if (palette.isLiquidGlass) Modifier.liquidViewport(palette, SoftShape(24.dp))
                     else Modifier.trainPilotListPanel())
                 .viewportFade(scroll, !palette.isLiquidGlass && !state.exerciseSwapMode &&
                     state.quickWorkoutQueue.isNotEmpty(), top = false)

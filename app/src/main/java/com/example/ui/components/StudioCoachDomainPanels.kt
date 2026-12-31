@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.shared.WeightUnit
 import com.example.model.measurementNumber
 import com.repforge.app.ui.theme.TrainPilotInsets
@@ -303,7 +304,7 @@ internal fun StudioCoachRecommendations(
             Surface(color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.glassTile(palette.surfaceCard), shape = listShape,
                 modifier = (if (pinnedList) Modifier.weight(1f) else Modifier)
                     .then(if (palette.isLiquidGlass)
-                        Modifier.liquidDropMaterial(palette, listShape, GlassMaterialRole.Panel, live = false)
+                        Modifier.liquidViewport(palette, listShape, resizing = !pinnedList)
                         else Modifier.trainPilotGlassRim(palette, listShape))
                     .fillMaxWidth().testTag("studio_coach_advice_list")
                     .trainPilotBorder(0.75.dp, palette.cardBorder, listShape)) {

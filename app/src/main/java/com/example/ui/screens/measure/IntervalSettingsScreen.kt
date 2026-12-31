@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.liquidViewport
 import com.example.ui.components.TrainPilotIconButton
 
 import com.example.ui.theme.trainPilotGlassRim
@@ -130,7 +131,7 @@ fun IntervalSettingsScreen(
             Surface(
                 shape = SoftShape(18.dp),
                 color = palette.glassTile(palette.surfaceCard),
-                modifier = Modifier.trainPilotGlassRim(palette, SoftShape(18.dp))
+                modifier = Modifier.liquidViewport(palette, SoftShape(18.dp))
                     .fillMaxWidth()
                     .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(18.dp))
             ) {

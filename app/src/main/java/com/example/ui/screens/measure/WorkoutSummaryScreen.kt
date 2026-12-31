@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.shared.WeightUnit
 import com.example.ui.components.LocalMeasurementUnits
 import com.example.model.label
@@ -344,7 +345,7 @@ fun WorkoutSummaryScreen(
         item(key = "summary_stats") {
             val shape = SoftShape(16.dp)
             Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
-                modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).trainPilotGlassRim(palette, shape)
+                modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).liquidViewport(palette, shape)
                     .testTag("workout_summary_stats")) {
                 WorkoutStatGroup(listOf(
                     tr(lang, "Időtartam", "Duration", "Dauer", "Durată") to durationLabel,
