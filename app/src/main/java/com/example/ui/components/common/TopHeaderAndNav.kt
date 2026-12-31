@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.repforge.app.ui.theme.liquidActionMaterial
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.rememberGlassMotionEnabled
@@ -604,10 +605,11 @@ fun TrainPilotRedCloseButton(
     Box(modifier = modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
         .clickable(enabled = enabled, interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
         .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier), contentAlignment = Alignment.Center) {
-        Surface(shape = shape, color = fill.copy(alpha = (if (palette.isLiquidGlass) .78f else 1f) * disabledAlpha),
+        Surface(shape = shape, color = if (enabled && palette.isLiquidGlass) Color.Transparent else fill.copy(alpha = disabledAlpha),
             modifier = Modifier.size(width, height).clip(shape)
                 .then(if (palette.isLiquidGlass) Modifier.trainPilotPressIndication(shape, interaction, enabled) else Modifier.indication(interaction, ripple()))
-                .then(if (enabled) Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Button) else Modifier)
+                .then(if (enabled && palette.isLiquidGlass)
+                    Modifier.liquidActionMaterial(palette, shape, fill, colors.negativeOutline) else Modifier)
                 .border(1.dp, colors.negativeOutline.copy(alpha = if (enabled) .7f else .3f), shape)
                 .then(if (testTag.isNotEmpty()) Modifier.testTag("${testTag}_visual") else Modifier)) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {

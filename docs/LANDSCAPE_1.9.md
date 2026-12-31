@@ -3,7 +3,7 @@
 Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. A -test<PR> aláírt APK-pár külön csomagként (com.TrainPilot.com.sandbox, TrainPilot Test) települ. Az éles verzió megtartja az eredeti csomagazonosítót.
 
 ## A 290100 / 290102 tesztpár
-- Liquid alatt ellenőrizd az Edzés elvetése megerősítést, a Folytatom az edzést gombot, a lenyíló menüket és a naptár, a nyelvválasztó, valamint a videó ablakait. A külön ablakok sötét, fedő felületet és fényes peremet kapnak.
+- A színes műveletgombok Liquid alatt kapszula alakot és a saját színükhöz igazodó üvegfelületet kapnak. Ellenőrizd az Edzés elvetése megerősítést, a Folytatom az edzést gombot, a lenyíló menüket és a naptár, a nyelvválasztó, valamint a videó ablakait. A külön ablakok sötét, fedő felületet és fényes peremet kapnak.
 - A Mai állapot otthoni csempéi sötétített üveget és közös háttérlencsét kapnak. Ellenőrizd a görgetést és az edzés felső, alsó és pihenőidős sávjait témaváltás és forgatás után. Fekvő kétoszlopos edzésnél a sávok külön helyet kapnak.
 - Fekvő módban az aktív edzés jobb sávja alapméreten 112 helyett 76 dp. Az idő külön sorba került, a 48 dp-s gombok megmaradtak. Próbáld egyórás edzésnél és nagy betűkkel is.
 - Liquid alatt nézd meg a Folytatás, a Coach-javaslat, az élő adatok lekérése és a Kamera/Galéria gombjait. A kis törlésikon is kapott üvegfelületet, a veszélyjelzés színe megmarad.
