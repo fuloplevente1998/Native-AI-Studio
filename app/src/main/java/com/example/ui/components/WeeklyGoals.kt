@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.layout.PaddingValues
 import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.glassStateTile
@@ -141,8 +142,9 @@ fun WeeklyGoalsCompact(
                 if (expanded == null) Modifier.trainPilotClickable(shape, onClick = onOpen)
                 else Modifier.healthDetailsToggle(expanded, lang, shape, onOpen)
             )) {
-        Row(Modifier.padding(start = 12.dp, end = 6.dp, top = if (expanded != true) 6.dp else 3.dp,
-            bottom = if (expanded != true) 6.dp else 3.dp), verticalAlignment = Alignment.CenterVertically,
+        val headerPadding = if (expanded == true) PaddingValues(start = 12.dp, end = 6.dp, top = 3.dp, bottom = 3.dp)
+            else PaddingValues(start = 16.dp, end = 10.dp, top = 12.dp, bottom = 12.dp)
+        Row(Modifier.padding(headerPadding), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

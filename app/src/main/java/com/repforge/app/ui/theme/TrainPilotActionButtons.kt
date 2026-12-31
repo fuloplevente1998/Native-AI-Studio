@@ -93,7 +93,9 @@ fun TrainPilotNegativeButton(onClick: () -> Unit, modifier: Modifier = Modifier,
 @Composable
 fun TrainPilotNegativeIconButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null, content: @Composable () -> Unit) {
-    OutlinedIconButton(onClick, modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled,
+    OutlinedIconButton(onClick, modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+        .then(if (enabled) Modifier.trainPilotGlassRim(LocalTrainPilotPalette.current, androidx.compose.foundation.shape.CircleShape,
+            GlassMaterialRole.Button) else Modifier), enabled, shape = androidx.compose.foundation.shape.CircleShape,
         colors = IconButtonDefaults.outlinedIconButtonColors(
             containerColor = TrainPilotActionAppearance.negativeBackground,
             contentColor = TrainPilotActionAppearance.negativeForeground,

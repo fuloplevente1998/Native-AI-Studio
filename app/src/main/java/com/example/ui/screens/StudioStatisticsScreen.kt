@@ -135,6 +135,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
     }
     val exerciseList = state.statsSubTab == 0
     val sharedPanel = palette.isLiquidGlass
+    val gutter = com.repforge.app.ui.theme.TrainPilotCardSpacing.ScreenGutter
     val fixedTabs = exerciseList || palette.isLiquidGlass
     val exerciseListState = rememberLazyListState()
     val activityListState = rememberLazyListState()
@@ -147,7 +148,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
     CompositionLocalProvider(LocalTrainPilotColors provides colors) {
         GlassScrollChrome(
             modifier = (if (fixedTabs) scrollModifier.clipToBounds() else scrollModifier)
-                .then(if (sharedPanel) Modifier.padding(horizontal = 12.dp) else Modifier),
+                .then(if (sharedPanel) Modifier.padding(horizontal = gutter) else Modifier),
             enabled = fixedTabs,
             rootInset = if (fixedTabs) topInset else 0.dp,
             localWindow = true,
@@ -156,11 +157,9 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
             top = {
                 if (fixedTabs) {
                     if (palette.isLiquidGlass) {
-                        tabs(Modifier.padding(horizontal = 6.dp, vertical = 4.dp))
+                        tabs(Modifier)
                     } else {
-                        // Legacy exercise tabs stay pinned, with the same 12dp
-                        // horizontal inset and 4dp top spacing as Cardio/Steps.
-                        tabs(Modifier.padding(horizontal = 12.dp).padding(top = 4.dp))
+                        tabs(Modifier.padding(horizontal = gutter))
                     }
                 }
             }
@@ -170,10 +169,10 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
             lazyListState = listState,
             modifier = listModifier
         ) {
-            val panel = if (exerciseList && !sharedPanel) Modifier.padding(horizontal = 12.dp).trainPilotListPanel() else Modifier
-            val contentTop = (if (exerciseList && !sharedPanel) 6.dp else 4.dp) + (if (fixedTabs) tabsInset else topInset)
+            val panel = if (exerciseList && !sharedPanel) Modifier.padding(horizontal = gutter).trainPilotListPanel() else Modifier
+            val contentTop = (if (fixedTabs) com.example.ui.theme.MainTabContentGap else 0.dp) + (if (fixedTabs) tabsInset else topInset)
             LazyColumn(state = listState, modifier = (if (sharedPanel) Modifier.fillMaxWidth() else Modifier.fillMaxSize()).then(panel).testTag("studio_statistics_screen"),
-                contentPadding = PaddingValues(start = if (sharedPanel) 8.dp else 12.dp, end = if (sharedPanel) 8.dp else 12.dp, top = contentTop, bottom = 4.dp),
+                contentPadding = PaddingValues(start = if (sharedPanel || exerciseList) 8.dp else gutter, end = if (sharedPanel || exerciseList) 8.dp else gutter, top = contentTop, bottom = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(if (exerciseList) 0.dp else 6.dp)) {
             if (!fixedTabs) item(key = "statistics_tabs", contentType = "tabs") { tabs(Modifier) }
             if (exerciseList) {

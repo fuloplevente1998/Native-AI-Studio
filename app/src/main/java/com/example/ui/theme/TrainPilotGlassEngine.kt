@@ -75,6 +75,7 @@ internal fun Modifier.goldGlassEdge(palette: TrainPilotPalette, shape: Shape, sh
             if (shadow) drawGlassDropShadow(path)
             drawContent()
             clipPath(path) {
+                if (gloss != null) drawRect(gloss)
                 drawPath(path, bevel, style = inner)
                 drawPath(path, edge, style = hairline)
             }
@@ -259,6 +260,15 @@ internal fun Modifier.trainPilotGlassRim(palette: TrainPilotPalette, shape: Shap
             .80f to palette.primary.copy(alpha = .20f + .20f * clear),
             1f to Color.Transparent,
             start = Offset.Zero, end = Offset(size.width, size.height)) else null
+        // Tinted controls keep their semantic fill. Add depth without a live backdrop per button.
+        val gloss = if (role == GlassMaterialRole.Button && fullRim && palette.isLiquidGlass)
+            Brush.verticalGradient(
+                0f to Color.White.copy(alpha = .14f),
+                .32f to Color.White.copy(alpha = .035f),
+                .55f to Color.Transparent,
+                .85f to Color.Black.copy(alpha = .055f),
+                1f to Color.White.copy(alpha = .06f)
+            ) else null
         // Cache the brushes with the outline, not once per draw during a ticking workout.
         val bevel = Brush.verticalGradient(
             0f to Color.Black.copy(alpha = .02f),
@@ -267,6 +277,7 @@ internal fun Modifier.trainPilotGlassRim(palette: TrainPilotPalette, shape: Shap
         onDrawWithContent {
             drawContent()
             clipPath(path) {
+                if (gloss != null) drawRect(gloss)
                 drawPath(path, bevel, style = Stroke(6.dp.toPx()))
                 if (prismShine != null) drawPath(path, prismShine, style = Stroke((3f + 2f * clear).dp.toPx()))
                 drawPath(path, shine, style = Stroke(2.dp.toPx()))

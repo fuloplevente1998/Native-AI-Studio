@@ -154,7 +154,7 @@ fun ProgressTabScreen(
                 sharedTrack = sectionTrack,
                 domeLens = true,
                 itemTag = { "progress_section_tab_${sections[it].first}" },
-                modifier = Modifier.padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = com.example.ui.theme.MainTabContentGap, bottom = 2.dp)
+                modifier = Modifier.padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = com.example.ui.theme.MainTabContentGap, bottom = com.example.ui.theme.MainTabContentGap)
             ) { index, label, selected ->
                 val idx = sections[index].first
                 val tint = if (selected) selection.foreground else palette.textSecondary
@@ -171,7 +171,7 @@ fun ProgressTabScreen(
             } else palette.cardPaint,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = com.example.ui.theme.MainTabContentGap, bottom = 2.dp)
+                .padding(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = com.example.ui.theme.MainTabContentGap, bottom = com.example.ui.theme.MainTabContentGap)
                 .then(if (exerciseStatistics && palette.isLiquidGlass)
                     Modifier.trainPilotGlassRim(palette, selectorShape, GlassMaterialRole.Panel)
                     else if (exerciseStatistics) Modifier.trainPilotGlassMaterial(palette, selectorShape)

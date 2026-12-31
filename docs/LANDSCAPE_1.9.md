@@ -1,8 +1,9 @@
-# TrainPilot 1.9.0 – fekvő nézet, hatodik készülékpróba
+# TrainPilot 1.9.0 – fekvő nézet, hetedik készülékpróba
 
 Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. A -test<PR> aláírt APK-pár külön csomagként (com.TrainPilot.com.sandbox, TrainPilot Test) települ. Az éles verzió megtartja az eredeti csomagazonosítót.
 
-## A 289700 / 289702 tesztpár
+## A 289800 / 289802 tesztpár
+- Ellenőrizd a Fekete–ezüst témában a sablon alatti magyarázatot, a Mentés és Törlés fényét, a csukott Heti célok belső térközét és a Statisztika mindhárom lapjának igazítását álló és fekvő helyzetben.
 - Közös üvegkeret a Napló, Programok, egészségnapló és gyakorlatkönyvtár listáihoz. A Coach rögzített listája, gyors módok közös háttere, intervallum-előnézet és az edzés felső összesítője is csoportonként kap felületet. A mérés, energiatakarékosság és ablakhatár korlátozza az új optikát. A kezdőlap és a beállítások gyorsítása marad. Próbáld a gyors görgetést, keresést, sorok nyitását és átrendezését állva és fekve is.
 - Mind a nyolc Liquid téma külön álló és fekvő hátteret használ. Ellenőrizd a Fekete–ezüst (33, korábban Grafit) és Feketecseresznye (39, korábban Rózsaszín) kiválasztását, forgatást nyitott lappal, energia- és kontrasztbeállításokat, valamint a listák görgetését. A tárolt azonosítók és az óra könnyű megjelenítése változatlanok.
 - A gyakorlatvideók a könyvtár indítógombjával közös ▶ kapszulát használnak. A könyvtár listájában ez továbbra is edzést indít, a videó a ⋮ menüben van. Ellenőrizd az offline klipet és a YouTube-forrást edzés közben és a részleteknél is.
