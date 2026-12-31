@@ -152,6 +152,18 @@ class PhoneVisualPreviewJvmTest {
         }
     }
 
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h800dp-port-xhdpi")
+    fun compactProgramExercises() {
+        val state = demoState().copy(editingProgramId = "demo-ab", selectedPaletteId = 40)
+        capture("program-exercise-icons") {
+            TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(40)) {
+                LandscapeFrame(com.example.model.MainTab.PROGRAMS) {
+                    com.example.ui.screens.ProgramEditorScreen(state, {}, {}, {}, {}, { _, _, _, _, _ -> }, {}, {})
+                }
+            }
+        }
+    }
+
     @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
     fun landscapeLiquidSettings() {
         capture("landscape-liquid-settings") {

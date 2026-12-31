@@ -6,6 +6,11 @@ import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material3.ripple
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.OndemandVideo
+import androidx.compose.material3.Icon
+import com.example.ui.theme.GlassMaterialRole
+import com.example.ui.theme.liquidDropMaterial
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -69,8 +74,22 @@ fun SmallExerciseVideoButton(
     val openVideo = LocalOpenExerciseVideo.current
     val label = LocalTrainPilotStrings.current.videoLabel
     val openYouTube = if (compactIconOnly && !chooseSource) null else LocalExerciseYouTubeAction.current(exerciseName, exerciseId)
+    @Composable
+    fun Trigger(buttonModifier: Modifier, action: () -> Unit) {
+        if (compactIconOnly && chooseSource) {
+            androidx.compose.material3.IconButton(onClick = action, modifier = buttonModifier.size(48.dp)
+                .semantics { contentDescription = "$label: $exerciseName" }
+                .testTag("exercise_video_btn_${exerciseName.hashCode()}")) {
+                val palette = LocalTrainPilotPalette.current
+                Box(Modifier.size(34.dp).liquidDropMaterial(palette, CircleShape, GlassMaterialRole.Button,
+                    accent = Color(0xFFE53935), live = false), contentAlignment = Alignment.Center) {
+                    ExerciseLibraryVideoIcon()
+                }
+            }
+        } else ExerciseVideoPill(exerciseName, label, compactIconOnly, modifier = buttonModifier, onClick = action)
+    }
     if (openYouTube == null) {
-        ExerciseVideoPill(exerciseName, label, compactIconOnly, modifier = modifier) {
+        Trigger(modifier) {
             openVideo(exerciseName, exerciseId)
         }
     } else if (chooseSource) {
@@ -82,7 +101,7 @@ fun SmallExerciseVideoButton(
             else -> "Offline clip"
         }
         Box(modifier) {
-            ExerciseVideoPill(exerciseName, label, compactIconOnly) { expanded = true }
+            Trigger(Modifier) { expanded = true }
             TrainPilotDropdownMenu(expanded, onDismissRequest = { expanded = false }) {
                 TrainPilotMenuItem(text = { Text(offlineLabel) }, onClick = {
                     expanded = false
@@ -170,4 +189,9 @@ private fun ExerciseVideoPill(
             }
         }
     }
+}
+
+@Composable
+internal fun ExerciseLibraryVideoIcon() {
+    Icon(Icons.Default.OndemandVideo, contentDescription = null, tint = Color(0xFFE53935))
 }

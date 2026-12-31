@@ -72,6 +72,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -336,15 +337,20 @@ internal fun ProgramEditorContent(
                                     modifier = Modifier.weight(1f).testTag("editor_name_${ex.id}")
                                 )
                             }
+                            val loadMissing = ex.defaultWeightKg <= 0f && ex.loadType != "bodyweight"
                             val weightLabel = when {
                                 ex.defaultWeightKg > 0f -> unit.label(ex.defaultWeightKg, state.language)
                                 ex.loadType == "bodyweight" -> trW(state.language, "Testsúly", "Bodyweight", "Körpergewicht", "Greutatea corpului")
                                 else -> "— ${unit.symbol}"
                             }
                             val reps = ex.targetRepsText.ifBlank { ex.defaultReps.toString() }
+                            val loadDescription = if (loadMissing)
+                                trW(state.language, "Súly nincs megadva", "Load not set", "Gewicht offen", "Greutate nesetată")
+                            else weightLabel
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 EditorSummaryChips(listOf("${ex.defaultSets}×$reps", weightLabel, "${ex.defaultRestSec} s"),
-                                    Modifier.weight(1f).testTag("editor_stats_${ex.id}"))
+                                    Modifier.weight(1f).testTag("editor_stats_${ex.id}")
+                                        .clearAndSetSemantics { contentDescription = "${ex.defaultSets} × $reps, $loadDescription, ${ex.defaultRestSec} s" })
                                 SmallExerciseVideoButton(exerciseName = ex.localizedName(state.language), exerciseId = ex.id, chooseSource = true, compactIconOnly = true)
                                 Box(
                                     contentAlignment = Alignment.Center,
