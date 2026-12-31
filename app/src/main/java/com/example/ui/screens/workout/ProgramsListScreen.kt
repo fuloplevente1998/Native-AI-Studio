@@ -660,7 +660,7 @@ fun ProgramsListScreen(
                     )
                 }
             },
-            bottom = if (landscape) null else {
+            bottom = if (landscape) null else ({
         // FIXES 200: the action sits on the shared panel background (no own material, divider or corners);
         // the list fades out just above it instead of running under a separate bar.
         val singleAction = !state.programsTabCustomOnly
@@ -727,7 +727,7 @@ fun ProgramsListScreen(
             }
         }
         }
-            }
+            })
         ) { scrollModifier, topInset, bottomBarInset ->
             Column(
                 // FIXES 195/200: the viewport ends above the "Új program" action, and the last 24 dp fade into the

@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.model.AppLanguage
 import com.example.ui.theme.LocalTrainPilotPalette
 import com.example.ui.viewmodel.TrainPilotUiState
@@ -161,7 +162,8 @@ fun ActiveWorkoutLiveBar(
                 tint = palette.primary, modifier = Modifier.size(22.dp).testTag("live_bar_paused_icon"))
             else Box(Modifier.size(9.dp).clip(SoftShape(5.dp).contentSafeShape()).background(palette.success))
             Column(Modifier.weight(1f)) {
-                TrainPilotFitText(elapsed, style = MaterialTheme.typography.titleMedium.copy(
+                Text(elapsed, maxLines = 1, style = MaterialTheme.typography.titleMedium.copy(
+                    fontSize = if (rail) 14.sp else MaterialTheme.typography.titleMedium.fontSize,
                     fontFamily = com.repforge.app.ui.theme.TrainPilotNumericFont, fontFeatureSettings = "tnum"),
                     fontWeight = FontWeight.Bold, color = palette.primary,
                     modifier = Modifier.testTag("live_bar_elapsed"))
@@ -172,8 +174,7 @@ fun ActiveWorkoutLiveBar(
             }
         }
         val small = SoftShape(12.dp)
-        val buttonSize = if (rail) Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            else Modifier.heightIn(min = if (palette.isLiquidGlass) 48.dp else 44.dp)
+        val buttonSize = Modifier.heightIn(min = if (palette.isLiquidGlass) 48.dp else 44.dp)
         val actions: @Composable () -> Unit = {
             Surface(shape = small, color = palette.glassTile(palette.surfaceCard), modifier = buttonSize
                 .alpha(if (enabled) 1f else 0.45f)
@@ -181,7 +182,7 @@ fun ActiveWorkoutLiveBar(
                 .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.6f), small)
                 .trainPilotClickable(small, enabled = enabled) { showFinish = true }.testTag("live_bar_finish")) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
-                    modifier = Modifier.padding(horizontal = if (rail) 4.dp else 9.dp, vertical = 10.dp)) {
+                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 10.dp)) {
                     // 2775: drawn stop icon instead of the emoji square.
                     androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Stop, contentDescription = null,
                         tint = palette.primary, modifier = Modifier.size(16.dp).testTag("live_bar_finish_icon"))

@@ -71,6 +71,8 @@ class UiUx219RegressionTest {
         }
         val list = compose.onNodeWithTag("programs_list_frame").getUnclippedBoundsInRoot()
         val pinned = compose.onNodeWithTag("programs_active_program_card").getUnclippedBoundsInRoot()
+        val add = compose.onNodeWithTag("programs_create_custom_program_button").getUnclippedBoundsInRoot()
+        assertTrue(add.right < list.left && add.right - add.left >= 48.dp)
         assertTrue(list.right < pinned.left)
         compose.onNodeWithText("Fekvőtámasz").assertIsDisplayed()
         compose.onNodeWithTag("program_header_other").performClick()

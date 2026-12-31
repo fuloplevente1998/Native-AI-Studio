@@ -285,7 +285,7 @@ fun ExerciseLibraryScreen(
     ) {
         // Use the sheet's measured width. Keep room for a search field and full-size touch targets.
         val wide = maxWidth >= 600.dp && com.example.ui.components.landscapeWindow()
-        val filterWidth = if (embedded) 272.dp else (maxWidth * .36f).coerceIn(224.dp, 304.dp)
+        val filterWidth = (maxWidth * .36f).coerceIn(224.dp, 304.dp)
         val resultsWidth = if (wide) maxWidth - filterWidth - 10.dp else maxWidth
         val filters: @Composable () -> Unit = {
                 Surface(
@@ -340,7 +340,7 @@ fun ExerciseLibraryScreen(
                                 modifier = Modifier.size(48.dp).testTag("exercise_library_custom_only"),
                                 liveGlass = false, prominentSelection = true
                             )
-                            if (embedded) AddLibraryExerciseButton(addLabel, onOpenAddCustomExercise)
+                            if (embedded && !wide) AddLibraryExerciseButton(addLabel, onOpenAddCustomExercise)
                         }
                         val search: @Composable (Modifier) -> Unit = { modifier ->
                             CompactJournalSearchField(state.exerciseSearchQuery, onSearchQueryChange,
@@ -398,6 +398,7 @@ fun ExerciseLibraryScreen(
                                                     onEdit = { pendingGearSave = null; myEquipmentSheet = true })
                                             }) { pendingGearSave = null; mineOnly = false; equipment = it }
                                     }
+                                    if (embedded && wide) AddLibraryExerciseButton(addLabel, onOpenAddCustomExercise)
                                     if (!separateControls) viewToggle()
                                 }
                             }
