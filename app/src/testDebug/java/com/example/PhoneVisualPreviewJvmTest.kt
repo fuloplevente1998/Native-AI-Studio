@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.drawGlassSceneCompose
 import com.example.ui.theme.TrainPilotTheme
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.example.ui.viewmodel.TrainPilotViewModel
@@ -150,6 +151,28 @@ class PhoneVisualPreviewJvmTest {
                 com.example.ui.components.StudioWorkoutHandoverBar(workout(phoneControls = true, elapsedSeconds = elapsedSeconds), strings) {}
             }
             Box(Modifier.weight(1f)) { content() }
+        }
+    }
+
+    /** The same Compose pass as the Kyant backdrop, frozen at t=0 without controls or user data. */
+    @Test fun liquidWallpaperReferences() {
+        val scope = androidx.compose.ui.graphics.drawscope.CanvasDrawScope()
+        for (id in 33..40) {
+            val palette = com.example.ui.theme.TrainPilotPalettes.getById(id)
+            for ((w, h) in listOf(1080 to 2400, 2400 to 1080)) {
+                val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                try {
+                    scope.draw(androidx.compose.ui.unit.Density(3f), androidx.compose.ui.unit.LayoutDirection.Ltr,
+                        androidx.compose.ui.graphics.Canvas(Canvas(bitmap)),
+                        androidx.compose.ui.geometry.Size(w.toFloat(), h.toFloat())) {
+                        drawGlassSceneCompose(palette, null, Offset.Zero, size.width, size.height)
+                    }
+                    assertTrue(bitmap.getPixel(w/2, h/8) != bitmap.getPixel(w/2, h*7/8))
+                    File(outDir, "liquid-$id-${palette.key}-${w}x$h.png").outputStream().use {
+                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                    }
+                } finally { bitmap.recycle() }
+            }
         }
     }
 
