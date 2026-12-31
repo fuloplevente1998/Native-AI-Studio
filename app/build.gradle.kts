@@ -73,7 +73,7 @@ android {
     manifestPlaceholders["trainPilotSurfaceLabel"] = "@string/workout_widget_label"
     minSdk = 26
     targetSdk = 36
-    versionCode = 290200 // Play scheme: release 2902, mobile suffix 00
+    versionCode = 290300 // Play scheme: release 2903, mobile suffix 00
     versionName = "1.9.0-test631"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

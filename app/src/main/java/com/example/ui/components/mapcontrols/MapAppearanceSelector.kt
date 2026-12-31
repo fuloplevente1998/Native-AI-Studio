@@ -23,7 +23,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalTrainPilotPalette
-import com.example.ui.theme.glassOverlayFill
+import com.example.ui.theme.liquidWindowMaterial
+import com.example.ui.theme.GlassMaterialRole
+import androidx.compose.ui.graphics.Color
 import com.repforge.app.data.store.MapAppearance
 import com.repforge.app.ui.theme.trainPilotBorder
 
@@ -74,9 +76,10 @@ internal fun MapAppearanceSelector(
     Box(modifier) {
         Surface(
             shape = shape,
-            color = if (useMapLiquidPaint) palette.glassOverlayFill(palette.surfaceCard)
+            color = if (useMapLiquidPaint) Color.Transparent
                 else palette.surfaceCard.copy(alpha = 0.97f),
-            modifier = Modifier.trainPilotBorder(0.75.dp,
+            modifier = (if (useMapLiquidPaint) Modifier.liquidWindowMaterial(palette, shape, GlassMaterialRole.Button) else Modifier)
+                .trainPilotBorder(0.75.dp,
                 if (useMapLiquidPaint) palette.sectionBorder else palette.cardBorder, shape)
                 .testTag("route_map_style_surface")
         ) {

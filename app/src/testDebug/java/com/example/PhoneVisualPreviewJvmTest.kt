@@ -542,9 +542,38 @@ class PhoneVisualPreviewJvmTest {
     @Test fun outdoorRunning() = capture("outdoor-running") { OutdoorDemo(true) }
     @Test fun outdoorLargeText() = capture("outdoor-large") { OutdoorDemo(false, 1.3f) }
 
+    @Test
+    fun outdoorLiquidAurora() {
+        val scene = wallpaper(34, false)
+        capture("outdoor-liquid-aurora") {
+            androidx.compose.runtime.CompositionLocalProvider(LocalGlassScene provides scene) {
+                OutdoorDemo(false, paletteId = 34)
+            }
+        }
+        compose.onNodeWithTag("outdoor_compact_map_viewport").assertIsDisplayed()
+        compose.onNodeWithTag("expand_map_fullscreen_btn").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("route_map_style_toggle").assertIsDisplayed()
+        compose.onNodeWithTag("outdoor_metric_tile_2").assertIsDisplayed()
+        compose.onNodeWithTag("gps_start_workout_btn").assertIsDisplayed()
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")
+    fun outdoorLiquidGoldLandscape() {
+        val scene = wallpaper(40, true)
+        capture("outdoor-liquid-gold-landscape") {
+            androidx.compose.runtime.CompositionLocalProvider(LocalGlassScene provides scene) {
+                OutdoorDemo(true, paletteId = 40)
+            }
+        }
+        compose.onNodeWithTag("outdoor_landscape").assertIsDisplayed()
+        val map = compose.onNodeWithTag("outdoor_compact_map_viewport").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val finish = compose.onNodeWithTag("gps_finish_workout_btn").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue(map.right <= finish.left)
+    }
+
     @Composable
-    private fun OutdoorDemo(running: Boolean, font: Float = 1f) {
-        TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(16), font) {
+    private fun OutdoorDemo(running: Boolean, font: Float = 1f, paletteId: Int = 16) {
+        TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(paletteId), font) {
             PageBackground {
                 val state = OutdoorGpsDisplay(
                     title = "Kültéri futás", status = if (running) "Élő GPS-jel (286 pont • ±4 m)" else "Indításra kész",
@@ -557,7 +586,19 @@ class PhoneVisualPreviewJvmTest {
                 )
                 OutdoorGpsDashboard(state, strings, OutdoorGpsActions({}, {}, {}, {}, {}, {}, {}, {}, {}),
                     restSlot = { com.example.ui.screens.OutdoorRestToggle(AppLanguage.HU, false) {} }
-                ) { modifier -> DemoMap(modifier, running) }
+                ) { modifier ->
+                    Box(modifier) {
+                        DemoMap(Modifier.fillMaxSize(), running)
+                        if (LocalTrainPilotPalette.current.isLiquidGlass) {
+                            com.example.ui.components.mapcontrols.MapAppearanceSelector(
+                                appearance = com.repforge.app.data.store.MapAppearance.FOLLOW_APP,
+                                onSelect = {},
+                                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp),
+                                outdoorLiquidControls = true
+                            )
+                        }
+                    }
+                }
             }
         }
     }
