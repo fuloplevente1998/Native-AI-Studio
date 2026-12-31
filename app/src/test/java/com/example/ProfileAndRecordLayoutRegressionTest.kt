@@ -196,6 +196,10 @@ class ProfileAndRecordLayoutRegressionTest {
         val panel = compose.onNodeWithTag("statistics_shared_panel", useUnmergedTree = true)
         val initial = track.getUnclippedBoundsInRoot()
         val panelStart = panel.getUnclippedBoundsInRoot()
+        // Only the pill track itself contributes a 2 dp inner inset.
+        assertTrue(initial.left - panelStart.left <= 3.dp)
+        assertTrue(panelStart.right - initial.right <= 3.dp)
+        assertTrue(panelStart.left <= 5.dp)
         for (index in listOf(1, 2, 0)) {
             compose.onNodeWithTag("statistics_subtab_$index").performClick().assertIsSelected()
             assertEquals(initial, track.getUnclippedBoundsInRoot())

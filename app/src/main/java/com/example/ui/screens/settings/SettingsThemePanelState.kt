@@ -11,6 +11,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.example.ui.theme.LocalTrainPilotPalette
 
+internal enum class SettingsCategory { CLOUD, THEMES, LANGUAGE, UNITS, WORKOUT, DEVICES, ABOUT }
+
 /** Route UI state, not persistent application data. Owned outside the optical Scaffold so
  * standard/Liquid switches cannot discard the expanded group or scroll anchor. */
 @Stable
@@ -18,8 +20,14 @@ class SettingsThemePanelState internal constructor(
     private val expandedState: androidx.compose.runtime.MutableState<Boolean>,
     private val familyState: androidx.compose.runtime.MutableState<String>,
     private val revealState: androidx.compose.runtime.MutableState<Int?>,
+    private val categoryState: androidx.compose.runtime.MutableState<SettingsCategory>,
+    internal val categoryList: LazyListState,
+    internal val detailList: LazyListState,
     val listState: LazyListState
 ) {
+    internal var category: SettingsCategory
+        get() = categoryState.value
+        set(value) { categoryState.value = value }
     var expanded: Boolean
         get() = expandedState.value
         set(value) { expandedState.value = value }
@@ -37,8 +45,11 @@ fun rememberSettingsThemePanelState(): SettingsThemePanelState {
     val expanded = rememberSaveable { mutableStateOf(false) }
     val family = rememberSaveable { mutableStateOf(initialFamily) }
     val reveal = rememberSaveable { mutableStateOf<Int?>(null) }
+    val category = rememberSaveable { mutableStateOf(SettingsCategory.CLOUD) }
+    val categoryList = rememberLazyListState()
+    val detailList = rememberLazyListState()
     val list = rememberLazyListState()
-    return remember(expanded, family, reveal, list) {
-        SettingsThemePanelState(expanded, family, reveal, list)
+    return remember(expanded, family, reveal, category, categoryList, detailList, list) {
+        SettingsThemePanelState(expanded, family, reveal, category, categoryList, detailList, list)
     }
 }

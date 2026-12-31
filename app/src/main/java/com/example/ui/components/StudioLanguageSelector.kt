@@ -80,8 +80,9 @@ private fun LanguageListSheet(language: AppLanguage, current: String, tag: Strin
     }
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
         val shape = SoftShape(20.dp)
-        Surface(shape = shape, color = palette.surfaceCard, modifier = Modifier.fillMaxWidth()
-            .heightIn(max = 560.dp).testTag("${tag}_sheet")) {
+        Surface(shape = shape, color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
+            modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp)
+                .liquidWindowMaterial(palette, shape).testTag("${tag}_sheet")) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(appLanguageTitle(language), style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold, color = palette.textPrimary)

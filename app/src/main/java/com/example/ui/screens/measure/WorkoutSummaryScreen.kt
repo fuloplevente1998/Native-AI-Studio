@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.shared.WeightUnit
 import com.example.ui.components.LocalMeasurementUnits
 import com.example.model.label
@@ -36,7 +37,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -47,8 +47,7 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Pause
-import com.repforge.app.ui.theme.TrainPilotButton as Button
-import androidx.compose.material3.ButtonDefaults
+import com.repforge.app.ui.theme.TrainPilotPhotoButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -245,15 +244,16 @@ fun WorkoutSummaryScreen(
         lazyListState = summaryListState,
         modifier = Modifier.weight(1f).fillMaxWidth()
     ) {
-        LazyColumn(
+        com.example.ui.components.AdaptiveLazyPage(
             state = summaryListState,
             modifier = Modifier
                 .fillMaxSize()
                 .trainPilotScreenBackdrop(palette)
                 .testTag("workout_summary_screen"),
             contentPadding = PaddingValues(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-        ) {
+            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+            stateOnRight = true,
+            leading = {
 
         val summarySubtitle = if (isOutdoor) {
             val distLabel = if (effectiveOutdoorDistanceKm > 0f) {
@@ -344,7 +344,7 @@ fun WorkoutSummaryScreen(
         item(key = "summary_stats") {
             val shape = SoftShape(16.dp)
             Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
-                modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).trainPilotGlassRim(palette, shape)
+                modifier = Modifier.fillMaxWidth().trainPilotBorder(1.dp, palette.cardBorder, shape).liquidViewport(palette, shape)
                     .testTag("workout_summary_stats")) {
                 WorkoutStatGroup(listOf(
                     tr(lang, "Időtartam", "Duration", "Dauer", "Durată") to durationLabel,
@@ -368,6 +368,8 @@ fun WorkoutSummaryScreen(
             }
         }
 
+            }
+        ) {
         if (uiState.activeWorkoutExercises.isNotEmpty()) item(key = "exercise_feedback_heading") {
             val shape = SoftShape(16.dp)
             Surface(shape = shape, color = palette.glassTile(palette.surfaceCard),
@@ -477,7 +479,7 @@ fun WorkoutSummaryScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Button(
+                        TrainPilotPhotoButton(
                             onClick = {
                                 try {
                                     pendingPhoto = com.repforge.app.NativeWorkoutPhotos.prepare(context,
@@ -493,10 +495,6 @@ fun WorkoutSummaryScreen(
                             },
                             enabled = !uiState.isSavingWorkout && !photoBusy,
                             shape = SoftShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = palette.surfaceElevated,
-                                contentColor = palette.textPrimary
-                            ),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(44.dp)
@@ -507,7 +505,7 @@ fun WorkoutSummaryScreen(
                             Text(tr(lang, "Kamera", "Camera", "Kamera", "Cameră"), fontWeight = FontWeight.SemiBold)
                         }
 
-                        Button(
+                        TrainPilotPhotoButton(
                             onClick = {
                                 try {
                                     pendingPhoto = com.repforge.app.NativeWorkoutPhotos.prepare(context,
@@ -523,10 +521,6 @@ fun WorkoutSummaryScreen(
                             },
                             enabled = !uiState.isSavingWorkout && !photoBusy,
                             shape = SoftShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = palette.surfaceElevated,
-                                contentColor = palette.textPrimary
-                            ),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(44.dp)

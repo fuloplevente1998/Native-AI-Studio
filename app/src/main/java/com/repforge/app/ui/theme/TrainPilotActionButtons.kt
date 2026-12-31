@@ -1,17 +1,24 @@
 package com.repforge.app.ui.theme
 
+import com.example.ui.theme.GlassContrast
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.TrainPilotPalette
+import com.example.ui.components.HeaderCapsuleShape
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.GlassMaterialRole
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
@@ -53,51 +60,83 @@ object TrainPilotActionAppearance {
 fun TrainPilotActionButton(positive: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier,
     enabled: Boolean = true, shape: Shape = SoftShape(12.dp),
     contentPadding: PaddingValues = TrainPilotButtonLayout.ContentPadding, content: @Composable RowScope.() -> Unit) {
-    val colors = if (positive) TrainPilotActionAppearance.saveColors() else TrainPilotActionAppearance.negativeColors()
-    TrainPilotPressFeedback(colors, enabled, null) { feedbackColors, source ->
-    OutlinedButton(onClick, modifier.heightIn(min = 48.dp)
-        .glassPressMotion(source, enabled, shape, stretchOnDrag = true)
-        .then(if (enabled) Modifier.trainPilotGlassRim(LocalTrainPilotPalette.current, shape, GlassMaterialRole.Button) else Modifier), enabled, shape,
-        interactionSource = source, colors = feedbackColors,
-        border = if (positive) TrainPilotActionAppearance.saveBorder(enabled) else TrainPilotActionAppearance.negativeBorder(enabled),
-        contentPadding = contentPadding, content = content)
-    }
+    TrainPilotSemanticButton(positive, onClick, modifier, enabled, shape, contentPadding, null, content)
 }
 
 @Composable
 fun TrainPilotSaveButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
     shape: Shape = SoftShape(12.dp), contentPadding: PaddingValues = TrainPilotButtonLayout.ContentPadding,
     interactionSource: MutableInteractionSource? = null, content: @Composable RowScope.() -> Unit) {
-    TrainPilotPressFeedback(TrainPilotActionAppearance.saveColors(), enabled, interactionSource) { feedbackColors, source ->
-    OutlinedButton(onClick, modifier.heightIn(min = 48.dp)
-        .glassPressMotion(source, enabled, shape, stretchOnDrag = true)
-        .then(if (enabled) Modifier.trainPilotGlassRim(LocalTrainPilotPalette.current, shape, GlassMaterialRole.Button) else Modifier), enabled, shape,
-        colors = feedbackColors, border = TrainPilotActionAppearance.saveBorder(enabled),
-        contentPadding = contentPadding, interactionSource = source, content = content)
-    }
+    TrainPilotSemanticButton(true, onClick, modifier, enabled, shape, contentPadding, interactionSource, content)
 }
 
 @Composable
 fun TrainPilotNegativeButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
     shape: Shape = SoftShape(12.dp), contentPadding: PaddingValues = TrainPilotButtonLayout.ContentPadding,
     interactionSource: MutableInteractionSource? = null, content: @Composable RowScope.() -> Unit) {
-    TrainPilotPressFeedback(TrainPilotActionAppearance.negativeColors(), enabled, interactionSource) { feedbackColors, source ->
-    OutlinedButton(onClick, modifier.heightIn(min = 48.dp)
-        .glassPressMotion(source, enabled, shape, stretchOnDrag = true)
-        .then(if (enabled) Modifier.trainPilotGlassRim(LocalTrainPilotPalette.current, shape, GlassMaterialRole.Button) else Modifier), enabled, shape,
-        colors = feedbackColors, border = TrainPilotActionAppearance.negativeBorder(enabled),
-        contentPadding = contentPadding, interactionSource = source, content = content)
+    TrainPilotSemanticButton(false, onClick, modifier, enabled, shape, contentPadding, interactionSource, content)
+}
+
+@Composable
+private fun TrainPilotSemanticButton(
+    positive: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    enabled: Boolean,
+    shape: Shape,
+    contentPadding: PaddingValues,
+    interactionSource: MutableInteractionSource?,
+    content: @Composable RowScope.() -> Unit
+) {
+    val palette = LocalTrainPilotPalette.current
+    val buttonShape = if (palette.isLiquidGlass) HeaderCapsuleShape else shape
+    val glass = palette.isLiquidGlass && enabled
+    val appearance = TrainPilotActionAppearance
+    val colors = if (positive) appearance.saveColors() else appearance.negativeColors()
+    val accent = if (positive) appearance.saveOutline else appearance.negativeOutline
+    val paint = if (glass) colors.copy(containerColor = Color.Transparent) else colors
+    TrainPilotPressFeedback(paint, enabled, interactionSource) { feedbackColors, source ->
+        val surface = modifier.heightIn(min = 48.dp)
+            .glassPressMotion(source, enabled, buttonShape, stretchOnDrag = true)
+            .then(if (glass) Modifier.liquidActionMaterial(palette, buttonShape, colors.containerColor, accent) else Modifier)
+        OutlinedButton(onClick, surface, enabled, buttonShape, colors = feedbackColors,
+            border = if (positive) appearance.saveBorder(enabled) else appearance.negativeBorder(enabled),
+            contentPadding = contentPadding, interactionSource = source, content = content)
     }
+}
+
+/** Opaque semantic tint with the same edge treatment as other Liquid controls. */
+@Composable
+internal fun Modifier.liquidActionMaterial(
+    palette: TrainPilotPalette, shape: Shape, fill: Color, accent: Color
+): Modifier {
+    if (!palette.isLiquidGlass) return this
+    val brush = remember(fill, accent) {
+        val highlight = GlassContrast.limit(accent, .125f)
+        Brush.verticalGradient(
+            0f to lerp(fill, highlight, .70f),
+            .33f to lerp(fill, highlight, .22f),
+            .74f to lerp(fill, Color.Black, .20f),
+            1f to lerp(fill, highlight, .32f)
+        )
+    }
+    return background(brush, shape).trainPilotGlassRim(palette, shape, GlassMaterialRole.Button)
 }
 
 @Composable
 fun TrainPilotNegativeIconButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
     interactionSource: MutableInteractionSource? = null, content: @Composable () -> Unit) {
-    OutlinedIconButton(onClick, modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled,
+    val palette = LocalTrainPilotPalette.current
+    val appearance = TrainPilotActionAppearance
+    val glass = palette.isLiquidGlass && enabled
+    val fill = appearance.negativeBackground
+    OutlinedIconButton(onClick, modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+        .then(if (glass) Modifier.liquidActionMaterial(palette, CircleShape, fill, appearance.negativeOutline) else Modifier),
+        enabled, shape = CircleShape,
         colors = IconButtonDefaults.outlinedIconButtonColors(
-            containerColor = TrainPilotActionAppearance.negativeBackground,
-            contentColor = TrainPilotActionAppearance.negativeForeground,
-            disabledContainerColor = TrainPilotActionAppearance.negativeBackground.copy(alpha = 0.5f),
-            disabledContentColor = TrainPilotActionAppearance.negativeForeground.copy(alpha = 0.38f)),
-        border = TrainPilotActionAppearance.negativeBorder(enabled), interactionSource = interactionSource, content = content)
+            containerColor = if (glass) Color.Transparent else fill,
+            contentColor = appearance.negativeForeground,
+            disabledContainerColor = fill.copy(alpha = 0.5f),
+            disabledContentColor = appearance.negativeForeground.copy(alpha = 0.38f)),
+        border = appearance.negativeBorder(enabled), interactionSource = interactionSource, content = content)
 }

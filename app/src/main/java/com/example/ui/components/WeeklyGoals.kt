@@ -1,10 +1,11 @@
 package com.example.ui.components
 
+import com.example.ui.theme.liquidViewport
+import androidx.compose.foundation.layout.PaddingValues
 import com.repforge.app.localization.I18nOverlay
 import com.repforge.app.ui.theme.TrainPilotIconButtonShape
 import com.example.ui.theme.glassStateTile
 import com.example.ui.theme.glassCardFill
-import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.glassTile
 import androidx.compose.foundation.background
@@ -135,14 +136,16 @@ fun WeeklyGoalsCompact(
     Surface(shape = shape, color = if (framed) p.glassCardFill(p.surface) else if (expanded != null) androidx.compose.ui.graphics.Color.Transparent
         else p.glassTile(p.surfaceElevated.copy(alpha = 0.6f), elevated = true),
         modifier = modifier.fillMaxWidth().heightIn(min = 48.dp)
-            .then(if (framed) Modifier.trainPilotGlassMaterial(p, shape) else Modifier)
+            .then(if (framed) Modifier.liquidViewport(p, shape) else Modifier)
             .then(if (framed) Modifier.trainPilotBorder(1.dp, p.cardBorder, shape) else Modifier)
             .then(
                 if (expanded == null) Modifier.trainPilotClickable(shape, onClick = onOpen)
                 else Modifier.healthDetailsToggle(expanded, lang, shape, onOpen)
             )) {
-        Row(Modifier.padding(start = 12.dp, end = 6.dp, top = if (expanded != true) 6.dp else 3.dp,
-            bottom = if (expanded != true) 6.dp else 3.dp), verticalAlignment = Alignment.CenterVertically,
+        val headerPadding = if (expanded == true) PaddingValues(start = 12.dp, end = 6.dp, top = 3.dp, bottom = 3.dp)
+            else if (expanded == false) PaddingValues(start = 16.dp, end = 10.dp, top = 12.dp, bottom = 12.dp)
+            else PaddingValues(start = 16.dp, end = 10.dp, top = 7.dp, bottom = 5.dp)
+        Row(Modifier.padding(headerPadding), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

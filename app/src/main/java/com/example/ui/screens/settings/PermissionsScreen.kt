@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
@@ -69,14 +68,14 @@ fun PermissionsScreen(
         "System permission is required to use this feature.",
         "Für die Nutzung ist eine Systemberechtigung erforderlich.",
         "Este necesară permisiunea sistemului pentru utilizare.")
-    LazyColumn(
+    com.example.ui.components.AdaptiveLazyPage(
         modifier = Modifier
             .then(com.example.ui.components.sheetAwareFillMaxSize())
             .then(if (onboardingHeader == null) Modifier.trainPilotScreenBackdrop(palette) else Modifier)
             .testTag("permissions_screen"),
         contentPadding = PaddingValues(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-    ) {
+        verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+        leading = {
         item(key = "header") {
             if (onboardingHeader != null) onboardingHeader()
             else SubScreenTopBar(title = strings.permissionsTitle, onBack = onBack,
@@ -149,6 +148,8 @@ fun PermissionsScreen(
                     "privacy_manage_samsung") { onManagePermission("samsung_manage") }
             }
         }
+        }
+    ) {
         item(key = "gps-notifications") {
             PermissionSettingsGroup(tr(uiState.language, "GPS és értesítések",
                 "GPS & notifications", "GPS und Benachrichtigungen", "GPS și notificări")) {
@@ -217,7 +218,7 @@ internal fun PermissionSettingsRow(title: String, tag: String, status: String? =
     val palette = LocalTrainPilotPalette.current
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
         .trainPilotClickable(SoftShape(10.dp), onClick = onClick)
-        .testTag(tag).padding(horizontal = 2.dp, vertical = 4.dp),
+        .testTag(tag).padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = palette.primary, style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f))

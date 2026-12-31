@@ -1,7 +1,7 @@
 package com.example.ui.components
+import com.example.ui.theme.liquidViewport
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
-import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.glassTile
 
@@ -42,6 +42,7 @@ import kotlin.math.roundToInt
 /** A larger presentation of the existing readiness score; no separate Coach calculation. */
 @Composable
 internal fun HomeCoachAdviceCard(state: TrainPilotUiState, strings: LocalizedStrings, onOpen: () -> Unit) {
+    val compact = landscapeWindow()
     val p = LocalTrainPilotPalette.current
     val lang = strings.language
     fun tr(hu: String, en: String, de: String, ro: String) = when (lang) {
@@ -92,7 +93,7 @@ internal fun HomeCoachAdviceCard(state: TrainPilotUiState, strings: LocalizedStr
     // 2810/2: Liquid Glass = the page-backdrop glass card (its own rim), no opaque inner gradient.
     Surface(shape = shape, color = p.glassCardFill(p.surface),
         modifier = Modifier.fillMaxWidth().trainPilotSoftGlow(p.primary, shape)
-            .then(if (p.isLiquidGlass) Modifier.trainPilotGlassMaterial(p, shape) else Modifier.trainPilotGlassRim(p, shape))
+            .then(if (p.isLiquidGlass) Modifier.liquidViewport(p, shape) else Modifier.trainPilotGlassRim(p, shape))
             .trainPilotBorder(1.dp, Brush.linearGradient(listOf(p.primary.copy(alpha = 0.7f), p.cardBorder)), shape)
             .trainPilotClickable(shape, onClick = onOpen).testTag("home_coach_advice_card")) {
         Column(Modifier.then(if (p.isLiquidGlass) Modifier else Modifier.background(Brush.verticalGradient(listOf(p.surfaceElevated.copy(alpha = 0.65f), p.surface))))
@@ -101,30 +102,35 @@ internal fun HomeCoachAdviceCard(state: TrainPilotUiState, strings: LocalizedStr
                 Icon(TrainPilotCoachIcon, null, tint = p.primary, modifier = Modifier.padding(end = 6.dp).size(16.dp))
                 Text(strings.coachSuggestionHeader, color = p.primary, style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                if (compact && score != null) Text("${strings.readinessTodayLabel}  $score/100",
+                    color = p.textPrimary, style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(end = 4.dp))
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = p.primary, modifier = Modifier.size(18.dp))
             }
-            Text(heading, color = p.textPrimary, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            Text(summary, color = p.textSecondary, style = MaterialTheme.typography.bodySmall,
-                maxLines = if (summaryExpanded) Int.MAX_VALUE else 4,
-                minLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                onTextLayout = { if (!summaryExpanded) summaryOverflow = it.hasVisualOverflow },
-                modifier = Modifier.testTag("home_coach_summary"))
-            if (summaryOverflow || summaryExpanded) {
-                TextButton(
-                    onClick = { summaryExpanded = !summaryExpanded },
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("home_coach_expand_summary")
-                ) {
-                    Text(if (summaryExpanded) tr("Kevesebb", "Show less", "Weniger", "Mai puțin")
-                        else tr("Teljes javaslat", "Full advice", "Vollständiger Rat", "Recomandarea completă"),
-                        color = p.primary)
+            Text(if (compact && score == null) summary.substringBefore(". ") else heading, color = p.textPrimary, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            if (!compact) {
+                Text(summary, color = p.textSecondary, style = MaterialTheme.typography.bodySmall,
+                    maxLines = if (summaryExpanded) Int.MAX_VALUE else 4,
+                    minLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    onTextLayout = { if (!summaryExpanded) summaryOverflow = it.hasVisualOverflow },
+                    modifier = Modifier.testTag("home_coach_summary"))
+                if (summaryOverflow || summaryExpanded) {
+                    TextButton(
+                        onClick = { summaryExpanded = !summaryExpanded },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("home_coach_expand_summary")
+                    ) {
+                        Text(if (summaryExpanded) tr("Kevesebb", "Show less", "Weniger", "Mai puțin")
+                            else tr("Teljes javaslat", "Full advice", "Vollständiger Rat", "Recomandarea completă"),
+                            color = p.primary)
+                    }
                 }
-            }
-            Surface(color = p.glassTile(p.surfaceElevated, elevated = true), shape = SoftShape(12.dp), modifier = Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(horizontal = 8.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(strings.readinessTodayLabel, color = p.textSecondary, style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
-                    Text(score?.let { "$it/100" } ?: "—", color = p.textPrimary,
-                        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Surface(color = p.glassTile(p.surfaceElevated, elevated = true), shape = SoftShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(horizontal = 8.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(strings.readinessTodayLabel, color = p.textSecondary, style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
+                        Text(score?.let { "$it/100" } ?: "—", color = p.textPrimary,
+                            style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }

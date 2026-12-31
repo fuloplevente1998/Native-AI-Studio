@@ -24,6 +24,7 @@ import com.repforge.shared.GpsRouteLedger193
 import com.repforge.shared.OwnershipTransport193
 import com.repforge.shared.SetEditorRules212
 import com.repforge.shared.WearDataLayerPaths
+import com.repforge.shared.WearRemoteLinks
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -1109,7 +1110,7 @@ object WearSyncRepository {
                 val latest = currentFrame()
                 check(sameWearRemoteStartScope(published, latest)) { "The requested workout changed before the watch opened." }
                 val uri = Uri.Builder()
-                    .scheme("trainpilot")
+                    .scheme(WearRemoteLinks.scheme(activity.packageName))
                     .authority("wear")
                     .path("/start-measurement")
                     .appendQueryParameter("workoutId", workoutId)

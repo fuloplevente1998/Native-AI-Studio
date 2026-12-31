@@ -9,7 +9,7 @@ import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import com.repforge.app.ui.theme.trainPilotFrame
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.liquidDropMaterial
-import com.example.ui.theme.trainPilotGlassMaterial
+import com.example.ui.theme.liquidViewport
 import com.example.ui.theme.trainPilotPageBackdrop
 import com.example.ui.theme.LocalGlassTopInset
 import com.example.ui.components.PageLayoutHorizontalRow
@@ -155,6 +155,7 @@ fun HomeScreen(
     )
     val layout = rememberPageLayout("home", blocks.map { it.id })
     PageLayoutFrame(layout, state.language, blocks, scrollState, 5.dp) {
+    androidx.compose.runtime.CompositionLocalProvider(com.example.ui.theme.LocalBoundedGlassPanels provides true) {
     com.example.ui.components.TrainPilotScrollableBox(
         scrollState = scrollState,
         modifier = Modifier.fillMaxSize().trainPilotPageBackdrop(palette)
@@ -167,7 +168,11 @@ fun HomeScreen(
                 .padding(top = com.example.ui.theme.MainTabContentGap + LocalGlassTopInset.current, bottom = 6.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(5.dp, shown) } }
         ) {
-        layout.order.forEach { id ->
+        val unitsInRightPane = layout.draft == null && layout.order == layout.defaults &&
+            com.example.ui.components.landscapeWindow()
+        com.example.ui.components.LandscapeBlocks(
+            layout, layout.order, listOf("program", "advice", "quick_watch", "profile"), 5.dp
+        ) { id ->
             key(id) {
                 PageLayoutTile(layout, id, hasHorizontalTiles = id == "quick_watch" || id == "daily_health") {
                     when (id) {
@@ -177,7 +182,7 @@ fun HomeScreen(
                                 shape = SoftShape(14.dp),
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                                 modifier = Modifier
-                                    .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(14.dp))
+                                    .fillMaxWidth().liquidViewport(palette, SoftShape(14.dp))
                                     .trainPilotSoftGlow(palette.primary, SoftShape(14.dp), 3.dp)
                                     .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(14.dp))
                                     .trainPilotClickable(SoftShape(14.dp)) { onOpenPersonalPlanner() }
@@ -233,7 +238,7 @@ fun HomeScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .then(if (homeEditorOpen) Modifier.liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)
-                                        else Modifier.trainPilotGlassMaterial(palette, SoftShape(20.dp)))
+                                        else Modifier.liquidViewport(palette, SoftShape(20.dp)))
                                     .trainPilotSoftGlow(palette.primary, SoftShape(20.dp))
                                     .trainPilotBorder(
                                         width = 1.dp,
@@ -491,7 +496,8 @@ fun HomeScreen(
                             Surface(
                                 shape = todayShape,
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, todayShape)
+                                // One shared decorative lens, never six per-cell captures.
+                                modifier = Modifier.fillMaxWidth().liquidViewport(palette, todayShape, resizing = layout.draft != null)
                                     .trainPilotSoftGlow(palette.primary, todayShape)
                                     .trainPilotFrame(com.repforge.app.ui.theme.TrainPilotFrames.page(palette.sectionBorder, palette.primary), todayShape)
                                     .testTag("home_today_status_group")
@@ -514,6 +520,7 @@ fun HomeScreen(
                                     com.example.ui.components.WeeklyGoalsCompact(state, framed = true,
                                         onOpen = onOpenWeeklyGoals, onGoals = onOpenGoalsDialog,
                                         modifier = Modifier.testTag("home_goals_row_card"))
+                                    if (unitsInRightPane) com.example.ui.components.MeasurementUnitsRow("home_measurement_units")
 
                                 }
                             }
@@ -522,10 +529,11 @@ fun HomeScreen(
                 }
             }
         }
-        if (layout.draft == null) com.example.ui.components.MeasurementUnitsRow("home_measurement_units")
+        if (layout.draft == null && !unitsInRightPane) com.example.ui.components.MeasurementUnitsRow("home_measurement_units")
         PageLayoutFooter(layout, state.language)
     }
 }
+    }
     }
     todayTile?.let { tile ->
         StudioTodayStatusDetailSheet(
@@ -545,10 +553,10 @@ private fun HomeCompactShortcut(modifier: Modifier, icon: androidx.compose.ui.gr
     val p = LocalTrainPilotPalette.current
     val shape = SoftShape(if (p.isLiquidGlass) 22.dp else 14.dp)
     Surface(color = p.glassCardFill(p.surface), shape = shape,
-        modifier = modifier.trainPilotSoftGlow(p.primary, shape, 3.dp).trainPilotGlassMaterial(p, shape)
+        modifier = modifier.trainPilotSoftGlow(p.primary, shape, 3.dp).liquidViewport(p, shape)
             .trainPilotBorder(1.dp, Brush.linearGradient(listOf(p.sectionBorder, p.cardBorder)), shape)
             .trainPilotClickable(shape, enabled = enabled, onClick = onClick)) {
-        Column(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(TrainPilotInsets.dense), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
+        Column(Modifier.fillMaxWidth().heightIn(min = if (com.example.ui.components.landscapeWindow()) 48.dp else 60.dp).padding(TrainPilotInsets.dense), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(icon, null, tint = p.primary, modifier = Modifier.size(18.dp))
                 Text(title, color = p.textPrimary, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),

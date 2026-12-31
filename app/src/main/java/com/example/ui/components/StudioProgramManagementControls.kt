@@ -63,7 +63,7 @@ internal fun StudioProgramManagementControls(
             "Editing a built-in template creates a custom copy.",
             "Das Ändern einer Vorlage erstellt eine eigene Kopie.",
             "Modificarea unui șablon predefinit creează o copie proprie."
-        ), style = MaterialTheme.typography.labelSmall)
+        ), style = MaterialTheme.typography.labelSmall, color = com.example.ui.theme.LocalTrainPilotPalette.current.textPrimary)
     }
     pending?.let { operation ->
         com.example.ui.components.TrainPilotFormSheet(asSheet = operation == "add-day", onDismissRequest = { if (!busy) pending = null }, title = { Text(when (operation) {

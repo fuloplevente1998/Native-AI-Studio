@@ -8,6 +8,7 @@ import com.example.ui.components.trainPilotListPanel
 
 
 import com.example.ui.theme.GlassScrollChrome
+import com.example.ui.theme.liquidViewport
 import com.example.ui.theme.glassHeaderMaterial
 import com.example.ui.theme.glassCardFill
 import com.example.ui.theme.trainPilotGlassMaterial
@@ -135,6 +136,7 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
     }
     val exerciseList = state.statsSubTab == 0
     val sharedPanel = palette.isLiquidGlass
+    val gutter = com.repforge.app.ui.theme.TrainPilotCardSpacing.ScreenGutter
     val fixedTabs = exerciseList || palette.isLiquidGlass
     val exerciseListState = rememberLazyListState()
     val activityListState = rememberLazyListState()
@@ -147,20 +149,19 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
     CompositionLocalProvider(LocalTrainPilotColors provides colors) {
         GlassScrollChrome(
             modifier = (if (fixedTabs) scrollModifier.clipToBounds() else scrollModifier)
-                .then(if (sharedPanel) Modifier.padding(horizontal = 12.dp) else Modifier),
+                .then(if (sharedPanel) Modifier.padding(horizontal = gutter) else Modifier),
             enabled = fixedTabs,
             rootInset = if (fixedTabs) topInset else 0.dp,
             localWindow = true,
-            panel = if (sharedPanel) Modifier.trainPilotListPanel().testTag("statistics_shared_panel") else null,
+            panel = if (sharedPanel) Modifier.liquidViewport(palette, SoftShape(24.dp))
+                .testTag("statistics_shared_panel") else null,
             wrapBody = sharedPanel,
             top = {
                 if (fixedTabs) {
                     if (palette.isLiquidGlass) {
-                        tabs(Modifier.padding(horizontal = 6.dp, vertical = 4.dp))
+                        tabs(Modifier)
                     } else {
-                        // Legacy exercise tabs stay pinned, with the same 12dp
-                        // horizontal inset and 4dp top spacing as Cardio/Steps.
-                        tabs(Modifier.padding(horizontal = 12.dp).padding(top = 4.dp))
+                        tabs(Modifier.padding(horizontal = gutter))
                     }
                 }
             }
@@ -170,10 +171,10 @@ internal fun StudioStatisticsContent(state: TrainPilotUiState, native: ProgressU
             lazyListState = listState,
             modifier = listModifier
         ) {
-            val panel = if (exerciseList && !sharedPanel) Modifier.padding(horizontal = 12.dp).trainPilotListPanel() else Modifier
-            val contentTop = (if (exerciseList && !sharedPanel) 6.dp else 4.dp) + (if (fixedTabs) tabsInset else topInset)
+            val panel = if (exerciseList && !sharedPanel) Modifier.padding(horizontal = gutter).trainPilotListPanel() else Modifier
+            val contentTop = (if (fixedTabs) com.example.ui.theme.MainTabContentGap else 0.dp) + (if (fixedTabs) tabsInset else topInset)
             LazyColumn(state = listState, modifier = (if (sharedPanel) Modifier.fillMaxWidth() else Modifier.fillMaxSize()).then(panel).testTag("studio_statistics_screen"),
-                contentPadding = PaddingValues(start = if (sharedPanel) 8.dp else 12.dp, end = if (sharedPanel) 8.dp else 12.dp, top = contentTop, bottom = 4.dp),
+                contentPadding = PaddingValues(start = if (sharedPanel || exerciseList) 8.dp else gutter, end = if (sharedPanel || exerciseList) 8.dp else gutter, top = contentTop, bottom = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(if (exerciseList) 0.dp else 6.dp)) {
             if (!fixedTabs) item(key = "statistics_tabs", contentType = "tabs") { tabs(Modifier) }
             if (exerciseList) {
@@ -435,16 +436,6 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
             .trainPilotBorder(1.25.dp, palette.sectionBorder, MaterialTheme.shapes.large))
             .testTag("statistics_daily_activity")) {
         Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                StatisticsMetricTile(statsTr(lang, "Ma", "Today", "Heute", "Azi"), total(today, today.plusDays(1)), Modifier.weight(1f),
-                    valueTag = "statistics_steps_today")
-                StatisticsMetricTile(statsTr(lang, "Ez a hét", "This week", "Diese Woche", "Săpt. aceasta"), total(weekStart, today.plusDays(1)),
-                    Modifier.weight(1f), valueTag = "statistics_steps_week")
-                StatisticsMetricTile(statsTr(lang, "Előző hét", "Previous week", "Vorwoche", "Săpt. trecută"), total(previous, weekStart),
-                    Modifier.weight(1f), valueTag = "statistics_steps_previous_week")
-            }
-            Text(statsTr(lang, "Utolsó 14 nap", "Last 14 days", "Letzte 14 Tage", "Ultimele 14 zile"),
-                color = palette.textSecondary, style = MaterialTheme.typography.labelMedium)
             val bars = remember(days, today) { dailyStepBars(days, today) }
             val max = bars.filterNotNull().maxOrNull()?.coerceAtLeast(1) ?: 1
             // The bar chart alone carries the selection; one detail strip now sits below it.
@@ -466,61 +457,79 @@ private fun DailyActivityStatistics(state: TrainPilotUiState, number: NumberForm
                 else -> 25
             }
             val scaleMax = ((max + scaleTick - 1) / scaleTick * scaleTick).coerceAtLeast(scaleTick)
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
-                Column(Modifier.width(46.dp).height(92.dp), verticalArrangement = Arrangement.SpaceBetween,
-                    horizontalAlignment = Alignment.End) {
-                    Text(number.format(scaleMax), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                    Text(number.format(scaleMax / 2), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                    Text("0", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
-                }
-                Row(Modifier.weight(1f).height(92.dp).testTag("statistics_steps_chart"),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                bars.forEachIndexed { index, value ->
-                    val selected = index == selectedBar
-                    val date = today.minusDays((bars.lastIndex - index).toLong())
-                    val label = "${chartDateLabel(date, lang.code)} · ${stepValueLabel(value)}"
-                    val mark = trainPilotChartMarkColor(selected, palette.primary, palette.textSecondary)
-                    Column(Modifier.weight(1f).fillMaxHeight().clip(SoftShape(6.dp).contentSafeShape())
-                        .trainPilotClickable(SoftShape(6.dp)) { selectedBar = index }
-                        .trainPilotChartSelection(selected, label)
-                        .testTag("statistics_steps_column_$index"), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.BottomCenter) {
-                            if (value == null) Box(Modifier.fillMaxWidth().height(2.dp)
-                                .background(mark, SoftShape(1.dp))
-                                .testTag("statistics_steps_bar_missing_$index"))
-                            else Box(Modifier.fillMaxWidth().fillMaxHeight((value.toFloat() / scaleMax).coerceIn(0.04f, 1f))
-                                .background(mark, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
-                                .testTag("statistics_steps_bar_$index"))
+            com.repforge.app.ui.progress.StatisticsPanes(
+                metrics = {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        StatisticsMetricTile(statsTr(lang, "Ma", "Today", "Heute", "Azi"), total(today, today.plusDays(1)), Modifier.weight(1f),
+                            valueTag = "statistics_steps_today")
+                        StatisticsMetricTile(statsTr(lang, "Ez a hét", "This week", "Diese Woche", "Săpt. aceasta"), total(weekStart, today.plusDays(1)),
+                            Modifier.weight(1f), valueTag = "statistics_steps_week")
+                        StatisticsMetricTile(statsTr(lang, "Előző hét", "Previous week", "Vorwoche", "Săpt. trecută"), total(previous, weekStart),
+                            Modifier.weight(1f), valueTag = "statistics_steps_previous_week")
+                    }
+                },
+                chart = {
+                    Text(statsTr(lang, "Utolsó 14 nap", "Last 14 days", "Letzte 14 Tage", "Ultimele 14 zile"),
+                        color = palette.textSecondary, style = MaterialTheme.typography.labelMedium)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+                        Column(Modifier.width(46.dp).height(92.dp), verticalArrangement = Arrangement.SpaceBetween,
+                            horizontalAlignment = Alignment.End) {
+                            Text(number.format(scaleMax), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                            Text(number.format(scaleMax / 2), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                            Text("0", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                         }
-                        Text(date.format(letters),
-                            color = if (selected) palette.primary else palette.textSecondary,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                            style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                        Row(Modifier.weight(1f).height(92.dp).testTag("statistics_steps_chart"),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        bars.forEachIndexed { index, value ->
+                            val selected = index == selectedBar
+                            val date = today.minusDays((bars.lastIndex - index).toLong())
+                            val label = "${chartDateLabel(date, lang.code)} · ${stepValueLabel(value)}"
+                            val mark = trainPilotChartMarkColor(selected, palette.primary, palette.textSecondary)
+                            Column(Modifier.weight(1f).fillMaxHeight().clip(SoftShape(6.dp).contentSafeShape())
+                                .trainPilotClickable(SoftShape(6.dp)) { selectedBar = index }
+                                .trainPilotChartSelection(selected, label)
+                                .testTag("statistics_steps_column_$index"), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.BottomCenter) {
+                                    if (value == null) Box(Modifier.fillMaxWidth().height(2.dp)
+                                        .background(mark, SoftShape(1.dp))
+                                        .testTag("statistics_steps_bar_missing_$index"))
+                                    else Box(Modifier.fillMaxWidth().fillMaxHeight((value.toFloat() / scaleMax).coerceIn(0.04f, 1f))
+                                        .background(mark, RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
+                                        .testTag("statistics_steps_bar_$index"))
+                                }
+                                Text(date.format(letters),
+                                    color = if (selected) palette.primary else palette.textSecondary,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                    style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                            }
+                        }
+                        }
+                    }
+                },
+                selection = {
+                    Column(Modifier.fillMaxWidth().clip(SoftShape(10.dp).contentSafeShape()).background(palette.glassTile(palette.surfaceElevated, elevated = true))
+                        .padding(com.repforge.app.ui.theme.TrainPilotInsets.compact).testTag("statistics_steps_selected")) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Icon(Icons.AutoMirrored.Filled.DirectionsWalk, contentDescription = null,
+                                tint = palette.primary, modifier = Modifier.size(18.dp))
+                            Text("${selectedDate.monthValue}.${"%02d".format(selectedDate.dayOfMonth)}. (${selectedDate.format(weekdayFmt)})",
+                                color = palette.textPrimary, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(stepValueLabel(bars[selectedBar]),
+                                color = if (bars[selectedBar] != null) palette.primary else palette.textSecondary,
+                                style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
+                                modifier = Modifier.testTag("statistics_steps_selected_value"))
+                        }
+                        val outsideSelected = selectedDay?.takeIf { it.stepsAvailable }?.let {
+                            if (it.workoutCount == 0) number.format(it.steps) else "—" } ?: "—"
+                        val sourceSelected = selectedDay?.stepsSourceLabelHu?.takeIf { it.isNotBlank() && !it.contains("Nincs", ignoreCase = true) } ?: "—"
+                        Text(statsTr(lang, "$sourceSelected · edzésen kívül: $outsideSelected", "$sourceSelected · outside workouts: $outsideSelected",
+                            "$sourceSelected · außerhalb: $outsideSelected", "$sourceSelected · în afara antrenamentelor: $outsideSelected"),
+                            color = palette.textSecondary, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                }
-            }
-            Column(Modifier.fillMaxWidth().clip(SoftShape(10.dp).contentSafeShape()).background(palette.glassTile(palette.surfaceElevated, elevated = true))
-                .padding(com.repforge.app.ui.theme.TrainPilotInsets.compact).testTag("statistics_steps_selected")) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(Icons.AutoMirrored.Filled.DirectionsWalk, contentDescription = null,
-                        tint = palette.primary, modifier = Modifier.size(18.dp))
-                    Text("${selectedDate.monthValue}.${"%02d".format(selectedDate.dayOfMonth)}. (${selectedDate.format(weekdayFmt)})",
-                        color = palette.textPrimary, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(stepValueLabel(bars[selectedBar]),
-                        color = if (bars[selectedBar] != null) palette.primary else palette.textSecondary,
-                        style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
-                        modifier = Modifier.testTag("statistics_steps_selected_value"))
-                }
-                val outsideSelected = selectedDay?.takeIf { it.stepsAvailable }?.let {
-                    if (it.workoutCount == 0) number.format(it.steps) else "—" } ?: "—"
-                val sourceSelected = selectedDay?.stepsSourceLabelHu?.takeIf { it.isNotBlank() && !it.contains("Nincs", ignoreCase = true) } ?: "—"
-                Text(statsTr(lang, "$sourceSelected · edzésen kívül: $outsideSelected", "$sourceSelected · outside workouts: $outsideSelected",
-                    "$sourceSelected · außerhalb: $outsideSelected", "$sourceSelected · în afara antrenamentelor: $outsideSelected"),
-                    color = palette.textSecondary, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+            )
             val ordered = days.reversed()
             // Always-visible history rows duplicated the highlighted graph day. The chart
             // now owns the one selected-day detail; full history slides up separately.

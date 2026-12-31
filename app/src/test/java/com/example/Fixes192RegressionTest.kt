@@ -140,7 +140,7 @@ class Fixes192RegressionTest {
         val home = src("ui/screens/HomeScreen.kt")
         // Open editor: bounded Panel paint (no live lens over the resizing card); closed: the usual glass material.
         assertTrue(home.contains("Modifier.liquidDropMaterial(palette, SoftShape(20.dp), GlassMaterialRole.Panel, live = false)"))
-        assertTrue(home.contains("Modifier.trainPilotGlassMaterial(palette, SoftShape(20.dp))"))
+        assertTrue(home.contains("Modifier.liquidViewport(palette, SoftShape(20.dp))"))
         assertTrue(home.contains("val homeEditorOpen = inlineProgramEditor != null && !state.isWorkoutSessionActive"))
         // One animator (the shared disclosure), started after the first frame, like the Programs list.
         assertTrue(home.contains("TrainPilotAnimatedDisclosure(visible = editorRevealed)"))

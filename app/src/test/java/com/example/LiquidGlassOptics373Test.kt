@@ -139,7 +139,7 @@ class LiquidGlassOptics373Test {
             "saturation", "specular", "shade", "backdropCap", "ceiling", "lightDir", "tint")
         // 2809/1: living backdrop (four drifting blobs) and the optional user image share one guard.
         val sceneCommon = setOf("screen", "origin", "lumaCap", "knee", "guard", "base")
-        assertEquals(sceneCommon + (0 until GlassScene.blobCount).flatMap { listOf("blob$it", "tone$it") },
+        assertEquals(sceneCommon + "satin" + (0 until GlassScene.blobCount).flatMap { listOf("blob$it", "tone$it") },
             uniforms(GlassShaderSource.SCENE))
         assertEquals(sceneCommon + "photo", uniforms(GlassShaderSource.SCENE_PHOTO))
         assertEquals(material + "scene", uniforms(GlassShaderSource.SCENE_LENS))

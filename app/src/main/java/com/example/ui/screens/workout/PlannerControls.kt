@@ -7,7 +7,7 @@ import com.example.ui.theme.KyantWindowOverlay
 import com.example.ui.theme.LocalGlassOpticsEnabled
 import com.example.ui.theme.LocalGlassOverlay
 import com.example.ui.theme.LocalGlassPowerSave
-import com.example.ui.theme.glassOverlayFill
+import com.example.ui.theme.liquidWindowMaterial
 import androidx.compose.runtime.CompositionLocalProvider
 import com.example.ui.theme.liquidDropMaterial
 
@@ -64,8 +64,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.model.StudioCalendarPlanning
 import com.example.ui.viewmodel.TrainPilotUiState
@@ -77,6 +79,26 @@ import java.util.Locale
 internal val calendarDayShape = SoftShape(14.dp)
 internal val calendarDayColumnGap = 4.dp
 internal val calendarDayRowGap = 2.dp
+internal val landscapeCalendarVerticalPadding = 4.dp
+internal val landscapeCalendarSectionGap = 2.dp
+internal val landscapeCalendarDayRowGap = 1.dp
+
+/** Use the space below the month navigation and weekday headings before enabling grid scrolling. */
+@Composable
+internal fun landscapeCalendarCellHeight(viewportHeight: Dp, weeks: Int): Dp {
+    val typography = MaterialTheme.typography
+    val density = LocalDensity.current
+    return with(density) {
+        val navigation = maxOf(48.dp, typography.titleMedium.lineHeight.toDp())
+        val weekdays = typography.labelMedium.lineHeight.toDp() + 2.dp
+        val fixedHeight = navigation.roundToPx() + weekdays.roundToPx() +
+            4 * landscapeCalendarVerticalPadding.roundToPx() + 2 * landscapeCalendarSectionGap.roundToPx() +
+            (weeks - 1) * landscapeCalendarDayRowGap.roundToPx()
+        val availablePerWeek = ((viewportHeight.roundToPx() - fixedHeight) / weeks).toDp()
+        val minimum = (typography.bodyMedium.lineHeight.toDp() + 8.dp).coerceAtLeast(30.dp)
+        availablePerWeek.coerceIn(minimum, maxOf(48.dp, minimum))
+    }
+}
 
 /** The full calendar can use a lens; range sheets use the same shape and lightweight edge. */
 internal data class CalendarDayAppearance(
@@ -192,6 +214,7 @@ internal fun PlannerFieldTile(
     showCalendarIcon: Boolean = false,
     dropdownOptions: List<String>? = null,
     onSelectOption: ((String) -> Unit)? = null,
+    multiline: Boolean = false,
     onClick: () -> Unit = {}
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -236,14 +259,14 @@ internal fun PlannerFieldTile(
                             text = label,
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = palette.textSecondary,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis
+                            maxLines = if (multiline) 2 else 1, overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = value,
                             style = (if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge)
                                 .copy(fontWeight = FontWeight.Bold),
                             color = palette.textPrimary,
-                            maxLines = 1,
+                            maxLines = if (multiline) 3 else 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
@@ -322,21 +345,22 @@ internal fun PlannerFieldTile(
 internal fun CalendarReplanSurface(content: @Composable () -> Unit) {
     val palette = LocalTrainPilotPalette.current
     val shape = SoftShape(24.dp)
-    val panel: @Composable (Color) -> Unit = { fill ->
+    val panel: @Composable (Modifier, Color) -> Unit = { paint, fill ->
         Surface(
             shape = shape,
             color = fill,
-            modifier = Modifier.fillMaxWidth().testTag("calendar_replan_dialog")
+            modifier = Modifier.fillMaxWidth().testTag("calendar_replan_dialog").then(paint)
                 .trainPilotBorder(1.dp, palette.cardBorder, shape),
             content = content
         )
     }
     Box(Modifier.padding(horizontal = 12.dp, vertical = 20.dp)) {
         if (KyantGlass.active(palette) && LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current) {
-            KyantWindowOverlay(palette, shape, staticSheet = true) { panel(Color.Transparent) }
+            KyantWindowOverlay(palette, shape, staticSheet = true) { panel(Modifier, Color.Transparent) }
         } else {
             CompositionLocalProvider(LocalGlassOverlay provides palette.isLiquidGlass) {
-                panel(palette.glassOverlayFill(palette.surfaceCard))
+                panel(Modifier.liquidWindowMaterial(palette, shape),
+                    if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard)
             }
         }
     }

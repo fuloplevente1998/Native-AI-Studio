@@ -1,11 +1,11 @@
 package com.example.ui.screens
-
+import com.example.ui.theme.liquidViewport
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.example.ui.components.TrainPilotListDivider
+import com.example.ui.components.landscapeWindow
 import com.example.ui.components.trainPilotListPanel
 import com.example.ui.components.scrollEdgeFade
 import com.example.ui.theme.glassHeaderMaterial
-import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
 import com.example.ui.theme.glassStateTile
 import androidx.compose.foundation.background
@@ -19,7 +19,6 @@ import com.example.ui.theme.markedSelectionPaint
 import com.example.ui.theme.markedSelectionSurface
 import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
-
 import com.example.ui.components.TrainPilotModalBottomSheet
 import com.example.ui.components.trainPilotAnimatedExpansion
 import com.repforge.app.ui.theme.trainPilotClickable
@@ -29,7 +28,6 @@ import com.example.ui.components.trainPilotReorderItem
 import com.example.ui.components.TrainPilotDeleteButton
 import com.example.ui.components.TrainPilotRedCloseButton
 import com.example.ui.components.trainPilotSheetTopSafeArea
-
 import com.repforge.app.ui.theme.TrainPilotCardSpacing
 
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton
@@ -133,6 +131,12 @@ fun ProgramsListScreen(
     val activeAlsoInList = state.programsTabCustomOnly && activeProgram?.isCustom == true
     val activeTagPrefix = if (activeAlsoInList) "active_hero_" else ""
     val activeHost = if (activeAlsoInList) "${INLINE_EDITOR_HOST_PROGRAMS}_hero" else INLINE_EDITOR_HOST_PROGRAMS
+    val landscape = landscapeWindow()
+    var landscapeProgramId by rememberSaveable { mutableStateOf<String?>(null) }
+    val openProgram = programById[state.inlineEditorProgramId]
+    val openInPrograms = state.inlineEditorHost == INLINE_EDITOR_HOST_PROGRAMS ||
+        state.inlineEditorHost == "${INLINE_EDITOR_HOST_PROGRAMS}_hero"
+    val detailProgram = openProgram?.takeIf { openInPrograms } ?: programById[landscapeProgramId] ?: activeProgram
     val programScroll = rememberScrollState()
     var showCreateCustomProgramDialog by remember { mutableStateOf(false) }
     var actionSheetProgramId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
@@ -142,21 +146,29 @@ fun ProgramsListScreen(
     val inlinePending = remember(state.inlineEditorProgramId, state.inlineEditorHost) {
         mutableStateMapOf<Pair<String, String>, com.example.model.StudioProgramPrescriptionDraft>()
     }
-    var pendingInlineSwitch by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var pendingInlineSwitch by remember { mutableStateOf<(() -> Unit)?>(null) }
     val programReorder = com.example.ui.components.rememberTrainPilotReorderState()
     var renameTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     fun isInlineOpen(programId: String, host: String) =
         state.inlineEditorProgramId == programId && state.inlineEditorHost == host
+    fun withPrescriptionGuard(switch: () -> Unit) {
+        if (openProgram != null && hasUnsavedPrescriptionDrafts(openProgram, inlinePending)) pendingInlineSwitch = switch
+        else switch()
+    }
     // toggle = card tap; otherwise (menu "Edit") only opens the requested card.
     fun requestInlineEditor(programId: String, host: String, toggle: Boolean = true) {
         if (!toggle && isInlineOpen(programId, host)) return
-        val openProgram = programById[state.inlineEditorProgramId]
-        if (openProgram != null && hasUnsavedPrescriptionDrafts(openProgram, inlinePending)) pendingInlineSwitch = programId to host
-        else onToggleInlineEditor(programId, host)
+        withPrescriptionGuard { onToggleInlineEditor(programId, host) }
+    }
+    fun selectLandscapeProgram(programId: String) {
+        if (detailProgram?.id == programId) return
+        withPrescriptionGuard {
+            if (openInPrograms && openProgram != null) onToggleInlineEditor(openProgram.id, state.inlineEditorHost)
+            landscapeProgramId = programId
+        }
     }
 
-    pendingInlineSwitch?.let { (targetId, targetHost) ->
-        val openProgram = programById[state.inlineEditorProgramId]
+    pendingInlineSwitch?.let { switch ->
         AlertDialog(
             onDismissRequest = { pendingInlineSwitch = null },
             containerColor = palette.surface,
@@ -192,7 +204,7 @@ fun ProgramsListScreen(
                         onClick = {
                             inlinePending.clear()
                             pendingInlineSwitch = null
-                            onToggleInlineEditor(targetId, targetHost)
+                            switch()
                         },
                         modifier = Modifier.testTag("program_inline_unsaved_discard")
                     ) { Text(trW(state.language, "Elvetés", "Discard", "Verwerfen", "Renunță"), color = palette.textPrimary) }
@@ -484,9 +496,10 @@ fun ProgramsListScreen(
         )
     }
 
+    val bottomLiveBar = state.isWorkoutSessionActive && com.example.ui.components.LocalWorkoutRailInset.current == 0.dp
     val bottomInset = when {
-        state.isWorkoutSessionActive && state.statusBannerMessage != null -> 140.dp
-        state.isWorkoutSessionActive -> 84.dp
+        bottomLiveBar && state.statusBannerMessage != null -> 140.dp
+        bottomLiveBar -> 84.dp
         state.statusBannerMessage != null -> 68.dp
         else -> 4.dp
     }
@@ -506,6 +519,7 @@ fun ProgramsListScreen(
         } else {
             Spacer(Modifier.height(com.example.ui.theme.LocalGlassTopInset.current + com.example.ui.theme.MainTabContentGap))
         }
+        val selector: @Composable () -> Unit = {
         Column(
             modifier = Modifier.padding(horizontal = ProgramsPageGutter),
             verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -569,9 +583,12 @@ fun ProgramsListScreen(
                 }
             }
 
+        }
+        }
+        val activeCard: @Composable () -> Unit = {
             if (activeProgram != null) {
                 val activeName = activeProgram.localizedName(state.language)
-                val activeExpanded = isInlineOpen(activeProgram.id, activeHost)
+                val activeExpanded = if (landscape) detailProgram?.id == activeProgram.id else isInlineOpen(activeProgram.id, activeHost)
                 Surface(
                     shape = SoftShape(16.dp),
                     color = palette.glassTile(palette.surface, elevated = activeExpanded),
@@ -588,6 +605,7 @@ fun ProgramsListScreen(
                         tagPrefix = activeTagPrefix,
                         emblemSize = 40.dp,
                         emphasizeActiveBadge = true,
+                        detailSelection = landscape,
                         onActivateProgram = { onActivateProgram(activeProgram.id) },
                         onOpenMoreActions = {
                             actionSheetSnapshot = activeProgram
@@ -600,26 +618,27 @@ fun ProgramsListScreen(
                                 actionSheetSnapshot = activeProgram
                                 actionSheetProgramId = activeProgram.id
                             },
-                            onClick = { requestInlineEditor(activeProgram.id, activeHost) }
+                            onClick = {
+                                if (landscape) selectLandscapeProgram(activeProgram.id)
+                                else requestInlineEditor(activeProgram.id, activeHost)
+                            }
                         )
                     )
                 }
             }
 
         }
-
+        val programs: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         Spacer(Modifier.height(4.dp))
         // FIXES 193: one fully rounded frame (the square bottom corners read as a white rectangle) and a gutter as narrow as the header.
         val listTopShape = RoundedCornerShape(26.dp)
-        // FIXES 200: "További programok" and the "Új program" action share one panel: one palette background and
-        // one frame run under the action too, so the bottom has no separate bar, corners or hard colour edge.
         com.example.ui.theme.GlassScrollChrome(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = ProgramsPageGutter).clip(listTopShape)
                 .testTag("programs_list_frame"),
             rootInset = 0.dp,
             localWindow = true,
             bottomInPanel = true,
-            panel = if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel(),
+            panel = if (palette.isLiquidGlass) Modifier.liquidViewport(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel(),
             top = {
                 Column(
                     Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, listTopShape)
@@ -640,72 +659,74 @@ fun ProgramsListScreen(
                 }
             },
             bottom = {
-        // FIXES 200: the action sits on the shared panel background (no own material, divider or corners);
-        // the list fades out just above it instead of running under a separate bar.
-        val singleAction = !state.programsTabCustomOnly
-        Column(Modifier.fillMaxWidth().padding(top = if (singleAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
-            .testTag("programs_fixed_actions"),
-            verticalArrangement = Arrangement.spacedBy(0.dp)
-        ) {
-        Column(Modifier.fillMaxWidth()
-            .padding(horizontal = if (singleAction) 6.dp else 8.dp,
-                vertical = if (singleAction) 6.dp else if (palette.isLiquidGlass) 2.dp else 4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                TrainPilotGlassPrimaryButton(
-                    onClick = { showCreateCustomProgramDialog = true },
-                    // The bar owns the material; the action is a filled button inside it (FIXES 197, B2).
-                    liveMaterial = false,
-                    pinnedChrome = false,
-                    shape = SoftShape(18.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primary,
-                        contentColor = palette.onPrimary
-                    ),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 50.dp)
-                        .testTag("programs_create_custom_program_button")
-                ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(trW(state.language, "Új program", "New program", "Neues Programm", "Program nou"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                }
+                if (!landscape) {
+                    // FIXES 200: the action sits on the shared panel background (no own material, divider or corners);
+                    // the list fades out just above it instead of running under a separate bar.
+                    val singleAction = !state.programsTabCustomOnly
+                    Column(Modifier.fillMaxWidth().padding(top = if (singleAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
+                        .testTag("programs_fixed_actions"),
+                        verticalArrangement = Arrangement.spacedBy(0.dp)
+                    ) {
+                    Column(Modifier.fillMaxWidth()
+                        .padding(horizontal = if (singleAction) 6.dp else 8.dp,
+                            vertical = if (singleAction) 6.dp else if (palette.isLiquidGlass) 2.dp else 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            TrainPilotGlassPrimaryButton(
+                                onClick = { showCreateCustomProgramDialog = true },
+                                // The bar owns the material; the action is a filled button inside it (FIXES 197, B2).
+                                liveMaterial = false,
+                                pinnedChrome = false,
+                                shape = SoftShape(18.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = palette.primary,
+                                    contentColor = palette.onPrimary
+                                ),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 50.dp)
+                                    .testTag("programs_create_custom_program_button")
+                            ) {
+                                Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(trW(state.language, "Új program", "New program", "Neues Programm", "Program nou"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            }
 
-                if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
-                    onClick = onOpenAddCustomExercise,
-                    shape = SoftShape(14.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 50.dp)
-                        .testTag("programs_create_custom_exercise_button")
-                ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = palette.primary, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(trW(state.language, "Új gyakorlat", "New exercise", "Neue Übung", "Exercițiu nou"), style = MaterialTheme.typography.labelLarge, color = palette.primary, fontWeight = FontWeight.Bold)
-                }
-            }
+                            if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
+                                onClick = onOpenAddCustomExercise,
+                                shape = SoftShape(14.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 50.dp)
+                                    .testTag("programs_create_custom_exercise_button")
+                            ) {
+                                Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = palette.primary, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(trW(state.language, "Új gyakorlat", "New exercise", "Neue Übung", "Exercițiu nou"), style = MaterialTheme.typography.labelLarge, color = palette.primary, fontWeight = FontWeight.Bold)
+                            }
+                        }
 
-            if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
-                onClick = onOpenExerciseLibrary,
-                shape = SoftShape(14.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("programs_exercise_picker")
-            ) {
-                Text(
-                    text = "${strings.exercisePickerTitle} (${state.exercises.size})",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = palette.textPrimary
-                )
-            }
-        }
-        }
+                        if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
+                            onClick = onOpenExerciseLibrary,
+                            shape = SoftShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .testTag("programs_exercise_picker")
+                        ) {
+                            Text(
+                                text = "${strings.exercisePickerTitle} (${state.exercises.size})",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = palette.textPrimary
+                            )
+                        }
+                    }
+                    }
+                }
             }
         ) { scrollModifier, topInset, bottomBarInset ->
             Column(
@@ -718,7 +739,7 @@ fun ProgramsListScreen(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Spacer(Modifier.height(topInset))
-                if (activeProgram != null && isInlineOpen(activeProgram.id, activeHost)) {
+                if (!landscape && activeProgram != null && isInlineOpen(activeProgram.id, activeHost)) {
                     LaunchedEffect(activeProgram.id, activeHost) { programScroll.scrollTo(0) }
                     ProgramCardEditorContent(activeProgram, state.language, activeTagPrefix) {
                         inlineEditor(activeProgram, inlinePending)
@@ -731,7 +752,7 @@ fun ProgramsListScreen(
                         color = palette.glassCardFill(palette.surface),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .trainPilotGlassMaterial(palette, SoftShape(16.dp))
+                            .trainPilotGlassMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Performance)
                             .trainPilotBorder(1.dp, palette.cardBorder, SoftShape(16.dp))
                     ) {
                         Column(
@@ -772,7 +793,7 @@ fun ProgramsListScreen(
                 Column(Modifier.fillMaxWidth()) {
                     filteredPrograms.forEachIndexed { index, program -> key(program.id) {
                         val progName = program.localizedName(state.language)
-                        val isExpanded = isInlineOpen(program.id, INLINE_EDITOR_HOST_PROGRAMS)
+                        val isExpanded = if (landscape) detailProgram?.id == program.id else isInlineOpen(program.id, INLINE_EDITOR_HOST_PROGRAMS)
                         if (index > 0) TrainPilotListDivider()
                         // FIXES 196 (B): no outline around the open program. Measured on 1.7.13 at 393x852 dp the
                         // open card is 1273 dp tall inside a 674 dp window, so a frame around it can never close on
@@ -794,6 +815,7 @@ fun ProgramsListScreen(
                                 isExpanded = isExpanded,
                                 tagPrefix = "",
                                 emblemSize = 36.dp,
+                                detailSelection = landscape,
                                 onActivateProgram = { onActivateProgram(program.id) },
                                 onOpenMoreActions = {
                                     actionSheetSnapshot = program
@@ -806,9 +828,12 @@ fun ProgramsListScreen(
                                         actionSheetSnapshot = program
                                         actionSheetProgramId = program.id
                                     },
-                                    onClick = { requestInlineEditor(program.id, INLINE_EDITOR_HOST_PROGRAMS) }
+                                    onClick = {
+                                        if (landscape) selectLandscapeProgram(program.id)
+                                        else requestInlineEditor(program.id, INLINE_EDITOR_HOST_PROGRAMS)
+                                    }
                                 ),
-                                expandedContent = { inlineEditor(program, inlinePending) },
+                                expandedContent = if (landscape) null else ({ inlineEditor(program, inlinePending) }),
                                 reorderSlot = {
                                     com.example.ui.components.TrainPilotReorderHandle(
                                         state = programReorder,
@@ -837,6 +862,37 @@ fun ProgramsListScreen(
                 }
                 Spacer(Modifier.height(4.dp))
             }
+        }
+        }
+        if (landscape) {
+            Row(Modifier.fillMaxSize().testTag("programs_landscape"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                ProgramSideActions(state.language, state.programsTabCustomOnly, strings.exercisePickerTitle,
+                    { showCreateCustomProgramDialog = true }, onOpenAddCustomExercise, onOpenExerciseLibrary)
+                Column(Modifier.weight(0.9f)) {
+                    selector()
+                    programs()
+                }
+                Column(Modifier.weight(1.1f).padding(end = ProgramsPageGutter), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    activeCard()
+                    if (detailProgram != null) key(detailProgram.id) {
+                        val editing = openInPrograms && openProgram?.id == detailProgram.id
+                        ProgramLandscapeDetails(detailProgram, state.language, editing, onToggleEdit = {
+                            if (editing) withPrescriptionGuard {
+                                landscapeProgramId = detailProgram.id
+                                onToggleInlineEditor(detailProgram.id, state.inlineEditorHost)
+                            } else requestInlineEditor(detailProgram.id,
+                                if (detailProgram.id == activeProgram?.id) activeHost else INLINE_EDITOR_HOST_PROGRAMS,
+                                toggle = false)
+                        }) { inlineEditor(detailProgram, inlinePending) }
+                    }
+                }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                selector()
+                if (activeProgram != null) Box(Modifier.padding(horizontal = ProgramsPageGutter)) { activeCard() }
+            }
+            programs()
         }
     }
 }

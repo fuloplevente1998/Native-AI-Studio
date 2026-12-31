@@ -17,6 +17,10 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 
+// Dense scrolling bodies can share the page backdrop without a separate
+// refracting layer per panel. Chrome outside the provider retains live optics.
+internal val LocalBoundedGlassPanels = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 /**
  * Controlled backdrop: the page background is a procedural scene drawn in root coordinates, and
  * every glass surface on that page samples the SAME scene at its own root position. A card in a
@@ -37,10 +41,45 @@ internal fun Modifier.trainPilotGlassMaterial(palette: TrainPilotPalette, shape:
     if (role == GlassMaterialRole.Tile) return trainPilotGlassRim(palette, shape, role)
     // Dense/measurement surfaces keep a bounded paint with a curved vector edge. Actual
     // lenses are admitted through the explicit shared drop path, never by opening the route gate.
-    if (!LocalGlassOpticsEnabled.current || role == GlassMaterialRole.Button ||
+    if ((role == GlassMaterialRole.Panel && LocalBoundedGlassPanels.current) ||
+        !LocalGlassOpticsEnabled.current || role == GlassMaterialRole.Button ||
         role == GlassMaterialRole.Input || role == GlassMaterialRole.Performance)
         return liquidDropMaterial(palette, shape, role, live = false)
-    return kyantGlassOrNull(palette, shape, role) ?: glassSceneModifier(palette, shape)
+    return kyantGlassOrNull(palette, shape, role) ?: goldGlassEdge(palette, shape, shadow = false).glassSceneModifier(palette, shape)
+}
+
+/**
+ * A warm reflection along the curved lip, with a second, dimmer reflection
+ * opposite it. Strokes stay inside the first 3 dp, away from foreground text.
+ * The shadow is outside the clip and only used on surfaces without a native one.
+ */
+@Composable
+internal fun Modifier.goldGlassEdge(palette: TrainPilotPalette, shape: Shape, shadow: Boolean): Modifier {
+    if (!GlassScene.satin(palette) || !LocalGlassOpticsEnabled.current || LocalGlassPowerSave.current) return this
+    val clear = palette.glassClarity.coerceIn(0, 100) / 100f
+    return drawWithCache {
+        val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+        val light = Color(0xFFFFF2DF).copy(alpha = .46f + .30f * clear)
+        val coral = Color(0xFFFF9C88).copy(alpha = .27f + .20f * clear)
+        val shade = Color(0xFF280515).copy(alpha = .28f)
+        val edge = Brush.linearGradient(
+            0f to coral, .13f to light, .34f to Color.Transparent, .52f to shade,
+            .70f to Color.Transparent, .89f to light, 1f to coral,
+            end = Offset(size.width, size.height))
+        val bevel = Brush.verticalGradient(
+            0f to Color.White.copy(alpha = .20f), .22f to Color.Transparent,
+            .65f to Color.Transparent, 1f to shade)
+        val hairline = Stroke(2.4.dp.toPx())
+        val inner = Stroke(6.dp.toPx())
+        onDrawWithContent {
+            if (shadow) drawGlassDropShadow(path)
+            drawContent()
+            clipPath(path) {
+                drawPath(path, bevel, style = inner)
+                drawPath(path, edge, style = hairline)
+            }
+        }
+    }
 }
 
 /** UI-thread only; the paint is reused, the shader it carries is snapshotted by each draw call. */
@@ -104,8 +143,18 @@ private fun Modifier.glassSceneModifier(palette: TrainPilotPalette, shape: Shape
                     // No AGSL: API 31–32, compile failure or an active measurement screen paint the guarded
                     // Compose backdrop (cards: limited to the glass backdrop cap) + the thin white-ish tint +
                     // the vector rim. API < 31 / software: the previous opaque gradient + paint.
-                    if (path == null) { if (!paintComposeScene(GlassScene.lumaCap)) drawRect(fallback) } else clipPath(path) {
+                    if (path == null) {
+                        if (!paintComposeScene(GlassScene.lumaCap)) {
+                            if (scene?.bundledWallpaper == true || (GlassScene.satin(palette) && scene?.imageBitmap == null))
+                                drawGlassSceneCompose(palette, scene, origin.value, sceneWidth, sceneHeight)
+                            else drawRect(fallback)
+                        }
+                    } else clipPath(path) {
                         if (paintComposeScene(optics.backdropCap)) drawRect(GlassOptics.TINT.copy(alpha = optics.coat))
+                        else if (GlassScene.satin(palette) && scene?.imageBitmap == null) {
+                            drawGlassSceneCompose(palette, scene, origin.value, sceneWidth, sceneHeight, optics.backdropCap)
+                            drawRect(Color(0xFF300819).copy(alpha = .34f))
+                        }
                         else {
                             drawRect(fallback)
                             drawRect(glassFallbackPaint(palette, palette.glassClarity))
@@ -188,7 +237,10 @@ internal fun Modifier.trainPilotGlassRim(palette: TrainPilotPalette, shape: Shap
         val light = Color.White.copy(alpha = strength)
         val mid = Color.White.copy(alpha = strength * .40f)
         val dim = Color.White.copy(alpha = strength * .27f)
-        val shine = if (role == GlassMaterialRole.Button || role == GlassMaterialRole.Selection) {
+        val shine = if (prism && GlassScene.satin(palette)) {
+            Brush.linearGradient(0f to light, .22f to Color(0xFFFFD6B2).copy(alpha = strength),
+                .45f to dim, .71f to mid, .92f to light, 1f to dim, end = Offset(size.width, size.height))
+        } else if (role == GlassMaterialRole.Button || role == GlassMaterialRole.Selection) {
             Brush.linearGradient(0f to light, .55f to mid, 1f to dim,
                 end = Offset(size.width * .70f, size.height))
         } else if (tileEdge) {
@@ -207,6 +259,15 @@ internal fun Modifier.trainPilotGlassRim(palette: TrainPilotPalette, shape: Shap
             .80f to palette.primary.copy(alpha = .20f + .20f * clear),
             1f to Color.Transparent,
             start = Offset.Zero, end = Offset(size.width, size.height)) else null
+        // Tinted controls keep their semantic fill. Add depth without a live backdrop per button.
+        val gloss = if (role == GlassMaterialRole.Button && fullRim && palette.isLiquidGlass)
+            Brush.verticalGradient(
+                0f to Color.White.copy(alpha = .14f),
+                .32f to Color.White.copy(alpha = .035f),
+                .55f to Color.Transparent,
+                .85f to Color.Black.copy(alpha = .055f),
+                1f to Color.White.copy(alpha = .06f)
+            ) else null
         // Cache the brushes with the outline, not once per draw during a ticking workout.
         val bevel = Brush.verticalGradient(
             0f to Color.Black.copy(alpha = .02f),
@@ -215,6 +276,7 @@ internal fun Modifier.trainPilotGlassRim(palette: TrainPilotPalette, shape: Shap
         onDrawWithContent {
             drawContent()
             clipPath(path) {
+                if (gloss != null) drawRect(gloss)
                 drawPath(path, bevel, style = Stroke(6.dp.toPx()))
                 if (prismShine != null) drawPath(path, prismShine, style = Stroke((3f + 2f * clear).dp.toPx()))
                 drawPath(path, shine, style = Stroke(2.dp.toPx()))

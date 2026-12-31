@@ -1,8 +1,8 @@
 package com.example.ui.screens
+import com.example.ui.theme.liquidViewport
 import com.example.ui.components.LocalMeasurementUnits
 import com.example.model.label
 import com.repforge.app.ui.theme.TrainPilotInsets
-import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.glassControlFill
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.GlassMaterialRole
@@ -65,8 +65,7 @@ import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Sync
-import com.repforge.app.ui.theme.TrainPilotButton as Button
-import androidx.compose.material3.ButtonDefaults
+import com.repforge.app.ui.theme.TrainPilotPhotoButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -258,7 +257,7 @@ fun HealthTabScreen(
                         )
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
+                        TrainPilotPhotoButton(
                             onClick = {
                                 try {
                                     pendingWeightPhoto = com.repforge.app.NativeWeightPhotos.prepare(context, measurement.id)
@@ -271,13 +270,12 @@ fun HealthTabScreen(
                             },
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("health_weight_photo_camera"),
                             shape = SoftShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = palette.surfaceElevated, contentColor = palette.textPrimary)
                         ) {
                             Icon(Icons.Default.PhotoCamera, contentDescription = null, tint = palette.primary)
                             Spacer(Modifier.width(6.dp))
                             Text(tr(uiState.language, "Kamera", "Camera", "Kamera", "Cameră"))
                         }
-                        Button(
+                        TrainPilotPhotoButton(
                             onClick = {
                                 try {
                                     pendingWeightPhoto = com.repforge.app.NativeWeightPhotos.prepare(context, measurement.id)
@@ -290,7 +288,6 @@ fun HealthTabScreen(
                             },
                             modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("health_weight_photo_gallery"),
                             shape = SoftShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = palette.surfaceElevated, contentColor = palette.textPrimary)
                         ) {
                             Icon(Icons.Default.PhotoLibrary, contentDescription = null, tint = palette.primary)
                             Spacer(Modifier.width(6.dp))
@@ -342,8 +339,9 @@ fun HealthTabScreen(
     )
     val layout = rememberPageLayout("health", blocks.map { it.id },
         newBlockPlacements = listOf("body_fitness" to "today", "weekly" to "today"))
-    LaunchedEffect(Unit) {
-        if (uiState.expandedHealthWeeklyGoals && healthListState.firstVisibleItemIndex == 0 &&
+    val wideHealth = com.example.ui.components.landscapeWindow() && layout.draft == null
+    LaunchedEffect(wideHealth) {
+        if (!wideHealth && uiState.expandedHealthWeeklyGoals && healthListState.firstVisibleItemIndex == 0 &&
             healthListState.firstVisibleItemScrollOffset == 0) {
             healthListState.scrollToItem(layout.saved.indexOf("weekly"))
         }
@@ -361,7 +359,7 @@ fun HealthTabScreen(
                     shape = SoftShape(24.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier
-                        .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(24.dp))
+                        .fillMaxWidth().liquidViewport(palette, SoftShape(24.dp))
                         .trainPilotBorder(1.2.dp, palette.primary.copy(alpha = 0.55f), SoftShape(24.dp))
                 ) {
                     Column(
@@ -445,7 +443,7 @@ fun HealthTabScreen(
                         .trainPilotBorder(1.dp, palette.sectionBorder, goalShape)
                         .clip(goalShape)
                         .background(if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard)
-                        .trainPilotGlassMaterial(palette, goalShape)
+                        .liquidViewport(palette, goalShape, resizing = uiState.expandedHealthWeeklyGoals)
                 ) {
                     com.example.ui.components.WeeklyGoalsCompact(
                         uiState,
@@ -467,7 +465,7 @@ fun HealthTabScreen(
                 Surface(
                     shape = shape,
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                    modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, shape).trainPilotBorder(1.dp, palette.cardBorder, shape)
+                    modifier = Modifier.fillMaxWidth().liquidViewport(palette, shape).trainPilotBorder(1.dp, palette.cardBorder, shape)
                 ) {
                     Box(Modifier.padding(TrainPilotInsets.dense)) {
                         StudioBodyFitnessTiles(uiState, layout) { key, reading ->
@@ -482,7 +480,7 @@ fun HealthTabScreen(
                     shape = SoftShape(20.dp),
                     color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
                     modifier = Modifier
-                        .fillMaxWidth().trainPilotGlassMaterial(palette, SoftShape(20.dp))
+                        .fillMaxWidth().liquidViewport(palette, SoftShape(20.dp))
                         .testTag("health_weight_card")
                         .trainPilotBorder(
                             width = 1.dp,
@@ -616,7 +614,13 @@ fun HealthTabScreen(
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = com.example.ui.theme.MainTabContentGap + LocalGlassTopInset.current, bottom = 28.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
         ) {
-        if (layout.draft == null) {
+        if (wideHealth) {
+            item(key = "health_panes") {
+                com.example.ui.components.LandscapeBlocks(
+                    layout, layout.order, listOf("today", "journal", "sources"), TrainPilotCardSpacing.CardGap, healthBlock
+                )
+            }
+        } else if (layout.draft == null) {
             layout.order.forEach { id ->
                 item(key = id) { healthBlock(id) }
             }

@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
@@ -160,14 +159,16 @@ internal fun CoachPageLayout(
     BoxWithConstraints(modifier) {
         val usable = maxHeight - inset - bottomInset
         val pinned = usable >= 420.dp && maxWidth >= 320.dp && fontScale <= 1.3f
-        if (!pinned) {
-            LazyColumn(
+        if (!pinned || com.example.ui.components.landscapeWindow()) {
+            com.example.ui.components.AdaptiveLazyPage(
                 modifier = Modifier.fillMaxSize().testTag("coach_fallback_scroll"),
                 contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter,
                     end = TrainPilotCardSpacing.ScreenGutter, top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp + bottomInset),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            leading = {
                 item(key = "coach_upper", contentType = "summary") { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { upper() } }
+            }
+        ) {
                 item(key = "coach_advice", contentType = "advice") { recommendations(false, Modifier.fillMaxWidth()) }
             }
         } else {

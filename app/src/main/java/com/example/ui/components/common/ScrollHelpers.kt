@@ -9,7 +9,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.shadow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -44,27 +45,23 @@ fun TrainPilotScrollMoreIndicator(
         exit = androidx.compose.animation.fadeOut(animationSpec = androidx.compose.animation.core.tween(200)),
         modifier = modifier
     ) {
-        Surface(
-            shape = CircleShape,
-            color = palette.surfaceElevated.copy(alpha = 0.88f),
-            shadowElevation = 2.dp,
-            modifier = Modifier
+        // A Material Surface consumes taps even without an onClick. This is
+        // decoration over other controls, so keep its entire tree pointer-free.
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(28.dp)
+                .shadow(2.dp, CircleShape)
+                .background(palette.surfaceElevated.copy(alpha = 0.88f), CircleShape)
                 .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.45f), CircleShape)
                 .testTag("trainpilot_scroll_more_indicator")
+                .padding(4.dp)
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(28.dp)
-                    .padding(4.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.ExpandMore,
-                    contentDescription = contentDescription,
-                    tint = palette.primary,
-                    modifier = Modifier.size(18.dp)
-                )
-            }
+            Icon(
+                imageVector = Icons.Default.ExpandMore,
+                contentDescription = contentDescription,
+                tint = palette.primary,
+                modifier = Modifier.size(18.dp)
+            )
         }
     }
 }

@@ -2,6 +2,7 @@ package com.example.ui.theme
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -26,6 +27,66 @@ internal class GlassScenePaintCache {
     private data class BlobKey(val tone: ToneKey, val origin: Offset, val width: Float,
         val height: Float, val seconds: Float)
     private data class CropKey(val imageWidth: Int, val imageHeight: Int, val width: Float, val height: Float)
+    // Two translucent meshes with continuous fades. Root coordinates match
+    // the cubic profiles in SCENE. No new paths or pixel buffers per frame.
+    internal class SatinMesh(width: Float, height: Float, cap: Float) {
+        private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.WHITE
+        }
+        private val steps = 96
+        private val layers = 3
+        private val stops = floatArrayOf(-.24f, -.10f, -.045f, -.016f, -.004f, 0f, .008f, .025f, .075f, .18f)
+        private val points = FloatArray(layers * (steps + 1) * stops.size * 2)
+        private val colors = IntArray(points.size / 2)
+        private val triangles = ShortArray(layers * steps * (stops.size - 1) * 6)
+
+        init {
+            val wine = GlassScene.guard(Color(0xFF260017), cap)
+            val berry = GlassScene.guard(Color(0xFFFC1762), cap)
+            val peach = GlassScene.guard(Color(0xFFFF6171), cap)
+            val tones = listOf(wine, wine, berry, berry, peach, peach, berry, berry, wine, wine)
+            val opacity = floatArrayOf(0f, .82f, .50f, .89f, .92f, 1f, .95f, .70f, .90f, 0f)
+            var cursor = 0
+            for (layer in 0 until layers) for (i in 0..steps) {
+                val x = i.toFloat() / steps
+                val y = 1f - x
+                val v = when (layer) {
+                    0 -> .44f*y*y*y - .18f*y*y*x + 1.62f*y*x*x + .08f*x*x*x
+                    1 -> .99f*y*y*y + 3.48f*y*y*x + 2.16f*y*x*x + .31f*x*x*x
+                    else -> 1.42f*y*y*y + 1.95f*y*y*x + 3.78f*y*x*x + .56f*x*x*x
+                }
+                val strength = when (layer) {
+                    0 -> .48f
+                    1 -> .72f + .28f*x
+                    else -> .95f * ((x - .27f) / .32f).coerceIn(0f, 1f)
+                }
+                for (j in stops.indices) {
+                    val n = (layer * (steps + 1) + i) * stops.size + j
+                    points[2*n] = width*x
+                    points[2*n+1] = height * (v + stops[j])
+                    colors[n] = tones[j].copy(alpha = strength * opacity[j]).toArgb()
+                    if (i == steps || j == stops.lastIndex) continue
+                    val next = n + stops.size
+                    triangles[cursor++] = n.toShort()
+                    triangles[cursor++] = next.toShort()
+                    triangles[cursor++] = (n + 1).toShort()
+                    triangles[cursor++] = (n + 1).toShort()
+                    triangles[cursor++] = next.toShort()
+                    triangles[cursor++] = (next + 1).toShort()
+                }
+            }
+        }
+
+        fun draw(canvas: android.graphics.Canvas) {
+            canvas.drawVertices(android.graphics.Canvas.VertexMode.TRIANGLES, points.size, points, 0,
+                null, 0, colors, 0, triangles, 0, triangles.size, paint)
+        }
+    }
+
+    private val satin = Slot<Triple<Float, Float, Float>, SatinMesh>()
+    fun satin(width: Float, height: Float, cap: Float): SatinMesh =
+        satin.get(Triple(width, height, cap)) { SatinMesh(width, height, cap) }
+
     private val tones = Slot<ToneKey, List<Color>>()
     private val base = Slot<BaseKey, Brush>()
     private val blobs = Slot<BlobKey, List<Brush>>()
@@ -71,6 +132,14 @@ internal class GlassScenePaintCache {
         crop.get(CropKey(imageWidth, imageHeight, width, height)) {
             GlassScene.crop(imageWidth, imageHeight, width, height)
         }
+
+    // Bundled art has already passed the luminance guard. Linear sRGB scaling by
+    // cap / pageCap is conservative because decoding sRGB is convex and f(0)=0.
+    private val wallpaper = Slot<Float, ColorFilter>()
+    fun wallpaperFilter(cap: Float): ColorFilter? = if (cap >= GlassScene.lumaCap) null else wallpaper.get(cap) {
+        val dim = (cap / GlassScene.lumaCap).coerceIn(0f, 1f)
+        ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(dim, dim, dim, 1f) })
+    }
 
     fun photoFilter(cap: Float): ColorFilter = photo.get(cap) {
         val dim = GlassScene.imageScaleFor(cap)

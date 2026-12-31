@@ -31,7 +31,7 @@ class LiquidGlass433PaintTest {
                 val overlay = GlassMaterialRole.entries.map { glassOverlayRolePaint(p, it) }
                 val paints = listOf(tile, elevated, selection, nav, fallback, popup, p.surface, p.surfaceElevated, p.selectionColors().surface, liquidChromeTint(p), p.slidingSheetBackground(Color.Magenta), p.photoViewerBackground(Color.Magenta)) + overlay
                 for (paint in paints) {
-                    assertTrue("${p.key} step=$step hue=$paint", hueDistance(if (p.id == 33) Color.hsv(307f, .55f, 1f) else p.background, paint) <= 6f)
+                    assertTrue("${p.key} step=$step hue=$paint", hueDistance(p.background, paint) <= 6f)
                     assertTrue("${p.key} step=$step bounded=$paint",
                         paint.copy(alpha = 1f).luminance() <= GlassOptics.SURFACE_LUMA_MAX)
                     val composited = paint.compositeOver(GlassOptics.lensWorstCase)
@@ -65,8 +65,8 @@ class LiquidGlass433PaintTest {
 
     @Test fun allEightMaterialFamiliesMatchTheirLivingScene() {
         // Independent expected hue bands; do not derive expected colors from the
-        // material helper under test. The multicolor graphite scene uses violet.
-        val expected = mapOf(33 to 307f, 34 to 202f, 35 to 222f, 36 to 190f,
+        // material helper under test. The black-silver design uses the steel-blue seed.
+        val expected = mapOf(33 to 214f, 34 to 202f, 35 to 222f, 36 to 190f,
             37 to 163f, 38 to 265f, 39 to 313f, 40 to 8f)
         assertEquals(expected.keys, LiquidGlassPalettes.all.map { it.id }.toSet())
         for (p in LiquidGlassPalettes.all) {
@@ -75,9 +75,7 @@ class LiquidGlass433PaintTest {
             assertTrue("${p.key} material family", hueDistance(seed, actual) <= 8f)
             assertTrue("${p.key} material must match at least one scene light",
                 GlassScene.tones(p).any { hueDistance(it, actual) <= 24f })
-            if (p.id != 33) {
-                assertEquals(GlassScene.hueOf(p.background), GlassScene.materialHue(p), .01f)
-            }
+            assertEquals(GlassScene.hueOf(p.background), GlassScene.materialHue(p), .01f)
         }
     }
 
@@ -87,10 +85,10 @@ class LiquidGlass433PaintTest {
         assertEquals("glass_graphite", graphite.key)
         assertEquals(Color(0xFF172333), graphite.background)
         assertEquals(Color(0xFF301B18), gold.background)
-        assertEquals(307f, GlassScene.materialHue(graphite), .01f)
+        assertEquals(GlassScene.hueOf(graphite.background), GlassScene.materialHue(graphite), .01f)
         assertEquals(GlassScene.hueOf(gold.background), GlassScene.materialHue(gold), .01f)
         assertTrue(GlassScene.tones(graphite).any {
-            hueDistance(it, Color.hsv(307f, .55f, 1f)) <= 2f
+            hueDistance(it, Color.hsv(215f, .55f, 1f)) <= 2f
         })
         for (step in 0..100) {
             val p = graphite.withGlassClarity(step)
@@ -98,8 +96,8 @@ class LiquidGlass433PaintTest {
             for (paint in listOf(p.photoViewerBackground(Color.Black),
                 p.slidingSheetBackground(Color.Black), liquidChromeTint(p),
                 p.surface, p.surfaceElevated, p.selectionColors().surface)) {
-                assertTrue("Graphite violet material at $step: $paint", paint.red > paint.green && paint.blue > paint.green)
-                assertTrue(hueDistance(Color.hsv(307f, .55f, 1f), paint) <= 6f)
+                assertTrue("Black-silver material at $step: $paint", paint.red < paint.green && paint.blue > paint.green)
+                assertTrue(hueDistance(Color.hsv(215f, .55f, 1f), paint) <= 6f)
             }
             for (paint in listOf(amber.photoViewerBackground(Color.Black),
                 amber.slidingSheetBackground(Color.Black), liquidChromeTint(amber))) {

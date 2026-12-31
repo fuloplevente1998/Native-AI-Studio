@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.shared.WeightUnit
 import com.example.model.measurementNumber
 import com.repforge.app.ui.theme.TrainPilotInsets
@@ -32,7 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
 import com.repforge.app.ui.theme.TrainPilotOutlinedButton as OutlinedButton
-import com.repforge.app.ui.theme.TrainPilotButton as Button
+import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
@@ -303,7 +304,7 @@ internal fun StudioCoachRecommendations(
             Surface(color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.glassTile(palette.surfaceCard), shape = listShape,
                 modifier = (if (pinnedList) Modifier.weight(1f) else Modifier)
                     .then(if (palette.isLiquidGlass)
-                        Modifier.liquidDropMaterial(palette, listShape, GlassMaterialRole.Panel, live = false)
+                        Modifier.liquidViewport(palette, listShape, resizing = !pinnedList)
                         else Modifier.trainPilotGlassRim(palette, listShape))
                     .fillMaxWidth().testTag("studio_coach_advice_list")
                     .trainPilotBorder(0.75.dp, palette.cardBorder, listShape)) {
@@ -548,7 +549,7 @@ internal fun StudioWorkoutCoachPanel(exerciseId: String,
                     val suggested = state.modeSuggestedWeight
                     if (baseline != null && suggested != null) {
                         Text("${coachWeight(baseline, weightUnit, lang)} → ${coachWeight(suggested, weightUnit, lang)}", color = palette.textPrimary)
-                        Button(onClick = model::reviewTrainingModeWeight,
+                        TrainPilotGlassPrimaryButton(liveMaterial = false, onClick = model::reviewTrainingModeWeight,
                             enabled = !state.modeProposalLoading && !state.isPaused && state.timerOwner == "phone",
                             modifier = Modifier.testTag("studio_active_coach_review")) { Text(coachTr(lang, "Javaslat áttekintése", "Review Proposal", "Vorschlag prüfen", "Revizuiește propunerea")) }
                     } else Text(coachTr(lang, "Most nincs jóváhagyható súlymódosítás.", "No weight adjustment to approve right now.", "Derzeit keine Gewichtsänderung verfügbar.", "Nicio modificare de greutate de aprobat acum."), color = palette.textSecondary)

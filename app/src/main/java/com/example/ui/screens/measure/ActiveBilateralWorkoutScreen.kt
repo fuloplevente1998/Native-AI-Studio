@@ -45,7 +45,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.shape.CircleShape
@@ -114,6 +113,7 @@ fun ActiveBilateralWorkoutScreen(
     onDiscardWorkout: () -> Unit = {},
     /** Existing take-back entry point (toggleWatchControlMode); offered only while the watch owns the workout. */
     onTakeBackWorkout: () -> Unit = {},
+    onToggleWorkoutDevice: (() -> Unit)? = null,
     onResumeWorkout: () -> Unit = {},
     onFinishRequestConsumed: () -> Unit = {}
 ) {
@@ -275,7 +275,10 @@ fun ActiveBilateralWorkoutScreen(
     }
 
     val liveChrome = LocalGlassChromeUnderlap.current
+    // Both landscape panes must end before the fixed controls, even mid-scroll.
+    val splitWorkout = com.example.ui.components.landscapeWindow()
     GlassScrollChrome(
+        enabled = !splitWorkout,
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_bilateral_screen"),
         top = {
             if (!liveChrome) Column(Modifier.fillMaxWidth()) {
@@ -299,7 +302,7 @@ fun ActiveBilateralWorkoutScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .padding(horizontal = if (splitWorkout) 8.dp else 16.dp, vertical = if (splitWorkout) 3.dp else 8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 // 2778: same rest dock as the strength screen (compact <-> large card), not a hint line.
@@ -324,20 +327,24 @@ fun ActiveBilateralWorkoutScreen(
                     onTakeBack = onTakeBackWorkout.takeIf { com.example.ui.components.workoutNeedsPhoneTakeBack(uiState) },
                     onResume = com.example.ui.components.workoutResumeAction(uiState, onResumeWorkout),
                     openFinishRequest = uiState.finishWorkoutRequest,
-                    onFinishRequestConsumed = onFinishRequestConsumed
+                    onFinishRequestConsumed = onFinishRequestConsumed,
+                    handover = if (splitWorkout && onToggleWorkoutDevice != null) ({
+                        com.example.ui.components.StudioWorkoutHandoverBar(uiState, strings, inDock = true, onToggle = onToggleWorkoutDevice)
+                    }) else null
                 )
             }
         }
         }
     ) { scrollModifier, topInset, bottomInset ->
-        LazyColumn(
+        com.example.ui.components.AdaptiveLazyPage(
             state = bilateralListState,
             modifier = scrollModifier
                 .nestedScroll(userScrollSizesRest),
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
                  top = 16.dp + topInset, bottom = 16.dp + bottomInset),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-        ) {
+            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+            stateOnRight = true,
+            leading = {
             if (liveChrome && (native.statusMessage != null || target == null)) item(key = "measurement_status") {
                 Column(Modifier.fillMaxWidth()) {
         native.statusMessage?.let { Text(com.repforge.app.NativeStatusText.localize(it, uiState.language.code), color = palette.danger) }
@@ -363,6 +370,8 @@ fun ActiveBilateralWorkoutScreen(
                 }
             }
 
+            }
+        ) {
             // 1. ONE STOPWATCH FOR BOTH SIDES (A+C): left first, then right; optional automatic side switch.
             item {
                 val targetSetObj = uiState.activeSets.find { it.setNumber == selectedTargetSetNumber }

@@ -47,6 +47,46 @@ class GcsMirrorRobolectricTestRunner(testClass: Class<*>) : RobolectricTestRunne
 @LooperMode(LooperMode.Mode.PAUSED)
 class UiUx219RegressionTest {
 
+    @Test
+    @Config(qualifiers = "w900dp-h500dp-land-mdpi")
+    fun landscapeProgramsKeepSelectionAndEditingSeparateFromActivation() {
+        fun program(id: String, name: String, active: Boolean, exercise: String) = TrainingProgramModel(
+            id, name, name, "", "", emptyList(), false, active,
+            listOf(ProgramDayModel("day-a", "A nap", "A nap", "Day A", 30, listOf(ExerciseItem(id, exercise))))
+        )
+        var state by mutableStateOf(TrainPilotUiState(programs = listOf(
+            program("active", "Aktív terv", true, "Fekvőtámasz"),
+            program("other", "Másik terv", false, "Guggolás")
+        )))
+        val activations = mutableListOf<String>()
+        compose.setContent {
+            TrainPilotTheme {
+                ProgramsListScreen(
+                    state, onBack = {}, onOpenSettings = {}, onToggleCustomTab = {},
+                    onActivateProgram = { activations += it }, onOpenProgramEditor = {}, onOpenExerciseLibrary = {},
+                    onToggleInlineEditor = { id, host -> state = state.copy(inlineEditorProgramId = id, inlineEditorHost = host) },
+                    inlineEditor = { program, _ -> androidx.compose.material3.Text("Editor ${program.id}") }
+                )
+            }
+        }
+        val list = compose.onNodeWithTag("programs_list_frame").getUnclippedBoundsInRoot()
+        val pinned = compose.onNodeWithTag("programs_active_program_card").getUnclippedBoundsInRoot()
+        val add = compose.onNodeWithTag("programs_create_custom_program_button").getUnclippedBoundsInRoot()
+        assertTrue(add.right < list.left && add.right - add.left >= 48.dp)
+        assertTrue(list.right < pinned.left)
+        compose.onNodeWithText("Fekvőtámasz").assertIsDisplayed()
+        compose.onNodeWithTag("program_header_other").performClick()
+        compose.onNodeWithText("Guggolás").assertIsDisplayed()
+        compose.onNodeWithTag("programs_detail_title").assertTextEquals("Másik terv")
+        assertEquals(pinned, compose.onNodeWithTag("programs_active_program_card").getUnclippedBoundsInRoot())
+        assertTrue(activations.isEmpty())
+        compose.onNodeWithTag("programs_detail_edit").performClick()
+        compose.onNodeWithText("Editor other").assertIsDisplayed()
+        assertTrue(activations.isEmpty())
+        compose.onNodeWithTag("program_activate_button_other").performClick()
+        assertEquals(listOf("other"), activations)
+    }
+
     @get:Rule
     val compose = createComposeRule()
 

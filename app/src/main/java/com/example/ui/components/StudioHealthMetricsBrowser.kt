@@ -1,8 +1,8 @@
 package com.example.ui.components
 
+import com.example.ui.theme.liquidViewport
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
-import com.example.ui.theme.paletteGradientChrome
 import com.example.ui.theme.pinnedListGlassMaterial
 
 import com.example.ui.theme.trainPilotGlassRim
@@ -209,7 +209,7 @@ internal fun StudioHealthMetricsBrowser(
     ) { scrollModifier, topInset, bottomInset ->
         LazyColumn(
             state = listState,
-            modifier = scrollModifier.then(if (palette.isLiquidGlass) Modifier.paletteGradientChrome(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel())
+            modifier = scrollModifier.then(if (palette.isLiquidGlass) Modifier.liquidViewport(palette, SoftShape(24.dp)) else Modifier.trainPilotListPanel())
                 .testTag("health_journal_sheet_scroll"),
             contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 2.dp + topInset, bottom = 2.dp + bottomInset)
         ) {

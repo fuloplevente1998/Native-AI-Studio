@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
@@ -33,6 +34,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.model.AppLanguage
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.GlassMaterialRole
+import com.example.ui.theme.liquidWindowMaterial
 import com.example.ui.viewmodel.TrainPilotUiState
 import com.repforge.app.ui.theme.TrainPilotActionAppearance
 import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
@@ -78,7 +81,8 @@ fun ActiveWorkoutBottomBar(
     onResume: (() -> Unit)? = null,
     /** Értesítés „Leállítás”: egyszer megnyitja a befejezés megerősítő lapot. */
     openFinishRequest: Boolean = false,
-    onFinishRequestConsumed: () -> Unit = {}
+    onFinishRequestConsumed: () -> Unit = {},
+    handover: (@Composable () -> Unit)? = null
 ) {
     val palette = LocalTrainPilotPalette.current
     var showFinish by rememberSaveable { mutableStateOf(false) }
@@ -141,13 +145,22 @@ fun ActiveWorkoutBottomBar(
         val right = maxOf(labelWidth(nextLabel, FontWeight.Bold), labelWidth(saveLabel, FontWeight.Bold)) + 24.dp
         val inline = left + middle + right + 16.dp <= maxWidth
         val stackNavigation = left + right + 8.dp > maxWidth
+        // Fit all controls in one row when both the measured labels and the device
+        // controls fit. Large text can wrap within the same bottom surface.
+        val handoverWidth = (maxWidth - left - middle - right - 28.dp).coerceIn(0.dp, 278.dp)
+        val combinedRow = handover != null && handoverWidth >= 224.dp
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (handover != null && !combinedRow) handover()
             if (!inline) finish(Modifier.fillMaxWidth())
             if (stackNavigation) {
                 previous(Modifier.fillMaxWidth())
                 next(Modifier.fillMaxWidth())
             } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically) {
+                if (combinedRow && handover != null) {
+                    Box(Modifier.width(handoverWidth)) { handover() }
+                    androidx.compose.material3.VerticalDivider(Modifier.size(1.dp, 36.dp), color = palette.cardBorder)
+                }
                 previous(Modifier.weight(left.value))
                 if (inline) finish(Modifier.weight(middle.value))
                 next(Modifier.weight(right.value))
@@ -191,12 +204,13 @@ fun WorkoutFinishSheet(
                 onClick = { confirmDiscard = true }, enabled = enabled,
                 modifier = Modifier.fillMaxWidth().testTag("${tagPrefix}_finish_discard")
             ) { Text(bb(language, "✕ Elvetés", "✕ Discard", "✕ Verwerfen", "✕ Renunță"), fontWeight = FontWeight.Bold) }
-            // FIXES 198: the default Liquid outline is a clear drop, so the dock's "‹ Előző / Következő ›" behind
-            // the sheet showed through. Liquid gets a covering fill like the save/discard buttons above it.
-            TrainPilotOutlinedButton(onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_finish_continue"),
+            // Cover the dock behind the sheet using the opaque Liquid control material.
+            val continueShape = SoftShape(20.dp)
+            TrainPilotOutlinedButton(onClick = onDismiss, shape = if (palette.isLiquidGlass) continueShape else ButtonDefaults.outlinedShape,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("${tagPrefix}_finish_continue")
+                    .liquidWindowMaterial(palette, continueShape, GlassMaterialRole.Button),
                 colors = if (palette.isLiquidGlass) ButtonDefaults.outlinedButtonColors(
-                    containerColor = palette.surfaceElevated.copy(alpha = .94f), contentColor = palette.textPrimary)
+                    containerColor = androidx.compose.ui.graphics.Color.Transparent, contentColor = palette.textPrimary)
                 else ButtonDefaults.outlinedButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
             ) { Text(bb(language, "Folytatom az edzést", "Keep training", "Weiter trainieren", "Continui antrenamentul")) }

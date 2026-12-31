@@ -36,6 +36,21 @@ def signer_digests(output):
     return identities.pop()
 
 
+def declared_gradle_version(module: str, field: str) -> str:
+    """Use the version declared by the module, never a stale pinned release number."""
+    source = pathlib.Path(module, "build.gradle.kts").read_text(encoding="utf-8")
+    pattern = rf'(?m)^\s*{re.escape(field)}\s*=\s*(\d+|"[^"\n]+")\s*(?://.*)?$'
+    matches = re.findall(pattern, source)
+    assert len(matches) == 1, f"Expected one literal {field} in {module}/build.gradle.kts"
+    return matches[0].strip('"')
+
+
+def expected_package(version_name, release):
+    if release and re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+-test[0-9]+", version_name):
+        return "com.TrainPilot.com.sandbox"
+    return "com.TrainPilot.com"
+
+
 if __name__ == "__main__" and __import__("sys").argv[1:] == ["--self-test"]:
     import unittest
 
@@ -43,6 +58,12 @@ if __name__ == "__main__" and __import__("sys").argv[1:] == ["--self-test"]:
         @staticmethod
         def lines(label, sha1="a" * 40, sha256="b" * 64):
             return f"{label} certificate SHA-256 digest: {sha256}\n{label} certificate SHA-1 digest: {sha1}\n"
+
+        def test_device_test_identity(self):
+            self.assertEqual(expected_package("1.9.0-test631", True), "com.TrainPilot.com.sandbox")
+            self.assertEqual(expected_package("1.9.0-test631", False), "com.TrainPilot.com")
+            for version in ("1.9.0", "1.9.0-rc1", "1.9.0-test"):
+                self.assertEqual(expected_package(version, True), "com.TrainPilot.com")
 
         def test_legacy(self):
             self.assertEqual(signer_digests(self.lines("Signer #1")), ("a" * 40, "b" * 64))
@@ -99,6 +120,7 @@ def inspect(apk):
     }
 
 
+package = expected_package(declared_gradle_version("app", "versionName"), release)
 manifest, result = inspect(phone)
 key = next((n.get(android + "value", "") for n in manifest.findall("application/meta-data")
             if n.get(android + "name") == "com.google.android.geo.API_KEY"), "")
@@ -128,7 +150,7 @@ if wear.is_file():
             "android_wear_capabilities".encode("utf-16le") in resources
         )
     result["dataLayerPairIdentityVerified"] = (
-        result["applicationId"] == result["wear"]["applicationId"] == "com.TrainPilot.com"
+        result["applicationId"] == result["wear"]["applicationId"] == package
         and result["signerSha256"] == result["wear"]["signerSha256"]
     )
     result["wearHardwareRequired"] = any(n.get(android + "name") == "android.hardware.type.watch"
@@ -146,20 +168,16 @@ if requires_wear:
     if not release:
         assert result["wear"]["bytes"] < result["wearDebugBytes"], "Wear optimization did not reduce APK size"
 
-def declared_gradle_version(module: str, field: str) -> str:
-    """Use the version declared by the module, never a stale pinned release number."""
-    source = pathlib.Path(module, "build.gradle.kts").read_text(encoding="utf-8")
-    pattern = rf'(?m)^\s*{re.escape(field)}\s*=\s*(\d+|"[^"\n]+")\s*(?://.*)?$'
-    matches = re.findall(pattern, source)
-    assert len(matches) == 1, f"Expected one literal {field} in {module}/build.gradle.kts"
-    return matches[0].strip('"')
-
-
 if release:
     expected = os.environ.get("TRAINPILOT_RELEASE_CERT_SHA256", "").replace(":", "").lower().strip()
     assert len(expected) == 64, "Pinned release certificate missing"
     assert result["signerSha256"].lower() == expected, "Release signer differs from configured persistent key"
-    assert result["applicationId"] == "com.TrainPilot.com", "Application identity changed"
+    assert result["applicationId"] == package, "Application identity changed"
+    if package == "com.TrainPilot.com.sandbox":
+        for doc in (manifest, wear_manifest):
+            assert doc.find("application").get(android + "label") == "TrainPilot Test"
+            schemes = {n.get(android + "scheme") for n in doc.findall(".//intent-filter/data")}
+            assert "trainpilot-test" in schemes and "trainpilot" not in schemes
     phone_version_code = declared_gradle_version("app", "versionCode")
     wear_version_code = declared_gradle_version("wear", "versionCode")
     phone_version_name = declared_gradle_version("app", "versionName")

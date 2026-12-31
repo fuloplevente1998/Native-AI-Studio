@@ -134,7 +134,9 @@ internal fun MainProgressVolumeAndMuscleSection(
 
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         val order = layout?.order ?: listOf("volume", "metrics", "muscles", "advice")
-        order.forEach { id ->
+        com.example.ui.components.LandscapeBlocks(
+            layout, order, listOf("volume", "metrics"), 3.dp
+        ) { id ->
             key(id) {
                 PageLayoutTile(layout, id, hasHorizontalTiles = id == "metrics") {
                     when (id) {
@@ -461,7 +463,7 @@ internal fun MainProgressVolumeAndMuscleSection(
                                                             }
                                                             SmallExerciseVideoButton(
                                                                 exerciseName = locPrName,
-                                                                compactIconOnly = true,
+                                                                offlineOnly = true,
                                                                 exerciseId = uiState.exercises.filter { it.nameHu.equals(pr.exerciseNameHu, ignoreCase = true) }.singleOrNull()?.id
                                                             )
                                                             Spacer(modifier = Modifier.width(6.dp))

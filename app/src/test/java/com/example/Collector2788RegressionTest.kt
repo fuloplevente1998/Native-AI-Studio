@@ -305,11 +305,32 @@ class Collector2788RegressionTest {
         compose.setContent { TrainPilotTheme {
             StudioPrivatePhotos(TrainPilotUiState(), hu, {}, {}, model)
         } }
+        assertPrivatePhotoHeaderInsets()
         compose.onNodeWithTag("other_photo_attach_card").assertExists()
         compose.onNodeWithTag("other_camera_button").assertExists()
         compose.onNodeWithTag("other_gallery_button").assertExists()
         compose.onNodeWithText("Fotó hozzáadása").assertExists()
         compose.onNodeWithText("Nem edzéshez vagy méréshez kötött fotó", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    @Config(qualifiers = "w852dp-h393dp-land-mdpi")
+    fun privatePhotoHeaderClearsLiquidFrameInLandscape() {
+        val model = ProgressViewModel(ApplicationProvider.getApplicationContext<Application>())
+        compose.setContent { TrainPilotTheme(palette = com.example.ui.theme.TrainPilotPalettes.getById(34)) {
+            StudioPrivatePhotos(TrainPilotUiState(), hu, {}, {}, model)
+        } }
+        assertPrivatePhotoHeaderInsets()
+    }
+
+    private fun assertPrivatePhotoHeaderInsets() {
+        val header = compose.onNodeWithTag("private_photos_header").getUnclippedBoundsInRoot()
+        val title = compose.onNodeWithText(hu.privatePhotosTitle).assertIsDisplayed().getUnclippedBoundsInRoot()
+        val close = compose.onNodeWithTag("subscreen_back_button").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(title.left - header.left >= 11.dp)
+        assertTrue(header.right - close.right >= 11.dp)
+        assertTrue(close.top - header.top >= 5.dp)
+        assertTrue(header.bottom - close.bottom >= 5.dp)
     }
 
     @Test fun todayTileTitlesAreWholeWords() {

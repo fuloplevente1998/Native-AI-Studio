@@ -76,24 +76,18 @@ internal fun NativeOnboardingScreen(
     val strings = remember(context, settings.language) { nativeResources(context, settings.language) }
     BackHandler { if (!saving) onBack() }
 
-    // The gate owns the single stable full-window backdrop.
-    Box(Modifier.fillMaxSize()) {
-    Column(
-        modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
-            .verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
-            .testTag("onboarding_screen"),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        if (welcome) Row(Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("onboarding_brand"),
+    val wide = com.example.ui.components.landscapeWindow()
+    val intro: @Composable () -> Unit = {
+        if (welcome) Row(Modifier.fillMaxWidth().padding(vertical = if (wide) 0.dp else 8.dp).testTag("onboarding_brand"),
             horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            TrainPilotMountainLogo(modifier = Modifier.size(58.dp))
-            Text("TrainPilot", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = palette.primary)
+            TrainPilotMountainLogo(modifier = Modifier.size(if (wide) 42.dp else 58.dp))
+            Text("TrainPilot", fontSize = if (wide) 26.sp else 34.sp, fontWeight = FontWeight.Bold, color = palette.primary)
         }
         OnboardingProgress(language, stage = 1)
         Text(
             text = strings.getString(if (destination == NativeOnboardingPolicy.Destination.WELCOME)
                 R.string.native_onboarding_welcome else R.string.native_onboarding_profile),
-            fontSize = 26.sp, fontWeight = FontWeight.Bold, color = colors.text,
+            fontSize = if (wide) 22.sp else 26.sp, fontWeight = FontWeight.Bold, color = colors.text,
             modifier = Modifier.testTag(if (destination == NativeOnboardingPolicy.Destination.WELCOME)
                 "onboarding_welcome" else "onboarding_profile")
         )
@@ -102,6 +96,8 @@ internal fun NativeOnboardingScreen(
                 R.string.native_onboarding_intro else R.string.native_onboarding_profile_intro),
             color = colors.muted, fontSize = 16.sp
         )
+    }
+    val choices: @Composable () -> Unit = {
         if (welcome) {
             val shape = SoftShape(18.dp)
             val uiStrings = TrainPilotStrings.forLanguage(language)
@@ -134,6 +130,8 @@ internal fun NativeOnboardingScreen(
                 }
             }
         }
+    }
+    val proceed: @Composable () -> Unit = {
         if (failed) Text(strings.getString(R.string.native_onboarding_error),
             modifier = Modifier.testTag("onboarding_error"), color = colors.dangerText)
         if (saving) CircularProgressIndicator(modifier = Modifier.testTag("onboarding_saving"))
@@ -149,5 +147,25 @@ internal fun NativeOnboardingScreen(
                 R.string.native_onboarding_begin else R.string.native_onboarding_edit))
         }
     }
+
+    val screen = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
+    if (wide) {
+        Row(screen.padding(horizontal = 16.dp, vertical = 8.dp).testTag("onboarding_screen"),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) { intro() }
+                proceed()
+            }
+            Column(Modifier.weight(1.15f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)) { choices() }
+        }
+    } else {
+        Column(screen.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)
+            .testTag("onboarding_screen"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            intro()
+            choices()
+            proceed()
+        }
     }
 }

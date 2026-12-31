@@ -1,4 +1,5 @@
 package com.example.ui.components
+import com.example.ui.theme.liquidWindowMaterial
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalGlassScene
@@ -81,6 +82,7 @@ internal fun TrainPilotModalBottomSheet(
     cacheFrozenScene: Boolean = false,
     /** 1.7.5: a floating sheet keeps the 12 dp page margin and a 26 dp corner on all sides. */
     floating: Boolean = false,
+    wideLibrary: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = if (floating) com.repforge.app.ui.theme.SoftShape(26.dp) else BottomSheetDefaults.ExpandedShape
@@ -103,6 +105,7 @@ internal fun TrainPilotModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = if (floating) modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp) else modifier,
         sheetState = sheetState,
+        sheetMaxWidth = if (wideLibrary) 960.dp else BottomSheetDefaults.SheetMaxWidth,
         shape = shape,
         containerColor = fill,
         tonalElevation = androidx.compose.ui.unit.Dp(0f),
@@ -110,10 +113,17 @@ internal fun TrainPilotModalBottomSheet(
         dragHandle = null,
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) }
     ) {
-        val frozen = if (glass) remember(parentScene) { freezeSheetScene(parentScene) } else null
+        val frozen = if (glass) remember(parentScene, parentScene?.image) { freezeSheetScene(parentScene) } else null
         val cap = sheetSceneLumaCap(palette.glassClarity)
         // Static scene layer is reused by the one opt-in local scrolling capture, if present.
-        val layer = if (glass && !cacheFrozenScene && KyantGlass.active(palette) && LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current)
+        // A bundled bitmap is already frozen. Reuse its window-local layer for the
+        // journal/library frame instead of recording a second copy of the sheet.
+        val sharedWallpaper = frozen?.bundledWallpaper == true && frozen.image != null &&
+            androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated
+        val awaitingWallpaper = frozen?.image == null &&
+            (frozen?.bundledWallpaper == true || com.example.ui.theme.liquidWallpaperResource(palette.key) != null)
+        val layer = if (glass && !awaitingWallpaper && (!cacheFrozenScene || sharedWallpaper) && KyantGlass.active(palette) &&
+            LocalGlassOpticsEnabled.current && !LocalGlassPowerSave.current)
             rememberKyantSceneBackdrop(palette, frozen, cap) else null
         val scene = if (layer != null) rememberKyantScene(layer) else null
         CompositionLocalProvider(
@@ -128,7 +138,10 @@ internal fun TrainPilotModalBottomSheet(
             if (glass) {
                 val background = Modifier.matchParentSize().clip(shape)
                     .graphicsLayer { alpha = sheetSceneOpacity(palette.glassClarity) }
-                if (cacheFrozenScene) {
+                if (awaitingWallpaper) {
+                    // A wallpaper that has not decoded yet uses this palette's glass surface.
+                    Box(background.liquidWindowMaterial(palette, shape))
+                } else if (cacheFrozenScene && layer == null) {
                     // One display list, owned by this sheet. A size / palette / frozen source
                     // change invalidates drawWithCache; scrolling children never rerecord it.
                     val cachedLayer = rememberGraphicsLayer()

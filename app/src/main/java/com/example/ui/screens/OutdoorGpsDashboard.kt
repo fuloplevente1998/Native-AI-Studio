@@ -6,12 +6,14 @@ import com.repforge.app.localization.I18nOverlay
 import com.example.ui.components.TrainPilotMenuItem
 
 import com.example.ui.theme.liquidDropMaterial
+import com.example.ui.theme.glassCardFill
+import com.example.ui.theme.liquidWindowMaterial
+import androidx.compose.ui.graphics.Shape
 
 import com.example.ui.components.TrainPilotDropdownMenu as DropdownMenu
 
 import com.example.ui.components.TrainPilotSwitch as Switch
 
-import com.example.ui.theme.glassTile
 import com.example.ui.theme.trainPilotGlassRim
 import com.example.ui.theme.GlassMaterialRole
 import com.example.ui.theme.glassOverlayFill
@@ -70,6 +72,18 @@ import androidx.compose.ui.graphics.Color
 // behind an opaque, palette-derived base before adding the usual glass coat.
 internal fun outdoorMapOverlayBacking(palette: TrainPilotPalette): Color =
     palette.glassOverlayFill(Color.Transparent)
+
+/** One graded surface under a group of live readings. Map overlays need an opaque,
+ * bounded surface so that changing map labels cannot obscure the workout controls. */
+@Composable
+private fun Modifier.outdoorPanelMaterial(
+    palette: TrainPilotPalette, shape: Shape, overMap: Boolean = false
+): Modifier {
+    if (!palette.isLiquidGlass) return this
+    if (overMap) return liquidWindowMaterial(palette, shape)
+    return background(palette.background.copy(alpha = .48f), shape)
+        .liquidDropMaterial(palette, shape, GlassMaterialRole.Panel, live = false)
+}
 
 internal val LocalOutdoorMapContentPadding = staticCompositionLocalOf { PaddingValues(0.dp) }
 
@@ -259,17 +273,12 @@ internal fun OutdoorGpsDashboard(
         // This card also contains the activity/GPS row (~56 dp). Reserve enough
         // height for the *map itself*, instead of counting that row as map area.
         val compactMapHeight = (maxHeight * 0.36f).coerceIn(245.dp, 290.dp)
-        Column(Modifier.fillMaxSize().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            DashboardHeader(state, actions, fullscreen)
-            Column(
-                    Modifier.weight(1f).then(if (scrollSecondary) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                        .testTag("outdoor_dashboard_body"),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Surface(shape = SoftShape(20.dp), color = palette.surfaceCard,
-                        modifier = Modifier.fillMaxWidth()
-                            .height(compactMapHeight).testTag("outdoor_compact_map_card")
-                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.45f), SoftShape(20.dp))) {
+        val mapCard: @Composable (Modifier) -> Unit = { mapModifier ->
+                    val mapShape = SoftShape(20.dp)
+                    Surface(shape = mapShape, color = palette.glassCardFill(palette.surfaceCard),
+                        modifier = mapModifier.testTag("outdoor_compact_map_card")
+                            .outdoorPanelMaterial(palette, mapShape)
+                            .trainPilotBorder(1.dp, palette.primary.copy(alpha = 0.45f), mapShape)) {
                         Column(Modifier.padding(6.dp)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 ActivityPicker(state, actions, Modifier.weight(1f))
@@ -279,14 +288,22 @@ internal fun OutdoorGpsDashboard(
                             }
                             Box(Modifier.fillMaxWidth().weight(1f).testTag("outdoor_compact_map_viewport")) {
                                 mapContent(Modifier.fillMaxSize())
-                                FilledTonalIconButton(onClick = actions.expandMap,
-                                    modifier = Modifier.align(Alignment.TopStart).padding(4.dp).size(48.dp)
-                                        .testTag("expand_map_fullscreen_btn")) {
-                                    Icon(Icons.Default.Fullscreen, contentDescription = outdoorCopy(state.language).fullscreen)
+                                val expandModifier = Modifier.align(Alignment.TopStart).padding(4.dp)
+                                    .size(48.dp).testTag("expand_map_fullscreen_btn")
+                                val expandLabel = outdoorCopy(state.language).fullscreen
+                                if (palette.isLiquidGlass) {
+                                    IconButton(onClick = actions.expandMap,
+                                        modifier = expandModifier.liquidWindowMaterial(palette, RoundedCornerShape(50), GlassMaterialRole.Button)) {
+                                        Icon(Icons.Default.Fullscreen, contentDescription = expandLabel, tint = palette.textPrimary)
+                                    }
+                                } else FilledTonalIconButton(onClick = actions.expandMap, modifier = expandModifier) {
+                                    Icon(Icons.Default.Fullscreen, contentDescription = expandLabel)
                                 }
                             }
                         }
                     }
+        }
+        val readings: @Composable () -> Unit = {
                     MetricsPanel(state, strings, showTimer = !fullscreen)
                     if (state.motionId.isNotBlank()) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -305,6 +322,35 @@ internal fun OutdoorGpsDashboard(
                     if (!state.watchRoute) OutdoorManualDistanceCard(state, actions)
                     if (state.error.isNotBlank()) Text(state.error, color = palette.danger,
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("outdoor_finish_error"))
+        }
+        // Keep a single map and recorder. In short windows only the readings scroll;
+        // the map and the finish action remain reachable without scrolling over the map.
+        if (com.example.ui.components.useLandscapePanes(maxWidth, maxHeight, LocalDensity.current.fontScale)
+            && maxHeight >= 140.dp) {
+            Row(Modifier.fillMaxSize().padding(6.dp).testTag("outdoor_landscape"),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                mapCard(Modifier.weight(1f).fillMaxHeight())
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).testTag("outdoor_dashboard_body"),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        DashboardHeader(state, actions, fullscreen)
+                        readings()
+                        restSlot()
+                    }
+                    DashboardControls(state, strings, actions)
+                }
+            }
+            return@BoxWithConstraints
+        }
+        Column(Modifier.fillMaxSize().padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            DashboardHeader(state, actions, fullscreen)
+            Column(
+                    Modifier.weight(1f).then(if (scrollSecondary) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                        .testTag("outdoor_dashboard_body"),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    mapCard(Modifier.fillMaxWidth().height(compactMapHeight))
+                    readings()
             }
             restSlot()
             DashboardControls(state, strings, actions)
@@ -344,7 +390,7 @@ private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: Outdoor
         color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
         modifier = Modifier
             .fillMaxWidth()
-            .liquidDropMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Performance, live = false)
+            .outdoorPanelMaterial(palette, SoftShape(16.dp))
             .trainPilotBorder(
                 1.dp,
                 if (state.hasManualDistance) palette.primary.copy(alpha = 0.55f) else palette.cardBorder,
@@ -391,7 +437,7 @@ private fun OutdoorManualDistanceCard(state: OutdoorGpsDisplay, actions: Outdoor
                         .weight(1f)
                         .height(48.dp)
                         .clip(fieldShape)
-                        .background(palette.glassTile(palette.background), fieldShape)
+                        .background(if (palette.isLiquidGlass) palette.background.copy(alpha = .50f) else palette.background, fieldShape)
                         .trainPilotGlassRim(palette, fieldShape, GlassMaterialRole.Input)
                         .trainPilotFrame(1.dp, palette.cardBorder, fieldShape)
                         .testTag("outdoor_manual_distance_input"),
@@ -480,8 +526,7 @@ private fun DashboardHeader(state: OutdoorGpsDisplay, actions: OutdoorGpsActions
         else -> state.title
     }
     Surface(shape = SoftShape(16.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-        modifier = Modifier.background(if (fullscreen) outdoorMapOverlayBacking(palette) else Color.Transparent, SoftShape(16.dp))
-            .liquidDropMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Performance, live = false)
+        modifier = Modifier.outdoorPanelMaterial(palette, SoftShape(16.dp), overMap = fullscreen)
             .trainPilotBorder(1.25.dp, palette.sectionBorder, SoftShape(16.dp))) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             if (fullscreen) {
@@ -547,8 +592,8 @@ private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, sh
     val copy = outdoorCopy(state.language)
     val palette = LocalTrainPilotPalette.current
     Surface(shape = SoftShape(18.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-        modifier = Modifier.background(if (overMap) outdoorMapOverlayBacking(palette) else Color.Transparent, SoftShape(18.dp))
-            .liquidDropMaterial(palette, SoftShape(18.dp), GlassMaterialRole.Performance, live = false)) {
+        modifier = Modifier.outdoorPanelMaterial(palette, SoftShape(18.dp), overMap = overMap)
+            .testTag("outdoor_metrics_panel")) {
         Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (showTimer) Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -559,7 +604,7 @@ private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, sh
             }
             if (state.started && state.gpsEnabled && state.motionId.isNotBlank()) {
                 val speed = state.speed.takeUnless { state.paused || state.motionStopped }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 3.dp),
+                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(tr(state.language, "Most", "Now", "Jetzt", "Acum"), style = MaterialTheme.typography.labelMedium,
                         color = palette.textSecondary, modifier = Modifier.weight(1f))
@@ -588,8 +633,9 @@ private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, sh
 @Composable
 private fun MetricTile(metric: Triple<String, String, String>, highlighted: Boolean, modifier: Modifier) {
     val palette = LocalTrainPilotPalette.current
-    Surface(shape = SoftShape(12.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.background,
-        modifier = modifier.liquidDropMaterial(palette, SoftShape(12.dp), GlassMaterialRole.Performance, live = false)
+    val fill = if (palette.isLiquidGlass) palette.background.copy(alpha = .46f) else palette.background
+    Surface(shape = SoftShape(12.dp), color = fill,
+        modifier = modifier.trainPilotGlassRim(palette, SoftShape(12.dp), GlassMaterialRole.Tile)
             .trainPilotBorder(1.dp, if (highlighted) palette.primary.copy(alpha = 0.5f) else palette.cardBorder,
             SoftShape(12.dp))) {
         Column(Modifier.padding(TrainPilotInsets.metric), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -617,8 +663,7 @@ private fun DashboardControls(state: OutdoorGpsDisplay, strings: LocalizedString
     val copy = outdoorCopy(state.language)
     val palette = LocalTrainPilotPalette.current
     Surface(shape = SoftShape(16.dp), color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surfaceCard,
-        modifier = Modifier.background(if (overMap) outdoorMapOverlayBacking(palette) else Color.Transparent, SoftShape(16.dp))
-            .liquidDropMaterial(palette, SoftShape(16.dp), GlassMaterialRole.Performance, live = false)) {
+        modifier = Modifier.outdoorPanelMaterial(palette, SoftShape(16.dp), overMap = overMap)) {
         BoxWithConstraints(Modifier.fillMaxWidth().padding(6.dp)) {
             val stack = maxWidth < 300.dp || LocalDensity.current.fontScale > 1.35f
             if (!state.started) {

@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -37,6 +38,7 @@ import java.time.LocalDate
 @LooperMode(LooperMode.Mode.PAUSED)
 class CalendarCompactViewportRegressionTest {
     @get:Rule val compose = createComposeRule()
+    private var viewportWidth by mutableIntStateOf(400)
     private var state by mutableStateOf(TrainPilotUiState(
         calendarYearMonth = "2026-03", planningCadenceHu = "Minden második nap",
         planningFirstDayHu = "Alap A", planningStartDate = "2026. 03. 01.",
@@ -52,15 +54,16 @@ class CalendarCompactViewportRegressionTest {
     private val updates = mutableListOf<List<Any>>()
     private val months = mutableListOf<String>()
 
-    private fun render(height: Int = 720, fontScale: Float = 1f,
+    private fun render(height: Int = 720, width: Int = 400, fontScale: Float = 1f,
         palette: TrainPilotPalette = TrainPilotPalettes.allPalettes.first(),
-        glassOpticsEnabled: Boolean = true) {
-        compose.setContent {
+        glassOpticsEnabled: Boolean = true, restoration: StateRestorationTester? = null) {
+        viewportWidth = width
+        val content: @Composable () -> Unit = {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale),
                 LocalGlassOpticsEnabled provides glassOpticsEnabled) {
                 TrainPilotTheme(palette) {
-                    Box(Modifier.size(400.dp, height.dp).testTag("calendar_test_viewport")) {
+                    Box(Modifier.size(viewportWidth.dp, height.dp).testTag("calendar_test_viewport")) {
                         CalendarPlannerScreen(state,
                             onBack = {}, onOpenSettings = {},
                             onSelectDay = { state = state.copy(selectedCalendarDay = it) },
@@ -83,6 +86,7 @@ class CalendarCompactViewportRegressionTest {
                 }
             }
         }
+        if (restoration == null) compose.setContent(content) else restoration.setContent(content)
     }
 
     private fun assertInsideViewport(tag: String) {
@@ -128,7 +132,8 @@ class CalendarCompactViewportRegressionTest {
         fun program(id: String, active: Boolean) = com.example.model.TrainingProgramModel(
             id, id, id, "", "", emptyList(), true, active, emptyList())
         state = state.copy(programs = listOf(program("Original", true), program("Other", false)))
-        render()
+        val restoration = StateRestorationTester(compose)
+        render(restoration = restoration)
         fun chooseOther() {
             compose.onNodeWithTag("calendar_replan_action").performClick()
             compose.onNode(hasClickAction() and hasAnyAncestor(hasTestTag("calendar_replan_program"))).performClick()
@@ -140,6 +145,7 @@ class CalendarCompactViewportRegressionTest {
         compose.onNodeWithTag("calendar_replan_close").performClick()
         assertFalse(state.showReplanModal)
         chooseOther()
+        restoration.emulateSavedInstanceStateRestore()
         compose.onNodeWithTag("calendar_replan_apply").performScrollTo().performClick()
         assertEquals(listOf("Other"), applies)
         assertEquals(0, activations)
@@ -222,6 +228,71 @@ class CalendarCompactViewportRegressionTest {
         compose.onNodeWithTag("calendar_plan_action").performScrollTo()
         assertInsideViewport("calendar_plan_action")
         compose.onNodeWithTag("calendar_plan_action").performClick()
+        assertEquals(1, plans)
+    }
+
+    @Test
+    @Config(qualifiers = "w852dp-h360dp-land-mdpi")
+    fun sixWeekLandscapeMonthFitsBelowTheHeaderAndTheLastDayCanBeTapped() {
+        state = state.copy(calendarEvents = listOf(
+            CalendarDayEvent("done", 30, "18:00", "Edzés", 3, 60, CalendarEventStatus.COMPLETED, dateIso = "2026-03-30"),
+            CalendarDayEvent("last", 31, "18:00", "Edzés", 3, 60, CalendarEventStatus.PLANNED, splitBadge = "B", dateIso = "2026-03-31")
+        ))
+        // The global navigation and system insets leave about 280 dp for the route.
+        render(height = 280, width = 852, palette = TrainPilotPalettes.getById(40), glassOpticsEnabled = false)
+        listOf("calendar_month_panel", "calendar_prev_month", "calendar_next_month").forEach(::assertInsideViewport)
+        (1..31).forEach { day -> assertInsideViewport("calendar_day_$day") }
+        compose.onNode(hasContentDescription("Teljesítve") and hasAnyAncestor(hasTestTag("calendar_day_30")),
+            useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(hasText("B") and hasAnyAncestor(hasTestTag("calendar_day_31")),
+            useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("calendar_day_31").performTouchInput { click(center) }
+        compose.onNodeWithTag("calendar_day_dialog").assertIsDisplayed()
+        assertEquals(31, state.selectedCalendarDay)
+    }
+
+    @Test
+    @Config(qualifiers = "w1100dp-h500dp-land-mdpi")
+    fun landscapeMonthAndPlannerScrollIndependentlyAndKeepTheirActions() {
+        state = state.copy(language = AppLanguage.DE)
+        render(height = 240, width = 1100, fontScale = 1.5f)
+
+        val month = compose.onNodeWithTag("calendar_month_panel")
+        val planner = compose.onNodeWithTag("calendar_planning_block")
+        val monthBounds = month.getUnclippedBoundsInRoot()
+        val plannerBounds = planner.getUnclippedBoundsInRoot()
+        assertTrue(monthBounds.right < plannerBounds.left)
+        assertEquals(monthBounds.top, plannerBounds.top)
+
+        compose.onNodeWithTag("calendar_plan_action").performScrollTo()
+        assertInsideViewport("calendar_plan_action")
+        compose.onNodeWithTag("calendar_plan_action").performClick()
+        assertEquals(1, plans)
+        assertEquals(monthBounds, month.getUnclippedBoundsInRoot())
+        val scrolledPlannerTop = planner.getUnclippedBoundsInRoot().top
+        assertTrue(scrolledPlannerTop < plannerBounds.top)
+
+        compose.onNodeWithTag("calendar_day_31").performScrollTo()
+        assertInsideViewport("calendar_day_31")
+        assertTrue(month.getUnclippedBoundsInRoot().top < monthBounds.top)
+        assertEquals(scrolledPlannerTop, planner.getUnclippedBoundsInRoot().top)
+        compose.onNodeWithTag("calendar_day_31").performClick()
+        compose.onNodeWithTag("calendar_day_dialog").assertIsDisplayed()
+
+        compose.runOnIdle { viewportWidth = 700 }
+        compose.onNodeWithTag("calendar_day_dialog").assertIsDisplayed()
+        compose.onNodeWithTag("calendar_add_B").performClick()
+        assertEquals(listOf(listOf(31, "B", "18:00", 60)), adds)
+        compose.onNodeWithTag("calendar_day_dialog_close").performClick()
+        compose.onNodeWithTag("calendar_compact_page").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w700dp-h500dp-land-mdpi")
+    fun landscapeViewportWithLargeTextUsesTheCompactPageWhenPanesWouldBeTooNarrow() {
+        render(height = 320, width = 700, fontScale = 1.8f)
+        compose.onNodeWithTag("calendar_compact_page").assertIsDisplayed()
+        compose.onNodeWithTag("calendar_plan_action").performScrollTo().performClick()
         assertEquals(1, plans)
     }
 

@@ -144,14 +144,15 @@ class LiquidGlass2810Test {
             "ui/components/HomeCoachAdviceCard.kt", "ui/components/QuickWorkoutHubSheet.kt", "ui/screens/StudioStatisticsScreen.kt")) {
             val text = src(path)
             val material = if (path.contains("/measure/")) "paletteGradientChrome(" else "trainPilotGlassMaterial("
-            assertTrue(path, text.contains("glassCardFill(") && text.contains(material))
+            assertTrue(path, text.contains("glassCardFill(") &&
+                (text.contains(material) || (!path.contains("/measure/") && text.contains("liquidViewport("))))
         }
         val calendar = src("ui/screens/workout/CalendarPlannerScreen.kt")
         val dialog = calendar.substring(calendar.indexOf("androidx.compose.ui.window.Dialog("))
         assertTrue(dialog.substringBefore("Column(").contains("CalendarReplanSurface"))
         val replanSurface = src("ui/screens/workout/PlannerControls.kt").substringAfter("fun CalendarReplanSurface(")
         assertTrue(replanSurface.contains("KyantWindowOverlay(palette, shape, staticSheet = true)"))
-        assertTrue(replanSurface.contains("palette.glassOverlayFill(palette.surfaceCard)"))
+        assertTrue(replanSurface.contains("Modifier.liquidWindowMaterial(palette, shape)"))
     }
 
     @Test fun previousOpaquePathStaysForOldDevices() {
@@ -180,18 +181,22 @@ class LiquidGlass2810Test {
             "ui/screens/health/HealthTabScreen.kt", "ui/screens/settings/SettingsMainScreen.kt",
             "ui/screens/health/CoachDetailScreen.kt", "ui/screens/log/LogTabScreen.kt"))
             assertTrue(path, src(path).contains("LocalGlassTopInset.current"))
-        // LazyColumn content padding is the in-scroll spacer, not an outer Modifier.padding.
-        val coach = src("ui/screens/health/CoachDetailScreen.kt").substringAfter("LazyColumn(").substringBefore("if (uiState.currentSubScreen")
+        // Content padding keeps the safe-area spacing inside the scrolling panes.
+        val coach = src("ui/screens/health/CoachDetailScreen.kt").substringAfter("AdaptiveLazyPage(").substringBefore("leading =")
         val journal = src("ui/screens/log/LogTabScreen.kt")
-        assertTrue(coach.contains("contentPadding = PaddingValues(") && coach.contains("top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp"))
+        assertTrue(coach.contains("contentPadding = PaddingValues(") &&
+            coach.contains("top = 16.dp + LocalGlassTopInset.current, bottom = 16.dp + bottomInset"))
         // The journal's local capture starts below navigation. Its measured header
         // remains inside that window so only the local bars receive the scrolling rows.
-        val journalChrome = journal.substringAfter("GlassScrollChrome(").substringBefore("LazyColumn(")
+        val filters = journal.substringAfter("val filters:").substringBefore("val entries:")
+        val journalList = journal.substringAfter("val entries:").substringBefore("val frame =")
+        val journalChrome = journal.substringAfter("val frame =").substringBefore("internal fun CompactJournalSearchField(")
         assertTrue(journalChrome.contains("top = LocalGlassTopInset.current"))
-        assertTrue(journalChrome.contains(".clipToBounds()") && journalChrome.contains("rootInset = 0.dp"))
-        assertTrue(journalChrome.contains("top = {") && journalChrome.contains("log_fixed_header"))
-        assertTrue(journalChrome.contains("{ scrollModifier, topInset, bottomInset ->"))
-        val journalList = journal.substringAfter("LazyColumn(").substringBefore("internal fun CompactJournalSearchField(")
+        assertTrue(journalChrome.contains(".clipToBounds()") &&
+            journalChrome.contains("GlassScrollChrome(modifier = frame, rootInset = 0.dp"))
+        assertTrue(filters.contains("log_fixed_header") && journalChrome.contains("localWindow = true, top = filters, content = entries"))
+        assertTrue(journalChrome.contains("Row(frame,") && journalChrome.contains("entries(Modifier.weight(1.1f), 0.dp,"))
+        assertTrue(journalList.contains("{ scrollModifier, topInset, bottomInset ->"))
         assertTrue(journalList.contains("contentPadding = PaddingValues(") &&
             journalList.contains("top = 4.dp + topInset, bottom = 24.dp + bottomInset"))
         assertFalse("No duplicate root inset in the journal list", journalList.contains("LocalGlassTopInset.current"))

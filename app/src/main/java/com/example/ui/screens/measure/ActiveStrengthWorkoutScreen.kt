@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -93,6 +92,7 @@ fun ActiveStrengthWorkoutScreen(
     onDiscardWorkout: () -> Unit = {},
     /** Existing take-back entry point (toggleWatchControlMode); offered only while the watch owns the workout. */
     onTakeBackWorkout: () -> Unit = {},
+    onToggleWorkoutDevice: (() -> Unit)? = null,
     onResumeWorkout: () -> Unit = {},
     onFinishRequestConsumed: () -> Unit = {}
 ) {
@@ -136,7 +136,10 @@ fun ActiveStrengthWorkoutScreen(
 
     StudioRestCountdown(uiState, onAdjustRestTimer)
 
+    // Both landscape panes must end before the fixed controls, even mid-scroll.
+    val splitWorkout = com.example.ui.components.landscapeWindow()
     GlassScrollChrome(
+        enabled = !splitWorkout,
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_strength_screen"),
         // FIXES_handover_resume A: the status banner is shown once, in the sticky handover bar above the screen.
         top = {},
@@ -165,7 +168,7 @@ fun ActiveStrengthWorkoutScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                    .padding(horizontal = if (splitWorkout) 8.dp else 14.dp, vertical = if (splitWorkout) 3.dp else 8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 // 2778: shared rest dock (same component on every measurement screen).
@@ -190,19 +193,23 @@ fun ActiveStrengthWorkoutScreen(
                     onTakeBack = onTakeBackWorkout.takeIf { com.example.ui.components.workoutNeedsPhoneTakeBack(uiState) },
                     onResume = com.example.ui.components.workoutResumeAction(uiState, onResumeWorkout),
                     openFinishRequest = uiState.finishWorkoutRequest,
-                    onFinishRequestConsumed = onFinishRequestConsumed
+                    onFinishRequestConsumed = onFinishRequestConsumed,
+                    handover = if (splitWorkout && onToggleWorkoutDevice != null) ({
+                        com.example.ui.components.StudioWorkoutHandoverBar(uiState, strings, inDock = true, onToggle = onToggleWorkoutDevice)
+                    }) else null
                 )
             }
         }
         }
     ) { scrollModifier, topInset, bottomInset ->
-        LazyColumn(
+        com.example.ui.components.AdaptiveLazyPage(
             state = listState,
             modifier = scrollModifier
                 .nestedScroll(userScrollSizesRest),
             contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter, top = 8.dp + topInset, bottom = 16.dp + bottomInset),
-            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
-        ) {
+            verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap),
+            stateOnRight = true,
+            leading = {
             // 2775: shared header (title, day badge + Coach, exercise strip) and exercise title row.
         item {
             Column(modifier = Modifier.activeWorkoutFrame(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -214,6 +221,8 @@ fun ActiveStrengthWorkoutScreen(
             }
         }
 
+            }
+        ) {
         // Section header
         item {
             Text(

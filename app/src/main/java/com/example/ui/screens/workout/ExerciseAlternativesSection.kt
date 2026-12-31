@@ -117,7 +117,7 @@ internal fun ExerciseAlternativesSection(
                             }
                             // Video without leaving the swap list; the rest of the card still asks for the swap.
                             com.example.ui.components.SmallExerciseVideoButton(exerciseName = alt.localizedName(state.language),
-                                exerciseId = alt.id, compactIconOnly = true)
+                                exerciseId = alt.id, offlineOnly = true)
                         }
                     }
                 }

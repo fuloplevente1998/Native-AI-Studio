@@ -8,6 +8,12 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
+/** RemoteActivityHelper routes by URI, unlike the package-scoped Wear Data Layer. */
+object WearRemoteLinks {
+    fun scheme(packageName: String): String =
+        if (packageName.endsWith(".sandbox")) "trainpilot-test" else "trainpilot"
+}
+
 /** Canonical Data Layer paths shared between Phone (:app) and Watch (:wear). */
 object WearDataLayerPaths {
     const val ACTIVE_WORKOUT_PATH = "/trainpilot/active-workout"

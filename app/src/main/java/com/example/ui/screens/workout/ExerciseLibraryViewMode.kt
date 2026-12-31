@@ -32,7 +32,13 @@ enum class ExerciseLibraryViewMode { LIST, GRID;
         /** Ismeretlen vagy hiányzó érték mindig a listát adja. */
         fun parse(raw: String?): ExerciseLibraryViewMode = entries.firstOrNull { it.name == raw } ?: LIST
         /** Nagy betűméretnél (>= 1,3) a rács egy oszlopra esik vissza; a mentett választás nem változik. */
-        fun gridColumns(fontScale: Float): Int = if (fontScale >= 1.3f) 1 else 2
+        fun gridColumns(fontScale: Float, landscapeResultsDp: Float = 0f): Int = when {
+            fontScale >= 1.3f -> 1
+            // 16 dp row padding, 6 dp gaps and at least 116 dp per card for the overlay actions.
+            landscapeResultsDp >= 498f -> 4
+            landscapeResultsDp >= 376f -> 3
+            else -> 2
+        }
     }
 }
 

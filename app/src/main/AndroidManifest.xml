@@ -73,7 +73,7 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/trainpilot_launcher"
-        android:label="@string/app_name"
+        android:label="${trainPilotLabel}"
         android:roundIcon="@mipmap/trainpilot_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
@@ -83,9 +83,11 @@
 
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="${TRAINPILOT_MAPS_API_KEY}" />
 
-        <!-- Főképernyő: Valós natív TrainPilot alkalmazás -->
+        <!-- Compose reflows through LocalConfiguration and constraints on rotation.
+             Keep the recording host, launchers and in-progress forms alive on window resize. -->
         <activity
             android:name="com.repforge.app.MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:windowSoftInputMode="adjustResize">
@@ -98,7 +100,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="trainpilot" android:host="wear" />
+                <data android:scheme="${trainPilotScheme}" android:host="wear" />
             </intent-filter>
         </activity>
 
@@ -139,7 +141,7 @@
         <receiver
             android:name="com.repforge.app.WorkoutHomeWidget"
             android:exported="false"
-            android:label="@string/workout_widget_label">
+            android:label="${trainPilotSurfaceLabel}">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

@@ -10,6 +10,7 @@ import com.repforge.app.ui.theme.trainPilotBorder
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,7 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
+import com.example.ui.components.TrainPilotAlertDialog as AlertDialog
 import androidx.compose.material3.TextButton
 import com.repforge.app.ui.journal.RecordedKilometers
 import kotlinx.coroutines.Dispatchers
@@ -87,13 +88,13 @@ fun LogRouteMapScreen(
             com.example.ui.components.TrainPilotRedCloseButton(onClick = onBack, testTag = "close_route_map_button")
         }
 
-        NativeWorkoutRouteMapBox(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            interactiveControls = true, routeKeys = workout?.routeKeys.orEmpty(), fitRecordedRoute = true
-        )
-
+        val map: @Composable (Modifier) -> Unit = { modifier ->
+            NativeWorkoutRouteMapBox(
+                modifier = modifier,
+                interactiveControls = true, routeKeys = workout?.routeKeys.orEmpty(), fitRecordedRoute = true
+            )
+        }
+        val details: @Composable () -> Unit = {
         Surface(
             shape = SoftShape(22.dp),
             color = palette.glassTile(palette.surfaceCard),
@@ -184,6 +185,18 @@ fun LogRouteMapScreen(
                     }
                 }
             }
+        }
+        }
+        if (com.example.ui.components.landscapeWindow()) {
+            Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                map(Modifier.weight(1.2f).fillMaxSize())
+                Column(Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                    details()
+                }
+            }
+        } else {
+            map(Modifier.fillMaxWidth().weight(1f))
+            details()
         }
     }
 }

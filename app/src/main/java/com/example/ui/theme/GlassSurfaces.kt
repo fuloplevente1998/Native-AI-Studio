@@ -52,8 +52,7 @@ internal fun glassReadable(color: Color, minimum: Float = 4.55f): Color {
 }
 
 
-/** Opaque, guarded popup/sheet paint: a separate window never samples the obscured parent.
- * Use one matte material across the complete surface, including the drag handle. */
+/** Bounded color for solid overlay coats and compatibility surfaces. */
 internal fun TrainPilotPalette.glassOverlayFill(legacy: Color): Color {
     if (!isLiquidGlass) return legacy
     val base = glassBackgroundTint(surfaceCard.luminance().coerceAtMost(GlassContrast.target), saturation = .52f)
@@ -219,10 +218,16 @@ internal fun kyantSurfaceCoat(palette: TrainPilotPalette, role: GlassMaterialRol
  * no extra live blur. All stops stay under the existing contrast ceiling. */
 internal fun paletteChromeStops(palette: TrainPilotPalette, inset: Boolean = false): List<Color> {
     val cap = if (inset) .105f else .09f
-    val tones = GlassScene.guardedTones(palette, cap)
-    return listOf(tones[1], tones[2], tones[3]).map {
-        GlassContrast.limit(lerp(GlassContrast.limit(palette.background, cap), it, .82f), cap)
-    }
+    // Wallpaper themes no longer follow the rotating decorative light sources.
+    // Keep the bevel in the active theme's hue, including black/silver.
+    val base = GlassContrast.limit(palette.background, cap)
+    val shine = GlassContrast.limit(LiquidGlassPalettes.swatchColor(palette.id) ?: palette.primary, cap)
+    val clarity = palette.glassClarity / 100f
+    return listOf(
+        lerp(base, shine, .66f - .18f * clarity),
+        lerp(base, Color.Black, .20f + .18f * clarity),
+        lerp(base, shine, .19f)
+    )
 }
 
 @androidx.compose.runtime.Composable
@@ -230,8 +235,25 @@ internal fun Modifier.paletteGradientChrome(palette: TrainPilotPalette, shape: S
     showRim: Boolean = true): Modifier {
     if (!palette.isLiquidGlass) return this
     val brush = androidx.compose.runtime.remember(palette, inset) {
-        androidx.compose.ui.graphics.Brush.linearGradient(paletteChromeStops(palette, inset))
+        val stops = paletteChromeStops(palette, inset)
+        androidx.compose.ui.graphics.Brush.verticalGradient(
+            0f to stops[0], .42f to stops[1], .82f to stops[1], 1f to stops[2])
     }
     return background(brush, shape).then(if (showRim)
         Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Performance) else Modifier)
+}
+
+/** A static Liquid surface for windows without a local lens. The opaque stops keep
+ * underlying controls from showing through and stay inside the palette's contrast budget. */
+@androidx.compose.runtime.Composable
+internal fun Modifier.liquidWindowMaterial(
+    palette: TrainPilotPalette, shape: Shape, role: GlassMaterialRole = GlassMaterialRole.Overlay
+): Modifier {
+    if (!palette.isLiquidGlass) return this
+    val brush = androidx.compose.runtime.remember(palette, role) {
+        val stops = paletteChromeStops(palette, inset = role == GlassMaterialRole.Button)
+        androidx.compose.ui.graphics.Brush.verticalGradient(
+            0f to stops[0], .38f to stops[1], .75f to stops[1], 1f to stops[2])
+    }
+    return background(brush, shape).trainPilotGlassRim(palette, shape, role)
 }

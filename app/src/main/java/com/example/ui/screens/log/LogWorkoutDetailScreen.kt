@@ -37,7 +37,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material.icons.Icons
@@ -135,14 +134,14 @@ fun LogWorkoutDetailScreen(
         return
     }
 
-    LazyColumn(
+    com.example.ui.components.AdaptiveLazyPage(
         modifier = Modifier
             .then(com.example.ui.components.sheetAwareFillMaxSize())
             .trainPilotScreenBackdrop(palette)
             .testTag("log_workout_detail_screen"),
         contentPadding = PaddingValues(horizontal = TrainPilotCardSpacing.ScreenGutter, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(if (uiState.logDetailTabIndex == 0) 4.dp else TrainPilotCardSpacing.CardGap)
-    ) {
+        verticalArrangement = Arrangement.spacedBy(if (uiState.logDetailTabIndex == 0) 4.dp else TrainPilotCardSpacing.CardGap),
+        leading = {
         // Summary Header Card
         item {
             Surface(
@@ -237,6 +236,8 @@ fun LogWorkoutDetailScreen(
         }
 
         // Tab-specific content for Gyakorlatok (0) | Statisztikák (1) | Forrás (2)
+        }
+    ) {
         if (uiState.logDetailTabIndex == 0) {
             val details = workout.exerciseDetails
             if (workout.originDevice == "external" && details.isEmpty()) item {
@@ -280,7 +281,6 @@ fun LogWorkoutDetailScreen(
                                 }
                                 SmallExerciseVideoButton(
                                     exerciseName = exerciseName,
-                                    chooseSource = true,
                                     exerciseId = uiState.exercises.filter { it.nameHu.equals(exDetail.nameHu, ignoreCase = true) }.singleOrNull()?.id
                                 )
                                 Icon(

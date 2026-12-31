@@ -3,6 +3,9 @@ package com.example
 import android.content.Context
 import android.os.SystemClock
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -60,6 +63,21 @@ class Issues199Through198RegressionTest {
         val field = PhoneWorkoutExecution::class.java.getDeclaredField("store").apply { isAccessible = true }
         (field.get(null) as? PhoneWorkoutExecutionStore)?.close()
         field.set(null, null)
+    }
+
+    @Test
+    fun scrollIndicatorPassesTouchesToTheVisibleRow() {
+        var taps = 0
+        compose.setContent {
+            TrainPilotTheme {
+                Box(Modifier.size(200.dp, 80.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                    Box(Modifier.fillMaxSize().clickable { taps++ })
+                    com.example.ui.components.TrainPilotScrollMoreIndicator(visible = true)
+                }
+            }
+        }
+        compose.onNodeWithTag("trainpilot_scroll_more_indicator").performTouchInput { click(center) }
+        compose.runOnIdle { assertEquals(1, taps) }
     }
 
     // --- Issue #199: Outdoor Manual Distance & GPS-free Flow ---

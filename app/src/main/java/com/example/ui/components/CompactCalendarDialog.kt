@@ -21,6 +21,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.repforge.app.ui.theme.trainPilotSoftGlow
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.liquidWindowMaterial
+import androidx.compose.ui.graphics.Color
 import com.repforge.app.ui.theme.TrainPilotFrames
 
 /** Floating calendar details keep the month fixed; long content scrolls inside the overlay. */
@@ -41,8 +43,9 @@ internal fun CompactCalendarDialog(
     val shape = SoftShape(20.dp)
     val maximumHeight = LocalConfiguration.current.screenHeightDp.dp * 0.82f
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(color = palette.surfaceCard, shape = shape,
+        Surface(color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard, shape = shape,
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth(0.96f).heightIn(max = maximumHeight)
+                .liquidWindowMaterial(palette, shape)
                 .trainPilotSoftGlow(palette.primary, shape)
                 .trainPilotFrame(TrainPilotFrames.page(palette.sectionBorder, palette.primary), shape).testTag(tag)) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

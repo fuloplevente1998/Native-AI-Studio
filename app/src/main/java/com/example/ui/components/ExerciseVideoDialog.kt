@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.theme.liquidWindowMaterial
+
 import com.repforge.app.localization.I18nOverlay
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -150,10 +152,11 @@ fun ExerciseYouTubeVideoModalDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = true)
     ) {
         Surface(
-            color = palette.surface,
+            color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.surface,
             shape = SoftShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth(0.94f)
+                .liquidWindowMaterial(palette, SoftShape(16.dp))
                 .trainPilotSoftGlow(palette.primary, SoftShape(16.dp))
         ) {
             Column(

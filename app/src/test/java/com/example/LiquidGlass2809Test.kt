@@ -25,6 +25,11 @@ class LiquidGlass2809Test {
 
     // ---- 1: backdrop enable/disable ----
 
+    @Test fun satinIsLimitedToGold() {
+        assertEquals(listOf(40), glass.filter { GlassScene.satin(it) }.map { it.id })
+        assertFalse(legacy.filterNot { it.isLiquidGlass }.any { GlassScene.satin(it) })
+    }
+
     @Test fun backdropOnlyForGlassAndOffOnTheMeasurementScreens() {
         for (p in legacy) for (motion in listOf(true, false)) {
             assertEquals(GlassBackdropMode.OFF, GlassScene.mode(p.isLiquidGlass, glassOpticsEnabledFor(SubScreen.NONE), motion))

@@ -45,6 +45,36 @@ import org.robolectric.annotation.GraphicsMode
 class TrainPilotPageLayoutRegressionTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h360dp-land-mdpi")
+    fun landscapeEditorSeparatesBlockOrderFromInteractivePreview() {
+        val ids = listOf("first", "second", "third")
+        val layout = PageLayoutState("land_test", ids, ids)
+        layout.open()
+        compose.setContent {
+            TrainPilotTheme {
+                PageLayoutFrame(layout, AppLanguage.HU, ids.map { PageLayoutBlock(it, it) }, rememberScrollState(), 6.dp) {
+                    androidx.compose.foundation.layout.Column {
+                        layout.order.forEach { id ->
+                            PageLayoutTile(layout, id) { Box(Modifier.height(48.dp).width(160.dp).testTag("preview_$id")) }
+                        }
+                    }
+                }
+            }
+        }
+        fun bounds(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true)
+            .assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue(bounds("page_layout_order").right <= bounds("page_layout_preview").left)
+        val first = compose.onNodeWithTag("page_layout_handle_first")
+        val distance = bounds("page_layout_handle_second").top - bounds("page_layout_handle_first").top
+        first.performTouchInput { swipe(center, center + Offset(0f, distance.toPx()), 350) }
+        compose.runOnIdle { assertEquals(listOf("second", "first", "third"), layout.order) }
+        assertTrue(bounds("preview_second").top < bounds("preview_first").top)
+        compose.onNodeWithTag("page_layout_reset").performClick()
+        compose.runOnIdle { assertEquals(ids, layout.order) }
+        compose.onNodeWithTag("page_layout_cancel").performClick()
+        compose.runOnIdle { assertEquals(null, layout.draft) }
+    }
+
     @Test fun customizeFooterUsesFreeViewportSpaceAndKeepsNormalOverflowSpacing() {
         val density = androidx.compose.ui.unit.Density(1f)
         val arrange = com.example.ui.components.pageFooterArrangement(5.dp, true)

@@ -32,6 +32,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.example.localization.LocalTrainPilotStrings
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.liquidWindowMaterial
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import com.google.android.gms.maps.GoogleMapOptions
 import com.example.ui.components.mapcontrols.MapAppearanceSelector
 
 import com.example.model.AppLanguage
@@ -63,6 +67,7 @@ fun NativeWorkoutRouteMapBox(
     val mapAppearance by preferences.mapAppearanceFlow.collectAsState(
         initial = com.repforge.app.data.store.MapAppearance.FOLLOW_APP)
     val darkMapMode = mapAppearance.isDark(palette.isDark)
+    val liquidOutdoorMap = outdoorLiquidControls && palette.isLiquidGlass
     val preferenceScope = rememberCoroutineScope()
     val mapStyle = remember(context, darkMapMode) {
         if (darkMapMode) com.google.android.gms.maps.model.MapStyleOptions.loadRawResourceStyle(
@@ -195,6 +200,11 @@ fun NativeWorkoutRouteMapBox(
                 }
                 com.google.maps.android.compose.GoogleMap(
                     modifier = Modifier.fillMaxSize(), cameraPositionState = camera,
+                    googleMapOptionsFactory = {
+                        GoogleMapOptions().apply {
+                            if (liquidOutdoorMap && darkMapMode) backgroundColor(palette.background.toArgb())
+                        }
+                    },
                     properties = com.google.maps.android.compose.MapProperties(mapStyleOptions = mapStyle),
                     contentPadding = mapContentPadding,
                     onMapLoaded = { loaded = true; timedOut = false },
@@ -257,7 +267,12 @@ fun NativeWorkoutRouteMapBox(
                     AppLanguage.DE -> "Erneut versuchen"
                     AppLanguage.RO -> "Reîncearcă"
                 }
-                Surface(color = palette.surfaceCard.copy(alpha = 0.94f), shape = SoftShape(12.dp)) {
+                val statusShape = SoftShape(12.dp)
+                Surface(
+                    color = if (liquidOutdoorMap) Color.Transparent else palette.surfaceCard.copy(alpha = 0.94f),
+                    shape = statusShape,
+                    modifier = if (liquidOutdoorMap) Modifier.liquidWindowMaterial(palette, statusShape) else Modifier
+                ) {
                     Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(mapStatusText, style = MaterialTheme.typography.bodySmall,
                             color = palette.textSecondary)

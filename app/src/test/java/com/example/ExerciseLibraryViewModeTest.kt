@@ -60,6 +60,10 @@ class ExerciseLibraryViewModeTest {
         assertEquals(2, ExerciseLibraryViewMode.gridColumns(1.29f))
         assertEquals(1, ExerciseLibraryViewMode.gridColumns(1.3f))
         assertEquals(1, ExerciseLibraryViewMode.gridColumns(1.8f))
+        assertEquals(2, ExerciseLibraryViewMode.gridColumns(1f, 375f))
+        assertEquals(3, ExerciseLibraryViewMode.gridColumns(1f, 376f))
+        assertEquals(4, ExerciseLibraryViewMode.gridColumns(1f, 498f))
+        assertEquals(1, ExerciseLibraryViewMode.gridColumns(1.3f, 510f))
     }
 
     @Test fun chosenViewIsDurablyStoredAndReadBack() = runBlocking {

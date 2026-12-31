@@ -25,7 +25,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/trainpilot_launcher"
         android:roundIcon="@mipmap/trainpilot_launcher"
-        android:label="@string/app_name"
+        android:label="${trainPilotLabel}"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/TrainPilotWearTheme">
@@ -47,10 +47,10 @@
         <service android:name=".WearAutomaticService" android:exported="false" android:foregroundServiceType="specialUse" android:stopWithTask="false">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started workout interval and rest countdown, phase advancement and vibration cues while the watch screen is off" />
         </service>
-        <service android:name=".TrainPilotTileService" android:exported="true" android:label="TrainPilot" android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+        <service android:name=".TrainPilotTileService" android:exported="true" android:label="${trainPilotSurfaceLabel}" android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
             <intent-filter><action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" /></intent-filter>
         </service>
-        <service android:name=".TrainPilotComplicationService" android:exported="true" android:label="TrainPilot" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+        <service android:name=".TrainPilotComplicationService" android:exported="true" android:label="${trainPilotSurfaceLabel}" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" /></intent-filter>
             <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT,LONG_TEXT" />
             <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="60" />
@@ -80,8 +80,8 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="trainpilot" android:host="wear" android:path="/start-measurement" />
-                <data android:scheme="trainpilot" android:host="wear" android:path="/automatic-command" />
+                <data android:scheme="${trainPilotScheme}" android:host="wear" android:path="/start-measurement" />
+                <data android:scheme="${trainPilotScheme}" android:host="wear" android:path="/automatic-command" />
             </intent-filter>
         </activity>
 

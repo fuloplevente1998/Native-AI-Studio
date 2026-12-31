@@ -59,6 +59,7 @@ internal object GlassPrograms33 {
             shader.setInputShader("photo", photo)
             return shader
         }
+        shader.setFloatUniform("satin", if (GlassScene.satin(palette)) 1f else 0f)
         val tones = GlassScene.tones(palette)
         GlassScene.blobs(sceneWidth, sceneHeight, seconds).forEachIndexed { i, blob ->
             shader.setFloatUniform("blob$i", blob.x, blob.y, blob.radius, blob.strength)
@@ -267,6 +268,7 @@ internal object GlassShaderSource {
     /** Living backdrop: a top-lit palette base and four soft palette blobs that drift slowly. */
     const val SCENE = """
         $SCENE_GUARD
+        uniform float satin;
         uniform float4 blob0;
         uniform float4 blob1;
         uniform float4 blob2;
@@ -275,6 +277,16 @@ internal object GlassShaderSource {
         layout(color) uniform half4 tone1;
         layout(color) uniform half4 tone2;
         layout(color) uniform half4 tone3;
+
+        // A narrow crest with a deeper shadow below it, in page coordinates.
+        float3 foldLight(float3 c, float delta, float strength) {
+            float d = abs(delta);
+            float shade = 1.0 - smoothstep(0.075, delta > 0.0 ? 0.18 : 0.24, d);
+            float glow = 1.0 - smoothstep(0.008, delta > 0.0 ? 0.075 : 0.10, d);
+            c = mix(c, float3(0.15, 0.0, 0.09), strength * 0.9 * shade);
+            c = mix(c, float3(0.99, 0.09, 0.38), strength * glow);
+            return mix(c, float3(1.0, 0.38, 0.44), strength * (1.0 - smoothstep(0.0, 0.016, d)));
+        }
 
         float3 addBlob(float3 c, float2 p, float4 b, half4 tone) {
             float2 d = (p - b.xy) / max(b.z, 1.0);
@@ -290,6 +302,16 @@ internal object GlassShaderSource {
             c = addBlob(c, p, blob1, tone1);
             c = addBlob(c, p, blob2, tone2);
             c = addBlob(c, p, blob3, tone3);
+            // Shared by the root and refracting lenses. finish() applies the
+            // existing luminance budget. Photo shaders never sample this scene.
+            if (satin > 0.5) {
+                float x = clamp(p.x / screen.x, 0.0, 1.0);
+                float y = 1.0 - x;
+                float4 basis = float4(y*y*y, 3.0*y*y*x, 3.0*y*x*x, x*x*x);
+                c = foldLight(c, v - dot(basis, float4(0.44, -0.06, 0.54, 0.08)), 0.48);
+                c = foldLight(c, v - dot(basis, float4(0.99, 1.16, 0.72, 0.31)), 0.72 + 0.28*x);
+                c = foldLight(c, v - dot(basis, float4(1.42, 0.65, 1.26, 0.56)), 0.95 * smoothstep(0.27, 0.59, x));
+            }
             return half4(half3(finish(c, v)), 1.0);
         }
     """

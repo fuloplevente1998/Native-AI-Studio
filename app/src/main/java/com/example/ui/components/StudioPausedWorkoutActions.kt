@@ -8,7 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import com.repforge.app.ui.theme.SoftShape
 import androidx.compose.material3.*
 import com.repforge.app.ui.theme.TrainPilotTextButton as TextButton
-import com.repforge.app.ui.theme.TrainPilotButton as Button
+import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -30,7 +30,7 @@ internal fun StudioPausedWorkoutActions(workoutId: String, phoneControls: Boolea
     var pendingId by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(workoutId) { if (pendingId != workoutId) pendingId = null }
     StudioAdaptiveControlRow(minimumWidth = 148.dp) {
-        Button(onClick = onContinue, enabled = !busy, shape = SoftShape(14.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+        TrainPilotGlassPrimaryButton(liveMaterial = false, onClick = onContinue, enabled = !busy, shape = SoftShape(14.dp), modifier = Modifier.weight(1f).heightIn(min = 48.dp)
             .testTag("home_continue_workout_button")) { Text(continueLabel) }
         com.repforge.app.ui.theme.TrainPilotNegativeButton(onClick = { pendingId = workoutId },
             enabled = !busy && phoneControls && workoutId.isNotBlank(), shape = SoftShape(14.dp),

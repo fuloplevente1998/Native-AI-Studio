@@ -68,7 +68,11 @@ class Fixes193RegressionTest {
     @Test fun programsPageIsAsWideAsTheHeaderAndHasOneRoundedFrame() {
         val list = src("ui/screens/workout/ProgramsListScreen.kt")
         assertTrue(list.contains("private val ProgramsPageGutter = TrainPilotCardSpacing.ScreenGutter"))
-        assertEquals(3, Regex("horizontal = ProgramsPageGutter").findAll(list).count())
+        // The portrait hero now has its own gutter. The landscape hero shares
+        // the end inset of the detail pane instead of adding a second gutter.
+        assertEquals(4, Regex("horizontal = ProgramsPageGutter").findAll(list).count())
+        assertTrue(list.contains("Box(Modifier.padding(horizontal = ProgramsPageGutter)) { activeCard() }"))
+        assertTrue(list.contains(".padding(end = ProgramsPageGutter)"))
         assertTrue(list.contains("val listTopShape = RoundedCornerShape(26.dp)"))
         assertFalse(list.contains("topStart = 26.dp, topEnd = 26.dp"))
     }

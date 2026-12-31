@@ -239,7 +239,8 @@ class StudioAppearanceRegressionTest {
         }
         val list = compose.onNodeWithTag("settings_main_screen")
         list.performScrollToNode(hasTestTag("settings_open_privacy_row"))
-        compose.onNodeWithTag("settings_open_privacy_row").performClick()
+        // The group is composed as one lazy item. Bring its last row fully into view before tapping.
+        compose.onNodeWithTag("settings_open_privacy_row").performScrollTo().assertIsDisplayed().performClick()
         compose.onNodeWithTag("settings_privacy_dialog").assertExists()
         compose.onNodeWithText("Samsung Health SDK", substring = true).assertExists()
         compose.onNodeWithText(TrainPilotStrings.forLanguage(currentLang).closeAction).performClick()

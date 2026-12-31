@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalTrainPilotPalette
+import com.example.ui.theme.glassHeaderControl
+import com.example.ui.theme.GlassMaterialRole
 
 @Composable
 internal fun TrainPilotDeleteButton(onClick: () -> Unit, enabled: Boolean, modifier: Modifier = Modifier, label: String? = null) {
@@ -52,6 +54,7 @@ internal fun TrainPilotDeleteIcon(onClick: () -> Unit, enabled: Boolean, tag: St
     ) {
         Box(
             Modifier.size(30.dp).testTag("${tag}_visual").trainPilotPressIndication(shape, interaction, enabled)
+                .then(if (enabled) Modifier.glassHeaderControl(palette, shape, GlassMaterialRole.Button) else Modifier)
                 .border(1.dp, palette.cardBorder.copy(alpha = if (enabled) .35f else .16f), shape),
             contentAlignment = Alignment.Center
         ) {

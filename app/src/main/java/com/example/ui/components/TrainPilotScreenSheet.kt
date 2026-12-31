@@ -94,6 +94,7 @@ fun TrainPilotScreenSheet(
     cacheFrozenScene: Boolean = false,
     /** Floating variant: 12 dp page margin, 26 dp corners all around (Fejlődési javaslat). */
     floating: Boolean = false,
+    wideLibrary: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val palette = LocalTrainPilotPalette.current
@@ -107,6 +108,7 @@ fun TrainPilotScreenSheet(
         staticGlass = staticGlass,
         cacheFrozenScene = cacheFrozenScene,
         floating = floating,
+        wideLibrary = wideLibrary,
         dragHandle = {
             androidx.compose.foundation.layout.Box(
                 Modifier
@@ -137,6 +139,7 @@ fun TrainPilotRouteSheet(
     testTag: String,
     fillHeight: Boolean = false,
     cacheFrozenScene: Boolean = false,
+    wideLibrary: Boolean = false,
     content: @Composable () -> Unit
 ) {
     var generation by remember { mutableIntStateOf(0) }
@@ -148,6 +151,7 @@ fun TrainPilotRouteSheet(
             },
             testTag = testTag,
             fillHeight = fillHeight,
+            wideLibrary = wideLibrary,
             cacheFrozenScene = cacheFrozenScene,
             content = content
         )

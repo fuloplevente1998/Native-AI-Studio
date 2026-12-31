@@ -1,4 +1,5 @@
 package com.example.ui.screens
+import com.example.ui.theme.liquidViewport
 import com.repforge.app.ui.theme.TrainPilotInsets
 import com.repforge.app.localization.I18nOverlay
 import com.example.ui.theme.glassCardFill
@@ -178,14 +179,20 @@ fun WorkoutTabScreen(
                 .padding(top = com.example.ui.theme.MainTabContentGap + com.example.ui.theme.LocalGlassTopInset.current, bottom = 12.dp + com.example.ui.theme.LocalGlassBottomInset.current),
             verticalArrangement = layout.footerShown().let { shown -> remember(shown) { pageFooterArrangement(TrainPilotCardSpacing.CardGap, shown) } }
         ) {
-        layout.order.forEach { id ->
+        com.example.ui.components.LandscapeBlocks(
+            layout, layout.order, listOf("modes", "library"), TrainPilotCardSpacing.CardGap
+        ) { id ->
             key(id) {
                 PageLayoutTile(layout, id, hasHorizontalTiles = id == "modes" || id == "program") {
                     when (id) {
                         "modes" -> {
                             Column(verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)) {
-                            Text(strings.quickWorkoutTitle, style = MaterialTheme.typography.titleMedium,
+                            val wide = com.example.ui.components.landscapeWindow()
+                            Box(if (wide) Modifier.fillMaxWidth().heightIn(min = 48.dp) else Modifier,
+                                contentAlignment = Alignment.CenterStart) {
+                            Text(strings.quickWorkoutTitle, style = if (wide) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
                                 color = palette.textPrimary, modifier = Modifier.testTag("workout_tab_quick_title"))
+                            }
                             // 2. Three tall tiles (2772): Strength / Timed / Outdoor, title on top, big icon below.
                             //    Each opens the Quick workout sheet on its own tab (no separate page).
                             val timedCount = quickWorkoutExercisePool(state.exercises, timedOnly = true).size
@@ -195,7 +202,8 @@ fun WorkoutTabScreen(
                                 PageLayoutBlock("outdoor", trW(state.language, "Kültéri", "Outdoor", "Outdoor", "Exterior"))
                             )
                             PageLayoutHorizontalRow(layout, "workout_modes", modes, 8.dp,
-                                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) { tile, modifier ->
+                                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+                                    .liquidViewport(palette, SoftShape(20.dp), resizing = layout.draft != null)) { tile, modifier ->
                                 when (tile) {
                                     "reps" -> WorkoutModeTile(
                                     title = trW(state.language, "Ismétléses", "Reps", "Wiederholungen", "Repetări"),
@@ -268,7 +276,7 @@ fun WorkoutTabScreen(
                                     text = strings.currentProgramTitle,
                                     style = MaterialTheme.typography.titleLarge,
                                     color = palette.textPrimary,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f).testTag("workout_tab_program_title")
                                 )
                                 Row(
                                     modifier = Modifier
