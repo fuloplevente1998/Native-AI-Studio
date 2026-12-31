@@ -2,8 +2,7 @@ package com.example.ui.theme
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
@@ -28,34 +27,57 @@ internal class GlassScenePaintCache {
     private data class BlobKey(val tone: ToneKey, val origin: Offset, val width: Float,
         val height: Float, val seconds: Float)
     private data class CropKey(val imageWidth: Int, val imageHeight: Int, val width: Float, val height: Float)
-    internal data class Band(val path: Path, val brush: Brush, val stroke: Stroke)
-    private val satin = Slot<Triple<Float, Float, Float>, List<Band>>()
+    // Two translucent meshes with continuous fades. Root coordinates match
+    // the cubic profiles in SCENE. No new paths or pixel buffers per frame.
+    internal class SatinMesh(width: Float, height: Float, cap: Float) {
+        private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.WHITE
+        }
+        private val steps = 64
+        private val stops = floatArrayOf(-.24f, -.10f, -.045f, -.016f, -.004f, 0f, .008f, .025f, .075f, .18f)
+        private val points = FloatArray(2 * (steps + 1) * stops.size * 2)
+        private val colors = IntArray(points.size / 2)
+        private val triangles = ShortArray(2 * steps * (stops.size - 1) * 6)
 
-    // Root-space paths match the two cubic profiles in SCENE. Relative coordinates
-    // keep the same highlight behind every panel, including a frozen sheet.
-    fun satin(width: Float, height: Float, cap: Float): List<Band> =
-        satin.get(Triple(width, height, cap)) {
-            fun curve(start: Float, a: Float, b: Float, end: Float) = Path().apply {
-                moveTo(0f, height * start)
-                cubicTo(width / 3, height * a, width * 2 / 3, height * b, width, height * end)
-            }
-            val lower = curve(.98f, .59f, 1.12f, .37f)
-            val upper = curve(.44f, -.06f, .54f, .08f)
+        init {
             val wine = GlassScene.guard(Color(0xFF450924), cap)
             val berry = GlassScene.guard(Color(0xFFDC164F), cap)
             val peach = GlassScene.guard(Color(0xFFFF926E), cap)
-            fun band(path: Path, scale: Float, color: Color, strength: Float) =
-                Band(path, Brush.horizontalGradient(
-                    0f to color.copy(alpha = strength * .28f),
-                    .48f to color.copy(alpha = strength * .55f),
-                    .82f to color.copy(alpha = strength),
-                    1f to color.copy(alpha = strength * .60f), endX = width),
-                    Stroke((height * scale).coerceAtLeast(1f)))
-            listOf(band(upper, .32f, wine, .48f), band(upper, .065f, berry, .27f),
-                band(upper, .009f, peach, .27f), band(lower, .48f, wine, .56f),
-                band(lower, .19f, berry, .52f), band(lower, .068f, berry, .67f),
-                band(lower, .026f, peach, .62f), band(lower, .005f, peach, .82f))
+            val tones = listOf(wine, wine, berry, berry, peach, peach, berry, berry, wine, wine)
+            val opacity = floatArrayOf(0f, .46f, .42f, .83f, .82f, 1f, .95f, .58f, .34f, 0f)
+            var cursor = 0
+            for (layer in 0..1) for (i in 0..steps) {
+                val x = i.toFloat() / steps
+                val y = 1f - x
+                val v = if (layer == 0) .44f*y*y*y - .18f*y*y*x + 1.62f*y*x*x + .08f*x*x*x
+                    else .98f*y*y*y + 1.77f*y*y*x + 3.36f*y*x*x + .37f*x*x*x
+                val strength = if (layer == 0) .32f else .28f + .72f * (x / .84f).coerceAtMost(1f)
+                for (j in stops.indices) {
+                    val n = (layer * (steps + 1) + i) * stops.size + j
+                    points[2*n] = width*x
+                    points[2*n+1] = height * (v + stops[j])
+                    colors[n] = tones[j].copy(alpha = strength * opacity[j]).toArgb()
+                    if (i == steps || j == stops.lastIndex) continue
+                    val next = n + stops.size
+                    triangles[cursor++] = n.toShort()
+                    triangles[cursor++] = next.toShort()
+                    triangles[cursor++] = (n + 1).toShort()
+                    triangles[cursor++] = (n + 1).toShort()
+                    triangles[cursor++] = next.toShort()
+                    triangles[cursor++] = (next + 1).toShort()
+                }
+            }
         }
+
+        fun draw(canvas: android.graphics.Canvas) {
+            canvas.drawVertices(android.graphics.Canvas.VertexMode.TRIANGLES, points.size, points, 0,
+                null, 0, colors, 0, triangles, 0, triangles.size, paint)
+        }
+    }
+
+    private val satin = Slot<Triple<Float, Float, Float>, SatinMesh>()
+    fun satin(width: Float, height: Float, cap: Float): SatinMesh =
+        satin.get(Triple(width, height, cap)) { SatinMesh(width, height, cap) }
 
     private val tones = Slot<ToneKey, List<Color>>()
     private val base = Slot<BaseKey, Brush>()

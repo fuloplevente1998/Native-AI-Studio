@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.Lifecycle
@@ -311,7 +312,7 @@ internal fun DrawScope.drawGlassSceneCompose(palette: TrainPilotPalette, scene: 
         if (GlassScene.satin(palette)) {
             val waves = cache.satin(sceneWidth, sceneHeight, cap)
             translate(-origin.x, -origin.y) {
-                for (band in waves) drawPath(band.path, band.brush, style = band.stroke)
+                waves.draw(drawContext.canvas.nativeCanvas)
             }
         }
     }
