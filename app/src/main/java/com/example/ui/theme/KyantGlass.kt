@@ -143,10 +143,12 @@ internal fun Modifier.kyantGlass(
         val provider: () -> Highlight? = { value.takeIf { showRim } }
         provider
     }
-    val shadow: (() -> Shadow?)? = remember(spec.shadow, role) {
+    val shadow: (() -> Shadow?)? = remember(spec.shadow, role, satin) {
         if (!spec.shadow) null else {
             val control = role == GlassMaterialRole.Button || role == GlassMaterialRole.Selection
-            val value = Shadow(radius = if (control) 6.dp else 12.dp, color = Color.Black.copy(alpha = if (control) .22f else .14f))
+            val value = if (satin) Shadow(radius = if (control) 8.dp else 15.dp,
+                color = Color(0xFF260413).copy(alpha = if (control) .35f else .28f))
+            else Shadow(radius = if (control) 6.dp else 12.dp, color = Color.Black.copy(alpha = if (control) .22f else .14f))
             val provider: () -> Shadow? = { value }
             provider
         }
@@ -167,7 +169,8 @@ internal fun Modifier.kyantGlass(
     }
     // The optical layer and its resting rim remain stable during a touch. The shared
     // control indication draws the local bubble; selection-pill motion remains separate.
-    return drawBackdrop(backdrop = scene.backdrop, shape = shapeProvider, effects = effects,
+    val base = if (satin && showRim) goldGlassEdge(palette, shape, shadow = false) else this
+    return base.drawBackdrop(backdrop = scene.backdrop, shape = shapeProvider, effects = effects,
         highlight = highlight, shadow = shadow, innerShadow = innerShadow, onDrawSurface = surface)
 }
 

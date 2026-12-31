@@ -41,6 +41,7 @@ import com.repforge.app.ui.theme.trainPilotBorder
 
 import androidx.compose.foundation.background
 import com.example.ui.theme.GlassScene
+import com.example.ui.theme.goldGlassEdge
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -534,7 +535,8 @@ private fun SettingsCategories(
     val paint = androidx.compose.runtime.remember(palette) { palette.markedSelectionPaint() }
     val satin = GlassScene.satin(palette)
     val peach = androidx.compose.runtime.remember {
-        Brush.linearGradient(listOf(Color(0xFFFFBBA0), Color(0xFFFFE7CC), Color(0xFFFFBE9E)))
+        Brush.verticalGradient(0f to Color(0xFFFFAB91), .22f to Color(0xFFFFD1AF),
+            .62f to Color(0xFFFFE3C9), 1f to Color(0xFFFFB990))
     }
     LazyColumn(
         state = panel.categoryList,
@@ -570,7 +572,7 @@ private fun SettingsCategories(
                 }
                 val marked = active && palette.isLiquidGlass
                 val frame = when {
-                    satin && active -> Modifier.background(peach, shape).border(1.dp, Color(0xFFFFF1D9), shape)
+                    satin && active -> Modifier.goldGlassEdge(palette, shape, shadow = true).background(peach, shape).border(1.dp, Color(0xFFFFF1D9), shape)
                     satin -> Modifier
                     marked -> Modifier.markedSelectionSurface(paint, shape)
                     active -> Modifier

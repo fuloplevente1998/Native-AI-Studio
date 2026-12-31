@@ -51,5 +51,8 @@ internal fun Modifier.liquidDropMaterial(palette: TrainPilotPalette, shape: Shap
     }
     // The control's shared indication owns touch feedback, not the material.
     val brush = remember(palette, role, accent) { Brush.verticalGradient(liquidDropPaints(palette, role, accent)) }
-    return background(brush, shape).trainPilotGlassRim(palette, shape, role)
+    val surface = if (GlassScene.satin(palette) && glassPrismaticRimRole(role))
+        goldGlassEdge(palette, shape, shadow = true).background(Color(0xFF31051B).copy(alpha = .19f), shape)
+    else this
+    return surface.background(brush, shape).trainPilotGlassRim(palette, shape, role)
 }
