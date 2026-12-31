@@ -75,7 +75,6 @@ internal fun Modifier.goldGlassEdge(palette: TrainPilotPalette, shape: Shape, sh
             if (shadow) drawGlassDropShadow(path)
             drawContent()
             clipPath(path) {
-                if (gloss != null) drawRect(gloss)
                 drawPath(path, bevel, style = inner)
                 drawPath(path, edge, style = hairline)
             }
