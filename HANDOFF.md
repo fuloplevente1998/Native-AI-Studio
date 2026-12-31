@@ -3,8 +3,9 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## 1.9.0 – fekvő nézet, fejlesztői ág
-- [Tizenkettedik kör és tesztlista](docs/LANDSCAPE_1.9.md). Alap a lezárt 1.8.4, `cf1ae97e`. Csak külön települő TrainPilot Test APK-próba (`com.TrainPilot.com.sandbox`) (`1.9.0-test631`, telefon 290300, Wear 290302), külön telefon–óra megnyitási sémával. Az Android-futtatás, a renderelt előnézet és a készülékpróba külön ellenőrzendő.
+## TrainPilot 1.8.9 – telefon 290400, Wear OS 290402
+- A #631 utolsó készülékpróbája a fekvő elrendezéssel, az új Liquid hátterekkel és a kültéri edzés felületével. [Tesztelőzmények](docs/LANDSCAPE_1.9.md) · [Play-változásnapló](docs/play-release-notes/1.8.9.md).
+- Az 1.9 nyitott feladata a telefon–óra váltó, az időzítő, a rögzített edzésműveletek és a hasonló fejlécek finom fénytörése a mögöttük görgetett tartalom fölött. A szöveg és a gombok jól olvashatók maradjanak. Az elfogadási feltételek a [#631 PR-ban](https://github.com/fuloplevente1998/Native-AI-Studio/pull/631) vannak.
 
 ## TrainPilot 1.8.4 – lezárva, telefon 289100, Wear OS 289102
 - Az első indítás Profil lépésében a Magasság és Testsúly felett nyílik a Mértékegységek sor. A választás azonnal mentődik, a profil kihagyásakor is megmarad. A terv cm és kg értékeket kap. A közös beállítást a telefon az órára is továbbítja.
