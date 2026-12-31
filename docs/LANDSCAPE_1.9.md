@@ -1,8 +1,9 @@
-# TrainPilot 1.9.0 – fekvő nézet, nyolcadik készülékpróba
+# TrainPilot 1.9.0 – fekvő nézet, kilencedik készülékpróba
 
 Kiindulás a lezárt 1.8.4 kiadás (`cf1ae97e`). A 36 látványterv a vizuális irányt adja. A megvalósítás a meglévő Compose-komponenseket, eseményeket, nyelvi szövegeket és palettákat használja. Az 1.9.0-test631 csak készülékpróbára készült. A -test<PR> aláírt APK-pár külön csomagként (com.TrainPilot.com.sandbox, TrainPilot Test) települ. Az éles verzió megtartja az eredeti csomagazonosítót.
 
-## A 289900 / 289902 tesztpár
+## A 290000 / 290002 tesztpár
+- A Mai állapot otthoni csempéi sötétített üveget és közös háttérlencsét kapnak. Ellenőrizd a görgetést és az edzés felső, alsó és pihenőidős sávjait témaváltás és forgatás után. Fekvő kétoszlopos edzésnél a sávok külön helyet kapnak.
 - Fekvő módban az aktív edzés jobb sávja alapméreten 112 helyett 76 dp. Az idő külön sorba került, a 48 dp-s gombok megmaradtak. Próbáld egyórás edzésnél és nagy betűkkel is.
 - Liquid alatt nézd meg a Folytatás, a Coach-javaslat, az élő adatok lekérése és a Kamera/Galéria gombjait. A kis törlésikon is kapott üvegfelületet, a veszélyjelzés színe megmarad.
 - Ellenőrizd a Fekete–ezüst témában a sablon alatti magyarázatot, a Mentés és Törlés fényét, a csukott Heti célok belső térközét és a Statisztika mindhárom lapjának igazítását álló és fekvő helyzetben.

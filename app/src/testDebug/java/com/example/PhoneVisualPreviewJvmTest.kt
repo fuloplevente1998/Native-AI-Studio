@@ -343,6 +343,25 @@ class PhoneVisualPreviewJvmTest {
     }
 
     @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")
+    fun landscapeSilverStrength() {
+        val scene = wallpaper(33, true)
+        capture("landscape-silver-strength") {
+            androidx.compose.runtime.CompositionLocalProvider(LocalGlassScene provides scene) {
+                TrainPilotTheme(com.example.ui.theme.TrainPilotPalettes.getById(33)) {
+                    LandscapeFrame(com.example.model.MainTab.WORKOUT) {
+                        ActiveWorkout(workout(phoneControls = true).copy(selectedPaletteId = 33))
+                    }
+                }
+            }
+        }
+        val header = compose.onNodeWithTag("workout_sticky_handover", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val body = compose.onNodeWithTag("landscape_trailing").fetchSemanticsNode().boundsInRoot
+        val dock = compose.onNodeWithTag("active_workout_dock", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertTrue(body.bottom <= dock.top)
+        assertTrue(header.bottom <= body.top && body.height > 0)
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")
     fun landscapeStrength() {
         capture("landscape-strength") {
             LandscapeFrame(com.example.model.MainTab.WORKOUT) {

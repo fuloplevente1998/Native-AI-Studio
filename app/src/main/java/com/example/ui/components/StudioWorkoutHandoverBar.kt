@@ -209,7 +209,9 @@ internal fun StudioWorkoutHandoverBar(state: TrainPilotUiState, strings: Localiz
     val foreground = if (palette.isLiquidGlass) palette.textPrimary else selection.foreground
     Surface(color = if (palette.isLiquidGlass) Color.Transparent else palette.surfaceCard, shape = SoftShape(14.dp),
         border = com.repforge.app.ui.theme.trainPilotFrameStroke(TrainPilotFrames.stroke(0.75.dp, palette.cardBorder)),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
+        modifier = Modifier.fillMaxWidth()
+            .then(if (compact) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)) else Modifier)
+            .padding(horizontal = if (compact) 5.dp else 12.dp, vertical = 4.dp)
             .paletteGradientChrome(palette, SoftShape(14.dp))
             .testTag("workout_sticky_handover")) {
         Column(Modifier.padding(horizontal = 14.dp, vertical = if (compact) 2.dp else 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

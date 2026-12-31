@@ -209,7 +209,10 @@ fun ActiveTimedWorkoutScreen(
     }
 
     val liveChrome = LocalGlassChromeUnderlap.current
+    // Both landscape panes must end before the fixed controls, even mid-scroll.
+    val splitWorkout = com.example.ui.components.landscapeWindow()
     GlassScrollChrome(
+        enabled = !splitWorkout,
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_timed_screen"),
         top = {
             if (!liveChrome) Column(Modifier.fillMaxWidth()) {
@@ -230,7 +233,7 @@ fun ActiveTimedWorkoutScreen(
         ) {
             val lang = uiState.language
             // 2772: ‹ Previous · ⏹ Finish · Next › (Finish = save & finish / discard / keep training).
-            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = if (splitWorkout) 8.dp else 16.dp, vertical = if (splitWorkout) 3.dp else 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 com.example.ui.components.StudioRestTimerDock(uiState, restTimerLargeMode,
                     onLarge = { restTimerLargeMode = it }, onAdjust = onAdjustRestTimer,
                     onToggle = onToggleRestRunning, onSkip = onSkipRest, skipLabel = strings.skipAction)

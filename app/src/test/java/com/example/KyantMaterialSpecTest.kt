@@ -186,6 +186,13 @@ class KyantMaterialSpecTest {
             for (inset in listOf(false, true)) {
                 val stops = com.example.ui.theme.paletteChromeStops(p, inset)
                 assertEquals(3, stops.size)
+                assertTrue(stops.first().luminance() > stops[1].luminance())
+                if (p.key == "glass_graphite") {
+                    for (stop in stops) {
+                        assertTrue(stop.blue >= stop.green && stop.green >= stop.red)
+                        assertTrue(stop.blue - stop.red < .18f)
+                    }
+                }
                 assertTrue(stops.distinct().size > 1)
                 for (color in stops) {
                     assertEquals(1f, color.alpha, .001f)

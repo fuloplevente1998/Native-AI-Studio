@@ -9,6 +9,7 @@ import com.repforge.app.ui.theme.TrainPilotGlassPrimaryButton
 import com.repforge.app.ui.theme.trainPilotFrame
 import com.example.ui.theme.glassTile
 import com.example.ui.theme.liquidDropMaterial
+import com.example.ui.theme.liquidViewport
 import com.example.ui.theme.trainPilotGlassMaterial
 import com.example.ui.theme.trainPilotPageBackdrop
 import com.example.ui.theme.LocalGlassTopInset
@@ -496,7 +497,8 @@ fun HomeScreen(
                             Surface(
                                 shape = todayShape,
                                 color = if (palette.isLiquidGlass) androidx.compose.ui.graphics.Color.Transparent else palette.cardPaint,
-                                modifier = Modifier.fillMaxWidth().trainPilotGlassMaterial(palette, todayShape)
+                                // One shared decorative lens, never six per-cell captures.
+                                modifier = Modifier.fillMaxWidth().liquidViewport(palette, todayShape, resizing = layout.draft != null)
                                     .trainPilotSoftGlow(palette.primary, todayShape)
                                     .trainPilotFrame(com.repforge.app.ui.theme.TrainPilotFrames.page(palette.sectionBorder, palette.primary), todayShape)
                                     .testTag("home_today_status_group")

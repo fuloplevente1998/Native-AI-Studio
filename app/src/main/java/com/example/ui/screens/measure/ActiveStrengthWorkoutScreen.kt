@@ -135,7 +135,10 @@ fun ActiveStrengthWorkoutScreen(
 
     StudioRestCountdown(uiState, onAdjustRestTimer)
 
+    // Both landscape panes must end before the fixed controls, even mid-scroll.
+    val splitWorkout = com.example.ui.components.landscapeWindow()
     GlassScrollChrome(
+        enabled = !splitWorkout,
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_strength_screen"),
         // FIXES_handover_resume A: the status banner is shown once, in the sticky handover bar above the screen.
         top = {},
@@ -164,7 +167,7 @@ fun ActiveStrengthWorkoutScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                    .padding(horizontal = if (splitWorkout) 8.dp else 14.dp, vertical = if (splitWorkout) 3.dp else 8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 // 2778: shared rest dock (same component on every measurement screen).

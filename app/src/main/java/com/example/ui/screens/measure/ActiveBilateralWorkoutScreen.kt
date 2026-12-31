@@ -274,7 +274,10 @@ fun ActiveBilateralWorkoutScreen(
     }
 
     val liveChrome = LocalGlassChromeUnderlap.current
+    // Both landscape panes must end before the fixed controls, even mid-scroll.
+    val splitWorkout = com.example.ui.components.landscapeWindow()
     GlassScrollChrome(
+        enabled = !splitWorkout,
         modifier = Modifier.fillMaxSize().trainPilotScreenBackdrop(palette).testTag("active_bilateral_screen"),
         top = {
             if (!liveChrome) Column(Modifier.fillMaxWidth()) {
@@ -298,7 +301,7 @@ fun ActiveBilateralWorkoutScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .padding(horizontal = if (splitWorkout) 8.dp else 16.dp, vertical = if (splitWorkout) 3.dp else 8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 // 2778: same rest dock as the strength screen (compact <-> large card), not a hint line.

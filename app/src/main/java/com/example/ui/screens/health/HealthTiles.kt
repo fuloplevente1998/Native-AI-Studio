@@ -59,9 +59,12 @@ internal fun MainTodayStatusTile(
     val shape = SoftShape(if (palette.isLiquidGlass) 20.dp else 16.dp)
     Surface(
         shape = shape,
-        color = palette.glassTile(palette.background.copy(alpha = 0.55f)),
+        color = if (compact && palette.isLiquidGlass) palette.background.copy(alpha = .52f - .22f * palette.glassClarity / 100f)
+            else palette.glassTile(palette.background.copy(alpha = 0.55f)),
         modifier = modifier
-            .trainPilotGlassRim(palette, shape, GlassMaterialRole.Tile)
+            .then(if (compact && palette.isLiquidGlass)
+                Modifier.liquidDropMaterial(palette, shape, GlassMaterialRole.Button, live = false)
+            else Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Tile))
             .trainPilotBorder(1.dp, palette.cardBorder, shape)
             .trainPilotClickable(shape, onClick = onClick)
     ) {
