@@ -625,11 +625,13 @@ fun SubScreenTopBar(
     onOpenSettings: () -> Unit,
     rightExtraContent: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
-    leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null
+    leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+    // Sheet hosts use the compact card gutter, not enough for the title and close target.
+    headerInset: androidx.compose.ui.unit.Dp = if (LocalTrainPilotInSheet.current) 12.dp else 0.dp
 ) {
     val palette = LocalTrainPilotPalette.current
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().padding(horizontal = headerInset),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {

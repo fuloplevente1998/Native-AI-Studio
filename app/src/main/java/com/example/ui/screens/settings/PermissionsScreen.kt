@@ -218,7 +218,7 @@ internal fun PermissionSettingsRow(title: String, tag: String, status: String? =
     val palette = LocalTrainPilotPalette.current
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
         .trainPilotClickable(SoftShape(10.dp), onClick = onClick)
-        .testTag(tag).padding(horizontal = 2.dp, vertical = 4.dp),
+        .testTag(tag).padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = palette.primary, style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f))

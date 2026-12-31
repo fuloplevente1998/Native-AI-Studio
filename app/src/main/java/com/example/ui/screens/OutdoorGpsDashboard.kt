@@ -583,7 +583,7 @@ private fun MetricsPanel(state: OutdoorGpsDisplay, strings: LocalizedStrings, sh
             }
             if (state.started && state.gpsEnabled && state.motionId.isNotBlank()) {
                 val speed = state.speed.takeUnless { state.paused || state.motionStopped }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 5.dp, vertical = 3.dp),
+                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(tr(state.language, "Most", "Now", "Jetzt", "Acum"), style = MaterialTheme.typography.labelMedium,
                         color = palette.textSecondary, modifier = Modifier.weight(1f))

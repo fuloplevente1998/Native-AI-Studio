@@ -232,6 +232,26 @@ class CalendarCompactViewportRegressionTest {
     }
 
     @Test
+    @Config(qualifiers = "w852dp-h360dp-land-mdpi")
+    fun sixWeekLandscapeMonthFitsBelowTheHeaderAndTheLastDayCanBeTapped() {
+        state = state.copy(calendarEvents = listOf(
+            CalendarDayEvent("done", 30, "18:00", "Edzés", 3, 60, CalendarEventStatus.COMPLETED, dateIso = "2026-03-30"),
+            CalendarDayEvent("last", 31, "18:00", "Edzés", 3, 60, CalendarEventStatus.PLANNED, splitBadge = "B", dateIso = "2026-03-31")
+        ))
+        // The global navigation and system insets leave about 280 dp for the route.
+        render(height = 280, width = 852, palette = TrainPilotPalettes.getById(40), glassOpticsEnabled = false)
+        listOf("calendar_month_panel", "calendar_prev_month", "calendar_next_month").forEach(::assertInsideViewport)
+        (1..31).forEach { day -> assertInsideViewport("calendar_day_$day") }
+        compose.onNode(hasContentDescription("Teljesítve") and hasAnyAncestor(hasTestTag("calendar_day_30")),
+            useUnmergedTree = true).assertIsDisplayed()
+        compose.onNode(hasText("B") and hasAnyAncestor(hasTestTag("calendar_day_31")),
+            useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("calendar_day_31").performTouchInput { click(center) }
+        compose.onNodeWithTag("calendar_day_dialog").assertIsDisplayed()
+        assertEquals(31, state.selectedCalendarDay)
+    }
+
+    @Test
     @Config(qualifiers = "w1100dp-h500dp-land-mdpi")
     fun landscapeMonthAndPlannerScrollIndependentlyAndKeepTheirActions() {
         state = state.copy(language = AppLanguage.DE)

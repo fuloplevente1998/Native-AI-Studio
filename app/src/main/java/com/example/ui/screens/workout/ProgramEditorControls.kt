@@ -106,7 +106,7 @@ internal fun EditorSummaryChips(texts: List<String>, modifier: Modifier = Modifi
                 maxLines = 1,
                 modifier = Modifier
                     .background(palette.textPrimary.copy(alpha = .10f), CircleShape)
-                    .padding(horizontal = 7.dp, vertical = 1.dp)
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
             )
         }
     }
@@ -131,7 +131,7 @@ internal fun EditorFieldTile(
             .border(1.dp, editorTileEdge(palette.textPrimary), shape)
     val content: @Composable () -> Unit = {
         Column(
-            Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
+            Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {

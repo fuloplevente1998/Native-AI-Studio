@@ -164,8 +164,10 @@ internal fun StudioPrivatePhotos(state: TrainPilotUiState, strings: LocalizedStr
                 model::openPhoto, model::closePhoto, vertical = true, modifier = Modifier.weight(1f),
                 pinnedHeader = {
                     Box(Modifier.fillMaxWidth().pinnedListGlassMaterial(palette, SoftShape(18.dp))
-                        .then(if (palette.isLiquidGlass) Modifier else Modifier.background(palette.surface, SoftShape(18.dp)))) {
-                        SubScreenTopBar(strings.privatePhotosTitle, back, settings)
+                        .then(if (palette.isLiquidGlass) Modifier else Modifier.background(palette.surface, SoftShape(18.dp)))
+                        .testTag("private_photos_header")
+                        .padding(vertical = 6.dp)) {
+                        SubScreenTopBar(strings.privatePhotosTitle, back, settings, headerInset = 12.dp)
                     }
                 },
                 pinnedFooter = {

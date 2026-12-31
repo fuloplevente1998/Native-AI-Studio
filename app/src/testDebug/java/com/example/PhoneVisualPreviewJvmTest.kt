@@ -27,7 +27,7 @@ import com.example.model.ExerciseItem
 import com.example.model.ExerciseSetItem
 import com.example.model.ProgramDayModel
 import com.example.model.TrainingProgramModel
-import com.example.ui.components.ActiveWorkoutLiveBar
+import com.example.ui.components.WorkoutLiveHost
 import com.example.ui.screens.ActiveStrengthWorkoutScreen
 import com.example.ui.screens.ExerciseDetailScreen
 import com.example.ui.screens.HomeScreen
@@ -127,11 +127,8 @@ class PhoneVisualPreviewJvmTest {
 
     @Composable
     private fun HomeWithLiveBar(state: TrainPilotUiState) {
-        // Same placement as MainActivity: the live bar floats at the bottom over the page.
-        Box(Modifier.fillMaxSize()) {
+        WorkoutLiveHost(state, onContinue = {}, onFinish = {}, onDiscard = {}, onTakeBack = {}) {
             HomeScreen(state, strings, {}, {}, {}, {}, {}, {}, {})
-            ActiveWorkoutLiveBar(state, onContinue = {}, onFinish = {}, onDiscard = {}, onTakeBack = {},
-                modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
         }
     }
 
@@ -153,6 +150,32 @@ class PhoneVisualPreviewJvmTest {
             }
             Box(Modifier.weight(1f)) { content() }
         }
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
+    fun landscapeLiveRail() {
+        capture("landscape-live") {
+            LandscapeFrame(com.example.model.MainTab.HOME) { HomeWithLiveBar(workout(phoneControls = true)) }
+        }
+        compose.onNodeWithTag("live_workout_rail", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w852dp-h363dp-land-xhdpi")
+    fun landscapeEditor() {
+        val request = com.example.ui.components.PageLayoutRequest()
+        compose.setContent {
+            TrainPilotTheme {
+                androidx.compose.runtime.CompositionLocalProvider(com.example.ui.components.LocalPageLayoutRequest provides request) {
+                    LandscapeFrame(com.example.model.MainTab.HOME) {
+                        HomeScreen(demoState(), strings, {}, {}, {}, {}, {}, {}, {})
+                    }
+                }
+            }
+        }
+        compose.runOnIdle { request.request("home") }
+        compose.onNodeWithTag("page_layout_save").assertIsDisplayed()
+        compose.onNodeWithTag("page_layout_preview").assertIsDisplayed()
+        writeFrame("landscape-editor", compose.onRoot().fetchSemanticsNode())
     }
 
     @Test @Config(sdk = [34], qualifiers = "w852dp-h393dp-land-xhdpi")

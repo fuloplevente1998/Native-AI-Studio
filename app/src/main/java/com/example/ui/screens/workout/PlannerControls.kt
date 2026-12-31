@@ -64,8 +64,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.model.StudioCalendarPlanning
 import com.example.ui.viewmodel.TrainPilotUiState
@@ -77,6 +79,26 @@ import java.util.Locale
 internal val calendarDayShape = SoftShape(14.dp)
 internal val calendarDayColumnGap = 4.dp
 internal val calendarDayRowGap = 2.dp
+internal val landscapeCalendarVerticalPadding = 4.dp
+internal val landscapeCalendarSectionGap = 2.dp
+internal val landscapeCalendarDayRowGap = 1.dp
+
+/** Use the space below the month navigation and weekday headings before enabling grid scrolling. */
+@Composable
+internal fun landscapeCalendarCellHeight(viewportHeight: Dp, weeks: Int): Dp {
+    val typography = MaterialTheme.typography
+    val density = LocalDensity.current
+    return with(density) {
+        val navigation = maxOf(48.dp, typography.titleMedium.lineHeight.toDp())
+        val weekdays = typography.labelMedium.lineHeight.toDp() + 2.dp
+        val fixedHeight = navigation.roundToPx() + weekdays.roundToPx() +
+            4 * landscapeCalendarVerticalPadding.roundToPx() + 2 * landscapeCalendarSectionGap.roundToPx() +
+            (weeks - 1) * landscapeCalendarDayRowGap.roundToPx()
+        val availablePerWeek = ((viewportHeight.roundToPx() - fixedHeight) / weeks).toDp()
+        val minimum = (typography.bodyMedium.lineHeight.toDp() + 8.dp).coerceAtLeast(30.dp)
+        availablePerWeek.coerceIn(minimum, maxOf(48.dp, minimum))
+    }
+}
 
 /** The full calendar can use a lens; range sheets use the same shape and lightweight edge. */
 internal data class CalendarDayAppearance(

@@ -43,8 +43,11 @@ class SettingsThemePressFeedbackRegressionTest {
         }
         val categories = compose.onNodeWithTag("settings_categories")
         compose.onNodeWithTag("settings_category_CLOUD").assertIsSelected()
+        compose.onNodeWithTag("settings_category_icon_CLOUD", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("settings_pane_divider").assertIsDisplayed()
         categories.performScrollToNode(hasTestTag("settings_category_WORKOUT"))
         compose.onNodeWithTag("settings_category_WORKOUT").performClick().assertIsSelected()
+        compose.onNodeWithTag("settings_category_icon_WORKOUT", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithTag("settings_workout_toggle").assertIsDisplayed()
         val left = categories.fetchSemanticsNode().boundsInRoot
         val right = compose.onNodeWithTag("settings_main_screen").fetchSemanticsNode().boundsInRoot

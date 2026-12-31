@@ -26,7 +26,8 @@ internal fun useLandscapePanes(width: Dp, height: Dp, fontScale: Float): Boolean
 @Composable
 internal fun landscapeWindow(): Boolean {
     val window = LocalConfiguration.current
-    return useLandscapePanes(window.screenWidthDp.dp, window.screenHeightDp.dp, LocalDensity.current.fontScale)
+    return useLandscapePanes(window.screenWidthDp.dp - LocalWorkoutRailInset.current,
+        window.screenHeightDp.dp, LocalDensity.current.fontScale)
 }
 
 // Use semantic groups for the default order. User-arranged blocks keep their

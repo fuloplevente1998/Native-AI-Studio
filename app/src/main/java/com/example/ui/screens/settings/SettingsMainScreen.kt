@@ -60,7 +60,17 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.CloudSync
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.Devices
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.VerticalDivider
+import com.example.ui.theme.markedSelectionPaint
+import com.example.ui.theme.markedSelectionSurface
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import com.repforge.app.ui.theme.TrainPilotButton as Button
@@ -210,12 +220,16 @@ fun SettingsMainScreen(
     }
 
     val bottomInset = com.example.ui.theme.LocalGlassBottomInset.current
+    val gutter = if (split) 12.dp else TrainPilotCardSpacing.ScreenGutter
+    val divider = if (palette.isLiquidGlass) palette.textPrimary.copy(alpha = .32f) else palette.cardBorder
     Row(Modifier.fillMaxSize().trainPilotPageBackdrop(palette)) {
         if (split) {
-            Column(Modifier.weight(0.36f).padding(start = TrainPilotCardSpacing.ScreenGutter, top = 6.dp + topInset)) {
+            Column(Modifier.weight(0.36f).padding(horizontal = gutter).padding(top = 6.dp + topInset)) {
                 SubScreenTopBar(title = strings.settingsTitle, onBack = onBack, onOpenSettings = {})
                 SettingsCategories(uiState.language, strings, themePanelState, bottomInset)
             }
+            VerticalDivider(Modifier.padding(top = 8.dp + topInset, bottom = 8.dp + bottomInset)
+                .testTag("settings_pane_divider"), color = divider)
         }
         // Each scroll helper remembers its own list. Rotation must not leave the
         // landscape detail indicator observing the full portrait list.
@@ -226,7 +240,7 @@ fun SettingsMainScreen(
                 LazyColumn(
                     state = settingsListState,
                     modifier = Modifier.fillMaxSize().testTag("settings_main_screen"),
-                    contentPadding = PaddingValues(start = TrainPilotCardSpacing.ScreenGutter, end = TrainPilotCardSpacing.ScreenGutter,
+                    contentPadding = PaddingValues(start = gutter, end = gutter,
                         top = 6.dp + topInset, bottom = 6.dp + bottomInset),
                     verticalArrangement = Arrangement.spacedBy(TrainPilotCardSpacing.CardGap)
                 ) {
@@ -234,7 +248,8 @@ fun SettingsMainScreen(
             SubScreenTopBar(
                 title = strings.settingsTitle,
                 onBack = onBack,
-                onOpenSettings = {}
+                onOpenSettings = {},
+                headerInset = 12.dp
             )
         }
 
@@ -387,6 +402,7 @@ fun SettingsMainScreen(
                             onUndo = onUndoProgression
                         )
                     }
+                    HorizontalDivider(color = divider)
                     var showMyEquipment by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
                     Row(
                         Modifier.fillMaxWidth().trainPilotClickable(SoftShape(12.dp)) { showMyEquipment = true }
@@ -440,7 +456,7 @@ fun SettingsMainScreen(
                         onClick = { onNavigateToSubScreen(SubScreen.WATCH_AND_SYNC) },
                         testTag = "settings_open_watch_row", inGroup = true
                     )
-                    HorizontalDivider(color = palette.cardBorder, modifier = Modifier.padding(horizontal = 12.dp))
+                    HorizontalDivider(color = divider, modifier = Modifier.padding(horizontal = 12.dp))
                     SettingsActionRowCard(
                         title = strings.backupRestoreTitle,
                         subtitle = tr(uiState.language, "Helyi JSON / ZIP és Google Drive biztonsági mentés", "Local JSON / ZIP and Google Drive backup", "Lokales JSON / ZIP und Google Drive-Backup", "Backup local JSON / ZIP și Google Drive"),
@@ -448,7 +464,7 @@ fun SettingsMainScreen(
                         onClick = { onNavigateToSubScreen(SubScreen.BACKUP_RESTORE) },
                         testTag = "settings_open_backup_row", inGroup = true
                     )
-                    HorizontalDivider(color = palette.cardBorder, modifier = Modifier.padding(horizontal = 12.dp))
+                    HorizontalDivider(color = divider, modifier = Modifier.padding(horizontal = 12.dp))
                     SettingsActionRowCard(
                         title = strings.permissionsTitle,
                         subtitle = tr(uiState.language, "GPS, Értesítések, Health Connect, Samsung Health", "GPS, Notifications, Health Connect, Samsung Health", "GPS, Benachrichtigungen, Health Connect, Samsung Health", "GPS, Notificări, Health Connect, Samsung Health"),
@@ -456,7 +472,7 @@ fun SettingsMainScreen(
                         onClick = { onNavigateToSubScreen(SubScreen.PERMISSIONS_SCREEN) },
                         testTag = "settings_open_permissions_row", inGroup = true
                     )
-                    HorizontalDivider(color = palette.cardBorder, modifier = Modifier.padding(horizontal = 12.dp))
+                    HorizontalDivider(color = divider, modifier = Modifier.padding(horizontal = 12.dp))
                     SettingsActionRowCard(
                         title = strings.privatePhotosTitle,
                         subtitle = tr(uiState.language, "Privát galéria • Drive-szinkronnal felhőbe kerül", "Private gallery • included in Drive sync", "Private Galerie • wird mit Drive synchronisiert", "Galerie privată • inclusă în sincronizarea Drive"),
@@ -464,7 +480,7 @@ fun SettingsMainScreen(
                         onClick = { onNavigateToSubScreen(SubScreen.PRIVATE_PHOTOS) },
                         testTag = "settings_open_photos_row", inGroup = true
                     )
-                    HorizontalDivider(color = palette.cardBorder, modifier = Modifier.padding(horizontal = 12.dp))
+                    HorizontalDivider(color = divider, modifier = Modifier.padding(horizontal = 12.dp))
                     SettingsActionRowCard(
                         title = tr(uiState.language, "Adatvédelmi tájékoztató", "Privacy Policy", "Datenschutzhinweise", "Informare privind confidențialitatea"),
                         subtitle = tr(
@@ -507,6 +523,7 @@ private fun SettingsCategories(
     bottomInset: androidx.compose.ui.unit.Dp
 ) {
     val palette = LocalTrainPilotPalette.current
+    val paint = androidx.compose.runtime.remember(palette) { palette.markedSelectionPaint() }
     LazyColumn(
         state = panel.categoryList,
         modifier = Modifier.fillMaxSize().testTag("settings_categories"),
@@ -515,6 +532,10 @@ private fun SettingsCategories(
     ) {
         SettingsCategory.entries.forEach { category ->
             item(key = category.name) {
+                if (palette.isLiquidGlass && category != SettingsCategory.entries.first()) {
+                    HorizontalDivider(Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                        color = palette.textPrimary.copy(alpha = 0.26f))
+                }
                 val active = category == panel.category
                 val shape = SoftShape(16.dp)
                 val label = when (category) {
@@ -526,10 +547,30 @@ private fun SettingsCategories(
                     SettingsCategory.DEVICES -> tr(language, "Eszközök és adatok", "Devices & Data", "Geräte & Daten", "Dispozitive și date")
                     SettingsCategory.ABOUT -> tr(language, "Névjegy", "About", "Über", "Despre")
                 }
+                val icon = when (category) {
+                    SettingsCategory.CLOUD -> Icons.Default.CloudSync
+                    SettingsCategory.THEMES -> Icons.Default.Palette
+                    SettingsCategory.LANGUAGE -> Icons.Default.Language
+                    SettingsCategory.UNITS -> Icons.Default.Straighten
+                    SettingsCategory.WORKOUT -> Icons.Default.FitnessCenter
+                    SettingsCategory.DEVICES -> Icons.Default.Devices
+                    SettingsCategory.ABOUT -> Icons.Default.Info
+                }
+                val marked = active && palette.isLiquidGlass
+                val frame = when {
+                    marked -> Modifier.markedSelectionSurface(paint, shape)
+                    active -> Modifier
+                    palette.isLiquidGlass -> Modifier.trainPilotGlassRim(palette, shape, GlassMaterialRole.Button)
+                    else -> Modifier.trainPilotBorder(1.dp, palette.sectionBorder, shape)
+                }
                 Surface(
                     shape = shape,
-                    color = if (active) palette.primary else palette.glassCardFill(palette.surfaceCard),
-                    modifier = Modifier.fillMaxWidth().semantics { selected = active }
+                    color = when {
+                        marked -> Color.Transparent
+                        active -> palette.primary
+                        else -> palette.glassTile(palette.surfaceCard, elevated = true)
+                    },
+                    modifier = Modifier.fillMaxWidth().then(frame).semantics { selected = active }
                         .testTag("settings_category_${category.name}")
                         .trainPilotClickable(shape) {
                             if (panel.category != category) {
@@ -541,7 +582,14 @@ private fun SettingsCategories(
                 ) {
                     Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
-                        val tint = if (active) palette.onPrimary else palette.textPrimary
+                        val tint = when {
+                            marked -> paint.onFill
+                            active -> palette.onPrimary
+                            else -> palette.textPrimary
+                        }
+                        Icon(icon, contentDescription = null, tint = if (active) tint else palette.primary,
+                            modifier = Modifier.size(22.dp).testTag("settings_category_icon_${category.name}"))
+                        Spacer(Modifier.width(10.dp))
                         Text(label, Modifier.weight(1f), color = tint, style = MaterialTheme.typography.titleSmall,
                             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
                         if (active) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = tint)

@@ -499,9 +499,10 @@ fun ProgramsListScreen(
         )
     }
 
+    val bottomLiveBar = state.isWorkoutSessionActive && com.example.ui.components.LocalWorkoutRailInset.current == 0.dp
     val bottomInset = when {
-        state.isWorkoutSessionActive && state.statusBannerMessage != null -> 140.dp
-        state.isWorkoutSessionActive -> 84.dp
+        bottomLiveBar && state.statusBannerMessage != null -> 140.dp
+        bottomLiveBar -> 84.dp
         state.statusBannerMessage != null -> 68.dp
         else -> 4.dp
     }

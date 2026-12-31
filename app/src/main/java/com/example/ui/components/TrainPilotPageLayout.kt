@@ -4,6 +4,10 @@ import com.repforge.app.localization.I18nOverlay
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.example.ui.theme.LocalGlassTopInset
+import com.example.ui.theme.LocalGlassBottomInset
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -187,7 +191,8 @@ private class PageLayoutDrag(
     val state: TrainPilotReorderState,
     val titles: Map<String, String>,
     val language: AppLanguage,
-    val gap: androidx.compose.ui.unit.Dp
+    val gap: androidx.compose.ui.unit.Dp,
+    val preview: Boolean = false
 )
 
 private val LocalPageLayoutDrag = staticCompositionLocalOf<PageLayoutDrag?> { null }
@@ -215,6 +220,12 @@ internal fun PageLayoutTile(layout: PageLayoutState?, id: String, hasHorizontalT
         return
     }
 
+    // The compact list owns vertical dragging. Child grids and strips in the
+    // adjacent preview still receive the editor and can be reordered directly.
+    if (editor.preview) {
+        if (hasHorizontalTiles) content() else PageLayoutCard(content)
+        return
+    }
     val palette = LocalTrainPilotPalette.current
     val drag = editor.state
     val ids = layout.order
@@ -535,14 +546,17 @@ internal fun PageLayoutFrame(
     val context = LocalContext.current
     val palette = LocalTrainPilotPalette.current
     val density = LocalDensity.current
-    val drag = rememberTrainPilotReorderState()
+    val wide = landscapeWindow()
+    val orderScroll = rememberScrollState()
+    val dragScroll = if (wide) orderScroll else scrollable
+    val drag = key(wide) { rememberTrainPilotReorderState() }
     val gapPx = with(density) { gap.toPx() }
     SideEffect { drag.measuredOrder = ids; drag.gapPx = gapPx }
     var viewport by remember { mutableStateOf(Rect.Zero) }
     var saveFailed by rememberSaveable { mutableStateOf(false) }
     val edge = with(density) { 64.dp.toPx() }
     val maxSpeed = with(density) { 12.dp.toPx() }
-    LaunchedEffect(drag.draggingKey, scrollable) {
+    LaunchedEffect(drag.draggingKey, dragScroll) {
         if (drag.draggingKey == null) return@LaunchedEffect
         while (drag.draggingKey != null) {
             withFrameNanos { }
@@ -551,12 +565,15 @@ internal fun PageLayoutFrame(
             val top = (viewport.top + edgeSize - drag.pointerY).coerceIn(0f, edgeSize)
             val bottom = (drag.pointerY - viewport.bottom + edgeSize).coerceIn(0f, edgeSize)
             val scroll = (bottom - top) / edgeSize * maxSpeed
-            if (scroll != 0f) drag.offsetY += scrollable.dispatchRawDelta(scroll)
+            if (scroll != 0f) drag.offsetY += dragScroll.dispatchRawDelta(scroll)
         }
     }
 
     BackHandler { layout.cancel() }
-    Column(Modifier.fillMaxSize().background(palette.background).testTag("page_layout_editor_${layout.page}")) {
+    val frame = Modifier.fillMaxSize().background(palette.background).testTag("page_layout_editor_${layout.page}")
+    val titles = blocks.associate { it.id to it.title }
+    val editor = PageLayoutDrag(drag, titles, language, gap)
+    val heading: @Composable () -> Unit = {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Text(language.pageLayoutText("Csempék rendezése", "Arrange tiles", "Kacheln anordnen", "Aranjează cardurile"),
@@ -566,12 +583,8 @@ internal fun PageLayoutFrame(
                 Text(language.pageLayoutText("Alaphelyzet", "Reset", "Zurücksetzen", "Restabilește"), color = palette.primary)
             }
         }
-        val titles = blocks.associate { it.id to it.title }
-        Box(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { viewport = it.boundsInRoot() }) {
-            CompositionLocalProvider(LocalPageLayoutDrag provides PageLayoutDrag(drag, titles, language, gap)) {
-                content()
-            }
-        }
+    }
+    val actions: @Composable () -> Unit = {
         HorizontalDivider(color = palette.cardBorder)
         if (saveFailed) Text(language.pageLayoutText("A sorrend mentése sikertelen.", "Couldn't save the layout.",
             "Die Reihenfolge konnte nicht gespeichert werden.", "Ordinea nu a putut fi salvată."),
@@ -581,6 +594,50 @@ internal fun PageLayoutFrame(
                 modifier = Modifier.weight(1f).testTag("page_layout_cancel"), onClick = layout::cancel)
             TrainPilotPrimaryButton(language.pageLayoutText("Mentés", "Save", "Speichern", "Salvează"),
                 modifier = Modifier.weight(1f).testTag("page_layout_save"), onClick = { saveFailed = !layout.save(context) })
+        }
+    }
+    val viewportModifier = Modifier.onGloballyPositioned { viewport = it.boundsInRoot() }
+    if (!wide) {
+        Column(frame) {
+            heading()
+            Box(Modifier.weight(1f).fillMaxWidth().then(viewportModifier)) {
+                CompositionLocalProvider(LocalPageLayoutDrag provides editor) { content() }
+            }
+            actions()
+        }
+        return
+    }
+
+    Row(frame.padding(top = LocalGlassTopInset.current, bottom = LocalGlassBottomInset.current)) {
+        Column(Modifier.weight(0.42f).fillMaxHeight().testTag("page_layout_order")) {
+            heading()
+            Column(Modifier.weight(1f).fillMaxWidth().then(viewportModifier)
+                .verticalScroll(orderScroll).padding(horizontal = 12.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(gap)) {
+                CompositionLocalProvider(LocalPageLayoutDrag provides editor) {
+                    ids.forEachIndexed { index, id ->
+                        key(id) {
+                            PageLayoutTile(layout, id) {
+                                Row(Modifier.fillMaxWidth().background(palette.surfaceCard, SoftShape(15.dp))
+                                    .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Text((index + 1).toString(), color = palette.primary, fontWeight = FontWeight.Bold)
+                                    Text(titles.getValue(id), style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            actions()
+        }
+        Box(Modifier.weight(0.58f).fillMaxHeight().testTag("page_layout_preview")) {
+            CompositionLocalProvider(
+                LocalGlassTopInset provides 0.dp,
+                LocalGlassBottomInset provides 0.dp,
+                LocalPageLayoutDrag provides PageLayoutDrag(drag, titles, language, gap, preview = true)
+            ) { content() }
         }
     }
 }

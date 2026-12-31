@@ -56,9 +56,7 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import com.repforge.app.ui.theme.TrainPilotButton as Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -426,7 +424,7 @@ fun CalendarPlannerScreen(
         val calendarWeeks = if (palette.isLiquidGlass) (firstDayOffset + daysInMonth + 6) / 7 else 6
         // Keep the tap targets equally sized across month changes.
         val largeFont = fontScale > 1.2f
-        val calendarCellHeight = if (landscape) (29.dp * fontScale + 6.dp).coerceAtLeast(48.dp)
+        val calendarCellHeight = if (landscape) landscapeCalendarCellHeight(maxHeight, calendarWeeks)
         else ((maxHeight - 410.dp) / 6f).coerceIn(
             if (largeFont) 48.dp else 40.dp, if (largeFont) 52.dp else 44.dp)
 
@@ -462,8 +460,8 @@ fun CalendarPlannerScreen(
                     }
             ) {
                 Column(
-                    modifier = Modifier.padding(cardPadding),
-                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                    modifier = Modifier.padding(horizontal = cardPadding, vertical = if (landscape) landscapeCalendarVerticalPadding else cardPadding),
+                    verticalArrangement = Arrangement.spacedBy(if (landscape) landscapeCalendarSectionGap else 3.dp)
                 ) {
                     // Header row: [ < ]   2026. Október 01.   [ > ]   [ X ]
                     Row(
@@ -493,7 +491,8 @@ fun CalendarPlannerScreen(
                         Text(
                             text = monthHeaderText,
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = palette.textPrimary
+                            color = palette.textPrimary, maxLines = if (landscape) 1 else Int.MAX_VALUE,
+                            overflow = TextOverflow.Ellipsis, modifier = if (landscape) Modifier.weight(1f, fill = false) else Modifier
                         )
 
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -556,7 +555,7 @@ fun CalendarPlannerScreen(
                         }
                     }
 
-                    Column(verticalArrangement = Arrangement.spacedBy(calendarDayRowGap)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(if (landscape) landscapeCalendarDayRowGap else calendarDayRowGap)) {
                         repeat(calendarWeeks) { weekIdx ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -592,13 +591,7 @@ fun CalendarPlannerScreen(
                                                 .testTag("calendar_day_$dayNumber")
                                                 .trainPilotClickable(calendarDayShape) { onSelectDay(dayNumber); openedDay = dayNumber }
                                         ) {
-                                            // FIXES 198: the number sits centred with a small badge (A/B or ✓) under it,
-                                            // instead of both being pushed to the cell's two edges.
-                                            Column(
-                                                modifier = Modifier.fillMaxSize(),
-                                                verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
-                                                horizontalAlignment = Alignment.CenterHorizontally
-                                            ) {
+                                            val dayContent: @Composable () -> Unit = {
                                                 Text(
                                                     text = "$dayNumber",
                                                     style = MaterialTheme.typography.bodyMedium.copy(
@@ -626,11 +619,15 @@ fun CalendarPlannerScreen(
                                                             maxLines = 1,
                                                             modifier = Modifier
                                                                 .background(palette.primary.copy(alpha = .14f), RoundedCornerShape(50))
-                                                                .padding(horizontal = 5.dp)
+                                                                .padding(horizontal = if (landscape) 2.dp else 5.dp)
                                                         )
                                                     }
                                                 }
                                             }
+                                            if (landscape) Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally)) { dayContent() }
+                                            else Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
+                                                horizontalAlignment = Alignment.CenterHorizontally) { dayContent() }
                                         }
                                     }
                                 }
@@ -797,7 +794,8 @@ fun CalendarPlannerScreen(
             val availableWidth = maxWidth - pagePadding * 2 - paneGap
             val minMonthWidth = 48.dp * 7 + calendarDayColumnGap * 6 + cardPadding * 2
             val monthWidth = (availableWidth * .53f).coerceAtLeast(minMonthWidth)
-            Row(Modifier.fillMaxSize().padding(pagePadding), horizontalArrangement = Arrangement.spacedBy(paneGap)) {
+            Row(Modifier.fillMaxSize().padding(horizontal = pagePadding, vertical = landscapeCalendarVerticalPadding),
+                horizontalArrangement = Arrangement.spacedBy(paneGap)) {
                 Column(Modifier.width(monthWidth).fillMaxHeight().verticalScroll(monthScroll)) { monthPanel() }
                 Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(plannerScroll)) { plannerPanel() }
             }

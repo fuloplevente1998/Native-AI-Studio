@@ -493,13 +493,19 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                 }
             }
         ) { bodyPadding, glassCapture, glassTopInset, glassBottomInset ->
-        Box(
+        com.example.ui.components.WorkoutLiveHost(
+            state = uiState,
+            onContinue = { viewModel.returnToActiveWorkout() },
+            onFinish = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY, MainTab.WORKOUT) },
+            onDiscard = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
+            onTakeBack = { viewModel.toggleWatchControlMode(context as? android.app.Activity) },
+            glassTopInset = glassTopInset,
+            glassBottomInset = glassBottomInset,
             modifier = Modifier
                 .fillMaxSize()
                 .background(com.example.ui.theme.glassContentBackground(palette))
                 .padding(bodyPadding)
-                .then(glassCapture),
-            contentAlignment = Alignment.TopCenter
+                .then(glassCapture)
         ) {
             val contentMaxWidth = if (uiState.compactPhoneMode) 360.dp else 600.dp
 
@@ -1105,36 +1111,6 @@ fun TrainPilotAppRoot(viewModel: TrainPilotViewModel) {
                             sheetRoute == SubScreen.EXERCISE_LIBRARY || sheetRoute == SubScreen.PRIVATE_PHOTOS
                     ) { renderRoute(uiState) } // retained browsing route content
                 }
-            }
-
-            // Compact Flat Floating Active Workout Return Button/Bar (visible from ANY other screen/tab/settings while a workout is active)
-            val isOnActiveWorkoutScreen = uiState.currentSubScreen == SubScreen.ACTIVE_STRENGTH ||
-                uiState.currentSubScreen == SubScreen.ACTIVE_TIMED ||
-                uiState.currentSubScreen == SubScreen.ACTIVE_BILATERAL ||
-                uiState.currentSubScreen == SubScreen.ACTIVE_OUTDOOR_GPS ||
-                uiState.currentSubScreen == SubScreen.WORKOUT_SUMMARY
-
-            AnimatedVisibility(
-                visible = uiState.isWorkoutSessionActive && !isOnActiveWorkoutScreen,
-                enter = fadeIn(),
-                exit = fadeOut(),
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(
-                        start = 16.dp,
-                        end = 16.dp,
-                        bottom = (if (uiState.statusBannerMessage != null) 66.dp else 14.dp) + glassBottomInset
-                    )
-            ) {
-                // 2774: one compact bar over every page: elapsed time, running/paused, Finish, Continue.
-                com.example.ui.components.ActiveWorkoutLiveBar(
-                    state = uiState,
-                    onContinue = { viewModel.returnToActiveWorkout() },
-                    onFinish = { viewModel.navigateToSubScreen(SubScreen.WORKOUT_SUMMARY, MainTab.WORKOUT) },
-                    onDiscard = { viewModel.stopActiveWorkoutSession(uiState.activeWorkoutId, uiState.activeWorkoutGeneration) },
-                    modifier = Modifier.widthIn(max = contentMaxWidth),
-                    onTakeBack = { viewModel.toggleWatchControlMode(context as? android.app.Activity) }
-                )
             }
 
             // Status / Toast Banner Pill at bottom-top
