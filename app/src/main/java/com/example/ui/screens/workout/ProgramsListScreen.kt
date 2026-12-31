@@ -632,8 +632,6 @@ fun ProgramsListScreen(
         Spacer(Modifier.height(4.dp))
         // FIXES 193: one fully rounded frame (the square bottom corners read as a white rectangle) and a gutter as narrow as the header.
         val listTopShape = RoundedCornerShape(26.dp)
-        // FIXES 200: "További programok" and the "Új program" action share one panel: one palette background and
-        // one frame run under the action too, so the bottom has no separate bar, corners or hard colour edge.
         com.example.ui.theme.GlassScrollChrome(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = ProgramsPageGutter).clip(listTopShape)
                 .testTag("programs_list_frame"),
@@ -660,74 +658,76 @@ fun ProgramsListScreen(
                     )
                 }
             },
-            bottom = if (landscape) null else ({
-        // FIXES 200: the action sits on the shared panel background (no own material, divider or corners);
-        // the list fades out just above it instead of running under a separate bar.
-        val singleAction = !state.programsTabCustomOnly
-        Column(Modifier.fillMaxWidth().padding(top = if (singleAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
-            .testTag("programs_fixed_actions"),
-            verticalArrangement = Arrangement.spacedBy(0.dp)
-        ) {
-        Column(Modifier.fillMaxWidth()
-            .padding(horizontal = if (singleAction) 6.dp else 8.dp,
-                vertical = if (singleAction) 6.dp else if (palette.isLiquidGlass) 2.dp else 4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                TrainPilotGlassPrimaryButton(
-                    onClick = { showCreateCustomProgramDialog = true },
-                    // The bar owns the material; the action is a filled button inside it (FIXES 197, B2).
-                    liveMaterial = false,
-                    pinnedChrome = false,
-                    shape = SoftShape(18.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primary,
-                        contentColor = palette.onPrimary
-                    ),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 50.dp)
-                        .testTag("programs_create_custom_program_button")
-                ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(trW(state.language, "Új program", "New program", "Neues Programm", "Program nou"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                }
+            bottom = {
+                if (!landscape) {
+                    // FIXES 200: the action sits on the shared panel background (no own material, divider or corners);
+                    // the list fades out just above it instead of running under a separate bar.
+                    val singleAction = !state.programsTabCustomOnly
+                    Column(Modifier.fillMaxWidth().padding(top = if (singleAction) 0.dp else if (palette.isLiquidGlass) 2.dp else 4.dp)
+                        .testTag("programs_fixed_actions"),
+                        verticalArrangement = Arrangement.spacedBy(0.dp)
+                    ) {
+                    Column(Modifier.fillMaxWidth()
+                        .padding(horizontal = if (singleAction) 6.dp else 8.dp,
+                            vertical = if (singleAction) 6.dp else if (palette.isLiquidGlass) 2.dp else 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            TrainPilotGlassPrimaryButton(
+                                onClick = { showCreateCustomProgramDialog = true },
+                                // The bar owns the material; the action is a filled button inside it (FIXES 197, B2).
+                                liveMaterial = false,
+                                pinnedChrome = false,
+                                shape = SoftShape(18.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = palette.primary,
+                                    contentColor = palette.onPrimary
+                                ),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 50.dp)
+                                    .testTag("programs_create_custom_program_button")
+                            ) {
+                                Icon(imageVector = Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(trW(state.language, "Új program", "New program", "Neues Programm", "Program nou"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            }
 
-                if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
-                    onClick = onOpenAddCustomExercise,
-                    shape = SoftShape(14.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 50.dp)
-                        .testTag("programs_create_custom_exercise_button")
-                ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = palette.primary, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(trW(state.language, "Új gyakorlat", "New exercise", "Neue Übung", "Exercițiu nou"), style = MaterialTheme.typography.labelLarge, color = palette.primary, fontWeight = FontWeight.Bold)
+                            if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
+                                onClick = onOpenAddCustomExercise,
+                                shape = SoftShape(14.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 50.dp)
+                                    .testTag("programs_create_custom_exercise_button")
+                            ) {
+                                Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = palette.primary, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(trW(state.language, "Új gyakorlat", "New exercise", "Neue Übung", "Exercițiu nou"), style = MaterialTheme.typography.labelLarge, color = palette.primary, fontWeight = FontWeight.Bold)
+                            }
+                        }
+
+                        if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
+                            onClick = onOpenExerciseLibrary,
+                            shape = SoftShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .testTag("programs_exercise_picker")
+                        ) {
+                            Text(
+                                text = "${strings.exercisePickerTitle} (${state.exercises.size})",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = palette.textPrimary
+                            )
+                        }
+                    }
+                    }
                 }
             }
-
-            if (state.programsTabCustomOnly) TrainPilotOutlinedButton(
-                onClick = onOpenExerciseLibrary,
-                shape = SoftShape(14.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("programs_exercise_picker")
-            ) {
-                Text(
-                    text = "${strings.exercisePickerTitle} (${state.exercises.size})",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = palette.textPrimary
-                )
-            }
-        }
-        }
-            })
         ) { scrollModifier, topInset, bottomBarInset ->
             Column(
                 // FIXES 195/200: the viewport ends above the "Új program" action, and the last 24 dp fade into the
