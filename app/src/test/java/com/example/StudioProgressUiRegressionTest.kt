@@ -412,8 +412,11 @@ class StudioProgressUiRegressionTest {
         compose.onNodeWithTag("workout_handover_action").assertDoesNotExist()
         compose.onNodeWithTag("watch_unavailable_label").assertDoesNotExist()
         compose.onNodeWithText("Vezérlés:").assertExists()
-        compose.onNodeWithTag("workout_control_owner", useUnmergedTree = true).assertContentDescriptionEquals("Telefon")
-        compose.onNodeWithTag("active_workout_elapsed").assertExists()
+        val owner = compose.onNodeWithTag("workout_control_owner", useUnmergedTree = true)
+            .assertContentDescriptionEquals("Telefon").getUnclippedBoundsInRoot()
+        val phoneOnlyClock = compose.onNodeWithTag("active_workout_elapsed").getUnclippedBoundsInRoot()
+        assertTrue(owner.right <= phoneOnlyClock.left)
+        assertTrue(owner.top >= phoneOnlyClock.top && owner.bottom <= phoneOnlyClock.bottom)
     }
     @Test fun handoverAtLargeFontSizeKeepsItsActionInsideTheFrame() {
         var calls = 0
