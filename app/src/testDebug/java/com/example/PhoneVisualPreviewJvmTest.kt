@@ -165,6 +165,37 @@ class PhoneVisualPreviewJvmTest {
             onToggleRestRunning = {}, onSkipRest = {}, onOpenExerciseDetail = {}, onTakeBackWorkout = {}, onToggleWorkoutDevice = onToggleDevice)
     }
 
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h780dp-port-xhdpi")
+    fun portraitWorkoutHandoverUses184Layout() {
+        val workout = workout(phoneControls = true, elapsedSeconds = 7)
+        val state = androidx.compose.runtime.mutableStateOf(workout.copy(
+            watchAppAvailable = true, watchConnected = true,
+            permissionAccess = workout.permissionAccess.copy(trainPilotWearEnabled = true)
+        ))
+        capture("portrait-workout-handover-watch") {
+            LandscapeFrame(com.example.model.MainTab.WORKOUT, live = false) {
+                androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
+                    com.example.ui.components.StudioWorkoutHandoverBar(state.value, strings) {}
+                    Box(Modifier.weight(1f)) { ActiveWorkout(state.value) }
+                }
+            }
+        }
+        fun bounds(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true)
+            .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val frame = bounds("workout_handover_frame")
+        val watchTimer = bounds("active_workout_elapsed")
+        // The 1.8.4 portrait capsule was 136 × 52 dp, at 2x density in this fixture.
+        assertTrue(kotlin.math.abs(frame.width - 272f) < 2f)
+        assertTrue(kotlin.math.abs(frame.height - 104f) < 2f)
+        assertTrue(frame.right <= watchTimer.left && kotlin.math.abs(frame.center.y - watchTimer.center.y) < 2f)
+        compose.runOnIdle { state.value = workout }
+        compose.onNodeWithTag("workout_handover_action").assertDoesNotExist()
+        val owner = bounds("workout_control_owner")
+        val phoneTimer = bounds("active_workout_elapsed")
+        assertTrue(owner.right <= phoneTimer.left && owner.top >= phoneTimer.top && owner.bottom <= phoneTimer.bottom)
+        writeFrame("portrait-workout-handover-phone", compose.onRoot().fetchSemanticsNode())
+    }
+
     @Composable
     private fun LandscapeFrame(tab: com.example.model.MainTab, elapsedSeconds: Long = 14 * 60L, live: Boolean = true, content: @Composable () -> Unit) {
         androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {

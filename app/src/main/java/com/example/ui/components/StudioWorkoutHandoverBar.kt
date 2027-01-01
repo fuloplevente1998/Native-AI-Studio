@@ -199,6 +199,7 @@ internal fun StudioWorkoutHandoverBar(
     val elapsedText = elapsedSeconds?.let(StudioWorkoutSessionPresentation::durationLabel) ?: "00:00"
     val enabled = state.isWorkoutSessionActive && !state.watchControlPending && !state.isSavingWorkout &&
         (!state.phoneControlsWorkout || state.showConnectedWatch)
+    val controlLabel = word("Vezérlés:", "Control:", "Steuerung:", "Control:")
     val ownerLabel = if (state.phoneControlsWorkout) word("Telefon", "Phone", "Telefon", "Telefon")
         else word("Óra", "Watch", "Uhr", "Ceas")
     val actionLabel = if (state.watchControlPending) word("Átadás folyamatban", "Transfer in progress", "Übergabe läuft", "Transfer în curs")
@@ -222,7 +223,7 @@ internal fun StudioWorkoutHandoverBar(
                         // The owner is shown inside the handover tile; without watch controls it keeps its own label.
                         if (!tile) Row(verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(word("Vezérlés:", "Control:", "Steuerung:", "Control:"),
+                            Text(controlLabel,
                                 style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
                             Icon(if (state.phoneControlsWorkout) Icons.Default.PhoneAndroid else Icons.Default.Watch,
                                 contentDescription = ownerLabel, tint = palette.primary, modifier = Modifier.size(18.dp).testTag("workout_control_owner"))
@@ -310,7 +311,11 @@ internal fun StudioWorkoutHandoverBar(
                     val inRow = !(fontScale > 1.3f || maxWidth < framesWidth + 6.dp)
                     // Without Wear the owner label fits beside the timer. With Wear, keep
                     // the switch, live metrics and any additional warning text intact.
-                    val inlineOwner = compact && inRow && !tile && maxWidth >= timeWidth + if (inDock) 110.dp else 180.dp
+                    val ownerWidth = if (!tile) with(density) {
+                        measurer.measure(controlLabel, style = MaterialTheme.typography.labelMedium,
+                            maxLines = 1).size.width.toDp() + 34.dp
+                    } else 0.dp
+                    val inlineOwner = inRow && !tile && maxWidth >= timeWidth + ownerWidth
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         if (!inRow) {
                             androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(),
