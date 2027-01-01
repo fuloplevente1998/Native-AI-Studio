@@ -3,7 +3,8 @@
 **Indulás: [AGENTS.md](AGENTS.md)**. Kódmunkához az érintett [CODEMAP](docs/CODEMAP.md) szakasz az első lépés.
 A korábbi kiadások és átadók: `docs/archive/` (alapból ne olvasd; a 2026-12-21 előtti teljes HANDOFF: [HANDOFF_2026-12-21_elozmeny.md](docs/archive/HANDOFF_2026-12-21_elozmeny.md), az 1.7.13 részletei: [HANDOFF_2026-12-17_elozmeny.md](docs/archive/HANDOFF_2026-12-17_elozmeny.md), az 1.7.12 részletei: [HANDOFF_2026-12-16_elozmeny.md](docs/archive/HANDOFF_2026-12-16_elozmeny.md), korábbiak: [HANDOFF_2026-12-15_elozmeny.md](docs/archive/HANDOFF_2026-12-15_elozmeny.md)).
 
-## TrainPilot 1.9.0 – telefon 290500, Wear OS 290502
+## TrainPilot 1.9.0 – telefon 290600, Wear OS 290602
+- A #633 javítja az álló edzés felső sávját. A telefon és az óra egymás mellett marad. Csak telefonnal a vezérlésjelzés az időzítő mellé kerül, ha elfér.
 - A rögzített edzéssávok (telefon–óra váltó és idő, alsó műveletsáv) majdnem fedő, enyhén torzító Liquid üveget kaptak (`stickyBarGlass`, `GlassContentBackdrop.kt`). Fekvő módban a tartalom a közös alsó sáv alá is befut. Android 13 alatt, energiatakarékosban és lapos témán a korábbi fedő festék marad. A többi rögzített fejlécnek már volt felülete.
 - [Play-változásnapló](docs/play-release-notes/1.9.0.md). Készülékpróba hátravan: álló és fekvő olvashatóság és görgetés futó időzítő mellett.
 
